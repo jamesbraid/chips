@@ -230,16 +230,6 @@ Each entry carries a "Settled-unknown 2026-11-26" (or 2026-11-27, from the re-tr
 | HPC3 Ethernet: the status of a lost frame while the receive channel is stopped, and whether the FIFO drains. | README.md:337 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
 | HPC3 Ethernet: how receive buffer overflow is cleared. | README.md:340 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
 | HPC3 Ethernet: the IRIX 6.5.22 driver. | README.md:343 | binary UNSURE 2026-11-26: the IRIX 6.5-base and 6.5.30 IP22 and IP32 boot sets are held, but the 6.5.22 overlay is not; the IP32 boot set has an object named mhpckm.o that was not identified as the enet driver. |
-| O2 secondary cache block size. | README.md:350 | document or source audited 2026-11-26: searched the Library for R10000 secondary-cache documents (the R10000 user manual is cited by a machine file but not held). |
-| R10000 alias results. | README.md:352 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
-| R10000 secondary index width. | README.md:354 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
-| R10000 CACHE exception registers. | README.md:356 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
-| R10000 primary I refill way choice. | README.md:358 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
-| R10000 hit after a virtual-index mismatch. | README.md:370 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
-| R10000 secondary doubleword order. | README.md:372 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
-| R10000 primary I tag width. | README.md:374 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
-| R10000 never-written secondary quadword. | README.md:376 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
-| Primary instruction and data independence. | README.md:378 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
 | O2 system ROM: which flash part and wiring each O2 revision uses. | README.md:382 | document or source audited 2026-11-26: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
 | O2 system ROM: protection and boot-block lock state of a fitted flash. | README.md:384 | document or source audited 2026-11-26: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
 | O2 system ROM: offset of a programmed image. | README.md:386 | document or source audited 2026-11-26: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
