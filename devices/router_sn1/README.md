@@ -24,10 +24,142 @@ question to the page that answers it.
 | error behaviour | [Errors and counters](../router/behaviour.md#errors-and-counters) |
 | timing and ordering | [Reset fences](../router/behaviour.md#reset-fences) |
 | revision differences | [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) |
-| software expectations | [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| software expectations | [What the PROM and kernel do with this router](#what-the-prom-and-the-kernel-do-with-this-router) and [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
 | errata and driver workarounds | [Parameters](../router/behaviour.md#parameters) |
 | board wiring | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) and [router_origin2000 boards](../router_origin2000/README.md#boards) |
 
 Checklist: complete
+
+## What the PROM and the kernel do with this router
+
+Sources: disassembly of the IP35 PROM 6.210 payload (SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`) and of the IRIX 6.5.30 IP35 kernel image (SHA-256 `8404e226a649c622ebefe452a234566d74cbb81e802d793f22acdcbab518b9a8`), plus the public Linux history `v2.5.0` (`381ab1f538162eb985c9244aa7d56e54315881ab`) `include/asm-ia64/sn/sn1/router.h` for names and offsets. A PROM address is `0xc00000001fc` plus the payload offset, given as the low 32 bits. Everything read from the images is a software expectation; none of it is a measurement of a router. Link `L` runs 1 to 8 and `P(L) = (((L + 1) & 0xe) << 15) | (((L + 1) & 1) << 11)`. Every routine read accesses router registers as whole 64-bit words through the vector read and write helpers (PROM `0x1fc5875c`, `0x1fc58714`; kernel `0xc0000000000427ec`, `0xc00000000004281c`); the helpers' own transfer width was not read, so the 64-bit width itself is a software expectation. The router lock, reset masks and protection configuration order are on [the Router behaviour page](../router/behaviour.md#reset-fences).
+
+### Reads during discovery (software expectation)
+
+Discovery reads each router by vector route, in this order, after the identity step below:
+
+| Read | Offset | Use |
+|---|---|---|
+| 1 | `0x600000` (status alias) | Bits 27:12 are the chip identifier: `0x3017` takes the router path, `0x3012` the node (Bedrock) path; anything else prints `discover_object: unknown chip ID, path=..., status=...` and drops the object. |
+| 2 | `0x50` (`RR_JBUS_CONTROL`) | Bits 21:20 (inside the position field, bits 23:20) are inverted and kept as the router's two position bits; bits 23:22 are not used. |
+| 3 | `0x108` (scratch 1) | The low 16 bits are kept as the module identifier. |
+| 4 | `P(L)+0x8`, `L` = 1 to 8 | Each link error word is stored; nothing on the boot path tests it. |
+| 5 | `0x10` (protection configuration) | Used to mark ports to fence. A failed read prints `discover_router: vector_read failed path = ...` and the register is treated as zero. |
+
+A failed read 2, 3 or 4 prints `discover_router: could not read 0x... error reg: <text>` and the routine fails; the table entry is allocated and partly filled before those reads, so whether it still counts in "Found N objects" is unknown. Link state comes from the status word of read 1. The word tested for bit 63 and bits 62:56 is scratch 0 read before the others: bit 63 (the booted flag) sets a flag, bits 62:56 feed the router's local identifier and its low 16 bits are the key that matches the router to an existing table entry.
+
+**Identity caching.** The first step reads scratch 0 and stops if its low 16 bits are nonzero. If they are zero it takes the router lock (read `0x518`), rereads `0x100`, writes `0x108` with its low 16 bits replaced by the module identifier, reads and writes `0x28` (global parameters 1) with bits 11:8 (age rate) set to 7 and the rest as read, reads the NIC from the router's identity EEPROM, writes scratch 0 as the NIC in the low bits over the old top 16 bits (without bit 63), and releases the lock by writing 0 to `0x118`. A failed NIC read prints `Warning: Unable to read router NIC ... using random number.`
+
+**Link state.** A port is up when status bit `35 + 2L` is set. The reset-failed bit `34 + 2L` is not tested by discovery or by the route-programming helper, so link code 3 (not used) counts as up like code 2, and codes 0 (went down) and 1 (reset failed) look the same to the PROM. These are the only two sites that test link bits: inferred, from a search of the listing for the shift idiom. Down ports print nothing during discovery and are marked as fence candidates; up ports are followed by reading the neighbour's status through the port. The discovery-table dump prints `UP` or `DN` and `FE` or `NF` per port, and `Not connected` when there is no neighbour. What a real router returns for a cabled, an uncabled and a failed port is unknown.
+
+### Error and status registers as the code needs them
+
+Offsets and fields are the public header's. The header gives no reset value and no width exception for any register here, so every reset below is unknown unless stated.
+
+| Offset | Register | Fields | What the PROM and kernel require |
+|---|---|---|---|
+| `0x0` (alias `0x600000`) | status and revision | 55:52 ingress port; two bits per link at `34+2L` with the up flag at `35+2L` (0 went down, 1 reset failed, 2 up, 3 not used); 35:32 local errors (32 tail error, 33 bad vector, 34 stuck bit, 35 single-bit error); 31:28 chip revision; 27:12 chip identifier; 11:1 manufacturer | The `rstat` command and the kernel probe both reject a destination whose bits 27:12 are not `0x3017` (compare at `0x1fc16914`). Both treat codes 2 and 3 as up; the kernel probe tells code 0 from code 1, the PROM does not. |
+| `P(L)+0x8` | link error status | 38 power not applied from source; 37 output port deadlocked; 36 warm reset received; 35 link reset received; 34 sender shut down at the retry limit; 33 receiver FIFO overflow; 32 packet for an illegal port; 31:28 deadlock timeout bits; 27:24 receiver tail timeout bits; 23:16 retry count; 15:8 check-bit error count; 7:0 sequence-number error count | Counts must not rise by themselves: the link diagnostic marks a link bad when a count rises by 6 or more across 64 scratch reads (compares at `0x1fc253ac`, `0x1fc254c4`, `0x1fc2559c`, `0x1fc255b8`). |
+| `P(L)+0x88` | error read-and-clear alias | same fields | `rstat` reads this alias, not `+0x8` (`0x1fc16a14`); kernel port initialisation reads it once per link and discards the value (`0xc000000000042f6c`). That a read clears is inferred from the command's help text ("Dmp/clr") and the header's "Read/clear errors"; whether every field clears or only the counts is unknown. |
+| `P(L)+0x20`, `+0x28` | histograms 0 and 1 | two 32-bit buckets per word, bucket n in word n>>1, high half for odd n | `rstat` reads then writes 0 to both (`0x1fc16a34`, `0x1fc16a54`, `0x1fc16b04`, `0x1fc16b20`); kernel port initialisation writes 0 (`0xc000000000042f4c`, `0xc000000000042f5c`). A write of 0 must leave both reading 0. |
+| `P(L)+0x30`, `+0x38` | histogram clear aliases | | Not accessed by any routine read. |
+| `P(L)+0x0` | port parameters | 20 histogram enable; 19:18 histogram select (0 age, 1 utilisation, 2 queue) | Kernel port initialisation clears bits 19:18, sets bits 20 and 18 (utilisation) and writes it back (`0xc000000000042f10` to `0xc000000000042f38`); the rest must read back what was written. |
+| `0x100` to `0x120` | scratch 0 to 4 | 64, 64, 64, 1, 1 bits; aliases `0x500` to `0x520` | The PROM uses scratch 3's alias `0x518` as a lock. |
+| `0x8`, `P(L)+0x10` | port reset, channel test | | Not accessed by any routine read. |
+
+Only the routines named here were checked for these registers; the whole PROM and kernel were not searched for other users.
+
+**Counter decode.** The PROM's decoder of a link error word matches the header: seven flags (bits 38 to 32), two four-bit timeout fields, retry count, check-bit count and sequence-number count. It prints a line for each non-zero field and runs only from the error dump after an exception or diagnostic failure, not from normal discovery, which reads and stores the eight words without comparing them.
+
+**Link-error diagnostic (not run at boot).** The routine at `0x1fc25088` is called from discovery at `0x1fc266f8`; it returns at once in mode 2, which is the mode on the observed model boot path (inferred). In other modes, per router link it reads the status (bits 55:52 are the ingress link) and that link's error word keeping the check-bit count, reads the neighbour's counters (a node neighbour's port-error register, or a router neighbour's error word for the facing link), reads scratch 0 sixty-four times through the link, rereads both counts and marks the link bad if either rose by 6 or more. It therefore needs idle counters that do not rise and a plain error-word read with no side effect. A failure passes fault code `0xce` to the fault reporter (`0x1fc253e4`, `0x1fc254fc`, `0x1fc25510`, `0x1fc2561c`), then discovery prints `*** SHOWED ERRORS:` (`0x1fc26704`) and `From port %d on /hw/router/module/%M` and `To port %d on /hw/router/module/%M`. Discovery stores each link's `+0x8` word 16 bytes apart in the router's table entry (`0x1fc26684` to `0x1fc266bc`). Two debug lines, "saving error info" and "running diags", print only when a flag word is set; where it comes from is unknown. The fault-text table has "Rtr saw too many link errors." and "Reset propagation error." (payload offsets `0x86ed8`, `0x86dd8`); which fault code selects which is unknown.
+
+### Per-link reset masks: power-up value
+
+`P(L)+0x18` (remote reset mask, bits 7:0 one per link) and the protection configuration `0x10` bits 7:0 (reset-OK per link) are described with the fences on the Router behaviour page. The header names "all eight bits" `RRM_RESETOK_ALL` with value `0xff` (line 634, through `ALL_PORTS` at line 47) and gives no reset value.
+
+- The PROM's `reset all` command, after the operator confirms "This will reset ALL partitions" (`0x1fc38c8c`), visits every entry of its discovery table. For a hub it writes 1 to `0x680010` (`0x1fc38d90` to `0x1fc38da8`); for a router it reads `0x10`, writes it back with bits 7:0 all set, then writes each of the eight masks with the whole word `0xff` (`0x1fc38db4` to `0x1fc38e30`), and only then prints "Resetting the system..." and runs the node reset. Software expectation; the hardware's acceptance of `0xff` is inferred.
+- The same command without `all` goes straight to "Resetting the system..." (`0x1fc38d6c`) and the node reset routine at `0x1fc642b8` (reset enable 1, then `0x6` to port reset): a partition reset touches no router register from the PROM.
+- The kernel's router initialisation (fence routine `0xc00000000004314c`, called at `0xc000000000043864`) reads `0x10`, builds its port mask from the status up flags (`0xc000000000043810` to `0xc000000000043830`), clears the bit of each absent link in `0x10`, and for each present link reads its `+0x18`, clears the bits of absent links and writes it back. It never sets a bit. So a present link's own bit must already be set when the kernel reads it: on a system the PROM did not partition, by the power-up value or by a writer not found here (the only writers found are the PROM's partition fence loop and `reset all`).
+- The Origin200/2000 IP27 PROM Technical Reference (`108-0170-001`, printed pp. 4-27 and 4-12) says that at power-up there are no partitions and a reset propagates through the whole CrayLink network, with reset barriers put in later. The Origin 2000 router is a different chip, so this supports the inference below only by family resemblance.
+- The fence mask `0xe1` printed by the stock PROM on a model of an Origin 3400 is explained equally by a power-up `0x10` of `0xff` with discovery marking the four uncabled ports, and by a power-up of 0 corrected by the boundary pass: it does not discriminate.
+
+Power-up value of `P(L)+0x18` and of `0x10` bits 7:0: unknown; inferred `0xff` for connected links. The state after the PROM's fence and clear passes does not depend on it. A model that resets them to zero contradicts the inference, which stays harmless only while the router model does not use these bits to decide whether a reset passes.
+
+### Link-counter output
+
+Three consumers print link counters; none prints at an ordinary boot.
+
+**The PROM's `rstat VEC` command (established).** Help text "Dmp/clr rtr stat: rstat VEC" is at payload offset `0x75bb8` (command name at `0x75bb0`, table entry at `0x13f798`); a published Origin 350 console capture lists the same line in its POD command listing, and the Origin200/2000 PROM Technical Reference (printed p. 4-20) describes the command for the Origin 2000. No capture of its output is held. The routine at `0x1fc16b64` prints "Not implemented on IP34 platform" when bits 15:12 of a board identification word equal 4, otherwise it calls the worker at `0x1fc168d4`; that the table entry reaches this routine is inferred (the table's index scheme was not decoded). The worker:
+
+1. Reads register 0 of the addressed device (`0x1fc168fc`); a negative result prints "Network vector read error: <text>" and stops.
+2. If bits 27:12 are not `0x3017`, prints "Destination must be a router." and stops.
+3. Prints "Router local status: 0x%lx" with status bits 35:32 alone (0 to `0xf`).
+4. Prints the heading `Port llp Oflw bdDir dedTO tailTO retry cb_err sn_err  Bkt3  Bkt2  Bkt1  Bkt0`.
+5. For each link 1 to 8, down links included, reads `+0x88`, `+0x20`, `+0x28` in that order (`0x1fc16a14`, `0x1fc16a34`, `0x1fc16a54`); any failed read prints the vector read error and stops. It prints one line (format at payload offset `0x893c0`), then writes 0 to `+0x20` and `+0x28` (`0x1fc16b04`, `0x1fc16b20`).
+
+The line shows the port number, `llp` (the two-bit link status code, one hex digit), `Oflw` (error bit 33), `bdDir` (bit 32, the illegal-port flag), `dedTO` (bits 31:28), `tailTO` (bits 27:24), `retry` (23:16, decimal), `cb_err` (15:8), `sn_err` (7:0), then the four histogram buckets in hex, bucket 3 first (the high half of histogram 1; bucket 0 is the low half of histogram 0). Error bits 38 to 34 are not printed. Reading `+0x88` makes the command report and clear the counts; a router returning zero there prints a table of zeros and no failure.
+
+**The PROM's router error dump (established apart from addresses).** The decoder at `0x1fc06ee0` prints numbered lines for each flag and non-zero field: "1: Port %d: Power not applied from source", "2: ... Output port deadlocked", "3: ... Received warm reset", "4: ... Received link reset", "5: ... Sender shutdown after reaching max-retry limit", "6: ... Receiver FIFO overflow", "7: ... Received packet for illegal port", "8: ... Deadlock timeout bits = 0x%x", "9: ... Receiver tail timeout bits = 0x%x", "10: ... Retry count = %d", "11: ... Checkbit error count = %d", "12: ... Sequence number error count = %d". The routine at `0x1fc0a64c` (called from `0x1fc1205c`) calls it at `0x1fc0a81c` after "ROUTER signalled following errors." (`0x1fc0a70c`), once per non-zero saved link word, preceded by "ROUTER Port %d: Error status register : 0x%lx". A saved word with its top bit set is reported as "ROUTER port %d: Vector read error : %s". The words come from a saved copy in memory, eight per router; which routine saves them was not traced.
+
+**The IRIX 6.5.30 kernel (software expectation).**
+- Router state print (`0xc000000000043e5c`, worker `0xc000000000043c64`): reached only from the fatal NUMAlink error path (`0xc000000000058f84`, `0xc000000000058fd0`). It prints "ROUTER ERROR STATE:", reads register 0, prints status bits 32 to 35 as "24: Local tail error", "25: Bad vector", "26: Stuck bit", "27: Single bit error", then per link in the port mask "Port %d LINK FAILED" (code 0), "Port %d LINK DIDN'T COME OUT OF RESET" (code 1) or "%d: Port %d Link working" (codes 2 and 3). It reads each present link's `+0x8` and prints the same twelve lines as the PROM, after masking the word to bits 33:0 (`0xc000000000043e28`), so flags 1 to 5 are never printed here.
+- Saved-error show (`0xc00000000005775c`, called from `0xc000000000054444`): prints "ROUTER signalled following errors.", then per link with a non-zero saved word "ROUTER Port %d: Error status register : 0x%lx" and the decoder on the unmasked word; a negative saved word prints "ROUTER port %d: Vector read error : %s".
+- Port initialisation (`0xc000000000042edc`, called for all eight links at `0xc000000000043834`, then the fence routine): per link, enable utilisation histograms, write 0 to both histograms, read `+0x88` once. It is the kernel's only clear of the counts. A user device routine reselects the histogram and captures statistics (`0xc000000000042220`, `0xc000000000042268`), reading the four buckets per link and deriving ratios against bucket 3 (inferred, divisions at `0xc000000000042ae0` to `0xc000000000042b10`); whether a user tool prints them was not checked.
+- Probe messages to the boot log: "Probe encountered bad link at vec 0x%x ; continuing...", "could not read router id at vec 0x%x", "Link %d at vec 0x%x rtr nic 0x%x went down during probing", a failed protection-configuration read, "Local router probe failed" and "Failed Router Link Summary" (`0xc000000000051598` to `0xc000000000051c88`). The per-port classifier (`0xc000000000051374`) reads `0x10` and the status word and calls a link up when its up flag is set, up and fenced when the link's reset-OK bit in `0x10` is also clear, "reset failed" when the up flag is clear and the reset-failed flag is set, and "failed after reset" otherwise. The kernel therefore tells link code 0 from code 1 and reads `0x10` as the fence state. The condition for printing the summary was not traced.
+
+What a real router returns in these words on a healthy, idle link: unknown; no hardware capture of any of this output is held.
+
+### Writes during router setup (software expectation)
+
+After discovery the PROM programs each router through a vector-write helper; a failure prints `Vector write error: ...` and aborts the distribution. None of the writes is read back or compared.
+
+| Order | Offset | Value |
+|---|---|---|
+| 1 | `0x518` read, then `0x100` | Router lock, then a read of scratch 0 |
+| 2 | `0x100` | Scratch 0 with bit 63 set and bits 62:56 set to the router's local identifier; other bits from the earlier read ANDed with a PROM global mask that was not resolved |
+| 3 | `0x118` | 0, releasing the lock |
+| 4 | `0x10` | Read, then write with bits 11:8 (meta identifier) and bit 12 (force-local) replaced |
+| 5 | `P(L)+0x200+8e`, `e` = 0 to 127, `L` = 1 to 8 | One word per entry and link, a 4-bit value 0 to 15 from the PROM's table |
+| 6 | `P(L)+0x100+8i`, `i` = 0 to 15, `L` = 1 to 8 | One word per meta entry and link, same 4-bit form |
+
+The table values are whole small integers 0 to 15, not the header's eight three-bit fields, and the PROM never reads them back. Whether bit 3 of a value can be set was not enumerated: unknown.
+
+### Messages when links are down (PROM 6.210; text established, triggers as noted)
+
+| Condition | Printed |
+|---|---|
+| A port reads up but the neighbour's status read fails | `discover_object: vector read 0x<route> LRI failed: <error>`; the PROM rereads, and if that fails prints `discover_object: vector re-read 0x<route> LRI failed: <error>` then `Discovery encountered bad link; continuing...` (`0x1fc26d40`, `0x1fc26d78`, `0x1fc2707c`). A successful reread prints nothing more. |
+| Local discovery entry skipped | `*** Skipping NUMAlink discovery` (a second skip path, trigger not traced) |
+| Node link up but router not answering | `LLP link was up but could not talk to router.` (`0x1fc588e0`; trigger not traced) |
+| Port reads down | nothing |
+| Local node's own link down | `*** Local network link down`; discovery is skipped, returning success. The test is the node-side link bit. |
+| Node link down at hub initialisation | `Local hub NUMAlink is down.` (`0x1fc588b8`; trigger is the node side) |
+| Cabling check finds paired ports whose up flags disagree | `*** Configuration Note at module <id>, port <n>:` then `missing cable or link down.` (`0x1fc24238`; the exact pairing rule is inferred) |
+| Route programming by the operator command on a down port | `Router path 0x... link N is down.` then `Vector op failed: ...` (`0x1fc279b8`, `0x1fc27984`) |
+| Rediscovery finds a changed network | `*** A link may have gone down. Rediscovering network.` (`0x1fc5f318`; trigger not traced) |
+
+Other code sites: "unknown chip ID" `0x1fc26fd0`, "Found %d objects" `0x1fc58870`, "Port %d connection" `0x1fc5e240`, "Not connected" `0x1fc28c40`. The skip lines "*** Local network link down" and "*** Skipping NUMAlink discovery" have no code site found.
+
+No real PROM console capture of a router with a down link is held. A 2021 forum post of a verbose trace from one Origin 300 prints `Local hub NUMAlink is down` and `Port 1 connection: Not connected` with no router; a 2012 post of two Origin 300 bricks through a router shows `Found 3 objects (2 hubs, 1 routers)`.
+
+### Unknowns and what would settle them
+
+| Unknown | What would settle it |
+|---|---|
+| Reset value, access width and write behavior of every register above | A register document for the fitted router revision, or a dump from a real router before partition setup |
+| Link code of an uncabled port and of a port that failed reset | A status read from a real router with an unplugged cable |
+| Counter reset value, whether the error word counts while idle, the alias's clear effect | `rstat` output from a real router, or the router specification |
+| Whether a `+0x88` read clears every field or only the counts; whether `+0x8` has a read side effect | `rstat` run twice on a real router with an injected error between |
+| Which fault code `0xce` selects in the fault-text table, and which routine saves the words the error dump prints | Tracing the fault reporter and the saver |
+| The kernel's condition for "Failed Router Link Summary"; whether a user tool prints the histogram ratios | Tracing the kernel's probe and the user-level statistics tool |
+| Whether the `rstat` table entry reaches the routine at `0x1fc16b64` | Decoding the table's index scheme |
+| Whether table values above 7 occur | Enumerating the PROM's table builder, or a real router table dump |
+| What the PROM prints for a down router link on real hardware | A PROM console capture with an unplugged cable |
+
+Mail archive searches for router port, link and `rstat` text, and searches for the fence and link-diagnostic lines, found no hardware transcript; the one real-hardware trace of a router command is the help line in the Origin 350 POD listing.
+
+### What the public header's field layout implies
+
+The header defines eight three-bit routing-table fields per entry, at bits 0-2, 4-6, up to 28-30 (a four-bit stride, `sn1/router.h` lines 45-47 and 640-641). An 8-bit slot keeps only fields 1 and 2 and loses six; a 32-bit slot keeps all eight fields but not bits 63:32. Reading a written word back proves only that the word was kept, not that it changes a route. Linux defines clockwise turn arithmetic, but neither it nor the router patent states how a table entry is selected for a destination, how a destination maps, whether the global table is consulted, or the fitted ASIC's port encoding: unknown. The PROM writes whole 4-bit values rather than three-bit fields (above), so the header's field split is not what the stock firmware writes.

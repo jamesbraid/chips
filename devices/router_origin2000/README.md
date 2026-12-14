@@ -7,7 +7,9 @@ The router is the six-port CrayLink switch that joins the Hubs of an Origin 2000
 Onyx2 module and, through cables, other modules. Its register offsets and widths are
 in [devices/router_origin2000/registers.md](registers.md), generated from
 [devices/router_origin2000/registers.toml](registers.toml). Field layouts and reset
-values are not in any public source, so they are not here either. The link layer is
+values are not in any public source; the layouts the IRIX software uses are in
+[register-map.md](register-map.md), which also has the routing-table encoding, the fences, the PROM's access
+sequence and the board record. The link layer is
 in [crosstalk-link.md](../crosstalk/README.md), which covers the 128-bit micropacket and its
 LLP rows for the router network.
 
@@ -87,7 +89,7 @@ This page holds board facts and the public message-layer facts. Register behavio
 
 | Section | Answer |
 |---|---|
-| register map | [registers.md](registers.md#registers) |
+| register map | [registers.md](registers.md#registers) and [register-map.md](register-map.md#register-map) |
 | reset values | [Router reset state](../router/behaviour.md#reset-state) |
 | bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
@@ -96,7 +98,7 @@ This page holds board facts and the public message-layer facts. Register behavio
 | error behaviour | [Router errors and counters](../router/behaviour.md#errors-and-counters) and the tail-timeout and deadlock timers in [Ports, routing and messages](#ports-routing-and-messages) |
 | timing and ordering | [Ports, routing and messages](#ports-routing-and-messages) (ages, virtual channels, credits) and [Histogram selectors](#histogram-selectors) |
 | revision differences | [Boards](#boards) (the 002 and 003 board records) and [What is unknown](#what-is-unknown) for the production revision value |
-| software expectations | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| software expectations | [Programming sequence as the PROM performs it](register-map.md#programming-sequence-as-the-prom-performs-it) and [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [Histogram selectors](#histogram-selectors) and [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
 | errata and driver workarounds | [Router parameters](../router/behaviour.md#parameters) (the PROM's power-fail workaround) |
