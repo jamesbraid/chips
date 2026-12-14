@@ -373,8 +373,8 @@ known, the behaviour was not read. Would be settled by the unit's specification 
 
 ## One-wire records seen on real machines, and what is unsettled
 
-**Completion-bit reset (conflict, unsettled).** Three positions exist and none is a measurement: the IRIX table says the
-completion bit resets set (the register file's `0x18b100002`, graded inferred here); the public header's reset-defaults
+**Completion-bit reset (conflict, unsettled).** Three positions exist and none is a measurement: the IRIX 6.5.7 source's Hub
+register description table says the completion bit resets set (its done field reads 1 and each phase field `0x31`, giving `0x18b100002`; software expectation for the register, inferred for silicon); the public header's reset-defaults
 constant sets only both phase fields to `0x31` and leaves completion clear, with no mainline consumer; the Bridge specification's
 equivalent bit resets clear. The Bridge one-wire master's low 20 bits match this register field for field (received level 0,
 completion 1, sample offset 9:2, pulse 19:10), and the Hub register is that design plus the two phase fields (inferred); the vendor

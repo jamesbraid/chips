@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a -->
+<!-- input sha256 181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b -->
 
 # Hub memory and directory register layouts and constants outside the census
 
@@ -231,7 +231,7 @@ Layout of the one-wire (Microlan) control register. The reset value is the IRIX 
 | 26:20 | `phi0` | inferred |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Seven-bit field named MLAN_PHI0. The header's mask for it is 0x7f shifted by 27, the same place as PHI1, which contradicts its shift constant of 20. The position 26:20 is taken from the shift constant and is inferred. What the field shapes is not stated by the header or by any held source, so its timing meaning is unknown. |
 | 19:10 | `pulse` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Ten-bit pulse field at 19:10 (mask 0x3ff shifted 10). The header gives no time unit, so the real pulse width is unknown. |
 | 9:2 | `sample` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Eight-bit sample field at 9:2 (mask 0xff shifted 2). The header gives no time unit or reference point, so the real sample offset is unknown. |
-| 1 | `done` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Done bit, bit 1, named MLAN_DONE in the header. The header's reset constant sets only the two phase fields, but the IRIX register reset table gives the whole register's reset as 0x18b100002, so done is set at reset. |
+| 1 | `done` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Done bit, bit 1, named MLAN_DONE in the header. The header's reset constant sets only the two phase fields, but the IRIX register reset table gives the whole register's reset as 0x18b100002, so done is set at reset by that table. Whether silicon resets it set is unsettled (software expectation; see the completion-bit conflict on the Hub memory and directory page). |
 | 0 | `rd_data` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Read-data bit, bit 0, named MLAN_RD_DATA in the header. |
 
 ### Register `md_perf_sel`

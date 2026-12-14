@@ -1,7 +1,7 @@
 // @generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a
+// input sha256 181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b
 // Hub memory and directory register layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

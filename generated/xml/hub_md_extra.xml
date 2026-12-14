@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a -->
+<!-- input sha256 181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b -->
 <genxml unit="hub_md_extra" prefix="HUB" title="Hub memory and directory register layouts and constants outside the census" from="public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants)">
   <enum name="md_bank_size">
     <value name="size_empty" value="0" grade="established"/>
