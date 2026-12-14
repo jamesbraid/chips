@@ -270,7 +270,7 @@ with a separate reader, and disassembled `kernel.o`, the LG1 and GR2 DMA objects
 | Section | Answer |
 |---|---|
 | register map | [Register map](README.md#register-map) and [registers.md](registers.md#registers). |
-| reset values | Unknown: every reset value; no register is read before it is written on the PROM power-on path ([reset-values.md](reset-values.md#still-unknown-and-what-would-settle-it)); would be settled by the PIC1 chip documentation or a dump of the registers after reset on a real board. |
+| reset values | Unknown: every reset value; no register is read before it is written ([reset-values.md](reset-values.md#still-unknown-and-what-would-settle-it)). Library checked 2026-12-13 (text search plus a listing of `library/cache`): the only PIC1 holdings are the HP-1 schematic (pins, no register defaults) and a MAME board file that includes a `pic1.h` the Library does not hold, so no PIC1 data sheet exists there (NetBSD `picreg.h` is read from the repository's references, as a software expectation); would be settled by the chip's data sheet or a dump of the registers straight after reset on a real board. |
 | bring-up sequence | [Bring-up as the PROM does it](README.md#bring-up-as-the-prom-does-it-binary) and [the power-on path](reset-values.md#the-proms-power-on-path). |
 | interrupts | [Parity and errors](README.md#parity-and-errors) (the bus-error interrupt) and [what an access to nothing returns](README.md#what-an-access-to-nothing-returns). |
 | DMA and descriptor formats | [Graphics DMA](README.md#graphics-dma) (the DMA the chip runs for the graphics board) and [memory banks and sizing](README.md#memory-banks-and-sizing). |

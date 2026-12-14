@@ -73,7 +73,7 @@ away. Rev C addresses unless named; Rev D repeats the order at shifted addresses
 | `vme_rmw` | none in the PROM; the kernel's byte read-modify-write helpers read it | a read with a side effect, after the PROM | not applicable |
 | `gdma_bufadr` to `gdma_nextdesc` | none anywhere | never accessed | unknown |
 
-**Result.** No register has an software expectation reset value, and none has an inferred one: the PROM never depends on a value before its first write. The registers the PROM writes (or clears) before any
+**Result.** No register has a reset value that software shows, and none has an inferred one: the PROM never depends on a value before its first write. The registers the PROM writes (or clears) before any
 value-using read are `cpuctrl`, `memcfg0`, `memcfg1`, `parity_error` and the two address registers, `dabr`, `gio_burst` and `gio_delay`: a guest running the PROM never sees their reset values. The ones it can see are the
 read-only `mode` and `sysid` (board constants) and the group never written by held PROM or kernel code (`gio_slot0`, `gio_slot1`, `refresh_timer`, `tw_*`), which the PROM and kernel never read either. A model may start every
 register at zero; that is an **approximation**, and no held software distinguishes it from any other start value except in three places, each a **software expectation**:

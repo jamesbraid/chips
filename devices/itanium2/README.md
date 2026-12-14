@@ -49,7 +49,7 @@ From held Intel documents; all **established** as published architecture or proc
 | reset values | [State handed to firmware after reset](#architecture-facts-for-the-rest-of-the-checklist) (architectural); the model-specific CPUID 4 value is Unknown, see [unknown, and what would settle it](#unknown-and-what-would-settle-it) |
 | bring-up sequence | [Processor reset and PAL_A](../../platforms/sn2/boot-path.md#1-processor-reset-and-pal_a) and [state handed to firmware after reset](#architecture-facts-for-the-rest-of-the-checklist) |
 | interrupts | [Architecture facts: interrupts](#architecture-facts-for-the-rest-of-the-checklist) |
-| DMA and descriptor formats | Not applicable: the processor has no DMA engine; descriptors belong to the node controller and I/O bridges, see [SHub](../shub/README.md#behaviour-checklist) |
+| DMA and descriptor formats | Not applicable: the processor has no DMA engine and defines no descriptor format. The word DMA does not occur in the held Itanium 2 processor reference manual (251110-003) or hardware developer's manual (251109-001), searched 2026-12-13; DMA descriptors belong to the node controller and I/O bridges, see [SHub](../shub/README.md#behaviour-checklist). |
 | byte order | [Architecture facts: byte order](#architecture-facts-for-the-rest-of-the-checklist) |
 | error behaviour | [Translation register insert and purge](#translation-register-insert-and-purge-settled-from-the-architecture-text) (machine check abort on an overlapping insert) |
 | timing and ordering | [Architecture facts: memory ordering](#architecture-facts-for-the-rest-of-the-checklist) |
