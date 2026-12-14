@@ -2661,7 +2661,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":7276,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":7278,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":7280,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":7288,"section":"Receive and transmit","state":"To do"}
+{"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":7288,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":7291,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":7292,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":7296,"section":"Graphics DMA engine","state":"To do"}
@@ -6626,7 +6626,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":23954,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23971,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":23997,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":24019,"section":"Receive and transmit","state":"To do"}
+{"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":24019,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":24022,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":24023,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":24027,"section":"Graphics DMA engine","state":"To do"}
@@ -9848,7 +9848,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":37739,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":37747,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":37753,"section":"Behaviour summary","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":37810,"section":"Receive and transmit","state":"To do"}
+{"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":37810,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":37813,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":37814,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":37818,"section":"Graphics DMA engine","state":"To do"}
@@ -13110,7 +13110,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":54226,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54242,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":54268,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":54290,"section":"Receive and transmit","state":"To do"}
+{"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":54290,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":54293,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":54294,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":54298,"section":"Graphics DMA engine","state":"To do"}
@@ -16711,7 +16711,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":70740,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70757,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":70783,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":70807,"section":"Receive and transmit","state":"To do"}
+{"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":70807,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":70810,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":70811,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":70816,"section":"Graphics DMA engine","state":"To do"}
@@ -20416,7 +20416,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":88781,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88797,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":88823,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":88845,"section":"Receive and transmit","state":"To do"}
+{"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":88845,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":88848,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":88849,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":88853,"section":"Graphics DMA engine","state":"To do"}
