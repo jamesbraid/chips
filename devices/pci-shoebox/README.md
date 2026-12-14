@@ -1,7 +1,9 @@
 # PCI shoebox: the Origin 2000 PCI carrier assembly
 
 The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. It takes one XIO slot and gives three PCI slots,
-built around one Bridge. The PROM types it as board type `0x26`, the PCI shoebox type, through the `030-1062-`
+built around one Bridge. Names askers use: PCI shoebox, PCI carrier assembly, PCI cardcage, Origin 2000 PCI XIO board,
+`PCI_XIO` (the PROM's board name), `PCI-XIO` (the `hinv -mv` board name), `pci_xio` (the IRIX hardware-graph node), part
+`030-1062`. The PROM types it as board type `0x26`, the PCI shoebox type, through the `030-1062-`
 prefix ([the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)). The Bridge
 contract is on [the Bridge page](../bridge/README.md), and the PROM's `pciiox` routine that registers the
 prefix is in the same page's kernel-routine section.
@@ -11,8 +13,7 @@ Its page is [the Octane PCI module page](../octane-pci-module/README.md).
 
 Status: draft, imported from published sources, not independently reviewed. It adds no register contract.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual, a real listing or a routine read in full
-states it; **inferred** means a reasoned reading; **unknown** means no held source settles it.
+Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual, a real listing or a measurement states it; a routine read in full is a **software expectation**; **inferred** means a reasoned reading; **unknown** means no held source settles it.
 
 ## Composition and identity
 
@@ -20,7 +21,7 @@ states it; **inferred** means a reasoned reading; **unknown** means no held sour
 |---|---|---|
 | The carrier assembly houses up to three third-party PCI boards, two full-size and one half-size, with up to 75 watts of power | established | SGI 007-3456-003, *Origin2000 Rackmount Owner's Guide*, "PCI Carrier Assembly" and Figure 2-11 (printed page 34), re-read. The page calls it the "PCI carrier assembly", not the shoebox. |
 | The carrier takes one XIO slot and is built around one Bridge | inferred | the same page does not say either. The Bridge follows from the PROM's `pciiox` routine and the real `hinv` listings cited elsewhere in this repository; the single XIO slot follows from the board being an XIO board. |
-| The PROM types the board as `0x26` through the `030-1062-` prefix | established | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board); the IP27 `pciiox_init` routine registers the same prefix ([the Bridge page](../bridge/README.md)) |
+| The PROM types the board as `0x26` through the `030-1062-` prefix | software expectation | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board); the IP27 `pciiox_init` routine registers the same prefix ([the Bridge page](../bridge/README.md)) |
 | Part `030-1062-002` is the Origin 2000 PCI cardcage, named `PCI_XIO` | inferred | third-party part list only. The community PCA table transcribes it (see [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)). The import source calls this "SGI's part-number table", but no SGI primary part list was held here. |
 | SGI's manual calls the Origin 2000 board at `io2/pci_xio` the "PCI shoebox" | established | SGI 007-0911-180, *IRIX Device Driver Programmer's Guide*, printed page 83, Example 4-1: the comment reads "Path assumes O2000/Onyx2 PCI shoebox installed in first CPU module" above `/hw/module/1/slot/io2/pci_xio/pci/2/base/0`. Re-read: the page and the comment match, and the example's own text puts the device in PCI slot 1 of an Origin200, so the path is not an Origin 2000 capture. |
 | The IP27 kernel's board list names PCI shoebox for `IP27_BRD_PCI1` and PCI shoehorn for `IP27_BRD_PCI3` | software expectation | OpenBSD `sys/arch/sgi/include/mnode.h` comments. The shoehorn is a separate product; see [the interconnect naming page](../../references/interconnect-naming.md) for the names. |
@@ -34,7 +35,30 @@ The Octane module and this carrier share a shape (three slots, one Bridge) and n
 |---|---|---|
 | Part `030-0952-005` is the Octane PCI card cage, named `XTALKPCI`, on Crossbow port 13 | inferred for the part; observed for the port and name | part number from the third-party list only. The port and `XTALKPCI` name are from the public Nekonomicon and IRIXnet listings the import source cites (threads 12262, 16726610 and 3227). Those listings were not re-read in this import. |
 | The two assemblies carry different hinv names | observed | the same listings: `XTALKPCI` for the Octane module, `PCI_XIO` for the Origin 2000 carrier. Cited from the import source; not re-read here. |
-| Components transfer between machines, topology does not | established | the project's component rule, stated in the import source's terminology. Nothing here transfers the carrier's Bridge revision or device wiring to the Octane module. |
+| Components transfer between machines, topology does not | project rule, not a hardware fact | the project's component rule, stated in the import source's terminology. Nothing here transfers the carrier's Bridge revision or device wiring to the Octane module. |
+
+## What real captures show
+
+All rows are **observed** on the machines captured; a generalisation to other carriers is inferred.
+
+| Surface | What it prints | Source |
+|---|---|---|
+| IRIX `hinv -mv` | `Location: /hw/module/1/slot/io2/pci_xio`, then `PCI-XIO Board: barcode EMR505 part 030-1062-002 rev C` | IRIXnet forum post 32252 (an Onyx2 on IRIX 6.5.30, PROM 6.156) |
+| IRIX `hinv` | `Origin PCI XIO board, module 1 slot 2: Revision 3`; each card as `PCI Adapter ID (vendor V, device D) PCI slot N` | the same post |
+| PROM `hinv -v` | `PCI_XIO IO Board, Module 1, Slot io2`, then `ASIC BRIDGE Rev 3, (widget 12)`, then one `adapter ID (Vendor V Device D class C subclass S)` line per populated device, here `(pci id 0)` for a Broadcom part and `(pci id 1)` for an Emulex part; no line for an empty position | Nekonomicon thread 16727716 |
+
+So one real carrier reports a Bridge at revision 3 behind widget 12 (the widget number follows from the XIO slot, not from the carrier), has cards
+at PCI ids 0 and 1, and reports part `030-1062-002` revision C. A third card position is not shown by either capture.
+
+## Bring-up and identity
+
+- The IP27 PROM types the board through the part-number prefix `030-1062-`: `pciiox_init` registers the callback `pciiox_vmc` for it, and the callback stores whole words
+  `0x00999888` and `0x888` at Bridge widget offsets `+644` and `+652` (inferred to be read-response-buffer settings, the same words as the BaseIO callback writes). **Software expectation**, read from the 6.5.30
+  IP27 `pciiox.o`; what the hardware does with the words is not shown. The routine is on [the Bridge page](../bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds).
+- Slot number: the board's slot name (`io2`) and the Bridge's widget number (12) come from where the carrier is plugged in; the Bridge answers at its widget like any XIO widget
+  ([the Bridge page](../bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer)).
+- Interrupts: IRIX's Bridge interrupt-bit routine maps pin A or C of device N to Bridge input N and pin B or D to input `N ^ 4`, a **software expectation** ([Octane PCI module page](../octane-pci-module/README.md#interrupt-wiring)
+  records the same routine). The carrier's own traces are not held, so the wiring is **inferred**; a card that uses INTB (an add-in IOC3's SuperIO) is where a wrong rule would show.
 
 ## Not yet settled
 
@@ -43,3 +67,24 @@ The Octane module and this carrier share a shape (three slots, one Bridge) and n
   configuration read or `hinv -v` capture from a real carrier that names the device of each slot.
 - **Real `hinv` listing of the carrier.** The `PCI_XIO` lines above come from the listings the import source cites,
   not from a capture held here. A real carrier `hinv -v` with each card's `pci id` would settle the slot map.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Not applicable: the carrier has no register of its own; its Bridge's map is [the Bridge register page](../bridge/registers.md). The one-wire identity record is the only board-specific datum ([Bring-up and identity](#bring-up-and-identity)) |
+| reset values | Unknown: the carrier's Bridge reset state is the Bridge's, but a carrier-specific value after the PROM callback is not captured; would be settled by a PROM capture of the carrier's Bridge before the callback runs, plus the [Bridge reset expectations](../bridge/README.md#reset-expectations) |
+| bring-up sequence | [Bring-up and identity](#bring-up-and-identity) |
+| interrupts | [Bring-up and identity](#bring-up-and-identity) (pin rule) and [Not yet settled](#not-yet-settled) (wiring) |
+| DMA and descriptor formats | Cards DMA through the Bridge and the carrier adds no descriptor of its own: [the Bridge DMA translation section](../bridge/README.md#how-irix-6523-picks-a-dma-translation) |
+| byte order | The Bridge's swap rules apply unchanged: [the Bridge byte-order page](../bridge/byte-order.md) |
+| error behaviour | The PROM's `hinv -v` lists no adapter for an empty device position ([What real captures show](#what-real-captures-show)); the Bridge's PCI bus time-out and abort bits are in [the Bridge register inventory](../bridge/README.md#bridge-block-offsets-0x80-to-0x298) |
+| timing and ordering | Unknown: no carrier-specific timing is documented beyond the PROM's read-response-buffer words; would be settled by a Bridge widget-offset 644 and 652 read-back on a real carrier |
+| revision differences | [What real captures show](#what-real-captures-show) (part `030-1062-002` rev C, Bridge rev 3); other carrier revisions unknown |
+| software expectations | [Bring-up and identity](#bring-up-and-identity) and [Composition and identity](#composition-and-identity) |
+| pixel formats and arithmetic | Not applicable: a passive PCI carrier has no pixel data |
+| algorithms | Not applicable: a passive PCI carrier computes nothing |
+| errata and driver workarounds | Unknown: none documented for the carrier; would be settled by a read of the IRIX Bridge driver's hint tables for the `030-1062` part and the owner's guide errata |
+| board wiring | [Not yet settled](#not-yet-settled): the slot-to-device and interrupt-pin wiring is unknown, and the PCI id positions seen are in [What real captures show](#what-real-captures-show) |
+
+Checklist: complete
