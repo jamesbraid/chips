@@ -74,6 +74,9 @@ register stays unknown and the header's default constants are graded inferred.
   header's structures list fields, so they are inferred.
 - **DIMM initialisation.** Both registers have a four-bit select at 35:32 and a twelve-bit mode field
   at 11:0.
+- **DIMM initialisation sweep.** The IP27 PROM writes each of the two registers sixteen times, with the select running 0
+  to 15 and the mode field a constant `0x029` (software expectation, PROM disassembly, as the datasheet recorded it). The
+  fields are write-only.
 
 ## One-wire control (`MD_MLAN_CTL`, microlan, NIC)
 
