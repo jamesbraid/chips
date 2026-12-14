@@ -2,7 +2,7 @@
 
 The analogue video input of the Visual Workstation is an I2C-controlled video decoder. SGI's `sgijack.sys` ("Jack Video
 Interface") programs it; the video DMA engine is described in [software/visws/video-io.md](../../software/visws/video-io.md).
-No datasheet is held, so this page records only what the shipped drivers and the public Linux driver support.
+The Philips SAA7111 preliminary specification (30 October 1996) is held in the Library but not the SAA7111A data sheet, so register-field meanings below come from the shipped driver and Linux unless a page of that specification is cited.
 
 Also called: the VIP, "Video Decoder", `chip_7111A` (SGI's driver names), the Visual Workstation's analogue video input decoder, the Philips SAA7111A. These chips are on the Visual Workstation 320 and 540, not the O2; no held evidence puts either on an O2.
 
@@ -10,9 +10,9 @@ Also called: the VIP, "Video Decoder", `chip_7111A` (SGI's driver names), the Vi
 
 | Fact | Label | Basis |
 |---|---|---|
-| The decoder sits on the I2C master at physical `0xff005000` at 8-bit write address `0x48` | established | `sgijack.sys` 5.2.2 chip table, entry "Video Decoder"; same table gives register range `0x00` to `0x1f` |
-| The driver names the chip record `chip_7111A` (nickname `VIP`), per [analog-video-option.md](../../software/visws/analog-video-option.md) | established as a name |
-| The part is a Philips SAA7111 family decoder | established that SGI's library names it: `sgival.dll` 5.2.2 has a function `SAA7111IsGenlockSource` (address `0x6006abea`) | `sgival.dll` symbol file |
+| The decoder sits on the I2C master at physical `0xff005000` at 8-bit write address `0x48` | software expectation | `sgijack.sys` 5.2.2 chip table, entry "Video Decoder"; same table gives register range `0x00` to `0x1f` |
+| The driver names the chip record `chip_7111A` (nickname `VIP`), per [analog-video-option.md](../../software/visws/analog-video-option.md) | software expectation (a name in the driver) |
+| The part is a Philips SAA7111 family decoder | software expectation: SGI's library names it: `sgival.dll` 5.2.2 has a function `SAA7111IsGenlockSource` (address `0x6006abea`) | `sgival.dll` symbol file |
 | The part is the **SAA7111A** rather than the SAA7111 | inferred | The driver marks registers `0x01`, `0x0f`, `0x14`, `0x18`, `0x19`, `0x1d` and `0x1e` reserved and uses `0x13`, `0x15` to `0x17` and `0x1a` to `0x1c`. Linux `drivers/media/i2c/saa7115.c` (`saa711x_has_reg`) lists exactly that set as absent on the SAA7111A; on the plain SAA7111 it lists `0x13` to `0x19` as absent |
 
 ## Registers SGI's driver exposes
@@ -38,7 +38,7 @@ marks a read-only byte; `0x2ff` a full read-write byte; `0x100` reserved. Names 
 | `0x0e` | chroma control | | `0xff` | | | | |
 | `0x10` | format/delay control | FDC | `0xff` | | | | |
 
-Established from the table in `sgijack.sys` (the `.data` section from `0x13188`, the Video Decoder record at `0x13388`).
+Software expectation, read from the table in `sgijack.sys` (the `.data` section from `0x13188`, the Video Decoder record at `0x13388`).
 What each bit does is the part's datasheet, not held; Linux `saa711x_regs.h` and the SAA7111 init table in `saa7115.c` name the
 fields.
 
@@ -52,36 +52,39 @@ digital output feeds the input video channel; how it is wired to channel 1 or 2 
 
 ## Behaviour summary
 
-Source key: [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver page](../../software/visws/analog-video-option.md); no Philips data sheet is held (a search of the Library for the part found only Linux driver sources), so nothing here is rated established for the chip itself, only for what the driver does.
+Source key: [spec] is the Philips SAA7111 Video Input Processor preliminary specification of 30 October 1996 (printed pages, held in the Library). It describes the SAA7111, not the SAA7111A; it marks subaddresses `0x13` to `0x19` reserved while SGI's driver uses `0x13` and `0x15` to `0x17`, which fits the A part adding registers (inferred; no A data sheet is held, searched). [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver page](../../software/visws/analog-video-option.md). Ratings: [spec] facts are established for the SAA7111 and inferred for the SAA7111A; [driver] facts are software expectation.
 
-- **Reset values.** Unknown: every register's power-on value; would be settled by the Philips SAA7111A data sheet or a first-read capture before any write. The driver's default bytes are presets, not read-backs ([driver] registry and preset columns). The model resets every register to 0 (approximation).
-- **Bring-up.** At start-up the driver resets the I2C master twice, then writes every register of its table through the master, taking each value from a registry entry or the register table's default ([presence and load](../../software/visws/analog-video-option.md#presence-and-load), software expectation). A failed write fails the driver's load. The initialisation list Linux uses is separate, in `saa7115.c`.
-- **Interrupts and DMA.** The driver connects no interrupt and uses no DMA for this chip ([driver], software expectation); whether the part has an interrupt output is unknown, and it would be settled by the data sheet's pin list. The decoder's digital output goes to the input video channel, which does the DMA ([video-io.md](../../software/visws/video-io.md#dma-model)).
-- **Ordering.** Every access is a byte transfer on the I2C master with the sequence in [the master section](../../software/visws/analog-video-option.md#the-i2c-master-at-0xff005000): address write, register number, value, retried twice on timeout. Chip-level settling times are unknown (data sheet).
-- **Errors.** The decoder returns no error status; the version register and the status register `0x1f` are never checked by the driver. What the status bits mean is unknown; would be settled by the data sheet. Bus errors and missing acknowledge belong to the master.
-- **Revisions.** SAA7111A rather than SAA7111 is inferred from the reserved-register set ([identification](#identification)). No other revision is described.
-- **Software expectations.** The driver's register table and write masks are above; Linux `saa7115.c` supports the same family.
-- **Pixel format and algorithms.** The output is a digital video stream into the input channel: [the front end](../../software/visws/video-io.md#the-analogue-front-end-sgijacksys). Unknown: the output format and levels the registers select and the colour decoding the chip performs; would be settled by the data sheet. The model decodes nothing.
-- **Errata.** Unknown: no erratum source held; would be settled by a Philips errata sheet for the SAA7111A.
-- **Board wiring.** The I2C write address is `0x48` on the master at `0xff005000` and its register range is `0x00` to `0x1f` (established, [driver] chip table); which jack feeds which analogue input and which video channel receives the output are unknown, held in `sgival.dll` and not decoded ([what the board is](../../software/visws/analog-video-option.md#what-the-board-is)).
+- **Reset values.** The power-on reset puts all outputs in 3-state and the specification gives no power-on register contents; it lists recommended start-up values instead, for example `0xc0` in register 2, `0x23` in 3, `0xeb` and `0xe0` in 6 and 7, `0x88` in 8, `0x80` brightness, `0x47` contrast, `0x40` saturation, `0x1c` in `0x11` (established, [spec] pages 13 and 56). Whether those are also the reset contents is unknown; settled by a first-read capture before any write on real hardware. The model resets every register to 0 (approximation).
+- **Bring-up.** After reset the host writes the start-up table of [spec] page 56 over I2C; subaddress 0 must be initialised with 0 before it is read; HREF, VREF, HS and VS stay in 3-state until activated through the I2C registers (established, [spec] pages 13, 36 and 56). The driver resets the I2C master twice and then writes every register of its table, from a registry entry or the table's default, and a failed write fails its load ([presence and load](../../software/visws/analog-video-option.md#presence-and-load); software expectation).
+- **Interrupts.** The specification's block diagram and application diagram show no interrupt output; status is polled over I2C, including the text slicer's ready bits (established, [spec] pages 13 to 16 and 34). The driver connects no interrupt either (software expectation).
+- **DMA.** None: the chip is not a bus master. Its 16-bit video output bus feeds the input video channel, which does the DMA ([video-io.md](../../software/visws/video-io.md#dma-model)).
+- **Byte order.** Registers are single bytes; a multi-byte I2C transfer auto-increments the subaddress (established, [spec] page 36). The `VPO` output formats are YUV 4:2:2 16-bit, YUV 4:1:1 12-bit, CCIR-656 8-bit and RGB 565 or 888 per `OFTS1:0` of register `0x10` (established, [spec] page 46); which one SGI selects is a per-standard preset in the driver (software expectation).
+- **Errors and status.** Register `0x1f` returns `CODE` (colour signal detected, bit 0), `SLTCA`, `WIPA`, `GLIMB` and `GLIMT` (gain limits), `FIDT` (60 Hz when high), `HLCK` (high means horizontal lock lost) and `STTC` (VTR time constant) (established, [spec] page 49). Register `0x1a` carries the text slicer's field-ready and valid bits and `0x1b`, `0x1c` its two decoded bytes with parity bits (established, [spec] page 49). The driver never checks any status register (software expectation).
+- **Timing and ordering.** I2C write addresses are `0x48` or `0x4a` by the `IICSA` pin, with reads at `0x49` and `0x4b` (established, [spec] page 36); the clock is a 24.576 MHz third-overtone crystal (established, [spec] pages 22 and 33); the processing delay from ADC to output is 139 line-locked clock periods with `YDEL` at 0 (established, [spec] page 22). The SGI address `0x48` matches `IICSA` low.
+- **Revisions.** Subaddress 0 reads 0 in bits 7:4 as the chip version number, with bits 3:0 reserved for the chip name (established, [spec] page 38). SAA7111A rather than SAA7111 is inferred (see above). No other revision is described.
+- **Software expectations.** The driver's register table and write masks are in [registers SGI's driver exposes](#registers-sgis-driver-exposes); Linux `saa7115.c` supports the family.
+- **Pixel formats and arithmetic.** Luminance output is `Int(CONT / 71 x (Y - 128)) + BRIG` and chroma output `Int(SATN / 64 x (C - 128)) + 128`, both limited to 1 through 254 for CCIR-601 and 656 compliance; the default `CONT` is `0x47` and `SATN` `0x40` so the defaults are identity (established, [spec] page 33 and 56).
+- **Algorithms.** Analog gain control (`AGC` with white-peak limiting), clamping, chroma demodulation with four bandwidths, the luminance filters and the line-21 text slicer are described functionally in [spec] sections 8.1 to 8.11 (pages 11 to 13) and the filter curves in section 17 (pages 50 to 55); the register meaning of every control bit is in section 16.2 (pages 38 to 49). Exact filter coefficients and the AGC loop constants are not published: unknown; settled by measurement on hardware.
+- **Errata.** Unknown: no erratum sheet is held (a Library search for the part found this specification and Linux sources) and the driver names no workaround; settled by a Philips errata sheet for the SAA7111A.
+- **Board wiring.** The decoder is at I2C write address `0x48` on the master at `0xff005000`, registers `0x00` to `0x1f` (software expectation, [driver] chip table; the specification's register range agrees). Which jack feeds which analog input (`AI11` to `AI22`) and which video channel receives the output are unknown, held in `sgival.dll` and not decoded ([what the board is](../../software/visws/analog-video-option.md#what-the-board-is)).
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Registers SGI's driver exposes](#registers-sgis-driver-exposes) |
-| reset values | Unknown: the power-on value of each register; would be settled by the Philips SAA7111A data sheet or a read before the first write on real hardware |
-| bring-up sequence | [Presence and load](../../software/visws/analog-video-option.md#presence-and-load) and [behaviour summary](#behaviour-summary) |
-| interrupts | [Behaviour summary](#behaviour-summary) |
-| DMA and descriptor formats | [Behaviour summary](#behaviour-summary) |
-| byte order | [The I2C master](../../software/visws/analog-video-option.md#the-i2c-master-at-0xff005000): every register is one byte, sent as a serial byte transfer, so no multi-byte ordering arises |
-| error behaviour | [Behaviour summary](#behaviour-summary) |
-| timing and ordering | [The I2C master](../../software/visws/analog-video-option.md#the-i2c-master-at-0xff005000) and [behaviour summary](#behaviour-summary) |
-| revision differences | [Identification](#identification) |
+| reset values | Unknown: the power-on register contents (the specification gives start-up values, not reset contents); settled by a first-read capture before any write on real hardware; see the [behaviour summary](#behaviour-summary) |
+| bring-up sequence | [Behaviour summary](#behaviour-summary) and [presence and load](../../software/visws/analog-video-option.md#presence-and-load) |
+| interrupts | [Behaviour summary](#behaviour-summary): no interrupt output |
+| DMA and descriptor formats | [Behaviour summary](#behaviour-summary): the chip is not a bus master |
+| byte order | [Behaviour summary](#behaviour-summary) |
+| error behaviour | [Behaviour summary](#behaviour-summary) (status byte) |
+| timing and ordering | [Behaviour summary](#behaviour-summary) and [the I2C master](../../software/visws/analog-video-option.md#the-i2c-master-at-0xff005000) |
+| revision differences | [Identification](#identification) and [behaviour summary](#behaviour-summary) |
 | software expectations | [Registers SGI's driver exposes](#registers-sgis-driver-exposes) and [what a model needs](#what-a-model-needs) |
 | pixel formats and arithmetic | [Behaviour summary](#behaviour-summary) |
-| algorithms | Unknown: the colour-decoding and gain-control algorithms inside the chip; would be settled by the Philips SAA7111A data sheet |
-| errata and driver workarounds | Unknown: no erratum sheet held and the driver names no workaround; would be settled by a Philips errata sheet for the SAA7111A |
+| algorithms | Unknown: filter coefficients and AGC loop constants (the functional description is in the [behaviour summary](#behaviour-summary)); settled by measurement on hardware |
+| errata and driver workarounds | Unknown: no erratum sheet held and the driver names no workaround; settled by a Philips errata sheet for the SAA7111A |
 | board wiring | [Behaviour summary](#behaviour-summary) and [what the board is](../../software/visws/analog-video-option.md#what-the-board-is) |
 
 Checklist: complete
