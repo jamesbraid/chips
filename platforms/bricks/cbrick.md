@@ -122,7 +122,7 @@ Established as published product description (`007-4311-002` pp. 3, 22-23, 47; `
   four banks in the motherboard summary but banks 0 to 7 in pairs in `007-4240-001` pp. 112-113, eight banks in `108-0240-002`
   and in `108-0266-001` pp. 29 and 110, but four banks of a pair's size on p. 143); secondary cache (4 or 8 MiB per processor in
   `007-4240-001` p. 112, 4 or 8 MiB on the PIMM in `108-0240-002` p. 2-4, 8 MiB in `007-4240-002` p. 118 and
-  `108-0266-001` pp. 26 and 28). The inventory's labels follow the eight-bank count.
+  `108-0266-001` pp. 26 and 28). The inventory's labels follow the eight-bank count. `108-0266-001`'s DIMM table lists a 256 MiB single DIMM, so a 512 MiB pair is the smallest fitted increment; its p. 143 reads one 512 MiB bank minimum and four 2 GiB banks maximum. The Cx-brick addendum `007-4572-001` Table 1 (p. 3) gives "1 to 8 GB" for the Cx-brick, a further minimum-memory statement.
 - Cache clock, inferred: the PROM row for the selected 400 MHz, 8 MiB fit is row 4 (word `0x5414a785`, secondary-cache clock
   divisor field 2, cache size field 4), which fits the inventory's 266 MHz secondary-cache clock under the NEC VR10000/VR12000
   manual's field layout. No inventory records the word or the selector nibble that reaches the row.
@@ -268,7 +268,7 @@ The Bedrock register contract transfers as an inference; the board around it doe
 
 OpenBSD reads the Hub-special board-identification word through the remote register window and takes bits 15:12 as the product code:
 0 C-brick, 2 Origin 350, 4 Fuel, 8 Origin 300 (`sys/arch/sgi/sgi/ip27.h` lines 43-46, `ip27_machdep.c` lines 165-191, commit
-`2df91d80c104`). Established consumer requirement: a C-brick reads code 0. The low bits for a C-brick are unknown.
+`2df91d80c104`). Established consumer requirement: a C-brick reads code 0. The out-of-tree Linux IP35 port at `9f613a321ea0` (`arch/mips/sgi-ip35/ip35-xtalk.c`) has no C-brick-specific code and probes whatever crossbar answers at widget 0 (software expectation). The low bits for a C-brick are unknown.
 
 The stock PROM tests the same field in many places. Its board classification compares the code with 8, 4 and 12; only when none
 matches does it ask the local L1 for rack, slot and type (request `0x0003` on the local general address) and map the letters
@@ -311,8 +311,8 @@ Established by disassembly and trace of PROM 6.210 and the IRIX 6.5.30 IP35 kern
   Linux `v2.5.40` `module.h`'s.
 - The type table is `crikxdpn%#012345` so `c` is index 0; before lookup `4 A 6 7 8 9 Q 0` fold to `C`, `% # E` to `P` and `= V` to
   `I`. Both binaries are identical; this differs from Linux `v2.5.40` and `v2.6.0`.
-- Product codes 8, 4 and 12 skip the local type query; every other code, 0 included, asks the local L1 (`0x0003`). The PROM caches the
-  result in Bedrock local-block scratch 1, but the cache short-circuits only class 0: a nonzero class asks the L1 again.
+- Product codes 8, 4 and 12 skip the local type query; every other code, 0 included, asks the local L1 (`0x0003`). The PROM's
+  classifier returns 0 without asking only when Bedrock local-block scratch 1 bit 61 is set and bit 62 is clear; no PROM store that was read sets those bits, so on a cold boot it asks (see [the L1 brick-class page](../ip35/ip35-prom-l1-brick-class.md); this replaces the earlier reading that the cache short-circuits only class 0).
 - The kernel names the node `module/<id>/node` from the PROM's board-record module field and adds the alias
   `module/<id>/slab/<n>/node` from the L1's rack and slot and the `0x000e` answer; for a C-brick `<n>` is 0 by the L1 contract's
   answer (inferred).
@@ -361,7 +361,7 @@ Fuel boards.
 |---|---|---|
 | Three C-bricks (modules `001c07`, `001c10`, `001c13` of one Onyx 3000) carry IP35 boards `030-1604-005`/`-006` and six PIMMs, `030-1734-001` (revision `-C`, one) and `030-1734-002` (revision `-B`, five). All twelve processors print `600 MHz R14000`, revision 2.4 (ten) or 2.3 (two), and `Scache: Size 8 MB Speed 300 Mhz  Tap 0xa`. | observed (software report for one machine; the only 600 MHz record with an IP35 board line) | The size is IRIX's reading of Config0, so it reports what the processor presented, not a printed label. Board `030-1604-006` revision `-D` on the PIMM-carrying bricks of the retained store |
 | Of 22 retained records with a 600 MHz R14000 and a cache line, 21 print 4 MB (86 cache lines): IP45 boards (6 records, 68 lines), IP34 Fuel boards (13 records, 13 lines) and two records with no board lines (5 lines). The C-brick record is the single 8 MB one (12 lines, 1 record). One further 600 MHz record, an IP53 board with two R16000 processors, prints 4 MB `Speed 300` with `Tap 0xc`. | observed for the retained store | Cache size follows the board, not the clock. |
-| A 600 MHz R14000 PIMM with 8 MB was sold for the C-brick. | established for the captured part; no SGI document gives a size | The 1.7 guide `007-4364-007` p. 7 adds "R14Ka 600-MHz" IP35 PIMMs and p. 9 lists bug 839378 "O3K 600MHZ CPUs missing at PROM Bootup after a powercycle"; the 1.8 guide `007-4364-008` pp. 8-9 names `030-1823-001` and gives 4 MB only for Origin 300 power codes and Fuel. `108-0266-001` p. 28 and data sheet `2774` list only the 400 MHz R12000A and 500 MHz R14000. Third-party pages (undated sgistuff table; Wikipedia, which dates the 600 MHz R14000A to February 2002) give 8 MB but cite no SGI source |
+| A 600 MHz R14000 PIMM with 8 MB was sold for the C-brick. | established for the captured part; no SGI document gives a size | The 1.7 guide `007-4364-007` p. 7 adds "R14Ka 600-MHz" IP35 PIMMs and p. 9 lists bug 839378 "O3K 600MHZ CPUs missing at PROM Bootup after a powercycle"; the 1.8 guide `007-4364-008` pp. 8-9 names `030-1823-001` and gives 4 MB only for Origin 300 power codes and Fuel. `108-0266-001` p. 28 and data sheet `2774` list only the 400 MHz R12000A and 500 MHz R14000. Third-party pages (undated sgistuff table; Wikipedia, which dates the 600 MHz R14000A to February 2002) give 8 MB but cite no SGI source Wikipedia gives 8 MB for the 500 MHz C-brick processor and gives 8 MB for a 600 MHz part only in its Cx-brick text, so it states no 600 MHz C-brick size (secondary source). |
 | The PROM's class-0 600 MHz row is 8 MiB: row 8, word `0x549cab85`, nibble 3, machine byte 0. The other 600 MHz rows are not class 0: row 13 `0x541aab85` (2 MiB, byte 1), row 14 `0x541bab85` (4 MiB, byte 1), rows 12 and 23 `0x549bab85` (4 MiB, byte 2). | established (table bytes) | A table row shows what the firmware can configure, not that a part was sold. Agreement with the capture's tuple (600 MHz, 8 MB, `Speed 300`, `Tap 0xa`) is consistency, not independent evidence. A 4 MiB C-brick PIMM would need a word the PROM does not carry for that class |
 | The PIMM's processor prints revision 2.3 or 2.4 and is the `030-1734-00x` part, not `030-1823-001`. | established for the captured part; relation of `030-1823-001` unknown | the capture |
 
@@ -410,8 +410,8 @@ Bits 28:25 of the word (`0xa`) are the cache-clock tap, not Config0 bits (Origin
 every held 500 and 600 MHz IP35 listing except two Fuel and Origin 300 records that print `0x1a`.
 
 What the PROM does with Config0 (software behaviour, established by disassembly of PROM 6.210): at reset entry it writes the flash word to
-Config0, reads it back and compares the low 16 bits, rejecting on mismatch (measured with the 400 MHz word on a 500 MHz machine), so the
-model's Config0 low half must equal the selected row's low half (`0xa985` for 500 MHz, `0xab85` for 600 MHz). Elsewhere four small
+Config0, reads it back and compares the low 16 bits and then bits 24:16, rejecting on mismatch (measured with the 400 MHz word on a 500 MHz machine), so the
+readback must equal the selected row's low half (`0xa985` for 500 MHz, `0xab85` for 600 MHz) and its bits 24:16, which put the clock-divisor fields inside the compare ([the PROM configuration table](../ip35/ip35-prom-cpu-config-table.md)). Elsewhere four small
 routines and one table entry read Config0: three extract the secondary-cache size SS (512 KiB shifted left by SS), the primary-cache
 size IC and a third undecoded field; the fourth extracts the endianness bit BE; none isolates SysClkDiv or SCClkDiv. Printed speeds come
 from the flash configuration block (CPU Hz at block offset `0x10`, Hub Hz at `0x18`); where the cache speed print comes from is U. The PROM
