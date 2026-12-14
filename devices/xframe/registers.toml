@@ -249,25 +249,25 @@ doc = "64-bit words in a transmit descriptor: control word 1 (which holds the ow
 [constants.TXD_CTRL1_OWN_BIT]
 value = 0x0100000000000000
 grade = "inferred"
-from = "Linux s2io driver (TXD_LIST_OWN_XENA, s2BIT(7), checked against s2io.h in v6.12); a captured control word written by the IRIX xg driver"
-doc = "Ownership bit of transmit control word 1, bit 56 (the public header's s2BIT numbering puts bit n at 1 << (63 - n)). The driver sets it to hand the descriptor to the card; the Linux driver sets it once on the first descriptor of a gather list, not on each one."
+from = "Linux s2io driver (TXD_LIST_OWN_XENA, bit 7 of the header numbering, v6.12); a captured control word written by the IRIX xg driver"
+doc = "Ownership bit of transmit control word 1, bit 56 (the public header numbers bits from the most significant end, so its bit n is 1 << (63 - n)). The driver sets it to hand the descriptor to the card; the Linux driver sets it once on the first descriptor of a gather list, not on each one."
 
 [constants.TXD_CTRL1_GATHER_FIRST]
 value = 0x0000020000000000
 grade = "inferred"
-from = "Linux s2io driver (TXD_GATHER_CODE_FIRST, s2BIT(22), v6.12 s2io.h); a captured IRIX control word"
+from = "Linux s2io driver (TXD_GATHER_CODE_FIRST, bit 22 of the header numbering, v6.12); a captured IRIX control word"
 doc = "First-of-gather-list flag of transmit control word 1, bit 41."
 
 [constants.TXD_CTRL1_GATHER_LAST]
 value = 0x0000010000000000
 grade = "inferred"
-from = "Linux s2io driver (TXD_GATHER_CODE_LAST, s2BIT(23), v6.12 s2io.h); a captured IRIX control word"
+from = "Linux s2io driver (TXD_GATHER_CODE_LAST, bit 23 of the header numbering, v6.12); a captured IRIX control word"
 doc = "Last-of-gather-list flag of transmit control word 1, bit 40. A single-segment frame carries both flags."
 
 [constants.TXD_CTRL1_BUFFER0_SIZE_MASK]
 value = 0xffff
 grade = "inferred"
-from = "Linux s2io driver (TXD_BUFFER0_SIZE, vBIT(val,48,16), v6.12 s2io.h)"
+from = "Linux s2io driver (TXD_BUFFER0_SIZE, a 16-bit field at bits 48 to 63 of the header numbering, v6.12)"
 doc = "Buffer 0 length, the low 16 bits of transmit control word 1."
 
 [constants.DESCRIPTOR_PAGE_BYTES]

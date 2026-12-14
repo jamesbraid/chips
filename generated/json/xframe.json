@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "4fa4d17d0edeca2050f489bd5ff0d99ea3a01dd06365c05715ad46725d4b0ce9",
+ "input_sha256": "a01e9e338822f729011daeeb677b3ea260de5b12fad2106d6d9a590292a71676",
  "schema": "defs-flat/1",
  "source": "devices/xframe/registers.toml",
  "profile": "public",
@@ -318,7 +318,7 @@
    "value": 65535,
    "count": 1,
    "grade": "inferred",
-   "from": "Linux s2io driver (TXD_BUFFER0_SIZE, vBIT(val,48,16), v6.12 s2io.h)"
+   "from": "Linux s2io driver (TXD_BUFFER0_SIZE, a 16-bit field at bits 48 to 63 of the header numbering, v6.12)"
   },
   {
    "unit": "xframe",
@@ -327,7 +327,7 @@
    "value": 2199023255552,
    "count": 1,
    "grade": "inferred",
-   "from": "Linux s2io driver (TXD_GATHER_CODE_FIRST, s2BIT(22), v6.12 s2io.h); a captured IRIX control word"
+   "from": "Linux s2io driver (TXD_GATHER_CODE_FIRST, bit 22 of the header numbering, v6.12); a captured IRIX control word"
   },
   {
    "unit": "xframe",
@@ -336,7 +336,7 @@
    "value": 1099511627776,
    "count": 1,
    "grade": "inferred",
-   "from": "Linux s2io driver (TXD_GATHER_CODE_LAST, s2BIT(23), v6.12 s2io.h); a captured IRIX control word"
+   "from": "Linux s2io driver (TXD_GATHER_CODE_LAST, bit 23 of the header numbering, v6.12); a captured IRIX control word"
   },
   {
    "unit": "xframe",
@@ -345,7 +345,7 @@
    "value": 72057594037927936,
    "count": 1,
    "grade": "inferred",
-   "from": "Linux s2io driver (TXD_LIST_OWN_XENA, s2BIT(7), checked against s2io.h in v6.12); a captured control word written by the IRIX xg driver"
+   "from": "Linux s2io driver (TXD_LIST_OWN_XENA, bit 7 of the header numbering, v6.12); a captured control word written by the IRIX xg driver"
   },
   {
    "unit": "xframe",

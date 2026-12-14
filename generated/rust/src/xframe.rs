@@ -1,7 +1,7 @@
 // @generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4fa4d17d0edeca2050f489bd5ff0d99ea3a01dd06365c05715ad46725d4b0ce9
+// input sha256 a01e9e338822f729011daeeb677b3ea260de5b12fad2106d6d9a590292a71676
 // Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
