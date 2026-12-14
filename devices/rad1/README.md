@@ -10,15 +10,15 @@ board's report). Which other machines carry the same part on a board of their ow
 is the likely case, its audio ports are shown on the system module in 007-4207-002, p. 3) is **inferred** from the IP30 build
 carrying this driver; the only other PCI audio driver in that build, `mad_dd.o`, probes the ICE1724 (PCI 1412:1724).
 
-- **Established.** `rad_init` registers PCI vendor `0x10a9` (4265) and device `0x0005` with no flags in the IP27, IP30, IP32
+- **Software expectation.** `rad_init` registers PCI vendor `0x10a9` (4265) and device `0x0005` with no flags in the IP27, IP30, IP32
   and IP35 builds (`rad_dd.o`, IP35 SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`, `rad_init`
   at `0x5110`; IP30 `0x4e9c`..`0x4ea0`; IP27 `0x506c`; IP32 `0x5074`).
-- **Established.** `rad_attach` (IP35 `0x4fb4`) maps window space 7 for 32 bytes (config) and space 8 for 8192 bytes (BAR0), reads config
+- **Software expectation.** `rad_attach` (IP35 `0x4fb4`) maps window space 7 for 32 bytes (config) and space 8 for 8192 bytes (BAR0), reads config
   `0x08` (size 4), and uses bits 7:4 as a board number; board 12 sets PCI priority 2, every other board priority 1
   (`0x5008`..`0x5040`). The PCI revision byte is `board << 4 | chip revision`; the hinv "revision 12.0" is board 12, chip
   revision 0.
-- **Established.** No interrupt call is imported (only PIO windows, DMA address translation and error registration).
-- **Established.** Before its first register write the driver sets config `0x04` to `0x0006` and config `0x0c` to `0xffffffff` (all four builds).
+- **Software expectation.** No interrupt call is imported (only PIO windows, DMA address translation and error registration).
+- **Software expectation.** Before its first register write the driver sets config `0x04` to `0x0006` and config `0x0c` to `0xffffffff` (all four builds).
 - **Also the Visual Workstation DA1100.** The Visual Workstation 320 and 540's digital audio card (assembly 030-1441-001) is the PCI Digital Audio Board
   design with a RAD1 on it (**inferred**; the part number is **established** by the board guide), so this register contract applies to it. What carries to a PC
   PCI host and what does not is in [facts-outside-registers.md](facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host).
@@ -41,3 +41,26 @@ carrying this driver; the only other PCI audio driver in that build, `mad_dd.o`,
 - [HAL2, the Indy and Indigo2 audio chip](../hal2/README.md)
 - [Audio drivers in IRIX 6.5.30 and 6.5.22](../../software/kernel/audio-drivers.md)
 - [Visual Workstation option cards: the SD1100 and DA1100](../../software/visws/option-cards.md)
+
+## Behaviour checklist
+
+This page is about the SGI RAD audio ASIC (PCI `10a9:0005`). The PsiTech RAD1 graphics card in the [psitech repository](https://github.com/jamesbraid/psitech/blob/main/devices/rad1/README.md) is a different part that shares the name, so none of its behaviour carries here.
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md#registers) |
+| reset values | Unknown: no source records a register value before the driver's first write, and the driver's own block-reset writes are in [the board-13 startup writes](facts-outside-registers.md#startup-writes-that-differ-from-board-12); would be settled by a register dump of a freshly reset card, which is a physical test needing agreement |
+| bring-up sequence | [PCI configuration](facts-outside-registers.md#pci-configuration), [board-13 startup writes](facts-outside-registers.md#startup-writes-that-differ-from-board-12) and the probe record above |
+| interrupts | [Interrupts and DMA](facts-outside-registers.md#interrupts-and-dma): the shipped drivers connect none and poll |
+| DMA and descriptor formats | [DMA request](facts-outside-registers.md#dma-request), [status DMA and descriptors](facts-outside-registers.md#status-dma-and-descriptors) and the descriptor registers in [registers.md](registers.md#registers) |
+| byte order | [Access and byte order](facts-outside-registers.md#access-and-byte-order) |
+| error behaviour | [PCI configuration](facts-outside-registers.md#pci-configuration) (the status bits in a captured dump) and [not settled](facts-outside-registers.md#not-settled); the driver registers a PCI error handler only |
+| timing and ordering | [UST on board 13](facts-outside-registers.md#ust-on-board-13), [refill tick](facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio) and [status DMA](facts-outside-registers.md#status-dma-and-descriptors) |
+| revision differences | [board 13 against board 12](facts-outside-registers.md#pci-digital-audio-board-revision-0xd0-board-13) |
+| software expectations | [public Linux driver](facts-outside-registers.md#public-linux-driver-2008-posting) and [answers for an NT driver design](facts-outside-registers.md#answers-for-an-nt-audio-driver-design) |
+| pixel formats and arithmetic | Not applicable: an audio controller moves samples, not pixels; its rate arithmetic is under algorithms |
+| algorithms | [clock generator writes](facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo) |
+| errata and driver workarounds | [a write to a descriptor entry while its channel runs](facts-outside-registers.md#a-software-write-to-a-descriptor-ram-entry-while-its-channel-runs) and [answers for an NT driver design](facts-outside-registers.md#answers-for-an-nt-audio-driver-design) |
+| board wiring | [placement](facts-outside-registers.md#placement) and [where the card sits](facts-outside-registers.md#where-the-card-sits) |
+
+Checklist: complete
