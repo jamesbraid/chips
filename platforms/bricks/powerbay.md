@@ -21,7 +21,7 @@ follows the bricks it feeds.
 13). The bay is managed through an L1 with `pbay` commands. The L1 command guide lists status,
 firmware version, supplies, DC ports, FRUs, reset, environment, init and `serial`. The update
 guides add `pbay env` and `pbay init` (003 p. 5), `pbay serial` (006 p. 8) and issuing `pbay` through
-the L2 (006 p. 13). The bay has firmware; the L1 calls the device whose serial number `pbay serial` reads the "ICMB card" (the far end of the same link, not a separate board; see [the controller link section](#the-icmb-card-and-the-published-manuals)).
+the L2 (006 p. 13). The L3 1.6 note on that page says the L2 asks each L1 which power bay it is connected to and sends a `pbay` command to a single L1 per bay, so the output appears once per bay, and adds `pbay cfg`, which lists each bay's serial number and its bricks (established as printed, `007-4364-006` printed p. 13). The bay has firmware; the L1 calls the device whose serial number `pbay serial` reads the "ICMB card" (the far end of the same link, not a separate board; see [the controller link section](#the-icmb-card-and-the-published-manuals)).
 
 **Established as printed** (`007-4364-007` p. 7). A later L1 guide extends the `pbay` commands to
 PE-bricks.
