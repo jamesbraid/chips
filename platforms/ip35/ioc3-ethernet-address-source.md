@@ -102,6 +102,21 @@ not compared at this hook). An unprogrammed or invalid EEPROM leaves the text em
 The EEPROM's own area layout is the sequential type/length layout of section 2 (the controller's default image has the placeholder at area offset `0x41`
 of a board area at EEPROM `0x18`, 0x58 bytes, checksum at EEPROM `0x6f`), so a host that reads it structurally gets the same digits.
 
+### IO8 board identity and the IOC3 one-wire reader
+
+- Observed (owner inventory and L1 `serial all` captures): the IO8 board is part `030-1673-003`, reported at revisions E, F and G. Revision F
+  appeared beside XBridge revision 2 in one capture.
+- Software expectation (stock IP35 PROM image, call at `0xc00000001fc43370`): a generic board-information discovery routine, not a Bridge
+  one-wire reader. Its "Laser" text comes from an L1 EEPROM-area request `0x0006` on the inferred IP45 branch, and `0xc00000001fc433b0` can save
+  the text converted to a numeric identity candidate. Production `ef` takes its station address from the IO8 board-information area via L1
+  request `0x0006`, component 1, area 2.
+- Software expectation (loaded BASEIO PROM): its diagnostic caller passes the IOC3 MicroLAN (base + `0x30`) and GPIO (base + `0x34`) registers
+  to a one-wire Ethernet-address reader that accepts a custom DS2501 `0x91` branch with Read Memory `0xf0 00 00` CRC checks. On diagnostic failure
+  it returns status `0x7f` without consulting L1 or `OSLoadOptions`. The older claim that the PROM reads widget-15 NIC `0xb0` is withdrawn.
+- Inferred: the Origin 200 station address part is on the IOC3 MicroLAN, separate from the Bridge identity connection; SGI's Origin 2000
+  BaseIO diagram draws separate IOC3 and Bridge NICs with no family code or page payload. Unknown: a real IO8's identity-part route and whether
+  it has one; would be settled by an identified revision-2 drawing or a register or ROM capture.
+
 ## 4. What stays unknown, and the smallest test
 
 | Question | Grade | Smallest read-only test |
