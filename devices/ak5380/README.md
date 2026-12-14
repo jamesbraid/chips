@@ -54,7 +54,7 @@ None: no shipped software reads or writes this part, and the IRIX driver reports
 
 ## Audio data and arithmetic
 
-Established (datasheet pp. 6 and 15). The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the controller's capture path then shifts samples right by 8 (see the ICE1724 page).
+Established (datasheet pp. 6 and 15). The sampling rate is 4 kHz to 96 kHz (p. 1); the master clock is 256, 384, 512 or 768 fs up to 48 kHz and 256 or 384 fs up to 96 kHz, so a controller running one 128 fs clock at 176.4 or 192 kHz gives this part no valid capture data (inferred for the DM8). The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the controller's capture path then shifts samples right by 8 (see the ICE1724 page).
 
 ## Errata and driver workarounds
 
