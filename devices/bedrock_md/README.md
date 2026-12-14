@@ -339,6 +339,16 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
   for the loop shape (disassembly); software expectation for what hardware must answer. Unknown: protection entry bit
   meanings, power-on values, aliasing across regions and interleaves, nonzero-region behaviour and the absent-bank read value;
   settled by a Bedrock specification or a matching-revision measurement.
+- What the probe needs from a populated and an absent bank (software expectation, from emulator runs of PROM 6.210 against both
+  shapes; not a silicon measurement). A populated bank must hold the marker: with the store discarded and the load returning zero for
+  every bank, the PROM cleared offsets `0x0780_0408` down through `0x0400_0408` and finished with memory configuration
+  `0x2700_0000_0000_0000`, whereas when entries above the installed density alias lower ones (the protection address follows the same
+  missing high DRAM address bits as the bank's memory) every sampled offset echoed the marker exactly and the configuration became
+  `0x2700_0000_4b4b_4b4b`, size code 4 for each enabled descriptor position. So a 256 MiB bank wants its protection entries to repeat
+  at 256 MiB. An absent bank must accept the marker store and must not echo the marker in the two lanes the PROM selects for that
+  bank on the following load; neither access may raise a bus error (a rejected access at `0x0780_0408` raised Cause 7 at the PROM's
+  load). Ordinary directory words beyond an installed bank's capacity must still fault. That the real chip mirrors, rather than the
+  PROM merely accepting any echo, is inferred.
 - The PROM's default-word producer (`0x1fc660b8`) writes `0x2700_0000_5353_5353` before probing (bit 61, bits 58:56 = 7 and
   every lane `0x53`, both enables and size 5), seen in a PROM boot with no SPD. Rating: observed as the PROM's output.
 - ECC accesses by the stock PROM (software expectation, from its own half-word stores and traced register values): first

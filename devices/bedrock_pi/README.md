@@ -106,6 +106,17 @@ depending on the low four bits of the remap register. Their encoding is not give
 - Bank 1 bits 56 and 57 are the CPU A and CPU B NACK interrupts. Bit 59 is correctable system error for CPU B and bit 60
   for CPU A. Bit 61 is memory correctable, bit 62 network error, and bit 63 system shutdown. Bits 54 and 55 are crossbar
   and local-block errors. The header says bits 54, 55, 62 and 63 only reflect other logic.
+- Lower fixed bits of bank 1, as named by the public SN1 interrupt header (`include/asm-ia64/sn/sn1/intr.h` in the linux-history
+  tree, commit `7570df54ef8c`, lines 196 to 230; software expectation): bit 53 bridge error "set up by the PROM", bits 52 to 45 PROM
+  interrupts 0 to 7 with entry 0 at 52 and not for kernel use, bits 44 and 43 TLB flush B and A ("used for tlb flush random"), bits 42
+  and 41 link failure B and A, bits 40 and 39 network-interface broadcast error B and A, bit 38 I/O error "set up by the PROM", bits 37
+  and 36 debug B and A ("used by symmon to stop all cpus"), bits 35 to 0 free. OpenBSD's header agrees on bits 63 to 54 and 42 to 39,
+  marks 44 and 43 available, folds 53 into the PROM range (53 to 45) and marks 38 to 36 as the PROM's. The out-of-tree MIPS port's bank-1
+  file is the Origin 200 assignment (PROM range in reverse order) and does not describe this chip.
+- IRIX 6.5.30's IP35 kernel reserves a level numbered 121 as processor B's nack count (bank 1 bit 57) whereas on the Origin 200 Hub the
+  same level number is the I/O error; here the I/O error is level 102 (bank 1 bit 38). A level number moved between the two Hub
+  generations without its bank and bit is wrong (established from the kernel's level table). The IRIX table labels bits 39 to 42 "Remote
+  NI Error" and "LLP Pfail WAR" where Linux says broadcast error and link failure; which name describes the hardware is unknown.
 - The remap register's bit 4 forwards the memory and unit errors (correctable, uncorrectable and page migration, and the
   network, local-block and crossbar errors) to the I/O interface. The I/O interface then interrupts the node named in its
   destination register. The header's comment gives this purpose.
