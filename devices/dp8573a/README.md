@@ -8,10 +8,12 @@ the generated reference is [`registers.md`](registers.md). This page holds what 
 how software reaches it, what the shipped IP20 PROM and kernel do with it, and what a model must provide for the PROM to get past
 its clock check.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** is read in full from a shipped object, the public IRIX source or the
-data sheet, **inferred** is reasoned, **unknown** is unsettled. Nothing was measured on a board.
+Labels follow [AGENTS.md](../../AGENTS.md): **established** is a data sheet page, **software expectation** is what a shipped object, the
+public IRIX source or a public driver does (read in full), **inferred** is reasoned, **unknown** is unsettled. Nothing was measured on a board.
 
-## Which part (established for the software contract, unknown for the board)
+Also called: DP8572A, DP8573, "the Indigo RTC", "the TOD clock", "the battery clock", "the NVRAM clock chip" (the part behind HPC1 at `0x1fb80e00`).
+
+## Which part (software expectation for the software contract, unknown for the board)
 
 The brief for this unit said DP8572A. The evidence says the software contract is the **DP8573A**:
 
@@ -46,7 +48,9 @@ The brief for this unit said DP8572A. The evidence says the software contract is
 - **NetBSD sgimips** `dev/dpclock.c` and `dev/dp8573areg.h`: register names, the 4-byte stride and the lane offset (3 on IP12 and IP20),
   and a time-save read sequence. NetBSD matches the clock at `0x1fb80e00` for both boards (and at `0x1fbc0000` for the older IP6/IP10).
 
-## Window and byte lane (established)
+<a id="window-and-byte-lane-established"></a>
+
+## Window and byte lane (software expectation)
 
 The clock occupies 32 four-byte slots from `0x1fb80e00` to `0x1fb80e7f`, inside the `0x1fb80000` block the HPC1 decodes; the HPC1 owns the
 decode and bus timing. Chip register `n` is at `0x1fb80e00 + 4n + 3` for a big-endian CPU (the R4000 Indigo runs big-endian; the header's
@@ -113,7 +117,7 @@ All established from the data sheet unless marked.
   by writing one. A model that sets bit 2 on every rollover shows a periodic interrupt that never happens on a chip whose enables are clear.
 - **Interrupt output.** Raised by an enabled periodic event, an enabled alarm match or the power-fail input, open-drain; main status bit 0 mirrors it. Whether it goes anywhere on the Indigo is unknown (below).
 
-## What the IRIX kernel does (established, `kernel.o`; header and source agree)
+## What the IRIX kernel does (software expectation, `kernel.o`; header and source agree)
 
 - **Read** (`0x50e0`): write 0 to main status; write 0x80 and then 0 to the time save control register; read the five time save bytes (seconds to month),
   the year counter, then OR 0x40 into main status and read the real time mode byte. The clock counts as running when mode bits 3 or 4 are set (`rtodc` `0x4bf4`:
@@ -131,13 +135,13 @@ Nothing in the kernel writes interrupt control 0, the compare enables other than
 
 Three pieces of code touch `0x1fb80e00..0x1fb80e77`. All addresses are PROM addresses.
 
-### 1. Start-up RAM test (`0xbfc029f8`, established)
+### 1. Start-up RAM test (`0xbfc029f8`, software expectation)
 
 Part of the early power-on test sequence: reads the byte at `0x1fb80e57` (hours compare RAM), saves it, writes `0xa5`, then reads and writes `0x5a` to `0x1fb80e5b`
 (day-of-month compare RAM), reads both back, and restores the saved bytes. If either read-back differs it sets bit 2 (value 4) in a local result mask (register `t7`); the mask's
 reporting path was not followed. Required of a model: the two compare RAM bytes hold what is written, byte accesses at `4n+3`, whatever state main status is in.
 
-### 2. The clock routine (`0xbfc2c73c`, established)
+### 2. The clock routine (`0xbfc2c73c`, software expectation)
 
 One routine, argument 0 reads and argument 1 writes, with the same register sequences as the kernel's, plus:
 
@@ -147,7 +151,7 @@ One routine, argument 0 reads and argument 1 writes, with the same register sequ
   the mode register as `0x18 | (year counter & 3)`. The year it writes is always 0 (1970): see `reset to the epoch` below. (The `& 3` leap field is zero for 1970; per the data sheet's leap table that
   says the current year is a leap year, which is wrong for 1970 and would matter only if the clock ran through February 1970. Inferred, harmless to this model.)
 
-### 3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+### 3. Get the time of day (`0xbfc2c390`) and the "not moving" test (`0xbfc2c878`), software expectation
 
 The time of day is read through a three-level call chain: the PROM's seconds-since-1970 routine (`0xbfc3616c`) calls the time-structure routine (`0xbfc0a5fc`), which calls the get-time routine
 (`0xbfc2c390`); the table of firmware entry points also holds the time-structure routine (data word at `0xbfc53390`) and the seconds routine (`0xbfc540e0`). The get-time routine
@@ -161,7 +165,7 @@ reads the clock (above) and then:
 4. On success the BCD fields are converted (hours with `& 0x3f` digit decode, year plus 1970) and checked: second and minute 0 to 59, hour 0 to 23, day 1 to 31, month 1 to 12, year 1970 to 2069.
    Any failure resets the clock to the epoch, which prints the `setting` line.
 
-**Reset to the epoch** (`0xbfc2c580`, established): the argument is always 0. It formats 1970-01-01 00:00:00 from the seconds count, prints
+**Reset to the epoch** (`0xbfc2c580`, software expectation): the argument is always 0. It formats 1970-01-01 00:00:00 from the seconds count, prints
 `setting secs=%d min=%d hour=%d day=%d month=%d year=%d` (the strings are at `0xbfc53f14`), and calls the clock write routine, so the epoch is stored as hundredths 0, seconds 0, minutes 0, hours 0, day 1, month 1, year 0, then
 started.
 
@@ -172,7 +176,7 @@ The routine at `0xbfc2c878` waits for **the hundredths counter to change**. It d
 
 The failure is bounded per call but not overall: each time the PROM asks for the time, the motion test runs afresh (the flag stays 0), costs up to a million
 reads per attempt, prints its messages and writes the epoch again. Several PROM paths ask for the time repeatedly, so a clock that never moves looks
-like an endless poll of `0x1fb80e14`. Those paths include the start-up sequence (`0xbfc05fe4`) and the disk and SCSI retry waits at `0xbfc04884` to `0xbfc049f0` (a ready wait: it sends the six-byte command `1b 00 00 00 01 00`, START STOP UNIT with the start bit, held at `0xbfc4462c` (established; message "fails start cmd" when it fails with a sense key other than 5), then records the
+like an endless poll of `0x1fb80e14`. Those paths include the start-up sequence (`0xbfc05fe4`) and the disk and SCSI retry waits at `0xbfc04884` to `0xbfc049f0` (a ready wait: it sends the six-byte command `1b 00 00 00 01 00`, START STOP UNIT with the start bit, held at `0xbfc4462c` (software expectation; message "fails start cmd" when it fails with a sense key other than 5), then records the
 time plus 70 (`addiu 0x46`, in seconds) and repeats a 500,000 microsecond delay (`0x7a120` into the delay routine at `0xbfc0a9cc`; inferred microseconds) and a second command while the time is below it and the sense key is 2 with an additional sense code other than `0x3a`; inferred: the bytes at `0xa8740c90` and `0xa8740c91`), which wait on a seconds counter that never advances. This reading is from the disassembly; no QEMU run was
 made for this page, so the "forever" is explained but not reproduced.
 
@@ -213,14 +217,14 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 - **IP12.** The IP12 PROM 070-8086-002 (filed as the 4D/35 image in [references/prom-images.md](../../references/prom-images.md); whether it also served the R3000 Indigo is unknown) (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
   time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. Inferred for the PROM: the routine was
   read for the register sequence only, not in full. NetBSD uses the same window and lane for both boards.
-- **IP12 kernel (established, 2026-11-23 review).** The IRIX 5.3 IP12 kernel's clock routine (`_clock_func`, `kernel.o 0x4e14`, read in full) reaches the chip with 32-bit word loads and stores (`lw`/`sw`) at `0x1fb80e00 + 4n`, the same width the IP20 PROM and kernel use
+- **IP12 kernel (software expectation, 2026-11-23 review).** The IRIX 5.3 IP12 kernel's clock routine (`_clock_func`, `kernel.o 0x4e14`, read in full) reaches the chip with 32-bit word loads and stores (`lw`/`sw`) at `0x1fb80e00 + 4n`, the same width the IP20 PROM and kernel use
   (see "Software mixes access widths" above). Read data is truncated to the low byte (`sb` of each word, `andi 0xff` on the status return) and written values are byte values widened to words. Register 0 is changed with a word read-modify-write (`|= 0x40`), so the upper
   bytes of a word read are written back and must be harmless, as on IP20. This settles the access width the R3000 board's software uses; the byte lane (`4n+3`) is still NetBSD's and the shared layout's, not something this routine shows.
   By chip register number (the table above): the read path clears register 0, writes register 4 `0x80` then `0` (time save), reads the time-save RAM registers 25 to 29 and the year (register 11), sets bit 6 of register 0 and returns register 1 masked to eight bits. The write
   path clears registers 0, 4 and 3, sets register 0 to `0x40`, writes register 4 `0x80` and register 2 `0`, clears bits 3 and 4 of register 1, stores seconds, minutes, hours, day of month, month and year into registers 6 to 11, and sets bits 3 and 4 of register 1 again.
   This sequence matches the IP20 routines and the IP12 PROM's (above) register for register; the kernel has no motion test (its `inittodr` only compares the time with the file system, as on IP20).
-- **IP12 PROM clock code (read in full, 2026-11-27, 4.0.1 Rev C 070-8088-xxx).** The access routine is at `0xbfc0b6fc` (argument 0 reads, 1 writes; the 070-8086-002 image's `0xbfc0b80c` is the same routine at another address) and the get-time wrapper at `0xbfc0b21c`. They match the 4.0.5D structure: the read path clears the five time save bytes, writes 0 to main status, `0x80` then 0 to time save control, reads the five time save bytes and the year, sets main status bit 6 and returns the mode byte; the write path writes 0 to registers 0, 4 and 3, `0x40` to main status, `0x80` to interrupt control 1, 0 to the output mode, clears mode bits 3 and 4, stores the counters and writes mode `0x18 | (year & 3)`. The wrapper treats the clock as stopped when `(mode & 0x18) == 0`, runs a motion test (`0xbfc0c4c8`) otherwise: it sets a RAM flag, writes 0 to main status, then re-reads the hundredths byte through `0x1fb80e14` up to `0xf423f` times and returns 0 as soon as it changes (flag stays set), 1 if it never does (flag cleared); the flag short-circuits later calls exactly as in 4.0.5D. A stopped or non-moving clock prints `initializing tod clock` (`0xbfc331e8`, lower case here), writes the epoch (`setting secs=%d min=%d hour=%d day=%d month=%d year=%d`, `0xbfc3321c`) and retries once; a second failure prints `can't set tod clock` (`0xbfc33204`) and returns 0. **Correction:** an earlier note on this page said the 4.0.1C image held neither message and had no motion test; the strings are there in lower case and the test exists. Established [binary]. The Rev D image (070-8088-002, swapped) holds both strings (`0xbfc34478`, `0xbfc34494`, the addresses its code passes), the hundredths read at `+0xe14` and a `0xf423f` re-read loop (`0xbfc0cd88`); it was not compared instruction by instruction.
-- **4.0.5G (established).** In 070-8116-005 the get-time routine (`0xbfc32140`), the epoch-reset routine (`0xbfc32330`), the clock access routine (`0xbfc324ec`), the motion test (`0xbfc32628`) and the start-up RAM test (`0xbfc02a68`) are instruction for instruction the 4.0.5D routines
+- **IP12 PROM clock code (read in full, 2026-11-27, 4.0.1 Rev C 070-8088-xxx).** The access routine is at `0xbfc0b6fc` (argument 0 reads, 1 writes; the 070-8086-002 image's `0xbfc0b80c` is the same routine at another address) and the get-time wrapper at `0xbfc0b21c`. They match the 4.0.5D structure: the read path clears the five time save bytes, writes 0 to main status, `0x80` then 0 to time save control, reads the five time save bytes and the year, sets main status bit 6 and returns the mode byte; the write path writes 0 to registers 0, 4 and 3, `0x40` to main status, `0x80` to interrupt control 1, 0 to the output mode, clears mode bits 3 and 4, stores the counters and writes mode `0x18 | (year & 3)`. The wrapper treats the clock as stopped when `(mode & 0x18) == 0`, runs a motion test (`0xbfc0c4c8`) otherwise: it sets a RAM flag, writes 0 to main status, then re-reads the hundredths byte through `0x1fb80e14` up to `0xf423f` times and returns 0 as soon as it changes (flag stays set), 1 if it never does (flag cleared); the flag short-circuits later calls exactly as in 4.0.5D. A stopped or non-moving clock prints `initializing tod clock` (`0xbfc331e8`, lower case here), writes the epoch (`setting secs=%d min=%d hour=%d day=%d month=%d year=%d`, `0xbfc3321c`) and retries once; a second failure prints `can't set tod clock` (`0xbfc33204`) and returns 0. **Correction:** an earlier note on this page said the 4.0.1C image held neither message and had no motion test; the strings are there in lower case and the test exists. Software expectation [binary]. The Rev D image (070-8088-002, swapped) holds both strings (`0xbfc34478`, `0xbfc34494`, the addresses its code passes), the hundredths read at `+0xe14` and a `0xf423f` re-read loop (`0xbfc0cd88`); it was not compared instruction by instruction.
+- **4.0.5G (software expectation).** In 070-8116-005 the get-time routine (`0xbfc32140`), the epoch-reset routine (`0xbfc32330`), the clock access routine (`0xbfc324ec`), the motion test (`0xbfc32628`) and the start-up RAM test (`0xbfc02a68`) are instruction for instruction the 4.0.5D routines
   (compared with absolute addresses masked): the only differences are data and string addresses, and the motion-test flag lives at `0xa8747290` instead of `0xa87456a0`. The same two-attempt structure, the same `0xf423f` read budget and the same messages apply, and there is no failure counter, so an unmoving clock repeats the
   messages on every get-time call in both PROMs. The give-up after six (`errcnt++ >= 6`, silent return) exists only in the later public library source (the PROM's standalone library source (DP8573 clock routines)), not in either shipped Indigo PROM. The SCSI ready wait that
   depends on the clock is also unchanged (4.0.5G `0xbfc0496c` to `0xbfc04af0`).
@@ -257,14 +261,69 @@ The register contract tests worth writing (each is one line of the table above):
 
 ## Unknown
 
-- The R4000 board's part number (8572A or 8573A) and its crystal. The R3000 board's is the DP8572A with a 32.768 kHz crystal (schematic sheet 16, [public]); whether the R4000 board reuses it is unknown.
-- What reading registers 15 to 18 (`0x3f` to `0x4b`) or the unexplained register 13 returns, and the upper 24 bits of a word read.
-- Power-up contents of interrupt control 0 and the periodic flag test bit; the data sheet says random.
-- INTR, MFO and PFAIL wiring; whether the power-fail interrupt reaches INT2 local 1 bit 5.
-- Reset (power-on) values of the counters on a board whose battery has gone flat.
+- Unknown: the R4000 board's part number (8572A or 8573A) and its crystal; the R3000 board's is the DP8572A with a 32.768 kHz crystal (schematic sheet 16, [public]); would be settled by a board photograph or parts list of an R4000 board.
+- Unknown: what reading registers 15 to 18 (`0x3f` to `0x4b`), the two-bit register 13 or the upper 24 bits of a word read returns; would be settled by a read of the unwritten registers on a board (hardware residue, needs agreement first).
+- Unknown: power-up contents of interrupt control 0 and the periodic flag test bit (the data sheet says random); would be settled by a capture from a flat-battery board.
+- Unknown: INTR, MFO and PFAIL wiring, including whether the power-fail interrupt reaches INT2 local 1 bit 5; would be settled by an IP20 schematic or a boot capture showing INT2 local 1 bit 5 move at power loss.
+- Unknown: reset (power-on) values of the counters on a board whose battery has gone flat; would be settled by the same flat-battery capture.
+- Unknown: on the R3000 board, where the HPC1 sends the clock's `INTR` after schematic sheet 16 (the IP12 PROM and kernel, read in full for the clock, have no clock interrupt handler); would be settled by the HPC1 interrupt wiring on schematic sheet 13.
 
-Routes: a board photograph for the part number; the IP12 kernel for the software item; a boot capture from a flat-battery Indigo for the power-up contents. Hardware residue: the three read-only
-items would need a read of an unwritten board register, which needs agreement first.
+## Reset values
+
+The chip has no reset pin (pin list, handbook page 2-74), so "reset" is the first application of power. **Established** (handbook pages 2-75 and
+2-80, 2-81): the control registers, counters and RAM read random; the oscillator-fail flag (periodic flag bit 6) is set and the real-time mode
+start/stop bit (bit 3) is clear. The same bit 6, written, selects single-supply mode when one and battery-backed mode when zero, and it powers up as
+one. Interrupt control bits 5:0 of register 3 and 6:7 of register 4 clear on entry to standby when real-time mode bit 4 is clear (page 2-82).
+**Software expectation:** the IP20 PROM reads the mode byte before writing anything (the get-time routine at `0xbfc2c390`) and treats bits 3 and 4
+clear as a stopped clock, so the data-sheet state sends it down the epoch-write path. What a flat-battery Indigo board actually reads is **Unknown**
+(see "Unknown", last list).
+
+## Bring-up sequence
+
+The data sheet's initialisation procedure for a battery-backed part (handbook pages 2-83 and 2-84, **established**): enter and leave test mode
+writing zero to the test register (periodic flag bit 7, register `0x1f`), loop up to about three seconds writing the start bit until the
+oscillator-fail flag reads zero, write zero to periodic flag bit 6 to select battery-backed mode (only possible once the fail flag is zero), set
+interrupt control 1 bit 7 to enable the power-fail pin and set mode bit 4 to keep it enabled in standby. **Software expectation:** the shipped
+kernel and PROM write sequences ("What the IRIX kernel does", above) clear periodic flag bit 6 and bit 7 with their store of zero to the periodic
+flag register, store `0x80` in interrupt control 1, and set mode bits 3 and 4 last. They never run the test-register clear, the three-second
+oscillator wait or the fail-flag check; the only liveness test is the PROM's hundredths-counter motion test.
+
+## Error behaviour
+
+- **Oscillator failure.** Periodic flag bit 6 reads one after a crystal or battery failure and stays set until the start bit is written one with the
+  oscillator running (**established**, handbook pages 2-80 and 2-81). Neither shipped reader reads it; both infer failure from mode bits 3 and 4.
+- **Power failure.** When the power-fail pin goes low the chip locks out CS, RD, WR, A0 to A4 and D0 to D7 after 30 to 63 microseconds and floats the
+  data pins; the lock-out ends 30 to 63 microseconds after the pin returns high (**established**, pages 2-74 and 2-78). The power-fail status flag
+  (main status bit 1) cannot be cleared by software. Nothing on the Indigo is known to drive the pin (see "Interrupt routing").
+- **Invalid values.** The data sheet defines no error for an out-of-range BCD write; the PROM validates what it reads (second, minute, hour, day,
+  month and year ranges) and rewrites the epoch on failure (software expectation, "Get the time of day" above). The IRIX kernel's own check is the
+  bad-clock flag in battery RAM and a floor on the seconds count.
+- **Access errors.** The chip is a plain peripheral with no error response; an access to the four unused slots (`0x3f` to `0x4b`) is unknown.
+
+## Timing and ordering
+
+- The counters tick every 10 ms from the 32.768 kHz crystal through the prescaler; a write to a running counter needs the clock stopped, or a write
+  made 16 microseconds after the hundredths periodic interrupt, because the chip does not synchronise bus writes (**established**, page 2-76).
+- Reads race the counters: use the periodic-flag rollover test, the periodic interrupt or the time save latch (page 2-76).
+  **Software expectation:** both IRIX and the PROM use the latch (write `0x80` then `0` to time save control).
+- Bus cycle times (read and write strobe widths, address setup) are in the AC characteristics (pages 2-73 and 2-74); the HPC1 generates the cycle, so
+  they are the HPC1 page's contract. The write sequences in the kernel are strictly ordered (main status first, mode register last, start bit
+  set only after the counters are written), and the register-select bit changes which register a store reaches, so a model must apply stores in order.
+- The PROM's start-up RAM test and the motion test are the only code that depends on elapsed time (see "What the loop waits for").
+
+## Errata and driver workarounds
+
+The handbook carries no errata for the DP8573A (the handbook section was read for the list). Workarounds in shipped software, all **software
+expectation**: clearing the time save bytes before a latched read (the PROM only); the kernel's bad-clock flag in the hours compare RAM and its
+floor on the seconds count; the PROM's motion test and reset to 1970; the PROM's bounded re-read loop of about one million reads. The public
+library source's give-up after six failures is absent from both shipped Indigo PROMs ("IP12 and 4.0.5G"). NetBSD's header comment on the 12/24
+hour bit contradicts its own code ("Behaviour a model has to get right").
+
+## Board wiring
+
+HPC1 window at `0x1fb80e00`, four-byte stride, register `n` on byte lane 3 ("Window and byte lane"). Crystal: 32.768 kHz on the R3000 board
+(schematic sheet 16, public). The chip's `INTR` goes to the HPC1 sheet on the R3000 board; whether `INTR`, `MFO` or `PFAIL` reach INT2 is **Unknown**
+on both boards ("Interrupt routing (unknown)"). The part number on the R4000 board is unknown ("Unknown", below).
 
 ## Review (2026-11-23)
 
@@ -277,3 +336,24 @@ Wrong, fixed in the review commit: (1) the register-select bit is set by read-mo
 Added: the 12/24-hour bit 2 conflict (data sheet and NetBSD's code agree: set means 12-hour; only NetBSD's header comment says otherwise; IRIX leaves it clear); the ready wait's first command is START STOP UNIT; the IP12 image has no tod-clock messages.
 
 Grades: the sentence "a million polling reads take far longer than 10 ms of emulated time" is inferred, not measured. At the R4000's clock the loop is about seven instructions per read, so it holds. Under a host-time virtual clock without instruction counting it depends on how fast the emulator serves an uncached register read, so the model's tick source should be the clock the guest's polling advances, and a qtest should check that the hundredths byte changes within 1,000,000 reads. Unverified: the IP12 routine at `0xbfc0b80c` beyond its read path and the upper 24 bits of a word read.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupt routing (unknown)](#interrupt-routing-unknown) |
+| DMA and descriptor formats | Not applicable: the chip is a byte-wide peripheral with no bus master or request pin (pin list, handbook page 2-74) |
+| byte order | [Window and byte lane](#window-and-byte-lane-software-expectation) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [DP8572A against DP8573A](#dp8572a-against-dp8573a) |
+| software expectations | [What the IRIX kernel does](#what-the-irix-kernel-does-software-expectation-kernelo-header-and-source-agree) |
+| pixel formats and arithmetic | Not applicable: the chip stores calendar fields, not pixels |
+| algorithms | [Behaviour a model has to get right](#behaviour-a-model-has-to-get-right) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
