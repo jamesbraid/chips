@@ -92,6 +92,21 @@ unknown, and an I/O-only peer must be distinguishable from a compute node in mem
 **Established** (`007-4499-002 p. 46`). A real module has a serial ID EEPROM. Its part, bus address
 and contents are not given in the guide, so they are unknown.
 
+## Power control
+
+**Established** (`007-4499-002` pp. 28 to 33). The module has a rear power switch for its L1 controller and a front On/Off switch for the rest. Setting the rear switch to 1 lights the 12-VDC LED and the L1 shows "L1 running"; the 48-VDC LED (rear) and the On/Off LED (front) light when the module is powered on. Main power is switched three ways: the L2 command `r <rack#> s <slot#> pwr u` or `pwr d` (all slots by default), `ctc pwr u` or `ctc pwr d` at the L1 prompt of a compute module, or the front switch. The shutdown procedure turns the L1 off with the rear switch only after main power is down, so the L1's 12-V supply and the 48-V main supply are separate.
+
+**Unknown.** Rail sequencing, reset masks, hot-plug timing and power-good feedback; the guide gives none. Whether the module's chips keep their state across a main-power cycle; would be settled by a register read before and after a cycle on a real module.
+
+**Software expectation, carried from an earlier reading of the selected L1 1.44.0 image (not re-derived here).** An outer command reply can report success without the remote controller having answered, and the local power handler separates a reported completion from an operation error; neither shows an electrical transition.
+
+## What the stock PROM expects of the module
+
+Both items are software expectation from the IP35 PROM 6.210 payload (SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`); no physical read of either is held.
+
+- **Board windows.** The PROM reaches a peer's board windows at the peer's remote Hub-special offsets `0x34000000` and `0x35000000`, with the NASID shifted left 33 in the address. Remote initialisation reads the first as 64 bits and requires `(value & 0xf000) == 0xc000` (load at `0x1fc57b64`), the expansion class on the [IP35 board-word page](../ip35/ip35-board-word-and-config-block.md). The rack/bay helper reads the second as an unsigned halfword and takes ten rack bits and six bay bits, `(rack << 6) | bay` (load at `0x1fc57840`). The window addresses come from the public OpenBSD SGI `hub.h` (commit `2df91d80c104636deeef8124252ddd5951b55fbf`). Inferred: the L1 writes the same packing at startup (see the sysco page on the L1 in the PCI expansion chassis), so the second window is a latch the L1 loads. Unknown: the rest of the first word, the latch's power-on contents and its wiring.
+- **Configuration storage read.** Discovery recognises the expansion identity and takes its serial path, then a later processor-configuration lookup still reads remote storage. For NASID 1 it loads at `0x900000023a1e0000` (physical `0x23a1e0000`) and copies a 28-byte outer-label candidate with aligned eight-byte loads. The producer builds the address from node-special offset `0x38000000` (the remote boot space, [IP35 boot flash](../ip35/boot-flash.md)), a stride of `0x02000000` for the second position and label offset `0x001e0000`: `(1 << 33) + 0x38000000 + 0x02000000 + 0x1e0000 = 0x23a1e0000`. Public Linux SN1 `include/asm-ia64/sn/addrs.h` (commit `7570df54ef8cc5b42500d26562ff50fcbe265aa2`, lines 112 to 154) gives the remote-boot class and stride. US 6,751,698 B1 (printed pp. 29 to 30, as cited by the earlier Origami datasheet, not re-read here) describes Bedrock's flash interface and configuration storage in the system it covers. `007-4499-002` p. 46 and p. 50 identify the BIC and its separate serial-ID EEPROM. None names flash on the BIC or says what an absent device returns. Unknown: whether the BIC has such storage and what a read of an unpopulated position returns; would be settled by a board schematic or a capture of the read on a real module.
+
 ## XBridge modes
 
 The Xbridge specification rev 0.5 describes two modes. The mode descriptions are **established** as
