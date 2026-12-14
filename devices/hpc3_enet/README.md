@@ -192,7 +192,9 @@ and after a SEEQ overflow stop settles it.
    pointer and take as the comparison target the new last descriptor from step 4. If it is still set, go on to
    transmit.
 6. With the channel stopped, if the pointer equals the comparison target, write the next pointer from that
-   descriptor's word 2 and restart the channel. Otherwise run the full reinitialisation: both channels stopped,
+   descriptor's word 2 and restart the channel: if any descriptors are armed, write the SEEQ receive command as
+   the match mode ORed with `0x3e`, write the receive control register as `0x200`, then write the SEEQ receive command
+   as the match mode ORed with `0x3f` (software expectation, IRIX base-release driver). Otherwise run the full reinitialisation: both channels stopped,
    the reset register set to 3, about 10 microseconds, cleared, every descriptor re-armed, the SEEQ
    reprogrammed, and both chains restarted.
 
