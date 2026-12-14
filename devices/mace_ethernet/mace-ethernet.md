@@ -453,6 +453,53 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
   expectation). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
   unknown; would be settled by an O2 motherboard schematic (not held) or a register 2 and 3 read from a machine.
 
+## Driver and specification evidence added from the O2 Ethernet datasheets
+
+**Reset ordering in public drivers (software expectation; line numbers from the datasheet, not re-opened).** NetBSD writes DMA control zero before and
+after the MAC core reset and then rebuilds ring and receive FIFO state before enabling DMA (`if_mec.c:861-899, 913-934, 1383-1384`). Linux's close
+disables DMA and its transmit timeout repeats reset, rebuilds the rings and re-enables DMA (`meth.c:271-305, 357-369, 730-753`). The datasheet says OpenBSD
+stops DMA before pulsing core reset and initialises ring and FIFO before enabling DMA (`if_mec.c:603-689, 1014-1041`), whereas the Reset section records
+OpenBSD pulsing core reset and then writing DMA control zero in its reset path (`672-689`). These may be a stop path and a reset path, but the order
+is recorded here as conflicting and unchecked. None of the three writes producer zero before the first transmit.
+
+**Transmit ring and pointers.** OpenBSD and NetBSD compare their modulo-64 consumers against the nine-bit read alias (OpenBSD `if_mec.c:118-120, 995-996`,
+`if_mecreg.h:78`; NetBSD `if_mec.c:133-135, 1383-1388`); Linux compares against an eight-bit alias (`meth.h:4, 96`). All three publish the write index
+modulo 64. OpenBSD uses inline data and one concatenation pointer (`if_mec.c:780-996`); Linux uses inline data and one or two pointers
+(`meth.c:607-668`); neither sets the per-descriptor stop-on-abort bit. BOOTP and TFTP payloads do not fit the 120-byte inline area, so a pointer is
+needed for them. A valid inline start must leave space for the highest occupied concatenation pointer (MACE pp. 78 to 79; established). After a
+successful transmit the command word is overwritten with the actual length in 15:0, bit 23 and bit 63 set and the other status bits zero; reserved
+status bits must not retain command bits (p. 79; established).
+
+**Receive.** OpenBSD also expects packet bytes at buffer offset 34 with start offset four (`if_mec.c:193-220, 1309-1325`). OpenBSD and NetBSD repost
+sixteen receive buffers after their stop and reset sequences. Packet data starts at `bucket + 8 * start offset + 2`, with two zero padding bytes
+immediately before it, and status is the first doubleword of the first 256-byte bucket (MACE pp. 80 to 81; established). Whether the length in status
+includes the four-byte FCS: the O2 Ethernet datasheet calls it established (pp. 80 to 81), but the specification text read here (section 4.5.5) says only
+that the length "records the true length of the packet in bytes", and section 4.5.3 says software subtracts unwanted header bytes and the CRC from the
+checksum. Nothing there states the FCS is in the length, so this page's earlier "does not say, inferred from drivers" stands and the datasheet's
+"established" is not supported by the text.
+
+**Receive checksum.** NetBSD consumes the partial checksum: it subtracts network-order Ethernet header words and subtracts the CRC with a different
+byte arrangement when the frame length is odd (`if_mec.c:1746-1835`). The checksum field is named but not read by Linux (`meth.h:67-87`) or OpenBSD
+(`if_mec.c:201-220`). From NetBSD's consumer the pairing is network-order adjacent 16-bit words, with an odd last byte contributing in bits 15:8 and
+the low byte zero, and the sum covers the Ethernet bytes followed by the four FCS bytes, uncomplemented with carry folded (inferred); this refines the
+earlier "unknown" for byte pairing and odd-length handling.
+
+**Station address and interrupt route.** Linux (`ip32-setup.c:80-84`, `meth.c:99-110, 825-840`) and OpenBSD (`machdep.c:210-225`, `if_mec.c:420-430,
+663-687`) put the first octet in bits 47:40, while MACE p. 77 puts the first wire octet at bits 7:0 (conflict, already noted above, now with the
+cites). The Fast Ethernet output is level-sensitive, goes to CRIME bit 3 and then processor IP2, and OpenBSD attaches the controller at CRIME source 3
+(`macebus.c:182-202`); MACE orders interrupt messages after DMA writes from the same source (p. 179; established). Ethernet DMA addresses are
+MACE-internal physical 32-bit buffer addresses resolved through CRIME's full-RAM and no-ECC views (CRIME 1.5 PDF pp. 49 to 50), not through the PCI
+bus-master swapped or native views (established); OpenBSD maps MACE DMA to the full RAM aperture (`macebus.c:143-162, 453-462`). Page 72 does not call
+receive address-FIFO underflow (bit 6) a DMA-stop event; Linux disables receive DMA on underflow as a driver response (`meth.c:539-568`).
+
+**Access width evidence.** Linux, OpenBSD and NetBSD use 64-bit programmed I/O on these registers; none of them establishes physical 32-bit byte
+enables. The inference above that narrow accesses work rests on IRIX's use of 8, 16 and 32-bit accesses, not on the other drivers.
+
+Unknown: whether a delivered receive-threshold status bit (bit 5, `0x20`) clears when the FIFO count reaches the threshold or stays latched until
+write-one-to-clear while the output deasserts; page 73 delays delivery of the condition to status and the pages do not say. Linux's handler refills,
+re-enables receive and explicitly acknowledges the event (`meth.c:452-465`), which does not isolate refill from write-one-to-clear. Would be settled by
+refilling to equality without write-one-to-clear and reading status on hardware.
+
 ## Open
 
 - Unknown: whether a diagnostic write feeds back into the Ethernet condition

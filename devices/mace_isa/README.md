@@ -126,6 +126,14 @@ facts are software expectations from their public source.
 - Which of the red, green LED enables drives which physical LED, and the polarity of each on the board, are only the
   specification's statement (see questions/mace-register-conflicts.md).
 
+## Password-clear input (unknown)
+
+Page 124's table gives bit 1 of Misc Control (`0x1f310008`) only its logical sense (1 enabled, 0 disabled, read-only, reset 0). It names no connector, pin
+polarity, pull resistor, jumper, power-on timing or board revision that drives it, and the zero reset is an ASIC table value that does not establish what a
+fitted O2 presents in operation. A broader search for a board input value found nothing. Bit 1 and bit 3 (NIC data) are read-only inputs resolved on the board,
+so a write to either cannot change what is read (MACE p. 124; established). Would be settled by an O2 schematic or by reading `0x1f310008` on real O2s with the
+password-clear jumper in each position.
+
 ## Behaviour checklist
 
 | Section | Answer |

@@ -202,6 +202,16 @@ that carries it is in [the Bridge page](../bridge/routing-and-diagnostics.md#one
 of the responder, reversed, in nine boots; the adapter's own address differed from the chip's in six of them, and the MACE station register always held the chip's address. This is what the software expects of a fitted
 part; it does not identify the part on a physical O2 or its contents.
 
+## What the stock O2 PROM does to the NIC line (weak, emulator observation)
+
+The stock PROM 4.18 drives the NIC drive bit (Misc Control `0x1f310008`, bit 2) low once at start-up for a very long interval: the first explicit low is an
+eight-byte write of 2 (bit 2 clear), repeated low writes follow and release is an eight-byte write of 6; first low to release is about 72.7 to 76.1 ms of
+instruction-count virtual time, and the last low write to release about 0.495 ms (timed by the CRIME 66.67 MHz counter at `0x14000038`: zeroed, then 10,313 reads
+ending at `0x80e8`, 33,000 ticks). A later normal low lasts about 495 us after a 121 ms high. These are timings in an emulator run (PROM version and clock calibration
+not stated), so they are software expectation by emulator observation and not hardware durations. Unknown: how a physical DS2502 responds when the line is held low
+far beyond the 960 us reset maximum, and whether the PROM relies on a presence pulse afterwards; would be settled by a logic-analyser capture of the NIC line at
+power-on.
+
 ## Behaviour checklist
 
 | Section | Answer |

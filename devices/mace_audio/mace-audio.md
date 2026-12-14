@@ -490,6 +490,72 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   in the MACE 2.0 specification (no errata section, [mace] 167 lists host-bridge bugs only), so the list of
   errata is the two driver behaviours above (software expectation).
 
+## Further codec and controller facts from the O2 audio datasheet
+
+Ratings follow the source: the AD1843 REV.0 data sheet's own statements are established as statements, derived orderings are inferred. The
+data sheet's page numbers were not recorded with these items; I did not re-read the AD1843 or MACE PDFs for them except where stated.
+
+**Controller.** The PROM 4.18 start-up chime routine reads control bit 1 (codec present) before writing the control register and gives up if it is
+clear, like the IRIX 6.5.30 probe and NetBSD `mavb_attach` (software expectation). The PROM programs ring base `0x01100000` and IRIX `0x032d8000`, both
+below `0x40000000`; the PROM leaves audio output 1 enabled when the chime ends and IRIX moves the ring base during early boot while audio DMA is
+enabled (weak; seen in emulator runs of the images and not traced in them). Ring thresholds in control bits 7:5 (MACE p. 64, Table 33; inferred):
+capture 1, 2, 3 mean depth at least 32, 64, 96 blocks and playback 1, 2, 3 mean depth below 32, 64, 96 blocks; 4 empty, 5 nonempty, 6 full, 7 not full;
+the causes are levels recomputed after pointer or control changes and DMA, and channel reset suppresses the output. Unknown whether the millisecond
+count of events continues while DMA is disabled: the register page says disabling DMA freezes channel state, the datasheet extends counting to a
+disabled-DMA channel (only channel reset stops it), and neither is verified. Would be settled by reading the stamp counter with DMA disabled on
+hardware. Unknown: whether capture DMA memory failure has a dedicated error bit; how a partial ADC-valid pair is stored and stamped; the mono sum
+coefficient (the publication gives none); whether the physical codec suppresses the all-zero law code; the physical DMA FIFO depth and playback refill
+latency.
+
+**Command path.** A codec register write returns the register's former contents in the delayed slot-1 response, not an echo of the written value, and a
+command can return the former value for a read or a write (inferred). Reading the controller's response buffer (offset `0x18`) performs no codec access
+and clears no codec status; a register 1 read snapshots and clears at the transaction, not at the host read. The frame sync pulse (SDFS) occurs one
+SCLK period before the frame starts; the frame-rate select gives 16 slots per frame with one six-slot ownership group at slots 0 to 5; "following
+frame" for register responses is ambiguous in 32-slot mode because ownership repeats halfway through a frame (established, data sheet statements). The
+sample-clock-format bit (register 26 bit 7) takes effect at the first safe boundary after the sixth owned slot; a frame-rate change with the
+format-lock bit clear takes effect after the current frame and with it set changes the current frame immediately; the exact delay and arbitrary-phase
+changes are unestablished (inferred). Ordinary register writes take effect only after the group's six owned slots complete, the command being latched at
+the start of the group's control slot (inferred). In master mode the serial interface is unavailable while INIT is asserted, and INIT blocks control
+writes (established, data sheet).
+
+**Power and clocks (established as data sheet statements unless marked).** Register 3 stays at default when DAC2 analog mix, DAC2 or analog resources are
+off; registers 4 to 7 and register 8's upper mono-mix byte stay at default when analog mixing or analog resources are off; registers 9 and 10 stay at default
+when analog resources or the respective DAC are off. A disabled generator holds its phase register at zero while other rate and mode words keep state. A
+power-down request cannot reverse an in-progress transition. After one successful start-up a software power-down retains calibration; a later start-up takes
+470 ms with autocal clear or 474 ms with it set; a power-down requested during start-up waits for start-up and calibration to finish, so about 479 ms in all;
+the reference clock must stay present throughout, and a pending transition can be interrupted only by asynchronous reset (inferred; the data sheet's prose
+and less-than labels do not give precise maxima). Converters start only on a conversion edge after the sixth SDFS rising edge. A DAC disable stops requests
+immediately; an ADC disable finishes the current group's serial delivery; mixer paths activate in their enabling frame (inferred). Phase adjustment runs at a
+3.072 MHz cadence (cadence, not displacement); a new write replaces the remaining magnitude and direction even if identical; direction is kept when magnitude
+reaches zero; phase work is held while the generator reference is the SYNC pin, and enabling a converter does not restart its generator (inferred). A generator
+locked to SYNC retains its last rate on loss of reference within the stated plus or minus 1 per cent; lock acquisition and exact holdover are not specified. At
+24.576 MHz the internal conversion rate is the Hz register times the 8/7 factor when selected (inferred).
+
+**Filters.** The resample-filter selection changes only with all converters disabled, the DAC-mix selection only with both DACs disabled and an individual
+filter only while its channel is off. In ordinary filter mode an enabled converter selecting its modem filter must run at an actual conversion rate at or below
+24 kHz (multipliers included). Enhanced resampler mode ignores the individual selections; enhanced resampling with DAC2 enabled is unsupported because DAC2's
+resources are sacrificed (established, data sheet pp. 16 and 45).
+
+**Routing (inferred from the page-53 diagram and register pages 28 to 50).** The FIFO plus selected ADC digital mix passes digital attenuation and mute
+(registers 11, 12), then the DAC-mix selection, then conversion, then the analog output graph. DAC1 passes gain and mute 9 before analog input mixing; DAC2's
+contribution into DAC1 is taken before gain and mute 10 and has its own gain and mute 3 and the all-mix mute; gain and mute 10 controls only the separate DAC2
+output branch. DAC1 analog mixing also takes AUX1 to 3, MIC, MIN and the external sum inputs. Digital ADC resampling taps follow registers 11 and 12 and precede
+cross-DAC mixing. MIN to MOUT needs both the mono mix and the mono output unmuted; with PDMNFT high and the analog mixer off it passes MIN to MOUT and the
+headphone enable does not apply. ADC-to-DAC digital mix sums clip at full scale and DAC attenuation follows the mix; DAC output gain uses the same 12 - 1.5 x code
+dB formula across its six-bit range, the analog floor and remaining digital attenuation kept distinct (data sheet pp. 33 to 36). A DAC underrun substitutes a zero
+sample while an enabled ADC-to-DAC mix continues independently.
+
+**Companding (established, ITU-T G.711 11/1988 tables 1a to 2b, sections 3.2 and 3.6).** A-law decision intervals are 0 to 64 by 2, 64 to 128 by 4, 128 to 256 by 8,
+256 to 512 by 16, 512 to 1024 by 32, 1024 to 2048 by 64, 2048 to 4096 by 128; mu-law 0 to 1 by 1, 1 to 31 by 2, 31 to 95 by 4, 95 to 223 by 8, 223 to 479 by 16,
+479 to 991 by 32, 991 to 2015 by 64, 2015 to 4063 by 128, 4063 to 8159 by 256. A-law characters are `(128 + n) xor 0x55` positive and `n xor 0x55` negative; mu-law
+`255 - n` and `127 - n`; the all-zero character is valid. Unknown: which tie and boundary choice the physical codec makes; would be settled by feeding exact boundary
+samples to a real codec.
+
+**Board.** A 24.576 MHz-marked component sits near the codec on the AV1 (030-0728-004 revision C) and AV2 (030-1223 revision B) boards in retained photographs
+(observed); this establishes population and markings, not the nets or the codec revision register. One ordering disagreement is unresolved: the page records IRIX
+waiting for the INIT flag (register 0 bit 15) to clear before writing register 26, while emulator runs of the PROM and IRIX (not hardware) write register 26 about 100
+to 170 us after reset release and replace it 380 to 480 us later.
+
 ## Open questions
 
 - Which MACE channel label is printed correctly (see Controller).

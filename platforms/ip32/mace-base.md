@@ -373,6 +373,49 @@ resetting the PCI bus.
   access to Misc Control does, and it does not place a 32-bit word of the
   register in either half of the 64-bit value (unknown).
 
+## Driver evidence and limits of the byte-lane sources (software expectation unless stated)
+
+Line numbers below come from the O2 base datasheet and were not re-opened in the driver trees.
+
+**Device numbers and slots.** Linux's `fixup-ip32.c` (line 12) numbers PCI devices from 0 and calls device 2 the expansion slot, one lower than its
+interrupt table. Linux and OpenBSD both treat the two AIC-7880 controllers as devices 1 and 2 (OpenBSD's `REXTVALID` fixup, `macepcibridge.c:401`).
+NetBSD scans devices 0 to 4 only (`macepci_bus_maxdevs`). Linux's header calls slots 3 and 4 "N/C"; OpenBSD's row comments say "no slots" and
+"unless you solder them". The O2 and O2+ hardware guides (007-3275-003 pp. 34, 43, 70; 007-4486-001 pp. 38, 47) describe one PCI board in one tray and
+give it no slot label; after a card is fitted `hinv` lists it (established, guides).
+
+**Interrupt rotations for devices 4 and 5.** OpenBSD gives device 4 CRIME inputs 15, 13, 14 and device 5 inputs 14, 15, 13, which matches the chip
+table (established for the chip, MACE pp. 166 and 179); Linux and NetBSD give device 4 14, 15, 13 and device 5 15, 13, 14, the other rotation. Linux's
+slot-0 INTA is the eleventh input after the CRIME base (offset 10, inferred from the OpenBSD value) and Linux says shared inputs 5 to 7 are "never
+normally used". Linux's handler reads the CRIME status and then the peripheral status for groups 4 to 6, which agrees with the two-stage routing.
+
+**Configuration data lane swizzle.** The PCI configuration data port is itself byte-lane swizzled by software: Linux selects bytes with
+`(offset & 3) ^ 3` and halfwords with `((offset >> 1) & 1) ^ 1` (`ops-mace.c:39-88`). Current NetBSD defines `CHIP_WRONG_ENDIAN` (`pci_mace.c:373`) and
+never undefines it, so its I/O tag also gets the swizzle, as does the older NetBSD bus code; this is the evidence behind "I/O space is the same as
+memory space" (inferred). Linux's AIC driver stores little-endian descriptors in the byte-swapped DMA window, part of why that window is inferred to
+carry an ordered byte stream. OpenBSD reaches 8-bit ISA registers at lane 7 of each 256-byte slice (`macebus.c`) and Linux's serial platform data uses
+a 0x100 register shift (`ip32-platform.c:18-34`); OpenBSD maps 128 clock register slices and names the part DS1687 (`dsrtc.c:227-260`).
+
+**Limits of the documents on byte lanes (established, document statements).** The MACE block diagram (p. 7) shows an endian converter in the PCI
+controller on both the programmed-I/O and DMA paths; the address-map figure (p. 160) has no lane annotations; the CRIME 1.5 specification (PDF p. 52)
+describes its reverse-endian alias only as swapping sub-64-bit references; the CRIME link carries big-endian 64-bit items (MACE p. 170). Software
+allocation of CPU apertures differs by driver: Linux's 32-bit PCI resource uses the drawn 32 MiB range at `0x1a000000`, while Linux 64-bit and OpenBSD
+use the high window (`0x2_8000_0000` up).
+
+**Control error enables, bits 31:24 (Table 85, p. 164, with flags in Table 84, p. 163; established by name).** Bit 24 enables the overrun interrupt
+(error flag 23, read-buffer overrun), 25 detected parity error (flag 24), 26 system error (flag 26), 27 illegal transaction (flag 27), 28 retry
+(flag 28), 29 data parity (flag 29), 30 target abort received (flag 30), 31 master abort received (flag 31); flag 25 (interrupt test) has no enable. The
+pairing is by name, not numbered by the table. That clearing an enable does not stop the flag latching is inferred from the enables and flags being
+separate registers. The CRIME 1.5 specification (PDF pp. 110 to 111) also says level changes are reported without latching.
+
+**PCI reset route (inferred from pin names only).** CRIME's cold-reset request (processor interface control bit 11) is a plausible software route to
+`PCIRst_N` (MACE pp. 188 and 194); the specification does not connect them.
+
+Unknown: where hardware places the bytes of a PCI I/O or memory access when the CPU runs little-endian (Windows NT on an O2). A stock NT miniport reads
+plain bytes at `base + n`, which the big-endian placement cannot serve (software expectation, weak; the supporting bring-up evidence was not
+reviewed). Would be settled by an O2 capture of accesses at each width or the NT HAL's observed access pattern. Unknown: which byte offsets inside a
+256-byte ISA slice decode as a register (the specification gives the decode, software uses lane 7); would be settled by reading lanes 0 to 7 of one
+UART slice on hardware.
+
 ## Unresolved
 
 - The `PCIRst_N` timing and what a PCI reset clears (see the reset table).
