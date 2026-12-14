@@ -199,6 +199,16 @@ No. Established from IRIX 6.5.7 source (the PROM's launch loop, the I/O PROM's l
 - Unknown: whether the hardware keeps the Hub's pending bits across the node reset on a real machine (the loop clears its own pending bit
   first). It would be settled by an interrupt-pending register read just after a restart.
 
+## Where each processor runs and parks in a multi-node boot
+
+Read from the IRIX 6.5.7 IP27 PROM boot, arbitration, memory-copy and slave-launch paths (established for that source).
+
+- **Every processor runs the early phase independently and at the same time.** Each powered processor on each node runs the PROM entry path, the cache-as-RAM phase included, over its own node-local private window, concurrently. There is no master-first ordering for the early phase; ordering appears afterwards, at arbitration.
+- **Arbitration is two-tier.** Within a node the two processors rendezvous on a pair of progress registers and the lower-numbered one (slice 0) becomes the local master, the other a local slave. The local masters then arbitrate for one global master, the highest-priority node, whose local master drives the rest of the boot. A processor that fails to check in is handled by a timeout: the survivor becomes a single master and disables the missing one.
+- **Each node copies the PROM into its own memory from its own flash.** Running from flash is very slow, so early on each node relocates the PROM text into RAM: a self-copy from its own local boot-flash window to its own node-local RAM, at the same node-local offset on every node. The master does not push code into other nodes' memory.
+- **The remote-node flash window is data only.** A per-node window reaches another node's boot flash, used to read and write it (to replicate a good node's PROM image into the other nodes' flash chips; the code handles up to eight nodes) and as a defensive copy-source fallback. No processor fetches instructions through it during bring-up.
+- **Slaves park in their own node's launch block.** After arbitration every processor other than the global master (the local slaves, and the local masters of the other nodes) enters a slave loop that polls its slot in its node's launch blocks, in its own node-local memory. The kernel on the global master launches a slave by writing an entry point and a busy flag into that slot, and the slave jumps into the kernel. Slaves wait in their own node's memory, never the master's. A parked slave's stack is in per-processor real memory, because every processor has left the cache-as-RAM stack before arbitration (see [the boot-status page](prom-boot-status-and-cache-as-ram.md)).
+
 ## Unknown
 
 See [questions/ip27-prom-pair-timing-and-peer-flags.md](../../questions/ip27-prom-pair-timing-and-peer-flags.md).
