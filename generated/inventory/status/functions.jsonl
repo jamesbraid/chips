@@ -7845,6 +7845,8 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32336,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32337,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":32340,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":32341,"section":"","state":"To do"}
+{"doc":"devices/r10000_cp0/README.md#what-irix-does-with-compare-on-the-octane-software-expectations","grade":"named-only","row":32342,"section":"What IRIX does with Compare on the Octane (software expectations)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":32343,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32344,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":32345,"section":"Pixel transfer, stipple and colour","state":"To do"}
@@ -12395,6 +12397,8 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50007,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50008,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":50011,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":50012,"section":"","state":"To do"}
+{"doc":"devices/r10000_cp0/README.md#what-irix-does-with-compare-on-the-octane-software-expectations","grade":"named-only","row":50013,"section":"What IRIX does with Compare on the Octane (software expectations)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":50014,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50015,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":50016,"section":"Pixel transfer, stipple and colour","state":"To do"}
