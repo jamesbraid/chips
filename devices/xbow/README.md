@@ -12,9 +12,9 @@ Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, 
 The crossbar is widget 0 of the XIO fabric. Its ports are numbered 8 to 15 ("links"; widgets 1 to 7 are not ports).
 **Every register access in every scanned routine is a 32-bit `lw` or `sw` at the slot offset plus 4**: the registers
 are 8-byte slots with the data in the low (big-endian second) word, so the identification word is read at `+0x4`
-(established: census widths are 4 and halves 4 on every row; no routine uses `ld`, `sd` or a partial-word
+(software expectation: census widths are 4 and halves 4 on every row; no routine uses `ld`, `sd` or a partial-word
 instruction on an Xbow register). This page names a register by its 8-byte slot; add 4 for the address the code uses.
-The link registers are a family: link 8 + n is at slot + 0x40 * n, n = 0 to 7 (established: every accessor builds
+The link registers are a family: link 8 + n is at slot + 0x40 * n, n = 0 to 7 (software expectation: every accessor builds
 `(port & 7) << 6` and adds it). The scan does not follow that index, so the census lists link 8 and link 9 and
 marks the rest as indexed.
 
@@ -24,10 +24,10 @@ marks the rest as indexed.
   It reads the identification word and forms `revision | (part << 4)` from bits 31:28 and 27:12. For a value below 2
   it prints a down-revision message (the `DOWNREV` string and "Crossbow ASIC: rev ... (code=...)"). The code
   compares with 1, 3, 4, 5, 0xd0001 and 0xd0002 and labels the last two "Xbridge 1.0" and "Xbridge 2.0", but those
-  arms sit behind the below-2 test, so only values 0 and 1 can reach them (established arithmetic; why the table is
+  arms sit behind the below-2 test, so only values 0 and 1 can reach them (software expectation arithmetic; why the table is
   there is unknown). Nothing rejects a value: attach continues for every part and revision.
 - `is_xbox_config` (IP27 `kernel.o`) reads the identification word of widget 0 at a node's window and returns 1 when
-  the part field (bits 27:12) is 0, behind a global flag (established).
+  the part field (bits 27:12) is 0, behind a global flag (software expectation).
 - Part 0xd100 is the only other part the crossbar helpers read from the chip (see "PXBOW"). `xbow_get_bridge_pointers`
   compares 0xd000, 0xd100, 0xc002 and 0xd002, but with the part number held in a widget's info record, not read from
   a register; it touches no Xbow register.
@@ -46,67 +46,67 @@ to `0xc00000001fc01b80`, read in full), inside the branch that follows a part-nu
 
 ### Graded register table
 
-Access and width are what the instructions do (established wherever a site exists). The grade is of the role and
-fields: **E** established (the routine that uses it read in full, or an arithmetic the code performs), **I** inferred,
+Access and width are what the instructions do (software expectation wherever a site exists). The grade is of the role and
+fields: **E** software expectation (the routine that uses it read in full, or an arithmetic the code performs), **I** inferred,
 **U** unknown. Link registers repeat at + 0x40 per link. Names are the specification's, applied after the reading.
 
 | slot | register | width | access seen | who touches it (`xbow.o` routine unless stated) | what the code does | grade |
 |---|---|---:|---|---|---|---|
-| `0x0` | identification | 4 | r | `xbow_attach`, `xbow_widget_present`, `xbow_error_handler`, `is_xbox_config` (`kernel.o`), PROM present tests | bits 31:28 revision, 27:12 part, 11:1 manufacturer (the PXBOW test requires 0) | established |
-| `0x8` | widget 0 status | 4 | r | `xbow_error_handler`, `idbg_xbowregs`, `save_xbow_err` (`kernel.o` and PROMs) | printed and saved raw; the IP30 PROM interrupt routine tests `& 0xff800000` and bits 5 and 2 | established |
-| `0x10` | error upper address | 4 | r | `xbow_errintr_handler`, `xbow_error_handler`, `save_xbow_err` | low 16 bits are address bits 47:32 of a 48-bit address | established |
-| `0x18` | error lower address | 4 | r | same | address bits 31:0 | established |
-| `0x20` | widget 0 control | 4 | rw | `xbow_attach` writes 0x24; `xbow_errintr_handler` ANDs it with status; `idbg_xbowregs` | 0x24 sets bits 5 and 2 | established |
+| `0x0` | identification | 4 | r | `xbow_attach`, `xbow_widget_present`, `xbow_error_handler`, `is_xbox_config` (`kernel.o`), PROM present tests | bits 31:28 revision, 27:12 part, 11:1 manufacturer (the PXBOW test requires 0) | software expectation |
+| `0x8` | widget 0 status | 4 | r | `xbow_error_handler`, `idbg_xbowregs`, `save_xbow_err` (`kernel.o` and PROMs) | printed and saved raw; the IP30 PROM interrupt routine tests `& 0xff800000` and bits 5 and 2 | software expectation |
+| `0x10` | error upper address | 4 | r | `xbow_errintr_handler`, `xbow_error_handler`, `save_xbow_err` | low 16 bits are address bits 47:32 of a 48-bit address | software expectation |
+| `0x18` | error lower address | 4 | r | same | address bits 31:0 | software expectation |
+| `0x20` | widget 0 control | 4 | rw | `xbow_attach` writes 0x24; `xbow_errintr_handler` ANDs it with status; `idbg_xbowregs` | 0x24 sets bits 5 and 2 | software expectation |
 | `0x28` | packet time-out | 4 | r | `idbg_xbowregs` only | printed; the kernel never writes it | inferred |
-| `0x30` | interrupt destination upper | 4 | rw | `xbow_intr_preset` writes; `idbg_xbowregs` reads | `(vector << 24) \| (target << 16 & 0xf0000) \| (address >> 32 & 0xffff)` | established |
-| `0x38` | interrupt destination lower | 4 | rw | `xbow_intr_preset` writes; `idbg_xbowregs` reads | address bits 31:0 | established |
+| `0x30` | interrupt destination upper | 4 | rw | `xbow_intr_preset` writes; `idbg_xbowregs` reads | `(vector << 24) \| (target << 16 & 0xf0000) \| (address >> 32 & 0xffff)` | software expectation |
+| `0x38` | interrupt destination lower | 4 | rw | `xbow_intr_preset` writes; `idbg_xbowregs` reads | address bits 31:0 | software expectation |
 | `0x40` | error command word | 4 | rw | `xbow_errintr_handler` reads then writes 0; `xbow_error_handler`; `save_xbow_err`; IP30 PROM interrupt routine | bits 27:24 compared with the port number; the write of 0 re-arms the capture | established |
 | `0x48` | LLP control | 4 | r | `idbg_xbowregs` only | printed | inferred |
-| `0x50` | widget 0 status, read-and-clear alias | 4 | r | `xbow_errintr_handler` | read once per interrupt; bits 0, 2, 5 and 31:24 tested | established |
+| `0x50` | widget 0 status, read-and-clear alias | 4 | r | `xbow_errintr_handler` | read once per interrupt; bits 0, 2, 5 and 31:24 tested | software expectation |
 | `0x58` | arbitration reload | 4 | r | `idbg_xbowregs` only | printed | inferred |
-| `0x60` | performance counter A | 4 | rw | `xbow_update_perf_counters`, `xbow_enable_perf_counter`, through a pointer to slot + 4 that `xbow_attach` stores | bits 19:0 count (mask 0xfffff), bits 22:20 link select | established |
-| `0x68` | performance counter B | 4 | rw | same, second pointer | same | established |
+| `0x60` | performance counter A | 4 | rw | `xbow_update_perf_counters`, `xbow_enable_perf_counter`, through a pointer to slot + 4 that `xbow_attach` stores | bits 19:0 count (mask 0xfffff), bits 22:20 link select | software expectation |
+| `0x68` | performance counter B | 4 | rw | same, second pointer | same | software expectation |
 | `0x70` | NIC | - | none | no scanned routine | none; see the reset section | unknown (test: a PROM-monitor read of it on an Octane, listed in `devices/xbow/family.md`) |
 | `0x100` + `0x40` per link (`0x100` link 8 up to `0x2c0` link 15) | link input buffer flush | - | r | no held routine reaches it | a read marks every entry in that link's input buffer and its response is held until those packets have been delivered to their targets; the value read is 0 when the flush finished, 1 when another link's flush is already in progress and this one was refused (retry later); only one flush runs at a time | established (Crossbow ASIC specification rev 12.0, sections 3.1.2 and 3.3.1, printed pp. 70, 71 and 77, and the register map, p. 74); no shipped software is seen using it |
-| `0x108` | link control | 4 | rw | `xbow_attach`, `xbow_errintr_handler`, `xbow_enable_perf_counter`, `xbow_reset_link`; PROM link reset | see the entry below | established |
-| `0x110` | link status | 4 | r | `xbow_link_alive`, `xbow_reset_link`, `xbow_error_handler`, PROM tests | bit 31 is "alive" | established |
-| `0x118` | link arbitration upper | 4 | rw | `xbow_prio_bw_alloc`; PROM link reset writes 0 | four 8-bit lanes with a 5-bit count at the bottom of each, sources 8 to 11 | established |
-| `0x120` | link arbitration lower | 4 | rw | same | same lanes, sources 12 to 15 | established |
-| `0x128` | link status, read-and-clear alias | 4 | r | `xbow_errintr_handler`, `xbow_update_llp_status`, PROM link reset | read to consume errors; bit 31 and the error bits tested | established |
-| `0x130` | link reset | 4 | w | `xbow_reset_link`; IP27, IP30 and I/O-board PROM routines (the IP35 PROM does not write it); the IMPACT driver's direct fallback | the kernel and PROMs write 0, the IMPACT fallback writes 1, so the value is not decoded (inferred); what the widget sees is unknown, see `devices/xbow/family.md` "Link reset: who issues it" | established (register and issuers) |
-| `0x138` | link auxiliary status | 4 | r | `xbow_widget_present`, `xbow_update_llp_status`, `xbow_error_handler`, PROM tests | bit 5 "widget present"; bits 31:24 and 23:16 summed as two byte counters | established |
+| `0x108` | link control | 4 | rw | `xbow_attach`, `xbow_errintr_handler`, `xbow_enable_perf_counter`, `xbow_reset_link`; PROM link reset | see the entry below | software expectation |
+| `0x110` | link status | 4 | r | `xbow_link_alive`, `xbow_reset_link`, `xbow_error_handler`, PROM tests | bit 31 is "alive" | software expectation |
+| `0x118` | link arbitration upper | 4 | rw | `xbow_prio_bw_alloc`; PROM link reset writes 0 | four 8-bit lanes with a 5-bit count at the bottom of each, sources 8 to 11 | software expectation |
+| `0x120` | link arbitration lower | 4 | rw | same | same lanes, sources 12 to 15 | software expectation |
+| `0x128` | link status, read-and-clear alias | 4 | r | `xbow_errintr_handler`, `xbow_update_llp_status`, PROM link reset | read to consume errors; bit 31 and the error bits tested | software expectation |
+| `0x130` | link reset | 4 | w | `xbow_reset_link`; IP27, IP30 and I/O-board PROM routines (the IP35 PROM does not write it); the IMPACT driver's direct fallback | the kernel and PROMs write 0, the IMPACT fallback writes 1, so the value is not decoded (inferred); what the widget sees is unknown, see `devices/xbow/family.md` "Link reset: who issues it" | software expectation (register and issuers) |
+| `0x138` | link auxiliary status | 4 | r | `xbow_widget_present`, `xbow_update_llp_status`, `xbow_error_handler`, PROM tests | bit 5 "widget present"; bits 31:24 and 23:16 summed as two byte counters | software expectation |
 
 Totals: 23 register kinds (15 common, 8 per link; 79 slots with the link family at eight links), graded **18
-established, 3 inferred, 2 unknown**. The reserved slots `0x78` to `0xf8` and `0x300` upward are touched by no
+software expectation, 3 inferred, 2 unknown**. The reserved slots `0x78` to `0xf8` and `0x300` upward are touched by no
 scanned routine.
 
 ### Registers whose use is established by reading the code
 
 - `0x20` control (`xbow_attach`, `xbow.o`, offset 0x220): the constant 36 (0x24) is stored to the low word after the
-  interrupt is connected and before the port loop. It sets bits 5 and 2 and nothing else (established). Reset value:
+  interrupt is connected and before the port loop. It sets bits 5 and 2 and nothing else (software expectation). Reset value:
   unknown; no routine reads the register before writing it (only `xbow_errintr_handler` and `idbg_xbowregs` read it
   afterwards).
 - `0x30` and `0x38` (`xbow_intr_preset`, `xbow.o`, offset 0x9b0, read in full): `xbow_setwidint` takes a target, a
   vector and a 64-bit address from the interrupt object (`xtalk_intr_target_get`, `xtalk_intr_vector_get`,
   `xtalk_intr_addr_get`) and calls `xbow_intr_preset`.
-  `xbow_intr_preset` writes `(vector << 24) & 0xff000000 | (target << 16) & 0xf0000 | (address >> 32) & 0xffff` to `+0x34` and the low 32 bits of the address to `+0x3c` (established). The values come
+  `xbow_intr_preset` writes `(vector << 24) & 0xff000000 | (target << 16) & 0xf0000 | (address >> 32) & 0xffff` to `+0x34` and the low 32 bits of the address to `+0x3c` (software expectation). The values come
   from the interrupt layer at run time, so none is in `xbow.o` (see the vector question below). The handler it is
   connected to is `xbow_errintr_handler`.
 - `0x50` status, read-and-clear (`xbow_errintr_handler`, `xbow.o`, offset 0xd1c, register traffic read in full): on
   entry it reads control (`+0x24`), the clear alias (`+0x54`), error command (`+0x44`), error upper (`+0x14`) and
-  error lower (`+0x1c`), then writes 0 to `+0x44` at once (established). It forms the 48-bit address
+  error lower (`+0x1c`), then writes 0 to `+0x44` at once (software expectation). It forms the 48-bit address
   `(upper & 0xffff) << 32 | lower` and the source number `(command >> 24) & 0xf`, and compares that number with the
   port it is examining. In the clear-alias value it tests bits 0, 2 and 5 (the strings the object carries are
   "Multiple Error", "XIO Error" and "Register Access Error"), bit `24 + (port & 7)` for each link's request, and
-  `(control & status) & 0x800000` for widget 0 (established). For a widget 0 error (bits 0, 2, 5) the routine prints
+  `(control & status) & 0x800000` for widget 0 (software expectation). For a widget 0 error (bits 0, 2, 5) the routine prints
   raw register values (status, control, command, upper, lower) and counts; it does not pass the captured command or
-  address to the error layer (established: no call follows on that path). For a link error with the illegal
+  address to the error layer (software expectation: no call follows on that path). For a link error with the illegal
   destination bit, when the command's source number equals the port, it calls `xbow_error_handler` with the address
-  (established).
+  (software expectation).
 - `0x108` link control (`xbow_attach`, `xbow.o`, loop at offset 0x1ec to 0x27c, read in full): for each port 8 to 15
   whose link is alive (`xbow_link_alive`) and whose widget is present (`xbow_widget_present`) it replaces the control
   word by `(old & 0xfffffe2f) | 0x3002b`: it clears bits 8, 7, 6 and 4 and sets bits 17, 16, 5, 3, 1 and 0
-  (established arithmetic). `xbow_enable_perf_counter` replaces bits 29:28 with the mode (0, 1 or 2; the range test
+  (software expectation arithmetic). `xbow_enable_perf_counter` replaces bits 29:28 with the mode (0, 1 or 2; the range test
   rejects 3 and negative values). `xbow_enable_perf_counter` returns -1 when a1 is outside 8 to 15, a2 is outside
   0 to 2 or a3 is outside 0 and 1 (checked before the lock). Under the lock it also returns -1 when the counter's
   byte at +37 is nonzero and a2 is nonzero, or when the other counter has the same port (byte +36) and a nonzero
@@ -120,7 +120,7 @@ scanned routine.
 - `0x118` and `0x120` (`xbow_prio_bw_alloc`, `xbow.o`, offset 0x2458, read in full): the register is `0x11c + 0x40 *
   (port & 7)` for sources 8 to 11 and `0x124 + ...` for sources 12 to 15; the field is 5 bits at `8 * (source & 3)`;
   the routine adds or subtracts a count converted from a byte rate by `xbow_bytes_to_gbr` (a division by 0x3d0900 =
-  4000000, rounded up) and refuses a result of 32 or more (established). `xbow_attach` fills an array of eight 64-bit
+  4000000, rounded up) and refuses a result of 32 or more (software expectation). `xbow_attach` fills an array of eight 64-bit
   values in its record with 0x2faf0800 (800000000) and another with 0; `xbow_prio_bw_alloc` compares sums with them.
   It returns 1 when it refuses the request and 0 when it stores it.
   It refuses when the new count (the request in register units plus the field's current value) is 32 or more, or
@@ -130,25 +130,25 @@ scanned routine.
   Their role as a bandwidth budget is inferred from the names.
 - `0x130` link reset (`xbow_reset_link`, IP27 `xbow.o` offset 0x21f4, IP30 0x1e3c, IP35 0x1dfc): save control, write 0
   to `+0x134`, delay `xbow_reset_delay` microseconds, poll status bit 31 with `us_delay` until set or a limit, restore
-  control (established). It returns 0 on success and -1 on timeout. The IP30 build takes the window from a constant
+  control (software expectation). It returns 0 on success and -1 on timeout. The IP30 build takes the window from a constant
   (0x9000000010000000) where the others use the record pointer.
 - `0x138` auxiliary status (`xbow_update_llp_status`, offset 0x1cd4, read in full): for each link it reads the
   auxiliary word (`+0x13c`) and then the clear alias (`+0x12c`); if the alias value has bit 31 set it adds bits 31:24
   to one 64-bit total and bits 23:16 to another, and it warns about any bit in `0x7fffffe7` (all but bits 4 and 3 and
-  bit 31). The order, auxiliary before clear, is established; that the clear alias also clears the counters is the
+  bit 31). The order, auxiliary before clear, is software expectation; that the clear alias also clears the counters is the
   specification's statement (compared below) and is not observable here. It reschedules itself every 100 ticks while a
   flag at record offset 452 is set.
 - `0x60` and `0x68` performance counters (`xbow_update_perf_counters` offset 0x19c0, `xbow_enable_perf_counter` offset
   0x1ae8, read in full): `xbow_attach` stores `xbow + 0x64` and `xbow + 0x6c` (the low words) in the two counter slots
-  of its record (established). Enable: write the mode into the link control, then clear 0x700000 in the counter word and
+  of its record (software expectation). Enable: write the mode into the link control, then clear 0x700000 in the counter word and
   write `(port - 8) << 20` there to select the link. Update: read the word, take `(word - last) & 0xfffff`, add it
   to a 64-bit total indexed by `(word >> 20) & 7`, store the new low 20 bits as `last`; it runs every 4 ticks
-  (established). The census shows the control write as a negative-displacement row (`0x40 * port - 0xf4`, which is
+  (software expectation). The census shows the control write as a negative-displacement row (`0x40 * port - 0xf4`, which is
   link control `0x10c + 0x40 * (port - 8)`) in `census-windows.tsv`.
 - Error save (`save_xbow_err` in the IP27 and IP35 `kernel.o`; the PROM routines at IP27 PROM `0x1fc08ff0`, I/O-board
   PROM `0x11c39e00` and IP35 PROM `0x1fc0aeec`): read status (`+0xc`), error upper (`+0x14`), error lower (`+0x1c`),
   error command (`+0x44`), and for each of the eight links the status (`+0x114 + 0x40 * n`) and auxiliary status
-  (`+0x13c + 0x40 * n`); none writes (established). The window is a constant plus the node number in bits 63:32; the
+  (`+0x13c + 0x40 * n`); none writes (software expectation). The window is a constant plus the node number in bits 63:32; the
   kernel object uses 0x92000000e0000000 and the PROMs 0x9200000000000000 for the same widget, so the constant is the
   processor's view and not a property of the chip.
 - The "link usable" test: `xbow_widget_present` (offset 0x864 in IP27 `xbow.o`) returns link auxiliary bit 5, except
@@ -156,12 +156,12 @@ scanned routine.
   status bit 31. The IP27 PROM (`0x1fc44bbc`) and IP35 PROM (`0x1fc4f3ec`) routines return 1 when both are set; for part 0xd100
   they return 1 for port 15 with neither bit read and without testing the manufacturer; otherwise present with alive
   clear prints "Widget present, but link not alive" and returns 0. The IP30 PROM routine (`0xbfc094f4`) is only
-  "present and alive" (established, all read in full).
+  "present and alive" (software expectation, all read in full).
 - **Does the test depend on the crossbar revision (a revision 3 part against a revision 5 part)? No.** The IP35 PROM routine
   reads the identification word at `+4` and extracts the part (bits 27:12) and the revision (bits 31:28), but the
   revision's only use is a shift count: it forms `1 << revision` and tests it for zero, which a 4-bit revision never is. So
   link 15 on a 0xd100 part is accepted at any revision, and every other link needs status bit 31 (`+0x114 + 0x40 x (n & 7)`)
-  and auxiliary bit 5 (`+0x13c + 0x40 x (n & 7)`) at any revision (established, PROM 6.210 at `0x1fc4f3ec`, read to the
+  and auxiliary bit 5 (`+0x13c + 0x40 x (n & 7)`) at any revision (software expectation, PROM 6.210 at `0x1fc4f3ec`, read to the
   return). Public captures show "ASIC XBOW Rev 3" on Origin 350, Onyx 350 and Tezro and "Rev 2" on Origin 300 and Fuel, so no
   revision-specific selection (public Origin 2000 captures show "Rev 4" and "Rev 5" midplane crossbars) is a rule the IP35 PROM tests. Whether
   silicon revisions differ in these two bits is unknown; no manual for the 0xd100 part is held. Also searched as: widget 0 discovery, link
@@ -169,7 +169,7 @@ scanned routine.
 
 ## PXBOW (part 0xd100)
 
-- **Established.** `xbow_widget_present` and `xbow_error_handler` (`xbow.o`, all three builds) read the
+- **Software expectation.** `xbow_widget_present` and `xbow_error_handler` (`xbow.o`, all three builds) read the
   identification word and, when the part (bits 27:12) is 0xd100 and the manufacturer (bits 11:1) is 0, treat port 15
   as present without reading its auxiliary status. The test is in the IP27 and IP30 objects too, so it is carried by
   every build, not only IP35. The kernel still reads link status bit 31 separately; the IP27 and IP35 PROM routines
@@ -178,7 +178,7 @@ scanned routine.
 - **Inferred.** The part that answers 0xd100 is the integrated crossbar the IP35 PROM and kernel expect on the IP53
   node board. The binaries carry no such name for it beyond the string `pxbow_port_io_enabled` in the IP35 kernel
   object; the link to the part number is reasoned from the use of 0xd100 in the PIC-class code, not read.
-- **Established, small.** No register offset is specific to part 0xd100: the census has two `pxbow` rows (slots 0x0
+- **Software expectation, small.** No register offset is specific to part 0xd100: the census has two `pxbow` rows (slots 0x0
   and 0x138 only).
 - **Unknown.** Whether a PXBOW has registers beyond the Crossbow map or the same map: the specification held here
   predates the part (revision 12.0 gives part 0). The same applies to part 0xd000, which the PROM routes down the
@@ -186,7 +186,7 @@ scanned routine.
 
 ## Access sequences
 
-**Attach and initialisation (established: `xbow_attach`, `xbow.o`).** In order: map the registers (768 bytes at
+**Attach and initialisation (software expectation: `xbow_attach`, `xbow.o`).** In order: map the registers (768 bytes at
 offset 0), read the identification word, build the record (the two counter pointers, the two arrays), allocate and
 connect the interrupt (`xtalk_intr_alloc`, `xtalk_intr_connect` with `xbow_errintr_handler`, which reaches
 `xbow_intr_preset`), register `xbow_error_handler` with `xwidget_error_register`, write widget 0 control 0x24, then
@@ -194,7 +194,7 @@ for each port 8 to 15 test alive and present and set link control as above; last
 `xbow_provider`. Nothing in `xbow.o` writes the packet time-out, the LLP control or the arbitration reload, so those
 keep whatever the PROM or reset left (reset values unknown).
 
-**PROM link bring-up (established, three small routines read in full).** IP27 PROM `0x1fc43758` and IP35 PROM
+**PROM link bring-up (software expectation, three small routines read in full).** IP27 PROM `0x1fc43758` and IP35 PROM
 `0x1fc4bd30` take the port in the second argument: read the link's clear alias (`+0x2c` of the link block), write link
 control `0x00080000` (bit 19: the LLP widget credit field 22:18 set to 2, every other bit clear), write both
 arbitration registers 0, [IP27 PROM only] write link reset 0, then poll link status bit 31 up to 100 times with a call
@@ -202,18 +202,18 @@ that takes 10. The IP30 PROM routine at `0xbfc6b198` reads link status once, wri
 arbitration registers 0 and reset 0, and does not poll. The IP35 PROM routine does not write the reset register.
 platforms/ip35/tezro-widget-11.md reads the same IP35 routine and the credit table that follows it.
 
-**SN2 PROM widget-0 lock (established for the accesses).** The SHub 1 PROM (snprom 10.54, `io_llp_setup`) reads status, writes status bits 9:6 to the lock slot (`+0xc0`) until it reads back the same 32-bit value (1 ms apart, no bound), updates three link words at `+0x118 + 0x40 * (link & 7)` and ends by writing 1 to the lock-clear slot (`+0xc8`). Detail: [the SHub II page](../shub_ii/README.md#the-widget-0-handshake-io_llp_setup-0xffab34b0-and-what-follows-it). That `+0xc0` is a lock acquire and `+0xc8` its release is inferred from the names in the 2.4 header; whether a PXBOW has them is unknown.
+**SN2 PROM widget-0 lock (software expectation for the accesses).** The SHub 1 PROM (snprom 10.54, `io_llp_setup`) reads status, writes status bits 9:6 to the lock slot (`+0xc0`) until it reads back the same 32-bit value (1 ms apart, no bound), updates three link words at `+0x118 + 0x40 * (link & 7)` and ends by writing 1 to the lock-clear slot (`+0xc8`). Detail: [the SHub II page](../shub_ii/README.md#the-widget-0-handshake-io_llp_setup-0xffab34b0-and-what-follows-it). That `+0xc0` is a lock acquire and `+0xc8` its release is inferred from the names in the 2.4 header; whether a PXBOW has them is unknown.
 
-**Error interrupt (established for the register traffic: `xbow_errintr_handler`).** See `0x50` above. After the reads
+**Error interrupt (software expectation for the register traffic: `xbow_errintr_handler`).** See `0x50` above. After the reads
 it re-arms by writing 0 to the error command word, handles each link whose request bit is set, and reports through the
 kernel error layer (`cmn_err`, `xbow_error_handler`, `xem_add_ioe`; the layer is not read).
 
-**IP30 PROM interrupt service (established: `0xbfc6ac2c`, read in full).** Reads status (`+0xc`); if `status &
+**IP30 PROM interrupt service (software expectation: `0xbfc6ac2c`, read in full).** Reads status (`+0xc`); if `status &
 0xff800000` is zero it returns the status. Otherwise, for each port 8 to 15 whose request bit `24 + (port & 7)` is
 set, it reads the link status (`+0x114`) and auxiliary status (`+0x13c`) and prints them. A flag starts as `status &
 0x24` and becomes 1 if any such link status has bit 17 or bit 1 set; when the flag is set it prints the error command,
 upper and lower words and, when its second argument is nonzero, writes 0 to the error command word. It never reads a
-clear alias (established); where those errors are cleared is not in this routine.
+clear alias (software expectation); where those errors are cleared is not in this routine.
 
 ## Against the published specification
 
@@ -291,7 +291,7 @@ open.
    time-out, max request time-out) the specification sets the link status bits and, for max request and max retry,
    marks the affected sources in auxiliary status bits 15:8; it does not say the packet's command or address is
    captured: **unknown**, and the kernel never reads bits 15:8.
-3. **Which interrupt vectors fire? (mechanism established; the number is software-chosen.)** The Crossbow sends an
+3. **Which interrupt vectors fire? (mechanism software expectation; the number is software-chosen.)** The Crossbow sends an
    interrupt as two double-word write packets to the address in the interrupt destination registers: the first, when
    the condition occurs, with the vector in data bits 7:0 and bit 8 set; the second, when every condition is cleared,
    with bit 8 clear; only one interrupt is outstanding however many errors occur (specification pp. 64 to 65). There
@@ -299,10 +299,10 @@ open.
    `xbow_intr_preset` from `xtalk_intr_vector_get`; the interrupt layer allocates the number at run time, so which
    number a product uses is not in `xbow.o`. The attach routine does fix the request: `xbow_attach` (`xbow.o` of the IP27, IP30
    and IP35 boot sets: duplicate the device descriptor, `ori` 1 into its flags, name it "Crossbow error", call `xtalk_intr_alloc`,
-   then `xtalk_intr_connect` with `xbow_errintr_handler`; read in full, established) asks for a widget-error interrupt, descriptor
+   then `xtalk_intr_connect` with `xbow_errintr_handler`; read in full, software expectation) asks for a widget-error interrupt, descriptor
    flag bit 0. What each processor chip does with that bit is in its own allocator:
    - IP30 (HEART): `do_heart_intr_alloc` maps flag bit 0 to the vector `51 + ((widget + 7) & 7)`, which for the Crossbow's widget 0 is **58**
-     (established from the two routines; the allocation is for widget 0 because the Crossbow is the widget the call is made for, inferred
+     (software expectation from the two routines; the allocation is for widget 0 because the Crossbow is the widget the call is made for, inferred
      from the argument being the Crossbow's own vertex). See devices/heart/README.md.
    - IP27 (Hub): the shared allocator `do_hub_intr_alloc` (`kernel.o` 0x22b8c, 688 bytes, read in full) turns descriptor flag bit 0
      into the flag word 4 for the level search; with a null descriptor it uses 8 (thread) or 0. Flag word 4 is the one `hubii_eint_init` uses for
@@ -311,18 +311,18 @@ open.
      Crossbow's number is a run-time level in that block, **inferred** to be 65 on a processor where only the II error took one first,
      and the vector field carries that level (inferred: the Hub's interrupt level is the packet's data byte).
    - IP35 (Bedrock): `xbow_attach` makes the same request. The IP35 allocator (`kernel.o` 0x22800; its flag handling at 0x22874 to 0x22888
-     and 0x229ac to 0x229cc read) maps descriptor flag bit 0 to the same flag word 4 and otherwise 8 or 0 (established). It calls
+     and 0x229ac to 0x229cc read) maps descriptor flag bit 0 to the same flag word 4 and otherwise 8 or 0 (software expectation). It calls
      `intr_heuristic` (`kernel.o` 0x1fc84, 980 bytes against 572 on IP27) with the request level -1 (any) and that flag word. The extra
      length is processor choice, not the level search: it takes the target from the descriptor (`intr_target_from_desc`, call at 0x1fd00) or the
      master node (`master_node_get`, 0x1fd9c) or neighbouring nodes (`physmem_select_neighbor_node`, 0x1fed4), and `intr_bit_reserve_test`
      (0x1fbdc) chooses a processor of the node when none is given (`intr_cpu_choose_from_node`) before the reservation. The level itself comes from
-     `do_intr_reserve_level` (0x1eea8, 564 bytes, read in full; **established**): with flag value 4 set, or a requested level of 64 or more,
+     `do_intr_reserve_level` (0x1eea8, 564 bytes, read in full; **software expectation**): with flag value 4 set, or a requested level of 64 or more,
      it works in the second block of 64 levels (a level below 64 with the flag clear uses the first block). A request of -1 takes the first slot
      of that block, counting up from 0, whose in-use bit (bit 0 of the word at +0x122c in the 48-byte slot record) is clear, sets the bit and
      returns the slot index plus 64; it returns -1 when all 64 are in use. That is the same rule as on IP27, so the Crossbow's level is the
      first free level of 64 to 127 on the target processor. `hubii_eint_init` (call at 0x17f9c) makes the identical request (no descriptor,
      level -1, flag word 4) for the II error interrupt. **Inferred**: the Crossbow gets 65 when the II error interrupt took 64 on the same
-     processor and nothing else holds a level in 65 to 124 there. **Processor choice (established for IP27, IRIX 6.5.7m source
+     processor and nothing else holds a level in 65 to 124 there. **Processor choice (software expectation for IP27, IRIX 6.5.7m source
      the SN kernel interrupt code; inferred for the 6.5.30 IP35 kernel):** with no descriptor target, `intr_heuristic` takes the master node of
      the device and `intr_cpu_choose` picks a processor of it: the only enabled one that accepts interrupts, else the one of the two with
      the smaller count of connected interrupts, with a tie going to the second processor (slice B). The count is incremented by
@@ -353,99 +353,99 @@ the records. Each entry below was read in full from `IP27/unix`.
   `hwgraph_fastinfo_get` on its argument; when the result is nonzero it compares the doubleword at +0 of the record
   with 0xc000000001437908 (held in the literal-pool slot at 0xc0000000014cdb28) and on a mismatch prints
   "%v xswitch_info_get bad fingerprint" with `cmn_err(0, ...)`, passing the vertex. It returns the record pointer on
-  every path, mismatch and null included. Established.
+  every path, mismatch and null included. Software expectation.
 - `xswitch_info_vhdl_set` (`IP27/unix` `0xc00000000006cacc`, 28 bytes) stores its third argument as the word at
   +0xc plus 4 times the index (second argument) of the record in its first argument. The guard is a signed
   `slti` against 16, so a negative index also stores; an index of 16 or more stores nothing. It returns no value.
-  Established.
+  Software expectation.
 - `xswitch_info_vhdl_get` (`IP27/unix` `0xc00000000006cae8`, 96 bytes) is the reader for the table that
   `xswitch_info_vhdl_set` fills. A zero record pointer is tested first and prints
   "xswitch_info_vhdl_get: null xswitch_info" with `cmn_err(0, ...)`, after which the routine carries on with the
   zero pointer. For a signed index below 16 it returns the word at +0xc plus 4 times the index; for any other
-  index it returns -1. Established.
+  index it returns -1. Software expectation.
 - `xswitch_info_master_assignment_set` (`IP27/unix` `0xc00000000006cb48`, 28 bytes) is the same shape as
   `xswitch_info_vhdl_set` over a second table of sixteen words: it stores the third argument at +0x4c plus 4 times
-  the index when the signed index is below 16 and does nothing otherwise. Established.
+  the index when the signed index is below 16 and does nothing otherwise. Software expectation.
 - `xswitch_info_master_assignment_get` (`IP27/unix` `0xc00000000006cb64`, 32 bytes) returns the word at +0x4c plus
   4 times the index when the signed index is below 16, else -1. It has no null test of the record pointer, unlike
-  `xswitch_info_vhdl_get`. Established.
+  `xswitch_info_vhdl_get`. Software expectation.
 - `xswitch_info_set` (`IP27/unix` `0xc00000000006cb84`, 32 bytes) takes a vertex and a crossbar record. It stores the
   fingerprint 0xc000000001437908 as a doubleword at +0 of the record (the store sits in the delay slot of the call,
   so it runs first) and calls `hwgraph_fastinfo_set` with the vertex and the record. It returns that call's
-  result and does not test for a null record. Established.
+  result and does not test for a null record. Software expectation.
 - `xswitch_info_new` (`IP27/unix` `0xc00000000006cba4`, 152 bytes) returns the crossbar record of a vertex,
   creating it when absent. It first calls `xswitch_info_get` and returns a nonzero result at once. Otherwise it calls
   `kmem_alloc` for 152 (0x98) bytes with flags 0 and stores 0 at +8, then loops sixteen times (counter masked to a
   byte) calling `xswitch_info_vhdl_set` and `xswitch_info_master_assignment_set` with -1 for each index, and ends with
   `xswitch_info_set` on the vertex and the new record. It does not test the allocation and never stores the word
-  at +0x8c or the doubleword at +0x90. Established.
+  at +0x8c or the doubleword at +0x90. Software expectation.
 - `xswitch_provider_register` (`IP27/unix` `0xc00000000006cc3c`, 40 bytes) calls `xswitch_info_get` on its first
   argument and stores its second argument, kept in a callee-saved register across the call, as the doubleword at
-  +0x90 of the record. It returns the record pointer and does not test it for null. Established.
+  +0x90 of the record. It returns the record pointer and does not test it for null. Software expectation.
 - `xswitch_info_link_is_ok` (`IP27/unix` `0xc00000000006cc64`, 24 bytes)
   marks one port usable: it ORs the bit `1 << port`
   (`sllv`, so the shift count is the low five bits of the second argument and no bound is checked) into the word at
   +0x8 of the record and stores it back in the delay slot of the return. It sets no return value; `v0` still holds the
-  mask. Established.
+  mask. Software expectation.
 - `xswitch_info_link_ok` (`IP27/unix` `0xc00000000006cc7c`, 36 bytes) is the test for the bit that
   `xswitch_info_link_is_ok` sets. For a signed port number below 16 it returns the word at +0x8 of the record ANDed
-  with `1 << port`; for any other port it returns 0. Established.
+  with `1 << port`; for any other port it returns 0. Software expectation.
 - `xswitch_reset_link` (`IP27/unix` `0xc00000000006cca0`, 28 bytes) is a forwarding stub: it calls `xbow_reset_link`
-  with the arguments it received, the delay slot being a no-op, and returns that call's result. Established.
+  with the arguments it received, the delay slot being a no-op, and returns that call's result. Software expectation.
 - `xswitch_id_get` (`IP27/unix` `0xc00000000006ccbc`, 40 bytes) reads the crossbar's id label. It calls
   `hwgraph_info_get_LBL` with the vertex, the label "_xswitch_id" (0xc0000000003c5638) and the stack slot at sp+0,
   then returns the word at sp+4, the low half of the doubleword the call leaves there. It does not clear the slot
-  and does not look at the call's own result. Established.
+  and does not look at the call's own result. Software expectation.
 - `xswitch_id_set` (`IP27/unix` `0xc00000000006cce4`, 36 bytes) attaches the id to a vertex: it moves its second
   argument into the third and calls `hwgraph_info_add_LBL` with the vertex and the label "_xswitch_id"
-  (0xc0000000003c5638), returning that result. Established.
+  (0xc0000000003c5638), returning that result. Software expectation.
 - `xswitch_vertex_init` (`IP27/unix` `0xc0000000000240c4`, 88 bytes) calls `kmem_zalloc` for 32 bytes with flags 0,
   runs `init_mutex` on the block with the name "xswvol" (0xc000000001405798) and a last argument of -1, and attaches
   the block to its vertex argument with `hwgraph_info_add_LBL` under the label "_xswitch_volunteer"
-  (0xc000000001405780). It returns no value and does not test the allocation. Established.
+  (0xc000000001405780). It returns no value and does not test the allocation. Software expectation.
 - `xwidget_info_chk` (`IP27/unix` `0xc00000000006c33c`, 44 bytes) zeroes the doubleword at sp+0, calls
   `hwgraph_info_get_LBL` with the vertex, the label "_xwidget" (0xc0000000003c5430) and that slot, and returns the
   doubleword left in the slot: the widget record pointer, or 0 when the label is absent. The call's own result is
-  ignored. Established.
+  ignored. Software expectation.
 - `xwidget_info_get` (`IP27/unix` `0xc00000000006c368`, 88 bytes) returns the widget record of a vertex. It calls
   `hwgraph_fastinfo_get`; a nonzero result has its doubleword at +0 compared with 0xc0000000014378f8 (the address of
   `widget_info_fingerprint`, from the slot at 0xc0000000014cdb20), and on a mismatch the routine prints
   "%v bad xwidget_info" (0xc0000000003c5440) with `cmn_err(0, ...)` and still returns the record. A null result
-  returns 0 with no message. Established.
+  returns 0 with no message. Software expectation.
 - `xwidget_info_set` (`IP27/unix` `0xc00000000006c3c0`, 88 bytes) attaches a widget record to a vertex. A nonzero
   record gets the fingerprint 0xc0000000014378f8 stored at +0x0, then the routine calls `hwgraph_fastinfo_set` with
   vertex and record and `hwgraph_info_add_LBL` with the label "_xwidget" (string at 0xc0000000003c5430) and the record
   as value. A null
-  record skips the fingerprint store only; both calls still run. It returns the second call's result. Established.
+  record skips the fingerprint store only; both calls still run. It returns the second call's result. Software expectation.
 - `xwidget_info_dev_get` (`IP27/unix` `0xc00000000006c418`, 52 bytes) returns the word at +8 of a widget record, the
   device vertex that `xwidget_register` stored there. A zero argument calls `panic` with
-  "xwidget_info_dev_get: null xwidget_info" (0xc0000000003c5458) and the load then follows. Established.
+  "xwidget_info_dev_get: null xwidget_info" (0xc0000000003c5458) and the load then follows. Software expectation.
 - `xwidget_info_id_get` (`IP27/unix` `0xc00000000006c44c`, 52 bytes)
   returns the unsigned byte (`lbu`) at +0xc, the
   widget number the record was registered under. For a zero argument it first calls `panic` with a message that names
-  this routine (0xc0000000003c5480). Established.
+  this routine (0xc0000000003c5480). Software expectation.
 - `xwidget_info_master_get` (`IP27/unix` `0xc00000000006c480`, 52 bytes) returns the word at +0x1c, the vertex of
   the master the widget reports to. The message for a zero argument, passed to `panic`, is at 0xc0000000003c54a8.
-  Established.
+  Software expectation.
 - `xwidget_info_masterid_get` (`IP27/unix` `0xc00000000006c4b4`, 52 bytes) loads the unsigned byte at +0x20 of the
   record: the master's widget number, stored by `xwidget_register` from its fifth argument. A zero argument goes to
-  `panic` with the message at 0xc0000000003c54d8 before the load. Established.
+  `panic` with the message at 0xc0000000003c54d8 before the load. Software expectation.
 - `xwidget_info_part_num_get` (`IP27/unix` `0xc00000000006c4e8`, 52 bytes) loads the word at +0x10, the part number
   copied from the identification record that `xwidget_register` was given. The `panic` message for a zero argument
-  sits at 0xc0000000003c5508. Established.
+  sits at 0xc0000000003c5508. Software expectation.
 - `xwidget_info_mfg_num_get` (`IP27/unix` `0xc00000000006c51c`, 52 bytes) loads the word at +0x18, the manufacturer
   number copied in by `xwidget_register` from word 8 of its identification record. A zero argument is reported
-  through `panic` with the message at 0xc0000000003c5538 first. Established.
+  through `panic` with the message at 0xc0000000003c5538 first. Software expectation.
 - `xwidget_info_name_get` (`IP27/unix` `0xc00000000006c550`, 52 bytes) returns the doubleword at +0x38, the pointer
   to the device name string `xwidget_register` allocated. As in its siblings a zero argument calls `panic`
-  (message at 0xc0000000003c5568) and the load follows. Established.
+  (message at 0xc0000000003c5568) and the load follows. Software expectation.
 - `xwidget_driver_register` (`IP27/unix` `0xc00000000006c630`, 116 bytes) takes a part number, a manufacturer number, a
   name and a flags word. When the doubleword at 0xc0000000014cb098 (the widget connection table) is still zero it calls
   `xtalk_init` first, restoring the four arguments from the stack afterwards. It then calls `cdl_add_driver` with
-  the table, the four arguments in order and a final 0, and returns that result. Established.
+  the table, the four arguments in order and a final 0, and returns that result. Software expectation.
 - `xwidget_driver_unregister` (`IP27/unix` `0xc00000000006c6a4`, 36 bytes) removes a driver: it calls
   `cdl_del_driver` with the table pointer read from 0xc0000000014cb098, its one argument and 0, and returns the
-  result. Unlike the register routine it never calls `xtalk_init`. Established.
+  result. Unlike the register routine it never calls `xtalk_init`. Software expectation.
 - `xwidget_register` (`IP27/unix` `0xc00000000006c6f0`, 292 bytes) builds the widget record. Its arguments are an
   identification record (three words), the device vertex, the widget number, the master vertex, the master's widget
   number and an optional attach-info value. It calls `kmem_alloc` for 64 bytes and stores in this order: byte +0x20,
@@ -454,51 +454,51 @@ the records. Each entry below was read in full from `IP27/unix`.
   `dev_to_name`). It then calls `dev_to_name` with a 256-byte stack buffer, `strlen`, `kmem_alloc` for length plus 1,
   `strcpy`, and stores the copy's address at +0x38. It calls `xwidget_info_set`, then `device_master_set` with the
   master vertex, then, only for a nonzero attach-info value, `async_attach_add_info`, and last `cdl_add_connpt` with the
-  table, words 0 and 8 of the identification record, the device vertex and 0, whose result it returns. Established.
+  table, words 0 and 8 of the identification record, the device vertex and 0, whose result it returns. Software expectation.
 - `xwidget_unregister` (`IP27/unix` `0xc00000000006c814`, 164 bytes)
   undoes `xwidget_register`. A null result from
   `xwidget_info_get` returns 1. Otherwise it calls `hwgraph_inventory_remove` with five -1 arguments, `cdl_del_connpt`
   with the table, the words at +0x10 and +0x18 of the record, the vertex and 0, `strlen` and `kmem_free` of the name
   with the `strlen` result as its size (one byte less than `xwidget_register` allocated), `blkclr` of the first 8 bytes of the
   record, and `kmem_free` of the record at 64 bytes. It returns 0 on that path and leaves the label and the
-  fast-info pointer in place. Established.
+  fast-info pointer in place. Software expectation.
 - `xwidget_error_register` (`IP27/unix` `0xc00000000006c8b8`, 52 bytes) calls `xwidget_info_get` and stores its
   second argument at +0x28 and its third at +0x30 of the record as doublewords, the handler and its argument that the
-  error path reads. It returns the record pointer and does no null test. Established.
+  error path reads. It returns the record pointer and does no null test. Software expectation.
 - `xwidget_reset` (`IP27/unix` `0xc00000000006c8ec`, 28 bytes)
   is a forwarding stub like `xswitch_reset_link`: it
-  calls `xswitch_reset_link` with the arguments it received and returns its result. Established.
+  calls `xswitch_reset_link` with the arguments it received and returns its result. Software expectation.
 - `xwidget_gfx_reset` (`IP27/unix` `0xc00000000006c908`, 120 bytes) resets a graphics widget. It calls
   `xswitch_reset_link` with its argument, then `xwidget_info_get` on the vertex. A null record calls `assfail` with
   "info != NULL" and line 1089 (0x441) and carries on. It then calls
   `xwidget_info_master_get`, `xwidget_info_id_get` and `hub_widget_reset` with the master vertex and the widget number,
-  returning the last result. Established.
+  returning the last result. Software expectation.
 - `xwidget_name_get` (`IP27/unix` `0xc00000000006c980`, 60 bytes) returns a printable name for a vertex. An argument of
   -1 returns the string "No Name" (at 0xc0000000003c55d0). Any other argument is passed to `xwidget_info_get` and the
-  record to `xwidget_info_name_get`, whose result is returned. Established.
+  record to `xwidget_info_name_get`, whose result is returned. Software expectation.
 - `xbow_mlreset` (`IP27/unix` `0xc00000000006cd08`, 8 bytes)
   is a bare return: it executes `jr ra` with a no-op in the
-  delay slot at 0xc00000000006cd0c, touches no register and sets no return value. It is 8 bytes of code. Established.
+  delay slot at 0xc00000000006cd0c, touches no register and sets no return value. It is 8 bytes of code. Software expectation.
 - `xbow_init` (`IP27/unix` `0xc00000000006cd10`, 80 bytes) calls `xwidget_driver_register` three times, in this order, with
   part 0xd100, then 0xd000, then 0, each with manufacturer 0, the name "xbow_" (0xc0000000003c5648) and flags 1. The
-  second part number is set in the delay slot of its call. It returns no value. Established.
+  second part number is set in the delay slot of its call. It returns no value. Software expectation.
 - `xbow_open` (`IP27/unix` `0xc00000000006d07c`, 52 bytes) is a privilege check: it calls `cap_able_cred` with the credential
   in its fourth argument and the capability mask 0x2000000000 (1 shifted left by 37, formed with `dsll32`). It returns 0
-  when the call returns nonzero and 1 when it returns zero. Established.
+  when the call returns nonzero and 1 when it returns zero. Software expectation.
 - `xbow_close` (`IP27/unix` `0xc00000000006d0b0`, 8 bytes)
   only returns 0: `jr ra` is followed by `move v0,zero` in the delay slot at 0xc00000000006d0b4, and
-  no call or memory access is made. Established.
+  no call or memory access is made. Software expectation.
 - `xbow_map` (`IP27/unix` `0xc00000000006d0b8`, 68 bytes) maps the crossbar for a user process. It calls
   `hwgraph_fastinfo_get` on its first argument, then `v_mapphys` with its second argument, the doubleword at +0x10 of
   that record, its fourth argument rounded up to a multiple of 16384 (`+ 16383`, ANDed with -16384), and -16384 as the
-  last argument. It returns the result of `v_mapphys`. Its third argument is not read. Established.
+  last argument. It returns the result of `v_mapphys`. Its third argument is not read. Software expectation.
 - `xbow_unmap` (`IP27/unix` `0xc00000000006d0fc`, 8 bytes)
   returns 0 and does nothing else: `jr ra` is followed by `move v0,zero` in the delay slot at
-  0xc00000000006d100, with no call or memory access. Established.
+  0xc00000000006d100, with no call or memory access. Software expectation.
 - `xbow_get_perf_counters` (`IP27/unix` `0xc00000000006e7d0`, 32 bytes) calls `hwgraph_fastinfo_get` on its argument and
-  returns that record pointer plus 64 (an address 0x40 into the record, not a loaded value). Established.
+  returns that record pointer plus 64 (an address 0x40 into the record, not a loaded value). Software expectation.
 - `xbow_get_llp_status` (`IP27/unix` `0xc00000000006e9bc`, 32 bytes) calls `hwgraph_fastinfo_get` on its argument and
-  returns the record pointer plus 320 (0x140), an address and not a loaded word. Established.
+  returns the record pointer plus 320 (0x140), an address and not a loaded word. Software expectation.
 
 ## Reset expectations
 
@@ -522,45 +522,45 @@ xswitch_info" (+40) and "_xswitch_id" (+88).
 - `xswitch_info_get` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x0, 84 bytes)
   takes a switch vertex in `a0`, calls `hwgraph_fastinfo_get` and returns 0 when that is 0. Otherwise it compares the
   doubleword at +0 of the record with the fingerprint address; on a mismatch it calls `cmn_err` (level 0, the bad-fingerprint
-  string, the vertex) and still returns the record. Established.
+  string, the vertex) and still returns the record. Software expectation.
 - `xswitch_info_vhdl_set` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x54, 28 bytes)
   takes a record in `a0`, a port in `a1` and a handle in `a2`. When the port is below 16 (a signed compare) it stores `a2` as a word
-  at +12 + 4 x port, and otherwise stores nothing. It does not test the record for 0. Established.
+  at +12 + 4 x port, and otherwise stores nothing. It does not test the record for 0. Software expectation.
 - `xswitch_info_vhdl_get` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x70, 96 bytes)
   takes a record in `a0` and a port in `a1`. A zero record calls `cmn_err` (level 0, the null-record string) and the routine goes on
   with the zero record. A port of 16 or more returns -1; otherwise it returns the word at +12 + 4 x port. So a zero record with a
-  small port is read from address 12 + 4 x port. Established.
+  small port is read from address 12 + 4 x port. Software expectation.
 - `xswitch_info_master_assignment_set` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0xd0, 28 bytes)
   takes a record, a port and a value in `a0` to `a2` and, when the port is below 16, stores the value as a word at +76 + 4 x port.
-  Established.
+  Software expectation.
 - `xswitch_info_master_assignment_get` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0xec, 32 bytes)
-  takes a record and a port and returns the word at +76 + 4 x port, or -1 when the port is 16 or more. Established.
+  takes a record and a port and returns the word at +76 + 4 x port, or -1 when the port is 16 or more. Software expectation.
 - `xswitch_info_set` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x10c, 32 bytes)
   takes a vertex in `a0` and a record in `a1`. It stores the fingerprint address as the doubleword at +0 of the record (the store
-  is in the delay slot of the call) and returns what `hwgraph_fastinfo_set` returns for the vertex and record. Established.
+  is in the delay slot of the call) and returns what `hwgraph_fastinfo_set` returns for the vertex and record. Software expectation.
 - `xswitch_info_new` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x12c, 152 bytes)
   takes a vertex in `a0` and returns the record `xswitch_info_get` already finds for it. When there is none it allocates 152
   bytes with `kmem_alloc` (flags 0), stores 0 at +8, sets all 16 vertex-handle words and all 16 master-assignment words to -1
   with `xswitch_info_vhdl_set` and `xswitch_info_master_assignment_set`, port by port, calls `xswitch_info_set` and returns the
-  new record. The provider doubleword at +144 is not written. Established.
+  new record. The provider doubleword at +144 is not written. Software expectation.
 - `xswitch_provider_register` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x1c4, 40 bytes)
   takes a vertex in `a0` and a provider pointer in `a1`. It calls `xswitch_info_get` on the vertex and stores `a1` as the
-  doubleword at +144 of the result, without testing the result for 0. Established.
+  doubleword at +144 of the result, without testing the result for 0. Software expectation.
 - `xswitch_info_link_is_ok` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x1ec, 24 bytes)
   takes a record in `a0` and a port in `a1` and ORs `1 << port` into the word at +8. It does not check the port against 16 and
-  returns nothing. Despite the question in its name it sets the bit. Established.
+  returns nothing. Despite the question in its name it sets the bit. Software expectation.
 - `xswitch_info_link_ok` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x204, 36 bytes)
   takes a record and a port and returns 0 for a port of 16 or more; otherwise it returns the word at +8 ANDed with `1 << port`, so
-  the result is that bit's value, not 1. Established.
+  the result is that bit's value, not 1. Software expectation.
 - `xswitch_reset_link` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x228, 28 bytes)
-  calls `xbow_reset_link` with its own arguments unchanged and returns that result. Established.
+  calls `xbow_reset_link` with its own arguments unchanged and returns that result. Software expectation.
 - `xswitch_id_get` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x244, 40 bytes)
   takes a vertex in `a0`, calls `hwgraph_info_get_LBL` with the label `_xswitch_id` and the address of a stack doubleword, and
   returns the low word of that doubleword. It does not test the status, so a vertex with no such label returns whatever the stack
-  slot held. Established.
+  slot held. Software expectation.
 - `xswitch_id_set` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x26c, 36 bytes)
   takes a vertex in `a0` and an identifier in `a1`, passes the identifier as the information word of `hwgraph_info_add_LBL` under the
-  label `_xswitch_id` and returns its result. Established.
+  label `_xswitch_id` and returns its result. Software expectation.
 
 ## Where common bring-up questions are answered
 
@@ -570,7 +570,7 @@ crossbar).
 - **A store to an empty or dead XIO port.** The Crossbow redirects a packet it cannot deliver to widget 0 with the
   packet's error bit set; widget 0 latches the command word and 48-bit address (first error only) and sets the receiving
   link's illegal-destination bit or the source link's destination-timeout bit. The packet is lost and no response comes
-  back. Established for a destination that is not a legal port and for a port whose link was alive; for a port whose link
+  back. Software expectation for a destination that is not a legal port and for a port whose link was alive; for a port whose link
   never came up the sources disagree on whether anything is recorded. Unknown: that case, would be settled by sending one
   request to an unpopulated port and reading widget 0 status and the source link's status afterwards. The details are in
   "Error reporting for a refused or timed-out register write" above and in
@@ -582,6 +582,65 @@ crossbar).
 - **Link reset byte order and offset.** The write is a 32-bit store to slot `+0x30` plus 4, absolute `0x134 + 0x40 * (port - 8)`
   from widget 0's base. Shipped code writes 0 or 1 and never reads the value back as meaningful, so byte order does not
   matter to what the chip does (inferred). See [link reset](family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects).
+
+## Behaviour notes
+
+Source for items marked "spec": the Crossbow ASIC Specification, revision 12.0, November 1996 (pages 19, 64 to 66, 79 to 81,
+84, 87 to 90, 93, 99), established as the specification's text; "software expectation" items are from IRIX and OpenBSD.
+
+- **Clearing idiom (spec).** The crossbar-wide status and each port's status have a second address, the read-and-clear alias:
+  a read returns the value and negates the error bits; clearing a port's status also acknowledges its auxiliary error
+  information. There is no write-one-to-clear anywhere in the chip, and writing to a read-and-clear register is an error.
+  The Hub clears by modify register and by writing ones, the Bridge by a group-clear register, the Crossbow by reading an
+  alias; a model copied from one will get the others wrong.
+- **The error command word gates further logging (spec).** Once it holds a command word no later error is recorded until
+  software writes to it; that write also clears both error address registers and the data is discarded.
+- **Offset `0x50`** is the target flush register in the common widget layout, and on the Crossbow the read-and-clear alias
+  of the widget 0 status register (spec). OpenBSD's header names it for the generic purpose.
+- **Widget 0 status and control (spec).** Status holds the eight per-link interrupt request bits at 31:24, the widget 0
+  interrupt request at 23, a register access error at 5, a crosstalk error at 2 and a multiple error at 0; control carries
+  the matching enables at 5 and 2. The specification gives control bit 1 a connection-timeout interrupt enable while its
+  own status register calls bit 1 reserved; where a Crossbow would report that condition is settled by neither the
+  specification nor the headers.
+- **Link control bit 31** is the interrupt enable for the link-alive event (spec); OpenBSD's constant names the same position
+  "alive", which is the status register's meaning. The link status register's five link-level error flags are at bits 7
+  down to 3 and bit 2 is reserved.
+- **Arbitration registers (spec).** Each holds a guaranteed-bandwidth count and a remainder weight for four source links,
+  the upper register covering links 8 to B and the lower C to F. A link cannot send to itself, so the self-referring field
+  is reused for widget 0 and should be programmed to `0x1f`.
+- **Packet timeout.** The specification's prose gives `0xffffff` while its table declares a 20-bit field defaulting to
+  `0x0fffff`; the table value is used (the prose cannot fit the field).
+- **Routing and DMA (spec).** The crossbar switches packets between widgets and has no descriptors or DMA engine. A device
+  issuing a 64-bit address cannot reach widget 0; that restriction is specific to the 64-bit form and does not make widget 0
+  illegal for a 32-bit mapped request.
+- **Base Origin 200 (software expectation, OpenBSD).** There is no Crossbow on the Origin 200 base module; widget 0
+  presents the Bridge's identity (vendor `0x36`, part `0xc002`), and OpenBSD, which reads widget 0's identification on
+  every boot, then takes its single-bridge path and probes widget 8 alone. When the configuration graph reports the node's
+  crossbar widget as 0 it substitutes `0xa` as the interrupt-carrying widget, a number that lands in the target-widget field
+  of the Bridge's interrupt packets.
+- **Where the revision changes behaviour.** Revision codes and the IP53 integrated crossbar are in
+  [family.md](family.md#2-revision-codes).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](#register-inventory) and [family.md](family.md#4-register-map) |
+| reset values | [family.md reset values](family.md#5-reset-values) and [Reset expectations](#reset-expectations) |
+| bring-up sequence | [family.md link-up, reset and port mapping](family.md#6-link-up-reset-and-port-mapping) and [Access sequences](#access-sequences) |
+| interrupts | [family.md error path](family.md#the-error-path) and [Behaviour notes](#behaviour-notes) |
+| DMA and descriptor formats | Not applicable: the crossbar switches packets between widgets and holds no descriptors or DMA engine; its routing rule for 64-bit addresses is in [Behaviour notes](#behaviour-notes) |
+| byte order | [Xbow overview](#xbow-crossbow): registers are 8-byte slots accessed as 32-bit words at slot offset plus 4, and link reset byte order does not matter ([Where common bring-up questions are answered](#where-common-bring-up-questions-are-answered)) |
+| error behaviour | [Error reporting for a refused or timed-out register write](#error-reporting-for-a-refused-or-timed-out-register-write) |
+| timing and ordering | [family.md training and timing](family.md#training-and-timing) |
+| revision differences | [family.md revision codes](family.md#2-revision-codes) |
+| software expectations | [Routines of the IP27 kernel that keep the widget and switch records](#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix) |
+| pixel formats and arithmetic | Not applicable: the crossbar carries packets, never pixel data |
+| algorithms | [Behaviour notes](#behaviour-notes) (arbitration bandwidth and remainder weights) |
+| errata and driver workarounds | [Behaviour notes](#behaviour-notes) (the specification's printed-page defects and the OpenBSD naming differences) |
+| board wiring | [family.md: which widget sits behind which port](family.md#which-widget-sits-behind-which-port) |
+
+Checklist: complete
 
 ## Open
 
