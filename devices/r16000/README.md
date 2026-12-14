@@ -118,7 +118,7 @@ The IRIX 6.5.30 flash updater (`eoe_6530m` overlay, 115,384 bytes, SHA-256 `718e
 | Section | Answer |
 |---|---|
 | register map | [What the R16000 shares with the R10000 family (inferred)](#what-the-r16000-shares-with-the-r10000-family-inferred) and [Identity word and printed revisions](#identity-word-and-printed-revisions) |
-| reset values | [Config0 reset words](#config0-reset-words) (firmware table values, not read from a part) and [Reset-mode word in the IRIX flash updater](#reset-mode-word-in-the-irix-flash-updater); PRId, FCR0 and Diagnostic reset values are under [Unknown](#unknown-and-what-would-settle-it) |
+| reset values | Unknown: the PRId, FCR0, Config0 and Diagnostic values the processor itself presents at reset (the Config0 words on this page are firmware table values, not reset values); would be settled by a reviewed R16000 manual or a raw read at reset before any firmware write. Firmware values: [Config0 reset words](#config0-reset-words) and [Reset-mode word in the IRIX flash updater](#reset-mode-word-in-the-irix-flash-updater) |
 | bring-up sequence | [Short answers](#short-answers) (the PROM's early Config compare against the flashed word) and [Reset-mode word in the IRIX flash updater](#reset-mode-word-in-the-irix-flash-updater) |
 | interrupts | [Interrupts, timer, errors and byte order (inferred)](#interrupts-timer-errors-and-byte-order-inferred) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and no descriptors; its system interface carries requests and responses |
@@ -130,7 +130,7 @@ The IRIX 6.5.30 flash updater (`eoe_6530m` overlay, 115,384 bytes, SHA-256 `718e
 | pixel formats and arithmetic | [Floating point](#floating-point) (denormal and conversion-to-long rules); no pixel path |
 | algorithms | [Short answers](#short-answers) (how the printed tap is formed from Config0 bits 28:25 and 22, and the PROM's table-row selection rule) |
 | errata and driver workarounds | [What public software expects](#what-public-software-expects) and [Diagnostic register and the PROM](#diagnostic-register-and-the-prom) (driver and kernel handling of the part); no R16000 errata sheet is held (Library searched 2026-12-13, see [the manual search](#search-for-a-public-r16000-manual-september-2026)) |
-| board wiring | [product-populations.md](product-populations.md#listings-by-board) (node boards by part number) and [Short answers](#short-answers) (PIMM and C-brick populations; 800 MHz C-brick board word unknown) |
+| board wiring | [product-populations.md](product-populations.md#listings-by-board) (node boards by part number) and [Short answers](#short-answers) (PIMM and C-brick populations); the 800 MHz C-brick board word and PIMM part are open items under [Unknown](#unknown-and-what-would-settle-it) |
 
 Checklist: complete
 

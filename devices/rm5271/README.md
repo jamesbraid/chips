@@ -141,6 +141,16 @@ The part reads a 256-bit serial stream clocked at SysClock divided by 256, once 
 | `Reset*` must be asserted for any reset; `ColdReset*` for power-on or cold reset; `Reset*` alone asserted synchronously starts a warm reset | established | DS p. 14 |
 | Architectural register values after cold, soft and NMI entries, the reset vector, ErrorEPC and Status effects | unknown. The R5000 page's vector and Status rules are NEC R5000 text, not RM5271 text. Would be settled by the RM5200 Family User Manual (not held) or a raw register dump after reset | none |
 
+## Error detection
+
+What the data sheet says about errors (Quantum Effect Devices, *RM5271 Microprocessor*, document rev. 1.3). Established as the sheet's statements.
+
+- Parity coverage: instruction cache per word, data cache per byte with a single parity bit on the tag, secondary cache per byte (Table 3, p. 9; pp. 7-8). No error correction is mentioned for any of them.
+- The SysAD bus is protected by an 8-bit parity check bus, SysADC[7:0], valid during data cycles (pp. 9, 13). SysCmdP is reserved: unused on input and zero on output for the RM5270 (p. 13).
+- The SysCmd data identifier carries a flag that the data contains an error (p. 10), so an external agent can report a bad data word to the processor.
+- Registers 26 (ECC) and 27 (CacheErr) exist (Figure 3, p. 5). The sheet gives neither layout, says nothing about what a parity error does to the pipeline, and does not describe a Cache Error exception. Those are unknown; the family manual is not held.
+- NMI* is ORed with bit 6 of the interrupt register (p. 14); see [Interrupts, timer and reset](#interrupts-timer-and-reset).
+
 ## CACHE operations and Config as drivers use them
 
 | Fact | Rating | Source |
@@ -174,12 +184,12 @@ Read against [devices/r5000](../r5000/README.md): PRId implementation `0x28` ins
 | Section | Answer |
 |---|---|
 | register map | [CP0 registers](#cp0-registers), [Identity](#identity) and [Config fields](#config-fields) |
-| reset values | Unknown: the architectural reset values of every register (the data sheet gives none and the R5000 rules are another vendor's text); would be settled by the RM5200 Family User Manual (not held) or a raw register dump after cold reset on a part. The reset pins are under [Interrupts, timer and reset](#interrupts-timer-and-reset) |
+| reset values | Unknown: the architectural register values after cold, soft and NMI entry (the data sheet gives only the reset pins and the mode stream); would be settled by the RM5200 Family User Manual (not held) or a raw register dump after cold reset on a part. What the sheet does give is under [Interrupts, timer and reset](#interrupts-timer-and-reset) and [Boot-time mode stream](#boot-time-mode-stream) |
 | bring-up sequence | [Boot-time mode stream](#boot-time-mode-stream); the O2 PROM side is [the PROM's use of Config](../../platforms/ip32/prom-r5000.md#where-the-prom-writes-config) |
 | interrupts | [Interrupts, timer and reset](#interrupts-timer-and-reset) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and no descriptors; its only inbound path is the external write to the interrupt register, under Interrupts |
 | byte order | [Boot-time mode stream](#boot-time-mode-stream) (stream bit 8 ORed with the `BigEndian` pin) and [the O2 byte-order page](../../platforms/ip32/reset-byte-order.md#2-r5000-rm52xx-and-rm7000-crime-11-era) |
-| error behaviour | Unknown: the CacheErr and ECC layouts and the Cache Error exception on this part (the sheet states parity on the primary caches and the secondary, see [More on the caches](#more-on-the-caches)); would be settled by the RM5200 Family User Manual (not held) |
+| error behaviour | Unknown: the ECC and CacheErr layouts and what a Cache Error exception does on this part (the sheet shows only that registers 26 and 27 exist); would be settled by the RM5200 Family User Manual (not held). What the sheet states is under [Error detection](#error-detection) |
 | timing and ordering | [Interrupts, timer and reset](#interrupts-timer-and-reset) for Count and [CACHE operations and Config as drivers use them](#cache-operations-and-config-as-drivers-use-them) for the K0 write hazard |
 | revision differences | [Differences from the R5000](#differences-from-the-r5000) and [Identity](#identity) |
 | software expectations | [Modules, options and software](#modules-options-and-software) and [CACHE operations and Config as drivers use them](#cache-operations-and-config-as-drivers-use-them) |
