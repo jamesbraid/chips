@@ -63,7 +63,7 @@ The implementation byte and the printing rule above give the raw PRId low 16 bit
 | R12000 2.1, 2.3, 2.5 | `0x0e21`, `0x0e23`, `0x0e25` | O2, Octane, Origin 200, Origin 2000, Onyx2 | `0x0e23` on an O2 (NetBSD print, above) and on Origin-class machines (Linux prints) |
 | R12000 3.3, 3.5 | `0x0e33`, `0x0e35` | Octane, Octane2, Origin 2000, Onyx2, Origin 3000, O2 (3.5) | `0x0e35` on a 360 MHz Origin 200 (Linux print, below) |
 | R14000 1.4 | `0x0f14` | Origin 2000, Onyx2 (500 MHz) | `0x00000f14`, two 2017 Linux Oops prints |
-| R14000 2.3, 2.4 | `0x0f23`, `0x0f24` | 2.3: Fuel (500 MHz), Octane (550 MHz); 2.4: Octane and Octane2 (500, 600 MHz), Origin 300 (500, 600 MHz) | `0x00000f24` on an Octane (2019 Linux print); none held for the Origin 300 |
+| R14000 2.3, 2.4 | `0x0f23`, `0x0f24` | 2.3: Fuel (500 MHz), Octane (550 MHz); 2.4: Octane and Octane2 (500, 600 MHz), Fuel (600 MHz), Origin 300 (500, 600 MHz) | `0x00000f24` on an Octane (2019 Linux print); none held for the Origin 300 |
 | R16000 2.1, 2.2, 3.0 | `0x0f41`, `0x0f42`, `0x0f50` | Origin 350, Onyx 350, Onyx4, Tezro | `f50` printed by the IP35 PROM on a 1.0 GHz Tezro ([R16000 page](../r16000/README.md)) |
 
 Notes. The Fuel PROM and the Origin 300 PROM carry the R14000 revisions as `f23` and `f24` in their own printed CPU records, which agrees with the rows above (inferred; those PROM images were not re-read for this page). The floating-point word is `0x0900` in the raw prints in [Raw register prints](#raw-register-prints-per-part). For every other part it is **unknown** or inferred: the Octane and O2 inventory path reads the floating-point implementation register directly and prints `0.0` for the revision, and the Origin, Fuel and Tezro path copies the CPU word into the FPU line, so those prints say nothing about the raw register (software expectation; see [What software keys on](#what-software-keys-on-software-expectation)). A model of any of these parts presents `0x0900` as a labelled choice, not as a measurement.
@@ -152,7 +152,7 @@ One row per distinct tuple seen in published `hinv` listings (owners' posts and 
 | Origin 3200/3400 (IP35) | R12000 3.5 | 400 MHz | 8 MB | R12000A at launch (108-0266-001) |
 | Origin 3000 C-brick | R14000 | 500 MHz | 8 MB | R14000 (108-0266-001); no IP35 listing |
 | Fuel (IP34) | R14000 2.3 | 500 MHz | 2 MB | R14000A (press release) |
-| Fuel (IP34) | R14000 2.3 | 600 MHz | 4 MB | not stated |
+| Fuel (IP34) | R14000 2.4 | 600 MHz | 4 MB | not stated; observed on one Fuel (OpenBSD dmesg, "R14000 CPU rev 2.4 600 MHz", 4096 KB L2); no held print shows a 600 MHz Fuel as 2.3 |
 | Fuel (IP34) | R16000 2.2 | 800 MHz | 4 MB | a 2004 poster's "800MHz R16000A", not an SGI statement |
 | Origin 300 (IP35) | R14000 2.4 | 500 MHz | 2 MB | not stated |
 | Origin 300 (IP35) | R14000 2.4 | 600 MHz | 4 MB | not stated |
@@ -185,7 +185,7 @@ Raw means a register value printed unmodified by software that reads it (Linux p
 | R12000 2.1, 3.5 (O2) | `0x0e21`, `0x0e35` | `0x0900` | 1 MB, 2 MB printed | low 16 bits are software expectations through the IP32 kernel path; no raw O2 3.5 print, so inferred |
 | R14000 2.4 (Octane) | `0x00000f24` | `0x00000900` | 2 MB, 128 B (SS 2, SB 1) | observed raw (2019 Linux print, 600 MHz Octane; the FIR line comes from a custom kernel whose source is not retained) |
 | R14000 2.4 (Origin 300) | `0x00000f24` | inferred `0x0900` | 2 MB or 4 MB printed | PRId printed; FIR inferred |
-| R14000 2.3 (Fuel, Octane 550 MHz) | `0x00000f23` | inferred | 2 or 4 MB printed | PRId printed |
+| R14000 2.3 (Fuel 500 MHz, Octane 550 MHz) | `0x00000f23` | inferred | 2 or 4 MB printed | PRId printed |
 | R14000 1.4 (Origin 2000) | `0x00000f14` | inferred | 8 MB printed | PRId observed raw (Linux Oops prints, 2017) |
 | R16000 2.1, 2.2, 3.0 | `0x0f41`, `0x0f42`, `0x0f50` | unknown | 4, 8 or 16 MB printed | PRId printed; `f50` printed by the IP35 PROM on four 1.0 GHz Tezro processors; FIR and Config unknown |
 
