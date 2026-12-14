@@ -58,13 +58,13 @@ first-stage `0xbfc009c0` branch.
 
 | Writer | Address (4.18) | Field and value | When | Grade |
 |---|---|---|---|---|
-| first stage, reset path | `0xbfc0063c` read, `0xbfc00650` write | K0 := 3; other bits kept | every CPU, before any cache or RAM use | established (4.8 and 4.18); inferred for the sixteen other images, which show the same first-stage Config write count (two before 4.14, three from 4.14) |
-| first stage, cache and TLB initialiser (`0xbfc019b0`, called at `0xbfc006d4`) | `0xbfc01b3c` (4.8: `0xbfc019e4`) | SE := 0 | PRId `0x23` or `0x28`; in 4.8 and earlier every CPU except `0x09` | established |
-| same, RM7000 branch | `0xbfc01a64` | SE := 0 and bit 3 := 0 | PRId `0x27` only (4.14 and later) | established |
-| `post1` copy of the same initialiser | `0xbfc068cc`, `0xbfc067f4` | as above | when the POST code re-runs the cache initialiser | established |
-| `post1` POST secondary-cache test, via the setter at `0xbfc0712c` | calls at `0xbfc08390` (SE := 1) and `0xbfc083a4` (SE := 0) (4.8: `0xbfc08280`, `0xbfc08294`) | SE := 1, one Index Writeback Invalidate S at `0x80000000` (`0xbfc07268`), SE := 0 | during POST, only when SC is **set** (the code shifts Config left 14 and skips the block when bit 17 is clear) | established |
-| `post1`, just before it jumps into the firmware | `0xbfc0462c` read, `0xbfc04644` write | K0 := 3 again | every CPU, after the firmware segment checksum passes | established |
-| firmware | none on the R5000 route | | | established for 4.18 and 4.8 |
+| first stage, reset path | `0xbfc0063c` read, `0xbfc00650` write | K0 := 3; other bits kept | every CPU, before any cache or RAM use | software expectation (disassembly; 4.8 and 4.18); inferred for the sixteen other images, which show the same first-stage Config write count (two before 4.14, three from 4.14) |
+| first stage, cache and TLB initialiser (`0xbfc019b0`, called at `0xbfc006d4`) | `0xbfc01b3c` (4.8: `0xbfc019e4`) | SE := 0 | PRId `0x23` or `0x28`; in 4.8 and earlier every CPU except `0x09` | software expectation |
+| same, RM7000 branch | `0xbfc01a64` | SE := 0 and bit 3 := 0 | PRId `0x27` only (4.14 and later) | software expectation |
+| `post1` copy of the same initialiser | `0xbfc068cc`, `0xbfc067f4` | as above | when the POST code re-runs the cache initialiser | software expectation |
+| `post1` POST secondary-cache test, via the setter at `0xbfc0712c` | calls at `0xbfc08390` (SE := 1) and `0xbfc083a4` (SE := 0) (4.8: `0xbfc08280`, `0xbfc08294`) | SE := 1, one Index Writeback Invalidate S at `0x80000000` (`0xbfc07268`), SE := 0 | during POST, only when SC is **set** (the code shifts Config left 14 and skips the block when bit 17 is clear) | software expectation |
+| `post1`, just before it jumps into the firmware | `0xbfc0462c` read, `0xbfc04644` write | K0 := 3 again | every CPU, after the firmware segment checksum passes | software expectation |
+| firmware | none on the R5000 route | | | software expectation (4.18 and 4.8) |
 
 The `post1` setter `0xbfc0712c` is called only by the POST test above. The firmware has a setter (`0x81004df0`; 4.8:
 `0x81004c00`) and getters (`0x81004de0`, `0x81022ba8`; 4.8: `0x81004bf0`); no call or data pointer to the firmware setter
