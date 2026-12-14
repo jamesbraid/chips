@@ -222,6 +222,8 @@ routine is not read. Purpose: ordering PIO writes by making an interrupt arrive:
 With a zero mask the branch at `0x13f8` goes to the unlock at `0x13c0` and no pin is chosen (software expectation for the
 branch; the value returned on that path is not read). The pin index comes from the helper `ms1bit`, whose body is not read.
 
+In the IRIX 6.5.30 IP35 PIC attach (software expectation, shipped-binary reading), one system-type query chooses which interrupt pin the flush workaround borrows. The attach otherwise branches on part number, manufacturer number and PIC revision 1, and the bridge diagnostic reads no product type, so no behaviour on this page depends on the query. Linux and OpenBSD choose PIC behaviour by chip flavour, never by product.
+
 **Error interrupt service (software expectation: `pcibr_error_intr_handler` at 0x9bb4, the counting routine at 0x9a4c and `pcibr_error_dump` at 0x891c of IP35 `pcibr.o`, all read in full).**
 The handler takes the bridge record in `a0`, finds it in the global list of bridge records (no match: `panic`, "is not a pcibr_soft!"), then:
 

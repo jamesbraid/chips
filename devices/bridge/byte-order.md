@@ -135,6 +135,16 @@ Consequences for the questions that keep coming up:
   written only by `pcibr_device_flags_set`, whose one caller (a Fibre Channel driver) passes a no-write-gather flag. No caller of the
   whole-slot endianness routine exists in either kernel by the call patterns searched (direct `jal`, provider-table loads, `jalr`
   through offset `0xf0`); a run-time computed dispatch would not be found. Established (disassembly).
+- **What IRIX 6.5.30 programs on an XBridge (software expectation, disassembly of the shipped `unix.IP27` and `unix.IP35`).** The PCI-bridge code is the same logic for Bridge, XBridge and PIC; the kernel recognises the XBridge by part number `0xd002` and manufacturer `0x24` in the widget identification register. Where a mapping's swap request goes:
+
+  | Window | Where IRIX puts the swap request on an XBridge |
+  |---|---|
+  | 32-bit direct | Device register bit 19, written per mapping request as on the Bridge |
+  | 64-bit direct | address bit 55, set only by a byte-stream request and cleared by a word-values one; the device register is never consulted, and a 64-bit request never writes bit 19 |
+  | translated | PCI address bit 29, starting from the slot's bit-20 shadow, then set by a byte-stream request and cleared by a word-values one; a translated request never writes bit 20 |
+
+  IRIX 6.5.30 never sets ATE bit 5: no path in its translation-entry builder produces it, which agrees with the Linux `v2.5.40` behaviour on this page and with the revision-2 compatibility rule. Control bits 22 and 23 and Device bit 13 follow the same first-use and per-PIO-mapping rules as the Bridge, with byte-stream requests the only way to set them. In PCI-X mode a 64-bit mapping keeps only attribute bits 55 and 56, so the swap request survives there. The 6.5.5 and 6.5.7 source does not know the XBridge, so nothing older corroborates these rules.
+- **Observed on a model run of IRIX 6.5.30 on an Origin 300 (IP35)**, a guest's programming, not hardware: the QL12160 SCSI controller's queues and data used 64-bit addresses with bit 55 set; the IOC3's 64-bit addresses carried no bit 55; one further function used the 32-bit direct window; no device used a translated address, so neither bit 29 nor ATE bit 5 was exercised. The XBridge's own Device and Control registers were not read in that run, so the values of bits 13, 19 and 22 there are unknown for the Origin 300; reading `Device(x)` and Control through the IP35 I/O window during a booted IRIX run would show them.
 - Flags requested by driver (6.5.30): QLogic ISP1040 `ql` byte stream and 64-bit, on firmware load, queues and data; IOC3 `ef`
   neither; Tigon 2 `eg` neither; BCM5701 `tg` (SGI subsystems `10a9:8010` to `8012`) neither; BCM5704 and 5704S `tg` (`10a9:8013` and
   `8014`) byte stream when PCI State bit 2 is set and neither when clear; Xframe `xg` byte stream (the `xg` object is IP35's, run on
