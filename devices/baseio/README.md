@@ -58,6 +58,7 @@ page does not change it.
 The owner's `hinv` does not show a PCI function for the genlock card, so the listing does not say whether that
 unit had one fitted. The listing shows no function at slot 4. The [IOC3 page](../ioc3/README.md) covers
 the chip's own functions behind each slot.
+The `hinv -v` lines print each function's PCI adapter vendor and device in decimal: vendor 4215, device 4128 for the SCSI controllers (`0x1077:0x1020`, the QLogic ISP10x0 family), vendor 4265 device 3 for the IOC3s (`0x10a9:0x0003`) and vendor 4265 device 5 for RAD1 (`0x10a9:0x0005`). The second listing in the owner's thread covers only this board's Bridge and shows no other function, so the five slots above are the whole of it (established, [4]).
 
 ## Chips on the board
 
@@ -83,6 +84,9 @@ The SCSI controllers are QLogic parts, as in the placement table above. Figure 2
 through a differential transceiver, but the owner's `hinv` and the Onyx2 guide [2] both give single-ended. The
 difference may come from the standard BaseIO's drawing versus the BaseIO-G's hardware. No guest-visible effect
 of it is known. **Unknown.**
+- **Board layout (Theory of Operations, Figure 2-26; inferred from the figure).** One SCSI controller is cabled to the midplane connector and the other to a board-edge connector; the BaseIO-G variant also draws the MIO connector. The figure does not name the SCSI parts.
+- **MIO block diagram (Figure 2-27 of [1]; inferred from the figure).** The MIO daughtercard's connector joins the 32-bit parent PCI bus to the MIO IOC3 and to the RAD1 audio ASIC. The MIO IOC3 fronts a Mach5 Super I/O the same way the board IOC3 fronts its own Super I/O: the keyboard and mouse leave the IOC3, and the parallel port and both serial ports leave the Mach5. RAD1 drives the audio ports through the TLC320AD58 stereo codec and the CS8412-CS AES3 receiver, and a one-wire board-identity part sits on the MIO IOC3. SGI's text gives most of the audio functions to RAD1. The IOC3 board-identity type for the MIO IOC3 is `0xc301` (serial ports and PS/2, no Ethernet or clock; [the IOC3 page](../ioc3/README.md)). No photograph shows a legible Mach5 marking, so the Mach5 rests on Figure 2-27 alone.
+- **Audio-section photographs.** RAD1 is marked `RAD1 REV B / SGI 1996 / made in Korea` on one unit and, at higher resolution on a second, `LSI L2A0470 RAD1 REV B / SGI 099-0142-002`, the same chip. A second, higher-resolution photograph shows the CS8412-CS, the TLC320AD58 and at least one CS3310-KS, and no CS4297 anywhere (inferred from the photographs).
 
 ## Interrupt paths
 
@@ -110,6 +114,7 @@ ends in `/pci/2` and appends `/ei`. The interface next to the system console als
 
 The IOC3 page holds the register, acknowledgement and pulse-timing contract for the IOC3 side of these paths.
 The Bridge page holds interrupt aggregation and crosstalk delivery.
+The external return is a separate source from the local output event. With a cable looping the output to the input, the BaseIO opto-isolator makes the incoming pulse visible on its falling edge one 23.4-microsecond pulse width after the local rising-edge event (inferred from the figure and the IOC3's pulse rule, [8]).
 
 ## Subdevice enable word (IRIX)
 
@@ -181,6 +186,7 @@ the slot name, `module/<M>/slot/io1/baseio/pci/2/ioc3`, falling back to a `Mothe
 lookup fails is skipped. The clock-write routine also updates a leap-cycle marker at NVRAM offset `0x3883`. Grade:
 inferred (IRIX kernel disassembly [8]). The reads use a base address saved at boot and do not depend on the lookup.
 A board whose slot name is not `baseio` would therefore skip NVRAM writes, but no real board has been tested this way.
+IRIX prints a record as the board line of `hinv -mv`: the name right-aligned in sixteen columns, then `Board: barcode`, the barcode left-aligned in ten columns, `part`, the part number and `rev` with the revision, for example `BASEIO Board: barcode HSE188 part 030-0734-002 rev  N` (the field-to-column mapping is established by comparing a model's output with the owner's listing; the column widths are inferred from about ten real lines). The slot name comes from the record's name, not from the board type (inferred from the name rule above). A real plain BaseIO is inferred to name its slot `baseio`, and so to reach its Timekeeper in the NVRAM write routines, from this name rule; no real plain BaseIO has been tested.
 
 ## The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)
 
