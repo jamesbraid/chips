@@ -1,13 +1,13 @@
 # National Semiconductor PC87307 Super I/O (marked NS87307, also PC97307, SIOC1, SIOC2, PMC2) as wired in the Visual Workstation 320 and 540
 
-Mode: **spec-backed**. The datasheet is held (see [documents](../../platforms/visws/documents.md)): *PC87307/PC97307 Plug and
+Also called the Super I/O, SuperI/O, the "307" (the PROM's label for its 64-byte clock RAM), the NS87307 or the PC87307VUL/VJC package marking. Mode: **spec-backed**. The datasheet is held (see [documents](../../platforms/visws/documents.md)): *PC87307/PC97307 Plug and
 Play Compatible PC97 SuperI/O*, National Semiconductor, Preliminary, March 1998, 218 pages; page numbers below are printed
 pages, which equal file pages. The two parts it covers differ in the identification register and a stepping register. The
 board's documents call the chip the NS87307; reading that as the PC87307 is inferred from the shared number. Registers:
 [registers.md](registers.md) (111 registers). The board is in [platforms/visws](../../platforms/visws/README.md).
 
-**Grades** as on the [PIIX4 page](../piix4/README.md): *established* is a datasheet page or a shipped routine read in
-full (the latter a **software expectation**, not a measurement); *inferred* is a reasoned reading; *unknown* is not settled.
+**Grades** as on the [PIIX4 page](../piix4/README.md): *established* is a datasheet page; a shipped routine read in
+full is a **software expectation**, not a measurement and not established; *inferred* is a reasoned reading; *unknown* is not settled.
 Reset values are the datasheet's; none was read from a board.
 
 ## Configuration protocol (established, pp.24-27)
@@ -47,7 +47,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 - **Boot block, set-up step for the Super I/O.** Twenty-six index and data writes through 0x2e and 0x2f activate logical
   devices 0 to 8, put the GPIO block at 0xfc0 and the power management block at 0xfc8, and end by writing function enable
-  register 2 with bit 7 set. The step's count is established; the individual values of the writes are not decoded. The self-test activates the UARTs again.
+  register 2 with bit 7 set. The step's count is a software expectation (PROM disassembly); the individual values of the writes are not decoded. The self-test activates the UARTs again.
 - **Linux.** Selects device 7, writes the base 0xfc0 to 0x60 and 0x61 and 1 to 0x30; selects device 8 the same way with
   0xfc8; writes `fer2` bit 7 (the comment says it enables the GPIO registers); reads the GPIO data byte and keeps seven
   bits as the board revision (below 6 is revision 4, below 12 revision 5, otherwise 6 on a 320; the 540 is always 2). The
@@ -72,7 +72,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Linux trees 2.4.37.11, 2.6.23 and 2.6.39.
 
-**The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that the earlier reading counted and did not decode). Established:
+**The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that the earlier reading counted and did not decode). Software expectation (PROM disassembly):
 
 | Logical device | What the table writes | Notes |
 |---|---|---|
@@ -84,7 +84,7 @@ Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll
 | then, through the block just placed | port `0xfc8` = 1 (index), port `0xfc9` = `0x80` | function enable register 2 bit 7 (GPIO enable); function enable register 1 is never written, so it keeps its hard-reset value `0xff` and the clock function stays enabled |
 
 **Clock function (V-122).** The PROM activates the clock logical device at its reset base `0x70` (datasheet p.31 Table 2-14), interrupt 8, and the PROM's own `dumpcmos` command labels the device behind ports `0x70` and `0x71` with the PIIX4's RTCCFG
-bit 0 clear "307 64 byte CMOS" (`1.1005@0x1101860`, string at `0x1190b9c`) next to "PiiX4 256 byte CMOS" ([PIIX4 page](../piix4/README.md#the-boards-clocks-and-the-8254-which-chip-keeps-time)). Established: the board has the Super I/O's
+bit 0 clear "307 64 byte CMOS" (`1.1005@0x1101860`, string at `0x1190b9c`) next to "PiiX4 256 byte CMOS" ([PIIX4 page](../piix4/README.md#the-boards-clocks-and-the-8254-which-chip-keeps-time)). Software expectation (PROM strings and code): the board has the Super I/O's
 clock logical device live on the ISA side and the PROM uses 64 bytes of its RAM (a 16-byte tag at bytes `0x30` to `0x3f` and a one-shot marker in bytes `0x2e` and `0x2f`). Neither the HAL (it selects logical devices 0, 5, 6, 3, 4 and 1 only, for interrupt steering) nor
 Linux touches it. Whether it also keeps time, and what drives its clock input and battery: unknown. The keyboard and mouse
 controllers are the part's own (device 0 and 1 are activated and the PIIX4's external keyboard chip select is turned off by the boot block's XBCS write): inferred; the PROM's first port `0x60`/`0x64` access is in the main module's keyboard routine (`1.1005@0x110953b`), after step `0x10`.
@@ -97,7 +97,7 @@ the software touches. Valid end state for software: no dependency. The strap lev
 
 - **Parallel port base.** The reset base is 0x278 (base high byte 0x02, low byte 0x78, datasheet Table 2-16, p.32). The boot
   block's table writes the base high byte (index 0x60) = 0x03 and leaves the low byte, so the base becomes 0x378, which
-  matches the PROM's ARC configuration tree (established, from the decoded 26 writes in
+  matches the PROM's ARC configuration tree (software expectation, from the decoded 26 writes in
   [Clock and straps](#clock-and-straps)). The floppy controller's 0x3f2 and the UARTs' 0x3f8 and 0x2f8 match the reset values.
 - **Strap-dependent reset values (`sioc1`, `sioc2`, `pmc2`).** The datasheet gives these as ranges tied to the strap pins
   (pp.25, 34-35, 174), not as one value; the board's strap levels are unknown, so the table is the answer. Established:
@@ -122,9 +122,75 @@ the software touches. Valid end state for software: no dependency. The strap lev
 
 ## Unknowns
 
-- PC87307 or PC97307 on the board (the identification and stepping registers would say).
-- The strap settings: CFG0 (whether devices 0, 2 and 3 wake active), CFG1, CFG3 and CFG2, SELCS.
-- Whether the part's clock keeps time and has a battery, and whether its keyboard controller is the one the board uses (the PROM and the HAL use the PIIX4's clock for the time; see [Clock and straps](#clock-and-straps)).
-- What the floppy controller's drives are, and which status registers software reads.
-- What the board connects to the chip selects, the watchdog output and the multiplexed pins.
-- The wiring of the GPIO pins that carry the board revision, and what the pull-up and output type bits are set to.
+- Unknown: PC87307 or PC97307 on the board; would be settled by a read of the identification register (index 0x20: `0xc0` for the PC87307, `0xcf` for the PC97307, datasheet pp.34 and 35), a last-resort read needing the owner's approval, or a package photograph.
+- Unknown: the strap settings CFG0 (whether devices 0, 2 and 3 wake active), CFG1, CFG3 and CFG2, SELCS; would be settled by a read of 0x21, 0x22 and the `pmc2` register on a real board or the board schematic.
+- Unknown: whether the part's clock keeps time and has a battery, and whether its keyboard controller is the one the board uses (the PROM and the HAL use the PIIX4's clock for the time; see [Clock and straps](#clock-and-straps)); would be settled by a PROM `dumpcmos` capture over several power cycles on a real board and its schematic.
+- Unknown: what the floppy controller's drives are, and which status registers software reads; would be settled by a trace of the floppy driver on a real board, or the VisWS floppy cable's documentation.
+- Unknown: what the board connects to the chip selects, the watchdog output and the multiplexed pins; would be settled by the board schematic.
+- Unknown: the wiring of the GPIO pins that carry the board revision, and what the pull-up and output type bits are set to; would be settled by the board schematic or a read of the GPIO configuration registers on a real board.
+
+## Reset values
+
+- Reset values for each configuration register are the datasheet's, in `registers.md` in this directory (Tables 2-12 to 2-20, pp.30-34, and the bitmaps in 2.4 to 2.11). None was read from a board. Established as datasheet statements.
+- On a hard reset the strap pins choose the wake state (pp.24-25): with the base address straps at 11 the part wakes in the Config state at index 0x2e, data 0x2f; FDC, KBC and RTC wake active or inactive by CFG0; the clock multiplier, when configured, wakes enabled; every other logical device wakes inactive. The Plug and Play soft reset changes only the Activate registers (p.24). The function enable registers reset to 0xff (see the logical devices section).
+- Strap-dependent values (`sioc1`, `sioc2`, `pmc2`) are in [the disagreements section](#where-sources-disagree-or-say-more-than-the-datasheet); the board's straps are unknown (see Unknowns).
+- Software expectation: the PROM writes each device's activate register explicitly and never reads a reset value, so no shipped software relies on one.
+
+## Interrupts
+
+- The part has 13 IRQ outputs (datasheet 12.1, p.181). Per logical device, index 0x70 selects the level (1 to 15; 0 is none) and index 0x71 selects edge or level (bit 0) and polarity (bit 1); high polarity is push-pull, low is open drain with a brief strong pull-up (Table 2-8, p.29, and 12.1). Only the two UARTs may share a level (p.181). An IRQ output floats when no device is mapped, its device is inactive, or the device floats it (p.181). Established.
+- The keyboard, mouse and parallel port inputs are not affected by the polarity bit (p.181).
+- Board: the UARTs, floppy and parallel port reach the processors through the PIIX4's 8259 pair; the HAL's no-8259 route table instead steers IRQs 1, 3, 4, 6, 7 and 12 directly by writing the interrupt type register (see [What the firmware, the HAL and Linux do to it](#what-the-firmware-the-hal-and-linux-do-to-it) and [Board wiring](#board-wiring)). Software expectation.
+- The reset levels (UART1 IRQ 4, UART2 IRQ 3, parallel IRQ 7 and so on) are per-device reset values in registers.md.
+- Unknown: which level each IRQ output is wired to on the board for devices software never reprograms; would be settled by the board schematic.
+
+## DMA
+
+- Four 8-bit DMA channels can be mapped by index 0x74 and 0x75 of a logical device; value 4 (the cascade channel) means none, and two devices must not share a channel pair (Table 2-9, p.29, and 12.2, p.181). The part supplies DRQ, DACK and terminal count; the transfer is performed by the ISA DMA controller outside the chip. The floppy controller, the ECP parallel port and the second UART (separate receive and transmit selects, reset value 4 meaning none, Table 2-17, p.33) can use it.
+- There are no descriptors: the transfer is a single-address channel of the 8237 kind. The 8-bit address and count registers are the PIIX4's, not the Super I/O's ([PIIX4 page](../piix4/README.md)).
+- Software expectation: the PROM writes DMA select 3 for the parallel port (decoded writes above); no other DMA select write was found in held software.
+- Unknown: whether the board connects DRQ and DACK of any logical device; would be settled by the board schematic.
+
+## Error behaviour
+
+- Generic part behaviour is in the datasheet and is not repeated: UART link status errors (parity, framing, overrun, break), which raise the highest-priority UART interrupt and clear on reading the line status register (Table 7-3, p.144); floppy result phase status registers, 5.6.2 and p.85; the keyboard controller status register, 3.5.3 and p.48; the parallel port EPP time-out status bit in the ECP status register (p.121). Reserved configuration bits are kept, so software uses read-modify-write (above).
+- A logical device is reachable only while its activate bit and function enable bit are both set; a disabled device does not decode its ports (see the logical devices section). Whether an access to a disabled device returns all ones, a bus error or floats is not stated in the datasheet.
+- Unknown: what a read of a disabled or unclaimed port returns on this board; would be settled by a PROM `ioread` of one on a real board (last resort, needs the owner's approval).
+
+## Timing and ordering
+
+- Software expectation: the PROM programs a device's base, interrupt type, DMA select and configuration registers and sets the activate register last (decoded 26 writes in [Clock and straps](#clock-and-straps)), and enables GPIO through function enable register 2 after the power management block is placed.
+- A logical device must be selected with index 0x07 before its registers at 0x30 to 0xff are indexed (above, established).
+- The floppy controller's master reset must be at least 100 microseconds wide and returns its control outputs to inactive within 300 nanoseconds (Table 13-47, p.204). `pmc2` bit 7 reports a stable multiplier clock; the multiplier becomes stable at most 1.5 milliseconds after it is enabled (p.180), so software that uses it waits on that bit. Established.
+
+## Revision differences
+
+- The PC87307VUL and the PC97307VUL are described as functionally identical (p.1). They differ in the identification register (`0xc0` against `0xcf`) and the PC97307 has a stepping register (SRID, index 0x27, incremented on each tape-out; pp.34 to 36), so see [the sources-disagree section](#where-sources-disagree-or-say-more-than-the-datasheet).
+- The datasheet is the preliminary March 1998 issue; the value tables in it contradict each other in four places, recorded in the same section. Which part and stepping the board carries is unknown (see Unknowns).
+
+## Errata and driver workarounds
+
+- No errata sheet is held (Library search for the part number finds the datasheet and its PC87317 sibling only). The datasheet's own inconsistencies are listed in [the sources-disagree section](#where-sources-disagree-or-say-more-than-the-datasheet).
+- Driver workarounds (software expectation): the Linux 2.2 kernel writes the interrupt select of the first UART on a 320 revision 5 board (the 2.6 code drops it; see [questions/visws-open.md](../../questions/visws-open.md)); the HAL's no-8259 route table and 540 revision 0 table steer interrupts directly through the interrupt type register (above).
+- Unknown: any Super I/O erratum known to National Semiconductor for this part; would be settled by a PC87307 product change notice or errata sheet.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The nine logical devices](#the-nine-logical-devices) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Configuration protocol](#configuration-protocol-established-pp24-27) and [What the firmware, the HAL and Linux do to it](#what-the-firmware-the-hal-and-linux-do-to-it) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | Not applicable: an 8-bit ISA device; the only multi-byte quantities are base addresses held as separate most and least significant byte registers (indexes 0x60 and 0x61) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What the firmware, the HAL and Linux do to it](#what-the-firmware-the-hal-and-linux-do-to-it) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Not applicable (algorithms, pixel formats and arithmetic): the part computes nothing visible to software beyond what its device chapters define; floppy CRC and UART parity checks are internal and reported only as the error bits above.
+
+Checklist: complete
