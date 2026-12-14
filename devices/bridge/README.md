@@ -273,8 +273,13 @@ bits 22:20 and buffer number bits 19:16, which agree).
 
 ## Reset expectations
 
-Nothing in the shipped software reads a Bridge or XBridge reset value, so every reset value is **unknown** (valid end
-state; routes tried: both kernels, the IP35 objects, the IP30 PROM). What the code assumes at attach, by what it
+Nothing in the shipped software reads a Bridge or XBridge reset value, so no reset value comes from software (routes
+tried: both kernels, the IP35 objects, the IP30 PROM). Bridge reset values are printed in the held Bridge specification
+rev 4.0, for example the control register's reset of widget ID 0xF, max outstanding transactions 0x1F, big-endian system
+bit set, reset pins high (0xF), and clock enables on, and the status register's retry counters and pending count at 0
+([control register](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-control-register-table-11-pdf-pages-3537-printed-2123),
+printed pp. 21-23, read by eye from the scan with no second source, so established only as what the specification
+states). The XBridge reset values are not in the held rev 0.5 transcription and stay unknown. What the code assumes at attach, by what it
 overwrites: pending interrupts are cleared (`0x7f`), the interrupt device register is written to all ones, the interrupt
 mode to 0, every internal translation entry to 0, and the PCI retry counter field is cleared for the early Bridge
 revisions. Which of those are settings rather than reset values is not known.
@@ -560,3 +565,24 @@ a run-time window.
 - [Bridge and XBridge: the PCI windows and swap controls IRIX drives](../../software/kernel/bridge-pci-driver-windows.md)
 - [Routines of the IP27 kernel that serve the Bridge family](../../software/kernel/ip27/bridge-routines.md)
 - [Bridge-family accessors and attach routines of the IP30 kernel](../../software/kernel/ip30/bridge-routines.md)
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](README.md#register-inventory) (census), [registers.md](registers.md#registers), and the held Bridge specification rev 4.0 address map ([bridge-asic-specification-rev4.0.registers.md](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#register-address-map-table-6-pdf-pages-3032-printed-1618), printed pp. 16-18). |
+| reset values | Bridge: the held specification rev 4.0 prints a per-field reset value for most registers ([control register](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-control-register-table-11-pdf-pages-3537-printed-2123), printed pp. 21-23; [status](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-status-register-table-8-pdf-page-34-printed-20)); the transcription marks them UNVERIFIED because only one source (the page image) records them. Software never reads a reset value ([Reset expectations](README.md#reset-expectations)); the XBridge rev 0.5 transcription covers only XBridge-only fields. |
+| bring-up sequence | [Established sequences](README.md#established-sequences) (what IRIX writes at attach, software expectation) and [PROM expectations](routing-and-diagnostics.md#what-the-firmware-diagnostic-expects-ip27-prom-bridge_sanity). |
+| interrupts | [Interrupts](routing-and-diagnostics.md#interrupts) (pin mapping, status, enable, destination) and [interrupt delivery as Crosstalk writes](family.md#interrupt-delivery-as-crosstalk-writes). |
+| DMA and descriptor formats | [How IRIX picks a DMA translation](README.md#how-irix-6523-picks-a-dma-translation), [translation entries](routing-and-diagnostics.md#translation-entries), [DMA address formation](routing-and-diagnostics.md#dma-address-formation-as-the-prom-and-irix-see-it) and [DMA windows](family.md#dma-windows). |
+| byte order | [The five controls](byte-order.md#the-five-controls), [what the Appendix A tables say](byte-order.md#what-the-appendix-a-tables-say-bridge-specification-rev-40-printed-pp-131-to-148) and [where DMA bytes land](byte-order.md#where-dma-bytes-land-the-part-appendix-a-does-not-state). |
+| error behaviour | [Error command word](routing-and-diagnostics.md#error-command-word-offsets-0x40-and-0x58) and the specification's [INT_STATUS error bits](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#int_status-register-table-30-pdf-pages-4850-printed-3436) (printed pp. 34-36); [interrupts](routing-and-diagnostics.md#interrupts) for how they reach the host. |
+| timing and ordering | [Target flush register](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-target-flush-register-pdf-page-39-printed-25) (a read returns 0 once earlier transfers have completed), [arbitration priority](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#arbitration-priority-register-table-23-pdf-page-44-printed-30) and [PCI/GIO time-out](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#pcigio-time-out-register-table-25-pdf-pages-4546-printed-3132). |
+| revision differences | [Differences in one place](family.md#differences-in-one-place), [how software tells them apart](family.md#how-software-tells-them-apart) and [what identifies the chip](README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer). |
+| software expectations | [Against the public drivers](README.md#against-the-public-drivers), [the PROM diagnostic](routing-and-diagnostics.md#what-the-firmware-diagnostic-expects-ip27-prom-bridge_sanity) and [what each piece of software programs](byte-order.md#what-each-piece-of-software-programs). |
+| pixel formats and arithmetic | Not applicable: Bridge and XBridge move PCI and widget transactions and carry no pixel data or pixel arithmetic. |
+| algorithms | [How IRIX picks a DMA translation](README.md#how-irix-6523-picks-a-dma-translation) and the specification's [arbitration priority register](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#arbitration-priority-register-table-23-pdf-page-44-printed-30) (request wait and high/low priority rings). |
+| errata and driver workarounds | [Revision-gated differences](family.md#differences-in-one-place) (for example the unusable PCI I/O window below revision 4) and [against the public drivers](README.md#against-the-public-drivers); no vendor errata sheet for Bridge or XBridge is held. |
+| board wiring | [Which widget a Bridge targets](routing-and-diagnostics.md#which-widget-a-bridge-targets-for-dma-and-interrupts), [reset pins](routing-and-diagnostics.md#control-register-reset-pins-bits-2724) and [the one-wire NIC pin](routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0). |
+
+Checklist: complete
