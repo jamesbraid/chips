@@ -8,7 +8,7 @@ The O2 cache page, [platforms/ip32/cpu-cache.md](../../platforms/ip32/cpu-cache.
 
 ## Source and grades
 
-- MIPS, *R10000 Microprocessor User's Manual*, version 2.0, 10 October 1996 (the date on the Library copy's pages), publication 007-2490-001. Printed pages 171–172, 176–179, 201–202, 274–276, 281, 200, 332 and 336–337 are cited below. The data matrix is on printed page 178 (Table 9-5) and the tag matrix on printed page 179 (Table 9-6). The page numbers are the printed numbers, not the PDF page indexes (the PDF page is the printed page plus 30).
+- MIPS, *R10000 Microprocessor User's Manual*, version 2.0, 10 October 1996 (the date on the pages of the `techpubs` Library copy; the copy under `docs/library/cache/sgi-tech` instead prints "Version 2.0 of January 29, 1997" in its running headers, so the two printings differ), publication 007-2490-001. Printed pages 171–172, 176–179, 201–202, 274–276, 281, 200, 332 and 336–337 are cited below. The data matrix is on printed page 178 (Table 9-5) and the tag matrix on printed page 179 (Table 9-6). The page numbers are the printed numbers, not the PDF page indexes (the PDF page is the printed page plus 30).
 - NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, U10278EJ4V0UM00 ("NEC UM4"), chapter 9 (printed pages 194 to 196). It reprints the same error-protection text and both matrices for a manual that covers the R10000, R12000, R12000A and R12000L.
 - IRIX 6.5.7 source tree, the R10000 cache-error handler, the secondary-cache ECC helpers and the R10000 constants header. Facts from it are software expectations: they show what the kernel computes and assumes, not what the chip does. Names are the source's; the explanations are ours.
 - MIPS Technologies, *R10000 Errata, Processor Revision 2.3, 2.4 and 2.5*, 18 July 1996 ("R10000 errata"), and *Errata for the MIPS R10000 Microprocessor User's Manual, Version 1.1*, 19 July 1996 ("UM v1.1 errata").
@@ -35,7 +35,7 @@ Established means the manual states the fact. Inferred means a reasoned reading 
 
 The data-ones column counts the mask alone. The check-bit identity column adds one more, so the manual's printed row totals are 54 or 53. Each of the 128 data columns, read down the nine masks, has three or five ones: 84 columns have three and 44 have five. Established (printed p. 178).
 
-The matrix does not establish the guest's byte order for a 128-bit quadword. It also does not establish the hardware's syndrome decoder.
+Index Store Data (S) writes one 128-bit quadword: one doubleword comes from CP0 TagHi and TagLo, the other is zero-filled, and ECC[9:0] is stored as given by software, while the secondary tag and MRU bit stay intact (R10000 manual v2.0 printed pp. 165, 171-172, 176-179). Established. The matrix does not establish the guest's byte order for a 128-bit quadword. It also does not establish the hardware's syndrome decoder.
 
 The tag array has seven check bits. Its matrix is in [the tag section below](#check-bits-for-the-secondary-tag-array).
 
