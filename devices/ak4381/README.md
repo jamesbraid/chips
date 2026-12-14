@@ -4,7 +4,7 @@ Also known as: the DM8's front-pair converter, serial-control chip 1 of the Revo
 
 Mode: **spec-backed** for the part (AKM datasheet below); **no-spec** for the board: the part is never named in any shipped file read here, so its presence on the DM8 is inferred.
 
-- **Inferred.** Chip 1 of the DM8 driver's serial-control bus is an AK4381. The binary side is established: the IP35
+- **Inferred.** Chip 1 of the DM8 driver's serial-control bus is an AK4381. The binary side is a software expectation: the IP35
   `mad_dd.o` writes registers 0 to 4 of a device with serial chip address 1 over GPIO (`mad_init_revolution`, `0x2b2c`;
   `mad_gpio_write_spi_register`, `0x28d8`), with a rate-dependent register 1 (values `3`, `11`, `19`) and two attenuation
   registers (3 and 4). The reasoning that makes it an AK4381: the public Linux driver (`sound/pci/ice1712/revo.c`, Linux 7.2-rc7)
