@@ -1,6 +1,6 @@
 # AT29C040A: byte-load program cycle, polling and block locks
 
-Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. The part has no register file, but its command cycles, identity bytes, polling bits and
+Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. Also called the O2 system PROM flash, the boot flash, the 29C040A or "flash PROM" (512 KiB, 4 Mbit, socketed at U203 on the photographed boards). The part has no register file, but its command cycles, identity bytes, polling bits and
 timing are mapped in `devices/at29c040a/registers.toml` (reference `devices/at29c040a/registers.md`, QEMU header `generated/qemu/at29c040a.h`). Two published O2 board photographs show it at U203 (inferred; see
 [o2-prom-rom.md](../../platforms/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
 on a different board instead.
@@ -74,6 +74,11 @@ Timing constants are the byte-load cycle (150 microseconds), the write cycle (10
 byte-load, polling and read figures (pages 6, 8, 9 and 11). All of them are established from the datasheet's pages; the upper boot
 block base is arithmetic on a 512 KiB array (inferred).
 
+- Unknown: whether address bits A15 to A18 matter in a command cycle (the flow charts give A14 to A0 only, pp. 10 and 12); would be
+  settled by a read of a physical part, or an Atmel statement not in revision 0333I.
+- Unknown: which addresses other than A0 low and high and the two lockout locations repeat the identity in software identification mode
+  (p. 12 note 2 sets A1 to A18 low for the identity reads only); would be settled by a read of a physical part.
+
 ## How the shipped IRIX O2 kernel programs it (software expectation)
 
 The 6.5.30 O2 kernel object (`root/IP32/usr/cpu/sysgen/IP32boot/kernel.o`, listed in the inventory) carries `flash_write_sector` at `.text`
@@ -95,12 +100,131 @@ steps at `0x23c8`, also read in full. For one sector:
 - The shipped IP32 flash header gives a 256-byte flash page, a 512 KiB flash and a 16 KiB protected segment at its start. How the
   16 KiB segment relates to the part's boot block lockout is **unknown**; the kernel routine does not touch the lockout.
 
-The IRIX `flash` and `flashinst` tools on the same media are the Everest and Origin PROM updaters and were not read for the O2. The
-O2 PROM's own flash writer (its environment-variable rewrite path) was not read either: a scan of the PROM image for the two unlock
-addresses found none in the uncompressed image, which settles nothing if some segments are compressed. Route: decode the PROM routine
-named `rewriteFlashSegment`.
+The IRIX `flash` and `flashinst` tools on the same media are the Everest and Origin PROM updaters and were not read for the O2.
+
+## How the O2 PROM and the stand-alone diagnostic program it (software expectation)
+
+Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image was not compared with it, so each fact is a software expectation. The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../platforms/ip32/prom-environment.md)).
+
+- **PROM writer.** It sets and clears the flash write enable (bit 0 of the same MACE ISA control word the kernel uses) around the whole segment rewrite. It stores each 32-bit word as four byte writes, most significant byte first, in ascending addresses through the whole 256-byte sector. After the 256th byte it spins a fixed count of 2048 loop iterations (a software delay, not a calibrated time), re-reads the byte it just wrote and compares the whole byte. It repeats the wait and compare until they match, with no timeout, so a part that never completes hangs the PROM. It never writes the `0xaa`, `0x55`, `0xa0` prefix, which agrees with the kernel routine above.
+- **Partial sectors.** The segment-rewrite routine copies the whole header out of the flash and writes it back; a comment in the source gives the reason as avoiding the problem of crossing a flash sector. That fits the part's rule that a sector is reprogrammed as a whole (p. 2).
+- **Stand-alone diagnostic.** The IP32 `ide` MACE flash test has an `unlock_flash` routine. It saves the last 256-byte sector of the part, writes the six-cycle software data protection disable sequence (`0xaa`, `0x55`, `0x80`, `0xaa`, `0x55`, `0x20` to the two command addresses), writes the sector back, waits 7 ms and tests the result. Its test assigns instead of comparing, so it cannot report a failure. Its warning text says the part is destroyed if the routine is run more than 10,000 times, which is the part's typical endurance (p. 1). Its existence says that a diagnostic needed to turn protection off; it does not say any shipped part had it on.
+- **Header constants.** The kernel header gives the flash base `0x1fc00000`, a 256-byte page, a 512 KiB size and a 16 KiB protected segment at the start, with the programmable area starting after it.
+- **Poll test in the source.** The kernel source's default build tests only bit 7 of the last byte of the sector against bit 7 of the data. A build variant (`P0_WAR`, a workaround whose cause the source does not state) compares the whole byte. The shipped 6.5.30 object compares the whole byte (read above), so it matches the variant (inferred; the reason is unknown).
 
 ## Chip erase (unknown)
 
 - Atmel calls chip erase an optional six-byte command and refers its details to a separate application note
-  (p. 3). This datasheet does not give the sequence, so none is recorded here.
+  (p. 3). This datasheet does not give the sequence, so none is recorded here. Atmel adds that a boot block lockout on
+  either block disables chip erase (p. 4). None of the O2 flash-writing code read (kernel routine, PROM writer, diagnostic) issues it. Unknown: the six bytes; would be settled by
+  the Atmel Software Chip Erase application note, which no Library search found.
+
+## Reset and power-on state
+
+- The pin list (p. 1) has no reset input: address, `CE`, `OE`, `WE`, eight data pins and no-connects. A machine reset
+  therefore does not reach the part. On the O2 it only clears MACE's write enable, whose reset value is 0 (MACE specification
+  Table 54, p. 124; established). An internally timed program cycle that is already running continues (p. 2: the address and
+  data are latched internally).
+- Array contents, the software data protection state and the boot block lockout state survive power loss. The part ships with
+  software data protection off (p. 3, established). A lockout, once set, is described as final for that block and the datasheet documents no
+  command that clears it (inferred from the absence of one).
+- Product identification mode does not survive power-down (p. 12, note 3, established). Whether power-up always starts in array
+  read mode is not stated.
+- Hardware data protection at power-up: programming is inhibited below about 3.8 V on `VCC`, and the part waits a typical 5 ms after
+  `VCC` reaches that level before it will program (p. 3, established).
+- Unknown: whether the array read mode is the state every power-up begins in; would be settled by a read of a physical part
+  after power-up, or an Atmel statement not in revision 0333I.
+
+## Bring-up sequence
+
+- **Reading.** None needed. The part answers reads as an EPROM does (p. 2) once `CE` and `OE` are low, so the reset vector fetch
+  works with no setup. The O2's ROM window decode is on [prom-rom.md](../../platforms/ip32/prom-rom.md).
+- **Writing on the O2.** The order the kernel and PROM both use (software expectation): raise the interrupt level (kernel only), set the MACE
+  write enable, write the 256 bytes of one sector in ascending order with byte stores, clear the write enable, wait, and re-read the
+  last byte until it equals what was written. See the two sections above for the waits.
+- **A part with software data protection on.** Each sector program is preceded by the three-byte enable prefix (p. 10).
+- **Identification.** Software identification entry and exit sequences are above; each is followed by a 10 ms wait (pp. 5 and 12).
+
+## Error behaviour
+
+- The part has no error flag and no status register. A failed or refused program shows only as the data not changing; software
+  must read back. Both IRIX writers do: the kernel with a timeout of 1000 re-reads (software expectation), the PROM
+  with none.
+- A write with software data protection on and no prefix starts the write timers, changes no byte and polls like a program
+  cycle for the write cycle time (p. 3, established).
+- A locked boot block cannot be erased or programmed (p. 4, established). Unknown: whether an attempted program of a locked block
+  shows a polling cycle or returns at once; would be settled by a read of a physical part with a lockout set.
+- A gap of more than 150 microseconds between byte loads ends the load and starts programming whatever has been loaded (p. 2,
+  established). The result for unloaded bytes is the contradiction recorded above.
+- A write while a program cycle is running: the datasheet says a read is effectively a poll (p. 2) and says nothing of a write.
+  Unknown: whether it is ignored, corrupts the cycle or restarts the load; would be settled by a read of a physical part, or a later
+  Atmel revision that says so.
+- With the MACE write enable clear, byte writes never reach the part (MACE specification, Table 54, p. 124 and section 5.5,
+  p. 133; established).
+
+## Timing and ordering
+
+- Byte loads: write pulse at least 90 ns, pulse high at least 100 ns, address setup 10 ns and hold 50 ns, data setup 50 ns and
+  hold 10 ns (p. 8); each load must start within 150 microseconds (`tBLC`) of the previous one (pp. 2 and 9).
+- The sector program takes at most 10 ms (`tWC`) from the end of loading (pp. 2 and 9). Both IRIX writers wait before they read
+  back: the kernel 7 ms then 1 ms steps, the PROM a counted spin of 2048 iterations (software expectation).
+- Software data protection commands obey the same byte-load timing (p. 3). Enabling or disabling protection takes effect at the end of
+  the sector program that follows the command (p. 10, notes 2 and 3), which is why the enable and disable sequences are followed by a
+  sector load.
+- Data polling and the toggle bit may start at any time during the cycle (p. 3).
+- Read access time depends on the grade: 90, 120, 150 or 200 ns (p. 6).
+
+## Revision differences
+
+- The datasheet revision held, `0333I-FLASH-05/02`, is the only one. Four speed grades (90, 120, 150, 200 ns), commercial and
+  industrial ranges and three packages (PLCC, PDIP, TSOP) differ in access time, standby current and package only (pp. 6 and 13).
+  The photographed O2 parts are the 120 ns and 150 ns TSOP grades (p. 13). The datasheet gives one identity pair for all grades (p. 5).
+- A footnote on pp. 5, 6 and 13 says "not recommended for new designs"; the text does not show which grade it marks.
+- Unknown: differences between this revision and the earlier datasheets or an older die; would be settled by an earlier Atmel
+  datasheet revision or a product change notice, none of which is held.
+
+## Errata and driver workarounds
+
+- No errata sheet is held and the datasheet lists none. Its own inconsistency about unloaded bytes is above.
+- Driver-side workarounds are the ones in the software sections above: a whole-sector write for any change; the long wait before the
+  first read-back; and a read-back that compares the whole byte in the shipped kernel, where the source's default tests only bit 7.
+  The cause of the second build variant is not stated in the source.
+- Unknown: any Atmel erratum for this part; would be settled by an Atmel product change notice or an errata sheet.
+
+## Board wiring
+
+- **Fitting.** Two published photographs show a socketed part at U203 (see [prom-rom.md](../../platforms/ip32/prom-rom.md)); the MACE specification's feature list names an Atmel 512K by 8
+  flash on MACE's ISA side (inferred to be this part; it gives no part number).
+- **Data and address path.** The CPU's 4 MB ROM window at physical `0x1fc00000` reaches the part through MACE's ISA interface. A
+  512 KiB part is repeated eight times through the window (MACE section 5.5, p. 133, established; the count is arithmetic).
+  Which of the part's pins MACE drives, and the byte lane, are not in any held source (unknown).
+- **Write enable.** Bit 0 of the MACE miscellaneous control word at physical `0x1f310008` gates every byte write to the part; the other
+  bits are NIC and password-clear bits (MACE Table 54, p. 124).
+- **Boot block.** The kernel's 16 KiB protected segment has the position and size of the part's lower boot block (first 16 KiB, p. 4).
+  That the two are the same thing is inferred from size and position.
+- Unknown: the protection and boot block lockout state of a fitted O2 part (the datasheet's factory state is protection off, p. 3, and
+  neither IRIX writer uses the prefix, which agrees; lockout is not stated anywhere); would be settled by a read of the part in
+  identification mode (locations `0x00002` and `0x7fff2`) on a real board.
+- Unknown: the connection of `CE`, `OE`, `WE` and the upper address lines on any O2 board revision; would be settled by a schematic
+  or a continuity record of a board.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset and power-on state](#reset-and-power-on-state) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: the part has no interrupt or ready pin (pin list, p. 1); the end of a program cycle is found by polling |
+| DMA and descriptor formats | Not applicable: a byte-wide memory part with no bus master; any DMA to the ROM window is MACE's |
+| byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); the CPU's wider reads are split by MACE ([prom-rom.md](../../platforms/ip32/prom-rom.md#flash-access-established-mace-p-133)) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [How the shipped IRIX O2 kernel programs it](#how-the-shipped-irix-o2-kernel-programs-it-software-expectation) and [the PROM and diagnostic](#how-the-o2-prom-and-the-stand-alone-diagnostic-program-it-software-expectation) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Not applicable (algorithms, pixel formats and arithmetic): the part computes nothing; its command sequences are in the sections above.
+
+Checklist: complete
