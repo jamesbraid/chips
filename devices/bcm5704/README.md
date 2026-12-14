@@ -167,7 +167,7 @@ PCI subsystem id; a 5704 whose id fails all three makes the probe fail with `-EN
 
 ## What IRIX's `tg` driver does for the BCM5704 and BCM5704S
 
-The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in all three; routines read: attach, reset, init and the id table) accept the BCM5704C as `14e4:1648` with SGI subsystem id `10a9:8013` (copper) and the BCM5704S as `14e4:16a8` with `10a9:8014` (fibre), so IRIX knows both parts only behind an SGI subsystem pair. Where the driver treats them differently from the BCM5701 (established, IRIX `tg_reset_card`, `tg_init_card`, `if_tgattach`; the register details are on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group)):
+The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in all three; routines read: attach, reset, init and the id table) accept the BCM5704C as `14e4:1648` with SGI subsystem id `10a9:8013` (copper) and the BCM5704S as `14e4:16a8` with `10a9:8014` (fibre), so IRIX knows both parts only behind an SGI subsystem pair. Where the driver treats them differently from the BCM5701 (software expectation, IRIX `tg_reset_card`, `tg_init_card`, `if_tgattach`; the register details are on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group)):
 
 | Item | BCM5701 | BCM5704, BCM5704S |
 |---|---|---|
@@ -188,6 +188,57 @@ Descriptor layout and the station-address route are the same as for the BCM5701:
 - That it is the same device as the Altix 350's BCM5701: different family code, two functions, NVRAM, an integrated PHY.
 - That the 330 reports `14e4:1648`: only inferred.
 - That the Ethernet ports are copper: only likely.
+
+## Family behaviour shared with the BCM5701
+
+The register file, reset values, status block, interrupt acknowledge, descriptors, byte-swap groups and multicast hash are the BCM57XX family's and are written once on [the BCM5701 page](../bcm5701/README.md). For this part:
+
+- Reset values: Broadcom's guide (PG105) gives an "Init" column per register ([BCM5701 reset values](../bcm5701/README.md#reset-values)). The boot-code handshake after reset is the BCM5701's ([Reset, firmware handshake, NIC memory](#reset-firmware-handshake-nic-memory)).
+- Interrupts: each function raises its own pin, INTA for function 0 and INTB for function 1 (observed on the 330 console). The claim, mask and acknowledge sequence is the family's ([Interrupt acknowledge](../bcm5701/README.md#interrupt-acknowledge)); `tg3` additionally uses the status tag in tagged mode. Software expectation for `tg3`, established for the registers by PG105.
+- DMA, descriptors and error attention: the same as the BCM5701 ([descriptors](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix), [error behaviour](../bcm5701/README.md#error-behaviour)). The 5704 in PCI-X mode needs the DMA read/write control values in [What differs from the BCM5701](#what-differs-from-the-bcm5701-in-the-driver).
+- Byte order: the card holds descriptors and payload big-endian internally; the swap groups IRIX sets for the 5704 are in [What IRIX's `tg` driver does](#what-irixs-tg-driver-does-for-the-bcm5704-and-bcm5704s) and the full rule on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group).
+- Multicast hash: the same 128-bit table and CRC rule ([multicast hash](../bcm5701/README.md#multicast-hash)). Dual-MAC parts have one table per MAC; PG105's per-function wording was not read for this page, so that is unknown.
+- Timing: the NVRAM arbitration wait (160 ms) is in the table above; other waits are the BCM5701's ([Bring-up polls and timeouts](../bcm5701/README.md#bring-up-polls-and-timeouts)).
+
+## Revision differences
+
+PG105 Table 2 lists the 5704C stepping A0 to A3 (chip ids `0x2000` to `0x2003`) and B0 (`0x2100`) with PCI revisions `0x00` to `0x03` and `0x10`. The 5704S needs boot code 3.04 or later to report device id `0x16a8`; earlier boot code reports `0x1648` ([Short answer](#short-answer)). Linux keys its workarounds on the chip id (below), not the PCI revision byte.
+
+## Errata and driver workarounds
+
+Software expectations from Linux `tg3`; no vendor errata sheet is held.
+
+- A0 in PCI-X mode: `tg3` sets the PCI state "retry same DMA" bit after reset and flags a PHY bug for A0 (`TG3_PHYFLG_5704_A0_BUG`).
+- All A steppings: `tg3` sets the ADC-bug PHY flag.
+- B steppings: `tg3` sets bits 26, 28 and 29 of the MSI data register "to enable some hardware fixes".
+- 5704S: `tg3` sets the SerDes drive level to 1.2 V unless the pre-emphasis bit is set, and uses hardware auto-negotiation.
+- DMA control: a 5704 behind a 40-bit-DMA-bug bridge gets a less restrictive one-DMA workaround bit; otherwise a clock-control value of 6 or 7 selects the one-DMA-at-once workaround ([DMA control register row above](#what-differs-from-the-bcm5701-in-the-driver)).
+- Unknown: which steppings the Altix 330 or the Origin boards fit, and whether IRIX applies any stepping workaround. Would be settled by a configuration dump of the chip id and by decoding IRIX's `tg_init_card` for stepping checks (not done).
+
+## Board wiring
+
+The 330's part sits at bus `02` device 1 with INTA and INTB on the two functions ([What the real 330 showed](#what-the-real-330-showed)); the full placement and unknowns are on [the Altix 330 page](../../platforms/sn2/altix-330-onboard-devices.md#where-the-parts-sit). On SGI Origin boards the BCM5704C and S appear behind SGI subsystem ids `10a9:8013` and `10a9:8014` only. The PHY sits at MII address 1 of each MAC. No GPIO assignment is documented for the 330; it would be settled by the board manual or a register dump.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Identity and PCI resources](#identity-and-pci-resources); the family map is Broadcom's PG105, summarised on [the BCM5701 page](../bcm5701/README.md) |
+| reset values | [Family behaviour shared with the BCM5701](#family-behaviour-shared-with-the-bcm5701) |
+| bring-up sequence | [Reset, firmware handshake, NIC memory](#reset-firmware-handshake-nic-memory) |
+| interrupts | [Family behaviour shared with the BCM5701](#family-behaviour-shared-with-the-bcm5701) |
+| DMA and descriptor formats | [What differs from the BCM5701 in the driver](#what-differs-from-the-bcm5701-in-the-driver) |
+| byte order | [What IRIX's `tg` driver does for the BCM5704 and BCM5704S](#what-irixs-tg-driver-does-for-the-bcm5704-and-bcm5704s) |
+| error behaviour | [Family behaviour shared with the BCM5701](#family-behaviour-shared-with-the-bcm5701) |
+| timing and ordering | [What differs from the BCM5701 in the driver](#what-differs-from-the-bcm5701-in-the-driver) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What `tg3` needs from a BCM5704](#what-tg3-needs-from-a-bcm5704-the-contract-that-holds-for-the-c-and-the-s-parts) and [What IRIX's `tg` driver does](#what-irixs-tg-driver-does-for-the-bcm5704-and-bcm5704s) |
+| pixel formats and arithmetic | Not applicable: a network controller moves frames and carries no pixel data |
+| algorithms | [Family behaviour shared with the BCM5701](#family-behaviour-shared-with-the-bcm5701) (multicast hash) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Not known
 
