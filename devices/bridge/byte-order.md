@@ -228,6 +228,26 @@ Consequences for the questions that keep coming up:
   different PCI data lanes for a 32-bit phase (Table 111, p. 233) and a 64-bit phase (Table 115, p. 235), and its pin table says the
   target acknowledges 64 bits with ACK64# (p. 37). Would be settled by a PCI capture recording ACK64# and the returned lanes.
 
+## What the XBridge diagnostic expects of the data paths (software expectation)
+
+Source: the shipped XBridge diagnostic (SHA-256 `340c250c7156c0af210b01e9c03c65dc3cbc40323bcbbaac427adb2c427fce11`, run under the sMDK monitor `4dc74ee3f5cb17dba2d086dd866632c9b1a9a2a99278ab1b8dc5e9aada67c272`) as read in an earlier binary reading that an independent reviewer cleared for targeted observations, not instruction by instruction. These are what the program requires on an Origin 300 expansion head with a Tigon 2 card; they are not measurements of hardware. The tables below were carried from that reading and not re-derived for this page.
+
+For an eight-byte unit `X = 10 21 32 43 54 65 76 87` (ascending addresses), write W4 for each four-byte word reversed (`43 32 21 10 87 76 65 54`), H4 for the two four-byte halves exchanged (`54 65 76 87 10 21 32 43`) and R8 for the whole unit reversed (`87 76 65 54 43 32 21 10`). W4 then H4 is R8 for a complete aligned unit.
+
+| Operation | Required result |
+|---|---|
+| CPU four-byte write or read of Tigon SRAM, ordinary Device mapping | CPU `X` is raw SRAM W4(X), and reads give `X` back |
+| Card-to-host direct channel, ordinary | raw W4(X) lands in host RAM as `X` |
+| Host-to-card direct channel, ordinary | host `X` becomes raw W4(X), the CPU reads `X` |
+| Swap-selected card-to-host | raw W4(X) lands as R8(X) |
+| Swap-selected host-to-card | host `X` becomes raw H4(X), the CPU reads R8(X) |
+
+The diagnostic starts both Tigon channels with No Swap set and writes PCI State `0x760600b4`, so no Tigon-side reordering applies. It selects swap per address class: direct 32-bit window, Device bit 19 clear (ordinary) or set; wide 64-bit address, address bit 55 and Device bit 19 both clear or both set; translated window, ATE bit 5 clear with address bit 29 clear (ordinary) or set. It does not exercise an ATE-swap-only read or bit 55 set with Device bit 19 clear. The per-unit requirement holds for complete, aligned eight-byte units; the diagnostic says nothing about short or partial packets.
+
+Other requirements it makes: PCI State `0x760600b4`, Misc Host Control `0x60000020`, Misc Local Control `0x00e0bac0`, Misc Configuration `0x0a140055` and SRAM window base `0x7000`; a halfword access at Tigon register `+6` and byte clears of `+0xc0` to `+0xff`, outside the four-byte register width; an ATE test that writes 512 entries with aligned eight-byte stores (48 bits kept) and reads upper and lower words through a four-byte alias; four-byte reads of XBridge registers, with the interrupt-device value compared in its low ten bits only; configuration reads and writes of one, two and four bytes at natural alignment; transfer lengths of 8 to 248 bytes in steps of 8, then powers of two to 16384, plus 0x5000 and 0xc000 (descriptor lengths 256 to 65280 in steps of 256, bulk SRAM fill in chunks of at most 0x8000). Those are programmed lengths, not bus beat widths. Its collection arrays hold fourteen endpoints with no check on the count, so a fifteenth selected card overruns them; the default section mask is `0x7ff`; a revision below 2 skips one forced-interrupt-pin test.
+
+Unknown: whether real XBridge revision 2 hardware produces these permutations for the cases the diagnostic exercises; would be settled by a PCI capture of one transfer per address class with byte-distinct data.
+
 ## Unknown
 
 - Unknown: where a 1 to 3 byte trailing DMA transfer lands for word-value data-in. Would be settled by a bus capture or a
