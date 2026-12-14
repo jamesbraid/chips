@@ -312,8 +312,9 @@ what the chip does. No capture is used.
   its software transmit cursors, programs the ring base, and only then sets the
   enables before the first transmit (software expectation, inferred; `meth.c`
   probe and open paths).
-- OpenBSD pulses core reset and then writes DMA control zero in its reset path
-  (software expectation, inferred; `if_mec.c` lines 672 to 689).
+- OpenBSD's initialisation first runs its stop routine, which writes DMA control zero (`mec_stop`, `if_mec.c` line 1030), then
+  its reset routine pulses core reset and writes DMA control zero again (`mec_reset`, lines 672 to 689), then sets up the ring
+  and receive FIFO and enables DMA (`mec_init`, lines 604 to 660; software expectation, read in the OpenBSD sgi port).
 - Those driver sequences do not isolate what core reset does to the transmit
   read index. Readback after partial or isolated sequences is unknown.
 
@@ -502,12 +503,13 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
 
 ## Driver and specification evidence added from the O2 Ethernet datasheets
 
-**Reset ordering in public drivers (software expectation; line numbers from the datasheet, not re-opened).** NetBSD writes DMA control zero before and
+**Reset ordering in public drivers (software expectation).** NetBSD writes DMA control zero before and
 after the MAC core reset and then rebuilds ring and receive FIFO state before enabling DMA (`if_mec.c:861-899, 913-934, 1383-1384`). Linux's close
-disables DMA and its transmit timeout repeats reset, rebuilds the rings and re-enables DMA (`meth.c:271-305, 357-369, 730-753`). The datasheet says OpenBSD
-stops DMA before pulsing core reset and initialises ring and FIFO before enabling DMA (`if_mec.c:603-689, 1014-1041`), whereas the Reset section records
-OpenBSD pulsing core reset and then writing DMA control zero in its reset path (`672-689`). These may be a stop path and a reset path, but the order
-is recorded here as conflicting and unchecked. None of the three writes producer zero before the first transmit.
+disables DMA and its transmit timeout repeats reset, rebuilds the rings and re-enables DMA (`meth.c:271-305, 357-369, 730-753`). OpenBSD stops DMA
+before pulsing core reset and initialises ring and FIFO before enabling DMA (`if_mec.c:603-689, 1014-1041`): `mec_init` calls `mec_stop` (DMA control
+zero), then `mec_reset` (core reset pulse, then DMA control zero again), then sets up the ring and FIFO and enables DMA. The two OpenBSD descriptions
+that earlier read as a conflict, "stops DMA before the pulse" and "pulses reset and then writes DMA control zero", are both right: one is the stop
+routine and the other the reset routine, read at the OpenBSD sgi port revision `2df91d80c104` (2026-12-14). None of the three writes producer zero before the first transmit.
 
 **Transmit ring and pointers.** OpenBSD and NetBSD compare their modulo-64 consumers against the nine-bit read alias (OpenBSD `if_mec.c:118-120, 995-996`,
 `if_mecreg.h:78`; NetBSD `if_mec.c:133-135, 1383-1388`); Linux compares against an eight-bit alias (`meth.h:4, 96`). All three publish the write index
