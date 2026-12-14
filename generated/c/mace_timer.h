@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9c0687285391db171ffede22f9e009b7a8e71312fe1baafe678948a36f02caf5 */
+/* input sha256 9c6036d99c3545babebfcfdcab92cf7eb9b7c0f6342fc018f30cf7727f5e7053 */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 #ifndef MACE_TIMER_GEN_H
@@ -118,16 +118,17 @@
  * (established, printed page 56, table 25). UST is the 960 ns counter captured
  * at field start. The count advances at field end while a video signal is
  * active, and software can write it to reset it (established, printed page 56).
- * The timer chapter's table on printed page 148 names UST at the pair base and
- * MSC at base plus four, the reverse of this bit layout; the chapter's
- * atomic-read rule on the same page agrees with the layout here. Whether 32-bit
- * accesses to each half reach UST or MSC, and how a partial access behaves, is
- * not published. The shipped IRIX video driver reads a timestamp snapshot
- * doubleword per channel from the timer block: input channel 1 at offset 0x38,
- * input channel 2 at 0x40 and the output channel at 0x48 (constants
- * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX
- * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
- * for the three addresses, without the prefix and with an offset suffix).
+ * The timer chapter's table on printed page 148 lists UST at the pair base and
+ * MSC at base plus four, which on the big-endian link (printed page 170) is
+ * this layout (inferred); only the prose of section 7.2.1 names the two offsets
+ * the other way round. Whether 32-bit accesses to each half reach UST or MSC,
+ * and how a partial access behaves, is not published. The shipped IRIX video
+ * driver reads a timestamp snapshot doubleword per channel from the timer
+ * block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output
+ * channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and
+ * VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST,
+ * MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the
+ * prefix and with an offset suffix).
  */
 /* video_in1: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 63, 147 and 148) and the public Linux mace_timers layout */
@@ -149,16 +150,17 @@
  * (established, printed page 56, table 25). UST is the 960 ns counter captured
  * at field start. The count advances at field end while a video signal is
  * active, and software can write it to reset it (established, printed page 56).
- * The timer chapter's table on printed page 148 names UST at the pair base and
- * MSC at base plus four, the reverse of this bit layout; the chapter's
- * atomic-read rule on the same page agrees with the layout here. Whether 32-bit
- * accesses to each half reach UST or MSC, and how a partial access behaves, is
- * not published. The shipped IRIX video driver reads a timestamp snapshot
- * doubleword per channel from the timer block: input channel 1 at offset 0x38,
- * input channel 2 at 0x40 and the output channel at 0x48 (constants
- * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX
- * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
- * for the three addresses, without the prefix and with an offset suffix).
+ * The timer chapter's table on printed page 148 lists UST at the pair base and
+ * MSC at base plus four, which on the big-endian link (printed page 170) is
+ * this layout (inferred); only the prose of section 7.2.1 names the two offsets
+ * the other way round. Whether 32-bit accesses to each half reach UST or MSC,
+ * and how a partial access behaves, is not published. The shipped IRIX video
+ * driver reads a timestamp snapshot doubleword per channel from the timer
+ * block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output
+ * channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and
+ * VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST,
+ * MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the
+ * prefix and with an offset suffix).
  */
 /* video_in2: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 63, 147 and 148) and the public Linux mace_timers layout */
@@ -180,16 +182,17 @@
  * (established, printed page 56, table 25). UST is the 960 ns counter captured
  * at field start. The count advances at field end while a video signal is
  * active, and software can write it to reset it (established, printed page 56).
- * The timer chapter's table on printed page 148 names UST at the pair base and
- * MSC at base plus four, the reverse of this bit layout; the chapter's
- * atomic-read rule on the same page agrees with the layout here. Whether 32-bit
- * accesses to each half reach UST or MSC, and how a partial access behaves, is
- * not published. The shipped IRIX video driver reads a timestamp snapshot
- * doubleword per channel from the timer block: input channel 1 at offset 0x38,
- * input channel 2 at 0x40 and the output channel at 0x48 (constants
- * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX
- * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
- * for the three addresses, without the prefix and with an offset suffix).
+ * The timer chapter's table on printed page 148 lists UST at the pair base and
+ * MSC at base plus four, which on the big-endian link (printed page 170) is
+ * this layout (inferred); only the prose of section 7.2.1 names the two offsets
+ * the other way round. Whether 32-bit accesses to each half reach UST or MSC,
+ * and how a partial access behaves, is not published. The shipped IRIX video
+ * driver reads a timestamp snapshot doubleword per channel from the timer
+ * block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output
+ * channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and
+ * VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST,
+ * MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the
+ * prefix and with an offset suffix).
  */
 /* video_out: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 63, 147 and 148) and the public Linux mace_timers layout */

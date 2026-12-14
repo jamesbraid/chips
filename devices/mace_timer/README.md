@@ -24,7 +24,7 @@ Software expectation (IRIX 6.5.30 kernel, `update_ust`): reads the 64-bit counte
 
 Established: each compare sets a level latch when its value equals the counter's low 32 bits, writing that compare clears the latch, and the latch is level sensitive (page 147). The latches are peripheral interrupt status bits 13, 14 and 15 (page 125), read-only, which OR into CRIME interrupt bit 5 together with the RTC and the PS/2 sources (page 179). The pairing of compare 1 to 3 with status bits 13 to 15 is by order only: see the first paragraph of this page. Masking a status bit in the peripheral mask register does not clear the latch (inferred from page 147, which clears it only by writing the compare). The mask and status registers are in [mace_isa](../mace_isa/README.md).
 
-A compare written with a value the counter has already passed fires only after the counter wraps, about 68 minutes later (follows from the equality rule on page 147).
+A compare written with a value the counter has already passed fires only after the counter wraps, about 68 minutes later (inferred from the equality rule on page 147; the text does not describe this case).
 
 ## DMA and descriptor formats
 
@@ -32,7 +32,7 @@ Not applicable: the timer block is programmed I/O only and has no bus master. Th
 
 ## Byte order
 
-Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair returns UST in bits 63:32 and MSC in bits 31:0, as one atomic read; the register table lists the 32-bit halves in the opposite order, which the pair layout above resolves in favour of the table's addresses. Unknown: what a 32-bit or narrower access to a timer register returns or does; would be settled by a hardware read at `0x1f340004`, since the specification only defines 64-bit accesses.
+Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair returns UST in bits 63:32 and MSC in bits 31:0, as one atomic read (page 148, 7.2.1). The register table (page 148) puts UST at the pair base and MSC at base plus 4, which on the big-endian link is that layout (inferred from page 170); only the prose of 7.2.1 names the two offsets the other way round. Unknown: what a 32-bit or narrower access to a timer register returns or does; would be settled by a hardware read at `0x1f340004`, since the specification only defines 64-bit accesses.
 
 ## Error behaviour
 
@@ -40,7 +40,7 @@ The specification defines no error flag, error response or interrupt for the tim
 
 ## Timing and ordering
 
-Established (page 148): the block runs from the 33.333 MHz PCI clock divided by 32, so the counter increments every 960 ns. The 32 clocks form a fixed cycle with slots for the PIO access (2), the counter increment (2), the compare checks (4) and each of the six time stamp updates (4 each), so a PIO access never lands in the middle of an update and a pair is read atomically. A compare match is therefore detected within one 960 ns cycle, not instantly.
+Established (page 148): the block runs from the 33.333 MHz PCI clock divided by 32, so the counter increments every 960 ns. The 32 clocks form a fixed cycle with slots for the PIO access (2), the counter increment (2), the compare checks (4) and each of the six time stamp updates (4 each), so a PIO access never lands in the middle of an update and a pair is read atomically. A compare match is therefore detected within one 960 ns cycle, not instantly (inferred from the four compare-check slots in that cycle).
 
 Alias addresses `0x1f350000`, `0x1f360000` and `0x1f370000` reach compare 1, 2 and 3 (established, page 181).
 
@@ -50,13 +50,17 @@ Unknown: whether the timer block differs between MACE 1.0 and MACE 2.0; would be
 
 ## Software expectations
 
-IRIX reads the counter as a doubleword, extends it to 64 bits in software and takes video time stamps from the snapshot doublewords (see [the video page](../mace_video_out/mace-video.md#timer-block) and the MACE page's [sequences](../mace/README.md#other-established-sequences)). Linux and NetBSD both use the same register layout: three compares numbered 1 to 3 and the audio and video pairs.
+IRIX reads the counter as a doubleword, extends it to 64 bits in software and takes video time stamps from the snapshot doublewords (see [the video page](../mace_video_out/mace-video.md#timer-block) and the MACE page's [sequences](../mace/README.md#other-sequences-software-expectation)). Linux and NetBSD both use the same register layout: three compares numbered 1 to 3 and the audio and video pairs.
 
 The diagnostic bit that puts the timer into test mode is bit 7 of the miscellaneous control register (see [mace_isa](../mace_isa/README.md)); what test mode does is not published (unknown, would be settled by the MACE hardware description).
 
 ## Errata and driver workarounds
 
 No timer erratum is published. Driver workarounds: IRIX's 64-bit extension of the 32-bit counter and of the video time stamp (a wrap counter incremented when a new snapshot is below the previous one) cover the 32-bit wrap (software expectation, `update_ust` and the video driver's time stamp routine).
+
+## Board wiring
+
+The block has no pins of its own. It is clocked from the 33.33 MHz PCI clock, which the motherboard oscillator supplies (established, page 172, and page 148 for the divide by 32). Its outputs are the three compare latches, which are peripheral interrupt status bits 13, 14 and 15 (established, page 125). Those bits are summed with the RTC and PS/2 sources into CRIME interrupt bit 5, which software sees as "Peripheral Controller, Misc keyboard/mouse/timer Interrupts" (established, page 179); the status and mask registers are in [mace_isa](../mace_isa/README.md) and the route into CRIME and onward is in [the interrupts section above](#interrupts) and [the platform page](../../platforms/ip32/mace-base.md#interrupt-delivery). The timer test mode is bit 7 of the miscellaneous control register (established, page 124).
 
 ## Behaviour checklist
 
@@ -75,6 +79,6 @@ No timer erratum is published. Driver workarounds: IRIX's 64-bit extension of th
 | pixel formats and arithmetic | Not applicable: the block holds counters and time stamps, no pixel data |
 | algorithms | Not applicable: the only computation is the counter equality compare |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Not applicable: the block is inside MACE and clocked from the PCI clock inside it; it has no pins of its own |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete

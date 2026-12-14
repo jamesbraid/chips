@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9c0687285391db171ffede22f9e009b7a8e71312fe1baafe678948a36f02caf5 */
+/* input sha256 9c6036d99c3545babebfcfdcab92cf7eb9b7c0f6342fc018f30cf7727f5e7053 */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 /* Names are MACE_TIMER_*; name source: ours (A register carries name_source
