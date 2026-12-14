@@ -236,7 +236,7 @@ and `Check625Parameters` check the same values), all established:
 
 These give 13.5 MHz sampling (858 clocks per line is the ITU-R 601 NTSC line) if the pixel clock is the usual one; **the
 channel's own clock is not named in any driver** (unknown), but the product's rate is only inferred from the guide: see [Pixel clock](#pixel-clock). The 525-line values equal the register values `CreateDevice` writes to an
-output channel at load (`0xb408a`, `0x23f806`, `0x33f407`), so a freshly loaded output is already NTSC. The user guide gives
+output channel at load (`0xb408a`, `0x23f806`, `0x33f407`), so a freshly loaded output is already NTSC. The driver gives the channel no PAL or NTSC select: 625-line operation reaches the hardware only as values in the output timing registers, and the output field clock follows them (observed with the NT 4.0 driver on the model, 2026-11-30; the hardware's own use of the registers is unknown). The user guide gives
 NTSC square-pixel width 640 and PAL 768 against 720 non-square, which the `SqNonSqFilter` bits select between.
 
 ## Pixel formats, colour conversion and scaling
