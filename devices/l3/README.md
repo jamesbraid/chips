@@ -40,3 +40,24 @@ firmware target stands; this repository adds only the address-type field and the
 The format of the messages between an L3 and an L2 beyond the shared router packet, and whether any shipped product
 used address type 2 as a distinct controller, are open: [../../questions/l1-l2-l3-host-protocol.md](../../questions/l1-l2-l3-host-protocol.md).
 No SGIconsole product disc or L3 software newer than 1.62.0 is held.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Not applicable: the page states the L3 is a PC running SGI controller software and "has no firmware, registers or boards of its own" |
+| reset values | Not applicable: the L3 is a host PC, not a device with reset state |
+| bring-up sequence | [How the L3 reaches the controllers](#how-the-l3-reaches-the-controllers) |
+| interrupts | Not applicable: a node never talks to an L3 ([how the L3 reaches the controllers](#how-the-l3-reaches-the-controllers): "through the node: not at all") |
+| DMA and descriptor formats | [What the sources say](#what-the-sources-say) (the address field with its type nibble) and the shared router packet in [how the L3 reaches the controllers](#how-the-l3-reaches-the-controllers) |
+| byte order | Unknown: the wire format between an L3 and an L2 beyond the shared router packet is not read; would be settled by reading the held `libsnxsc` 1.62.0 (package `snxsc_l3`) or a capture of an SGIconsole talking to an L2; the L1 packet fields are big-endian, see [L1 message body](../l1/host-link.md#message-body) |
+| error behaviour | Unknown: how an L3 reports or handles controller errors is not read; would be settled by the same `libsnxsc` reading or an SGIconsole capture; see [open](#open) |
+| timing and ordering | Not applicable: the L3 is not in any node or boot path; a modelled machine boots without it ([what a model needs](#what-a-model-needs)) |
+| revision differences | [What the sources say](#what-the-sources-say) (SGIconsole 2.1 limits, package `snxsc_l3` 1.62.0) and [open](#open) (no newer L3 software held) |
+| software expectations | [What a model needs](#what-a-model-needs) |
+| pixel formats and arithmetic | Not applicable: a console host with no pixel data |
+| algorithms | Not applicable: the page records no computation on the L3 side |
+| errata and driver workarounds | Not applicable: no erratum or workaround is recorded for a console host that a node never contacts |
+| board wiring | [How the L3 reaches the controllers](#how-the-l3-reaches-the-controllers) (Ethernet to the L2 subnet, USB or RS-232 to an L1) |
+
+Checklist: complete
