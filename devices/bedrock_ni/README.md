@@ -133,6 +133,79 @@ The port is the C-brick's NUMAlink connector (`LINK (NI)`, see [interconnect-nam
 The cable goes to a router or, on a two-node Origin 300, directly to the peer's port. See the router pages
 ([router](../router/README.md)) for what sits at the other end. Rating: established from the manuals' port names.
 
+## Port parameters, status and reset as software uses them
+
+Rating: software expectation unless marked.
+
+- The header macro value is `0x7a3ff1bf0` (burst `0x3f0`). The PROM writes `0xffffffffa3ff1990` at `0x1fc6779c`, which
+  decodes to burst `0x190`, null timeout 6, retries `0x3ff`, data-available select 0, first error 1, squash 0 and the
+  four virtual-channel error enables (from the sign extension). Bit 28 and bits 63:35 are undefined and not stored. The
+  burst differs from the header default.
+- Port status: OpenBSD reads bit 18 as "more nodes than M mode holds" (`sginode.c` 100-103, `hub.h` 218). It is reserved on
+  Bedrock, which uses the local block's region-size field (47:46, N mode value 2); real Origin 300s print "Machine is in
+  M mode" (OpenBSD list capture). The Itanium code reads bit 1 as link up and skips statistics when clear
+  (`hubcounters.c` 146-149 and 213). The PROM tests only bit 1: `func_1fc34b50` returns `(status >> 1) & 1` and
+  `func_1fc343bc` returns `status & 3`. Caller `0x1fc5f91c` prints "LLP Link never came out of reset!" for nonzero and "LLP
+  Link failed after reset!" for 0, and is reached only with link-up clear and diagnostic argument 3, which the discovery
+  caller at `0x1fc34464` does not pass. IRIX 6.5.30 tests bits 1:0 in its bus-error check.
+- An uncabled Tezro PROM prints "Local hub NUMAlink is down", while Fuel console traces show a PIO bus error with no link
+  message. Inferred: status bits 1:0 read 1 in that state.
+- Port reset: OpenBSD writes `0x05` (local plus link reset) to every other node and then its own (`ip27_machdep.c`
+  706-729); the Itanium code defines `0x06` (`ip37.c` 42-47). The Origin 200 used bit 0 local, bit 1 link and bit 7
+  port, so the meanings moved. Both consumers write reset enable (`hubni_next.h` line 143) = 1 before the reset register.
+- Port error clear: the header comment and the register name conflict. The consumers read it to clear (Itanium
+  `huberror.c` line 89, `hubcounters.c` 146-219; IRIX reads it to "zero the counts"), so read-to-clear is a software
+  expectation from consumer use, not header text.
+- Origin 200 NI fields moved (`sn0/hubni.h` 74-93): node number 16:8, chip id and revision 3:0 and 7:4, region size 17,
+  link-up 29; link-reset-in moved from bit 37 (line 197) to bit 52.
+- Open item: widget 0 on an Origin 350 reports Bedrock `0xc110` revision 3 in IP53 captures, whereas Linux 2.6.5 `xbow.h`
+  names PXBOW `0xd100`.
+- PI pending 1 bit 62 sits on the level-3 line in bank 1, and the remap register moves bits 31:0 only.
+- Reset labels: the toml's port-parameter reset is the header macro (`0x7a3ff1bf0`), labelled as a PROM-table reset, but the
+  PROM writes `0xffffffffa3ff1990` after reset, differing in burst only. Treat both as PROM-left state, not chip reset.
+
+## PROM hub-initialisation stores, routing table writes and discovery timing
+
+Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
+[partition fences and reset](../../platforms/ip35/prom-partition-fences-and-reset.md) first for stores already covered there.
+
+- Power-on hub init (`func_1fc676c8`): reset enable 1 (`0x1fc67724`), diagnostic parameters 0 (`0x1fc67730`), channel
+  control `0x166` (`0x1fc67748`), port parameters (`0x1fc6779c`), channel age `0xc800` (`0x1fc677a8`), port errors 0
+  (`0x1fc677b4`), a read of port-error clear `0x680120` (`0x1fc677c0`), sideband 0 (`0x1fc677c8`). The reboot routine
+  `func_1fc642b8` writes reset enable 1 then port reset `0x6` and loops (`0x1fc38d80`). IRIX 6.5.30 restart writes the
+  request word to local-block scratch 2 on every node in remote form, then reset enable 1 and port reset `0x6`, repeating
+  every 3 s of the real-time counter.
+- Routing table: entry 0 is set to 0 before discovery (`0x1fc60b5c`) and around node-number assignment (`0x1fc611ec`,
+  restored at `0x1fc611f0`). All 128 entries come from the discovery table (`func_1fc5cff0`, stores `0x1fc5d044`, global
+  `0x1fc5d074`; peers by vector writes `0x1fc5d10c` to `0x1fc5d160`). The hub entry builder sets all 128 local words and the
+  global word to 15 (`0x1fc27284` to `0x1fc2729c`). Route calculation (`0x1fc5d450`) returns at once when the router count
+  is 0 (`0x1fc5d4e4`, `0x1fc5d4f0`).
+- Timings (microseconds, from the delay routine at `0x1fc6b79c` and `0x1fc6b73c`): the head of discovery polls port status
+  bit 1 for 1,000,000 us (`0x1fc587a4`, deadline from the PI real-time counter at `0x1fc587d4` to `0x1fc587e8`). The peer
+  wait (`0x1fc5f2b8`) has a deadline of 120,000,000 us (`0x1fc5f37c` to `0x1fc5f38c`) and ORs `0x20000` (bit 17) and the
+  object count into scratch 1 (`0x1fc5f3b4` to `0x1fc5f3cc`); each other hub's scratch 1 is read by vector read
+  (`0x608008`). Bit 17 clear means wait 2,000,000 us (`0x1fc5f764`). A count mismatch prints "found N objects, not M",
+  pauses 8,000,000 us and rediscovers (`0x1fc5f390` to `0x1fc5f3a8`); a failed read prints that the hub is no longer
+  accessible (`0x1fc5f744`); both print "Rediscovering network.". After peers finish there is a 500,000 us pause
+  (`0x1fc5f500`), then a second check re-reads scratch 0 and 1 of hubs outside reset space (bit 38 clear means rediscover,
+  up to 3 passes, `0x1fc5f678` to `0x1fc5f6d0`). A timeout prints "Timed out waiting for ... reason:" and marks the hub
+  headless (flag bit 16, `0x1fc5f440`); helper `0x1fc5c3c4` is polled every 250 ms (not decoded); flag bit 28 means
+  outside reset space. "Discovery encountered bad link; continuing..." is at `0x1fc2707c`; the part-field compare with
+  `0x3012` and `0x3017` is at `0x1fc34bdc` and `0x1fc34be4`; diagnostic `0x1fc34b70` reads the neighbour part and injects
+  send errors (not traced).
+- Global master election: the score is (has base I/O) + 2 x (named by the master variable). Ties go to the lower nonzero
+  module number. The master numbers itself 0 and the cabled hub 1 (`0x1fc5df74` to `0x1fc5df84`).
+- IRIX 6.5.30 NI check (`check_ni_errors_nasid`, kernel `.text` `0x18a24`, `0xc000000000058ba4`) is covered in
+  [the Bedrock overview](../bedrock/README.md). Unmatched details: the port-down reset routine at `0x18974` uses the narrower
+  mask `0x0fffffff000000` (bits 51:24) against `0x1fffffff000000` (bits 52:24); which literal is loaded was not
+  resolved. It polls up to 1000 times 200 us apart when N > 0 and S bits 2:1 = 10b. The statistics path saves port status
+  at join, reads port-error clear when the saved bit 1 is set, adds counts 7:0, 15:8 and 23:16 with 255 saturating, and is
+  fatal if bits 52:24 are nonzero. An error-rate monitor reports bit 52 and nonzero 4-bit counts.
+- Origin 3200 configurations (Origin 300 manuals 007-4311-002 sections 7.2, 7.5.1, 8.1 and appendix A, 007-4240-002 and
+  007-4365-002): a single-system image of 4, 6 or 8 processors over a NUMAlink 3 cable at 1.6 GB/s each way, with
+  "reset L1 command" advice. The page numbers were copied from the earlier datasheet and not rechecked here; several are
+  cited on platform pages.
+
 ## What is unknown
 
 - Reset values of every register. The headers give none.
