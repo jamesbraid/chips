@@ -41,8 +41,8 @@ means no held source settles it.
 | Fact | Value | Grade and evidence |
 |---|---|---|
 | Bridge revision on the Origin 2000 board | Revision 3 | observed: the same listing prints `ASIC BRIDGE Rev 3, (widget 14)` |
-| Bridge revision on the rev M boards | Revision 4 | inferred. The 2016 listing prints `Revision 4` on the board line, and this page reads that number as the Bridge revision, as [the Bridge page](../bridge/README.md) reads the board-line number for other boards. The board line does not name the Bridge, so the reading is not checked against a Bridge line on that board |
-| The wiki's Origin 200 boards | Revision 3 on the board line | inferred as the Bridge revision, on the same reading. No Bridge line for those boards is quoted |
+| Bridge revision on the rev M boards | Revision 4 | software expectation for the reading, observed for the number. The 2016 listing prints `Revision 4` on the board line. IRIX 6.5.5 source (`xwidget_inventory_add`, called from the widget walk in `io_init_xswitch_widgets`) builds each I/O board's inventory entry with the revision field of the board's own widget identification word, which for an MSCSI is its Bridge, so the number is the Bridge revision. That `hinv` prints that field as "Revision" on the board line was not read, and the board line does not name the Bridge, so no Bridge line on that board checks it |
+| The wiki's Origin 200 boards | Revision 3 on the board line | software expectation as the Bridge revision, on the same reading. No Bridge line for those boards is quoted |
 
 ## Controller labels
 
@@ -76,8 +76,8 @@ The board has no register set of its own: its programmable parts are the Bridge 
 
 The part numbers `030-0872-004`, `030-1243-001` (MSCSI B) and `030-1281-001` and the board revisions D, F, G and M
 are listed under Composition and part numbers. What changed between them is unknown; it would be settled by
-comparing the boards' one-wire records and photographs. The Bridge on the rev M boards is inferred to be revision 4
-against revision 3 on the older boards (see Bridge revision on the board).
+comparing the boards' one-wire records and photographs. The Bridge on the rev M boards is revision 4
+against revision 3 on the older boards, by the software-expectation reading under Bridge revision on the board.
 
 ## Board wiring
 
