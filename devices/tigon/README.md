@@ -118,6 +118,25 @@ For Tigon revision 5 and later:
   name them (see the next section), but nothing here checks them against the card.
 - **Unknown.** Which revision the board's card is. The manual records a second processor first in revision
   5, with revision 6 as the Tigon II, but does not say which revision is on the board.
+- **Unknown.** The PCI subsystem vendor and device ids and the PCI revision id of the SGI board are not read from a real
+  board or the manual. IRIX's `eg` binds on vendor and device only (the same SGI pair public Linux `acenic` and BSD `ti`
+  tables match), so config space beyond that is unconstrained by the driver. The chip generation is not read from config
+  space: IRIX reads it at run time from the top nibble of Miscellaneous Host Control.
+- **Unknown (board stepping).** Evidence is mixed: a stale label in the IRIX headers suggests a first-generation
+  single-processor part, the IRIX driver is built for a specific mid-range stepping, and the SGI board feature list (007-3819)
+  says "two RISC processors" (Tigon 2). Public Linux `acenic` reads Miscellaneous Host Control bits 31 to 28 and treats 4 and
+  5 as Tigon I and 6 as Tigon II, while the manual's Table 28 (p. 73) defines that field as gate-array release 3 (Chip
+  Express), 4 (LSI gate array) and 5 (LSI standard cell) and lists no 6. Which value the SGI board reports would settle it,
+  and whether the per-ring receive-producer mailboxes exist.
+- **Unknown.** Reset values of Miscellaneous Local Control, the general communication block and the mailboxes on the
+  selected revision (only the chip-revision nibble is sourced). The on-card SRAM size of the SGI board (512 KB, 1 MB or
+  2 MB) is unknown; IRIX sets the bank size to 512 KB (a bank size, not the memory amount).
+- **Unknown.** The exact command and event opcode set the SGI `eg` firmware uses against the BSD/Linux set: the public
+  interface is the same specification, but the SGI firmware image is its own build.
+- **Unknown (link-state events).** Event type `6` with codes 1 (up) and 2 (down) fixes the representation of a gigabit
+  transition once one exists. No source establishes what causes the transition, its register values and ordering, packet
+  disposition across it, reset sampling or what survives migration; settled by a published host-interface specification or
+  black-box measurements.
 
 ## The IRIX eg driver contract
 
@@ -199,6 +218,11 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 - **Software expectation.** The only event the driver waits for by polling is firmware operational. It does not
   poll for link up: the link-state event arrives through the interrupt handler after the interface is
   alive.
+- **Software expectation** (IRIX 6.5.7 source, firmware-load ioctl path). The `eg` driver does not compile the firmware
+  into the kernel. A userland loader (installed by the 007-3935 "Gigabit Ethernet Board Software" package) passes the image
+  through an ioctl: text, data and read-only data blobs with their load addresses and lengths, the bss and sbss extents and
+  the start address, which the kernel copies in and then runs through the download handshake described here. Everything else
+  about the hardware boundary is the public Tigon interface.
 
 ### Liveness signal
 
@@ -272,12 +296,68 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 - **Established** (Alteon p. 77, Table 31). PCI State bit 18 disables the card's default four-byte group
   swap on DMA. The IRIX driver sets it, so **the card does not swap frame payload on DMA**. A model that
   swaps payload bytes on the device side is adding behaviour, not reproducing the driver's configuration.
-- **Software expectation** (Linux `acenic.c`, `ace_init`; `acenic.h`). The firmware mode word has real
-  byte-swap bits for frame data (0x10) and for descriptors (2). The Linux driver sets both on a big-endian host and
-  the IRIX driver sets neither, so the same firmware swaps payload for Linux and leaves it alone for IRIX.
-  Any payload swap that IRIX sees must come from the PCI bridge side, not the card.
+- **Software expectation** (Linux `acenic.c`, `ace_init`, v6.12 lines 890 to 959, and `acenic.h`). The mode word's
+  frame-data byte swap (`0x10`) is set on both little- and big-endian hosts; the descriptor byte swap (`2`) is set only on a
+  big-endian host. `Miscellaneous Host Control` is written `WORD_SWAP | CLR_INT`, replicated into the top byte, on either
+  byte order (a source comment says the byte-swap bit will probably be needed once the driver moves to raw register
+  accessors), which is the value IRIX writes (`0x22000022`). IRIX sets neither the data nor the descriptor byte swap. So the
+  firmware byte-swaps frame data for Linux on every host and leaves it alone for IRIX; any payload swap IRIX sees must come
+  from the PCI bridge side.
 - **Unknown.** What the descriptor word swap bit (4) swaps exactly. The Linux header marks it "not actually
   used", yet IRIX and Linux both set it. The Host/NIC software interface definition is not held.
+
+- **Software expectation** (IRIX 6.5.30 disassembly, `eg_initialize` in both kernels: `unix.IP27` `0xc0000000000fcdf8`,
+  `unix.IP35` `0xc00000000017df6c`). IRIX writes PCI State without reading it first, reads it only in a debug dump and
+  never tests bit 20. The value it writes, `0x760600b4`, has bit 20 clear. By the manual, the card therefore runs at the
+  width its slot gives it: IRIX neither acts on the width nor forces 32-bit operation. Public Linux `acenic` only reads
+  bit 20 as the bus width; public NetBSD sets it as a work-around for a card wrongly configured for a 64-bit slot.
+- **Software expectation** (public NetBSD `if_tireg.h`). PCI State bit 18 (`0x00040000`), the one bit of IRIX's `0x760600b4`
+  that Linux `acenic.h` does not name, is `TI_PCISTATE_NO_SWAP_READ_DMA`; bit 19 (`0x00080000`) is named both
+  `TI_PCISTATE_NO_SWAP_WRITE_DMA` and, for Tigon 2 only, `TI_PCISTATE_66MHZ_BUS`. The manual (Table 31, p. 77) defines bit 18
+  as "No word swap DMA", all DMA from revision 5, read channel only before; the other bits of the value are named in
+  Linux `acenic.h` (`WRITE_CMD_MEM` `0x70000000`, `READ_CMD_MEM` `0x06000000`, `MEM_READ_MULTIPLE` `0x00020000`,
+  `DMA_WRITE_MAX_128` `0xa0`, `DMA_READ_MAX_128` `0x14`).
+- **Inferred.** The manual says every PCI State bit is zero during reset, which cannot hold for bit 20 if the bit reads
+  "32-bit bus" set on a 32-bit bus; a model has to follow the bit's definition. The same text does not say when after reset the
+  host width is reflected (already under PCI State bit 20).
+- **Software expectation, inferred premises** (IRIX 6.5.30 against public Linux `acenic`). What `eg` expects: it keeps
+  Linux's big-endian descriptor layout (host address by one doubleword store at +0, index at +8, size at +0xa) and the
+  descriptor word swap, clears the descriptor and data byte swaps, and reads the card's 32-bit producer index from host
+  bytes 0 to 3 of its 8-byte cell. The reading rests on two premises: that the descriptor and data byte swaps act per
+  32-bit word (inferred from `acenic`'s two `rx_desc` layouts for big- and little-endian hosts, not from a card document;
+  the manual's "groups of four bytes" now supports it for frame data) and that the card writes its 32-bit index at the
+  8-aligned address IRIX gives it. Given those, IRIX is right only if the Bridge reverses bytes within each 32-bit word
+  without exchanging halves: the Bridge specification's 32-bit-phase rule or the driver guide's width-free rule. IRIX's
+  BCM5701 driver is written for the opposite, 64-bit-phase rule; the two drivers agree only if this card runs 32-bit
+  phases and the BCM5701 64-bit phases (see the Bridge page, DMA byte order section).
+- **Unknown (composed path on hardware).** With Bridge swap bit 19 clear, a 32-bit data phase puts a device byte at PCI
+  offset *o* at host offset *o* XOR 3 (the Bridge's documented word-values order). The 64-bit case is open. IRIX turns the
+  word swap off and leaves the data swap in groups of four: on 32-bit phases that composes with the Bridge to frames in
+  order; on 64-bit phases it does so only if, with the word swap off, the card puts an internal doubleword's second word on
+  byte lanes 0 to 3, which is the opposite of the manual's description of word swap as the normal setting for a
+  little-endian bus; on the plainer reading the halves are exchanged. The manual does not say how the firmware maps the
+  OPMODE byte-swap flags onto the per-operation No Swap bit, whether the word swap acts on 32-bit data phases, or which
+  word of an internal doubleword reaches lanes 0 to 3 on a 64-bit data phase with the word swap off; its Tigon 2
+  (revision 6) errata appendix adds nothing on swapping or width. The IRIS Gigabit Ethernet Owner's Guide 007-3819-002 gives
+  the card as a 64-bit-capable PCI master. The data-phase width on an Origin 200 slot is unknown: no held document states
+  it and no held IRIX code tests bit 20. Settled by a firmware reference for the mode word, a manual statement of word
+  placement with the word swap off, and the board's data-phase width.
+- **Unknown (what the descriptor word swap does).** `WORDSWAP_BD` (`0x4`; NetBSD `if_tireg.h` and Linux `acenic.h` name it)
+  is set by Linux and IRIX. The separate `0x200` bit is jumbo fragmentation, so `0x4000000c` already sets the word swap and
+  `0x4000020c` adds only the jumbo bit. What the bit does to descriptor words other than the 64-bit host-address pair, and
+  whether it acts on every 64-bit unit or only addresses, is recorded nowhere held. Alteon 020016 rev 1.04 p. 21 says the
+  host descriptor layout is a software and firmware convention and points to a separate Host/NIC Software Interface
+  Definition (not held); p. 22 allows swapping in groups of four or eight bytes but does not map this OPMODE bit to the two
+  words of a host address. The word order of a 64-bit host address, high word first, is what both public drivers and IRIX
+  write (software expectation). A discriminating capture: on a revision-6 card in a 64-bit slot, keep firmware, PCI State
+  bit 18 and Bridge swap fixed and toggle only OPMODE bit `0x4`, with distinct high and low words in the host address,
+  capturing the PCI DMA bytes, transaction width and resulting target address or fault; toggle `0x200` separately as a
+  control. Event success alone does not establish the word transform.
+- **Software expectation** (IRIX `eg`, mapping requests). The `eg` mapping requests carry neither the byte-stream nor the
+  word-values flag, so IRIX never writes the slot's Bridge swap bits; descriptors, rings and payload all use 64-bit direct
+  mappings with the same flags and no software byte reordering was found on the paths examined (IRIX 6.5.30 kernel
+  disassembly). The Bridge swap is per slot and per window, so a driver could split descriptors from payload by putting one
+  in the translated window; IRIX's QLogic driver did so in 6.5.5 and 6.5.7 (source); the Tigon driver does not.
 
 ### Bridge DMA flags and the DEV_SWAP window
 
@@ -395,6 +475,49 @@ driver does; whether the firmware accepts it is a different question that no doc
   that captures the block once, at firmware release, sees the jumbo ring address, max length and flags already filled in. A
   zero jumbo address there means the guest did not run this path; the producer push is a command, not a block update.
 
+### How IRIX 6.5.30 delivers the driver and firmware
+
+Observed in the five IRIX 6.5.30 install discs, 2026-08-30 (file inventory, not hardware): the mandatory `eoe.sw.base`
+subsystem carries the compiled `eg` driver object for IP27 (`usr/cpu/sysgen/IP27boot/if_eg.o`), the driver's kernel
+configuration file `var/sysgen/master.d/if_eg`, the headers for the driver and the Tigon interface, and the user programs
+`usr/etc/egcmd` and `usr/etc/egconfig`. No other subsystem on any disc references `if_eg`; the driver was folded into base
+somewhere in the 6.5.x stream (an older 6.5-base snapshot carries only an `if_eg2` shell). No separate firmware blob is on any
+disc; `egconfig` (113 KB) might embed one (public NetBSD's Tigon firmware is over 100 KB) but was not opened. The 007-3935
+software product is not held (only its 4-page manual). Unknown: where the downloadable firmware image comes from.
+
+`egconfig`'s synopsis is `egconfig [-l [0|1]] [-f [0|1]] [-q] interface-name` (board reset, disabling autonegotiation, disabling
+flow control; no transfer-unit option); `egcmd` names `LINK_PREF`, `DEBUG_SET`, `READ_MEM`, the trace, profile and statistics
+forms and `PROMISC_SET` and `_UNSET`, none of them jumbo.
+
+### How a guest reaches a jumbo transfer unit
+
+- **Software expectation** (shipped kernel configuration file `/var/sysgen/master.d/if_eg`, the file the board's user guide
+  sends administrators to for the link-speed array, 007-3819-004 printed p. 26). On IRIX 6.5.30 the interface transfer unit
+  is chosen when the kernel is built, not with `ifconfig`: the file offers two defines, `EG_STDFRAME` (a 32-entry per-interface
+  array of 1500) and `EG_JUMBOFRAME` (the same array at 9000), with its own comment warning against setting both. The shipped
+  file selects the standard one. Switching it, running `/etc/autoconfig -f` and rebooting brings `eg0` up at 9000 with no `mtu`
+  argument to `ifconfig` (observed on a guest run on the model, not hardware).
+- **Software expectation** (observed on a guest run on the model). The set-MTU ioctl accepts a value at or below 1500 and
+  refuses anything above with "Invalid argument", on both the standard and the jumbo kernel (1400 taken; 1501, 2000, 8000,
+  9000 refused on the shipped kernel; 5000, 9000 and 9001 refused with the interface already at 9000); a following `down` and
+  `up` leaves the interface at the value set, because only a fresh attach reads `eg_mtu`.
+- **Software expectation.** The driver refuses without consulting the card: a trace of the model's register accesses around
+  one refused ioctl showed no read of a Tigon register and no write to the interface-MTU word (`0x660`); the only accesses
+  were the interrupt mailbox (`0x504`), send producer doorbell (`0x514`) and event consumer index (`0x628`), identical to a
+  no-command control window. Matches every public driver for this silicon: Linux `acenic` bounds the MTU with a constant in
+  its own header (`dev->max_mtu = ACE_JUMBO_MTU`) and `ace_change_mtu` reads nothing from the card; NetBSD `ti_ioctl` bounds
+  `SIOCSIFMTU` against `ETHERMTU_JUMBO`; OpenBSD sets `if_hardmtu` from `TI_JUMBO_FRAMELEN`. None reads a maximum back; each
+  only tells the card afterwards through the interface-MTU word and the general-communication update.
+- **Inferred.** That `eg_mtu` is what the attach path applies follows from the array being the only thing changed between the
+  two boots; nothing was read from the driver's implementation to establish it.
+- **Established** (board guide wording, 007-3819-004). The guide lists "Support for Ethernet frame sizes up to 9000 bytes" as a
+  board feature (printed pp. 2 and 4; revisions -001 and -002 do not carry the line), contains no occurrence of "jumbo" in its
+  54 pages, documents `egconfig` only for board reset and for disabling autonegotiation and flow control, and shows 1500 as
+  the number `netstat` should report (p. 22). *IRIX Admin: Networking and Mail* (007-2860-012, printed p. 284, repeated p. 292)
+  says jumbo frames are supported only on the PCI-X cards that appear as `tg`, and points at that board's guide for MTU
+  settings (007-4571-001, printed pp. 26 to 27: `ifconfig tg<n> down`, then `mtu 9000 up`), which does not exist for `eg`.
+  The same page's third bullet scopes the warning to striping over `eg` hardware, not to a non-striped interface.
+
 ## Reset values
 
 Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, the Miscellaneous Host Control hard-reset bit or the watchdog, does not alter the register file or the internal scratch pad, though later ROM code changes some of their locations. A reset halts the second processor, and only the processor with ROM code runs. Every PCI State bit is zero at reset and the Miscellaneous Host Control reset leaves that register alone. The watchdog is disabled after a reset. The register-by-register values are the tables in the manual; the registers the IRIX driver programs and their addresses are in [registers.md](registers.md).
@@ -405,6 +528,100 @@ Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, 
 - A ROM that cannot load its firmware from EEPROM or flash leaves CPU A State bit 4 (ROM Fail) set, which the driver reads one second after reset ([Firmware-up](#firmware-up)).
 - Watchdog: a processor that does not write its Watchdog Clear register within about one to one and a half seconds, with the timer at the suggested one microsecond tick, resets both processors and nothing else (Alteon p. 31). Established.
 - Unknown: the layout of the firmware's error event payload. The Host/NIC software interface definition is not held; it would settle this.
+
+## Statistics block
+
+The firmware keeps a counter block at the head of the host general information block (1024 bytes, padded), refreshed by DMA.
+The block's last field names a second host address for a refreshed copy (the second statistics pointer at `0x488` in the
+information block). Layout is firmware convention from public headers (NetBSD `if_tireg.h` `struct ti_stats`; word indexes
+checked against NetBSD trunk) and the IRIX utility; software expectation, not a card document.
+
+| Words | Content |
+|---|---|
+| 0 to 11 | RFC 1643 ethernet-like counters: alignment errors, FCS errors, single and multiple collision frames, SQE test errors, deferred transmissions, late and excessive collisions, internal MAC transmit errors, carrier sense errors, frame too longs (word 10, byte `0x28`), internal MAC receive errors |
+| 12 to 24 | RFC 1213 interfaces group: `ifIndex` (12), `ifType`, `ifMtu` (14), `ifSpeed` (15), `ifAdminStatus` (16), `ifOperStatus` (17), `ifLastChange`, `ifInDiscards` (19), `ifInErrors` (20, byte `0x50`), unknown protocols, out discards, out errors, `ifOutQLen` (deprecated) |
+| 25 to 34 | `ifPhysAddress` (8 bytes, words 25 to 26) and `ifDescr` (32 bytes, words 27 to 34); one pad word (35) aligns the 64-bit counters |
+| 36 to 51 | RFC 1573 64-bit counters: `ifHCInOctets`, unicast, multicast, broadcast packets, then the four transmit counterparts |
+| 52 onward | `ifLinkUpDownTrapEnable`, `ifHighSpeed` (53), `ifPromiscuousMode`, `ifConnectorPresent`, then firmware bookkeeping: command counters (words 56 to 72), event counters (73 to 78), ring counters, DMA over/underrun and master abort counts, receive-buffer shortage counters (`nicNoMoreRxBDs` word 100, `nicJumboSpillOver` word 108, `nicMacRxTruncNoResources` word 115), MAC receive attention and cleanup counts, a transmit collision histogram and a 32-word profile array |
+
+- `ifAdminStatus` and `ifOperStatus` use the RFC's enumerations, 1 for up and 2 for down, spelled out in the same header.
+- **Two interface fields are the host's own**, handed to the card through registers rather than measured: IFINDEX (`0x65c`)
+  and IFMTU (`0x660`). NetBSD writes both in `ti_init2` and follows with the general-communication update command; Linux writes
+  the index once and rewrites the size register on every MTU change. IRIX writes index 0 (so `ifIndex` reads 0 in IRIX's
+  utility) and the frame length (MTU plus 18; the utility's `ifMtu` reads 1518 at a 1500 MTU).
+- **Refresh.** The host requests one with the refresh-statistics command (`0x11`); the clear-statistics command is `0x0f`;
+  the general-communication update (`0x04`) is the same refresh under an older name (Linux `C_UPDATE_STATS`). The period is the
+  statistics-tick register in the chip's microsecond ticks (offset `0x638`), which both public drivers set to two seconds. A
+  refresh is announced on the event ring as the statistics-updated event `0x04`, where NetBSD's interrupt service reads the
+  counters.
+- **Which address the card fills.** Both public drivers give the refresh-pointer field the same address as the block's own
+  head (NetBSD's `ti_gibinit` sets it to the statistics area; Linux's `ace_init` sets `stats2_ptr` to the address of the info
+  block's own statistics union), so neither shows which the card writes. IRIX gives the refresh field an address outside the
+  block, and its `egcmd STAT_GET` reports the counters the card wrote to the block's own head (software expectation:
+  the 6.5.30 statistics ioctl copies the 1024-byte block to the caller in one verbatim copy; observed on a guest run on the
+  model: the utility printed zero for every field until the head was filled, not the refresh address). A card that serves this
+  guest must fill the head; filling the refresh address too is what the field is for.
+- **Refresh rhythm for the head.** IRIX programs a five-second period (it writes 5,000,000 to the statistics-tick register)
+  and, in a guest run on the model, never sent a refresh command, yet reads the head whenever its utility runs. What rhythm
+  real firmware uses for the head (per frame, per completion, or something else) is **unknown**; a five-second rhythm is too slow
+  for the utility's readings (a model that republished only on the period reported a receive octet count of 17,831,082
+  against the 33,554,432 bytes moved).
+- **Layout details the IRIX utility settles** (observed by reading the utility's output against the model; software
+  expectation about what the card must place): a 64-bit counter is two 32-bit words, most significant first, each in the byte
+  order the host set (the same rule as 64-bit host addresses in a ring control block), not one 64-bit quantity in host order
+  (written the second way a big-endian host reads every count times 2^32; the two spellings are the same bytes when the host
+  sets the descriptor byte swap, so only a guest that clears it, as IRIX does, can tell them apart). The station address is the
+  last six bytes of the eight-byte `ifPhysAddress`, behind two zero bytes (the same padding the serial EEPROM puts in front of
+  it); the utility prints bytes 2 to 7 of that field, so an address placed at the field's start prints short by two octets. The
+  interface index and size are reported exactly as the host wrote them to the register pair.
+- **Word placement under IRIX's controls.** Three reads of the IRIX 6.5.30 IP27 `eg` object (77,856 bytes) show natural word
+  order with no exchange of halves anywhere: the statistics-fold routine (`.text` `0x2fd0`) loads word 20 (`ifInErrors`) and
+  word 10 (`dot3StatsFrameTooLongs`) with plain 32-bit loads at those offsets; the statistics ioctl (`.text` `0x25c4` to
+  `0x25dc`) copies the whole block with one verbatim copy-out; the two producer-index words the interrupt routine reads are each
+  an aligned 64-bit load keeping the upper, lower-address half (`.text` `0x2cdc` to `0x2e30`); the object holds no read of the
+  third, and the host address given to the card for each is its allocation base with no offset. No consumer compensates for
+  exchanged halves. Established for the consumer; **inferred** for the hardware (a shipped utility printing exchanged speed and
+  MTU would have been an evident defect, but no capture shows the utility's output on a real board; the two words the kernel
+  reads are error counts, normally zero, so they cannot discriminate by value). Same placement as descriptors and rings:
+  inferred from the manual's bit 18 text (all DMA, p. 77) and swap-in-groups text (p. 22); the manual names no per-structure
+  exception and does not say which structures the firmware sends through which channel.
+- **Public drivers do not discriminate.** None runs the swap-clear, wide-slot configuration and none reads a field whose
+  position depends on it. NetBSD and OpenBSD `ti` declare the block as 32-bit words (an `alignIt` pad word at word 35, 64-bit
+  counters at words 36 to 51) and read only the four collision counters; FreeBSD reads the same four and copies the block
+  out whole for `TIIOCGETSTATS`. They use the descriptor byte swap and word swap together on a big-endian host, and read the
+  block as native fields, so the block follows the descriptor byte swap there. OpenBSD's SBus path sets both no-swap DMA bits
+  and the word swap. Linux `acenic` (v6.12; the driver was removed from mainline in April 2026) declares `u32 stats[256]`,
+  hands the card its address (`stats2_ptr`) and never reads it, taking counters from memory-mapped registers. No driver
+  applies an explicit swizzle to the block.
+- **Unknown.** The card's bus-level placement of the block (what the physical Tigon puts on the bus for the 1024-byte
+  burst), and whether `ifType`, `ifDescr`, `ifLastChange`, `ifHighSpeed` and `ifPromiscuousMode` are ever written (no public
+  source says; IRIX prints them without depending on them). Settled by a bus-level or host-memory capture on a real revision-6
+  card in a 64-bit slot with IRIX's controls, of one refresh next to a descriptor-class write, with distinct high and low
+  values in each doubleword, or by the Alteon host/NIC software interface definition (not held).
+- **Unknown.** Whether the firmware reports `ifMtu` as the register value or converts it. All three public drivers write a
+  frame length into IFMTU: NetBSD the interface MTU plus the Ethernet header, the frame check sequence and, with VLAN
+  tagging, the tag; Linux the MTU plus 14 header bytes and 4 check bytes (MTU plus 18); OpenBSD a fixed jumbo frame length plus
+  the tag; IRIX writes MTU plus 18 (the utility reads 1518 at a 1500 MTU). RFC 1213's `ifMtu` is the largest datagram. A
+  firmware wanting to publish the datagram size could not reliably recover it, since it cannot tell whether the driver
+  included a VLAN tag.
+
+## Receive rings with nothing posted
+
+- **Established** (public NetBSD `if_tireg.h`). The two receive rings carry separate control blocks in the general
+  information block and separate producer and consumer pairs, so a shortage on one says nothing about the other, and a frame
+  that needs a jumbo buffer has no way to consume a standard descriptor. The standard ring's `max_len` "indicates the threshold
+  used to decide when a frame should be put in the jumbo receive ring instead of the standard one".
+- **Established** (same header, counter names). The card records receive shortages as counted events: `nicNoMoreRxBDs` at
+  statistics word 100 and `nicMacRxTruncNoResources` at word 115, with RFC 1213 `ifInDiscards` at word 19 for a frame dropped
+  with nothing wrong with it; `nicJumboSpillOver` at word 108 is named for something happening to a jumbo frame that will not
+  fit. A counter name is not a contract, and none is defined anywhere public.
+- **Unknown.** What the real firmware does with a frame that has no buffer on its ring: discard at once, hold it for a bounded
+  refill, truncate, or spill, and which counter it moves. The card's receive behaviour is its downloaded firmware's, not a
+  register contract a driver reads back. Settled by the Alteon host-interface specification (not held) or a measurement on a
+  real board that reads the counter block while a driver stops replenishing one ring. The Broadcom BCM57XX programmer's guide
+  does not answer it by proxy.
+- **Unknown.** What the firmware does when a ring it might need was never published (a zero jumbo-ring address in the
+  general information block). Neither supported public driver reaches that state: both publish all control blocks at attach.
 
 ## Algorithms
 

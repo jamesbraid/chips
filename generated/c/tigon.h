@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dbf979f504df8a8717a1b96ea63f1f6422107d4d6c79414efce2270e9e0af7e7 */
+/* input sha256 5ff5ec6069d90fee3ba50bd2a7115512161496b4511c99c0c562dee13adde267 */
 /* Alteon Tigon PCI/Gigabit Ethernet controller (SGI IRIS Gigabit Ethernet
  * board) */
 #ifndef TIGON_GEN_H
@@ -349,7 +349,8 @@
  * General communication block, interval between statistics block updates in
  * microseconds. The firmware tick is one microsecond, and the eg driver writes
  * five million, so five seconds. A stale comment in the driver source assumes a
- * coarser tick.
+ * coarser tick. Both public drivers (NetBSD and Linux) set it to two seconds;
+ * IRIX writes five million (five seconds).
  */
 /* gencom_stat_ticks: rw32, reset unknown */
 #define TIGON_GENCOM_STAT_TICKS_OFFSET               0x638u /* established */
@@ -380,7 +381,10 @@
 
 /*
  * General communication block, interface unit number, written for the
- * firmware's statistics.
+ * firmware's statistics. IRIX writes zero (the statistics block's ifIndex then
+ * reads zero); NetBSD writes it in ti_init2 and follows it with the
+ * general-communication update command; Linux writes it once. It is the host's
+ * value handed to the card, not measured by it.
  */
 /* gencom_if_index: rw32, reset unknown */
 #define TIGON_GENCOM_IF_INDEX_OFFSET                 0x65cu /* established */

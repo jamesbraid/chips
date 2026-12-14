@@ -1,7 +1,7 @@
 // @generated from devices/tigon/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 dbf979f504df8a8717a1b96ea63f1f6422107d4d6c79414efce2270e9e0af7e7
+// input sha256 5ff5ec6069d90fee3ba50bd2a7115512161496b4511c99c0c562dee13adde267
 // Alteon Tigon PCI/Gigabit Ethernet controller (SGI IRIS Gigabit Ethernet board)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -617,7 +617,7 @@ pub mod gencom_link_negotiation {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x648;
 }
-/// General communication block, interface unit number, written for the firmware's statistics. (established)
+/// General communication block, interface unit number, written for the firmware's statistics. IRIX writes zero (the statistics block's ifIndex then reads (established)
 pub mod gencom_if_index {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x65c;

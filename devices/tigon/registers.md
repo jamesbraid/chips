@@ -1,7 +1,7 @@
 <!-- generated from devices/tigon/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 dbf979f504df8a8717a1b96ea63f1f6422107d4d6c79414efce2270e9e0af7e7 -->
+<!-- input sha256 5ff5ec6069d90fee3ba50bd2a7115512161496b4511c99c0c562dee13adde267 -->
 
 # Alteon Tigon PCI/Gigabit Ethernet controller (SGI IRIS Gigabit Ethernet board)
 
@@ -206,7 +206,7 @@ General communication block, send interrupt coalescing time in microseconds. Def
 
 ### Register `gencom_stat_ticks`
 
-General communication block, interval between statistics block updates in microseconds. The firmware tick is one microsecond, and the eg driver writes five million, so five seconds. A stale comment in the driver source assumes a coarser tick.
+General communication block, interval between statistics block updates in microseconds. The firmware tick is one microsecond, and the eg driver writes five million, so five seconds. A stale comment in the driver source assumes a coarser tick. Both public drivers (NetBSD and Linux) set it to two seconds; IRIX writes five million (five seconds).
 
 ### Register `gencom_send_max_coalesced_bds`
 
@@ -222,7 +222,7 @@ General communication block, link negotiation request word the driver builds fro
 
 ### Register `gencom_if_index`
 
-General communication block, interface unit number, written for the firmware's statistics.
+General communication block, interface unit number, written for the firmware's statistics. IRIX writes zero (the statistics block's ifIndex then reads zero); NetBSD writes it in ti_init2 and follows it with the general-communication update command; Linux writes it once. It is the host's value handed to the card, not measured by it.
 
 ### Register `gencom_if_mtu`
 
