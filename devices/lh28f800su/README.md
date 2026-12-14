@@ -55,11 +55,18 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - The enhanced command set also lists page-buffer, queue, sleep, abort and device-information commands, and
   `0x71`, `0x77` and `0x97` (pp. 6, 8, 11 to 14). This unit imports the opcodes of `0x71`, `0x77` and `0x97`
   only. The contracts of the others are not imported.
+- The part holds two page buffers of 256 bytes each (p. 6; the command table notes on p. 11 give the 256-byte size and say the byte-count high field must be zero for this part), selected
+  by a buffer-swap command and reported in global status bits 2 to 0. (established)
+- The same table lists erase-all-unlocked as `0xa7` then `0xd0` and device-information upload as `0x99` then `0xd0` (p. 11). Like the other enhanced commands they are named here for
+  their opcodes only. Treating any of them as an accepted no-op would change what a following status read shows. (established for the opcodes; the contracts are not imported)
 
 ## Identifier (established, p. 9)
 
 - After `0x90`, the read at word address 0 returns `0x00b0`, and the read at word address 1 returns `0x66a8`, with
   every other address pin zero.
+- In byte-wide mode (`BYTE` low, `A0` as the select address) the same two reads return `0xb0` for the manufacturer code and `0xa8` for the device code, with every other address
+  pin low (p. 9). The x16 values `0x00b0` and `0x66a8` and the x8 values therefore differ in width as well as in the select pin (`A1` in x16 mode, `A0` in x8 mode); a model that
+  returns one fixed word at every width is not this chip. (established)
 
 ## Extended status (pp. 8, 11 to 14)
 
@@ -103,6 +110,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 
 - `RP` low aborts current and pending operations, floats the outputs, and returns all status registers to ready
   with their flags clear. The device returns to its default configuration. (p. 4) (established)
+
 - After `RP` is released, the device returns to array mode after a 400 ns recovery interval (established). The
   supply tolerance during that interval is 5.0 V ±0.25 V on p. 4 and 5.0 V ±0.5 V on p. 7. The two differ, and
   the datasheet does not say which one applies. (unknown)
@@ -110,6 +118,8 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - Whether `RP` returns the displayed BSR lock bits to locked is not stated. (unknown)
 - The final contents of a word or block interrupted by `RP` or by power loss are not defined (pp. 2, 5 to 6).
   (unknown)
+- Page 7 describes the `RP`-low state in shorter words: the `CSR`, `GSR` and `BSR` registers are "cleared". Page 4 says the status registers return to ready with all status flags
+  cleared. The page-4 wording is the one that fixes what a status read shows after reset (ready bit set, every error flag clear). (established; the two passages do not conflict)
 
 ## Failure cases (pp. 5, 9, 12 to 14)
 

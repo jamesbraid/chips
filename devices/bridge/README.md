@@ -596,7 +596,7 @@ The routines of the IP27 kernel that serve the same family are in [software/kern
 - Flash window (`0xc00000`): the chip-select strap and the Control bit 31 rules are above. A board may fit a second flash chip select
   2 MB into the window (the Origin 200 GIGAchannel cabinet uses that address for its system-controller status word; the public IP30
   address map defines a second 2 MB flash aperture at `0xe0_0000`). Inferred for the Octane second-select population; unknown for its
-  read behaviour. The specification does not state an unpopulated select's electrical read value or completion rule.
+  read behaviour. The specification does not state an unpopulated select's electrical read value or completion rule. The window is 4 MiB, `0xc00000` to `0xffffff` (Table 43, printed pp. 55 and 56), as two 2 MiB regions with the access rules in [the IP30 flash page](../../platforms/ip30/flash.md#address-window-and-size).
 - BASEIO PROM loader at image offset `0x47c9c` (6.156): it composes node 0, widget 8, offset `0xc0_0000`, guards the access with a
   bus-error handler, sets Control bit 31, then identifies the part before reading an image byte. It writes the AMD autoselect
   sequence as 16-bit stores at twice the word address (`0xaa` to word `0x5555`, `0x55` to word `0x2aaa`, `0x90` to word `0x5555`),
