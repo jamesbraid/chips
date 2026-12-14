@@ -16,10 +16,10 @@ Also searched as: MACE PCI control reset, `PCI_CONTROL`, interrupt enable bits l
 - **The O2 PROM does not turn the PCI inputs on.** The standalone library's PCI set-up writes the whole register with
   `0xff000500` (error enables 31:24, parity response bit 10, SERR bit 8; bits 0 to 7 clear) after clearing the error flags; the
   Adaptec diagnostic writes `0xff000503` and reads it back. So a guest that starts from the PROM finds bits 31:24, 10 and 8 set and
-  every PCI input enable (bits 7:0) clear (established, IRIX source `init_pci` in the standalone library and the PROM diagnostics).
+  every PCI input enable (bits 7:0) clear (software expectation, IRIX source `init_pci` in the standalone library and the PROM diagnostics).
 - **The IRIX kernel writes `0xfe0085ff`** in its machine-level reset (`mlreset`): all eight input enables (bits 7:0), SERR and parity
   bits 8 and 10, arbiter parking bit 15 and error enables 31:25, plus bit 11 when read-multiple prefetch is allowed (`0xfe008dff`)
-  (established, IRIX source `mlreset`; see [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset)).
+  (software expectation, IRIX kernel `mlreset`; see [the MACE page](../mace/README.md#pci-error-path-software-expectation-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset)).
   A guest that never writes bits 7:0 therefore gets no PCI interrupt through MACE: the input enables are the guest's job.
 
 ## Reset values
@@ -135,7 +135,7 @@ The page-167 list is headed for revision 0 and gives no status for revision 1, s
 
 ## Software expectations
 
-IRIX kernel and PROM use of each register, the handler's decode and the probes that read CRIME's status after a refused access are in [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset) and [its comparison with the public drivers](../mace/README.md#against-the-public-drivers). Linux and the BSDs configure through `CONFIG_ADDRESS` and `CONFIG_DATA` only and do not reset the PCI bus.
+IRIX kernel and PROM use of each register, the handler's decode and the probes that read CRIME's status after a refused access are in [the MACE page](../mace/README.md#pci-error-path-software-expectation-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset) and [its comparison with the public drivers](../mace/README.md#against-the-public-drivers). Linux and the BSDs configure through `CONFIG_ADDRESS` and `CONFIG_DATA` only and do not reset the PCI bus.
 
 ## Errata and driver workarounds
 
@@ -150,7 +150,7 @@ Chip wiring is established from the specification (printed pages 164, 166 and 17
 | PCI device (as the public drivers number them) | Function | INTA to CRIME bit | Rating |
 |---|---|---|---|
 | 1 | onboard SCSI controller 0 | 8 (input 0) | INTA established by the chip tables |
-| 2 | onboard SCSI controller 1 | 9 (input 1) | INTA established; the second chip's physical pin is unknown, the table 87 label says INTB# |
+| 2 | onboard SCSI controller 1 | 9 (input 1) | INTA established; the second chip's physical pin is unknown (settled by an O2 schematic); the table 87 label says INTB# |
 | 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | chip wiring established, connector wiring inferred |
 | 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | chip wiring established, absence of a slot inferred |
 

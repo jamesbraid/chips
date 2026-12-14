@@ -67,7 +67,7 @@ The specification says the chip has two I2C interfaces for external codecs (page
 | register map | [Registers](registers.md) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | Not applicable: the block has no interrupt output; the peripheral status table lists no two-wire cause (page 125) and software polls the status bits |
+| interrupts | Not applicable: the specification defines no interrupt for this block. The peripheral interrupt status table (printed page 125, bits 0 to 31) and the sixteen-slot CRIME interrupt map (page 179) list no two-wire source, and the two-wire chapter (pages 149 to 151) describes only polled status bits |
 | DMA and descriptor formats | Not applicable: the block is a programmed I/O byte interface with one data register and no bus master (page 149) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |

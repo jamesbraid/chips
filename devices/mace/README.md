@@ -165,7 +165,7 @@ PS/2 (read by hand; **4 register kinds, not in the census**): the keyboard base 
 tested too); transmit goes through a shared helper `outb` (not read). Established for the three offsets and the bit
 tests; the transmit offset `+0x0` is inferred.
 
-## PCI error path (established: `mace_pci_error`, `pci_error_intr`, `badaddr`, `VEC_dbe`, `mlreset`)
+## PCI error path (software expectation: `mace_pci_error`, `pci_error_intr`, `badaddr`, `VEC_dbe`, `mlreset`)
 
 - **Hook-up.** `pcimh_attach` calls `setcrimevector(7, 1, mace_pci_error, 0, 0)`: the PCI error handler is the
   handler of CRIME vector 7. The specification (table 90, page 179) puts "PCI Error Conditions" in CRIME interrupt
@@ -193,7 +193,7 @@ tests; the transmit offset `+0x0` is inferred.
 - **A handler no one installs.** `pci_error_intr` (`kernel.o`) reads flags then address, prints "catastrophic error
   on PCI bus. flags = 0x%x addr 0x%x" when `flags & 0x3d000000` is non-zero (bits 29, 28, 27, 26 and 24), and then
   writes 0 to the flags. No call or address reference to it exists in any IP32 kernel object, driver or archive
-  member held, so the shipped kernel never installs it (established by absence over those files; the PROM, which is
+  member held, so the shipped kernel never installs it (software expectation, by absence over those files; the PROM, which is
   not read, could still use it).
 - **Probing.** `badaddr`, `badaddr_val`, `wbadaddr` and `wbadaddr_val` (the kernel's "is there hardware here" probes)
   store 0 to CRIME offsets `0x48` and `0x250` (read back) and to the MACE error flags (read back), mark the thread
@@ -207,17 +207,17 @@ tests; the transmit offset `+0x0` is inferred.
   and `crm_vice_error_addr`, clear the status registers at `0x48` and `0x250` and the MACE flags (store 0), and go to
   the trap code. They never read the MACE flags: the MACE side of a bus error is only cleared.
 
-## Configuration cycles (established: `pcimh_config_ptr_get`, `pcimh_config_ptr_set`)
+## Configuration cycles (software expectation: `pcimh_config_ptr_get`, `pcimh_config_ptr_set`)
 
 The kernel never uses byte or halfword accesses to `0x80cfc`. A read writes the address word (the per-slot word plus
 `register & 0xfc`), reads the 32-bit data and shifts and masks it in software; a write of fewer than 4 bytes reads
 the word first, merges the new bytes and writes 32 bits back (both at interrupt level 7). For register offset 4
 (command and status) the old word that is merged keeps only its low 16 bits, so a write never stores ones into the
-status half (established arithmetic: `and 0xffff` on that path). The base-address sizing code writes all ones and reads
+status half (software expectation, arithmetic: `and 0xffff` on that path). The base-address sizing code writes all ones and reads
 back, and skips a register that reads all ones; `ide`'s PCI test treats an all-ones read of the first word as "no
 device".
 
-## Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)
+## Interrupts (software expectation: `mace_intr`, `setmaceisavector`, `mace_mask_*`)
 
 `setmaceisavector(vector, mask, handler)` accepts vector 4 or 5 only (anything else panics) and installs the handler
 in a table of ten 56-byte entries; the first use of each vector calls `setcrimevector` with `mace_intr` as the
@@ -239,13 +239,13 @@ with serial DMA off.
 |---|---|---|
 | Bit 20 is "the primary 16550 core ... requesting an interrupt", bit 26 "the secondary"; both read-only | established (*established*) | MACE specification printed page 125 |
 | ISA bits 16 to 31 feed CRIME bit 4 ("MACE Peripheral Controller, Serial/Parallel"), which maps to IP2 | established (*established*) | MACE page 179; CRIME 1.5 specification Table 5-5, pages 5-19 and 5-20 |
-| IRIX attaches with `setmaceisavector(4, sio_drivermask, mh16550_isr)`; vector 4 is CRIME bit 4 (`setcrimevector` stores `1 << vector` in its table entry, `sllv` at `kernel.o` `0xacc0` and `sd` at `0xacc8`; `setmaceisavector` passes its own vector on, `mace.o` `0x22c`) | established (*software expectation*) | `sio_ti16550.o` `mh16550_attach` `0xe1c`..`0xe68` |
-| `sio_drivermask` is `0x7df00000`: bits 20 to 24 and 26 to 30. Per port the driver holds three masks: receive threshold (bit 24 / 30), transmit threshold (21 / 27), UART device (20 / 26) | established (*software expectation*) | `sio_ti16550.o` `.sdata+0x10` and `.data+0x58..0x87`, used by `mh16550_handle_intr` `0x1158` (it reads the first two; the third is not read there) |
-| Linux binds port 1 and 2 to ISA bits 20 and 26, level triggered, one 8250 each in PIO mode, and unmasks by setting the ISA mask bit and CRIME mask bit 4 | established (*software expectation*) | `arch/mips/sgi-ip32/ip32-platform.c`, `ip32-irq.c` (`enable_maceisa_irq`), `asm/ip32/mace.h` |
+| IRIX attaches with `setmaceisavector(4, sio_drivermask, mh16550_isr)`; vector 4 is CRIME bit 4 (`setcrimevector` stores `1 << vector` in its table entry, `sllv` at `kernel.o` `0xacc0` and `sd` at `0xacc8`; `setmaceisavector` passes its own vector on, `mace.o` `0x22c`) | software expectation (*software expectation*) | `sio_ti16550.o` `mh16550_attach` `0xe1c`..`0xe68` |
+| `sio_drivermask` is `0x7df00000`: bits 20 to 24 and 26 to 30. Per port the driver holds three masks: receive threshold (bit 24 / 30), transmit threshold (21 / 27), UART device (20 / 26) | software expectation (*software expectation*) | `sio_ti16550.o` `.sdata+0x10` and `.data+0x58..0x87`, used by `mh16550_handle_intr` `0x1158` (it reads the first two; the third is not read there) |
+| Linux binds port 1 and 2 to ISA bits 20 and 26, level triggered, one 8250 each in PIO mode, and unmasks by setting the ISA mask bit and CRIME mask bit 4 | software expectation (*software expectation*) | `arch/mips/sgi-ip32/ip32-platform.c`, `ip32-irq.c` (`enable_maceisa_irq`), `asm/ip32/mace.h` |
 | The per-UART pending and mask registers are the 16550's own, IIR (register 2) and IER (register 1); with DMA off the part behaves as a National 16550 | established (*established*) | MACE specification 5.2.1 |
-| In DMA mode IRIX enables only the modem-status interrupt: `mh16550_notification` (`0xba4`) sets and clears IER bit 3 (`0x08`) and writes nothing else to IER (the one other store to register 1, `mh16550_config` `0x6b8`, is the divisor-high latch, between LCR `0x80` at `0x694` and its restore at `0x6dc`); `mh16550_handle_intr` reads MSR (register 6) and never IIR. The specification asks for exactly that | established (*software expectation*) | `sio_ti16550.o` `0xc40`, `0xc8c`, `0x1158`..`0x12b8`; MACE specification 5.2.1 |
-| The PROM console is polled: initialisation writes IER 0, MCR 3, FCR 7 | established (*software expectation*) | PROM 4.18 `0x81009cb4`, [console page](../../platforms/ip32/prom-firmware-console.md) |
-| Whether MCR bit 3 (OUT2) gates the UART's line into ISA bit 20 or 26 | unknown (*unknown*). IRIX never sets it (the only MCR writes are `set_DTR_RTS` `0xcc8`, bits 0 and 1, and `mh16550_enable_hfc` `0x4e0`, bit 5); Linux's 8250 core raises it before enabling interrupts (`8250_port.c` line 2219, "Most PC uarts need OUT2 raised to enable interrupts"). A driver should set it. | `sio_ti16550.o`; public Linux |
+| In DMA mode IRIX enables only the modem-status interrupt: `mh16550_notification` (`0xba4`) sets and clears IER bit 3 (`0x08`) and writes nothing else to IER (the one other store to register 1, `mh16550_config` `0x6b8`, is the divisor-high latch, between LCR `0x80` at `0x694` and its restore at `0x6dc`); `mh16550_handle_intr` reads MSR (register 6) and never IIR. The specification asks for exactly that | software expectation (*software expectation*) | `sio_ti16550.o` `0xc40`, `0xc8c`, `0x1158`..`0x12b8`; MACE specification 5.2.1 |
+| The PROM console is polled: initialisation writes IER 0, MCR 3, FCR 7 | software expectation (*software expectation*) | PROM 4.18 `0x81009cb4`, [console page](../../platforms/ip32/prom-firmware-console.md) |
+| Whether MCR bit 3 (OUT2) gates the UART's line into ISA bit 20 or 26 | unknown (*unknown*); settled by a serial interrupt test on hardware with MCR bit 3 clear and then set, or the data sheet of the part once it is identified. IRIX never sets it (the only MCR writes are `set_DTR_RTS` `0xcc8`, bits 0 and 1, and `mh16550_enable_hfc` `0x4e0`, bit 5); Linux's 8250 core raises it before enabling interrupts (`8250_port.c` line 2219, "Most PC uarts need OUT2 raised to enable interrupts"). A driver should set it. | `sio_ti16550.o`; public Linux |
 | The bit follows the UART's request and drops when the UART's cause is cleared; no software writes the status bit for it | inferred (*inferred*): Linux treats bits 20 and 26 as level interrupts and acks nothing in MACE; IRIX never writes the status register | `ip32-irq.c`; `mace_intr` `0x40c` |
 
 Baud clock. The data sheet block diagram feeds both UARTs from a 22 MHz input through a per-port prescaler: the 6-bit value at the scratch
@@ -257,7 +257,7 @@ register slot; the record's address words are filled in at run time and are not 
 the argument word was not traced here. Tracing the writer of the word at `0x81060a20`, or a bus capture of the first writes, would settle both.
 IRIX `mh16550_config` (`0x534`) tries prescaler values 6 to 29 (divide by 3 to 14.5) of the constant 22,000,000 (`lui 0x14f; ori 0xb180` at `0x540` and
 `0x5b4`) for the smallest baud error, then writes LCR `0x80`, the prescaler (register 7), divisor high (register 1), divisor low (register 0) and the line
-format (`0x690`..`0x6e0`; established, *software expectation*). Linux declares a 1,843,200 Hz clock and never writes the prescaler, so it is right only if
+format (`0x690`..`0x6e0`; *software expectation*). Linux declares a 1,843,200 Hz clock and never writes the prescaler, so it is right only if
 the PROM leaves `0x18` there (inferred; the 0.5 per cent shortfall of 22 MHz / 12 is within UART tolerance). A driver that sets the prescaler itself needs
 the 22 MHz figure, which comes from the specification diagram (established), not from software.
 
@@ -277,9 +277,9 @@ specification states for the external ISA space. The routines call the chip a "d
 - `set_autopoweron` writes registers 1, 3, 5 (alarm seconds, minutes, hours by position) and `0x49`.
 - `read_dallas_nvram` accepts offset plus length below 114 and an offset above 0 (it returns 1 for anything else and
   0 after a read) and reads bytes at `0xbf3a0e08 + offset + index`, **one byte apart**. Every other register of this block is 256 bytes apart. The two spacings cannot both describe one
-  chip; **unknown** which the hardware decodes (open question).
+  chip; **unknown** which the hardware decodes; settled by the read-back test in [the coverage page](coverage.md).
 
-## Other established sequences
+## Other sequences (software expectation)
 
 - **ISA reset and ring base.** `isa_dma_buf_init` allocates an 8-page contiguous buffer, takes its address `&
   0xffff8000` and writes it zero-extended as one 64-bit store to `0x310000`, then flushes the bus. Bit 0 of the
@@ -353,7 +353,7 @@ specification.
   not in the binaries.
 - **Narrow configuration accesses.** The specification says byte, halfword and three-byte accesses to `0x80cfc` work;
   the kernel never uses them. Whether the bug list's note that byte and halfword accesses to PCI I/O space "may not
-  work" (p. 167) is related is unknown.
+  work" (p. 167) is related is unknown; settled by a byte access to the configuration data port on hardware, or a MACE description of narrow cycles.
 - **`0x80000` writes.** NetBSD writes 0 to the error address register at attach; the specification says it is
   read-only. The IRIX kernel never writes it; the `ide` diagnostic stores to it at two sites (see
   [questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md)).
@@ -421,7 +421,7 @@ binaries show only which bits are read and cleared), the rest are open or partia
    address" (page 178), and says a read of an unlisted address in the PCI block returns `0xff` in every byte lane
    (page 161). No rule says when MACE sets that bit for other blocks. IRIX's probes do not use an exception: they
    check CRIME's interrupt status after the access. **Unknown:** whether any MACE address produces an error
-   response.
+   response; settled by a PIO to an unclaimed offset of a MACE block on a real O2 while reading CRIME's CPU error status.
 5. **What a second error does. (unknown.)** The specification does not say whether a second master abort overwrites
    the address or is lost; the flags table has no multiple-error bit. The handler clears all flags at once, so no
    code shows it. Settling test: a deliberate double master abort with the address register read between, on hardware this repository does not assume; no software depends on it, so unknown is a valid end state.
@@ -429,8 +429,7 @@ binaries show only which bits are read and cleared), the rest are open or partia
 ## Reset expectations
 
 The specification gives reset values bit by bit (compared only). No binary reads a register to check a reset value:
-`pckm_attach`'s read of `0x310000` and `a3_probe`'s read of `0x300000` read live state. Reset values are **unknown**
-from the binaries. The specification does give them for the two registers read live: audio reset control and status (`0x300000`) resets with bit 0 (codec reset) set to 1 and bits 24:1 clear, bit 1 being a read-only line that reports whether a codec clock is present (table 27 p. 62); the peripheral ring base and reset register (`0x310000`) resets with bit 0 (reset of the external serial and parallel controller) set to 1, bits 14:1 reading zero and the base address field zero (table 53 p. 123). Those are specification values, not observed ones; bit 4 of `0x310000`, which `pckm_attach` tests, is reserved in that table. The kernel writes the PCI error flags to 0 and the control register as a full word at start-up and
+`pckm_attach`'s read of `0x310000` and `a3_probe`'s read of `0x300000` read live state. The binaries give no reset value (unknown from software; settled by the specification values below, which are not observed ones). The specification does give them for the two registers read live: audio reset control and status (`0x300000`) resets with bit 0 (codec reset) set to 1 and bits 24:1 clear, bit 1 being a read-only line that reports whether a codec clock is present (table 27 p. 62); the peripheral ring base and reset register (`0x310000`) resets with bit 0 (reset of the external serial and parallel controller) set to 1, bits 14:1 reading zero and the base address field zero (table 53 p. 123). Those are specification values, not observed ones; bit 4 of `0x310000`, which `pckm_attach` tests, is reserved in that table. The kernel writes the PCI error flags to 0 and the control register as a full word at start-up and
 reads the control register again only for bit 11.
 
 ## Routines in the IP32 build
@@ -591,7 +590,7 @@ The O2 board's PCI device numbering, interrupt routing to CRIME, serial and cale
 | register map | [Register units](#register-units) |
 | reset values | [Reset expectations](#reset-expectations) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | [Interrupts](#interrupts-established-mace_intr-setmaceisavector-mace_mask_) |
+| interrupts | [Interrupts](#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error reporting](#error-reporting-for-a-refused-or-timed-out-cpu-access) |

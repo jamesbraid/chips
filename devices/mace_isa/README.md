@@ -32,7 +32,7 @@ facts are software expectations from their public source.
   while bit 0 of the ring base is set, and software releases it by writing zero (established, [mace] 123).
 - IRIX allocates an eight-page contiguous buffer, writes its 32 KiB-aligned physical address as one 64-bit store
   (bit 0 clear) and flushes the bus; the diagnostic monitor also writes zero and prints "ISA Bus and Parallel Port
-  reset negated" (software expectation; [the MACE page](../mace/README.md#other-established-sequences)).
+  reset negated" (software expectation; [the MACE page](../mace/README.md#other-sequences-software-expectation)).
 - Linux programs the ring base from the audio driver and sets and clears
   mask bits per source as each driver requests its interrupt (software expectation, `sgio2audio.c`, `ip32-irq.c`).
 
@@ -101,7 +101,7 @@ facts are software expectations from their public source.
 
 - IRIX `mace_intr` reads the status register, calls each registered handler whose mask intersects it, or for a
   threaded handler clears its bits in the mask and wakes the thread; nothing writes the status (software
-  expectation, [the MACE page](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_)).
+  expectation, [the MACE page](../mace/README.md#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_)).
 - IRIX sets the LEDs by clearing or setting the red and green bits of the miscellaneous register; clear lights, set
   extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md).
 - Linux reads and writes these registers for its interrupt chip and for the audio ring base only (software

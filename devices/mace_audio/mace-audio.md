@@ -484,7 +484,7 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 
 - The IRIX audio driver (`a3_dd.o`) reads the peripheral status register only for the volume bit, never reads the
   capture overflow cause, and masks the level-triggered volume interrupt in the ISA mask to silence it
-  (software expectation; [the MACE page](../mace/README.md#other-established-sequences)).
+  (software expectation; [the MACE page](../mace/README.md#other-sequences-software-expectation)).
 - Workarounds: Linux restarts a channel from its error handler by disabling it, pulsing channel reset and enabling
   it again, and pads each codec access with a 200 microsecond wait. No published errata for the audio block exists
   in the MACE 2.0 specification (no errata section, [mace] 167 lists host-bridge bugs only), so the list of

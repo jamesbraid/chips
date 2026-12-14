@@ -41,7 +41,7 @@ is on [the DS1685 page](../ds1685/README.md).
   pulse from the Super I/O) into slot 4. Serial devices: bits 20 and 26 (established, [mace] 125; see
   [mace_isa](../mace_isa/README.md#interrupts)).
 - IRIX wires the power button through the clock's alarm interrupt: the handler tests status bit 8 and bit 7 of clock
-  register 12 (software expectation, [the MACE page](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_)).
+  register 12 (software expectation, [the MACE page](../mace/README.md#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_)).
 
 ## DMA and descriptor formats
 
