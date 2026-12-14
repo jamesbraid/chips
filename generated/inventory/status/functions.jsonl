@@ -124,7 +124,7 @@
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":288,"section":"MD: memory and directory","state":"To do"}
 {"doc":"platforms/ip27/pci-discovery.md#device-number-map","grade":"located","row":290,"section":"Device-number map","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":293,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":294,"section":"5. Open points","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":294,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":296,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":299,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":301,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -1206,9 +1206,10 @@
 {"doc":"devices/octane-digital-video/README.md#21-probe-and-attach-order","grade":"named-only","row":2040,"section":"2.1 Probe and attach order","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":2043,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":2044,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":2046,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":2047,"section":"IP30 build","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":2048,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/menet/README.md#menet-the-four-port-fast-ethernet-and-asynchronous-serial-xio-board","grade":"named-only","row":2050,"section":"MENET: the four-port Fast Ethernet and asynchronous serial XIO board","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":2050,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2077,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2084,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2086,"section":"IP27 build","state":"To do"}
@@ -2156,6 +2157,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":4506,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":4527,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#sources","grade":"named-only","row":4611,"section":"Sources","state":"To do"}
+{"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":4653,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4654,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4655,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4658,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -5470,7 +5472,7 @@
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":18723,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18725,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18728,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":18729,"section":"5. Open points","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":18729,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18731,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18734,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":18736,"section":"Window and how it is reached","state":"To do"}
@@ -6395,6 +6397,7 @@
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":21201,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":21210,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":21256,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":21258,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":21288,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":21289,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":21290,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -7405,6 +7408,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":27580,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":27581,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27586,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":27590,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":27599,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":27602,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":27604,"section":"18.1 The two ioctls","state":"To do"}
@@ -7412,7 +7416,7 @@
 {"doc":"devices/l1/readings/IP35-sduart.a-sio_l1.o.md#readings-ip35usrcpusysgenip35bootsduartasio_l1o","grade":"located","row":27632,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_l1.o)`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-sduart.a-sio_l1.o.md#readings-ip35usrcpusysgenip35bootsduartasio_l1o","grade":"located","row":27633,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_l1.o)`","state":"Partial"}
 {"doc":"","grade":"named-only","row":27637,"section":"","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#the-error-path-in-1054-software-expectation","grade":"named-only","row":27669,"section":"The error path in 10.54 (software expectation)","state":"To do"}
+{"doc":"devices/router_sn1/README.md#link-counter-output","grade":"named-only","row":27669,"section":"Link-counter output","state":"To do"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27689,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27690,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
@@ -7849,7 +7853,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":32381,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32382,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32383,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":32384,"section":"5. Open points","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":32384,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":32385,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32386,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":32390,"section":"Graded register table","state":"To do"}
@@ -8586,9 +8590,10 @@
 {"doc":"devices/octane-digital-video/README.md#21-probe-and-attach-order","grade":"named-only","row":33726,"section":"2.1 Probe and attach order","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":33729,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":33730,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":33732,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33733,"section":"IP30 build","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33734,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/menet/README.md#menet-the-four-port-fast-ethernet-and-asynchronous-serial-xio-board","grade":"named-only","row":33736,"section":"MENET: the four-port Fast Ethernet and asynchronous serial XIO board","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":33736,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33737,"section":"IP30 build","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#21-probe-and-attach-order","grade":"named-only","row":33741,"section":"2.1 Probe and attach order","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33742,"section":"IP30 build","state":"To do"}
@@ -9453,6 +9458,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":36346,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":36347,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36352,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":36354,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":36366,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":36367,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":36375,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -12386,7 +12392,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":50052,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":50053,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":50054,"section":"","state":"To do"}
-{"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":50055,"section":"5. Open points","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":50055,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50056,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50057,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":50061,"section":"Graded register table","state":"To do"}
@@ -12900,6 +12906,7 @@
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":51913,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":51922,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":51945,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":51947,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":51977,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":51978,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":51979,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -15818,7 +15825,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":66296,"section":"Processor","state":"To do"}
-{"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":66297,"section":"5. Open points","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":66297,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":66298,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":66300,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#o2-prom-memory-sizing-how-the-first-stage-probes-orders-and-programs-the-crime-banks","grade":"named-only","row":66301,"section":"O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks","state":"To do"}
@@ -17115,11 +17122,12 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":73997,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":73998,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":74003,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":74007,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":74016,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":74019,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":74021,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":74037,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#the-error-path-in-1054-software-expectation","grade":"named-only","row":74072,"section":"The error path in 10.54 (software expectation)","state":"To do"}
+{"doc":"devices/router_sn1/README.md#link-counter-output","grade":"named-only","row":74072,"section":"Link-counter output","state":"To do"}
 {"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":74096,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":74254,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":74255,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -20172,6 +20180,7 @@
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":86224,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":86233,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":86279,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
+{"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":86281,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":86311,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":86312,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":86313,"section":"File-system objects in the kernel builds","state":"To do"}
