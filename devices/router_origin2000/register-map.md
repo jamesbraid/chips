@@ -553,7 +553,7 @@ programmed offset. Its original page was visually checked. The public Linux
 timing pairs. Its write-one uses the read pair with recovery instead of the
 inspected PROM's dedicated write-one pair.
 
-A reset pulse releases after 520 microseconds and is sampled 65 microseconds later (the PROM's request). The software calibration the PROM uses for the divider fields is:
+A reset pulse releases after 520 microseconds and is sampled 65 microseconds later (the PROM's request). Reading those arguments as microseconds on a Router transfers the Bridge master's timing to a Router interface by inference; it is not a Router measurement, and other pairs, unequal phases and the general clock-to-duration mapping are unverified. The software calibration the PROM uses for the divider fields is:
 
 | Configured Hub frequency | First phase | Second phase |
 | --- | --- | --- |
@@ -671,7 +671,9 @@ The lookup, hop by hop, as the PROM's table construction implies it:
 
 Firmware initializes router entries to `0xffffff`, constructs fields only where a subsequent router needs a direction, and distributes the remaining fields unchanged. A one-router path can therefore terminate successfully with the selected router entry still `0xffffff`. This follows from the complete table construction and the public one-hop-ahead routing description (inferred); it is not a statement about silicon error latches for malformed packets. A turn of 0 resolves to the ingress port itself. The chip's response to a consumed direction of 6 to 15, or to unprogrammed reset contents, is unknown.
 
-and unspecified malformed-packet behavior.
+A selected, working link to a Hub ends a valid route only when that Hub's programmed node number matches the destination; the terminal next-turn field (`0xf` or `0xffffff`) is not consumed by anything. If the selected link leads to another Router, its field is consumed there and has to be a turn in 0 to 5 (inferred, from the table construction). One PROM routine that clears a Router's tables writes an 18-bit all-ones pattern instead of a 24-bit one, and the PROM's simulation-era self-tests pack directions in 3-bit fields; neither is on the boot path (the clearing routine has no caller), and the register table, the kernel header's 4-bit spacing and the boot path's nybble arithmetic all agree on 4-bit fields. What the meta-identifier-valid bit does when clear is not stated; the PROM sets it whenever it sets a meta identifier.
+
+Conflict on which port indexes a table field: the sheet above takes the field for the exit port *x* of the Router doing the lookup, while the PROM's table-building routines (see [the IP27 routing tables](../../platforms/ip27/prom-routing-tables.md)) are read as one field per port the packet enters the next Router by. The two agree only when the link's far end is read back through the same port number. The question is open (unknown); a router register document or a captured table on a known topology would settle it.
 
 ### Global and diagnostic parameters, as software uses them
 
@@ -908,3 +910,6 @@ the fitted-board identity record records,
 - Revision-specific self-test logic signatures and array results. The PROM-visible scan sequence and completed status are defined, but do not prove silicon self-test coverage.
 - Which external router peers and optional I/O placements apply to a specific four-node Origin 2000 module installation. Internal router ports and installed Hub and BaseIO widgets are fixed; external cables and optional I/O need an explicit installation selection (SGI 108-0175-001 describes installation choices, not one complete installed system). Public schematics or a firmware inventory tied to the exact enclosure and board revisions would settle it.
 
+- Whether the 50 MHz histogram timebase advances while a link is down or administratively disabled, and what histogram selector 3 does (it is unassigned; the kernel header defines only 0 to 2).
+- Which base-module-only port (1, 6, 7 or 8) an installer occupies first in an Origin 300 NUMAlink-module rack with fewer than eight base modules. The rack's U-position table and the rule that the global master is the lowest base module (007-4498-002) do not state an installation order. A published installation procedure, or a posted PROM or L1 log from a partially populated rack naming its occupied ports, would settle it.
+- Which R-brick port a minimal Origin 3000 set of one C-brick, one R-brick and one I-brick cables the C-brick to. 007-4311-002 and its port class table suggest port 3, matching the C-brick port range and the smallest cited example (8p: C U07 to R U19 port 2), but the cabling guide is marked preliminary and its Table 1-4 destination column contradicts the rest. A verbose Origin 3000 PROM boot naming the populated port for a minimal configuration would settle it.
