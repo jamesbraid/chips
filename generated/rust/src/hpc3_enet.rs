@@ -1,7 +1,7 @@
 // @generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2c7abbcb1c2985fa52c20dcda340386f2c9f75c597cf6a1b52429578511083c2
+// input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893
 // SGI HPC3 Ethernet DMA channels (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -442,17 +442,17 @@ pub mod tx_dev {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1700c;
 }
-/// Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-o (established)
+/// Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-o (inferred)
 pub mod rx_cur_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18000;
 }
-/// First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it. Its update rule is unknown. (established)
+/// First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it. Its update rule is unknown. (inferred)
 pub mod tx_first_cur {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a000;
 }
-/// First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim (established)
+/// First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim (inferred)
 pub mod tx_first_prev {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a004;

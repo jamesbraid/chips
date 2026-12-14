@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2c7abbcb1c2985fa52c20dcda340386f2c9f75c597cf6a1b52429578511083c2 */
+/* input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893 */
 /* SGI HPC3 Ethernet DMA channels (Indy) */
 #ifndef HPC3_ENET_GEN_H
 #define HPC3_ENET_GEN_H
@@ -243,7 +243,7 @@
 /* rx_cur_desc: rw32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
  * driver object (initialisation and interrupt handler). Not in the HPC3
  * specification. */
-#define HPC3_ENET_RX_CUR_DESC_OFFSET                 0x18000u /* established */
+#define HPC3_ENET_RX_CUR_DESC_OFFSET                 0x18000u /* inferred */
 
 /*
  * First descriptor of the packet in progress. The specification does not list
@@ -252,7 +252,7 @@
 /* tx_first_cur: r32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
  * driver object (transmit path and interrupt handler). Not in the HPC3
  * specification. */
-#define HPC3_ENET_TX_FIRST_CUR_OFFSET                0x1a000u /* established */
+#define HPC3_ENET_TX_FIRST_CUR_OFFSET                0x1a000u /* inferred */
 
 /*
  * First descriptor of the previous packet. The specification does not list it.
@@ -262,7 +262,7 @@
 /* tx_first_prev: r32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
  * driver object (transmit path and interrupt handler). Not in the HPC3
  * specification. */
-#define HPC3_ENET_TX_FIRST_PREV_OFFSET               0x1a004u /* established */
+#define HPC3_ENET_TX_FIRST_PREV_OFFSET               0x1a004u /* inferred */
 
 /*
  * Word 1 of a receive descriptor, the count and flags that HPC3 writes back

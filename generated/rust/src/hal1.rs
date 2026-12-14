@@ -1,7 +1,7 @@
 // @generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 39b23416d3b3049bd7a950ffd322ed0b6a41135c146902e29202cb56c0bc0f60
+// input sha256 917fa27541e3d7923dbe193d88cfbdc3df5d41002c4dab069af1c98660b1c21c
 // HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -62,7 +62,7 @@ pub mod aes_ctl {
         }
     }
 }
-/// Read-only. After a receive non-audio interrupt the DSP reads this register thirteen times to collect the received channel-status bytes; the diagnostic (established)
+/// Read-only. After a receive non-audio interrupt the DSP reads this register thirteen times to collect the received channel-status bytes; the diagnostic (inferred)
 pub mod rx_nonaudio_data {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x3;

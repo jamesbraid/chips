@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 39b23416d3b3049bd7a950ffd322ed0b6a41135c146902e29202cb56c0bc0f60 */
+/* input sha256 917fa27541e3d7923dbe193d88cfbdc3df5d41002c4dab069af1c98660b1c21c */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -78,7 +78,7 @@
  * handler; the audio diagnostic reads it thirteen times.
  */
 /* rx_nonaudio_data: r8, space hal1, reset unknown */
-#define HAL1_RX_NONAUDIO_DATA_OFFSET                 0x3u /* established */
+#define HAL1_RX_NONAUDIO_DATA_OFFSET                 0x3u /* inferred */
 
 /*
  * Read-only revision key. Both programs read it with the read strobe low and
