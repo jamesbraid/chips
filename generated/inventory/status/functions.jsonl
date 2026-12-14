@@ -17,8 +17,8 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":48,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":52,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":55,"section":"Small wrappers and one-register routines","state":"To do"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":56,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":55,"section":"Small wrappers and one-register routines","state":"Done"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":56,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"","grade":"named-only","row":57,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":58,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":59,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -53,13 +53,13 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":94,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":95,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":96,"section":"Small wrappers and one-register routines","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":97,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":98,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":99,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":97,"section":"Widget, slot and device lookups","state":"Done"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":98,"section":"Clock, timer and processor identity","state":"Done"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":99,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":100,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":101,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":101,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":102,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":103,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":103,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":108,"section":"Answer","state":"To do"}
 {"doc":"platforms/sn2/klconfig.md#the-structures-established-v53-and-v2612","grade":"named-only","row":110,"section":"The structures (established, `v5.3` and `v2.6.12`)","state":"To do"}
@@ -105,7 +105,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":260,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":261,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":264,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":267,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":267,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":268,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":269,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":271,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -132,7 +132,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":304,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":306,"section":"Clock, timer and processor identity","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":307,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":307,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":309,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":310,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":315,"section":"Review (2026-11-23)","state":"To do"}
@@ -145,7 +145,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":326,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":327,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":328,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":329,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":329,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":330,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":331,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#ii-io-interface","grade":"named-only","row":332,"section":"II: I/O interface","state":"To do"}
@@ -220,7 +220,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":435,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":436,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":437,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":438,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":438,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":439,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":440,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":441,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -289,8 +289,8 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":515,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":516,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":517,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":518,"section":"Small wrappers and one-register routines","state":"To do"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":519,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":518,"section":"Small wrappers and one-register routines","state":"Done"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":519,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":520,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":521,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":522,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -329,7 +329,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":555,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":556,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":557,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":558,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":558,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":559,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":560,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":561,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -361,7 +361,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":596,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":597,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":598,"section":"Small wrappers and one-register routines","state":"Done"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":599,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":599,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#error-reporting-for-a-refused-or-timed-out-register-write","grade":"named-only","row":601,"section":"Error reporting for a refused or timed-out register write","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":602,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -443,15 +443,15 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":715,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":716,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#interrupt-packets-edge-only-delivery-recovery-by-software","grade":"named-only","row":717,"section":"Interrupt packets: edge-only delivery, recovery by software","state":"To do"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":718,"section":"Small wrappers and one-register routines","state":"To do"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":719,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":718,"section":"Small wrappers and one-register routines","state":"Done"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":719,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":720,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":721,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":722,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":723,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":723,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":724,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":725,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":726,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":726,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":727,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":728,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":729,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -471,14 +471,14 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":748,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":749,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":750,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"named-only","row":751,"section":"Widget, slot and device lookups","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":751,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":752,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":755,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":756,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":757,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":758,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":762,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"named-only","row":764,"section":"Widget, slot and device lookups","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":764,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":765,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"named-only","row":766,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":771,"section":"Interrupts","state":"To do"}
@@ -532,7 +532,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":867,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":868,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":869,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":870,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":870,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":872,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":873,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":874,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -579,13 +579,13 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":935,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":936,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":937,"section":"","state":"To do"}
-{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":938,"section":"Clock, timer and processor identity","state":"To do"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":938,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"","grade":"named-only","row":939,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":940,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":941,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":941,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":942,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":943,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":946,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":946,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":947,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":948,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":949,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -601,7 +601,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":966,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"","grade":"named-only","row":967,"section":"","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":968,"section":"Processor","state":"To do"}
-{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":969,"section":"Small wrappers and one-register routines","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":969,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":970,"section":"Graded register table","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":971,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":972,"section":"Clock, timer and processor identity","state":"Done"}
@@ -620,11 +620,11 @@
 {"doc":"","grade":"named-only","row":1015,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1016,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1019,"section":"","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1023,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":1023,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":1024,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":1025,"section":"Clock, timer and processor identity","state":"Done"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1026,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1027,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":1026,"section":"Clock, timer and processor identity","state":"Done"}
+{"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":1027,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":1028,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":1029,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":1030,"section":"Processor","state":"To do"}
@@ -658,7 +658,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1084,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1085,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":1086,"section":"Widget, slot and device lookups","state":"Done"}
-{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"named-only","row":1087,"section":"Widget, slot and device lookups","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":1087,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1088,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":1090,"section":"What decides it (established)","state":"To do"}
 {"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":1094,"section":"Register by register (2026-12-09)","state":"To do"}
@@ -725,7 +725,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1345,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1346,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1347,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1348,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":1348,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1349,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1350,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1351,"section":"Graded register table","state":"To do"}
@@ -850,52 +850,52 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1679,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1680,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1681,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1682,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1683,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1684,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1685,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":1686,"section":"Access sequences (established unless marked)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1687,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1688,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1689,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1690,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1691,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1682,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1683,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1684,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1685,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1686,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1687,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1688,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1689,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1690,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1691,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1692,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":1693,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1694,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1695,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1696,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1697,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1696,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1697,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1698,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1699,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1700,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1701,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":1702,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1703,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1704,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1699,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1700,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1701,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1702,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1703,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1704,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1705,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1706,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1707,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1708,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1709,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1710,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1711,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1712,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1713,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1714,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":1715,"section":"Access sequences","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1716,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#addresses-established","grade":"named-only","row":1717,"section":"Addresses (established)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1718,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1719,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1720,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1721,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/shub_ii/README.md#c-io-discovery-in-main_three-0xffab38b0-for-the-node","grade":"named-only","row":1722,"section":"C. I/O discovery in `main_three`: `0xffab38b0` for the node","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1708,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1709,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1710,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1711,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1712,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1713,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1714,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1715,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1716,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1717,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1718,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1719,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1720,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1721,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1722,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"located","row":1723,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"Partial"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1724,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1725,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1726,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1727,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1724,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1725,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1726,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1727,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":1728,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1729,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/xbow-routines.md#xbow-routines-of-the-ip30-kernel","grade":"understood","row":1730,"section":"Xbow routines of the IP30 kernel","state":"Done"}
@@ -908,9 +908,9 @@
 {"doc":"devices/crosstalk/packets.md#7-routing-by-widget-number","grade":"named-only","row":1737,"section":"7. Routing by widget number","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":1738,"section":"Graded register table","state":"To do"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":1739,"section":"Graded register table","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1740,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1740,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":1741,"section":"Graded register table","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":1742,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":1742,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#graded-register-table","grade":"named-only","row":1743,"section":"Graded register table","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":1744,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":1745,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
@@ -3184,7 +3184,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11791,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":11793,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":11795,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11796,"section":"Evidence and grading","state":"To do"}
+{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"located","row":11796,"section":"Reset and firmware (sequencer) load","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":11797,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":11798,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":11799,"section":"Done queue and consumer index","state":"To do"}
@@ -3192,7 +3192,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":11801,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":11803,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":11804,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":11805,"section":"Done queue and consumer index","state":"To do"}
+{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"located","row":11805,"section":"Completion and the FCP response","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11806,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11807,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11810,"section":"Composition","state":"To do"}
@@ -3200,7 +3200,7 @@
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11812,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":11813,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":11816,"section":"Serial SEEPROM (identity store)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11817,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"located","row":11817,"section":"Posting: producer index and command doorbell","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11818,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11820,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11821,"section":"Evidence and grading","state":"To do"}
@@ -3209,7 +3209,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11834,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11835,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11839,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"named-only","row":11840,"section":"Queue and status-block setup (how the chip finds the rings)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":11840,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11841,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11844,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11852,"section":"Evidence and grading","state":"To do"}
@@ -4431,7 +4431,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15933,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15934,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15938,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"named-only","row":15939,"section":"Queue and status-block setup (how the chip finds the rings)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"understood","row":15939,"section":"Done queue and consumer index","state":"Done"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15940,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15943,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":15951,"section":"Evidence and grading","state":"To do"}
@@ -4455,7 +4455,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15974,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15975,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":15976,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15978,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"understood","row":15978,"section":"Posting: producer index and command doorbell","state":"Done"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":15979,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15980,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15981,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4490,7 +4490,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16054,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":16056,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":16058,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":16059,"section":"Evidence and grading","state":"To do"}
+{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":16059,"section":"Reset and firmware (sequencer) load","state":"Done"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":16060,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":16061,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":16062,"section":"Done queue and consumer index","state":"To do"}
@@ -4498,7 +4498,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":16064,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":16066,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":16067,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":16068,"section":"Done queue and consumer index","state":"To do"}
+{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":16068,"section":"Completion and the FCP response","state":"Done"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16069,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":16070,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":16073,"section":"Composition","state":"To do"}
@@ -5817,7 +5817,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19183,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19184,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"named-only","row":19186,"section":"Widget, slot and device lookups","state":"To do"}
+{"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":19186,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19190,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":19191,"section":"MD: memory and directory","state":"To do"}
@@ -7623,13 +7623,13 @@
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":29928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":29929,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":29930,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":29931,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":29931,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/shub_ii/README.md#c-io-discovery-in-main_three-0xffab38b0-for-the-node","grade":"named-only","row":29932,"section":"C. I/O discovery in `main_three`: `0xffab38b0` for the node","state":"To do"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"located","row":29933,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"Partial"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":29934,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":29935,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":29935,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":29936,"section":"","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":29937,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":29937,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":29938,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"located","row":29939,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/xbow-routines.md#xbow-routines-of-the-ip30-kernel","grade":"understood","row":29940,"section":"Xbow routines of the IP30 kernel","state":"Done"}
@@ -7683,19 +7683,19 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31497,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31510,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31514,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31517,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31518,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31519,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31520,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31521,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31522,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":31523,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":31524,"section":"Access sequences","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31525,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#addresses-established","grade":"named-only","row":31526,"section":"Addresses (established)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31527,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":31528,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":31529,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31517,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":31518,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31519,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":31520,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":31521,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31522,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31523,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31524,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":31525,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":31526,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31527,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31528,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":31529,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":31530,"section":"The chain, in call order","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31531,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31532,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -8176,25 +8176,25 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33274,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"located","row":33275,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33276,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33277,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33277,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33278,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33279,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33280,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33279,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33280,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33281,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33282,"section":"IP30 build","state":"To do"}
 {"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":33283,"section":"Access sequences","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33284,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#addresses-established","grade":"named-only","row":33285,"section":"Addresses (established)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33284,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33285,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33286,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":33287,"section":"IP35 build","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":33288,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33289,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33289,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/shub_ii/README.md#c-io-discovery-in-main_three-0xffab38b0-for-the-node","grade":"named-only","row":33290,"section":"C. I/O discovery in `main_three`: `0xffab38b0` for the node","state":"To do"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"located","row":33291,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"Partial"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":33292,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33293,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33293,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":33294,"section":"","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33295,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":33295,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":33296,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33297,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/xbow-routines.md#xbow-routines-of-the-ip30-kernel","grade":"understood","row":33298,"section":"Xbow routines of the IP30 kernel","state":"Done"}
@@ -8246,9 +8246,9 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"understood","row":33344,"section":"Readings: `IP30/unix`","state":"Done"}
 {"doc":"","grade":"named-only","row":33345,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"located","row":33346,"section":"Readings: `IP30/unix`","state":"Partial"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":33347,"section":"Register inventory","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33347,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":33348,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":33349,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33349,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"","grade":"named-only","row":33350,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":33351,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"","grade":"named-only","row":33352,"section":"","state":"To do"}
@@ -8258,19 +8258,19 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33356,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33357,"section":"The chain, in call order","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33358,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33359,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33360,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33359,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33360,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33361,"section":"The chain, in call order","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33362,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33363,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33364,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33365,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33366,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33366,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":33367,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33368,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33369,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33370,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33371,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33369,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33370,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33371,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33372,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"","grade":"named-only","row":33373,"section":"","state":"To do"}
 {"doc":"devices/crosstalk/host-ends.md#23-interrupt-landing-and-encoding","grade":"named-only","row":33374,"section":"2.3 Interrupt landing and encoding","state":"To do"}
@@ -8280,14 +8280,14 @@
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33378,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33379,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33380,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33381,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33382,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33381,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33382,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":33383,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":33384,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
 {"doc":"devices/heart/README.md#error-handling-in-the-kernel-dobuserr_common-read-for-the-cause-paths-below","grade":"named-only","row":33385,"section":"Error handling in the kernel (`dobuserr_common`, read for the cause paths below)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33386,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":33387,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33388,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33388,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33389,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33390,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33391,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
@@ -8297,12 +8297,12 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":33395,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33396,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":33397,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33398,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33399,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33400,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33401,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33402,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33403,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33398,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33399,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33400,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33401,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33402,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":33403,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33406,"section":"IP30 build","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":33412,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33413,"section":"IP30 build","state":"To do"}
@@ -10436,7 +10436,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43643,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":43645,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":43647,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43648,"section":"Evidence and grading","state":"To do"}
+{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"located","row":43648,"section":"Reset and firmware (sequencer) load","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":43649,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":43650,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":43651,"section":"Done queue and consumer index","state":"To do"}
@@ -10444,7 +10444,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":43653,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":43655,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":43656,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":43657,"section":"Done queue and consumer index","state":"To do"}
+{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"located","row":43657,"section":"Completion and the FCP response","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43658,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43659,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43662,"section":"Composition","state":"To do"}
@@ -10452,7 +10452,7 @@
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43664,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":43665,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":43668,"section":"Serial SEEPROM (identity store)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43669,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"located","row":43669,"section":"Posting: producer index and command doorbell","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43670,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43672,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43673,"section":"Evidence and grading","state":"To do"}
@@ -10461,7 +10461,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43686,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43687,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43691,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"named-only","row":43692,"section":"Queue and status-block setup (how the chip finds the rings)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":43692,"section":"Done queue and consumer index","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43693,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43696,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43704,"section":"Evidence and grading","state":"To do"}
@@ -11519,7 +11519,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47500,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":47502,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":47504,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":47505,"section":"Evidence and grading","state":"To do"}
+{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":47505,"section":"Reset and firmware (sequencer) load","state":"Done"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":47506,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":47507,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":47508,"section":"Done queue and consumer index","state":"To do"}
@@ -11527,7 +11527,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":47510,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":47512,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":47513,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":47514,"section":"Done queue and consumer index","state":"To do"}
+{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":47514,"section":"Completion and the FCP response","state":"Done"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47515,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":47516,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":47519,"section":"Composition","state":"To do"}
@@ -11752,72 +11752,72 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":48338,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48339,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":48341,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48342,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48343,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48344,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":48345,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48342,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48343,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48344,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48345,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48346,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48347,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48348,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48349,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48350,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":48351,"section":"Register inventory","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48347,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48348,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48349,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48350,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48351,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48352,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":48353,"section":"Access sequences (established unless marked)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48354,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48353,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48354,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/crosstalk/host-ends.md#corrections-2026-11-10","grade":"named-only","row":48355,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48356,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48357,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48356,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48357,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48358,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48359,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48360,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48360,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48361,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48362,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48363,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48364,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48365,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48366,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48367,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48368,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48362,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48363,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48364,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48365,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48366,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48367,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48368,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48369,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48370,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":48371,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48370,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48371,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48372,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48373,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48374,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48375,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48376,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48377,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48373,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48374,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48375,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48376,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48377,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48378,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48379,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48380,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48381,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48379,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48380,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48381,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48382,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48383,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48384,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48385,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48386,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48387,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48383,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48384,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48385,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48386,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48387,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48388,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48389,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48390,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48390,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"understood","row":48391,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Done"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48392,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48393,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48394,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48395,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48392,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48393,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48394,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48395,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"located","row":48396,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"Partial"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":48397,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48398,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48399,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48400,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48401,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48402,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48403,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48404,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48405,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48406,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48407,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48397,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48398,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48399,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48400,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48401,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48402,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48403,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48404,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48405,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48406,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":48407,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":48408,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":48409,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":48410,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -13924,13 +13924,13 @@
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":59600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":59601,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":59602,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":59603,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":59603,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/shub_ii/README.md#c-io-discovery-in-main_three-0xffab38b0-for-the-node","grade":"named-only","row":59604,"section":"C. I/O discovery in `main_three`: `0xffab38b0` for the node","state":"To do"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"located","row":59605,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"Partial"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":59606,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":59607,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":59607,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":59608,"section":"","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":59609,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":59609,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/readings/IP30-xbow.o.md#readings-ip30usrcpusysgenip30bootxbowo","grade":"located","row":59610,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xbow.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP30-xbow.o.md#readings-ip30usrcpusysgenip30bootxbowo","grade":"located","row":59611,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xbow.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/xbow-routines.md#xbow-routines-of-the-ip30-kernel","grade":"understood","row":59612,"section":"Xbow routines of the IP30 kernel","state":"Done"}
@@ -13966,19 +13966,19 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"understood","row":59642,"section":"The `xconn.o` pairing driver of the IP27 build","state":"Done"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"understood","row":59643,"section":"The `xconn.o` pairing driver of the IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":60479,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60555,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60556,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60557,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60558,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60559,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60560,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":60561,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":60562,"section":"Access sequences","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60563,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#addresses-established","grade":"named-only","row":60564,"section":"Addresses (established)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60565,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":60566,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":60567,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60555,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":60556,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60557,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":60558,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":60559,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60560,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60561,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60562,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":60563,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":60564,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60565,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60566,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":60567,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":60568,"section":"The chain, in call order","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60569,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60570,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -16500,7 +16500,7 @@
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68373,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68374,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68375,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68376,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
+{"doc":"devices/mace_video_out/mace-video.md#defaults-written-by-mvpreg_initmace","grade":"understood","row":68376,"section":"Defaults written by `mvpreg_initmace`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68377,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68378,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68379,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
@@ -17095,7 +17095,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":73719,"section":"IP30 build","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73726,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73727,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
-{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73734,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"understood","row":73734,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Done"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":73736,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73742,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73743,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
@@ -18114,7 +18114,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80078,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":80080,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":80082,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":80083,"section":"Evidence and grading","state":"To do"}
+{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":80083,"section":"Reset and firmware (sequencer) load","state":"Done"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":80084,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":80085,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":80086,"section":"Done queue and consumer index","state":"To do"}
@@ -18122,7 +18122,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":80088,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":80090,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":80091,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":80092,"section":"Done queue and consumer index","state":"To do"}
+{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":80092,"section":"Completion and the FCP response","state":"Done"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80093,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":80094,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":80097,"section":"Composition","state":"To do"}
@@ -18364,7 +18364,7 @@
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":81596,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81625,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":81637,"section":"Glyph and font format","state":"To do"}
-{"doc":"devices/ioc4/README.md#graded-register-table","grade":"named-only","row":81675,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"understood","row":81675,"section":"ATA controller (software expectation offsets; inferred roles)","state":"Done"}
 {"doc":"devices/ioc4/README.md#what-identifies-the-chip-software-expectation","grade":"named-only","row":81677,"section":"What identifies the chip (software expectation)","state":"To do"}
 {"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81679,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
 {"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81680,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
@@ -18718,12 +18718,12 @@
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82604,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82605,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82606,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82607,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82607,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82608,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82609,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82610,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82611,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82612,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82610,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82611,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82612,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82613,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82614,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"located","row":82615,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"Partial"}
@@ -18920,7 +18920,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82914,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82915,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82916,"section":"What this page covers, and what it does not","state":"To do"}
-{"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82917,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
+{"doc":"devices/scan/README.md#call-chain-software-expectation","grade":"understood","row":82917,"section":"Call chain (software expectation)","state":"Done"}
 {"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82918,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82919,"section":"What this page covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82920,"section":"What this page covers, and what it does not","state":"To do"}
@@ -19032,7 +19032,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83392,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83393,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83394,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83395,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
+{"doc":"devices/scan/README.md#call-chain-software-expectation","grade":"located","row":83395,"section":"Call chain (software expectation)","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83396,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83397,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83398,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -21186,8 +21186,8 @@
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92100,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92101,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92102,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":92103,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
-{"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92104,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
+{"doc":"devices/ioc4/README.md#serial-ports-software-expectation-hardware_init-ioc4_serial_attach-ioc4_enable_tx","grade":"understood","row":92103,"section":"Serial ports (software expectation: `hardware_init`, `ioc4_serial_attach`, `ioc4_enable_tx`)","state":"Done"}
+{"doc":"devices/ioc4/uart-clock.md#irix-6530-ip35-kernel","grade":"understood","row":92104,"section":"IRIX 6.5.30 IP35 kernel","state":"Done"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92105,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92106,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92107,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
@@ -21428,13 +21428,13 @@
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":95380,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":95381,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP27-xbmon.o.md#readings-ip27usrcpusysgenip27bootxbmono","grade":"located","row":95382,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbmon.o`","state":"Partial"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":95383,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":95383,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/shub_ii/README.md#c-io-discovery-in-main_three-0xffab38b0-for-the-node","grade":"named-only","row":95384,"section":"C. I/O discovery in `main_three`: `0xffab38b0` for the node","state":"To do"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"located","row":95385,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"Partial"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":95386,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":95387,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":95387,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":95388,"section":"","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":95389,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":95389,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/readings/IP35-xbow.o.md#readings-ip35usrcpusysgenip35bootxbowo","grade":"located","row":95390,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/xbow.o`","state":"Partial"}
 {"doc":"devices/xbow/readings/IP35-xbow.o.md#readings-ip35usrcpusysgenip35bootxbowo","grade":"located","row":95391,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/xbow.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/xbow-routines.md#xbow-routines-of-the-ip30-kernel","grade":"understood","row":95392,"section":"Xbow routines of the IP30 kernel","state":"Done"}
@@ -21474,19 +21474,19 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96362,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96375,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96379,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96457,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96458,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96459,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96460,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96461,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96462,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":96463,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#access-sequences","grade":"named-only","row":96464,"section":"Access sequences","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96465,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#addresses-established","grade":"named-only","row":96466,"section":"Addresses (established)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96467,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":96468,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":96469,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96457,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":96458,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96459,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":96460,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":96461,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96462,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96463,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96464,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":96465,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"understood","row":96466,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96467,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96468,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"understood","row":96469,"section":"Routines in the IP27 `xswitch.o` build","state":"Done"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":96470,"section":"The chain, in call order","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96471,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96472,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -21685,7 +21685,7 @@
 {"doc":"platforms/ip32/prom-assets.md#background-gradient","grade":"named-only","row":104980,"section":"Background gradient","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":104981,"section":"Glyph and font format","state":"To do"}
 {"doc":"platforms/ip27/prom-change-node-id.md#the-mappings-that-make-the-window-safe-established","grade":"named-only","row":105040,"section":"The mappings that make the window safe (established)","state":"To do"}
-{"doc":"devices/pic/README.md#reset-expectations","grade":"named-only","row":105800,"section":"Reset expectations","state":"To do"}
+{"doc":"devices/pic/README.md#reset-expectations","grade":"understood","row":105800,"section":"Reset expectations","state":"Done"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":106311,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":106319,"section":"Boot menu and monitor commands","state":"To do"}
 {"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":106320,"section":"Monitor commands (established)","state":"To do"}
@@ -21699,7 +21699,7 @@
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":106349,"section":"7. The VBOB link (DM2)","state":"To do"}
 {"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":106355,"section":"6. What each consumer reads or needs","state":"To do"}
 {"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":106356,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
-{"doc":"devices/tpu/README.md#8-shipments-and-end-of-life","grade":"understood","row":106360,"section":"8. Shipments and end of life","state":"Done"}
+{"doc":"devices/octane-pci-module/README.md#limits-software-sees-and-what-irix-and-the-prom-show","grade":"understood","row":106360,"section":"Limits software sees, and what IRIX and the PROM show","state":"Done"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":106361,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":106363,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":106364,"section":"ARC system parameter block and call table (established)","state":"To do"}

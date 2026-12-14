@@ -27,53 +27,53 @@
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":26,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":27,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":28,"section":"Register inventory","state":"Done"}
-{"doc":"devices/crosstalk/host-ends.md#21-identity-and-widget-number","grade":"named-only","row":29,"section":"2.1 Identity and widget number","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":30,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"located","row":31,"section":"Register inventory","state":"Partial"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":29,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":30,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":31,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":32,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":33,"section":"Register inventory","state":"Done"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":34,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":35,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":36,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":37,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":38,"section":"Register inventory","state":"To do"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":39,"section":"Register inventory","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":34,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":35,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":36,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":37,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":38,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":39,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":40,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":41,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":42,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":43,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":44,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":45,"section":"Register inventory","state":"Done"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":46,"section":"Register inventory","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":46,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":47,"section":"Register inventory","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"understood","row":48,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"Done"}
-{"doc":"devices/hub/README.md#pi-processor-interface","grade":"located","row":49,"section":"PI: processor interface","state":"Partial"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":49,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":50,"section":"PI: processor interface","state":"Done"}
-{"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":51,"section":"PI: processor interface","state":"To do"}
-{"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":52,"section":"PI: processor interface","state":"To do"}
-{"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":53,"section":"PI: processor interface","state":"To do"}
-{"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":54,"section":"PI: processor interface","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":55,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":51,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":52,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":53,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":54,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":55,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":56,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":57,"section":"PI: processor interface","state":"Done"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":58,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"located","row":59,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"Partial"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":60,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"located","row":61,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"Partial"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":62,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"located","row":63,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"Partial"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":64,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"located","row":65,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"Partial"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":67,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"located","row":68,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"Partial"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":69,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-processor-interface","grade":"named-only","row":70,"section":"PI: processor interface","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":71,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":72,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":73,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":74,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":75,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":58,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":59,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":60,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":61,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":62,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":63,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":64,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"understood","row":65,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":66,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":67,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":68,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":69,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":70,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":71,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":72,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":73,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":74,"section":"PI: processor interface","state":"Done"}
+{"doc":"devices/hub/README.md#lb-pi-space-registers-outside-the-contiguous-map","grade":"understood","row":75,"section":"LB: PI-space registers outside the contiguous map","state":"Done"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":76,"section":"MD: memory and directory","state":"Done"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":77,"section":"MD: memory and directory","state":"Done"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":78,"section":"MD: memory and directory","state":"Done"}
@@ -83,5 +83,5 @@
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":82,"section":"NI: network interface","state":"Done"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":83,"section":"NI: network interface","state":"Done"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":84,"section":"NI: network interface","state":"Done"}
-{"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":85,"section":"NI: network interface","state":"To do"}
+{"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":85,"section":"NI: network interface","state":"Done"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":86,"section":"NI: network interface","state":"Done"}
