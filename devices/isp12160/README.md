@@ -216,7 +216,7 @@ One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [What the Octane software does not do](#what-the-octane-software-does-not-do) and [Microcode carried in the CPU PROMs](#microcode-carried-in-the-cpu-proms) |
 | pixel formats and arithmetic | Not applicable: a SCSI controller moves bytes and carries no pixel data |
-| algorithms | Not applicable: the host-visible part has no hash, CRC or filter; the firmware checksum is a plain 16-bit word sum ([Firmware](#firmware-loading-and-the-licence-of-the-public-image)) |
+| algorithms | [Firmware: loading, and the licence of the public image](#firmware-loading-and-the-licence-of-the-public-image): the image's 16-bit words sum to zero and the driver checks that with the checksum command. The RISC computes the sum over RAM; the driver sees only the result (software expectation) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
