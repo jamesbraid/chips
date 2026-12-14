@@ -32,6 +32,11 @@ Bit tables are the words `KM_CSR_FORMAT` (offset `0x9c`) and `KM_RD_FORMAT` (off
   ports with the third setting, bits 23:22), then sets the timeout-enable bit of each port it finds. A stuck port is freed by
   pulling the clock low for 1.6 ms. **Established** (driver). The meaning of the three clamp settings beyond that is
   **unknown**, settled by the IOC3 specification.
+- **Boards with no external PS/2 ports.** The Origin 300 IO-8 board's IOC3 has no PS/2 connector (Linux's fall-through population for
+  that identity enables Ethernet and PS/2 only, and the board has no external ports; inferred). Whether the keyboard and mouse register
+  bank still decodes on such a board is **unknown** from a held source; a read of `0x9c` on a real IO-8 would settle it. Also unknown on
+  those boards: the floating-pin levels and pulls on the data and clock lines, write-pending timing, timeout generation, and any
+  revision-specific reset or status behaviour. No drive or clamp setting is known to produce a self-test or loopback event on an unwired port.
 - **Reset values** of `0x9c` and `0xa0` to `0xac` are **unknown**: no driver reads them before writing, and a read taken after
   firmware has run is not a reset value.
 
