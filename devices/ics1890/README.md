@@ -8,6 +8,9 @@ the identity register below). The IOC3 Ethernet controller reaches it through th
 management port. The register contract is
 in `devices/ics1890/registers.toml` and its reference page is `devices/ics1890/registers.md`.
 
+Also searched as: ICS1890, ICS1889, ICS1892, "PHYceiver", "Octane Ethernet PHY", "Octane2 base I/O PHY",
+"10/100 PHY on the IOC3 MII".
+
 ## Source
 
 *ICS1890 10Base-T/100Base-TX Integrated PHYceiver*, Integrated Circuit Systems,
@@ -86,11 +89,133 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
   driver's ICS1890 identifier `0x0015F42` agrees with registers 2 and 3.
 - NetBSD `sys/dev/mii` ICS PHY register header (pin `07004b2a9dac`) names registers 16 to 19 and mostly agrees (PHY address mask
   `0x07c0`, scrambler test, invalid error code test, stream cipher disable, the QuickPoll bits, jabber and polarity, the auto-power-down
-  bit). It disagrees with the datasheet in five places, listed with their routes in
-  [the ICS1890 question page](../../questions/ics1890.md); the map follows the datasheet.
+  bit). It disagrees with the datasheet in five places, listed with their routes under
+  [Open questions](#open-questions); the map follows the datasheet.
 
-## What stays open
+## Reset
 
-The QEMU model's behaviour for registers 7 to 15 and 20 to 31 (reads `0xffff`), the part's response to a non-existent register, the
-address the Octane and O2 boards use and the five public-header conflicts are in
-[the question page](../../questions/ics1890.md). No physical part was read.
+- A hardware reset needs RESET held low for at least two clock cycles; while it is low the part is in low
+  power mode. When it is released the PHY address is latched into register 16 and the reset runs to completion
+  (established, ICS1890 revision G datasheet, overview, printed p. 3).
+- A software reset is a one written to register 0 bit 15. The bit clears itself when the reset is complete, and
+  the control register accepts no other command until then (established, printed pp. 3 and 19).
+- Reset timing: the power-on reset completes within 20 microseconds of VDD reaching 4.5 V; a hardware reset
+  isolates the part within 200 ns, needs a pulse of at least 80 ns and leaves the part ready within 640 ns after
+  release (established, electrical timing, printed p. 61).
+- In low power mode every register keeps its value except the latching status bits, which return to their
+  defaults (established, printed p. 3).
+- Reset values: Status `0x7809`, the identifier words, advertisement `0x01e1` and the link-partner and
+  expansion registers `0x0000` are fixed. The pin-dependent registers have no single reset value; see the
+  Register map section and Open questions.
+
+## Bring-up sequence
+
+Reset, by pin or by register 0 bit 15, then either force speed and duplex in register 0 or leave
+auto-negotiation enabled and poll Status bit 5 (complete) and then bit 2 (link) (established, datasheet
+auto-negotiation section, printed pp. 7 to 9). Writes to the command-writable bits need the register 16 bit 15
+override set first, and any write consumes it (established, printed p. 29).
+
+## Interrupts
+
+Not applicable: the datasheet's pin list has no interrupt output. Status is read by polling registers 1 and 17
+(the QuickPoll detailed status register).
+
+## Error behaviour
+
+- Status bit 4 (remote fault) and bit 1 (jabber detect) latch high and clear on a status read or reset; a
+  latch-high bit shows the current state on the second consecutive read (established, datasheet pp. 18 and 20
+  to 21).
+- The jabber function stops the transmitter after a maximum-length packet's time and asserts collision; it can
+  be disabled with the jabber-inhibit bit (established, printed p. 16).
+- The 10Base-T receive-pair polarity is detected from link pulses and corrected automatically, and the result
+  is reported in register 18 (established, printed p. 16).
+- A command to a non-existent register is ignored (established); what a read of one returns is under Open
+  questions.
+
+## Timing and ordering
+
+The reset waits above and the register 16 override-then-write rule are the ordering constraints the datasheet
+states. The datasheet gives no time for the link to come up after a forced-mode write; unknown, would be settled
+by a part measurement.
+
+## Revision differences
+
+The identifier model field separates the ICS1890 (model 2) from the ICS1889 (model 1), and the revision field
+separates revision 2, the first general release, from revision 3, the "1890 J release and above" (established,
+datasheet p. 24). Which revision an Octane or O2 board carries is under Open questions.
+
+## Algorithms
+
+Auto-negotiation resolves the common abilities in this order, highest first: 100Base-TX full duplex,
+100Base-T4, 100Base-TX, 10Base-T full duplex, 10Base-T (established, ICS1890 revision G datasheet, priority
+resolution table, printed p. 8). The progress monitor in register 17 bits 13 to 11 reports how far the
+arbitration state machine got.
+
+## Errata and driver workarounds
+
+The held datasheet carries no errata list. The only public discrepancy record is the five places where the NetBSD
+register header and the datasheet disagree, under Open questions; the map follows the datasheet. No Octane
+driver workaround is recorded here.
+
+## Software expectations
+
+The public Linux `meth.c` driver names this part's identifier `0x0015F42` for the O2's MACE Ethernet, and the
+IP32 PROM names the same value `ICS1890-0` and the model-1 value `ICS1889-0` (software expectation; the PROM
+routine is described in `platforms/ip32/prom-firmware-arcs.md`). The IRIX IOC3 Ethernet driver's accept list
+for PHY identities is on the [IOC3 page](../ioc3/README.md).
+
+## Board wiring
+
+- The MII address is set by the LED pins at reset (register 16 bits 10 to 6) and is read-only afterwards
+  (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions.
+- The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
+  (`devices/ioc3/boards.md`), including the three published Linux Octane captures that place this part at
+  address 1; those captures are carried there, not re-read here.
+- The PHY reset line on the Octane base I/O is not described in a held source; the IRIX IOC3 PHY-reset
+  sequence on the IOC3 page is the nearest expectation (inferred).
+
+## Open questions
+
+- **Registers 7 to 15 and 20 to 31.** The datasheet lists them as reserved by IEEE and by ICS and says a command to a
+  non-existent register is ignored. It does not say whether a read returns zeros, ones or high impedance, or whether these count
+  as existing. Route: a part read, or a later datasheet revision.
+- **The public NetBSD header against the datasheet.** The ICS PHY register header names register 18 bit 15 as a remote jabber
+  bit and bit 4 as a loopback bit, register 19 bit 10 as a force-remote-fault bit and bit 1 as a 10Base-T auto power-down, and
+  labels register 16 bit 15 as disabling command register overwrites. The datasheet calls register 18 bits 15 and 4 reserved
+  (RW/0 and RW/1), register 19 bit 10 a transmitted remote fault status and bits 3:1 reserved, and bit 15 of register 16 the
+  override that enables CW writes. The map follows the datasheet. Register 19 is largely explained by the header itself: its chip
+  matrix marks bit 1 (10Base-T auto power-down) for the ICS1892 only, labels the 0x0400 row, for the ICS1890, 'Xmitted Remote Fault
+  status' (the `ECR2_FORCERF` comment calls the same mask 'force transmit of rem fault'), and the driver writes the 10Base-T power-down
+  bit only for the ICS1892. Register 18 bits 15 and 4 and the sense of register 16 bit 15 have no such matrix and stay open. Route: an
+  ICS1892 or ICS1893 datasheet (none is held), or a part read.
+- **Register 19 bit 10 access.** The table says RW/0 while the text calls it a status bit that reflects the transmitted link
+  code word. The map treats it as a status field. Route: a part read.
+- **Reset of the pin-dependent registers.** Control bit 10 defaults to 1 only at PHY address 0; register 16 bits 10:6 follow the
+  LED pins; register 19 bits 15:14 mirror the NOD/REP and HW/SW pins; register 17 bits 15:14 follow the pins and bit 3 has no
+  default. The datasheet does not say which pins the Octane or the O2 strap. Route: a board description or a boot log that prints
+  the PHY address and control value.
+- **The time a read takes to clear latched bits.** The datasheet says a latching bit reads as the current state on the second
+  read in succession. It gives no timing and does not say whether a read of register 17 or 1 clears all latches of that register at
+  once. The map's `cor` mask assumes a read clears each latch-high bit it names. Route: a part measurement.
+- **The address the Octane and O2 boards use.** See Address on the Octane above.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset](#reset) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: the datasheet pin list has no interrupt output |
+| DMA and descriptor formats | Not applicable: the part has no bus-master or descriptor interface |
+| byte order | Not applicable: management accesses are 16-bit words shifted serially with no memory view |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: a network transceiver carries no pixel data |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
