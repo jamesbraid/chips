@@ -2,7 +2,7 @@
 
 The Origin 2000 and Onyx2 router is the six-port CrayLink switch described on the Origin 2000 router page. That page holds the public facts. This page holds what the software that drives the chip shows: the full vector-addressed register map with field layouts and reset values, the routing-table entry encoding, the fences, the one-wire identity register, the histogram, and the order in which the stock PROM and the kernel touch the chip. It is for the Origin 2000 router; the Origin 3000 router is a different chip and none of this transfers to it (see the SN0 and SN1 router census).
 
-Sources, all from IRIX 6.5.7 unless stated and restated in our own words: the PROM's machine-readable router register table (`stand/arcs/lib/libkl/hwreg/hwreg_router.hwreg`, also compiled identically into the crash-analyser tree `irix/cmd/icrash/lib/libhwreg/hwreg_router.c`); the kernel router header (`irix/kern/sys/SN/router.h`, revision 1.53; the 6.5.5 copy, 1.52, differs only in two size limits); the PROM discovery, routing, diagnostic, self-test, partition and boot code under `stand/arcs/IP27prom/` (`discover.c`, `net.c`, `router.c`, `route.c`, `rtr_diags.c`, `bist.c`, `partition.c`, `main.c`, `exec.c`); the vector and one-wire primitives under `stand/arcs/lib/libkl/ml/` and `stand/arcs/lib/libsk/ml/nic.c`; the kernel router, error-dump, system-controller and link-statistics code (`irix/kern/ml/SN/router.c`, `SN0/sn0drv.c`, `SN0/sn0net.c`, `error_dump.c`, `SN0/sysctlr.c`, `irix/cmd/linkstat/linkstat.c`); and a bounded disassembly of the PROM 6.156 payload from IRIX 6.5.30 (SHA-256 `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`) for router vector completion and its error display. Public sources are the SGI Origin2000 PROM manual (printed p. 1-3), Prestor's thesis (printed p. 81), Galles' Spider paper, the Origin and Onyx2 Theory of Operations manual (007-3439-002, printed pp. 80-83) and the Dallas DS2505 specification. Software expectations are not silicon measurements: every row below is graded as software expectation unless it says otherwise.
+Sources, all from IRIX 6.5.7 unless stated and restated in our own words: the PROM's machine-readable router register table (the PROM library's router description table, also compiled identically into the crash-analyser's register library); the kernel router header (the kernel's router header, revision 1.53; the 6.5.5 copy, 1.52, differs only in two size limits); the PROM's discovery, routing, diagnostic, self-test, partition and boot code; the PROM libraries' vector and one-wire primitives; the kernel's router, error-dump, system-controller and link-statistics code and the `linkstat` command; and a bounded disassembly of the PROM 6.156 payload from IRIX 6.5.30 (SHA-256 `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`) for router vector completion and its error display. Public sources are the SGI Origin2000 PROM manual (printed p. 1-3), Prestor's thesis (printed p. 81), Galles' Spider paper, the Origin and Onyx2 Theory of Operations manual (007-3439-002, printed pp. 80-83) and the Dallas DS2505 specification. Software expectations are not silicon measurements: every row below is graded as software expectation unless it says otherwise.
 
 ## Role
 
@@ -71,7 +71,7 @@ IRIX source.
 
 - A vector holds at most fifteen hops. The vector register is sixteen nybbles and
   the terminating nybble must be zero, so the PROM refuses to probe past a path
-  fifteen hops long (`discover.c`).
+  fifteen hops long (the PROM's discovery code).
 
 - The per-port reset-mask registers are the paper's reset fences, and the PROM's
   `FencePorts` log variable lists the ports it fences; the fence section below
@@ -108,7 +108,7 @@ for the Router:
 - **The three operations.** A read returns the register. A write stores the
   datum. An exchange is what the PROM's own vector code describes: the datum is
   stored only if the register currently holds zero, and the value before the
-  operation is returned either way (`libkl/ml/vector.c`, the exchange routine's
+  operation is returned either way (the PROM library's vector code, the exchange routine's
   description). Every exchange the PROM issues targets scratch register 1, and
   its lock protocol works under either a conditional or an unconditional
   exchange, so the conditional reading rests on the routine's description alone.
@@ -183,7 +183,7 @@ is not used).
 (bit 11 of the register) clear as "this is a MetaRouter". For an ordinary Router
 the field's value 15 is slot R1 and 14 is slot R2 (values 0 to 13 map to no
 slot); for a MetaRouter values 0 through 7 are slots 8 down to 1 (`slots.c`,
-`discover.c`). So the Origin 2000 module's R1 Router reports `0xf` and R2 reports
+the PROM's discovery code). So the Origin 2000 module's R1 Router reports `0xf` and R2 reports
 `0xe` in bits 11:8; the field is set per board.
 
 **`RR_PROTECTION_CONFIG` fields.**
@@ -617,7 +617,7 @@ Router lock:
 - Each port *n*'s reset mask has bits 5:0, bit *p*-1 for port *p*, and controls the
   propagation of a reset between port *p* and port *n*.
 
-What the PROM writes (`router.c`, `partition.c`): for a Router in the booting
+What the PROM writes (the PROM's router and partition code): for a Router in the booting
 partition it computes the set F of fenced ports (ports with no connection, ports
 whose peer is in another partition, and ports toward a MetaRouter that does not
 need to pass resets through), clears the permit bits of F in the protection
@@ -650,7 +650,7 @@ reader of the paper would guess: **a table direction is a turn count relative to
 the port the message enters on, not an absolute exit port.** The PROM computes
 every entry as (exit port − entry port) modulo 6, a value 0 to 5, and the chip
 resolves a direction *d* received on port *e* to the exit port *e*+*d*, wrapping
-from 6 back to 1 (`discover.c`, `net.c`, and the kernel header's turn and distance
+from 6 back to 1 (the PROM's discovery and network code, and the kernel header's turn and distance
 helpers, which are the only arithmetic the PROM ever applies to a direction). A
 Hub's own table entry (the Hub network interface page: a 4-bit direction per entry) is
 the same quantity computed at the Router the Hub is attached to.
@@ -731,7 +731,7 @@ register of each with bits 3:1 set. Then the local link diagnostic (skipped only
 no-diagnostics mode): 32 vector reads of address 0 at vector 0, failing if any
 read fails or the Hub's own check-bit count exceeds 5.
 
-**Discovery** (`discover.c`, run by every local master concurrently, and re-run
+**Discovery** (the PROM's discovery code, run by every local master concurrently, and re-run
 whenever a peer Hub reports a different object count or stops answering, within
 a 120 s budget, plus up to three further runs when a Hub appears late):
 
@@ -783,7 +783,7 @@ a 120 s budget, plus up to three further runs when a Hub appears late):
    side) and re-run discovery if any peer counts a different number of objects
    or became unreachable.
 
-**Midplane speed** (`router.c`, local master, only when the Hub is at 90, 97, or
+**Midplane speed** (the PROM's router code, local master, only when the Hub is at 90, 97, or
 100 MHz and the processor at neither 180 nor 195 MHz): on the local Router's port
 toward this Hub, read the port parameters, write them back with histogram-select
 1 (and maximum burst 4 for a 90 MHz Hub), write the histogram to zero, wait 100
@@ -815,7 +815,7 @@ switches to its new number. The manual's LED codes `0xad` (route calculation
 failed) and `0xae` (route distribution failed) mark a failure of these steps;
 either halts the boot at a flashing LED code until Ctrl-C.
 
-**Fences** (`partition.c`, global master, only on a validly partitioned system):
+**Fences** (the PROM's partition code, global master, only on a validly partitioned system):
 for each ordinary Router in the booting partition, lock, then read-modify-write
 the protection configuration and all six reset masks as the fence section
 describes, unlock; then for each MetaRouter attached to the partition, the

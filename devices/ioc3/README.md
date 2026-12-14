@@ -908,7 +908,7 @@ is generated from the binaries alone; the field tables are the words in [registe
   the O2 MACE Ethernet driver (OpenBSD `2df91d80c1`; verified in that file's header). The register list on this page and in [ethernet.md](ethernet.md) is the
   only specification held.
 - **Receive offset is chosen by software, in halfwords.** MAC control bits 8:3 count 16-bit halfwords. The IRIX 6.5.7 driver computes it as the offset of the Ethernet header in its receive buffer
-  divided by two (`bsd/mips/if_ef.c`, `EMCR_RXOFF_SHIFT`; the datasheet reports 33 halfwords, 66 bytes, for that build) and the base I/O PROM's netboot driver programs 17. The
+  divided by two (the kernel's EF Ethernet driver, `EMCR_RXOFF_SHIFT`; the datasheet reports 33 halfwords, 66 bytes, for that build) and the base I/O PROM's netboot driver programs 17. The
   6.5.30 object and the Linux value are on [ethernet.md](ethernet.md#receive-ring-and-receive-buffer-established).
 - **Receive threshold sense.** The datasheet reads `0xfc` bits 8:0 as a low watermark on buffers still available, counted downward: Linux sets 15 against 64 supplied buffers and says it wants
   to hear when supply runs low; OpenBSD sets one below the buffers it supplies, which fires at the first delivered frame. Both are driver evidence (inferred); the at-or-below comparison is

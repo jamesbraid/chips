@@ -162,7 +162,7 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 
 ## Parallel DMA register bits as the IRIX header defines them
 
-The 6.5.5 parallel-port header (`irix/kern/sys/ecpplpreg.h`) and the PCI IOC3 header define the words at `0x88`, `0x98` and `0x8c`
+The 6.5.5 parallel-port header (the kernel's parallel-port register header) and the PCI IOC3 header define the words at `0x88`, `0x98` and `0x8c`
 (software expectation; the header is a software definition, not a hardware measurement, and Linux's public headers carry no
 per-bit definition). Context count registers (`0x88`, `0x98`): bits 16:0 are the byte count (up to 131071) and read back the outstanding
 count; bit 30 marks the context ready; bit 31 marks it last, so terminal count is asserted after it. DMA control `0x8c`: bits 0 to 2 are

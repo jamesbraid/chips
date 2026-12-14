@@ -63,7 +63,7 @@ monitor page's puzzle about the master IO4's slot: the first IO4 in the Guide's 
 | Physical | What (kernel/PROM header comments and structures) |
 |---|---|
 | `0x0000` | utlb miss, xutlb miss at `0x80`, general exception at `0x180` |
-| `0x0400` | the global data area. Word 0 is the magic `0x58464552`, the ASCII bytes `XFER` the monitor tests for; word 1 is a request from the kernel to the PROM (1 halt, 2 power down, 3 restart, 4 reboot, 5 interactive mode); then NMI vector, master processor's SPNUM, hooked exception pointers, the virtual dip switches, the EPC pointer for PROM re-entry. The CPU PROM stores the magic (source `config.c`); the kernel stores requests. |
+| `0x0400` | the global data area. Word 0 is the magic `0x58464552`, the ASCII bytes `XFER` the monitor tests for; word 1 is a request from the kernel to the PROM (1 halt, 2 power down, 3 restart, 4 reboot, 5 interactive mode); then NMI vector, master processor's SPNUM, hooked exception pointers, the virtual dip switches, the EPC pointer for PROM re-entry. The CPU PROM stores the magic (source: the PROM's configuration code); the kernel stores requests. |
 | `0x0a00` | extended error block |
 | `0x0e00` | cache-error exception frame |
 | `0x1000` | ARCS system parameter block (the monitor's) |

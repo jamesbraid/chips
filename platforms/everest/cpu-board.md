@@ -52,7 +52,7 @@ Physical `0x1fc00000` (reset vector `0xbfc00000`). Board constants: IP19 PROM wi
 The offsets match what the monitor jumps to (`0xbfc00010`, `0xbfc00020`, `0xbfc00028`), so the monitor's "reset-PROM routines" are
 re-slave, POD-over-EPC and flash-LEDs. Established (both sides read).
 
-**Bring-up order** (source `docs/ip19prom.txt`, `master.s`, `main.c`): LEDs and R4000 set-up; CC local registers and CC configuration
+**Bring-up order** (source: the IP19 PROM's notes and its master start-up and main code): LEDs and R4000 set-up; CC local registers and CC configuration
 registers written and read back; CC UART configured (the talk to the system controller: the master waits for an `O` and answers `K`
 once it is boot master, and sends a rearbitration request character after a kamikaze reset); local A-chip timeouts; first Ebus tests;
 **boot-master arbitration**: each CPU derives a temporary id from its slot and slice, waits 10 ms per id for a level-1 interrupt, and the
@@ -61,7 +61,7 @@ builds a stack in the primary data cache, runs `main`: system inventory, the mas
 UART as console, CPU disable decisions, raw memory BIST, MC3 configuration ([memory.md](memory.md)), memory test, then the IO4 PROM is
 copied out of the flash and executed. Established (source). Slices that lose arbitration run the slave loop described below.
 
-**Loading the IO4 PROM.** `transfer.c` reads the 24-byte header through the IO4's EPC large window (halfword reads, low flash half
+**Loading the IO4 PROM.** The PROM's transfer code reads the 24-byte header through the IO4's EPC large window (halfword reads, low flash half
 below `0x80000`, high half above), checks the magic, requires the start address to be a K0 or K1 address and the length to be at most
 1 MiB, copies `length` bytes from flash offset `0x1000` to the start address uncached while summing 16-bit halves, compares the sum with
 the header, checks the entry point lies inside the image and jumps. It prints "Downloading PROM header information..." and "Jumping into IO4 PROM."
@@ -104,7 +104,7 @@ EAROM or byte-order string (`strings -a` on `kernel.o`; the same search finds th
 **How it is written.** A write stores the doubleword, then rereads it until it matches (the source cites a data sheet figure of up to
 10 ms), then increments the 16-bit write count the same way. The checksum command recomputes the two checksum words.
 
-**What the PROM does with it** (source `config.c`, `master.s`, `slave.s`, `pod.c`, `pod_parse.c`):
+**What the PROM does with it** (source: the PROM's configuration, master and slave start-up, POD and POD-parser code):
 
 1. On the boot master, before anything else, byte 0 is compared with `0x0c` (big) or `0x08` (little) chosen from the running Config
    BE bit; a mismatch is rewritten, and if the rewrite does not take the master abdicates. So the stored value is repaired to match the mode
@@ -124,7 +124,7 @@ stock one-slice or four-slice board converts the whole machine from the master's
 
 **Is the PROM itself usable little-endian?** The source is written for both orders and prints `LE` or `BE` in its banner: string reads
 flip the low address bits when the CPU is little-endian (`biendian.h`), the EPC UART register is addressed on lane 0 or 7 by order,
-the CC UART path and NVRAM reads switch likewise, and the MC3 access-control write sets its endian bit from the CPU order (`mc3_config.c`).
+the CC UART path and NVRAM reads switch likewise, and the MC3 access-control write sets its endian bit from the CPU order (the PROM's MC3 configuration code).
 **Established** (source) that the code paths exist; **unknown** that a PROM image built that way runs: no little-endian CPU PROM image is
 held and the 6.5.7 tree builds the big-endian one (the make fragment `ENDIANDEFS` selects the order at build time).
 

@@ -119,14 +119,14 @@ interrupt-mode kernel composes the register as level << 16 | node, and the heade
 and nothing booted writes it before first use; the PROM diagnostic never touches it and needs both engines working from power-on,
 so transfers must complete from reset with no enable-mask write. The table marks the bits write-only but the kernel reads, ORs
 and writes the register. The bit sense is split in the vendor tree. The kernel's recovery sets the bits to re-enable (an engine
-clears its own bit on an error); the crosstalk error handler (`hubio.c` r1.110) reads the mask and refuses to touch widget
+clears its own bit on an error); the crosstalk error handler (the kernel's Hub I/O code, r1.110) reads the mask and refuses to touch widget
 registers when the widget 0 and engine 0 bits are both clear, so set means alive (the strongest witness, functional), while its
-comment and `huberror.c`'s shutdown-reason string read set as shut down (the opposite sense, cosmetic). The register file names
+comment and the Hub error code's shutdown-reason string read set as shut down (the opposite sense, cosmetic). The register file names
 these `b0esd` and `b1esd`, "BTE shut down due to error", which follows the second reading; the functional code supports set =
 enabled, and the register-level truth is open: both witnesses are recorded here. `IIO_IECLR` (`0x4001f8`): writing bit 17 clears
 engine 0's latched error state and bit 18 engine 1's; the kernel writes them at every boot before first use and in recovery.
 
-**The PROM's engine diagnostic (software expectation; IRIX 6.5.7 `hub_diags.c` r1.9; published manuals establish the mode list,
+**The PROM's engine diagnostic (software expectation; IRIX 6.5.7 source, the PROM's Hub diagnostics, r1.9; published manuals establish the mode list,
 the non-fatal failure and codes 159 and 160).** It runs on the local master CPU only, before network discovery and only when
 diagnostics are enabled. Four 512 KB buffers in node-local memory at physical `0x0150_0000` and `0x0158_0000` (sources for
 engines 0 and 1) and `0x0160_0000`, `0x0168_0000` (destinations), inside a diagnostic-reserved region; sources are filled with

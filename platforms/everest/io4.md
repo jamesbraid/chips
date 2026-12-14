@@ -186,7 +186,7 @@ interrupts from controllers, 19:17 DMA active, 16 Ibus error, 15 PIO drop, 14 in
 8:6 DMA errors, 5 **SCSI protocol big-endian**, 4 16-bit mode, 3:1 SCSI bus resets), `+0x7000` the channel interrupt registers (8 apart),
 `+0x7018` chip interrupt, `+0x7020` PIO clear, `+0x7028`-`+0x7038` Ibus error status and log (bits 13:1 are errors, bits 26:14 the matching overruns, per channel and per Ibus path). The controller type per channel is `1` WD33C95A or `2` WD33C93B. The `S1_SC` big-endian
 bit and the 64-bit "endian independent" register accesses are what the driver's byte-order behaviour hangs on. Established (header,
-`s1chip.c`).
+the PROM's S1 chip code).
 
 **WD33C95A registers** (`wd95a.h`, normal mode, 16-byte stride, i.e. `reg * 8` for even `reg`): control `0x00`, auxiliary control `0x02`, interrupt
 status `0x04`, unexpected-stop status `0x06`, unexpected-event interrupt `0x08`, the three masks `0x0a`-`0x0e`, automatic response `0x10`,

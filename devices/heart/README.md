@@ -920,7 +920,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   read. It would be settled by sending a widget interrupt packet with vector 64 or more (for example from a Bridge programmed to a vector of 0x40) and reading ISR, CAUSE and WID_ERR_TYPE afterwards. No software here can send one: IRIX 6.5.7 `heart_intr_alloc` takes device vectors from 64-bit level masks (never above 63)
   and widget errors from the fixed 51 to 58, OpenBSD `xheart.c` allocates bits 3 to 15 for Bridge sources, and the census has no
   access to the widget's interrupt register at widget offset `0x80`, the register a widget's packet writes. Routes tried: IRIX 6.5.7
-  `heart.h`, `heartio.h` and `io/heart.c`, the 6.5.30 `heart.o` readings, the PROM and `ide` census, OpenBSD. A model
+  `heart.h`, `heartio.h` and the kernel's HEART driver, the 6.5.30 `heart.o` readings, the PROM and `ide` census, OpenBSD. A model
   should log such a packet as unexpected and pick no behaviour.
 - **Registers no held code reaches.** FC0_TIMER, FC1_TIMER, MLAN_CLK_DIV, MLAN_CTL, COMPARE, WID_STAT, WID_CONTROL, WID_LLP,
   WID_TARG_FLUSH: only the diagnostic's table names them. (SDRAM_MODE and MEM_REF were in this list; the PROM's memory
@@ -1020,7 +1020,7 @@ link; the width of other stores and reads at `+0x40` (`+0x40` takes a 64-bit zer
 **DMA path and coherence (published documents).** The Bridge specification rev 4.0 (revision-D silicon, sections 4.3 and Figure 4, printed pp. 57 to 66) divides 32-bit PCI DMA addresses into local space below 1 GiB (apart from a per-device flush window at `0x3fff0000` to `0x3fffffff`), page-translated space from 1 to 2 GiB and a 2 GiB direct window
 above `0x80000000`; in the direct window the map register supplies the destination widget and upper Crosstalk address bits and the low 31 bits pass through; when the map's upper address field is zero and its 512 MiB offset bit is set the Bridge adds `0x20000000`; the initiating device's register selects direct-window byte swapping and coherent attributes
 (pp. 41 to 43, 58, 61, 65 to 66). OpenBSD limits DMA allocations to the first 2 GiB, maps a physical address into the direct window by adding `0x80000000` and programs the map for widget 8 with the 512 MiB offset bit clear, so PCI `0xa0000000` reaches Crosstalk `0x20000000` (`ip30_machdep.c` 142-148, `xbridge.c` 1988-1995, 2048-2068). The IRIX 6.5.7 PROM instead
-programs a direct map for HEART with the offset enabled, so PCI `0x80000000` reaches Crosstalk `0x20000000` (`bridge.c` rev 1.87 lines 109-129, 908-929; `IP30.c` rev 1.115 lines 1020-1079); 6.5.30 has not been shown doing either. The Octane Technical Report (pp. 2-15 to 2-19) identifies HEART as the memory and Crossbow interface and assigns I/O-to-memory coherence monitoring to
+programs a direct map for HEART with the offset enabled, so PCI `0x80000000` reaches Crosstalk `0x20000000` (the PROM library's Bridge code, rev 1.87 lines 109-129, 908-929, and its IP30 board code, rev 1.115 lines 1020-1079); 6.5.30 has not been shown doing either. The Octane Technical Report (pp. 2-15 to 2-19) identifies HEART as the memory and Crossbow interface and assigns I/O-to-memory coherence monitoring to
 its processor interface unit; it gives no accepted-address list, read response generation or coherence and error protocol. HEART's returned coherency state, duplicate tags and reset straps are unknown.
 
 ## More from the reviewed Octane HEART datasheet

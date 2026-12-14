@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 916dcc192eae2f0cf8ef7b9180f0c5e63c35ad2f23640e45a287971744bf9cc2 */
+/* input sha256 6bf3fda6c1e7672aa1be30fb35d9b7dd0137dcc83b4f8e2f169659ff5265db35 */
 /* Hub (Origin 2000 node controller) */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H

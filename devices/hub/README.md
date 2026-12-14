@@ -456,10 +456,10 @@ Software expectation: `hub_error_init` and `hubii_eint_init` re-arm the error sy
 it with a reset value). No held code reads a register before writing it except to read-modify-write, so no firmware read exposes a reset value.
 
 **What the vendor table states.** IRIX 6.5.7 carries a machine-readable description of the Hub registers
-(`stand/arcs/lib/libkl/hwreg/hwreg_hub.hwreg`). Each field line has an access letter and a value column. The compiler
-(`hwreg_compile.c`, line 205) sets the field's "set upon reset" flag unless the value is `-`, and stores the value as the field's
-"system reset initial value" (`hwreg_field_s` in `irix/lib/klib/include/hwreg.h`). A register's reset is the OR of its flagged fields, each
-shifted to its low bit (`hwreg_reset_default`). The compiled form is `irix/cmd/icrash/lib/libhwreg/hwreg_hub.c` (497 field records: 379 flagged,
+(the PROM library's Hub register table). Each field line has an access letter and a value column. The compiler
+(the table compiler, in the PROM library) sets the field's "set upon reset" flag unless the value is `-`, and stores the value as the field's
+"system reset initial value" (`hwreg_field_s` in the register-table library's header). A register's reset is the OR of its flagged fields, each
+shifted to its low bit (`hwreg_reset_default`). The compiled form is in the crash-analysis tool's register library (497 field records: 379 flagged,
 118 not), and the same table is in the IP27 PROM 6.156 image at the offsets `registers.toml` names. So the table states reset values, not
 values some code writes. For example `II_IOWA`, `II_IIWA`, `II_ILLR`, `II_IIDSR` and `II_WSTAT` flag every field with 0, `II_WCR` gives `0x4001`,
 `II_ILCSR` `0x3fc03ff000a`, `II_ILAPR` all ones and `PI_REGION_PRESENT` all ones.
@@ -2041,7 +2041,7 @@ revision 5 when a push from a thread completes (inferred). Which revision introd
 
 - **Reply-level register offset conflict in the IRIX sources.** The IRIX 6.5.7 processor-interface header and the public
   Linux header both place `PI_REPLY_LEVEL` at `0x00_0060` (inside the main block); only the IRIX machine-readable
-  register table (`hwreg_hub.hwreg`) gives it `0x01_0060`. Verified in the IRIX 6.5.7 tree: header `0x000060`, table
+  register table (the Hub description table) gives it `0x01_0060`. Verified in the IRIX 6.5.7 tree: header `0x000060`, table
   `0x010060`. Take `0x00_0060` (**established**: two sources agree and the table is known to carry transcription slips,
   for example the register at `0x02_0068` is listed there as "PI_UNUSED" with the note "currently in use for soft reset
   support" and reset value 1, while the header calls it `PI_HARDRESET_BIT`). No guest read touches the register, so

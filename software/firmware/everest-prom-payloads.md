@@ -23,7 +23,7 @@ reading, unknown is not settled.
   begins by testing a handoff block (see below). The IP19 payloads differ: their entry code sets Status, Cause and the watch registers itself, so
   that inference does not extend to them.
 - **The log lines "Downloading PROM code" and "Jumping into IO4 PROM" are in none of the 13 images.** They are printed by the CPU board's
-  reset PROM: the IP21 and IP25 sources print both in `transfer.c` (the IP19 source prints "Downloading PROM header information..." and the second
+  reset PROM: the IP21 and IP25 sources print both in their transfer code (the IP19 source prints "Downloading PROM header information..." and the second
   line). The reset PROM copies only the first segment (the loader) from flash offset `0x1000`; see [the CPU board page](../../platforms/everest/cpu-board.md#the-reset-prom). Established (source).
 
 ## Images

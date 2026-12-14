@@ -214,7 +214,7 @@ start-up routine uses; would be settled by a re-read of `zduart.o` at that routi
   pick whether status is placed in it (page 21). The software acknowledge (WR9 bit 5, then a read of RR2, page 20) is a CMOS feature; it and a hardware INTACK
   cycle both need a Reset Highest IUS command afterwards (page 20). Established.
 - Board side: INT2 local 0 bit 5 on the Indigo and mappable interrupt 0 bit 5 of INT3 on the Indy and Indigo2 (see Board wiring). The public IRIX 6.5.5
-  `zduart.c` is interrupt driven and sets only interrupt-enable bits in WR1 (software expectation).
+  The IRIX 6.5.5 source for the serial driver is interrupt driven and sets only interrupt-enable bits in WR1 (software expectation).
 
 ## DMA and descriptor formats
 
@@ -241,7 +241,7 @@ interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach an
 
 ## Software expectations
 
-IRIX 6.5.5 public source (`zduart.c`, `z8530.h`, read for this page, own words): baud constant 3672000 with a divide factor of 16; interrupt-driven transmit and
+IRIX 6.5.5 public source (the serial driver and its Z8530 header, read for this page, own words): baud constant 3672000 with a divide factor of 16; interrupt-driven transmit and
 receive with a per-port shadow of WR1 and WR15; the CTS, DCD and break interrupt enables toggled as ports open and close; a CMOS-feature probe through WR15. The
 PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetBSD `sgimips` and Linux `ip22zilog` drivers agree on the clock constant and the byte offsets.
 

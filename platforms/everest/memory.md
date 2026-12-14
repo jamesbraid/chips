@@ -12,7 +12,7 @@ physical 0. Sources: the shipped `sys/EVEREST/mc3.h` and `evconfig.h` (identical
    each bank's size, base, interleave factor and position, then tests them. The monitor only reads the result from the configuration
    block ([address-map.md](address-map.md#low-memory)). Established (source); this settles the monitor page's "does not program MC3".
 2. **RAM is placed from physical 0, largest banks first, contiguous.** The PROM sets a running base to 0 and adds each interleave's size,
-   so every interleave's base is a multiple of its size. Established (`mc3_config.c`).
+   so every interleave's base is a multiple of its size. Established (the PROM's MC3 configuration code).
 3. **A bank's base register holds the address in 256-byte blocs** (the low 8 bits are dropped so the 40-bit Ebus address fits in 32 bits),
    and the monitor's "Bloc" column is that value. Established.
 4. **Bank size codes** are in the table below; the size word in the configuration block (`0x26d0`) is the total in blocs.
@@ -76,11 +76,11 @@ interleaving is at cache-line granularity on the 256-bit bus (inferred from the 
 `mc3_init` in the kernel reads the bank records the PROM left, connects the two error interrupts at levels `0x7c` and `0x7d`, sets the
 enable bit of each, and fixes up the bank counts of interleave members that the PROM only recorded on the first bank. The kernel takes the
 memory size from the configuration block in blocs and burns the last page, because some devices (HIPPI, A64 VME) cannot DMA from it
-(`ml/EVEREST/memsupport.c`). On an IP19 or IP25 kernel nothing reconfigures banks. Established.
+(the kernel's Everest memory-support code). On an IP19 or IP25 kernel nothing reconfigures banks. Established.
 
 ## What is not known
 
 - What the asymmetric size codes (`4`, `6`) mean for the address decode, and the MA chip revision behaviours the kernel's
   `MC3_CFG_READ_WAR` guards (it serialises configuration reads; the cause is not stated).
-- The IP21 and IP25 PROM copies of `mc3_config.c` were not compared line by line with the IP19 one.
+- The IP21 and IP25 PROM copies of the MC3 configuration code were not compared line by line with the IP19 one.
 - Electrical facts (SIMM type, timing): no board manual is held.

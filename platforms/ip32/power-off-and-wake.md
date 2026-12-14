@@ -33,14 +33,14 @@ Sources: the IRIX 6.5.7 source tree (kernel and PROM code, described by role bel
 
 **From IRIX (established, code).**
 
-- The user command is `wakeupat` (`eoe/cmd/wakeupat/parser.y`). It reads an AT-style date, rejects a time already past, and calls `syssgi(SGI_SET_AUTOPWRON, when)`. `eoe/man/man1m/shutdown.1m` names `wakeupat` as the way to power back on. There is no `wakeupat` man page in the tree.
+- The user command is `wakeupat` (its date parser). It reads an AT-style date, rejects a time already past, and calls `syssgi(SGI_SET_AUTOPWRON, when)`. the `shutdown(1M)` manual page names `wakeupat` as the way to power back on. There is no `wakeupat` man page in the tree.
 - The syscall command is `SGI_SET_AUTOPWRON` (value 104, `sys/syssgi.h`). The handler in the kernel syssgi handler checks `CAP_SYSINFO_MGT` and stores the time in `autopoweron_alarm`. It is enabled only when `softpowerup_ok` is set, and the IP32 kernel initialisation code sets it, so the path is on for IP32.
 - The kernel programs the alarm from `set_autopoweron` in the IP32 kernel clock code. It writes the minute and hour alarm registers, and sets the date-alarm byte to its don't-care value, so the alarm matches any day. Seconds are ignored. The wake is at the next matching hour and minute.
-- Documentation disagrees with the code. `eoe/man/man2/syssgi.2` says the call is implemented only on Octane, Indy, Indigo2 and Challenge M. The IP32 init code enables it. Graded: the code is established; the man page is stale (established as text).
+- Documentation disagrees with the code. The `syssgi(2)` manual page says the call is implemented only on Octane, Indy, Indigo2 and Challenge M. The IP32 init code enables it. Graded: the code is established; the man page is stale (established as text).
 
 **Power-off from IRIX (established, code).**
 
-- `shutdown -p -i0`, or `halt -p` (which calls `shutdown -y -g0 -i0 -p`), is the user path (`eoe/cmd/initpkg/shutdown.sh`, `halt.sh`). For state 0 with `-p`, the script runs `uadmin(A_SETFLAG, AD_POWEROFF)` and then `init 0`.
+- `shutdown -p -i0`, or `halt -p` (which calls `shutdown -y -g0 -i0 -p`), is the user path (the `shutdown` and `halt` scripts). For state 0 with `-p`, the script runs `uadmin(A_SETFLAG, AD_POWEROFF)` and then `init 0`.
 - On IP32, the kernel's halt path in the kernel ARCS interface code calls `set_autopoweron()` and then the kernel's own `cpu_powerdown()` when the power-off flag is set. It does not call the PROM's PowerDown vector on this path. The kernel's power switch (the IP32 kernel board code) also calls `set_autopoweron()`.
 - So the alarm is programmed from the stored `autopoweron_alarm` at halt, not when `wakeupat` runs. A plain `reboot` does not power off.
 

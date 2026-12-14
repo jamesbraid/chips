@@ -192,7 +192,7 @@ Ratings: software expectations from IRIX source, shipped binaries and public Lin
 Everything here is read from IRIX 6.5.7 firmware source and the PROM 6.156 image, so it says what software
 expects, not what silicon does. Nobody has read these registers on a machine.
 
-**Reset value of the memory configuration.** The IRIX register table (`hwreg_hub.hwreg`, read by the library's
+**Reset value of the memory configuration.** The IRIX register table (the Hub description table, read by the library's
 hwreg reader, which ORs each declared field reset into zero) gives `0x001e_7fbc_3fff_ffff` for the whole register:
 every bank code 7, reply guarantee `0xf`, directory-format and ignore-ECC bits both 1, bits 31:30 clear, DIMM select
 0, flash write timing 7, flash cycle timing 15, second timing pair 15 (bits 38:34) and 31 (bits 43:39); 54 bits are
@@ -258,14 +258,14 @@ offset `0x1fc0_0000` on a real 512 MB-bank-0 machine, reading it back cached, th
 
 **Boot flash geometry.** The part is an Am29F080 of 1 MB in sixteen 64 KB sectors on the junk bus (command set: `0xaa`
 and `0x55` unlock, `0x90` autoselect, `0x80` then `0x10` chip erase, `0x80` then `0x30` sector erase, `0xa0` program;
-IRIX `flashio/fprom_sn0.c`). The base I/O board's separate I/O PROM is reached by half-word cycles with the offset
+the IRIX flash-PROM programming code for the SN0 Hub). The base I/O board's separate I/O PROM is reached by half-word cycles with the offset
 strided by 2. The programmer retries the probe with the address and data lines permuted. Whether that permutation is a
 defective early board revision only, as the Origin 200 datasheet asserts, is not backed by any capture and stays
 unknown: the page says elsewhere that an SN00 board wires address lines 4 to 15 and the data lines in reverse, and
 [boot-flash.md](../../platforms/ip27/boot-flash.md) says which boards need it is not stated. Would be settled by a
 programmer trace or a flash read on a board of each revision.
 
-**Refresh, protection and other register resets (software expectation, `hwreg_hub.hwreg`).** Refresh control
+**Refresh, protection and other register resets (software expectation, the IRIX Hub description table).** Refresh control
 (`0x200020`) is read-write in the table, reset `0x400` (threshold 11:0, counter 23:12 zero, enable bit 63 clear), so
 refresh is off with the threshold programmed; the census-only read-only access in the register file is a census limit.
 I/O access protection (`0x200000`) and hub-special access protection (`0x200010`) reset to all ones (permissive). The
@@ -276,7 +276,7 @@ Indicator registers (`0x220050`, `0x220058`) are write-only, 8-bit, reset 0; the
 in the table and PROM 6.156 also uses it as retained lock storage: at `0xc00000001fc54710` to `0xc00000001fc54730` it
 compares the real-time counter with a deadline and loops while counter 0 bit 15 is set (IRIX 6.5.7 Hub support source
 selects counter 0 as the lock word; that source builds PROM 6.49, so identical control flow is not established). The IRIX
-table also has a companion directory table (`hwreg_dir.hwreg`) of twelve registers whose fields all reset to zero; which
+table also has a companion directory table of twelve registers whose fields all reset to zero; which
 twelve is not identified here (unknown).
 
 **One-wire completion bit.** The register is at least 34 bits wide (upper phase field 33:27), so a model that truncates to
@@ -302,7 +302,7 @@ processor-interface register at Hub-local offset `0x20` (A reads 0, B reads 1): 
 model must not hard-code `0x14` to `0x17`.
 
 **The block at `0x220000` is a PCF8584 I2C controller on a shipped machine (software expectation).** IRIX names the
-address `KL_I2C_REG`; `libkl/ml/i2c.c` drives the Hub's PCF8584 through `0x220000` (data, 8-bit; the control register
+address `KL_I2C_REG`; the PROM library's I2C code drives the Hub's PCF8584 through `0x220000` (data, 8-bit; the control register
 selects own address, clock divider or interrupt vector) and `0x220008` (control/status). The UART header calls the same
 eight registers "not actually a UART", a simulator debugging port compiled only into simulator PROM builds. The PROM
 initialises the I2C chip within microseconds of reset, before any other bus write, including indicator writes. Status

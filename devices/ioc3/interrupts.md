@@ -42,14 +42,14 @@ zero and none depends on reading zero.
 The status register is not read-only. Evidence that a written one clears a latched bit, each a **software expectation**:
 
 - The IP30 standalone register diagnostic's table lists the register with a writable mask of `0xffffffff` and a default of 0
-  (IRIX 6.5.7 `stand/arcs/ide/godzilla/include/d_ioc3.h`, lines 67-69). Reset value 0 is therefore also the table's value
+  (IRIX 6.5.7 source, the IP30 diagnostic's IOC3 register header, lines 67-69). Reset value 0 is therefore also the table's value
   (the table's defaults were not shown to be measured; see the chip page's reset section).
-- The IRIX core driver writes all ones to it at attach (`irix/kern/io/ioc3.c` line 586), and the SN0 serial diagnostic writes
-  `0xffffffff` (`stand/arcs/lib/libkl/diags/diag_serial.c` line 554).
+- The IRIX core driver writes all ones to it at attach (the kernel's IOC3 core driver, line 586), and the SN0 serial diagnostic writes
+  `0xffffffff` (the PROM library's serial diagnostic, line 554).
 - The IRIX PS/2 driver writes the keyboard bit (`SIO_IR_KBD_INT`) to it in three places, each immediately before enabling the
-  source (`irix/kern/io/ioc3_pckm.c` lines 482, 874 and 1099); its comments call the write clearing and acknowledging.
+  source (the kernel's IOC3 PS/2 driver, lines 482, 874 and 1099); its comments call the write clearing and acknowledging.
 - The IRIX parallel driver writes the two DMA-context bits (`SIO_IR_PP_INTA`, `SIO_IR_PP_INTB`) directly to clear them
-  (`irix/kern/io/lio/ecpplp.c` lines 1420 and 1458).
+  (the kernel's parallel-port driver, lines 1420 and 1458).
 - OpenBSD 7.9 writes the register's own read-back value into it at attach (`ioc.c` lines 382-385, after clearing the enables)
   and writes the serviced bits back before re-enabling them in its handler (lines 794-798). The idiom only makes sense for
   write-one-to-clear.
@@ -71,7 +71,7 @@ two and the edge handler for every other source, keyboard bit 22 included. IRIX 
 | 6, 15 (serial pass-through) | Follow the 16550's interrupt output; a write cannot clear them. The real acknowledge is the 16550 register read the `com` driver performs | **Software expectation**, stated outright by Linux's level mask |
 | 22 (keyboard and mouse) | Latched; write-one-to-clear | **Software expectation**: Linux's edge handler, IRIX writes it to acknowledge |
 | 18 (parallel pass-through) | Follows its sub-block's level like the serial pass-throughs | **Inferred** from the order of operations in IRIX's parallel driver, which quiets the port's own service interrupt (extended control register) before writing this bit, the step a latched bit would not need; OpenBSD's serial path follows the same order. No header states it |
-| 19, 20 (parallel DMA contexts) | Latched; written directly to clear | **Software expectation**, `ecpplp.c` as above |
+| 19, 20 (parallel DMA contexts) | Latched; written directly to clear | **Software expectation**, the parallel-port driver as above |
 | 0, 9 (transmit ring empty) | Level: set while ring DMA is on and nothing is left to send; a write can clear the bit without the handler seeing it | **Inferred** from the Linux ring-serial driver (`drivers/tty/serial/ioc3_serial.c` in the `linux-mips` tree at `c9bace5bce3e`, lines 1448-1464, 1577-1581 and 1603: its race comment says the bit may be cleared by a write, it reloads the pending word after a call that may have written, and it stops the bit by masking it). Whether the part gates it on ring DMA is **unknown** |
 | 2, 11 (receive high water) | Level: follows whether the receive ring holds the mark's worth of entries; falls when software consumes below the mark | **Inferred**: IRIX 6.5.30's ring console enables it and never writes a one to it, which only works if it falls by itself (measured on an emulated machine, not hardware) |
 | 1, 10 (receive ring full) | Level or latch not known | **Unknown**; no guest we run enables it; would be settled by enabling it on hardware with a full ring and reading it after software makes room |
