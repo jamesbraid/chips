@@ -20,6 +20,11 @@ The register offsets used here are confirmed by the USS-312 data sheet's registe
 
 ## Where it sits and what software does to it
 
+The public IRIX `hinv` capture that gives the identity lists the vendor and device as decimal 4545 and 22530 (`0x11c1:0x5802`) at PCI
+device 5 and names the interface OHCI (observed). Online Diagnostics `108-0286-007`, printed pages 2-30 to 2-32, defines the `olusb`
+host-controller and optional inventory tests for IP45. The published manuals give the section selection and pass or fail accounting of
+the IO-8 board test but not its USB register sequence or expected values, so those stay software expectations from its disassembly.
+
 - **Placement** (observed). Widget 15 (XBridge head F), bus 0, PCI device 5, function 0, on the Origin 300 and, in one Fuel inventory, on the Fuel. Two OpenBSD boots of an Origin 300 print `"AT&T/Lucent USB 2-port" rev 0x10: irq 5, version 1.0, legacy support`, so the PCI revision is `0x10` (revision C in the USS-312 data sheet's Revision ID table), the OHCI revision is 1.0 and the legacy-support bit is set. Interrupt input 5 follows the bridge's rule for INTA of device 5. Details, the connectors and the other machines: [platforms/ip35/usb-ohci.md](../../platforms/ip35/usb-ohci.md). The Fuel Hardware User's Guide (007-4480-001, appendix A) names the part a USS-312 behind a 32-bit, 33 MHz PCI interface.
 - **IRIX register set-up** (software expectation, [the driver page](../../software/kernel/ip35/usb-ohci-driver.md)). `HcRhDescriptorA` is written `0x900` (per-port power switching, per-port over-current reporting, power-on-to-power-good time zero; the USS-312 reset word above is `0x10000902`, so the mode bits are written as they reset and the time is cleared) and `HcRhDescriptorB` `0xffff0000`. Every port's power is cleared, then set one port at a time. `FSLargestDataPacket` is set from the frame interval by the specification's formula, which this part's reset value of zero (Table 40) needs.
 - **Bridge workaround** (software expectation, from the code). IRIX raises the bridge's PCI retry hold field to 4 and a Hub timeout field to `0x4e20` when it finds `11c1:5801` or `11c1:5802` on a bus; OpenBSD does the retry hold part with the comment that the USS-302 and USS-312 need a larger retry hold. The cause is **unknown**.
@@ -49,6 +54,22 @@ configuration-space read of the function just after PCI reset would settle it.
   mask. Neither the specification nor the test says what a driver write does. Whether the part keeps a driver write
   while not operational is therefore an inference from the test, and what the part does with a write while operational
   is unknown.
+- **Interrupt enable sequence the board test uses** (software expectation, from the IO-8 board test's disassembly). It parks HcControl,
+  writes HcInterruptEnable `0xc000007f` (every source, the ownership-change source and the master enable), writes HcCommandStatus `0x1`
+  to assert HostControllerReset, writes `0x0`, then reads HcInterruptEnable and requires `0x00000000`. A mismatch is reported as a
+  reset error on the USB, naming the register word index (4) and the received and expected words.
+- **Narrow masks** (software expectation). The IO-8 board test's register table gives HcFmNumber the full `0xffff` mask, and a second,
+  narrower mask for four other fields: HcInterruptEnable's UnrecoverableError enable, HcFmInterval's FrameIntervalToggle, HcFmRemaining
+  and the top of PowerOnToPowerGoodTime. The IO-7 board test for the same PCI function checks the same HcFmNumber field. Both tables
+  therefore suggest the part keeps a driver's HcFmNumber write while not operational (inferred from the diagnostics alone).
+- **Descriptor B across USBRESET** (software expectation). The reset check writes `0x3ffff` to HcRhDescriptorB, commands USBRESET through
+  HcControl, resets the controller and requires `0x00020006`: the two DeviceRemovable port bits and the one PortPowerControlMask bit that
+  the two-port write leaves. The specification's reset column calls the descriptor registers "Power-On Reset" (sections 7.4.1, 7.4.2),
+  which permits this; its prose on USBRESET (section 5.1.2.1) and HcControl (section 7.1.2) says the root hub is reset.
+- **Port power reset check** (software expectation). After USBRESET, a controller reset and USBOPERATIONAL the test requires both
+  HcRhPortStatus registers to read zero, so port power must be off after that reset. The diagnostic's own mask for descriptor A covers
+  only bits 25 and 24 of PowerOnToPowerGoodTime (`0x03001b00`); bits 31 to 26 are writable on the specification's authority alone
+  (section 7.4.1, printed pp. 124 and 125).
 - **Root hub descriptor A.** The specification makes the power-switching and over-current fields, and the
   power-on-to-power-good time, driver-written. The board test writes zero and reads them back under mask `0x03001b00`.
   The USS-312 datasheet (Table 45) gives the reset value: two downstream ports, power switching mode set, over-current protection mode set, power-on to power-good time `0x10`, which makes the word `0x10000902`.
