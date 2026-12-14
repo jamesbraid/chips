@@ -10,39 +10,39 @@ The family covers the R10000, R12000, R14000 and R16000. Nothing here was read f
 
 | Question | Answer | Rating |
 |---|---|---|
-| PRId implementation byte per part | R10000 `0x09`, R12000 `0x0e`, R14000 and R16000 `0x0f` | established (Linux `cpu.h`; NEC UM4 for the R12000) |
-| Which `0x0f` revisions are R16000 | major nibble 3 or more (raw `0x0f30` and up); printed IRIX major is raw minus 2 | established (Linux; `hinv` read) |
+| PRId implementation byte per part | R10000 `0x09`, R12000 `0x0e`, R14000 and R16000 `0x0f` | established for the R10000 (R10000 UM p. 255) and R12000 (NEC UM4); software expectation for `0x0f` (Linux `cpu.h`) |
+| Which `0x0f` revisions are R16000 | major nibble 3 or more (raw `0x0f30` and up); printed IRIX major is raw minus 2 | software expectation (Linux; `hinv` read) |
 | PRId low 16 bits per part and machine | [the table below](#prid-words-by-part-as-the-printed-revisions-imply-them-inferred); raw prints exist for R12000 2.3 (an O2 and an eight-processor Origin), R12000 3.5 (Origin 200), R10000 2.6, 2.7 and 3.4 (Linux prints), R14000 1.4 and 2.4 (Linux posts) and the IP35 PROM's `f50` on a 1.0 GHz Tezro; the full list is in [Raw register prints](#raw-register-prints-per-part) | inferred except those prints |
-| R14000 revision 1.4 | raw `0x0f14` (Linux posts, 2017); `hinv` prints it as 1.4 because the major-minus-2 rule applies only to major 3 and up | established for the post, inferred for other 1.4 parts |
+| R14000 revision 1.4 | raw `0x0f14` (Linux posts, 2017); `hinv` prints it as 1.4 because the major-minus-2 rule applies only to major 3 and up | observed (a posted boot line), inferred for other 1.4 parts |
 | FIR (floating-point implementation word) | the implementation byte stays `0x09` on the R12000 (NEC UM4); `0x0900` raw on an O2 R12000 2.3, an Origin 200 R12000 3.5, an Octane R14000 2.4 and Linux prints of the R10000 2.6, 2.7 and 3.4. No raw FIR is held for the R16000, nor for the R14000 outside the Octane print | observed for the prints (message identifiers not recorded), inferred for the same part on other machines, unknown for the R16000 |
 | FIR for the R14000 on an Origin 300 or Fuel | `0x0900` is inferred from the Octane print; IRIX prints `0.0`-style revisions there from the PRId, not from the register; settled by a raw CP1 read on that part | inferred |
 | Is an "A" part a separate revision | The R12000A differs by the three mode fields and the 9-bit syndrome register ([R12000A page](../r12000a_variant/README.md)). No shipped `hinv`, kernel or PROM names an A part and no revision byte is reserved to it. The 400 MHz O2+ module is the one SGI calls R12000A and prints R12000 3.5. Which revisions of the R12000, R14000 and R16000 are A parts is unknown | established for the manual, unknown for the mapping |
 | Did some machines ship only A parts | The O2+ data sheet lists only the R12000A at 400 MHz (and the RM7000A); no other machine's documents separate them | established for the O2+ data sheets, unknown otherwise |
-| Config fields per part | SS (bits 18:16) sets the secondary size, SB (bit 13) the line, SysClkDiv bits 12:9, SCClkDiv bits 21:19, and on the R12000 and later DSD at bit 24 | SS and SB established (Linux, NEC UM4); the rest established for the R12000 and R12000A by NEC UM4 appendices B and C, inferred for later parts |
+| Config fields per part | SS (bits 18:16) sets the secondary size, SB (bit 13) the line, SysClkDiv bits 12:9, SCClkDiv bits 21:19, and on the R12000 and later DSD at bit 24 | SS and SB established (R10000 UM pp. 256-257, NEC UM4; Linux agrees, a software expectation); the rest established for the R12000 and R12000A by NEC UM4 appendices B and C, inferred for later parts |
 | O2 R12000 cache sizing | 32 KB primaries, 1 MB secondary at 270 and 300 MHz (revisions 2.1 to 2.5), 2 MB at 400 MHz (3.5); firmware names the L2 line 64 bytes; see [the O2 section](#r12000-and-r12000a-modules-in-the-o2) | observed |
 | O2 module identity words, straps, sizes, part numbers | [O2 CPU modules](../../platforms/ip32/cpu-modules.md) | see that page |
 | O2+ never shipped with an R5000 at 200 MHz or an R10000 at 195 MHz | Neither the O2+ guide 007-4486-001 nor the 2001-08-14 announcement says so. The guide mentions only RM7000-class and R12000-class workstations, and the announcement names only the 350 MHz RM7000A and 400 MHz R12000A; the 3104a data sheet also lists a 300 MHz RM5200 | established for what the documents say, inferred for "never shipped" |
 
 ## Sources and grades
 
-- Linux 6.6 (tag `v6.6`) `arch/mips/include/asm/cpu.h`, `arch/mips/include/asm/mipsregs.h`, `arch/mips/kernel/cpu-probe.c` and `arch/mips/mm/c-r4k.c`. Read for this page at the tag. A later verification pass re-read the same code at the pinned `linux` submodule commit (`c339f4010dea`): `cpu.h` lines 60 to 77 and 229, `cpu-probe.c` lines 1236 to 1251, `c-r4k.c` lines 1069 to 1083 and 1509 to 1517, and `mipsregs.h` lines 670 to 673. They match. A public driver file is established for what the driver does. A driver shows what software expects, so a driver fact is a statement about software, not a measurement of the chip.
-- NYCBUG dmesgd record 5290, a NetBSD boot log of an O2 with an R12000, from the public archive at `dmesgd.nycbug.org` (re-read in the retained copy of the page). A printed boot line is established for the text it prints.
+- Linux 6.6 (tag `v6.6`) `arch/mips/include/asm/cpu.h`, `arch/mips/include/asm/mipsregs.h`, `arch/mips/kernel/cpu-probe.c` and `arch/mips/mm/c-r4k.c`. Read for this page at the tag. A later verification pass re-read the same code at the pinned `linux` submodule commit (`c339f4010dea`): `cpu.h` lines 60 to 77 and 229, `cpu-probe.c` lines 1236 to 1251, `c-r4k.c` lines 1069 to 1083 and 1509 to 1517, and `mipsregs.h` lines 670 to 673. They match. A driver shows what software expects, so a driver fact is a software expectation, not a measurement of the chip.
+- NYCBUG dmesgd record 5290, a NetBSD boot log of an O2 with an R12000, from the public archive at `dmesgd.nycbug.org` (re-read in the retained copy of the page). A printed boot line is observed for the text it prints.
 
 The MIPS R10000 manual and the NEC VR10000/VR12000 manual are the usual owner of the Config fields. Where this page cites them (the NEC fourth edition, "NEC UM4", appendices B and C), it says so; otherwise a claim rests on the two sources above. No manual for the R14000 or R16000 is held.
 
 ## Identity word (CP0 PRId)
 
-- The implementation byte is bits 15:8. The R10000 is `0x09`, the R12000 is `0x0e`, and the R14000 and R16000 both use `0x0f`. Established (Linux `cpu.h`).
-- The revision byte is bits 7:0, read as a major and a minor nibble. Established (Linux `PRID_REV_MASK`).
-- Under implementation `0x0f`, a revision whose major nibble is 3 or more is an R16000. A major of 2 or less is an R14000. Established (Linux `cpu-probe.c`). So a revision `3.0` word reads as an R16000, and `2.4` reads as an R14000. These are raw words. OpenBSD prints an R16000 revision with two subtracted from the major nibble, so a printed R16000 revision is not a raw word; see [devices/r16000/README.md](../r16000/README.md).
-- The driver's name table uses only the implementation byte and this revision rule. It has no separate name for any "A" part. Established for Linux. Whether IRIX or the system firmware prints a different name was not checked here.
+- The implementation byte is bits 15:8. The R10000 is `0x09` (established, R10000 UM p. 255), the R12000 is `0x0e` (established, NEC UM4), and the R14000 and R16000 both use `0x0f` (software expectation, Linux `cpu.h`; no manual held).
+- The revision byte is bits 7:0, read as a major and a minor nibble, major in bits 7:4 and minor in bits 3:0. Established for the R10000 (R10000 UM p. 255); Linux `PRID_REV_MASK` applies it to the later parts, a software expectation.
+- Under implementation `0x0f`, a revision whose major nibble is 3 or more is an R16000. A major of 2 or less is an R14000. Software expectation (Linux `cpu-probe.c`). So a revision `3.0` word reads as an R16000, and `2.4` reads as an R14000. These are raw words. OpenBSD prints an R16000 revision with two subtracted from the major nibble, so a printed R16000 revision is not a raw word; see [devices/r16000/README.md](../r16000/README.md).
+- The driver's name table uses only the implementation byte and this revision rule. It has no separate name for any "A" part. Software expectation (Linux). Whether IRIX or the system firmware prints a different name was not checked here.
 
 Bits 31:16 of PRId are outside the fields these sources test. Raw full words are known from published Linux boot captures, which print
 the register unmodified (`PrId  : %08x` and `CPU revision is: %08x`): an R14000 revision 1.4 on an Origin-class machine printed
 `00000f14` in two postings of 2017 on the linux-mips list, and an Octane R14000 revision 2.4 printed `00000f24` in a 2019 posting that also
 printed the floating-point word as `00000900`. So bits 31:16 read zero on both (**inferred**: the words are as printed on those two machines, taken from a project research note, and the postings' message identifiers are unrecorded). A generalisation to other R14000 revisions or to the R16000 is also inferred, and no raw read exists from a C-brick or a Tezro. The postings were not re-fetched for this page (the mail archive was unreachable); a recorded message identifier would let the prints be graded on their own.
 
-## How IRIX `hinv` turns the identity words into text (established, IRIX 6.5.30 `/sbin/hinv`)
+## How IRIX `hinv` turns the identity words into text (software expectation, IRIX 6.5.30 `/sbin/hinv`)
 
 Read in full from the shipped 6.5.30 `hinv` program (n32, sha256 `4f430d6c4da73656...`). Every address below is in that file.
 
@@ -54,7 +54,7 @@ Which kernel code hands `hinv` the words is summarised in [What software keys on
 
 ## PRId words by part, as the printed revisions imply them (inferred)
 
-The implementation byte and the printing rule above give the raw PRId low 16 bits of each part from the revision a `hinv` listing prints. This is **inferred** for every row: it applies the established print rule to a printed revision, and the Indigo2 IMPACT (IP28) kernel was not read to confirm it hands `hinv` the raw word (the IP32 objects were: [What IRIX 6.5.30 on IP32 expects](#what-irix-6530-on-ip32-expects-of-the-r10000-family-software-expectation)). Machine columns come from published `hinv` postings, collected secondhand for this section and not re-cited by message identifier here (settle by citing them; see Unknown below). Rows with a raw word printed by software are marked.
+The implementation byte and the printing rule above give the raw PRId low 16 bits of each part from the revision a `hinv` listing prints. This is **inferred** for every row: it applies the software-expectation print rule to a printed revision, and the Indigo2 IMPACT (IP28) kernel was not read to confirm it hands `hinv` the raw word (the IP32 objects were: [What IRIX 6.5.30 on IP32 expects](#what-irix-6530-on-ip32-expects-of-the-r10000-family-software-expectation)). Machine columns come from published `hinv` postings, collected secondhand for this section and not re-cited by message identifier here (settle by citing them; see Unknown below). Rows with a raw word printed by software are marked.
 
 | Part and printed revision | PRId low 16 bits | Seen printed on | Raw word printed by software |
 |---|---|---|---|
@@ -72,8 +72,8 @@ Notes. The Fuel PROM and the Origin 300 PROM carry the R14000 revisions as `f23`
 
 NYCBUG record 5290 prints, for an O2 with an R12000 booted from a NetBSD netboot:
 
-- `MIPS R12000 CPU (0xe23) Rev. 2.3`, so the PRId low 16 bits were `0x0e23` on that machine. Established for that print.
-- `with unknown FPC type (0x900) Rev. 0.0`, so the floating-point word was `0x0900`, revision byte zero. Established for that print. NetBSD had no name for that word, so its FPU table does not list it.
+- `MIPS R12000 CPU (0xe23) Rev. 2.3`, so the PRId low 16 bits were `0x0e23` on that machine. Observed for that print.
+- `with unknown FPC type (0x900) Rev. 0.0`, so the floating-point word was `0x0900`, revision byte zero. Observed for that print. NetBSD had no name for that word, so its FPU table does not list it.
 - `1024KB/64B 2-way set-associative write-back L2 data cache`. The size and the 64-byte line are the values as printed. Whether NetBSD took them from Config or from the firmware's component tree was not checked, so this capture does not establish which Config fields held those values.
 
 One capture of one machine. It does not show what other revisions or clocks print.
@@ -82,9 +82,9 @@ One capture of one machine. It does not show what other revisions or clocks prin
 
 The Linux driver reads the secondary cache from Config for every family member through the same case list (R10000, R12000, R14000 and R16000):
 
-- Size: bits 18:16 (the SS field). The size is `512 KB << SS`, so SS 0 is 512 KB, SS 1 is 1 MB, SS 2 is 2 MB and SS 3 is 4 MB. Established (Linux `c-r4k.c` and `mipsregs.h`).
-- Line: bit 13 (the SB bit). The line is `64 << SB` bytes, so 64 bytes when SB is 0 and 128 bytes when SB is 1. Established (Linux `c-r4k.c` and `mipsregs.h`).
-- Associativity: the driver sets two ways for every family member. Established (Linux `c-r4k.c`).
+- Size: bits 18:16 (the SS field). The size is `512 KB << SS`, so SS 0 is 512 KB, SS 1 is 1 MB, SS 2 is 2 MB and SS 3 is 4 MB. Established for the R10000 (R10000 UM pp. 256-257); Linux `c-r4k.c` agrees, a software expectation for the later parts.
+- Line: bit 13 (the SB bit). The line is `64 << SB` bytes, so 64 bytes when SB is 0 and 128 bytes when SB is 1. Established for the R10000 (R10000 UM pp. 256-257); Linux agrees, a software expectation for the later parts.
+- Associativity: the driver sets two ways for every family member. Software expectation (Linux `c-r4k.c`).
 
 The driver applies these fields to the R16000 with no separate case. That is a software expectation. No capture of an R16000 line size was checked here.
 
@@ -310,7 +310,7 @@ Sources: NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth e
 | revision differences | [What the A parts are](#what-the-a-parts-are), [Machine and part matrix](#machine-and-part-matrix) and [Raw register prints per part](#raw-register-prints-per-part) |
 | software expectations | [What software keys on](#what-software-keys-on-software-expectation) and [What IRIX 6.5.30 on IP32 expects](#what-irix-6530-on-ip32-expects-of-the-r10000-family-software-expectation) |
 | pixel formats and arithmetic | Not applicable: identity words, no pixels or arithmetic; FP arithmetic differences are on [the R12000A page](../r12000a_variant/README.md#floating-point-arithmetic) |
-| algorithms | [Identity word (CP0 PRId)](#identity-word-cp0-prid): the revision rule that separates the R14000 from the R16000, and the `hinv` key and lookup in [the hinv section](#how-irix-hinv-turns-the-identity-words-into-text-established-irix-6530-sbinhinv) |
+| algorithms | [Identity word (CP0 PRId)](#identity-word-cp0-prid): the revision rule that separates the R14000 from the R16000, and the `hinv` key and lookup in [the hinv section](#how-irix-hinv-turns-the-identity-words-into-text-software-expectation-irix-6530-sbinhinv) |
 | errata and driver workarounds | [Errata and revision-specific behaviour](#errata-and-revision-specific-behaviour) |
 | board wiring | [Machine and part matrix](#machine-and-part-matrix) and [O2 CPU modules](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table); the mode word each module drives is unknown, see the unknowns |
 

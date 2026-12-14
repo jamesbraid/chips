@@ -75,9 +75,9 @@ No manual for the R14000 or R16000 is held, so two behaviours rest on lineage al
 
 ## Part identity
 
-- Implementation byte `0x0f` is shared with the R16000; Linux calls the part an R14000 when the major revision is two or less. Established for the driver. See [the identity page](../r10000_identity/README.md#identity-word-cp0-prid) for the print rule and every raw word.
-- Printed revisions: 1.4 on the one Origin 2000 listing (raw `0x0f14` in two Linux Oops prints), 2.3 on the Fuel and the Octane 550 MHz module, 2.4 on the Origin 300 and the Octane 500 and 600 MHz modules. The Octane 2.4 part prints raw `0x00000f24` in a 2019 Linux posting. Established for the prints; the raw words for 2.3 are inferred. [The identity page](../r10000_identity/README.md#prid-words-by-part-as-the-printed-revisions-imply-them-inferred) holds the matrix.
-- SGI sold the Fuel's 500 MHz part (launch press release) and the Octane's 550 and 600 MHz modules as R14000A. Software cannot tell an R14000A from an R14000: the shipped IRIX and PROM images contain no such name and treat every implementation `0x0f` part alike. Established for the marketing words and for the absence of an A name in the images.
+- Implementation byte `0x0f` is shared with the R16000; Linux calls the part an R14000 when the major revision is two or less. Software expectation (Linux driver). See [the identity page](../r10000_identity/README.md#identity-word-cp0-prid) for the print rule and every raw word.
+- Printed revisions: 1.4 on the one Origin 2000 listing (raw `0x0f14` in two Linux Oops prints), 2.3 on the Fuel and the Octane 550 MHz module, 2.4 on the Origin 300 and the Octane 500 and 600 MHz modules. The Octane 2.4 part prints raw `0x00000f24` in a 2019 Linux posting. Observed for the prints; the raw words for 2.3 are inferred. [The identity page](../r10000_identity/README.md#prid-words-by-part-as-the-printed-revisions-imply-them-inferred) holds the matrix.
+- SGI sold the Fuel's 500 MHz part (launch press release) and the Octane's 550 and 600 MHz modules as R14000A. Software cannot tell an R14000A from an R14000: the shipped IRIX and PROM images contain no such name and treat every implementation `0x0f` part alike. Established for the marketing words (a press release and module table); the absence of an A name in the images is a software expectation.
 
 ## Instruction set, TLB and caches
 
