@@ -313,7 +313,7 @@ On the Octane and Octane2 BaseIO and the Origin BaseIO-G, two ISP1040 (QL1040B) 
 | revision differences | [Identity and revision](#identity-and-revision) |
 | software expectations | [Which targets IRIX probes on an Octane](#which-targets-irix-probes-on-an-octane-software-expectation) and [completions](completions.md) |
 | pixel formats and arithmetic | Not applicable: a SCSI controller moves bytes and carries no pixel data |
-| algorithms | Not applicable: the host-visible part has no hash, CRC or filter; the firmware checksum is a plain 16-bit sum, described under [Firmware download, checksum and RAM commands](#firmware-download-checksum-and-ram-commands) |
+| algorithms | [Firmware download, checksum and RAM commands](#firmware-download-checksum-and-ram-commands): the checksum command returns a plain 16-bit sum of the loaded image and the driver compares it with its own. The chip's RISC computes it; the driver sees only the result (software expectation) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
