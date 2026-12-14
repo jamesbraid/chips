@@ -1,11 +1,14 @@
 # DS1742W nonvolatile timekeeping RAM (Fuel L1)
 
+Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the Fuel L1 NVRAM", "the L1 clock chip",
+"the Dallas Timekeeping RAM" on the board marking.
+
 The DS1742W is a 3.3 V, 2,048-byte battery-backed SRAM with a clock, identified on a revision B Fuel
 board by its package marking. The register facts the sources state are in `devices/ds1742/registers.toml`, and
 the generated reference is `devices/ds1742/registers.md`. This page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the manufacturer specification states it, as the
-source records it. **Inferred** means a public driver, a board marking or a reasoned reading of one
+source records it; what a driver or shipped software does is a **software expectation**. **Inferred** means a public driver, a board marking or a reasoned reading of one
 supports it. **Unknown** means the sources do not settle it, with the route that would. No fact here
 was measured on a board.
 
@@ -70,18 +73,96 @@ was measured on a board.
   board. Inferred: this establishes the marking on that board only, not the address wiring or behaviour on other
   revisions.
 
+## Reset values
+
+**Established** (datasheet, page 7): each part ships with its lithium source disconnected and connects it when VCC first exceeds VPF; there is no reset pin and no stated initial value
+for the clock registers, the oscillator-stop bit or the RAM. After power-up, accesses are held off until tREC, 35 ms maximum (pages 13 and 14, the 3.3 V table). **Unknown:** the first
+contents of a fresh or flat-battery part, including whether the oscillator is stopped; would be settled by a measured read of a revision-matched board under an agreed read-only plan.
+
+## Bring-up sequence
+
+**Established** (datasheet pages 3 and 4, setting-the-clock section replaced in revision 6/13): to set the clock set W (control bit 7) to halt updates, load all eight
+registers, then write 00h to the control register, which clears W and transfers the new values; the century bits are replaced by the value written when W is cleared. To read, set R (bit 6),
+read, then write 00h to release; clearing R does not alter the century. To start a stopped part clear OSC (seconds bit 7). The X bits in the day, month, date and hour registers must be written 0.
+**Software expectation** (OpenBSD `ds1742_gettime` and `ds1742_settime`): the driver reads the control byte, sets `0x40` (read) or `0x80` (write), writes it back, accesses the fields, then reads the control
+byte again and clears the bit. Its seconds write is a plain BCD value, which clears OSC, so setting the time starts a stopped oscillator.
+
+## Byte order and the byte bus
+
+**Established:** every register is one byte and BCD, so no field spans a byte. **Software expectation:** on the IOC3 and IOC4 byte buses the processor reaches the part with byte
+loads and stores at natural offsets on a big-endian host, and a little-endian host uses offset XOR 3 ([IOC4 byte lanes](../ioc4/bytebus-clock.md#byte-lanes)); no wider access is used.
+
+## Error behaviour
+
+**Established** (pages 2, 3, 4, 6 and 7): below VPF the part deselects and blocks bus access before it switches to the cell, which keeps the clock running and the RAM held; a guest reset that leaves it powered clears neither. With the frequency-test bit (day bit 6) set and the oscillator running, the seconds LSB toggles at 512 Hz (page 4); BF (day bit 7) reads one while the cell is healthy and zero when it is exhausted,
+in which case clock and RAM are questionable (not writable); OSC set means the oscillator is stopped; a write that leaves an X bit set can misbehave ("must be written 0", note under table 2).
+**Software expectation:** OpenBSD's `ds1742_gettime` reads neither BF nor OSC.
+
+## Timing and ordering
+
+**Established:** R or W must be set for the whole access; R must be clear for at least 500 microseconds for the registers to refresh, and the image catches up within a second (page 3);
+W takes effect when cleared (page 4); the clock keeps counting on its internal copy while frozen; tREC is 35 ms after VPF (pages 13 and 14). A write to the control register in the same
+access as a W clear overwrites the century. The byte-bus bridge's cycle timing is not stated by any source ([IOC4 byte lanes](../ioc4/bytebus-clock.md#unknown)).
+
+## Revision differences
+
+The family: DS1742 and DS1742W (2 KiB, 5 V and 3.3 V; "W" is the supply variant, not a larger RAM, datasheet page 1 ordering table), DS1744 (32 KiB), DS1747 (512 KiB, clock at the top eight bytes of 512 KiB;
+Dallas rev 011204). The same register layout sits at the top eight bytes of each, so only the base moves ([DS1744](../ds1744/README.md)). The datasheet's own revision history (page 17)
+shows 6/13 replacing the "Setting the clock" section and 13 April 2005 updating the note under table 2; no behavioural difference between the 5 V and 3.3 V parts is stated apart from VPF and timing.
+
+## Calendar arithmetic
+
+**Established** (page 1, table 2): BCD year 00 to 99 with a separate century 00 to 39, automatic month-length and leap-year correction valid to 2100; day of week 01 to 07 is software-set. The part
+counts only two year digits, so the year base is software's: OpenBSD's IP35 branch uses 1968 and ignores the century ([system Timekeeper](../../platforms/ip34/system-timekeeper.md), [year base](../ioc4/bytebus-clock.md#year-base)).
+
+## Errata and driver workarounds
+
+The datasheet carries no errata. Revision 6/13 rewrote the setting-the-clock text, so a driver written to an older revision may clear the century by writing 00h. **Software expectation:** OpenBSD's
+`dsrtc` driver labels the IOC3 byte-bus placement a guess, prints `DS1742W` without probing, and does not read the century field. **Unknown:** other workarounds in IRIX or the L1 firmware;
+would be settled by reading the Fuel L1 firmware, which no held document is.
+
+## IO9 and IOC4 byte-bus use
+
+**Software expectation** (OpenBSD attach and `dsrtc`): the driver's comment names a DS1747 or compatible part; it maps a 32 KiB software span at byte-bus select 0 and takes a subregion at
+`+0x7ff0`, accessing the clock at `0x7ff8` to `0x7fff` of that span (`0x87ff8` to `0x87fff` as IOC4 offsets), where a native DS1742 would have it at `0x7f8` to `0x7ff`. The driver's `0x7ff0` to
+`0x7fff` subregion is a window, not a second register bank, and the IOC4 child index is an attachment identifier, not evidence for an RTC interrupt. A DS1747 has 512 KiB with its clock at
+`0x7fff8`; neither the printed name nor the span fixes the fitted part. The Origin 350, Onyx 350 and Tezro side is the [DS1744](../ds1744/README.md) page.
+
+## Board wiring
+
+Fuel: the DS1742W-120 package is marked on the IP34 board and is the L1's own storage on public evidence; its connection to the L1 and to IOC3 byte-bus select 0 is
+**Unknown**; would be settled by a Fuel schematic or a revision-specific board measurement ("Open questions"). No interrupt, DMA or reset line exists on the part.
+
 ## Open questions
 
-- **The system Timekeeper on Fuel.** Public evidence supports a separate system Timekeeper, distinct
-  from the L1 part. Its part and its connection through IOC3 are **unknown**. Route: a Fuel board
-  schematic, or a revision-specific measurement with its provenance recorded. The
+- Unknown: the system Timekeeper on Fuel. Public evidence supports a separate system Timekeeper, distinct from the L1 part, and its part and connection through IOC3 are not known; would be settled
+  by a Fuel board schematic, or a revision-specific measurement with its provenance recorded. The
   [system Timekeeper page](../../platforms/ip34/system-timekeeper.md) has the driver's byte map and year base.
-- **Address decode of the IOC3 path.** OpenBSD addresses its presumed Fuel system clock through IOC3
+- Unknown: the address decode of the IOC3 path. OpenBSD addresses its presumed Fuel system clock through IOC3
   byte-bus select 0 at the top of a 32 KiB window, offsets `0x7ff8` to `0x7fff`. The part has only
   eleven address pins, so those offsets would fall at chip offsets `0x7f8` to `0x7ff` if the board
-  wired the low eleven byte-bus lines straight through. If it did, the 2 KiB chip would mirror every
-  `0x800` bytes. That wiring is **unknown**. A board schematic, a published byte-bus trace or a
-  revision-specific measurement would settle it. The OpenBSD mapping alone is not enough to choose
-  a mirror or a 32 KiB window.
-- **Reset state.** The clock and RAM reset values are **unknown**. Route: a measured read on a
-  revision-specific board after an agreed read-only plan.
+  wired the low eleven byte-bus lines straight through, and the 2 KiB chip would then mirror every
+  `0x800` bytes; whether it does, or the board selects a narrower window, is not known. A board schematic, a published byte-bus trace
+  or a revision-specific measurement would settle it; the OpenBSD mapping alone cannot choose a mirror or a 32 KiB window.
+- Unknown: the reset state of the clock and RAM; would be settled by a measured read on a revision-specific board after an agreed read-only plan.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Clock and calendar](#clock-and-calendar-established-with-a-gap) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: the part has no interrupt output (pin description, datasheet page 2; [Package and pins](#package-and-pins-established)) |
+| DMA and descriptor formats | Not applicable: a byte-wide memory-style part with no bus master or request pin (datasheet page 2) |
+| byte order | [Byte order and the byte bus](#byte-order-and-the-byte-bus) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Fuel use (inferred)](#fuel-use-inferred) |
+| pixel formats and arithmetic | Not applicable: the part stores calendar fields and RAM, not pixels |
+| algorithms | [Calendar arithmetic](#calendar-arithmetic) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
