@@ -6,6 +6,8 @@ error-reporting, semaphore and graphics-DMA registers. Registers: [registers.md]
 is the Indigo R4000 board ([address map](../../platforms/ip20/address-map.md), [PROM reading](../../platforms/ip20/prom-software.md));
 the Indy and Indigo2 carry the same chip, so differences are stated per item.
 
+Also searched as: MC, memory controller, SGI MC chip, IP20 MC, Indy MC, `SYSID`, `CPUCTRL0`, `MEMCFG0`, `MEMCFG1`, `GIO64_ARB`, VDMA, virtual DMA engine, `gio_err_stat`, `cpu_err_stat`.
+
 ## Short answers (Indigo, Indy and Indigo2)
 
 - **Interrupt enable (`cpuctrl0` bit 13, `int_en`, Indigo R4000 board).** It gates every interrupt the MC writes to the processor. INT2 collects the
@@ -98,7 +100,7 @@ What reads the register (static scan for loads of `0xbfa0001c`, so a read throug
 - Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (the IP22 kernel board code). `established`.
 - `vino_init` (`vino.o` `.text+0x330` to `+0x360`): returns if `is_fullhouse()`, then reads `SYSID`, ANDs with `0x10` and returns without probing when the result is zero. `established` as code. Since VINO attaches on Indys, bit 4 must read 1 there (`inferred`, from the driver working, not from a register read). NetBSD's `imc.c` reads the bit only on the Indigo2 board and forces it to 0 elsewhere, which fits a bit that is set but meaningless on the Indy.
 
-Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read-only register; physical test needs the usual proposal), see [questions/ip20-mc.md](../../questions/ip20-mc.md).
+Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read-only register; physical test needs the usual proposal), see [Open](#open).
 
 ## CPUCTRL0 byte-order and reset bits
 
@@ -467,7 +469,7 @@ of N lines of W bytes with stride S writes N × W bytes and leaves the gaps; zer
 interrupt output; a physical transfer to a window with no memory sets `phys_not_memory` (virtual: needs a page table in the test); a stop (zero to
 `dma_stdma`) halts a fill without `complete` and a one finishes it; `dma_run.running` visible while a fill runs.
 
-**Open items** are in [questions/ip20-mc.md](../../questions/ip20-mc.md): the meaning of the slave limit, TLB limit and cache line
+**Open items** are in [Open](#open): the meaning of the slave limit, TLB limit and cache line
 fields; which registers the defaults registers load; whether the GIO substitution applies per address; whether `pte_not_dirty` is checked
 for both directions; the exact register values after a stop; the meaning of unspecified bits.
 
@@ -523,6 +525,32 @@ the defaults registers, `dma_count` fields, stop semantics for `complete`, fill 
 `MCdma` also accepts a second argument of `0x55` (virtual transfer, interrupt off, progress-watching wait instead of the fixed poll); no
 other source says what it is for.
 
+## Reset sequence, refresh, interrupt delivery and parity (specification)
+
+From the MC chip specification (revision 1.15), sections 2.7 to 2.10, pages 14 and 15. **Established** at specification level for revisions A and B; no Indigo measurement.
+
+- **Cold reset order (section 2.9).** Reset to the MC deasserts and every MC reset output is asserted; the MC reads three bits from the serial EEROM; `cpu_vccok` goes to the R4000, which reads its 256 configuration bits; the MC waits 100 ms for the R4000 PLL, deasserts `cpu_cold_rst_n`, waits 20 ms for a stable clock, deasserts its own PLL reset and waits about 20 ms for lock, then releases the MC and GIO resets and finally `cpu_reset_n`. The three leading EEROM bits belong to the MC: endian mode, the HPC GIO64 interface width (32 or 64 bits) and one reserved bit. The endian bit is duplicated later in the EEROM for the processor, so software changes both and forces a cold reset to apply it.
+- **Refresh (section 2.7).** Refresh runs in programmable bursts using CAS-before-RAS; four rows every 62 us suit the 1Mx36 and larger SIMMs, eight rows suit the 256Kx36 and 512Kx36 ones. The refresh counter counts down from the `ctrld` preload and reloads, sending a refresh request to the GIO64 arbiter on each wrap; the watchdog counts those wraps, so its timeout moves with the preload.
+- **Interrupt delivery (section 2.8).** INT2's six lines go to the MC, not the CPU; the MC writes the interrupt state to the R4000 over SysAD when a line changes, which is how all six levels work on both R4000 package types.
+- **Parity (section 2.10).** The MUX chips check parity on the SysAD and GIO64 buses and report byte-parity errors to the MC, which latches the memory address. Parity on the GIO64 bus is optional, so the MC records an error only while a device that sends parity owns the bus; parity read from memory is always checked because the MUX regenerated it on the write.
+- **Arbitration and ordering (section 2.6).** CPU requests (memory, GIO64 and MC register reads and writes, plus interrupt writes) go through one in-order FIFO. The 16 user semaphores sit one per 4 KiB page; a read returns the bit and sets it, a write stores bit 0. The RPSS counter ticks every 100 ns at the reset divider.
+
+## Errata and workarounds
+
+Revision B fixes (specification section 7, pages 56 and 57: the list of changes made in revision B, so each row is a revision A defect; **established** at specification level). Items that change what software or a model sees:
+
+| Revision A defect | What it did |
+|---|---|
+| Read of an address the MC does not map during a dirty cache-line write-back | hung the machine |
+| GIO memory read preempted in the read-stall state with read column set to 2 | hung the machine |
+| MC register write preceded by a read with a write forthcoming | the MUX FIFO could be popped while empty and the machine hung; the kernel's `writemcreg` dummy-read workaround is for this ([access model](#access-model)) |
+| Virtual DMA waiting for the GIO bus for a page-table lookup that got a grant and a preempt in the same cycle | hung and never dropped its bus request |
+| CPU memory error address after a read parity error followed by a write | latched the write address |
+| R4000 block write that is not part of a dirty cache miss (the cache instruction produces one) with `0x1faxxxxx` on `SysAD[31:0]` | hung the machine: the MC treated it as an MC register access and no command ever completed (item 13) |
+| SYSID revision field | revision A reads 0, revision B reads 1 |
+
+Other workarounds in shipped software, all on this page: the kernel's revision-0 paths ([revision](#revision-on-the-indigo-r4000)), parity enables only from board revision 2 because older boards write bad parity during virtual DMA through a faulty MUX ([Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2)), the 4.0.5D memory clear over the hole at `0x18000000` ([sizing](#memory-sizing-and-the-bank-registers-established)), and the kernel never reading back `gio64_arb` and the time registers because silicon can return garbage ([register notes](#register-notes-and-what-a-qtest-can-discriminate)). Whether revision C changed anything beyond SYSID is **unknown**: no revision C specification is held.
+
 ## Indigo against Indy and Indigo2
 
 The Indigo2's per-slot `gio64_arb` bits for graphics boards, the IMPACT probe's additions and the slot map are on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md).
@@ -557,7 +585,19 @@ board names it `PIC1` and places its registers there). Nothing on this page appl
 
 ## Open
 
-See [questions/ip20-mc.md](../../questions/ip20-mc.md).
+Everything below is **unknown** after the held sources; each says what would settle it. Hardware reads are a last resort and need the repository owner's approval.
+
+- **Which MC revision each Indigo carries.** The PROM never reads `sysid`; the kernel does. One OpenBSD log of an R4000 Indigo shows revision 1; Usenet reports describe C parts. Settled by a boot capture that prints the revision, or a read of `sysid` on a real board.
+- **Reset values of `cpuctrl0` bit 18 and `gio64_arb` bit 0.** Both load from the serial EEPROM at reset (specification section 2.9, page 14, for the three leading bits); what an Indigo's EEPROM holds is not in the PROM image. Settled by a read of the EEPROM contents.
+- **Whether revision C changed any reset value.** The specification covers revisions A and B. Settled by a revision C specification or a read of a never-written register on a revision C board.
+- **Graphics DMA block, remaining items.** Layout is settled ([graphics DMA engine](#graphics-dma-engine)); open are the meaning of the `dma_ctl` slave limit, TLB limit and cache-line fields (positions and written values are established); which registers `dma_memadrd` and `dma_memadrds` load defaults into (one 12-byte line, zoom 1, stride 0, increment, host to graphics, snoop on is inferred from diagnostics); the exact `dma_count` fields (zoom count high, byte count low is inferred); whether the `dma_gio_mask` and `dma_gio_sub` replacement applies to every generated GIO address or only the start; whether a host-to-graphics transfer requires the dirty bit; the layout of an 8-byte page-table entry and of 16 KiB pages; the zoom field width (ten bits inferred); read values of `dma_stdma`, `dma_gio_adrs` and the defaults registers; reset values (no held code relies on one). Settled by the Virtual DMA Programmer's Guide the specification names (not held), or a read of never-written registers on a board.
+- **What a write to a read-only offset does** (`cpu_err_addr`, `gio_err_addr`, `ref_ctr`, `dogc` reads) and what a read of an unused MC offset returns. The specification says the error status registers clear on any write and that unused regions of the physical map bus-error on reads and raise a bus-error interrupt on writes (section 4, page 22), but says nothing for unused offsets inside the MC page. Settled by an MC register read of an unused offset on a board, or the programmer's guide.
+- **Whether `sysid`, `cpuctrl1` and others have unlisted bits.** Reserved bits are listed but their readback is not stated. Settled by a read of the registers on a board.
+- **NT's use of 6 MiB of low memory.** The specification gives the low alias as 512 KiB, mirroring `0x08000000` to `0x0807ffff` (section 4, page 22, **established**); why Windows NT uses 6 MiB is unexplained. Settled by a trace of the NT loader's accesses.
+- **What an access to the EISA ranges returns on the Indigo**, and whether the second and third HPC windows (`0x1fb00000`, `0x1f980000`, `0x1f900000`) answer on a stock board. Settled by a read on an empty-slot Indigo.
+- **Whether a `wr_st` restart reloads `cpuctrl0.little` from the EEPROM** ([byte-order page](#cpuctrl0-byte-order-and-reset-bits)). Settled by a capture of CPUCTRL0 after a flip toward little-endian, or a register-level MC description.
+- **`sysid` bit 4 on the Indy and Indigo2**, and revisions 2 and 4 ([SYSID](#sysid-on-the-indy-and-indigo2)). Settled by a read of the read-only register on an Indy and an Indigo2 (physical test, proposal required) or a boot capture that prints it.
+- **Whether the graphics window is exempt from the GIO timeout** (short answers above). Settled by a read of an empty graphics window with `abort_en` set.
 
 ## Review (2026-11-23)
 
@@ -577,3 +617,24 @@ storage) and the IRIX 6.5 Indigo kernel object (not held on the reader's storage
 | Offsets and grades sampled against the specification | Every offset in `registers.toml` match the specification's table (page 24, big-endian addresses) including the semaphore pages, TLB pairs and `rpss_ctr`; reset values for `cpuctrl0` (`0x00100012`), `ctrld`, `rpss_divider`, `cpu_time`, `lb_time`, `lock_memory`, `cpu_memacc` (`0x01454333`) and `gio_memacc` (`0x4333`) match the reset columns. No other discrepancy found. Not checked: the kernel `mlreset` constants. |
 
 Exposure note: a Library search for the Linux header names also returned snippets of the vendor IRIX header; the bit meanings above were settled on the specification and NetBSD alone.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register notes](#register-notes-and-what-a-qtest-can-discriminate); full list in [registers.md](registers.md) |
+| reset values | [Register notes](#register-notes-and-what-a-qtest-can-discriminate) (Reset column); unknown ones are listed under [Open](#open) |
+| bring-up sequence | [What the Indigo PROM writes to the MC](#what-the-indigo-prom-writes-to-the-mc-405d) and [reset sequence](#reset-sequence-refresh-interrupt-delivery-and-parity-specification) |
+| interrupts | [Short answers](#short-answers-indigo-indy-and-indigo2) (`int_en`, VDMA done) and [interrupt delivery](#reset-sequence-refresh-interrupt-delivery-and-parity-specification) |
+| DMA and descriptor formats | [Graphics DMA engine](#graphics-dma-engine) |
+| byte order | [CPUCTRL0 byte-order and reset bits](#cpuctrl0-byte-order-and-reset-bits) and [access model](#access-model) |
+| error behaviour | [Short answers](#short-answers-indigo-indy-and-indigo2) (empty GIO slot, `VDMA error`) and [parity](#reset-sequence-refresh-interrupt-delivery-and-parity-specification) |
+| timing and ordering | [Access model](#access-model) (store flush) and [reset sequence](#reset-sequence-refresh-interrupt-delivery-and-parity-specification) (refresh, FIFO order) |
+| revision differences | [Revision on the Indigo R4000](#revision-on-the-indigo-r4000) and [Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2) |
+| software expectations | [What the IRIX kernel does to the MC](#what-the-irix-kernel-does-to-the-mc-mlreset-established) and [the PROM's writes](#what-the-indigo-prom-writes-to-the-mc-405d) |
+| pixel formats and arithmetic | Not applicable: the graphics DMA engine moves bytes (stride and zoom repeat bytes) and never interprets pixels, so there is no format, blend, dither or rounding; the byte rules are in [Graphics DMA engine](#graphics-dma-engine) |
+| algorithms | [Memory sizing and the bank registers](#memory-sizing-and-the-bank-registers-established) (bank decode and the PROM's sizing algorithm) |
+| errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |
+| board wiring | [Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2) (per-board values) and the [interrupt routing table](../../platforms/ip20/interrupts.md) |
+
+Checklist: complete

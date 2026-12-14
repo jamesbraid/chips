@@ -122,7 +122,7 @@ What the kernel does with the size: `config_cache` stores it in `boot_sidcache_s
 
 ## Open
 
-[questions/ip20-gio.md](../../questions/ip20-gio.md), [questions/ip20-mc.md](../../questions/ip20-mc.md),
+[questions/ip20-gio.md](../../questions/ip20-gio.md), [the MC open list](../../devices/mc/README.md#open), [the INT2 open list](../../devices/int2/README.md#open), [the HPC1 open list](../../devices/hpc1/README.md#open),
 [questions/ip20-prom-software.md](../../questions/ip20-prom-software.md); the board-fact unknowns above (secondary line size,
 whether an R4000PC shipped, the strapped primary line size) are listed in [questions/ip20-gio.md](../../questions/ip20-gio.md).
 

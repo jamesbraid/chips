@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504 -->
+<!-- input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="shipped code">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped driver object, the shipped header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -106,10 +106,7 @@
     <doc>SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The kernel's DMA routines never store to it.</doc>
   </struct>
   <struct name="PAR_BC" size="4" grade="established" from="shipped code" register="yes" offset="0xa8" access="rw" space="hpc1" reset="unknown">
-    <doc>Parallel port byte count with the strobe timing fields. The header gives three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver stores a placeholder here before it loads a descriptor.</doc>
-    <field name="strobe_min" start="24" size="7" type="uint" grade="inferred"/>
-    <field name="strobe_lead" start="16" size="7" type="uint" grade="inferred"/>
-    <field name="strobe_trail" start="8" size="7" type="uint" grade="inferred"/>
+    <doc>Parallel port byte count. The shipped header's comment also mentions an interrupt-enable bit; no driver sets one. The driver stores a placeholder here before it loads a descriptor. The strobe timing fields are in the control register, not here.</doc>
   </struct>
   <struct name="PAR_CBP" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0xac" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel current buffer pointer. The PROM's power-on test writes a walking one from bit 27 down to bit 0 and reads each value back, so at least the low 28 bits are plain storage (the test cannot show bits 31:28 clear).</doc>
@@ -118,7 +115,10 @@
     <doc>Parallel next descriptor pointer: the physical address of the first descriptor, written before the control register.</doc>
   </struct>
   <struct name="PAR_CTRL" size="4" grade="established" from="shipped code" register="yes" offset="0xb4" access="rw" space="hpc1" reset="unknown">
-    <doc>Parallel port control.</doc>
+    <doc>Parallel port control. The driver ORs a default strobe-timing word, 0x7f702100, into every write of this register (bits 30:24, 22:16 and 14:8).</doc>
+    <field name="strobe_min" start="24" size="7" type="uint" grade="inferred"/>
+    <field name="strobe_lead" start="16" size="7" type="uint" grade="inferred"/>
+    <field name="strobe_trail" start="8" size="7" type="uint" grade="inferred"/>
     <field name="start" start="7" size="1" type="uint" grade="established"/>
     <field name="flush" start="6" size="1" type="uint" grade="established"/>
     <field name="ignore_ack" start="5" size="1" type="uint" grade="inferred"/>

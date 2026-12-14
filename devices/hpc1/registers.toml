@@ -318,12 +318,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "shipped code"
-doc = "Parallel port byte count with the strobe timing fields. The header gives three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver stores a placeholder here before it loads a descriptor."
-
-[registers.par_bc.fields]
-strobe_min = { bits = [30, 24], grade = "inferred", doc = "Strobe duty cycle (mask 0x7f000000 in the header)." }
-strobe_lead = { bits = [22, 16], grade = "inferred", doc = "Strobe leading edge (mask 0x007f0000)." }
-strobe_trail = { bits = [14, 8], grade = "inferred", doc = "Strobe trailing edge (mask 0x00007f00)." }
+doc = "Parallel port byte count. The shipped header's comment also mentions an interrupt-enable bit; no driver sets one. The driver stores a placeholder here before it loads a descriptor. The strobe timing fields are in the control register, not here."
 
 [registers.par_cbp]
 offset = 0xac
@@ -353,9 +348,12 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "shipped code"
-doc = "Parallel port control."
+doc = "Parallel port control. The driver ORs a default strobe-timing word, 0x7f702100, into every write of this register (bits 30:24, 22:16 and 14:8)."
 
 [registers.par_ctrl.fields]
+strobe_min = { bits = [30, 24], grade = "inferred", doc = "Strobe duty cycle (header mask 0x7f000000); the driver default is 0x7f. Units unknown." }
+strobe_lead = { bits = [22, 16], grade = "inferred", doc = "Strobe leading edge (header mask 0x007f0000); the driver default is 0x70. Units unknown." }
+strobe_trail = { bits = [14, 8], grade = "inferred", doc = "Strobe trailing edge (header mask 0x00007f00); the driver default is 0x21. Units unknown." }
 reset = { bits = [0, 0], grade = "established", doc = "Reset the parallel port; set then cleared with a 400 microsecond wait." }
 interrupt = { bits = [1, 1], grade = "established", doc = "Reads 1 for a pending interrupt; writing 1 clears it." }
 polarity = { bits = [2, 2], grade = "inferred", doc = "Strobe polarity (header)." }

@@ -1,7 +1,7 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504
+// input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -313,10 +313,25 @@ pub mod scsi_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;
 }
-/// Parallel port byte count with the strobe timing fields. The header gives three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver store (established)
+/// Parallel port byte count. The shipped header's comment also mentions an interrupt-enable bit; no driver sets one. The driver stores a placeholder here (established)
 pub mod par_bc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa8;
+}
+/// Parallel current buffer pointer. The PROM's power-on test writes a walking one from bit 27 down to bit 0 and reads each value back, so at least the lo (established)
+pub mod par_cbp {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xac;
+}
+/// Parallel next descriptor pointer: the physical address of the first descriptor, written before the control register. (established)
+pub mod par_next_desc {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xb0;
+}
+/// Parallel port control. The driver ORs a default strobe-timing word, 0x7f702100, into every write of this register (bits 30:24, 22:16 and 14:8). (established)
+pub mod par_ctrl {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xb4;
     pub mod strobe_min { // bits 30:24, inferred
         pub const SHIFT: u32 = 24;
         pub const MASK: u32 = 0x7f;
@@ -347,21 +362,6 @@ pub mod par_bc {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-}
-/// Parallel current buffer pointer. The PROM's power-on test writes a walking one from bit 27 down to bit 0 and reads each value back, so at least the lo (established)
-pub mod par_cbp {
-    pub const WIDTH: u32 = 32;
-    pub const OFFSET: u64 = 0xac;
-}
-/// Parallel next descriptor pointer: the physical address of the first descriptor, written before the control register. (established)
-pub mod par_next_desc {
-    pub const WIDTH: u32 = 32;
-    pub const OFFSET: u64 = 0xb0;
-}
-/// Parallel port control. (established)
-pub mod par_ctrl {
-    pub const WIDTH: u32 = 32;
-    pub const OFFSET: u64 = 0xb4;
     pub mod start { // bits 7:7, established
         pub const SHIFT: u32 = 7;
         pub const MASK: u32 = 0x1;

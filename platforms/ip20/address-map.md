@@ -91,11 +91,11 @@ differs in the items listed afterwards.
 The helper's message prints "Big Endian" right after clearing bit `0x40000` of `cpuctrl0`. That agrees with the IRIX header and the MC
 specification, where bit 18 is the little-endian select and bit 19 the warm reset (the Linux header names bit 17 `LENDIAN` and bit 18 a
 memory-destroying warm reset, which ranks below them). The [PROM page](prom-software.md) uses the Linux names in its reset-path and flip-routine
-sections; see [questions/ip20-mc.md](../../questions/ip20-mc.md).
+sections; see [the MC open list](../../devices/mc/README.md#open).
 
 ## Open
 
-See [questions/ip20-mc.md](../../questions/ip20-mc.md) and [questions/ip20-prom-software.md](../../questions/ip20-prom-software.md).
+See [the MC open list](../../devices/mc/README.md#open) and [questions/ip20-prom-software.md](../../questions/ip20-prom-software.md).
 
 - **Unknown: the Entry graphics board's configuration byte (the board-information read, selector 4).** Asked by the Indigo model:
   bits 2:0 are taken as a revision and bits 5:3 as a monitor type, and what bit 6 means, who reads it and what a stock Entry board

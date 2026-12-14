@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504 -->
+<!-- input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -215,13 +215,7 @@ SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the f
 
 ### Register `par_bc`
 
-Parallel port byte count with the strobe timing fields. The header gives three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver stores a placeholder here before it loads a descriptor.
-
-| Bits | Field | Grade | Values | Source | Description |
-|---|---|---|---|---|---|
-| 30:24 | `strobe_min` | inferred |  | shipped code | Strobe duty cycle (mask 0x7f000000 in the header). |
-| 22:16 | `strobe_lead` | inferred |  | shipped code | Strobe leading edge (mask 0x007f0000). |
-| 14:8 | `strobe_trail` | inferred |  | shipped code | Strobe trailing edge (mask 0x00007f00). |
+Parallel port byte count. The shipped header's comment also mentions an interrupt-enable bit; no driver sets one. The driver stores a placeholder here before it loads a descriptor. The strobe timing fields are in the control register, not here.
 
 ### Register `par_cbp`
 
@@ -233,10 +227,13 @@ Parallel next descriptor pointer: the physical address of the first descriptor, 
 
 ### Register `par_ctrl`
 
-Parallel port control.
+Parallel port control. The driver ORs a default strobe-timing word, 0x7f702100, into every write of this register (bits 30:24, 22:16 and 14:8).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 30:24 | `strobe_min` | inferred |  | shipped code | Strobe duty cycle (header mask 0x7f000000); the driver default is 0x7f. Units unknown. |
+| 22:16 | `strobe_lead` | inferred |  | shipped code | Strobe leading edge (header mask 0x007f0000); the driver default is 0x70. Units unknown. |
+| 14:8 | `strobe_trail` | inferred |  | shipped code | Strobe trailing edge (header mask 0x00007f00); the driver default is 0x21. Units unknown. |
 | 7 | `start` | established |  | shipped code | Start DMA; reads 1 while active. |
 | 6 | `flush` | established |  | shipped code | Flush the port buffers; the stop routine sets it and polls the start bit. |
 | 5 | `ignore_ack` | inferred |  | shipped code | Ignore the acknowledge input (header). |

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504 */
+/* input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -279,21 +279,13 @@
 #define HPC1_SCSI_FIFO_OFFSET                        0x9cu /* established */
 
 /*
- * Parallel port byte count with the strobe timing fields. The header gives
- * three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver
- * stores a placeholder here before it loads a descriptor.
+ * Parallel port byte count. The shipped header's comment also mentions an
+ * interrupt-enable bit; no driver sets one. The driver stores a placeholder
+ * here before it loads a descriptor. The strobe timing fields are in the
+ * control register, not here.
  */
 /* par_bc: rw32, space hpc1, reset unknown; shipped code */
 #define HPC1_PAR_BC_OFFSET                           0xa8u /* established */
-#define HPC1_PAR_BC_STROBE_MIN_SHIFT                 24 /* inferred */
-#define HPC1_PAR_BC_STROBE_MIN_MASK                  0x7fu
-#define HPC1_PAR_BC_STROBE_MIN_INPLACE (HPC1_PAR_BC_STROBE_MIN_MASK << HPC1_PAR_BC_STROBE_MIN_SHIFT)
-#define HPC1_PAR_BC_STROBE_LEAD_SHIFT                16 /* inferred */
-#define HPC1_PAR_BC_STROBE_LEAD_MASK                 0x7fu
-#define HPC1_PAR_BC_STROBE_LEAD_INPLACE (HPC1_PAR_BC_STROBE_LEAD_MASK << HPC1_PAR_BC_STROBE_LEAD_SHIFT)
-#define HPC1_PAR_BC_STROBE_TRAIL_SHIFT               8 /* inferred */
-#define HPC1_PAR_BC_STROBE_TRAIL_MASK                0x7fu
-#define HPC1_PAR_BC_STROBE_TRAIL_INPLACE (HPC1_PAR_BC_STROBE_TRAIL_MASK << HPC1_PAR_BC_STROBE_TRAIL_SHIFT)
 
 /*
  * Parallel current buffer pointer. The PROM's power-on test writes a walking
@@ -311,10 +303,20 @@
 #define HPC1_PAR_NEXT_DESC_OFFSET                    0xb0u /* established */
 
 /*
- * Parallel port control.
+ * Parallel port control. The driver ORs a default strobe-timing word,
+ * 0x7f702100, into every write of this register (bits 30:24, 22:16 and 14:8).
  */
 /* par_ctrl: rw32, space hpc1, reset unknown; shipped code */
 #define HPC1_PAR_CTRL_OFFSET                         0xb4u /* established */
+#define HPC1_PAR_CTRL_STROBE_MIN_SHIFT               24 /* inferred */
+#define HPC1_PAR_CTRL_STROBE_MIN_MASK                0x7fu
+#define HPC1_PAR_CTRL_STROBE_MIN_INPLACE (HPC1_PAR_CTRL_STROBE_MIN_MASK << HPC1_PAR_CTRL_STROBE_MIN_SHIFT)
+#define HPC1_PAR_CTRL_STROBE_LEAD_SHIFT              16 /* inferred */
+#define HPC1_PAR_CTRL_STROBE_LEAD_MASK               0x7fu
+#define HPC1_PAR_CTRL_STROBE_LEAD_INPLACE (HPC1_PAR_CTRL_STROBE_LEAD_MASK << HPC1_PAR_CTRL_STROBE_LEAD_SHIFT)
+#define HPC1_PAR_CTRL_STROBE_TRAIL_SHIFT             8 /* inferred */
+#define HPC1_PAR_CTRL_STROBE_TRAIL_MASK              0x7fu
+#define HPC1_PAR_CTRL_STROBE_TRAIL_INPLACE (HPC1_PAR_CTRL_STROBE_TRAIL_MASK << HPC1_PAR_CTRL_STROBE_TRAIL_SHIFT)
 #define HPC1_PAR_CTRL_START_SHIFT                    7 /* established */
 #define HPC1_PAR_CTRL_START_MASK                     0x1u
 #define HPC1_PAR_CTRL_START_INPLACE (HPC1_PAR_CTRL_START_MASK << HPC1_PAR_CTRL_START_SHIFT)

@@ -65,5 +65,5 @@ host-contract claims in the gr2 repository, and `[source]` reasons.
 
 ## Open
 
-[questions/ip20-mc.md](../../questions/ip20-mc.md): the limit fields in `dma_ctl`, the defaults registers, and whether the dirty bit is
+[the MC open list](../../devices/mc/README.md#open): the limit fields in `dma_ctl`, the defaults registers, and whether the dirty bit is
 required on host-to-board transfers (matters because user pages for a board-bound read are not written).

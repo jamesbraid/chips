@@ -7,6 +7,8 @@ interrupt controller, the boot PROM and the DSP SRAM. It holds the one-byte regi
 map is in [registers.md](registers.md) and [registers.toml](registers.toml). Labels as in [AGENTS.md](../../AGENTS.md): **established**,
 **inferred**, **unknown**.
 
+Also searched as: HPC1, HPC1.5, HPC 1, Hollywood HPC, Indigo HPC, IP20 HPC, IP12 HPC, `hpc1.h`, peripheral controller, Ethernet DMA, `par_ctrl`, endian register `+0xc0`.
+
 Not in this page: the internals of the Ethernet chip ([seeq_8003](../seeq_8003/README.md)), the WD33C93, the Z85C30, the real-time
 clock, the interrupt controller and the DSP firmware interface. This page records only what the HPC1 wires to them.
 
@@ -268,7 +270,9 @@ control register with `0x90` (port to memory) or `0x80` (memory to port). `plp_s
 100 times at most, then clears bits 7:6. `plp_reset` (`+0x1ef0`) sets reset (bit 0), clears it, waits 400 microseconds,
 clears the status byte, stores 3 into it and pulses soft-ack (bit 3). **Established.** The port's interrupt arrives as local source 1.
 
-**Unknown:** the strobe timing fields (header only); what `+0xbc` does; the reset values.
+**Strobe timing (software expectation).** The IRIX driver keeps a default word `0x7f702100` and ORs it into every write of the control register, so the full store is `0x7f702190` (port to memory) or `0x7f702180` (memory to port), the bare `0x90` and `0x80` above being the low byte. The header names the three seven-bit fields of that word: bits 30:24 strobe duty cycle (default `0x7f`), 22:16 leading edge (`0x70`), 14:8 trailing edge (`0x21`). The units are not stated anywhere held. The driver's own register structure marks `+0xb8` and `+0xbc` unused.
+
+**Unknown:** the strobe field units; what `+0xbc` does; the reset values (see [Open](#open)).
 
 ## DSP audio interface
 
@@ -285,7 +289,7 @@ up to `0xbfbf876c`). Both PROMs hold identical table bytes and lengths, 24-bit v
 the audio revision is then word 1 masked with `0xff`, any other result is -1. A model without a DSP core must therefore make word 0 become 1 or 2 after the run store, or the PROM reports no audio.
 The PROM also stores two words ahead of the tables: word 2 (from an environment variable, or 0 when the caller's first argument is 1) and word 3 (the caller's second argument). The DSP-to-host interrupt is local interrupt source 12 (`VECTOR_DSP`, header).
 
-**Settled by the DSP programs** (see [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)): the units and widths of the DMA registers, the handshake and status behaviour and the mask polarity. **Still unknown:** folded mode (no program selects it), the burst register's fields, the counter's rate and the polarity of the interrupt configuration bits 7 to 9 (open question in [questions/hpc1.md](../../questions/hpc1.md)). Re-checked 2026-11-26 against the microcode, both host drivers and the public sources: miscellaneous bits 1 and 2 are never set by any program; the interrupt configuration register at `+0x1a8` takes `$61` or `$3e1` and, by the slot test's comment, a set bit means edge sensing for its status source; the details and the evidence are in [the microcode page](../../platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits). The chips page for the DSP said the
+**Settled by the DSP programs** (see [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)): the units and widths of the DMA registers, the handshake and status behaviour and the mask polarity. **Still unknown:** folded mode (no program selects it), the burst register's fields, the counter's rate and the polarity of the interrupt configuration bits 7 to 9 (see [Open](#open)). Re-checked 2026-11-26 against the microcode, both host drivers and the public sources: miscellaneous bits 1 and 2 are never set by any program; the interrupt configuration register at `+0x1a8` takes `$61` or `$3e1` and, by the slot test's comment, a set bit means edge sensing for its status source; the details and the evidence are in [the microcode page](../../platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits). The chips page for the DSP said the
 driver object **is** held (IRIX 5.3 `IP20boot/hdsp.o`, IRIX 6.5 `indigo_dd.o`): [the audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader) records every register it touches (`+0x198`, `+0x1a0`, `+0x1a4`, `+0x1b0`) and that it never touches the DMA registers. The IP20 `kdsp` archive reaches no register.
 
 ## Serial windows, keyboard and mouse, clock
@@ -530,6 +534,22 @@ accesses; the register names are NetBSD's (**inferred** for the part wired here)
 - **Unreached:** `+0x00` content, `+0x04`, `+0x30`, `+0x40`, `+0x60` to `+0x84`, `+0xc4` to `+0xfc` (other than the Seeq window and the
   WD33C93 pair) show no software access.
 
+## Errors
+
+- **Absent controller or window.** An access to a missing HPC or an empty window must fail, not read zeros: the Ethernet driver's guarded write to each slot's `+0x10` and the parallel driver's guarded word read of `+0x00` rely on the bus error ([address window](#address-window)). The R3000 board's missing endian register is detected the same way ([endian byte](#endian-and-revision-byte-0xc0)). **Established** as software behaviour.
+- **DMA channel failures.** The HPC1 has no error status register. A SCSI or parallel flush that never clears bit 7 is a driver timeout (512 and 100 polls), the PROM prints "SCSI DMA in progress bit never cleared", and an Ethernet receive overflow is cleared by writing 12 to `+0x3c`. No bus-error or parity report from a DMA is known.
+- **EEPROM.** A write that never raises DO is the only failure path, reported by the PROM as "did not complete" after its poll budget.
+
+## Errata and driver workarounds
+
+- Memory above 128 MiB: descriptors carry 28 address bits, so the chip cannot reach it; the SCSI driver allocates per-adapter bounce maps only when more than 128 MiB is installed ([Open](#open) for the reach arithmetic).
+- A byte-count residue of one to three bytes stays in the channel FIFO after a SCSI or parallel read; the drivers read the FIFO count (`+0x98`, `+0xb8` bits 22:16) and copy those bytes out by hand instead of relying on the flush bit.
+- Endian register: the R3000-board kernel probes with a guarded store and falls back to byte-swapping DMA in software when it faults; both PROMs store zero first so every channel is big-endian.
+- SCSI descriptor stride: the 4.0.5D PROM packs entries 12 bytes apart where the kernel and 4.0.5G use 16; the HPC follows each next pointer, so either works.
+- EEPROM: the PROM's byte-order flip rewrites word 0, which shares bits with the NVRAM checksum byte (see [Open](#open)).
+
+All are software accounts of the drivers and PROMs; none is a measured hardware erratum.
+
 ## Register-contract test hooks, one line per block
 
 | Register or block | A test that tells a right model from a wrong one |
@@ -548,6 +568,19 @@ accesses; the register names are NetBSD's (**inferred** for the part wired here)
 | `+0x1c0`..`+0x1ff`, `+0xd00`.., `+0xe00`.. | window decode only; see the INT2 page and the serial and clock pages |
 | `+0xe14` | the clock's 1/100 s counter changes between two reads taken a few thousand instructions apart (the PROM's clock probe) |
 | `+0x50000` | reads the board revision word; the PROM treats `~word & 0x7000` as the revision |
+
+## Open
+
+All **unknown** after the held sources unless marked. No HPC1 specification is held (a Library search for it found none), so most routes name one.
+
+- **Which HPC revision each Indigo carries.** Two public boot logs (an R4000 and an R3000 Indigo) print HPC1, not HPC1.5; the header says the endian register's bits 7:6 hold 1 on the 1.5. Both PROMs and the 4.0.5G image make identical `+0xc0` accesses (a bit-0 test with a zero store, and a guarded zero byte store at `+0xc3`), so they add nothing. Settled by a read of `+0xc0` on each board.
+- **Reach of the buffer address.** Descriptors carry 28 address bits (header bitfields `cbp:28`, `nbp:28`), and both drivers mask physical addresses to the 29 low bits before use. The Indigo's memory starts at `0x08000000`, so a 28-bit field reaches physical `0x0fffffff` and no further: only the first 128 MiB of memory is addressable, which fits the SCSI driver building its bounce maps when more than 128 MiB is installed. **Inferred** from the field width and that threshold; whether the chip drops, wraps or extends the top bit is unknown. Settled by an HPC1 specification, or a DMA test above 128 MiB.
+- **Ethernet registers nothing writes.** `+0x08`, `+0x0c`, `+0x14`, `+0x18`, `+0x1c`, `+0x28`, `+0x44`, `+0x4c`, `+0x58`, `+0x5c`: the driver dump labels fix the names; meanings and side effects are unknown. The PROM stores `0x5a` to the byte at `+0x5b` and reads `+0x5f` during its power-on check. Settled by an HPC1 specification.
+- **Parallel `+0xbc`, and the units of the strobe timing fields** in the control register (above). Named by the header and the public driver; no object touches `+0xbc`. Settled by an HPC1 specification or a scope measurement.
+- **DSP interface.** Folded mode (`+0x190` bit 2), the fields of the burst register `+0x1b4` (the DSP programs store `0x4100`), the rate of the counter `+0x194`, the meaning of interrupt-configuration bits 7 to 9 and whether a pre-1.5 part has the handshake pair. The other fields are settled by the DSP programs ([table](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)). Settled by an HPC1 specification, or a hardware read of the counter against a known clock.
+- **Reset values.** None of the HPC1 registers has an established reset value: no PROM or kernel path reads one before writing it. Settled by a read of a never-written register on a board.
+- **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) settles the instruction set, the ready rule and the 8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (**inferred** yes, since PRWRITE and PRDS are self-timed programming cycles), or how the board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it. Settled by a board photograph for the part and the PE strap, or a read of an unwritten part's protect register.
+- **EEPROM word 0 after the byte-order flip.** The flip XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the checksum algorithm excludes that byte, so the stored checksum would no longer validate. The MC specification says the first three EEROM bits are the MC's (endian mode, HPC interface width, one reserved) and that the endian bit is duplicated later for the processor, so `0x8400` is consistent with flipping the MC's bit 15 and the processor's copy (**inferred**; MC specification 1.15, section 2.9, page 15). Who rewrites the checksum byte is unknown; 4.0.5G has the same routine. Settled by a trace of the next PROM boot of a flipped part, or by the environment initialiser's little-endian path.
 
 ## Review (2026-11-23)
 
@@ -579,3 +612,24 @@ detail a model needs (added above), three statements were corrected, and one gra
 **4.0.5D against 4.0.5G.** The whole EEPROM block (`0xbfc2a6d0`..`0xbfc2b3c8` in 4.0.5D, base `0xbfc30490` in 4.0.5G) matches instruction for instruction after masking addresses;
 the byte-order flip, the walking-one test, the SCSI and RTC power-on checks, the DSP load and its table bytes match. The `+0xc3` routine matches. Only difference found among HPC1 window
 accesses: the 8254 control byte above. Constant-address scan of both images shows no other HPC1 offset added or removed (a heuristic scan; indirect accesses were not enumerated).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Address window](#address-window); full list in [registers.md](registers.md) |
+| reset values | Unknown: no register has an established reset value and no code reads one before writing it; would be settled by a read of a never-written register on a board or an HPC1 specification |
+| bring-up sequence | [What the IP20 PROM touches in the HPC1 window](#what-the-ip20-prom-touches-in-the-hpc1-window-and-who-owns-each-register) and the per-channel sequences under [Ethernet DMA](#ethernet-dma) |
+| interrupts | [Interrupt status](#interrupt-status) |
+| DMA and descriptor formats | [Descriptor format and byte order](#descriptor-format-and-byte-order) |
+| byte order | [Endian and revision byte](#endian-and-revision-byte-0xc0) |
+| error behaviour | [Errors](#errors) |
+| timing and ordering | [SCSI DMA channel](#scsi-dma-channel-and-the-wd33c93-window) (start, flush and poll limits), [Ethernet DMA](#ethernet-dma) (reset waits) and [parallel-port DMA](#parallel-port-dma) |
+| revision differences | [Which parts shipped](#which-parts-shipped) and [how the HPC1 differs from the HPC1.5 and the HPC3](#how-the-hpc1-differs-from-the-hpc15-and-the-hpc3) |
+| software expectations | [What the IP20 PROM touches in the HPC1 window](#what-the-ip20-prom-touches-in-the-hpc1-window-and-who-owns-each-register) and [register-contract test hooks](#register-contract-test-hooks-one-line-per-block) |
+| pixel formats and arithmetic | Not applicable: the HPC1 moves bytes between memory and peripherals and never interprets pixels (the DSP block carries 24-bit audio words, covered under [DSP audio interface](#dsp-audio-interface)) |
+| algorithms | [Auxiliary byte and the serial EEPROM](#auxiliary-byte-and-the-serial-eeprom) (the NVRAM checksum and the EEPROM bit-bang protocol) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Interrupt status](#interrupt-status) (which INT2 source each channel drives) and [Address window](#address-window) (peripheral decode) |
+
+Checklist: complete

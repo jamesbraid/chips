@@ -145,17 +145,14 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | # | Entry | Where | State | Hint |
 |---:|---|---|---|---|
 | 83 | Indigo R4000 PROM software. | README.md:542 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
-| 84 | Indigo R4000 MC. | README.md:543 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 85 | Indigo real-time clock. | README.md:544 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 86 | R3000 Indigo PIC1. | README.md:545 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 87 | IP22 PROM environment record count (27 or 28). | README.md:546 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 88 | Crimson (IP17) PROM software. | README.md:547 | open, software route | Library manual or capture; no source in the tree |
 | 89 | Everest IO4 PROM monitor 4.21. | README.md:548 | open, software route | Library manual or capture; no source in the tree |
-| 90 | Indigo INT2 interrupt controller. | README.md:552 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 91 | Indigo Ethernet and netboot. | README.md:556 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 92 | Indigo WD33C93 SCSI controller. | README.md:557 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 93 | Indigo R4000 GIO bus and board facts. | README.md:558 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
-| 94 | HPC1 peripheral controller. | README.md:562 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 95 | Indigo serial controllers, keyboard and mouse. | README.md:566 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 
 ## 5. Everything else
