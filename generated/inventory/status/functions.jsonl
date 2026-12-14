@@ -469,11 +469,12 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":740,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":745,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":746,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":748,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#how-firmware-and-irix-choose-the-widget-map","grade":"named-only","row":748,"section":"How firmware and IRIX choose the widget map","state":"To do"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":749,"section":"MD: memory and directory","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":750,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#telling-an-onyx2-from-an-origin-2000","grade":"named-only","row":750,"section":"Telling an Onyx2 from an Origin 2000","state":"To do"}
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":751,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":752,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#telling-an-onyx2-from-an-origin-2000","grade":"named-only","row":754,"section":"Telling an Onyx2 from an Origin 2000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":755,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":756,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":757,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -521,10 +522,10 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":854,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":855,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":856,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":857,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#two-hubs-on-one-crossbow-deskside","grade":"named-only","row":857,"section":"Two Hubs on one Crossbow (deskside)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":859,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":860,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#two-hubs-on-one-crossbow-deskside","grade":"named-only","row":860,"section":"Two Hubs on one Crossbow (deskside)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":861,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":863,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -761,7 +762,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":1590,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1591,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"platforms/ip27/prom-module-controller-and-stored-state.md#stored-state","grade":"named-only","row":1591,"section":"Stored state","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1592,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0","grade":"named-only","row":1593,"section":"One-wire NIC pin (offset `0xb0`)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1594,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
@@ -2154,6 +2155,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":4477,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":4480,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":4481,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":4484,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":4486,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":4497,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":4506,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -3293,7 +3295,7 @@
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":12373,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":12376,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":12378,"section":"The one-wire (NIC) identity records","state":"To do"}
-{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":12379,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"understood","row":12379,"section":"Answer","state":"Done"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":12380,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":12396,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":12397,"section":"Sources","state":"To do"}
@@ -5833,6 +5835,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":19186,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#telling-an-onyx2-from-an-origin-2000","grade":"named-only","row":19189,"section":"Telling an Onyx2 from an Origin 2000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19190,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":19191,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19192,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -7421,6 +7424,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27577,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":27580,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":27581,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":27584,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27586,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":27590,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":27599,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
@@ -8102,7 +8106,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33182,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33183,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":33184,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"platforms/ip27/prom-module-controller-and-stored-state.md#stored-state","grade":"named-only","row":33185,"section":"Stored state","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33186,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0","grade":"named-only","row":33187,"section":"One-wire NIC pin (offset `0xb0`)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33188,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
@@ -9471,6 +9475,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36343,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":36346,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":36347,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":36350,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36352,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":36354,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":36366,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -17149,6 +17154,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":73994,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":73997,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":73998,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":74001,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":74003,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":74007,"section":"Reads during discovery (software expectation)","state":"To do"}
 {"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":74016,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
@@ -19156,6 +19162,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83601,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83604,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83607,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
+{"doc":"platforms/ip27/onyx2-deskside-and-rack.md#telling-an-onyx2-from-an-origin-2000","grade":"named-only","row":83608,"section":"Telling an Onyx2 from an Origin 2000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83609,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83612,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83613,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -21780,6 +21787,7 @@
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106426,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106428,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":106429,"section":"Memory descriptors (established)","state":"To do"}
+{"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":106432,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106437,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":106440,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":106441,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
@@ -21972,6 +21980,7 @@
 {"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":107324,"section":"Inputs of the table writer","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":107326,"section":"Accesses, in order, on a lone node","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":107328,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
+{"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":107341,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":107342,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":107351,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":107352,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}

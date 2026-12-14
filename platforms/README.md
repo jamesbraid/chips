@@ -159,7 +159,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [address-map.md](ip35/address-map.md) | IP35 physical address map: processor-side spaces, Hub register and special windows, the PROM reset window, node low memory | The node field, unit bases, board-identification register, reset-window requirements and the OpenBSD start-up sequence. |
+| [address-map.md](ip35/address-map.md) | IP35 physical address map: spaces, Hub register and special windows, reset window and low memory | The physical address space of the Origin 300 (board IP45) and, where the sources agree, the other Bedrock machines... |
 | [boot-flash.md](ip35/boot-flash.md) | IP35 boot flash: the address windows and the two PROM positions | The IP35 node controller (Bedrock) drives a boot flash that holds the CPU PROM code and the system configuration and... |
 | [dual-boot.md](ip35/dual-boot.md) | IP35 family: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the IP35 family node boards (Origin 300 and 350, Fuel, Tezro), can firmware choose the byte... |
 | [graphics-widget-attach.md](ip35/graphics-widget-attach.md) | IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350 | Question. |
@@ -179,7 +179,7 @@
 | [nasid-numbering.md](ip35/nasid-numbering.md) | Origin 3000 NASID numbering | This page covers how the IP35 (Bedrock) PROM numbers the hubs of a Bedrock system (their NASIDs), what it does with... |
 | [origin300-head-e-option-slots.md](ip35/origin300-head-e-option-slots.md) | Origin 300 option slots on XBridge head E: which interrupt input each INTx reaches | Question. |
 | [panic-text-on-l1-display.md](ip35/panic-text-on-l1-display.md) | Where IRIX and the IP35 PROM put fatal-error text: the console and the L1 front-panel display | Question. |
-| [partitioning.md](ip35/partitioning.md) | Origin 3000 partitioning: where the partition definition lives, what the PROM and IRIX read, write and fence | Partition IDs, the router fence step, and what a partitioned IRIX kernel stores. |
+| [partitioning.md](ip35/partitioning.md) | Origin 3000 partitioning: how the PROM and IRIX define, check and fence a partition | Partitioning splits one Origin 3000-family system into several hosts, each running its own PROM and IRIX image... |
 | [pic-alias-big-window.md](ip35/pic-alias-big-window.md) | IP35 kernel: how a Bedrock processor reaches a PIC's memory aliases at 0x4000_0000 and 0xc000_0000 | Question. |
 | [pic-option-connector-map.md](ip35/pic-option-connector-map.md) | IP53 machines: which PIC head and which PCI device number each option connector uses | Question. |
 | [prom-baseio-io9-init.md](ip35/prom-baseio-io9-init.md) | IP35 PROM and the base I/O: how the board record is built, how the BaseIO monitor finds its devices, and its Ethernet and SCSI start-up checks | The CPU PROM builds a linked list of board records in each node's KLCONFIG area, and the BaseIO monitor inside the... |
