@@ -23,6 +23,10 @@ No source states a reset value for any register. Every reset value is unknown.
 
 ## Identity and revision
 
+The ISP1080 (PCI `1077:1080`, a single-channel Ultra2 LVD 16-bit stock QLogic part, not an SGI chip) is the Visual Workstation's SCSI
+controller and has no register page of its own; its identity, drivers and what is unknown about it (registers `0xcc`, `0xce` and
+`0xf2`, the PCI revision byte, option ROM) are on [the Visual Workstation SCSI page](../../platforms/visws/scsi.md).
+
 - Device `0x1020` is shared with the ISP1020 family. The Linux driver's ISP1040 test matches that
   device ID, and OpenBSD's PCI attach matches it for the whole family.
 - OpenBSD's PCI attach maps the PCI revision ID to the variant: 0 and 1 are the ISP1020 and 1020A,
@@ -31,6 +35,11 @@ No source states a reset value for any register. Every reset value is unknown.
 - The `hinv` label "QL1040B (rev. 2)" cannot be the PCI revision if that table is right, because
   revision 2 is the plain ISP1040 there. The "rev. 2" is a version name. This is inferred from the
   OpenBSD table, which is the only public source held for the mapping.
+- The IRIX driver header names the same silicon (PCI revision 5) a 1040B version 2, OpenBSD's table calls it an ISP1040C and the
+  hardware inventory prints `QL1040B (rev. 2)`; three names for one part. The parenthesised "rev. 2" is the sub-version letter, not the PCI
+  revision byte: reporting PCI revision 2 would present a plain ISP1040 to OpenBSD, which sets the 60 MHz clock from revision 2 up, so
+  the misnaming would not fail loudly. The revision encoding (PCI configuration byte 5, chip register 6) is unverified against hardware
+  (software expectation, IRIX 6.5.30 `sys/ql.h` and 6.5.7 `ql.c`; OpenBSD table; no programming manual for this part is held).
 - Linux reads the hardware revision field of configuration register 0 only to decide the FIFO
   threshold for the 1040A. It does not use the field to name the part.
 
@@ -238,6 +247,94 @@ compensates for data, not for descriptors, whose structure is declared in the ho
 - **IP30 build.** 32-bit entries (types 1 and 2), segment addresses in the Bridge direct window with bit 31
   set, entries reversed in software with `munge`, firmware loaded by one DMA transfer; the Octane power-on
   SCSI test's Device register attributes include the direct-swap bit. Not covered further here.
+
+### PCI Status expectation and what IRIX 6.5.30 requests for DMA
+
+- **PCI Command/Status.** The single-CPU IRIX miniroot's I/O configuration-space diagnostic reads this register for each PCI device at
+  reset and compares the whole 32 bits with an expected value; for this adapter it expects `0x02000000` (software expectation; the
+  diagnostic miscompares and the miniroot drops to its monitor if the Status half reads zero). That is what the diagnostic requires, not
+  a measured reset word, so the hardware reset word stays unknown.
+- **Byte order and addressing the 6.5.30 driver asks for** (software expectation, disassembly of the shipped IRIX 6.5.30 IP27 and IP35
+  kernels). Every DMA mapping, namely firmware download, the request and response queues and each data segment, requests byte-stream
+  order with 64-bit addressing; on a Bridge that sets the slot's swap bit 19, on an XBridge or PIC it sets 64-bit address bit 55 instead.
+  The driver keeps each queue entry as a big-endian host structure and reverses the four bytes of every 32-bit word in software before
+  it posts a request entry and after it reads a response entry, so in host memory each entry sits in the little-endian layout the public
+  drivers use; data blocks pass through the same mapping with no software change. It writes no byte-order setting to the ISP and its
+  PIO mappings ask for no swap, so device-register bit 13 stays clear. SGI's IRIX Device Driver Programmer's Guide defines byte stream
+  as host offset k on PCI byte k and the Bridge specification's swap-set tables agree at both widths (established for the Bridge side), so
+  the adapter sees host-memory order. IRIX 6.5.5 and 6.5.7 differ: queues through the translated window with word-value order (bit 20
+  clear) and data through the direct window with byte stream (bit 19 set) on the same slot, so a Bridge model with one swap setting per
+  slot would break one of the two. 6.5.30 no longer depends on that split.
+- **Chip side.** The chip's own bus order for DMA is unknown: no ISP1040 manual is held. The part is a 32-bit PCI agent, so its data
+  phases are 32-bit in any slot. A DMA correction added at the device while the Bridge also swaps would cancel against it; the two must
+  move together.
+
+### Selection timeout and bus-reset delay: what is and is not known
+
+Marks: established means a standard or vendor document states it; inferred follows from agreeing public drivers; unknown has no source held.
+
+- **Selection timeout `0x0031`.** Opcode and operand words are established by three agreeing drivers (Linux `qla1280.c` lines 2281-2284,
+  NetBSD `isp.c` lines 1264-1268, OpenBSD `qlw.c` lines 353-355). The unit of mailbox 1 is inferred to be milliseconds (Linux, NetBSD and
+  OpenBSD agree on 250 as the default and the SCSI-2 recommended selection time-out delay is 250 ms, clause 5.7.17 of ANSI X3.131-1994;
+  the selection abort time is 200 microseconds). The set of accepted values is inferred from Sun's `isp(7D)` page, which lists a discrete
+  set that includes 250; whether that is a firmware restriction is unknown. The chip's default when never programmed is unknown: every
+  public driver and both Octane programs program it. Whether the timeout is per attempt, what happens on retry, and anything a driver
+  sees between the timeout and the completion are unknown beyond the completion itself (completion status incomplete `0x0001`, got-target
+  clear, status-flags timeout bit `0x0040`). Timing a model may rely on (inferred): an absent-target command completes no earlier than the
+  programmed value after selection starts.
+- **What the Octane software programs** (established as sent; read in full from the 6.5.30 PROM image and the IRIX 6.5.30 IP30 SCSI
+  driver object). The PROM sends one `0x0031` per controller bring-up with an input count of two, so only mailbox 1 is loaded and
+  mailbox 2 is never written, carrying 250 (`0x00fa`) from a built-in default. The IP30 kernel driver sends mailbox 1 for bus 0 and
+  mailbox 2 for bus 1, each from a per-bus record defaulting to 250; on a one-bus part mailbox 2 holds unspecified stack contents. Both
+  program retry count 0 and delay 0 with `0x0032` (the chip reading 0 as no retry is inferred). The PROM image holds two copies of an
+  ISP1020 firmware image with banner "Version 02.55" and one ISP1020 self-test image "Version 01.00" (copyright 1993); the IP30 driver
+  object holds ISP1020 02.55, ISP1240 08.15 and ISP1216 10.04 (banner dates 1991 to 1994). The PROM accepts device `0x1020` only, so
+  the ISP1020 02.55 image is inferred to run on an Octane controller; which image each program downloads and the PROM's self-test phase are
+  unknown. The PROM probes each ID with a synchronous INQUIRY polled every 500 microseconds; the command's timeout field of 200 gives a
+  budget of three compared with whole seconds of its time-of-day clock, and the executor makes at most three attempts, retrying only
+  completion statuses 2, 5 and 7 (a wait that runs out leaves status 2). The chip-side meaning of the timeout field is inferred.
+  A 250 ms selection timeout therefore fits inside the PROM's two to three seconds, and one above that reaches the PROM as a host-side timeout.
+- **Bus-reset delay `0x0018`.** Operand words are inferred from four agreeing drivers (mailbox 1 the delay, mailbox 2 the bus; Linux
+  `qla1280.c` 2553-2555, `qlogicpti.c` 464-465, NetBSD `isp.c` 4489-4495, OpenBSD `qlw.c` 391-393). QLogic's QLA1xxx hardware installation
+  guide (PC0056105-00 F, 1999-08-20, PDF pp. 26-27) lists "SCSI bus reset delay" as 0 to 15 seconds, default 5, and says that after
+  resetting the bus the firmware starts no SCSI activity for that many seconds; the QLA12160 guide (DC8151101-00 C, 2001, PDF p. 21) says the
+  same (established for the NVRAM setting; that the mailbox value triggers the same hold is inferred, since the mailbox parameter shares its
+  name and value). The command completes promptly (inferred: OpenBSD allows it 400 ms and NetBSD 100 ms yet both pass 3 s or more). No
+  end-of-delay event exists among the asynchronous codes the drivers handle (`0x8001` to `0x8004`, `0x8020`, `0x8021`; inferred). Unknown:
+  whether a driver-issued `0x0018` posts `0x8001`; whether a command issued during the hold is held, refused or failed; and whether the
+  firmware sends a reset completion (`0x0004`) for a command in selection or not yet started. The drivers establish only that they
+  handle a reset completion. SCSI-2 recommends at most 250 ms from a hard reset until a target can answer selection (clause 5.7) and
+  requires no initiator wait.
+- **What the Octane software does around a bus reset** (established from the 6.5.30 PROM image and IP30 driver). The PROM sends `0x0018`
+  with an input count of two, so mailbox 1 carries a delay of 1 (a built-in default) and no bus word is given; an ISP1040 has one channel.
+  It does so in three routines: the configure routine of each of the two copies of the driver code, which resets one controller at its start
+  and scans that controller afterwards, and the console's SCSI start-up routine, which does the same through the second copy. The mailbox
+  helper polls for completion with a counted loop of up to 20 million reads, so it cannot tell a prompt completion from one that waits
+  seconds; the driver copies then wait 1000 microseconds, and the console routine waits 1000 microseconds on the 12.5 MHz counter (0.96 ms).
+  Controller 0 is probed at IDs 0 to 3 and every other controller at IDs 0 to 15, skipping the controller's own ID. The console routine's
+  retry runs only when the PROM's `diskless` setting is absent or starts with 0 and only for controller 0, with ten attempts, and a second
+  reset of controller 0 and a 500000 microsecond wait precede its first rescan; what the per-ID probe result means to that retry is
+  inferred. The PROM never waits out a hold-off by design: any delay shows up as the first INQUIRY taking longer. The IRIX 6.5.30 IP30
+  driver takes the delay from a kernel tunable that ships as 1 and the bus from mailbox 2; a second tunable, reset the buses at attach,
+  ships as 0, so by default IRIX does not reset a bus on attach. The PROM's request ring has eight entries of 64 bytes (seven free when
+  empty). The PROM's 16-bit register offsets are the page's offsets with bit 1 flipped, as on a big-endian host (mailbox 0 at `0x72`,
+  mailbox 1 at `0x70`, request pointer at `0x7a`, response pointer at `0x78`).
+- **Other IRIX and Linux commands.** `0x003A` (set reset-delay parameters) is issued by IRIX during adapter init before its bus scan;
+  `0x0028` (get target parameters) by Linux `qla1280` once per enumerated target. The queue-depth value the driver reads is used as a
+  command budget: it caps the request queue at 512, sizes the response queue at half of it with a floor of 64, and allows one outstanding
+  command per three request entries (software expectation, Linux `qla1280`). After the reset the driver requires a marker entry at the
+  head of the request queue before it sends commands.
+- **Bus interface registers `0x10` and `0x12`** are named flash BIOS data and address by Linux and OpenBSD; NetBSD assigns the same
+  offsets to request-queue pointers it marks specific to the ISP2300. Two sources for the flash naming on this part and no contradiction,
+  on weaker footing than offsets `0x00` to `0x0e`. Linux additionally puts flash BIOS read/write enable at `0x0100` and an upper-bank select
+  at `0x0200` in the bus-interface control word (single source). Host commands mask parity (`0x4`), BIOS-enable (`0x9`), enable parity
+  (`0xA`) and report parity error (`0xE`) are named by the sources; no hardware effect beyond acceptance is established.
+- **Linux request format.** Linux selects the 64-bit request path at compile time for every 64-bit kernel, so on a mips64 target every SCSI
+  command after firmware load and ring set-up is a `0x09`/`0x0A` entry pair and never a type 0 entry (software expectation, `qla1280.c`
+  and kernel DMA Kconfig).
+- **Reset values.** There is no vendor reset-value table for this part (no programming manual is held, only a product brief). The reset
+  values on the register page are the ones the drivers demonstrably depend on (identity words, revision fields, the self-clearing soft-reset
+  bit, the mailbox signature); everything else is zero only because nothing contradicts it, which is weaker than the Bridge and IOC3 tables.
 
 ## Completions and events
 
