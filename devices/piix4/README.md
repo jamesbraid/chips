@@ -4,12 +4,12 @@ Mode: **spec-backed**. The chip is Intel's PCI-to-ISA, IDE, USB, power managemen
 and specification update are held (see [documents](../../platforms/visws/documents.md)): *82371AB (PIIX4)* order number
 290562-001, April 1997 (preliminary, 284 pages), and *82371AB, 82371EB, 82371MB PIIX4 Specification Update* 297738-017,
 January 2002. Page numbers below are printed pages, which equal file pages. The update corrects the datasheet and wins
-where they differ. Registers: [registers.md](registers.md) (120 registers). Search names: F3 / function 3 INTPN and PIRQA#, RTC extended index (RTCEI) bit 7 and the NMI enable alias. The board is in
+where they differ. Registers: [registers.md](registers.md) (120 registers). Also called the PIIX4, the 82371AB, the southbridge, the ISA bridge or the "PIIX4 clock" (its RTC). Search names: F3 / function 3 INTPN and PIRQA#, RTC extended index (RTCEI) bit 7 and the NMI enable alias. The board is in
 [platforms/visws](../../platforms/visws/README.md).
 
-**Grades.** *Established*: a datasheet or update page states it (cited), or the shipped firmware or Windows NT HAL does it in
-a routine read in full; the second kind is a **software expectation**, what shipped software requires, not a measurement
-of the chip. *Inferred*: a reasoned reading. *Unknown*: nothing held settles it. The registers file carries only these
+**Grades.** *Established*: a datasheet or update page states it (cited). What the shipped firmware or Windows NT HAL does, in a
+routine read in full, is a **software expectation**: what shipped software requires, not a measurement of the chip and not
+established. *Inferred*: a reasoned reading. *Unknown*: nothing held settles it. The registers file carries only these
 three; the words "software expectation" appear here and in each register's text. A reset value is a datasheet default;
 none was read from a board.
 
@@ -53,7 +53,7 @@ code on [boot-and-detection](../../platforms/visws/boot-and-detection.md).
   once after the UARTs are up, and the main module sets it at start and clears it after processor start. Whether it drives an
   LED or a beeper is unknown ([boot-path.md](../../software/visws/boot-path.md)).
 - **8259 pair to the board's interrupt controller.** The master 8259's output is one level input to the Cobalt interrupt
-  controller, entry 12, vector 0xb9 in all three HAL route tables (established by the HAL; Linux installs its master handler
+  controller, entry 12, vector 0xb9 in all three HAL route tables (software expectation, from the HAL; Linux installs its master handler
   on the same line). Neither HAL nor Linux gives the ISA IRQs entries of their own: each polls the master (command 0x0c),
   follows IRQ 2 into the slave, issues a specific end of interrupt and re-injects the interrupt on the local APIC. The PROM
   initialises the pair edge-triggered with vector bases 0x08 and 0x70, the HAL with bases 0 and 8, all inputs masked.
@@ -100,13 +100,13 @@ Read in PROM 1.1005 (self-test module `test+`, boot block, main module `1.1005@`
 - **Two clock RAMs sit behind ports `0x70` and `0x71`, and RTCCFG bit 0 chooses.** With bit 0 set the PIIX4's own clock answers (datasheet p.67, [registers](registers.md)). The PROM's `dumpcmos`
   command prints "PiiX4 256 byte CMOS contents" (`1.1005@0x1101770`; standard bank through `0x70`/`0x71`, upper bank through `0x72`/`0x73`) and "307 64 byte CMOS contents"
   (`1.1005@0x1101860`), the second with RTCCFG bit 0 cleared around the reads (indices 0 to `0x3f`; the bit is set again afterwards), so the ports are forwarded to the ISA bus, where the PROM names the answering device "307", the Super I/O
-  ([the Super I/O page](../ns-pc87307/README.md#clock-and-straps)). Established (strings and code). The self-test uses it too: it reads
+  ([the Super I/O page](../ns-pc87307/README.md#clock-and-straps)). Software expectation (strings and code). The self-test uses it too: it reads
   standard bytes `0x30` to `0x3f` of that second RAM against a fixed 16-byte tag with bit 0 clear (`test+0x49a0`, writing the tag when it is absent) and keeps a one-byte-pair marker in its bytes `0x2e` and `0x2f` (`test+0x40ea` to
   `test+0x4192`: if neither holds `0xa5` it writes `0xa5` to both, sets bit 0 and sets Cobalt CPU `+0x18` bit 0, which resets the machine on the earlier boards; either way it zeroes both bytes, then sets bit 0).
   That reads as a power-on latch that forces one reset after the second RAM has lost its contents (inferred). Whether the 307's clock also keeps time, and whether it has a battery of its own, is unknown.
 - **The clock that keeps the time for software is the PIIX4's.** The PROM writes RTCCFG `0x25` (bit 0 set: early in the self-test, `test+0x46ba`, and again in the boot block's step `0x1a`) and leaves bit 0 set; its time-of-day reads (`1.1005@0x1101ca0`,
   `test+0x98c9`), its state bytes (`0x40` to `0x4f`, `0x60` to `0x68`, the whole extended bank) and the NT HAL's `HalQueryRealTimeClock` (`1.3@0x80019320`) and `HalSetRealTimeClock` (`0x800194f0`) all go through ports `0x70` to `0x73` with bit 0 set. The HAL never touches bit 0; it sets bit 2 before the extended bank
-  (`1.3@0x800196e0`, see above). Established as what the software uses; that the PIIX4's integrated clock is the board's time-of-day chip is inferred from this.
+  (`1.3@0x800196e0`, see above). Software expectation (what the software uses); that the PIIX4's integrated clock is the board's time-of-day chip is inferred from this.
   The XBCS write of `0xf4` in the boot block's step `0x1a` clears bit 0, the external clock chip select. The self-test runs before that write, with XBCS at its reset value `0x03`; what an external clock select would reach is not shown by any software (unknown).
 - **The 8254.** Every use the shipped software makes of it is internal to the PIIX4: the PROM never touches ports `0x40` to `0x43` or `0x61`; the HAL's only access (`KeQueryPerformanceCounter` `1.3@0x800139d7`) is on a path guarded by a byte (`0x80020224`) that nothing sets, so it is dead
   (the counter is the TSC). Linux 2.6.23's time-stamp calibration (`native_calculate_cpu_khz` in `arch/i386/kernel/tsc.c`, with `include/asm-i386/mach-default/mach_timer.h`) programs counter 2 in mode 0 through ports `0x43` and `0x42`, sets the gate through port `0x61` bit 0, and polls port `0x61` bit 5, so the model must provide the
@@ -116,20 +116,87 @@ Read in PROM 1.1005 (self-test module `test+`, boot block, main module `1.1005@`
 
 ## Unknowns
 
-- Which silicon stepping the board carries (`f0_rid`; the update lists later values).
-- Board strap levels: GPI18 to GPI21 on each product, CONFIG1 and CONFIG2 (`f0_gencfg` bits 2 and 3 are read only).
-- What GPO28, GPO8 and the other outputs drive.
-- Which chip select the flash sits on, and what the reset decode is before the first XBCS write.
-- Whether the real chip powers off on the control write alone or waits for the stop grant cycle, and whether a shutdown
-  special cycle is required (the HAL sends none; Linux and the firmware send one).
-- Where accesses to ports 0x72 to 0x77 go with `f0_rtccfg` bit 2 clear: the register text (forwarded to ISA) and Table 5
-  (aliases of the index and data ports) conflict.
-- The bytes the PROM walks at 0x94 and 0x96 to 0x97 (the walk reads the whole dword and writes it back with one lane changed;
-  the datasheet lists nothing at 0x96 and 0x97).
-- The meaning of the six bytes the PROM writes to the SMBus slave at address 0x69 (inferred to be a clock generator).
+- Unknown: which silicon stepping the board carries (`f0_rid`; the update lists the values); would be settled by a read of function 0 offset 0x08 on a real board (last resort, the owner's approval) or a package photograph with its S-spec marking (the update's marking table, p.6).
+- Unknown: board strap levels, GPI18 to GPI21 on each product, CONFIG1 and CONFIG2 (`f0_gencfg` bits 2 and 3 are read only); would be settled by the board schematic or a read of `gpireg` and `gencfg` on each product.
+- Unknown: what GPO28, GPO8 and the other outputs drive (GPO28 is the front-panel LED or beeper line, the `0xfb7` bit 4 pin); would be settled by the 320/540 service manual or a board trace.
+- Unknown: which chip select the flash sits on, and what the reset decode is before the first XBCS write. The datasheet fixes the chip's side: at reset BIOSCS# is generated for `0xffff0000` to `0xffffffff` but not for `0xfff80000` to `0xfffeffff`, which need XBCS bits 7 and 6, both clear at reset (XBCS at 0x4e, reset 0x0003, p.57; BIOS memory decode, p.155); the firmware writes 0xf4 there in its set-up. Whether other board logic selects the flash before that write, and whether any read in that range comes first, would be settled by a trace of the first flash reads against that write, or the board schematic.
+- Unknown: what drives the A20GATE input on this board. Port 0x92 resets to 0x00 (p.87), so with bit 1 clear A20M# follows A20GATE and the chip has no fixed reset state (pp.21 and 26). The boot processor reaches above 1 MiB with no write to port 0x92, so A20GATE is high or something else holds A20M# high (inferred); no keyboard controller is identified in held sources. Would be settled by the board schematic or a bus capture of A20M# and A20GATE.
+- Unknown: whether the real chip powers off on the control write alone or waits for the stop grant cycle, and whether a shutdown special cycle is required (the HAL sends none; Linux and the firmware send one); would be settled by a power-off on a real board with a bus analyser, or the PIIX4 power-management description if it settles the stop grant behaviour (not found in pp.139 to 148).
+- Unknown: where accesses to ports 0x72 to 0x77 go with `f0_rtccfg` bit 2 clear (the register text says forwarded to ISA, Table 5 says aliases of the index and data ports); would be settled by a read of those ports on a real chip.
+- Unknown: the bytes the PROM walks at 0x94 and 0x96 to 0x97 (the walk reads the whole dword and writes it back with one lane changed; the datasheet lists nothing at 0x96 and 0x97); would be settled by reading the PROM's PCI bus B test further, or a read on a real chip.
+- Unknown: the meaning of the six bytes the PROM writes to the SMBus slave at address 0x69 (inferred to be a clock generator); would be settled by the board schematic naming the part at that address, or a bus capture.
+- Unknown: whether the Lithium bridge window ignores the low two address bits of an access (the PROM's PCI bus B test walks function 0 bytes through it); would be settled by the Lithium specification.
 
 ## Short answers: the VisWS real-time clock and the USB controller
 
 - **Which chip is the VisWS real-time clock?** The PIIX4's own integrated clock (function 0, 256 bytes of clock RAM behind ports `0x70`/`0x71` with RTCCFG bit 0 set), not an external clock chip; the NS87307 Super I/O's clock behind the same ports (RTCCFG bit 0 clear) is not what the HAL and the PROM's time-of-day code read. Inferred from which clock the shipped software uses, see "The clock that keeps the time for software is the PIIX4's" above.
 - **Why does the PROM self-test report "Real-time clock is not running" in some boots (5 of 11 on one model)?** The test reads seconds and minutes once, later reads them again with no wait for a clock edge, and fails if both are equal; the boot passes only when a second boundary falls between the two reads, so the failure is a race between the guest's start-up speed and the clock, not a fault of the part. Established from the self-test's code (the clock-check row); see [the PROM console path](../../software/visws/prom-console-path.md#rtc-row).
 - **UHCI (function 2) and the XP USB delay.** The controller has two root ports and the NT 4.0 and 2000 input driver enumerates root ports only ([USB input driver](../../software/visws/ethernet-and-usb-input.md#2-sgiusb00sys-and-the-pointer)). Why Windows XP takes 9 to 17 minutes to enumerate the input path in a model run is **unknown**: no held source covers XP's USB stack on this board. It would be settled by a trace of the guest's frame list and port-status reads during enumeration (which root-hub requests wait on a status change that never arrives) or by the XP USB stack's own debug output.
+
+## Register map
+
+The 120 registers of the four PCI functions and the power management, SMBus, bus-master and fixed ISA port blocks are listed in `registers.md` in this directory (generated from `registers.toml`), each with its offset, width, access and grade; the datasheet's register chapters are pp.53 to 148 (function 0 at 53, IDE 89, USB 102, function 3 at 120 on). Functions and their roles on this machine are in [What it is on this machine](#what-it-is-on-this-machine). The standard 8259, 8254 and DMA controller registers are generic PC and are not listed there.
+
+## Reset values
+
+- Register defaults are the datasheet's, in `registers.md`; none was read from a board. Examples the board relies on: XBCS 0x0003 (p.57), port 0x92 0x00 (p.87), NMISC 0x00 (p.83), PIRQRC 0x80 (routing disabled, p.59), reset control 0x00 (p.88), SERIRQ control 0x10 (p.59). Where the 2002 update differs it wins (see the disagreements section above for INTPN, INTLN and GPOREG).
+- Reset types (p.88): a hard reset asserts CPURST, PCIRST# and RSTDRV and resets the core and suspend well logic; a soft reset asserts INIT only. Power good also starts a hard reset. Both are driven by writing the reset control register (port 0xcf9) with bit 2 rising, bit 1 choosing hard or soft; shipped software writes 0x06 for a hard reset (software expectation).
+- Software expectation: the boot block writes the registers it needs (the list above) and never reads a reset value first, so no software dependency on an unwritten default was found except XBCS before the first write (see Unknowns).
+
+## Interrupts
+
+- Two cascaded 8259 controllers (ICW registers, pp.74 to 76) with edge or level selection per IRQ through the ELCR; the PIRQ[A:D]# inputs can each be routed to one of 11 IRQs through PIRQRC at 0x60 to 0x63, and the IRQ chosen must be level sensitive (p.59). The serial interrupt option (SERIRQ) is enabled through SERIRQC at 0x64 (p.59); the update says function 3's power management and SMBus interrupt is hardwired to IRQ9 (specification change 1, p.13). Established for the chip.
+- NMI sources are reported in NMISC (port 0x61): SERR# in bit 7, IOCHK# in bit 6, each enabled by its own bit 2 or 3 clear, with the NMI enable alias in port 0x70 bit 7 (p.83; update change 2, p.13).
+- Board: the master 8259's output goes to Cobalt entry 12; IDE and USB do not use the 8259; the IDE bus master uses IRQ14 and 15 for its status bit (p.100). All in [Board wiring](#board-wiring); software expectation for the vector numbers.
+- The PROM initialises the 8259 pair edge-triggered with vector bases 0x08 and 0x70, the HAL with 0 and 8, all inputs masked (above).
+
+## DMA and descriptor formats
+
+- The ISA DMA controllers (two 8237-compatible blocks, pp.68 to 74) and the distributed DMA slave base pointer (DDMABP, p.64) are generic PC; no held software uses ISA DMA on this board except for the floppy and parallel port on the Super I/O ([the Super I/O page](../ns-pc87307/README.md#dma)).
+- The IDE bus master reads an in-memory table of 8-byte descriptors: bytes 0 to 3 the region's physical address (dword aligned, not crossing 64 KiB), bytes 4 and 5 the count (0 means 64 KiB), bit 7 of byte 7 marking the last entry; the table is 64 KiB aligned and cannot sit on ISA (pp.195 to 196, Figure 8; the bus master registers are BMICX, BMISX and BMIDTPX, pp.99 to 101). Established for the chip.
+- Software expectation: the main module's IDE attach writes the IDE command register with 5 (I/O decode and bus master enable) and the timing registers; whether any software starts a bus master transfer on this board is not shown by the held sources.
+- The USB function is a UHCI host controller with its own frame list and descriptors; no held software touches its I/O registers (see the first section), so the format is not described here.
+
+## Error behaviour
+
+- NMISC reports SERR# and IOCHK# NMI sources (p.83). Function 0 reports PCI master abort, target abort and SERR# in its status register (p.54 to 55). The IDE bus master sets its DMA error bit when it meets a target or master abort and the transfer stops (BMISX bit 1, p.100). Established for the chip.
+- Software expectation: none of the held software reads an error register; the HAL and firmware only clear status or acknowledge interrupts.
+- Unknown: how this board's Lithium bridge answers a PIIX4 master abort and whether any PIIX4 error reaches the processors as an NMI; would be settled by the Lithium specification and a trace of an induced bad access.
+
+## Timing and ordering
+
+- Ordering the firmware relies on: the XBCS write that opens the 0xfff80000 region comes only after code runs from the flash (above); RTCCFG bit 0 chooses which clock RAM answers ports 0x70 and 0x71 and bit 2 must be set before the extended bank is used; RTCCFG is set before the first time-of-day read ([the clocks section](#the-boards-clocks-and-the-8254-which-chip-keeps-time)).
+- The power-management block at 0xf80 is enabled by writing `f3_pmba` then `f3_pmregmisc` before `pmen` and `pmcntrl` are written (boot block step, table above; software expectation). The SMBus block transaction is started through its control register after setting the slave address (main module, same table).
+- Generic timing (IDE modes, PCI, SMBus clock) is in the datasheet's electrical chapters and is not repeated.
+
+## Revision differences
+
+- The 82371AB is described in the 1997 preliminary datasheet and the 2002 update, which wins (above). Steppings A-0, A-1 and B-0 exist for the 82371AB; the 82371EB (PIIX4E) and 82371MB (PIIX4M) share the vendor and device ids 8086:7110 and differ by revision number (specification update, p.6). Their added power-management and thermal items are marked for those variants only in the summary table (p.9 and p.10).
+- Which of them this board carries is unknown (see Unknowns).
+
+## Errata and driver workarounds
+
+- The specification update lists 23 errata on p.10, almost all "no fix" and applying to every stepping: for example burst events missing LVL2 or LVL3 reads (1), PCI accesses to an external IDE device not causing power management events (2), general-purpose outputs defaulting to wrong values (3, used above for GPOREG), device trap (6), bus master IDE timeout (10), IDE prefetch (15), SMI# timing (16), the ACPI timer (20, fixed in later steppings), daylight savings time (21) and several USB items (4, 7, 11, 13, 19, 22, 23). Established for the chip.
+- Software workarounds in held software: none was identified for any listed erratum. The HAL reads the time stamp counter, not the ACPI timer (see the 8254 section), which sidesteps item 20 (inferred; the code does not say why).
+- Unknown: whether the firmware or the HAL works around any erratum by a write not recognised as one; would be settled by reading the boot block's PIIX4 set-up writes against each erratum's stated workaround in the update.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [What the firmware, the HAL and Linux do to it](#what-the-firmware-the-hal-and-linux-do-to-it) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | Not applicable: an x86 PCI part on an x86 board with no byte-swapping layer between it and the processors; registers and descriptors are little-endian throughout |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What the firmware, the HAL and Linux do to it](#what-the-firmware-the-hal-and-linux-do-to-it) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Not applicable (algorithms, pixel formats and arithmetic): the part applies no pixel format and computes nothing visible to software beyond timers and counters, which are in the register descriptions.
+
+Checklist: complete

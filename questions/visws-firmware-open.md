@@ -69,8 +69,7 @@ Next: trace the IDE and network drivers' use of the PCI code; the SCSI driver's 
   the Cobalt processor block's `+0x18` resets. Next: the serial manager's `wc` and `rs` commands, and a run with a persistent CMOS image.
 - **The retry around the extended set.** Extended bytes `0x85` and `0x86` are set on a soft failure in extended mode and a loop at
   `test+0x44f6` re-runs the first pass; the exit condition was not decoded.
-- **Whether PIIX4 function 0 registers `0x90` (bytes 0 and 3), `0x95` and `0xb2` hold written values, and whether the Lithium window ignores the low two address bits.** The "PCI Bus B" test walks them; the PIIX4
-  datasheet's register map and the Lithium specification settle it.
+- **Whether the Lithium window ignores the low two address bits.** The "PCI Bus B" test walks PIIX4 function 0 bytes through it. Settled by the Lithium specification. (The PIIX4 side is on [the PIIX4 page](../devices/piix4/README.md#unknowns).)
 - **How the V86 monitor treats the embedded BIOS's port accesses** (keyboard controller, speaker, 8259 and DMA, the interrupt
   redirection and I/O bitmaps of the V86 task), whether a VGA text mode is ever visible to an operating system, and whether the
   scan of `0xc0000` to `0xe0000` finds ROM images copied to `0xc0100`. Next: read `1.1005@0x1108c70`, `0x1109510` onwards and
@@ -81,7 +80,6 @@ Next: trace the IDE and network drivers' use of the PCI code; the SCSI driver's 
   (`HalpScaleTimers`, `0x8002c840`, run for the boot processor from `0x8001620a` and again from the per-processor start-up path at `0x8002ddec`, which prints the processor number first), and it ticks the other processors by a broadcast (all but self, vector `0xd1`, command `0xc00d1`
   at `0x800141a0`) that needs no processor id, so neither the ids nor the vector tables the PROM leaves matter to NT's clock (established for the HAL's own writes, inferred for the PROM's state). The ids still matter to the HAL's logical-mode destinations
   (NMI entry and kernel IPIs use `1 << processor number`). The processor table and count the loader writes, and the ids the PROM gives the other processors, stay as listed above.
-- **A20GATE.** What drives the PIIX4's A20GATE input on this board stays open; the PROM never sets A20 itself.
 - **Earlier releases.** 1.0002 to 1.0006 were not re-read for this page; the RAM probe is the same through the shared boot block and
   self-test, the main-module addresses are not.
 
@@ -130,24 +128,13 @@ SGI's 2.2.10 existed; what `larc.exe` is; and whether any loader (`larc.exe` is 
 [route: software now] Read for the 1.1005 image: the boot block, the self-test entry and its CMOS, power-management, serial and processor set-up, the main module's start-up order, the processor wake-up, console selection, the ACPI tables and the load and execute path
 ([boot-path.md](../software/visws/boot-path.md#reset-to-console-in-order-1005)). Open:
 
-- **PIIX4 reset decode of the flash.** Partly settled by the PIIX4 datasheet (XBCS at `0x4e`, reset `0x0003`, p. 57; BIOS memory
-  decode, p. 155): at reset BIOSCS# is always generated for `0xffff0000` to `0xffffffff`, but not for `0xfff80000` to `0xfffeffff`,
-  which need XBCS bits 7 and 6, both clear at reset. The firmware writes `0xf4` to `0x4e` in its PIIX4 set-up (boot-path step `0x1a`).
-  Open: whether other board logic selects the flash before that write, and whether any flash read in that range comes before it.
-  Settles with: a trace of the first flash reads against that write, or the board schematic.
 - **The self-test's RAM probe outcomes.** Which probe result stores bank code 3, 2 or 0, and the register tests of Cobalt, Lithium and the display (`test+0x7000` to `0x9600`). Settles with: reading those loops access by access.
 - **Self-test exit and BIST re-entry.** The path back to the boot block (`test+0x46b3`) and the extended-CMOS state bytes `0x8a` to `0x8f` that decide whether the self-test resets the processor once. Settles with: reading `test+0x4300` to `0x4700` and `0x6e00` to `0x6fa0`.
 - **The meaning of audio host-control bit 8 (`0x100`)** and why only generation 5 gets the `0x4100` store. Settles with: the Lithium specification or the vwsnd register comments.
 - **Page `0x00fff000`.** What the idle loop's first dword is. Settles with: reading `1.1005@0x11197aa` and its callers.
-- **Panel LED or beeper line** (port `0xfb7` bit 4). The PIIX4 datasheet makes this pin GPO28, a non-multiplexed output (p. 38); what SGI drives it for is unknown. Settles with: the 320/540 service manual or a board trace.
 - **Main-module serial line settings** (baud, FIFO) and the `console` value `r`. Settles with: reading the serial driver (`1.1005@0x1127400` and callees).
 - **Local APIC LINT0/LINT1 on the other processors** and whether anything restores them before the loader. The boot processor is settled: the V86 case leaves them masked and nothing restores or unmasks them ([boot-path.md](../software/visws/boot-path.md#processor-state-at-the-loader-call)). Settles with: reading the stub's hook list (`1.1005@0x11313xx`).
 - **Processor state at the loader call, other releases.** Only 1.1005's main module was read for the GDT relocation, IDT, page tables and the entry state; the boot block's descriptor template is byte-identical in all five held images. Settles with: the same trace of the 1.0006 main module, if a model targets it.
-- **A20 at reset.** Partly settled by the PIIX4 datasheet (A20GATE and A20M#, pp. 21 and 26; port `0x92` resets to `0x00`, p. 87): with
-  bit 1 clear, A20M# follows the board's A20GATE input and the chip has no fixed reset state. The boot processor reaches above 1 MiB
-  with no write to port `0x92`, so on this board A20GATE is high or something else holds A20M# high (inferred). Open: what drives
-  A20GATE here (no keyboard controller is identified in the held sources), and whether A20M# has a pull-up. Settles with: the board
-  schematic, or a bus capture of A20M# and A20GATE.
 - **Exception from a loader before its own IDT.** The stubs enter the V86 monitor's dispatcher, which prints "Unexpected exception" with the frame and, for the vectors traced, halts; the path for vector `0x0d` from a non-V86 task was not traced to its end. Settles with: reading `1.1005@0x1105328` to `0x1105377` against the dispatcher's return values.
 - **Whether a stock 320 or 540 runs the V86 task.** It runs only when the PCI scan finds a device with an x86 expansion ROM or `DosBoot` begins with `y`, and (established, [boot-path.md](../software/visws/boot-path.md#legacy-bios-and-the-acpi-tables)) the built-in environment has no `DosBoot`, so only an option ROM would run it on a fresh flash. Routes tried: both PROM images read for the conditions and the defaults, the arcboot sources for what needs page 0, the Library for installation notes (nothing on `DosBoot`); no ROM image of an onboard function is held. Emulator choice: set `DosBoot=y` in the model's environment for a Linux loader (or give one function an option ROM); a stock model without either does not map page 0, and the loaders fault in the PROM's Read.
 - **ACPI use.** Whether a Windows 2000 loader uses the "ACPI-BIOS" node. The pointer, root table and one fixed table exist; no DSDT, FACS or MADT. The HALs do not: no ACPI string, table signature or node lookup is in the NT 4.0, Windows 2000 SP4 or Windows XP build 2223 `halborg.dll`, nor in the build 2223 `ARCLDR.EXE` and `sgibvid.dll`, while the same search hits in that disc's `halacpi.dll` ([xp-2223](../software/visws/hal-builds/xp-2223.md#not-found-v-152-v-60)); their only configuration-tree lookups are the two of HR-ARC-01, and setup offers no ACPI computer type for the SGI firmware ids. Still open: the Windows 2000 SGI loader, which is not held as a file. Settles with: that loader, or a boot with an ACPI HAL.
