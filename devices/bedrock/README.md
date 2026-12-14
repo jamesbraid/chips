@@ -896,7 +896,7 @@ by an address bit ([Synergy](../synergy/README.md#byte-order)).
 | reset values | [Reset expectations](#reset-expectations) |
 | bring-up sequence | [Access sequences](#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted) |
 | interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | Not applicable at chip level: the Bedrock has no descriptor-driven DMA engine; memory targets of DMA are in [Bedrock MD](../bedrock_md/README.md#dma) and the block transfer engines in [Bedrock II](../bedrock_ii/README.md#block-transfer-engines) |
+| DMA and descriptor formats | [Block transfer engines](../bedrock_ii/README.md#block-transfer-engines) (memory-to-memory copies set by source, destination, length and notification registers) and [DMA](../bedrock_md/README.md#dma) (memory targets of I/O DMA) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error registers: refused or timed-out writes and failed reads](#error-registers-refused-or-timed-out-writes-and-failed-reads) |
 | timing and ordering | [When a configuration write takes effect, and what changes an address after boot](#when-a-configuration-write-takes-effect-and-what-changes-an-address-after-boot) |

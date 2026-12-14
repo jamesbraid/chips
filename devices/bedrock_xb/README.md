@@ -4,7 +4,7 @@ The crossbar is the switch inside the Bedrock node controller that connects its 
 an 8-input, 6-output switch. The crossbar at crosstalk widget 0 is the XBridge's, not this one (see
 [bridge-family.md](../bridge/family.md)).
 
-**Mode: no-spec.** No specification and no shipped crossbar code is held here. The only source is the public
+**Mode: no-spec.** No specification is held here, and no held shipped code reaches a crossbar register (see Software expectations and workarounds). The only source is the public
 Linux 2.5.40 SN1 crossbar header (`include/asm-ia64/sn/sn1/hubxb.h` and `hubxb_next.h`, read directly). Its
 register names, offsets, field layouts and comments are software definitions, so every register fact is
 **inferred**. None is established. The register list, fields and grades are generated from
@@ -107,6 +107,11 @@ specification or a hardware capture. Register tests alone cannot settle them.
 
 ## Software expectations and workarounds
 
+- Bring-up: the Bedrock access census ([census](../bedrock/census/census.md)) covers the IP35 kernel and its boot objects, the L1 objects and the IP35
+  PROM image, and finds no access at any offset from `0x700000` to `0x7000a0` (the next offset after the network unit's `0x682008` is the
+  memory unit's `0x780000`), while it does find the network, local-block and memory units. So the held firmware and kernel write no crossbar register
+  at bring-up and leave the power-on state alone. Software expectation, with the limit that the census follows constant offsets only, so an access
+  through a computed address would not show.
 - A later Linux tree's initialisation writes zero to each error-clear register. That probe works under any-write-clear and
   under write-one-to-clear alike, so it does not settle the clear rule. Rating: software expectation, from the one
   public consumer that does this; the 2.5.40 tree has no such code.
@@ -126,10 +131,10 @@ registers above. Also searched as: the Bedrock XB, the "Bedrock crossbar" `hubxb
 |---|---|
 | register map | [Registers](registers.md#registers) and [The block](#the-block) |
 | reset values | [Reset values](#reset-values) |
-| bring-up sequence | Unknown: no held firmware or kernel writes a crossbar register at bring-up except a later Linux tree's probe that writes zero to each clear register ([Software expectations and workarounds](#software-expectations-and-workarounds)); would be settled by reading the IP35 PROM's and kernel's crossbar stores in full |
+| bring-up sequence | [Software expectations and workarounds](#software-expectations-and-workarounds): no held firmware or kernel touches a crossbar register at bring-up (census); a later Linux tree's probe writes zero to each clear register |
 | interrupts | [First error](#first-error) |
 | DMA and descriptor formats | Not applicable: the crossbar switches packets between units and holds no descriptors or DMA engine |
-| byte order | Not applicable: registers are 64-bit control and status words; the crossbar passes data without interpreting byte lanes in any documented way |
+| byte order | Unknown: whether the crossbar swaps or reorders any byte lanes (the registers are 64-bit control and status words and no source describes data handling); would be settled by a published crossbar specification or a hardware capture ([What no source here states](#what-no-source-here-states)) |
 | error behaviour | [Queue error records](#queue-error-records) and [First error](#first-error); the clear rule is unknown ([Clearing](#clearing)) |
 | timing and ordering | Unknown: arbitration, age, deadlock and tail periods have no stated units or effect ([What no source here states](#what-no-source-here-states)); would be settled by a published crossbar specification or a hardware capture |
 | revision differences | Unknown: no revision difference is known for the crossbar; would be settled by a Bedrock revision guide |
