@@ -23,7 +23,13 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   that the header names. The header does not say which reset that is.
 - The outgoing reply queue reads 12 entries in each header field and 24 in each data field at reset. The outgoing
   request queue defaults to four entries in each of its three fields.
-- The header gives no reset value for the other registers. Those reset values are unknown.
+- The header gives no reset value for the other registers. The IP35 PROM 6.210 carries a register table in the same layout as IRIX's
+  hwreg tables (24-byte register records and 16-byte field records); there each field has a "set upon reset" flag and a "system reset
+  initial value", and a register's reset is the OR of its flagged fields (IRIX source, `hwreg_reset_default`; table layout decoded
+  from the image). That is a vendor statement of reset values, so `registers.toml` grades them established in the retools sense (the
+  source states them), and as a prose rating they are software expectation: a firmware table, never a hardware read, and registers
+  or fields the table leaves unflagged (reserved fields, the self-test control and status words) have no stated reset, so those
+  are unknown. The table's values were checked against the image for every register that carries one.
 
 ## The outgoing request queue size register (hub offset `0x7c0050`)
 
@@ -248,9 +254,9 @@ figure and the header's 3125-clock figure appear in firmware; which is the hardw
   bits around a per-processor table check) and the Itanium port uses it the same way. The register is plain storage for
   that purpose; nothing counts into it. Rating: software expectation from PROM disassembly.
 - The current-cell register selects which regions may reach the node's Hub-special registers; with a region's bit clear
-  the local and remote register windows are denied. Its reset value is unknown, and a zero reset would make the L1 UART
-  unreachable through the remote window OpenBSD uses. Settled by a trace of the PROM's writes to `0x780000` or a read after
-  PROM hand-off.
+  the local and remote register windows are denied. The PROM's register table gives all ones (software expectation; no hardware read), so every region starts inside the cell and the L1 UART
+  stays reachable through the remote window OpenBSD uses; a zero reset would make it unreachable. A read after a hardware reset
+  would confirm it; a trace of the PROM's writes to `0x780000` would show whether the PROM changes it.
 - The queue-size register's write during bring-up with its default value is described above.
 
 ## Timing and ordering
