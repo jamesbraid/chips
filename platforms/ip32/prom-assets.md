@@ -12,7 +12,7 @@ Sources and grades:
   media image), both read as MIPS code and data from the shipped files. Every routine named below was read from its first
   instruction to its return; a table is **established** when the code that consumes it was read and the table's bounds
   were checked against the bytes. Layout of the images and the load map are on
-  [prom-software.md](prom-software.md); this page does not repeat them except where addresses depend on them.
+  [prom-software.md](prom-software.md); this page does not repeat them except where addresses depend on them. The PROM payload a caller hands the emulator for a 6.5.30 boot is the 4.18 image without its first 256 bytes: 431,616 bytes with SHA-256 `3a14d4fc731a09146341ebad3a0ab171c1b54a92c29cda7f38ba10358ce6f957`. Established by hashing `ip32prom.image` from byte 256 (the held image is 431,872 bytes). This is the same code as `11230c35…`, not a different release.
 - **Pixel check.** A reconstruction of the System Maintenance Menu from the decoded data matched a 1280 by 1024
   framebuffer capture of the stock 4.18 PROM running on a machine model in 0 of 1 310 720 pixels. That is model
   behaviour, not a hardware capture. It confirms bit order and orientation where the code cannot (marked below) and says
