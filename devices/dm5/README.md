@@ -5,6 +5,8 @@ two DVI outputs of a VPro Dual Channel Display (DCD) board into serial digital v
 video chip is in the VPro repository's DM5 page; this unit says what the DM5 is, where it sits, what a model must offer and what is not
 known. No hardware was used.
 
+Also known as: DM5, DMediaPro DM5, the VPro DCD video-out option, "DM5 attached" in `gfxinfo`; its control chip is called Denali in the VPro driver.
+
 ## What it is, and what it is not
 
 The DM5 is **not a host board**. It is a daughterboard inside a video breakout box (VBOB): the VPro host sees no widget, PIO window, DMA
@@ -72,3 +74,25 @@ No IRIX source was read.
 | DMA, interrupts | none | software expectation (no code path) |
 | Firmware or FPGA load | none from the host: the box carries its firmware, flashed by the box's own tools; the host sends configuration messages only | established (F); software expectation |
 | Presence | the kernel's probe of the control chip fills a board-record word (4 means "DM5 attached"; a dual channel number otherwise); the X module sends the format requests only when the option card is present | software expectation |
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md#registers): the control chip's command set over a two-wire bus, with [the interfaces](#2-interfaces) |
+| reset values | Unknown: no reset value of any DM5 register is known, see [grades](#grades); would be settled by the box's operating firmware or a capture of the option port after power-on |
+| bring-up sequence | [the chain](guest-software.md#1-the-chain) and [identity records and the probe](placement.md#3-identity-records-and-the-probe) |
+| interrupts | Not applicable: the DM5 has no host interrupt, see [interfaces](#2-interfaces) |
+| DMA and descriptor formats | Not applicable: pixels pass over the DVI cables and never through host memory, see [interfaces](#2-interfaces) |
+| byte order | Unknown: the byte order of multi-byte payload words in the command messages is not read; would be settled by the box's operating firmware or a capture of the option port |
+| error behaviour | Unknown: no shipped software reads a reply for the DM5, so whether the box reports lock or an error is not known; would be settled by the box's operating firmware |
+| timing and ordering | [interfaces](#2-interfaces) (ten requests at format load, one on window moves, one for blanking) and [the chain](guest-software.md#1-the-chain) |
+| revision differences | [identity and role](#1-identity-and-role): no assembly number or revision is known, and the box firmware differs from the HD GVO's |
+| software expectations | [what a guest needs](guest-software.md#2-what-a-guest-needs) and [how Discreet selects it](guest-software.md#3-how-discreet-selects-it) |
+| pixel formats and arithmetic | Not applicable: the DM5 is a control-only option; the formats it is asked for are in [identity and role](#1-identity-and-role) and the pixel path is in the VPro repository's DM5 page |
+| algorithms | Unknown: what each command byte does inside the box is not read; would be settled by the box's operating firmware, see [open questions](questions.md) |
+| errata and driver workarounds | [open questions](questions.md) (none recorded: the shipped software shows no workaround) |
+| board wiring | [cabling](placement.md#2-cabling-007-4515-001-pp-5-7-established) and [interfaces](#2-interfaces) |
+
+Checklist: complete
+

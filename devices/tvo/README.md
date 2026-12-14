@@ -6,6 +6,8 @@ sees it. The display-bus coupling, the serial command packets and the firmware r
 page on the TVO option; this unit is the part a person modelling the board needs first: what it is, where it sits, what drives it,
 and what is not known. No hardware was used.
 
+Also known as: TVO, TVO (HD-GVO), HD GVO, TVO/HDGVO (`setmon`), the DG5-2 option board of part 030-1511.
+
 ## Names
 
 "TVO" and "HD GVO" are not two boards. The published guide calls the DG5-2 daughterboard "TVO (HD-GVO)"; the VBOB flashing note calls the
@@ -86,3 +88,25 @@ Addresses are of the firmware image `arm1.u` (IRIX 6.5.30m); each word is a soft
 | command packets | slave 0xee: nine configuration transactions, data-format packet, phase packets, blank packet; reply read from 0xef | `dgConfigureHDGVO` 0x0c00caa4, `dgSendHDGVOFormatInfo` 0x0c00cea4, `DoDGRqstDataFormat`, the phase handlers at 0x0c011780 and 0x0c011a4c, `DoDGRqstVBOBCommand` 0x0c011d8c, `DoDGRqstGetVBOBReply` 0x0c011e0c |
 
 The installed X module reaches these only through display requests 17, 83, 88, 91 and 92; no kernel code touches them.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md#registers) and [the firmware's accesses by address](#3-the-firmwares-accesses-by-address) |
+| reset values | Unknown: no reset value of any TVO word is known, see [grades](#grades); would be settled by the firmware's own reset code read bit by bit or a capture of the display bus after power-on |
+| bring-up sequence | [the chain](guest-software.md#1-the-chain) and [install and selection](guest-software.md#2-install-and-selection-what-a-guest-needs) |
+| interrupts | [interfaces](#2-interfaces): none of its own; the video-output chips raise the pipe's interrupts |
+| DMA and descriptor formats | Not applicable: the board reads the display generator's frame buffer through the video-output chips and the host moves no data to it, see [interfaces](#2-interfaces) |
+| byte order | [the firmware's accesses](#3-the-firmwares-accesses-by-address): display-bus words are 32-bit, one word per address; the serial packets are byte-wide |
+| error behaviour | Unknown: no shipped software reads a reply for the TVO, so error reporting is not known; would be settled by the breakout box's operating firmware |
+| timing and ordering | [the firmware's accesses](#3-the-firmwares-accesses-by-address) and [the chain](guest-software.md#1-the-chain) |
+| revision differences | [what the TVO is](#1-what-the-tvo-is) (part 030-1511 rev C in one capture) and [identity records](placement.md#4-identity-records) |
+| software expectations | [guest software](guest-software.md#3-how-discreet-selects-it) |
+| pixel formats and arithmetic | Not applicable: the board outputs TMDS video from the base board's frame buffer and has no format arithmetic of its own; the format files it loads are in [guest software](guest-software.md#1-the-chain) |
+| algorithms | Unknown: what the breakout box does with each command byte and how the board configures its clock are not read; would be settled by the box firmware or a netlist of part 030-1511, see [open questions](questions.md) |
+| errata and driver workarounds | [open questions](questions.md) (none recorded: the shipped software shows no workaround) |
+| board wiring | [placement](placement.md#1-on-the-pipe) and [cabling](placement.md#3-cabling) |
+
+Checklist: complete
+
