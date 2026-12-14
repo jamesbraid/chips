@@ -67,6 +67,7 @@ cache facts describe the processor, not a board.
 - **Established** (pp. 53–54): a mapped address takes its cache algorithm from the TLB EntryLo field. kseg0
   takes it from the Config K0 field. xkphys takes it from VA[61:59]. Algorithm 2 bypasses both caches.
   Algorithm 3 is cacheable and noncoherent.
+- **Unknown**: what the O2 does with the 2-bit uncached attribute (EntryLo bits 63:62, above; the matching xkphys bits) on an uncached access (algorithm 2 or 7). No source held says whether CRIME or MACE decode it, ignore it, or refuse some values, and no software read here sets a nonzero value. Which values reach device registers and RAM on a real board would be settled by the CRIME specification's processor-interface chapter, or by mapped uncached accesses with each attribute value on a real O2 under a stated plan.
 - **Established** (p. 56): a cached access does not probe the uncached buffer.
 - **Established** (pp. 188, 287): a CACHE operation on an uncached address has undefined behaviour. Algorithm 2
   is the uncached algorithm.

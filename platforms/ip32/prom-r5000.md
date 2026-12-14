@@ -148,6 +148,8 @@ The phase ends in three steps, in this order (4.8 addresses in brackets):
    line without writing it back. This is the event that ends cache-as-RAM. 4.8 selects the same branch for every
    PRId except `0x09`.
 
+The window between steps 2 and 3 is short: the stack pointer's alias bit is set in the delay slot of the call that starts step 3, and no code in the window reads the low page through its cached address. So the only cached-address reads of the low page that could see tagged lines after the switch are those before the tag stores reach them; once step 3 has stored state 0 over a line, a cached read of that page misses and reads DRAM, which then holds the step 1 copy plus the stack writes made since the switch (inferred from the sequence; no trace reads the low page cached in that window). Whether a physical R5000 could return a stale line to a cached read inside the window is unknown; a trace of cached reads of `0x80000000` to `0x80000fff` across step 3 on the real part would settle it.
+
 Nothing after step 3 expects a writeback. The stack lives on in the uncached low page and holds exactly what step 1
 copied. There is no Index Writeback Invalidate or Hit Writeback anywhere before step 3 on this route. So a model needs: cached accesses to
 `0x80000000`..`0x80001007` to hit tagged lines and stay out of DRAM while the uncached test writes DRAM; and Index Store
