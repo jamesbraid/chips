@@ -107,7 +107,7 @@ Recognition is by slot code (software expectation). These routines test for slot
 ## The pipe
 
 **Widget identity** (established as shipped values: Linux `arch/mips/include/asm/xtalk/xwidget.h` `WIDGET_KONA_PART_NUM 0xc102`
-and `WIDGET_KONA_MFGR_NUM 0x2aa`; OpenBSD `sys/arch/sgi/xbow/xbowdevs` revision 1.6, KONA `0xc102`, vendor `0x02aa`). The pipe
+and `WIDGET_KONA_MFGR_NUM 0x2aa`; OpenBSD `sys/arch/sgi/xbow/xbowdevs` revision 1.6 at the retired SGI port's commit `2df91d80c1`, KONA `0xc102`, vendor `0x02aa`). The pipe
 presents XIO manufacturer `0x2aa` and part `0xc102`.
 - The PROM's graphics classifier at `0x1fc4291c` gives part `0xc102` board type `0x51` and the name `kona`; it gives MGRAS
   `0xc003` and Odyssey `0xc013` their own types and every other part `unknown_gfx` (software expectation).

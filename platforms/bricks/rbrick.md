@@ -278,7 +278,7 @@ revision, or a register capture from a matching system, would settle them.
 Read from L1 1.44.0 in the IRIX 6.5.30 `l1.bin` (container SHA-256
 `c355c542554a41b23b69dca4c201c566e8352e8f9fb870d2365c74cdd8ab0c0f`), ColdFire packages 0 and 2, the ones that
 serve brick letter `R` (packages 3 and 5 do not list it). The full reading with addresses is in the sysco
-repository, `software/firmware/l1/power-reset-ibrick-rbrick.md`. These are software expectations about the L1,
+repository, `software/firmware/l1/power-reset-ibrick-rbrick.md` (the reading these facts came from is pinned at sysco commit `981745e60420c8ce33a4c002fd45f0fd726d53a7`, where the page was `docs/l1/power-reset-ibrick-rbrick.md`). These are software expectations about the L1,
 established for the code paths named, not measurements of the brick.
 
 - The L1 accepts `power up`, `power up hold`, `power down`, `reset` and `reset hold` from any request source and
@@ -760,7 +760,7 @@ describes what software expects. None of it is a measurement of the chip.
   highest bit first; the list gives names, not widths or effects (established; header and shipped name order
   agree). No instruction sequence in the PROM or in any IP35 boot-set kernel object writes `0x8` with a constant:
   every call site of the PROM's two vector write routines was listed and the register recovered or read where it
-  is not a constant, and the kernel's call-site census has no `0x8` site. The only callers that can pass an
+  is not a constant (the constant-addressed writers fall into these classes: the fence registers, the port parameter and error-clear words, the diagnostic parameters, the routing tables, the scratch lock and the L1 UART words `0x240` to `0x268`; PROM addresses in this reading are listing addresses without the `0xc000000000000000` prefix), and the kernel's call-site census has no `0x8` site. The only callers that can pass an
   arbitrary register are the PROM's interactive vector command and the kernel debugger's vector write. So
   shipped software never sets the warm bit in normal operation (absence of constant-addressed writers:
   established; sites whose register comes from a caller's variable were not all traced). The node-originated path is

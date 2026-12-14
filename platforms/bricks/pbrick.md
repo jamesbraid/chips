@@ -123,7 +123,7 @@ These do not conflict if a universal card signals at 3.3 V in a 3.3 V slot, but 
 
 Inferred: the slots signal at 3.3 V and accept 3.3 V and universal cards, not 5 V-only cards. No
 source says how a universal card signals in these slots. The Origin 300 expansion module's later
-guide adds 5.0 V support. That is the module, and nothing here says the P-brick gained it.
+guide, `007-4499-002` (see [the expansion module page](origin300-pci-expansion-module.md)), adds 5.0 V support. That is the module, and nothing here says the P-brick gained it.
 
 Unknown: whether the slots wire 64-bit data to every position. The guides speak of addressing. The
 product text says "64-bit/66 MHz PCI" for the brick, which is a hint and not a pin map. The route to
