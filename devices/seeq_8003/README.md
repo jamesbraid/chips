@@ -85,14 +85,14 @@ Writes in bank 2:
   `g = (10 * ec_ipg_delay + 8) / 16` limited to 15 (and 0 when the tunable is 0 or negative). The tunable is in
   microseconds, in addition to the 802.3 gap; its master file gives default 0 and range 0 to 24, so by default IRIX writes 0
   and the largest value (24) gives g = 15, exactly the clamp. The high nibble is therefore a negated count of 1.6 microsecond
-  steps (16 bit times at 10 Mb/s). Established as what IRIX writes; the unit is **inferred** from the tunable's range and
+  steps (16 bit times at 10 Mb/s). Software expectation (what IRIX writes); the unit is **inferred** from the tunable's range and
   the clamp (software expectation).
 - 3: control. Bit 0 enables and clears the transmit collision counter, bit 1 the total counter, bit 2 the SQE
   flag, bit 3 the multicast hash filter, bit 4 receives short frames, bit 5 enables and clears the no-carrier
   flag. Linux and NetBSD agree on every bit. Writing 0 and then 1 to an enable bit clears the counter or flag.
   The IRIX driver loads `0x37` (bits 0, 1, 2, 4, 5: `if_ecedtinit` 0x2b38 to 0x2b3c, the same byte as Linux), adds bit 3
   (`0x08`) when the multicast hash is used (`ori` at `seeq_init` 0x500, stored at 0x504), and toggles bit 0 around each counter read and bit 5 in
-  `check_carrier` (0xca8), all by clearing then restoring the stored byte. Established as what IRIX writes.
+  `check_carrier` (0xca8), all by clearing then restoring the stored byte. Software expectation (what IRIX writes).
 - 4: configuration. NetBSD's header gives the positions: bit 0 ignore the last four address bits, 1 auto-pad to 60 bytes,
   2 no preamble, 3 do not receive own frames, 4 no CRC, 5 AutoDUPLEX (ignore carrier), 6 write the CRC to the FIFO, 7 fast
   receive discard (**inferred**: one public header that says it follows the 80C03 data sheet; this page's earlier
@@ -100,7 +100,7 @@ Writes in bank 2:
 
 ## How the IRIX ec driver uses it on the Indigo (receive path and re-initialisation)
 
-From the IRIX 6.5.7 `ec` interface driver, the `if_ecintr`, `ec_init`, `ec_reset`, `seeq_init`, `ec_watchdog`, `ec_hang_recovery` and `ec_transmit` routines, in their R4000 Indigo (HPC1) form; the HPC3 form differs only in descriptor field positions (see the [HPC3 sheet](../hpc3_enet/README.md)). Established, from the source. The shipped 5.3 and 6.5.22 driver objects agree on the points that were compared (the [Indigo Ethernet page](../../platforms/ip20/ethernet.md) records the addresses).
+From the IRIX 6.5.7 `ec` interface driver, the `if_ecintr`, `ec_init`, `ec_reset`, `seeq_init`, `ec_watchdog`, `ec_hang_recovery` and `ec_transmit` routines, in their R4000 Indigo (HPC1) form; the HPC3 form differs only in descriptor field positions (see the [HPC3 sheet](../hpc3_enet/README.md)). Software expectation, read from the driver's source. The shipped 5.3 and 6.5.22 driver objects agree on the points that were compared (the [Indigo Ethernet page](../../platforms/ip20/ethernet.md) records the addresses).
 
 **Receive: length and validity.** Descriptor word 0 holds the owner bit (bit 31, set while the HPC owns the buffer) and the remaining byte count in bits 12:0. The driver arms every buffer with a count of 1586 (`1514 + 8 + 64`: two lead bytes, the frame, one status byte, and spare room). An interrupt walks the ring while the owner bit is clear. For each descriptor: `length = 1586 - remaining - 3`. A length of zero or less is dropped (the "impossible length" case). The frame starts two bytes into the buffer and the status byte is the byte just past the frame, at frame offset `length`. A frame shorter than 14 bytes has its missing header bytes zeroed and is passed up as a too-small error. A good frame has bit `0x20` set in the status byte; otherwise the first of these bits found, in this order, classifies it: `0x08` short (not counted as an error), `0x04` dribble (framing), `0x02` CRC, `0x01` overflow. Only the status byte decides; no SEEQ register is read for a received frame. On HPC3 the same driver also silently drops a frame whose status shows a late receive discard (bit `0x40` with bits 5:0 clear) or a receive timeout (bit `0x40` with end-of-frame).
 
@@ -168,6 +168,58 @@ every attempt. Reading it clears the transmit interrupt (**established**, pp. 4-
 HPC3 restarts a frame from its 80-byte buffer on an early collision and treats a later one as a late collision
 (HPC3 spec p. 14).
 
+## Byte order
+
+The chip is 8 bits wide, so it has no word order of its own. Behind HPC3 each register is a 32-bit word with
+the data in the low byte (established, HPC3 spec p. 33); on the Indigo the chip byte is in bits 7:0 of each HPC1
+word, which IRIX and the PROM access as words and NetBSD as the low byte of the big-endian word (software
+expectation; see [the IP20 Ethernet page](../../platforms/ip20/ethernet.md)). Station address byte 0 bit 0 goes on the wire first
+(established, 8003 data sheet p. 4-5). In the multicast filter, byte 0 is the least
+significant and byte 7 the most significant (inferred, NetBSD header).
+
+## Timing and ordering
+
+- The receive and transmit FIFOs must be serviced every 800 ns on average (established, 8003 data sheet
+  pp. 4-3 and 4-4). Behind HPC3 the DMA engine meets this, not the host.
+- Old/new status ordering: a status register is write-protected and holds an older frame's status until it is
+  read (see Receive and Transmit above).
+- The bank-select ordering: the transmit command's bits 6:5 must be set before a write to registers 0 to 5, and
+  every driver writes the command first (software expectation).
+- After an HPC3 reset the part probe reads register 0 with the transmit command clear, so bank 0 is selected
+  (see Identification). The gap between reset and the first register access is the HPC3's reset sequence, on the
+  [HPC3 sheet](../hpc3_enet/README.md).
+
+## Algorithms
+
+The multicast filter is a hash over eight bytes, enabled by control bit 3 (inferred, NetBSD header and IRIX
+use). Which hash function selects the bit is not given by any held source: the Linux and BSD drivers never use the
+filter and the 80C03 data sheet is not held. Unknown; would be settled by the 80C03 data sheet or by reading the
+IRIX driver's multicast routine in `if_ec2.o`.
+
+## Revision differences
+
+The 8003 has no banks and no read of registers 0 to 5. The 80C03 adds the banks, the counters and flags, the
+hash filter, the gap and control registers and the configuration register (see 80C03 additions, inferred). The
+8003 data sheet MD400024/B was compared with revision C on its first page only, and the diffs between the two
+revisions are not recorded here. Unknown whether any board revision uses the plain 8003.
+
+## Errata and driver workarounds
+
+- The 8003 data sheet in the held data book carries no errata list.
+- OpenBSD writes `0xf0` to the transmit command before the station address and its next write overwrites it; no
+  documented bank or feature needs it (unknown, see Unknowns).
+- IRIX recovers from a stopped receive DMA, a missed interrupt and a stuck transmit by a full re-initialisation;
+  the triggers are under "How the IRIX ec driver uses it on the Indigo" (software expectation).
+
+## Board wiring
+
+- Behind HPC3 on the Indy: register *n* at `0x1fbd4000 + 4n`, the chip's INT goes only to the HPC3 and the HPC3
+  forwards its own interrupt (established, HPC3 spec p. 33 and p. 15; see Interrupt).
+- On the Indigo: HPC1 window `+0x100` to `+0x11c`. The chip's INT is not wired to the host; the unit reaches
+  the CPU through INT2 local 0 bit 3 (software expectation, from the IRIX driver; see
+  [the IP20 Ethernet page](../../platforms/ip20/ethernet.md#interrupt-established)).
+- Clock, encoder pins and the physical interface are out of scope here.
+
 ## Interrupt
 
 **Established:** INT is asserted while any enabled transmit or receive condition is pending, and it is cleared
@@ -202,6 +254,27 @@ these rows say what the drivers do and the register table above says what the ch
 Mode is `0x80` normally, `0xc0` with multicast and `0x40` promiscuous, in all drivers. `0x4f` selects bank 2 and
 sets all four transmit interrupt enables. The IRIX receive sequence departs from the HPC3 recommendation (receive
 bits 5 to 1, transmit bits 3 to 0; HPC3 spec p. 15), by enabling the overflow interrupt too.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers by direction](#registers-by-direction) and [Register window](#register-window) |
+| reset values | [Reset](#reset) |
+| bring-up sequence | [How the drivers program it](#how-the-drivers-program-it) |
+| interrupts | [Interrupt](#interrupt) |
+| DMA and descriptor formats | Not applicable: the chip has no DMA; descriptors are the HPC3's, in [the HPC3 sheet](../hpc3_enet/README.md#descriptors-established-with-one-inferred-bit) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Receive](#receive) and [Transmit](#transmit) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [How the drivers program it](#how-the-drivers-program-it) |
+| pixel formats and arithmetic | Not applicable: a network controller carries no pixel data |
+| algorithms | Unknown: the multicast hash function is in no held source; would be settled by the 80C03 data sheet or the IRIX multicast routine in `if_ec2.o` |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Out of scope
 
