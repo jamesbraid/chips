@@ -97,4 +97,5 @@ SGI, *Online Diagnostics*, 108-0286-007 revision 007, Table 1-1 (printed pp. 1-2
 - US 6,751,698 B1 (Bedrock).
 - Public Linux Origin 350 port `9f613a321ea0` (`pic.h`, `pci-sgipic.c`); OpenBSD SGI `2df91d80c104` (`ip27_machdep.c`, `ip27.h`, `xbridge.c`, `iof.c`).
 - Published Origin 350, Onyx 350 and Tezro `hinv` and PROM-console listings on public forums and a public hardware-inventory article; the OpenBSD/sgi bring-up articles, part 5, with its Origin 350 `dmesg`.
+- The two forum posts that carry the `2U_INT_53` revision rows: the 2010-10-22 `hinv -mv` listing at <https://nekonomicon.irixnet.org/forum/14/16724207/1.html> (rev A) and the 2009-12-12 `hinv -vm` listing at <https://nekonomicon.irixnet.org/forum/14/16722385/1.html> (rev B). Neither carries an L1 reply or EEPROM bytes.
 - IP35 PROM 6.210 and 6.211 as listed in [prom-images.md](../../references/prom-images.md).
