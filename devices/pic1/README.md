@@ -1,5 +1,7 @@
 # PIC1: the R3000 Indigo's processor interface controller
 
+Also known as: the R3000 Indigo PIC, IP12 processor interface controller, HP-1 board U76, Personal IRIS 4D/30 and 4D/35 PIC.
+
 PIC1 is the one chip that sits between the R3000, the main-memory banks and the GIO32 bus on the first-generation Indigo CPU board and on the Personal IRIS 4D/30 and 4D/35
 board that shares its design (the IP12 family). It takes the place of the MC of the R4000 Indigo: it decodes memory, sizes banks, generates the DRAM addresses, checks and reports
 parity, arbitrates the GIO bus, runs the graphics DMA and raises the bus-error interrupt. This is not the Altix PCI bridge (`devices/pic`). The register list, with grades and what a
@@ -262,3 +264,24 @@ with a separate reader, and disassembled `kernel.o`, the LG1 and GR2 DMA objects
 - **Watchdog: GRADE.** "No software sets it" holds for shipped code, but NetBSD enables it at attach and restarts it by clearing and setting the bit; added.
 - **Edits to the mc, int2 and ip20 pages were not pointers only.** They upgrade the IP12 interrupt numbering from inferred to established, replace the "PROM touches no `memcfg` offset" paragraph (that statement was wrong: the 070-8088 PROM writes `0x1fa10000` and `0x1fa10004` at `0xbfc00730`), and correct the
   "data buffer controller" reading. Each changed claim was re-checked here and stands; only the `.data` offset in the int2 page was wrong and is fixed.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](README.md#register-map) and [registers.md](registers.md#registers). |
+| reset values | Unknown: every reset value; no register is read before it is written on the PROM power-on path ([reset-values.md](reset-values.md#still-unknown-and-what-would-settle-it)); would be settled by the PIC1 chip documentation or a dump of the registers after reset on a real board. |
+| bring-up sequence | [Bring-up as the PROM does it](README.md#bring-up-as-the-prom-does-it-binary) and [the power-on path](reset-values.md#the-proms-power-on-path). |
+| interrupts | [Parity and errors](README.md#parity-and-errors) (the bus-error interrupt) and [what an access to nothing returns](README.md#what-an-access-to-nothing-returns). |
+| DMA and descriptor formats | [Graphics DMA](README.md#graphics-dma) (the DMA the chip runs for the graphics board) and [memory banks and sizing](README.md#memory-banks-and-sizing). |
+| byte order | [Register map](README.md#register-map) (the endianness bit in the board control register) and [the first writes](reset-values.md#what-the-first-writes-imply) (the PROM sets it before other accesses). |
+| error behaviour | [Parity and errors](README.md#parity-and-errors) and [what an access to nothing returns](README.md#what-an-access-to-nothing-returns). |
+| timing and ordering | [GIO arbitration and timing](README.md#gio-arbitration-and-timing). |
+| revision differences | [Register map](README.md#register-map) (the chip revision field in the system id register) and [open items](README.md#open). |
+| software expectations | [Bring-up as the PROM does it](README.md#bring-up-as-the-prom-does-it-binary), [what a register contract test can check](README.md#what-a-register-contract-test-can-check) and [register by register](reset-values.md#register-by-register-2026-12-09). |
+| pixel formats and arithmetic | Not applicable: PIC1 is the memory and GIO controller of the R3000 Indigo; it moves graphics DMA words and does no pixel arithmetic ([graphics DMA](README.md#graphics-dma) is a transfer engine only). |
+| algorithms | [Memory banks and sizing](README.md#memory-banks-and-sizing) (the bank-sizing probe) and [GIO arbitration and timing](README.md#gio-arbitration-and-timing). |
+| errata and driver workarounds | [What an access to nothing returns](README.md#what-an-access-to-nothing-returns) (the observed quirks the software works around) and [open items](README.md#open). |
+| board wiring | [What the board wires to it](README.md#what-the-board-wires-to-it-schematic-sheet-8-public) (schematic sheet 8). |
+
+Checklist: complete
