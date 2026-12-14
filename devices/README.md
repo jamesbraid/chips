@@ -6,9 +6,9 @@
 |---|---|---|
 | [ad1843/](ad1843/README.md) | ad1843 | The AD1843 serial-port codec used by the O2 MACE audio interface. |
 | [aic7880/](aic7880/README.md) | Adaptec AIC-7880 on the O2: host DMA, COMMAND-phase transfer and SCB storage | The O2's onboard SCSI controller is an Adaptec AIC-7880, a member of the AIC-7xxx and AIC-78xx family (the IRIX... |
-| [ak4355/](ak4355/README.md) | AKM AK4355 six-channel DAC (DMediaPro DM8, inferred) | Mode: no-spec. |
-| [ak4381/](ak4381/README.md) | AKM AK4381 stereo DAC (DMediaPro DM8, inferred) | Mode: no-spec. |
-| [ak5380/](ak5380/README.md) | AKM AK5380 stereo ADC (DMediaPro DM8, unverified) | Mode: no-spec. |
+| [ak4355/](ak4355/README.md) | AKM AK4355 six-channel DAC (DMediaPro DM8, inferred) | Also known as: the DM8's six-channel converter (centre, subwoofer and surround outputs), serial-control chip 2 of... |
+| [ak4381/](ak4381/README.md) | AKM AK4381 stereo DAC (DMediaPro DM8, inferred) | Also known as: the DM8's front-pair converter, serial-control chip 1 of the Revolution 7.1 design, AK4381VT (16-pin... |
+| [ak5380/](ak5380/README.md) | AKM AK5380 stereo ADC (DMediaPro DM8, unverified) | Also known as: the DM8's line and microphone input converter, AK5380VT (16-pin TSSOP). |
 | [at29c040a/](at29c040a/README.md) | AT29C040A: byte-load program cycle, polling and block locks | Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256... |
 | [baseio/](baseio/README.md) | BaseIO and BaseIO-G: the XIO I/O board of the Origin 2000 and Onyx2 | Status: research draft, not independently reviewed. |
 | [bcm5701/](bcm5701/README.md) | Broadcom BCM5701 gigabit Ethernet controller on the IO9 | Also searched as: bcm570x, BCM5700 family, Tigon3 (the "tg" or "bge" driver in IRIX), if_tg. |
@@ -22,16 +22,16 @@
 | [bedrock_windows/](bedrock_windows/README.md) | Bedrock register arrays (window views) | Not a chip: this unit lists runs of consecutive Bedrock registers as one array each, so that the end of a run is data. |
 | [bedrock_xb/](bedrock_xb/README.md) | Bedrock internal crossbar (XB) | The crossbar is the switch inside the Bedrock node controller that connects its units to one another. |
 | [bridge/](bridge/README.md) | Bridge and XBridge | Mode: spec-backed (the census is compared with the address maps of the Bridge and XBridge specifications, which... |
-| [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | The Cad Duo is an SGI option board, part 030-1155-002. |
-| [cobalt/](cobalt/README.md) | Cobalt: the Visual Workstation system ASIC (CPU block, interrupt controller, timer) | Mode: no-spec. |
+| [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, the `PCI_ENET` board in `hinv -vm` listings, the IOC3... |
+| [cobalt/](cobalt/README.md) | Cobalt: the Visual Workstation system ASIC (CPU block, interrupt controller, timer) | Also known as: the Cobalt ASIC, the Cobalt APIC (its interrupt controller), the Visual Workstation 320 and 540... |
 | [cobalt-graphics/](cobalt-graphics/README.md) | Cobalt graphics: the Visual Workstation 320 and 540 graphics subsystem | Overview of the 320 and 540 Visual Workstation graphics (the Cobalt rendering engine and the Arsenic display back... |
-| [cobalt_mc/](cobalt_mc/README.md) | Cobalt memory controller | Mode: no-spec. |
+| [cobalt_mc/](cobalt_mc/README.md) | Cobalt memory controller | Also known as: the Visual Workstation 320 and 540 memory controller, the Cobalt memory block (physical... |
 | [crime/](crime/README.md) | CRIME | The CRIME register map (registers, fields, resets) is kept in the crime repository, `devices/crime` there. |
 | [crosstalk/](crosstalk/README.md) | Crosstalk (XIO): the link, its widgets and its host ends | Also known as: XIO, XTalk, xtalk, the Crosstalk bus, the I/O link, the widget bus, LLP (the link layer), Little... |
 | [crosstown-ktown/](crosstown-ktown/README.md) | Crosstown, KTOWN, Ktown2 and Xtown2: the XIO-over-cable conversion boards | What these four names are, which is a protocol, which a board, which a cable, how an XIO link changes when it leaves... |
 | [divo/](divo/README.md) | Scoping datasheet: DIVO and DIVO-DVC digital video options (Onyx2 and Origin XIO boards; IRIX driver `divo`, VL module `DIVO.so`) | Status: scoping draft, not independently reviewed. |
 | [dm2/](dm2/README.md) | Scoping datasheet: SGI DMediaPro DM2 (XT-DIGVID) XIO video board, with DIVO as the fallback | Status: scoping draft, not independently reviewed. |
-| [dm3/](dm3/README.md) | DMediaPro DM3 (XT-DIGVID on IP35 hosts): overview, identity and how it differs from the DM2 | Status: first full pass, not independently reviewed. |
+| [dm3/](dm3/README.md) | DMediaPro DM3 (XT-DIGVID on IP35 hosts): overview, identity and how it differs from the DM2 | Also known as: DM3, DMediaPro DM3, XT-DIGVID (on IP35 hosts), "DM3 board"; its parts are the XG crosstalk ASIC, the... |
 | [dm5/](dm5/README.md) | DMediaPro DM5 (graphics to video out for VPro): overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
 | [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board. |
 | [dp83843/](dp83843/README.md) | DP83840A and DP83843 Ethernet transceivers | The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches its 10/100 Mb/s transceiver only... |
@@ -43,13 +43,13 @@
 | [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part"... |
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
 | [ecplp/](ecplp/README.md) | ECP parallel port (IRIX `ecplp` driver) | The IEEE 1284 parallel port on the SGI machines that have one: behind the IOC3's super-I/O window on the Octane... |
-| [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Mode: no-spec. |
-| [flat-panel-1600sw/](flat-panel-1600sw/README.md) | SGI 1600SW flat-panel adapter board (O2) | The 1600SW adapter is the O2's optional flat-panel board, reached through the flat-panel I2C bus of the GBE graphics... |
+| [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Also known as: Sound Blaster Audigy (the Creative card), Audigy, the "Iris Audio Processor: version EMU" in hinv... |
+| [flat-panel-1600sw/](flat-panel-1600sw/README.md) | SGI 1600SW flat-panel adapter board (O2) | Also known as: 1600SW, SGI 1600SW flat panel adapter, "1600SW Flat Panel adapter board" (the `hinv` text), 7of9 /... |
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
 | [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [hal2/](hal2/README.md) | HAL2: the Indy and Indigo2 audio chip | HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on... |
 | [heart/](heart/README.md) | HEART | Also known as: the heart chip, the Octane memory controller, the PIU, the IP30 system controller (Octane, Octane2... |
-| [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is... |
+| [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Also known as: Hollywood, HDSP (Indigo), the Indigo DSP audio system, the audio processor of the IP12 and IP20... |
 | [hpc1/](hpc1/README.md) | HPC1: the Indigo's peripheral controller | The first-generation peripheral controller (HPC1, and the HPC1.5 revision) of the SGI Indigo, on both the R3000... |
 | [hpc3/](hpc3/README.md) | HPC3: the Indy and Indigo2 peripheral controller | Also searched as: HPC3, HPC 3, High performance Peripheral Controller, the third-generation HPC, I/O controller of... |
 | [hpc3_enet/](hpc3_enet/README.md) | HPC3 Ethernet DMA channels | Also searched as: HPC3 Ethernet, Indy Ethernet, IP22 Ethernet, `sgiseeq`, `if_ec2`, `if_sq`, `enetr` and `enetx`... |
@@ -59,7 +59,7 @@
 | [hub_pi/](hub_pi/README.md) | Hub processor interface | The processor interface (PI) is the Hub block that faces the node's two processors. |
 | [hub_windows/](hub_windows/README.md) | Hub register arrays (window views) | Not a chip: this unit lists runs of consecutive Hub registers as one array each, so that the end of a run is data. |
 | [i8255x/](i8255x/README.md) | Intel 8255x Ethernet controllers (82557, 82558, 82559, 82551; "eepro100", "e100", PRO/100) | The 8255x family is Intel's PCI 10/100 Ethernet controller line. |
-| [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Mode: no-spec (the driver-derived facts below come from the binary; the vendor datasheet in the section after them... |
+| [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the... |
 | [ics1890/](ics1890/README.md) | ICS1890 Ethernet PHY (Octane base I/O) | The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the Ethernet transceiver on the Octane and... |
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
 | [ioc3/](ioc3/README.md) | IOC3 | Also asked for as: IOC3, base I/O controller, BaseIO IOC3, Super I/O (the serial and parallel part it fronts)... |
@@ -72,7 +72,7 @@
 | [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Mode: no-spec. |
 | [l3/](l3/README.md) | L3 system controller (a console host, not a controller) | Mode: no-spec. |
 | [lh28f800su/](lh28f800su/README.md) | LH28F800SU: x16 flash command set, status and pins | Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", and the... |
-| [lithium/](lithium/README.md) | Lithium: the Visual Workstation I/O ASIC (two PCI bridges and the audio engine) | Mode: no-spec. |
+| [lithium/](lithium/README.md) | Lithium: the Visual Workstation I/O ASIC (two PCI bridges and the audio engine) | Also known as: the Visual Workstation I/O ASIC; the HAL's "Borg" bridge (the `TypeBorg` accessors in `halborg.dll`)... |
 | [lsisas1064/](lsisas1064/README.md) | LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih | Also searched as: SAS1064, LSI SAS1064, Fusion-MPT SAS, MPI, `mptbase`, `mptscsih`, `mptsas`. |
 | [lucent_ohci/](lucent_ohci/README.md) | AT&T/Lucent 11C1:5802 two-port OHCI USB host controller | The part is a two-port USB host controller with an OpenHCI register interface, PCI vendor `0x11c1`, device `0x5802`. |
 | [mace/](mace/README.md) | MACE | Mode: spec-backed (see references/documents/specs.md: MACE I/O ASIC Specification, chip revision 2.0, 31 May 1996... |

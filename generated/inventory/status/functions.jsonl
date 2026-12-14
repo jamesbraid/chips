@@ -98,7 +98,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":206,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":236,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":251,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":252,"section":"Common questions, answered","state":"To do"}
+{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":252,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":256,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":257,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":258,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -749,7 +749,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":1457,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":1458,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1496,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/ioc3/README.md#algorithms","grade":"named-only","row":1581,"section":"Algorithms","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":1581,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1582,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":1583,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":1584,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
@@ -1391,10 +1391,10 @@
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":2364,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":2365,"section":"Graded register table","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":2366,"section":"Graded register table","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":2367,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
-{"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":2368,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":2369,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":2370,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":2367,"section":"Board-identity record","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":2368,"section":"Board-identity record","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":2369,"section":"Board-identity record","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":2370,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":2371,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":2372,"section":"IP30 build","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":2373,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -1745,6 +1745,7 @@
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":3623,"section":"Windows and byte lanes","state":"To do"}
 {"doc":"devices/ice1724/README.md#identification","grade":"named-only","row":3624,"section":"Identification","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":3625,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":3627,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":3643,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":3644,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":3645,"section":"Windows and byte lanes","state":"To do"}
@@ -1758,7 +1759,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3668,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3669,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3670,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
-{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3671,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ak4355/README.md#software-expectations","grade":"named-only","row":3671,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":3672,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":3673,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":3674,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -5443,7 +5444,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18641,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":18671,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18686,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":18687,"section":"Common questions, answered","state":"To do"}
+{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":18687,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":18691,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18692,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":18693,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -6372,6 +6373,7 @@
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":21148,"section":"Windows and byte lanes","state":"To do"}
 {"doc":"devices/ice1724/README.md#identification","grade":"named-only","row":21149,"section":"Identification","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21150,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":21152,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":21168,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":21169,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":21170,"section":"Windows and byte lanes","state":"To do"}
@@ -6385,7 +6387,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21193,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21194,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21195,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
-{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21196,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ak4355/README.md#software-expectations","grade":"named-only","row":21196,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":21197,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21198,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21199,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -7952,7 +7954,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":32605,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":32613,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32615,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":32616,"section":"Common questions, answered","state":"To do"}
+{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":32616,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":32620,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32621,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":32622,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -8073,7 +8075,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":33052,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":33053,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33091,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"devices/ioc3/README.md#algorithms","grade":"named-only","row":33176,"section":"Algorithms","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":33176,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":33177,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":33178,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":33179,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
@@ -8738,10 +8740,10 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":33933,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":33934,"section":"Graded register table","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":33935,"section":"Graded register table","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":33936,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
-{"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33937,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":33938,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":33939,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":33936,"section":"Board-identity record","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":33937,"section":"Board-identity record","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":33938,"section":"Board-identity record","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":33939,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33940,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33941,"section":"IP30 build","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33942,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -9040,6 +9042,7 @@
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":35324,"section":"Windows and byte lanes","state":"To do"}
 {"doc":"devices/ice1724/README.md#identification","grade":"named-only","row":35325,"section":"Identification","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":35326,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":35328,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":35344,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":35345,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":35346,"section":"Windows and byte lanes","state":"To do"}
@@ -9053,7 +9056,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35369,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35370,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35371,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
-{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35372,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ak4355/README.md#software-expectations","grade":"named-only","row":35372,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":35373,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":35374,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":35375,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -12057,10 +12060,10 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":49297,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":49298,"section":"Graded register table","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":49299,"section":"Graded register table","state":"To do"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":49300,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":49300,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":49301,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":49302,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":49303,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":49303,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":49304,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":49305,"section":"IP30 build","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":49306,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -12488,7 +12491,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":50276,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":50284,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50286,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":50287,"section":"Common questions, answered","state":"To do"}
+{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":50287,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":50291,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50292,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":50293,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -12875,6 +12878,7 @@
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":51860,"section":"Windows and byte lanes","state":"To do"}
 {"doc":"devices/ice1724/README.md#identification","grade":"named-only","row":51861,"section":"Identification","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51862,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":51864,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":51880,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":51881,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":51882,"section":"Windows and byte lanes","state":"To do"}
@@ -12888,7 +12892,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51905,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51906,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51907,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
-{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51908,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ak4355/README.md#software-expectations","grade":"named-only","row":51908,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":51909,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51910,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51911,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -15780,7 +15784,7 @@
 {"doc":"","grade":"named-only","row":66192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66193,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":66200,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":66201,"section":"Common questions, answered","state":"To do"}
+{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":66201,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":66205,"section":"","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":66206,"section":"Timer block","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -18627,7 +18631,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":82517,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":82518,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":82519,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
-{"doc":"devices/dual-serial-pci-card/README.md#dual-serial-pci-card-030-1657","grade":"named-only","row":82520,"section":"Dual-serial PCI card (030-1657)","state":"To do"}
+{"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":82520,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":82521,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":82522,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":82523,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
@@ -19104,7 +19108,7 @@
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83586,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83588,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83591,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":83592,"section":"Common questions, answered","state":"To do"}
+{"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":83592,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83596,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":83598,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -20146,6 +20150,7 @@
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":86171,"section":"Windows and byte lanes","state":"To do"}
 {"doc":"devices/ice1724/README.md#identification","grade":"named-only","row":86172,"section":"Identification","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86173,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
+{"doc":"devices/ice1724/README.md#error-behaviour","grade":"named-only","row":86175,"section":"Error behaviour","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":86191,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":86192,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#windows-and-byte-lanes","grade":"named-only","row":86193,"section":"Windows and byte lanes","state":"To do"}
@@ -20159,7 +20164,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86216,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86217,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86218,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
-{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86219,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ak4355/README.md#software-expectations","grade":"named-only","row":86219,"section":"Software expectations","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":86220,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86221,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86222,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
