@@ -35,8 +35,8 @@ code does with that table. It is not a hardware fact and not a claim about what 
 
 [Replay script](replay/metarouter_replay.py), Unicorn 2.1, MIPS64 big-endian. Stubs: console output recorded;
 the environment lookup (0x1fc697ec) returns "unset"; the local node-number read (0x1fc6b5d0) returns 0; the vector
-write (0x1fc5ce88) is recorded and the vector read (0x1fc5cf3c) returns 0; the two timeout setters (0x1fc52800,
-0x1fc527dc) do nothing; the master's own hub-register stores (0x1fc5d044, 0x1fc5d074) and loads of the
+write (0x1fc5ce88) is recorded and the vector read (0x1fc5cf3c) returns 0; the router lock acquire and release
+(0x1fc52800, 0x1fc527dc) do nothing; the master's own hub-register stores (0x1fc5d044, 0x1fc5d074) and loads of the
 master's hub table (0x1fc5d03c, 0x1fc5d06c) are skipped; the route cache base (0x1fc530a8 to 0x1fc530b0) is
 moved from window 0x96 to 0xa8. Table layout: entry stride 0x400 from the table header, object at +0x20, type
 byte at +0x20, number halfword at +0x22, flag halfword at +0x26, router port records from +0x40 (16 bytes: neighbour
@@ -73,6 +73,51 @@ writes (44 routers, 127 hubs) and returned 0.
 
 **Consequence (E for the code, I for "cannot work").** Hub meta words 1 to 15 are never written, so a hub NASID of
 128 or more has no route by table.
+
+### What a table entry holds and how it is used (software expectation)
+
+- The route calculation keeps one packed word per destination, with link L's 4-bit value in bits 4(L-1)+3:4(L-1). The distribution
+  writes, for each link and entry, only that link's nibble moved down to bits 3:0 (helper `0x1fc27444`: shift right by 4 x index, mask
+  0xf, re-read). Each written word is therefore one value 0 to 15 in its low bits, not eight three-bit fields. The master's own
+  hub tables get the same 128 entries and one word by direct local stores, from the first discovery entry. The tables are written for
+  all eight links whether or not a link is up.
+- Router and hub values are turns, not exit ports: a router's value on link p for destination D is (exit port - entry port) mod 8 at the
+  next router of the path, so only 0 to 7 occur and 0xf marks a field no path set. The distribution never writes a value above 7
+  (the fill keeps (exit - entry) mod 8; `0xf` is the unset marker). This answers "whether table values above 7 occur" on the SN1
+  router page for the PROM's own writes.
+- Look-ahead (inferred, since the router silicon's decode is not stated by any held source): the hub's lookup supplies the turn
+  the first router applies, and each router's lookup, on the link the packet entered by, supplies the turn the next router applies,
+  so a router applies the turn the packet carries: exit port = ((entry port - 1 + turn) mod 8) + 1, turn 0 leaving by the entry
+  port. That the router decodes the fields this way is inferred from stock firmware programming them so; a register specification
+  or a readback of a real router would settle it. The rule was inferred before the fill was read; the fill (`0x1fc20e8c`) puts the
+  value on the link the packet entered by (re-read at `0x1fc2115c` to `0x1fc211e0`, store `0x1fc212c4`), so taking the next turn from the exit link's table instead would read `0xf`.
+- Worked values for two routers A and B joined on ports 1 and 6 with hubs on ports 2 and 3 of each (inferred from the rules above):
+  from the hub on A port 2 to the hub on A port 3 the hub entry is 1 and no router entry is written; to the hub on B port 3 through
+  the port-6 cable the hub entry is (6 - 2) = 4, A's link-2 entry is (3 - 6) mod 8 = 5 and B's link-6 entry is left `0xf`; through the
+  port-1 cable the values would be 7 and 2. Which cable the route calculation picks was not determined; the next-hop table
+  (`0x1fc22e70`, `0x1fc21368`) was not read through.
+- Table shape. The architecture manual (`108-0240-002` p. 2-22) describes a 9-bit destination with a 16-entry local table indexed by
+  bits 3:0, a 32-entry remote table indexed by bits 8:4, and a router ID compared with bits 8:4. The PROM and the public Linux SN1
+  router header agree on a different shape: 128 local entries and 16 global entries per link, a 7-bit local ID and a 4-bit meta ID
+  in the protection register. Established: the PROM writes the header's shape. Inferred: the router fitted to IP35 systems decodes
+  destinations that way, since stock firmware programs it so. This shows what the PROM programs, not what the silicon decodes, and
+  does not refute the manual's figure. A register specification for the fitted router, or a readback of entries 16 to 127 on a real
+  router, would settle it.
+
+### How the vector route is found (software expectation, code re-read)
+
+A vector route is a string of 4-bit router exit ports, first router in bits 3:0. The lookup (`0x1fc5306c`) keeps one route per
+destination entry in a cache in node memory at offset `0x3000000`, filled with all ones on first use, and computes a missing one at
+`0x1fc20ad0`. Starting from the source hub's router, the search (`0x1fc20950`) is depth-first with an increasing depth limit of up
+to 14 routers; at each router it tries the port records from the highest to the lowest, so ports 8 down to 1 (record pointer steps
+down by 16 bytes with a port counter from 8, `0x1fc20990` to `0x1fc209cc`), then reverses the nibbles (`0x1fc20920`). A router
+destination gets the exit ports that lead to it, or route 0 when it is the source hub's own router. The PROM accepts a reply by
+the echoed request id, write id, address and type and does not test the return route.
+
+Inferred from that order: the shortest path wins and, among equal paths, the higher port, so traffic between two routers joined on ports
+1 and 6 uses port 6 while it is up. From a hub on router A with hubs on ports 2 and 3 of each router: the other hub on A (port 3) is
+route `0x3`, router A is `0`, router B `0x6`, the hubs on B at ports 2 and 3 are `0x26` and `0x36`; from a hub on B the hub on A at
+port 2 is `0x26`; `0x21` and `0x31` while the port-6 cable is down.
 
 ## Accepted and rejected wiring (SE, replay)
 
@@ -233,6 +278,12 @@ the drawings' totals.
 | Vector route depth | 14 routers (loop bound 15 at 0x1fc20b7c; search 0x1fc20950); master to all 171 other entries of the 512-processor graph, longest 7 = breadth-first minimum | E for the bound, SE for the longest route | 0x1fc20b7c; replay of 0x1fc20ad0 |
 | Larger than 512 | no cable table; every limit above stops at 128 hubs | I | |
 
+**Stubbed helpers.** The two helpers the replay stubs at `0x1fc52800` and `0x1fc527dc` are the router lock: `0x1fc52800` polls a vector read of router
+register `0x518` (the set-if-zero alias of scratch 3) until bit 0 reads 0, retrying with a delay until a deadline and returning -9 on
+timeout, and `0x1fc527dc` writes 0 to register `0x118` to release it (re-read). The programming routine takes the lock before it
+reads scratch 0 and releases it after the scratch 0 write, then reads register `0x10`. Stubbing them as no-ops is correct for a replay
+with no lock holders; they are not timeout setters.
+
 ## Node-number distribution and the barrier
 
 0x1fc5cc60 sends, for every other hub entry, a vector read and write over the route from the master (found by
@@ -251,6 +302,51 @@ Asked about Origin 3000 routers (SN1 router, Bedrock hubs), PROM 6.210. Grades a
 - **Does a zero-CPU node need anything beyond the local-block answers?** From the code read: it must be reachable by vector request and answer reads and writes of local-block scratch 0 and 1 (`+0x608000`, `+0x608008`), take the master's writes of its node number into scratch 1 bits 11:0 (`0x1fc5cdfc` to `0x1fc5ce58`), and accept the network interface reset-enable store in the fence step (the fence step does not skip a headless hub). The master also ORs bit 38 into its scratch 1 (the headless pass, `0x1fc61030` to `0x1fc61088`: vector read, OR `1 << 38`, vector write), since the node has no PROM of its own to do it. No other register of a headless hub is touched by these steps. Established for the listed accesses; "nothing else" holds only for the steps read, so other boot stages (memory sizing, I/O probe) may still read it.
 - **Does the router need a 16-entry global table and a meta ID?** The PROM writes 16 global-table words per router port (port block `+0x100`, one per meta part) and 128 local-table words per entering link (`+0x200`), see [the distribution section](#router-table-distribution-e). With every hub's meta part 0, only global word 0 can matter; whether a router that never reads words 1 to 15 would still need them present is not shown (the PROM writes them all). The router's meta ID (register `0x10` bits 11:8) is 0 in every accepted table.
 - **What does the barrier wait on after node numbers are distributed across a second router hop?** Nothing about the routers. The master's barrier polls each non-headless, in-reset-space hub's scratch 1 bit 13 by vector read over a source route (the route search finds routes up to 14 routers deep), set pass then clear pass; every other lead writes bit 13 into its own scratch 1 when it reaches the same line ([barrier sites](prom-global-barrier-sites.md)). The hub behind the second router is reached by the same vector route that distributed its number, so it needs the route and its own scratch 1, not the hub-to-hub table entries. The barrier has no timeout. Router local tables and the global table matter only for ordinary (non-vector) traffic after boot; destination numbers above 127 never occur because hub numbers stop at 127. Established for the barrier and the route search; "never occur" follows from the 128-entry limit above.
+
+## What the topology checks print, and what the master does after a failure (software expectation, 6.210 image)
+
+The link checks run from the number calculation, before any table is written. The message texts in the image are:
+"Configuration Error: please check NUMAlink cabling." (`0x1fc7228c`), the per-module form "Configuration Error at module %M,
+port(s) 0x%x:" followed by one of "corresponding ports must connect to the same module", "missing non-express links",
+"connection of inconsistent type", "incorrect connections at repeater router", "nodes attached to meta router", "unsupported
+express link" and "express links are not supported in >128p systems", and the milder "Configuration Note at module %M, port %d:
+missing cable or link down." for an unused port, which does not fail. In every per-module form the port mask puts port N at bit
+N - 1 (port 8 at bit 7).
+
+Conditions, re-read in the check routine that follows the pair check (`0x1fc241ac`):
+
+- "incorrect connections at repeater router" (site `0x1fc24850`): for a router with the repeat flag (flag bit 1) the far-end port byte
+  of one port record is compared with that of a second record of the same router chosen by a modular index; a mismatch prints the
+  message and fails. The pairing offset is the p and p + 4 rule recorded under the pair checks above (the number walk separately
+  prints "fat_tree repeater router %d port %d doesn't have a corresponding connection on port %d" for the same pair). That the
+  compared pair is p and p + 4 is inferred; the compare and the site are re-read.
+- "nodes attached to meta router" (site `0x1fc248a0`): printed when the router has the meta flag (flag bit 0) and the count of hub
+  ports found on it is non-zero. This replaces "inferred from the text" in the list above with a read.
+- "connection of inconsistent type" (site `0x1fc2474c`) is raised from the same routine; the type comparison it tests was not
+  reduced to a short statement (unknown).
+
+After a failure the master prints "NASID calculation failed" (or the matching text of a later step), calls the failure-indicator
+routine at `0x1fc69438` with code `0xac` after the number calculation, `0xad` after route calculation, `0xae` after table
+distribution and `0xaf` after node-number distribution (`0x1fc62114` to `0x1fc62178`), and then branches back into the next step of
+the normal path. The indicator drives the front LEDs in a loop until a condition it polls ends it; the code does not visibly halt
+the master (re-read). Whether the master can usefully continue after a failed calculation was not determined.
+
+### Express links (software expectation)
+
+- A link between two ordinary routers is classed express when the port numbers at its two ends differ, and the PROM sets bit 4 of
+  the record flag byte on both ends (`0x1fc24c70` to `0x1fc24cc4`, re-read: `ori 0x10` on both port records). A link with the same
+  port number at both ends is an ordinary dimension link. A second branch classes a link express when the port was marked unused and no
+  dimension slots remain; what the slot count means was not read through. Only the lowest-numbered port that reaches a given
+  neighbour is classified.
+- The number walk does not follow express links: they take no dimension number and set no number.
+- A router that has express links in a discovery result of more than 8 routers fails with "express links are not supported in >128p
+  systems"; one with express links to a neighbour and no ordinary link to it fails with "missing non-express links" (fixed port mask
+  `0xe1`: ports 8, 7, 6 and 1). The reading that 8 routers means 128 processors is inferred.
+- The environment setting `DisableExpress`, read after numbering and before route calculation, prints "DisableExpress!=0, express
+  links will not be used." and drops every express-flagged port from the graph, so no route or table entry uses it; router numbers do not change. Links flagged with a second port bit are dropped even without the setting; what sets that bit was not traced.
+- The only public statement of the idea is for the earlier generation (the Origin 200/2000 overview, Table 1-2: express links roughly
+  double the sustained bisection bandwidth of 8, 16 and 32 processor systems and are not offered at 64 or 128); it transfers the
+  idea, not the rules. No Origin 3000 manual in the Library names express links.
 
 ## Open
 

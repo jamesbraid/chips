@@ -26,7 +26,7 @@ question to the page that answers it.
 | revision differences | [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) |
 | software expectations | [What the PROM and kernel do with this router](#what-the-prom-and-the-kernel-do-with-this-router) and [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
-| algorithms | [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
+| algorithms | [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) and, for the IP35 PROM's table fill, [what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-software-expectation) |
 | errata and driver workarounds | [Parameters](../router/behaviour.md#parameters) |
 | board wiring | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) and [router_origin2000 boards](../router_origin2000/README.md#boards) |
 
@@ -157,7 +157,7 @@ No real PROM console capture of a router with a down link is held. A 2021 forum 
 | Which fault code `0xce` selects in the fault-text table, and which routine saves the words the error dump prints | Tracing the fault reporter and the saver |
 | The kernel's condition for "Failed Router Link Summary"; whether a user tool prints the histogram ratios | Tracing the kernel's probe and the user-level statistics tool |
 | Whether the `rstat` table entry reaches the routine at `0x1fc16b64` | Decoding the table's index scheme |
-| Whether table values above 7 occur | Enumerating the PROM's table builder, or a real router table dump |
+| Whether table values above 7 occur | Partly answered from the PROM side: the PROM's table fill stores (exit port - entry port) mod 8, so it writes only 0 to 7, with `0xf` as the unset marker, and it selects the table by comparing destination >> 7 with the router's own number >> 7 (local table when equal or when force-local is set, else global entry destination >> 7); see [what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-software-expectation). What the router silicon does with a value above 7 or how it indexes is still unknown; a real router table dump would settle it. |
 | What the PROM prints for a down router link on real hardware | A PROM console capture with an unplugged cable |
 
 Mail archive searches for router port, link and `rstat` text, and searches for the fence and link-diagnostic lines, found no hardware transcript; the one real-hardware trace of a router command is the help line in the Origin 350 POD listing.

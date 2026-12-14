@@ -85,6 +85,31 @@ with the prompt `POD SysCt Cac>`. 0x10d is 0x100 (override disables) + 0x8 (glob
 diagnostics); the printed levels agree with the table. After POD the owner clears the word with `debug 0x0` and uses
 POD `reset`.
 
+### What the other switch bits do after boot (software expectation, earlier reading of the 6.210 image, not re-read; the bit tests above are re-read)
+
+- Diagnostic level. Boot builds the level from two switch bits as (`0x0001` << 1) OR `0x0002`: neither gives Normal (0), `0x0002`
+  alone Heavy (1), `0x0001` alone None (2), both Manufacturing (3). The PROM prints "*** Diag level set to %s (%d)" for any
+  non-zero level; its `dips` help lists "01:no diag 02:heavy diag 03:mfg diag". Only `0x0001` (None) shortens the memory test:
+  each populated bank runs one closing pass of four commands instead of five test passes plus the closing pass (24 commands at
+  Normal), and the secondary-cache test is skipped. Heavy runs six commands a pass and Manufacturing eight, so `0x0002` does
+  not shorten it. A one-shot kernel request word in a hub scratch register also forces level 2. The command counts are
+  established from the disassembly and agree with the vendor's Origin2000 and Onyx2 diagnostic roadmap, a different product, by
+  component only.
+- `0x0100` (flag-word bit 56, "use disabled parts") skips reading the `DisableMemMask` variable before the memory test (the
+  buffer is cleared so the test sees an empty list), makes the memory test test a bank even if its digit is in that list, and
+  skips an early call that reads `DisableA`. It tests more banks, never fewer, so it never shortens the memory test. Other
+  sites that test the bit (a post-test call that takes the mask list, three more "disabled action" skips) were not traced.
+- Commands that show these values: `verbose [1|0]` sets or clears flag-word bit 16 on the processor that runs it, or prints
+  "Verbose is on/off" with no argument, and does not touch bits 63:48 (handler `0x1fc14d00`, text at `0x1fc76ad8`; the binding of
+  command to handler rests on the matching text, inferred). `dips` prints the two switch bytes under a 16 to 1 header (handler
+  `0x1fc1b1f0`). `dbg [VIRT PHYS]` prints "Cntlr dbg switches HHLL" with no argument; with two values its write path calls a
+  routine at `0x1fc1b014` that only returns 0, so this payload's `dbg` appears not to write the switches (first value the high
+  byte, inferred from the help text order). `disc` ("Discover network", handler `0x1fc27da0`) runs discovery (`0x1fc587a4`), then
+  the number calculation (call at `0x1fc27e9c`), then prints "NASIDS are:" and each hub's number whether or not verbose is on;
+  it also builds routes and programs tables (`0x1fc5d450`, `0x1fc5cff0`), so it changes state. Router numbers are not in its list.
+  The table also holds `pcfg [n:NODE] [v]`, `node [[VEC] ID]`, `rtab [VEC]`, `rnic`, `cfg [n:NODE]` and `nic`; their handlers were
+  not traced (command present established, behaviour unknown).
+
 ## 2. What POD can show for the processor
 
 Established (command table in the 6.210 image).
