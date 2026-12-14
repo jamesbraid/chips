@@ -631,9 +631,9 @@ describes what software expects. None of it is a measurement of the chip.
 - **Router lock and writes, extended.** Under the router lock (a read of scratch 3's set-if-zero alias `0x518`
   that returns 0; a write of 0 to `0x118` releases it) the PROM writes the module id into scratch register 1
   (`0x108`) bits 15:0, the serial into scratch register 0 (`0x100`) bits 47:0, and `0x7` into global parameters 1
-  (`0x28`) bits 11:8. Unsettled between two readings of the same PROM: whether it skips all of this when scratch 0's
-  low 48 bits are already nonzero (this page's earlier source) or when its low 16 bits are (the router unit page);
-  see the unknown at the end of this section.
+  (`0x28`) bits 11:8. It skips all of this when scratch 0's
+  low 48 bits are already nonzero (established, `0x1fc257b8` to `0x1fc257e8`, IP35 PROM 6.210; the router unit page
+  said the low 16 bits and has been corrected).
 - **Router type, header names.** The public SN1 header (`v2.5.0`, `include/asm-ia64/sn/sn1/router.h`, lines 277
   and 278) names bits 23:20 of register `0x50` `RJC_POS_BITS`, "Router position bits". That supports the inferred
   step that the L1 `router` type setting drives them, because discovery treats bit 20 clear as MetaRouter and
@@ -660,7 +660,7 @@ describes what software expects. None of it is a measurement of the chip.
   base 36 (36^8 is about 2.8e12, 36^9 about 1.0e14, 2^48 about 2.8e14). Ten characters can exceed 2^48 but not
   2^56; eleven or more can reach bits 63:56; thirteen or more can overflow 64 bits. Unknown: whether the real PROM
   masks the value. Reading the PROM's store instruction and conversion routine would settle it.
-- **Unknowns after this reading.** Whether the identity routine's skip test looks at the low 16 or the low 48 bits of scratch 0 (settled by re-reading the routine's first test in PROM 6.210); what drives `0x50` bits 21:20 (a read on a matching R-brick before and after
+- **Unknowns after this reading.** What drives `0x50` bits 21:20 (a read on a matching R-brick before and after
   `router meta`); the meaning of the global-parameter fields (the header's definitions checked against a register
   dump); the board type the PROM gives a hubless router with neither flag clear; which node sets each router up
   (the kernel's router-setup caller, or a `hinv` of a system with known cabling).
