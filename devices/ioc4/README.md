@@ -644,6 +644,18 @@ overflow fields masked off, and the pull and clamp fields of the control word (i
 probably set (inferred from the control-word layout, weak). The Onyx4 USB PCI card is documented in SGI 007-4634-002 (p. 70); the Onyx 350 USB card is on 007-4632-001 (pp. 8, 29) (observed, vendor guides).
 Unknown: whether an expired receive timer over an empty serial ring raises its interrupt source; would be settled by the IOC4 specification or a hardware test.
 
+## Further serial and keyboard facts from the datasheets
+
+**Receive status values (software expectation).** A received serial entry reads status `0xf0` externally with carrier detect and clear to send asserted, and `0xd0` when
+looped back with the modem outputs the PROM 6.210 diagnostic sets; that diagnostic masks the status to `0xc0`, which both satisfy. Whether modem-valid is set on every
+externally received byte is unknown (no source exercises it); Linux checks carrier-detect transitions on every modem-valid slot, so the reported state must be accurate.
+
+**PS/2 control register status bits.** Control bits 2 to 5, 8, 9, 14 and 15 (mask `0xc33f`) are status. Bits 0, 1, 4, 5, 8 and 9 are status by the public drivers' naming
+(write-pending, keyboard and auxiliary data and clock line state: established as names); bits 2 and 3 (line control of the last write) and 14 and 15 (state-machine idle) are
+inferred from Linux's names only, and no driver writes or relies on them. Hardware values on an idle attached device are not known.
+
+**Serial timer.** The driver writes reload count `0xfff` to the serial timer register and does not read the current count (software expectation).
+
 ## Behaviour checklist
 
 | Section | Answer |
