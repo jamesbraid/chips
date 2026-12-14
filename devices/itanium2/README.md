@@ -1,5 +1,7 @@
 # Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions
 
+Also known as / searched as: Itanium 2, McKinley, Madison, Madison 9M, Montecito (not covered), IA-64 CPU of the Altix, SN2 processor, `cpuid[4]`.
+
 This page records what the held Intel manuals say about the optional 16-byte atomic instructions and the CPUID bit that reports them. It was written to answer whether an Itanium 2 reports the capability absent and whether `ld16`, `st16` or `cmp8xchg16` need it. The processor-side register layouts used by SN2 firmware are on [the PAL pages](../../software/firmware/snprom/README.md). Nothing here was read from a processor.
 
 Also searched as: Itanium 2, McKinley, Madison, CPUID[4], `ao` bit, `ld16`, `st16`, `cmp8xchg16`, 16-byte atomic operations, AR.CSD, SN2 and Altix processors.
@@ -23,7 +25,39 @@ Also searched as: Itanium 2, McKinley, Madison, CPUID[4], `ao` bit, `ld16`, `st1
 - Table 4-1 of the same chapter gives the cases. Inserting a TR that overlaps an existing TR of the same kind (instruction over instruction, data over data): the insert may purge the old entry and a Machine Check must be raised. Inserting an instruction entry over a data TR (or the reverse): the insert must purge, the old TR is not purged, and no Machine Check is raised. `ptc.l` and `ptc.g` that overlap a TR may purge it and must raise a Machine Check; `ptr` is the instruction that purges TRs. The table is established; that the notation `[ID]` means the same kind and `[DI]` the opposite kind is inferred, and the footnotes that qualify the cells were not all read.
 - So a guest that purges a slot with `ptr.d` and then inserts into it is legal. The same sequence faults (Machine Check abort, not a fault interruption) only when an overlapping translation, for example one pinned by firmware, is still present at the time of the insert. Whether a given model's `ptr.d`, `itr.d` or protection-key handling follows the table is a property of the model, not of the architecture.
 
+## Architecture facts for the rest of the checklist
+
+From held Intel documents; all **established** as published architecture or processor-reference statements, except where marked. Intel, *Itanium Architecture Software Developer's Manual* revision 2.3 (245317 volume 1, 245318 volume 2); *Itanium 2 Processor Reference Manual* 251110-003; *Itanium 2 Processor Specification Update* 251141-063.
+
+- **State handed to firmware after reset (SDM volume 2 section 11.2.2, printed pp. 2:289 to 2:290).** General, floating-point, predicate and branch registers are undefined; `RSC` is zero (enforced lazy mode); `CFM.sof` is 96 with the other fields zero; every `PSR` bit is zero except `bn` (set), with `ic` and `i` clear so external interrupts, NMI and PMI are off; `DCR` is zero; `IVA` points at a table PAL set up; caches are enabled and invalidated; the translation registers and caches are invalidated and translation is off; the processor interrupt block pointer is `0xFEE0_0000`. Model-specific values (CPUID, PAL feature bits) are not in this list; see the unknown below.
+- **Byte order (SDM volume 1 section 3.2.3, p. 1:36; volume 2 `PSR.be`).** Data loads and stores are little-endian when the user-mask or `PSR.be` bit is 0, which is the state after reset; instruction fetch is always little-endian. Firmware and Linux on SN2 run little-endian ([SHub page](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides)).
+- **Interrupts (SDM volume 2 section 5.8, pp. 2:114 and 2:127).** The processor queues and masks interrupts and sends and receives inter-processor interrupt messages through an 8-byte store to the 2 MiB processor interrupt block, by default at `0xFEE0_0000` and relocatable by a PAL call; external interrupt controllers are platform-defined. SN2 sends its interprocessor interrupts through the SHub `ipi_int` register instead ([SHub interrupts](../shub/README.md#interrupts-and-ipis)).
+- **Memory ordering.** Loads and stores need not complete in program order; release (`st.rel`) and acquire (`ld.acq`) semantics and memory fences order them (SDM volume 1 section 4.4.7, p. 1:73; SGI's driver guide 007-4763-001, printed pp. 11 to 14, restates the rules for Altix).
+- **Model identification (Itanium 2 reference manual Tables 12-1 and 12-2, p. 192).** CPUID register 3 carries family `0x1f` for Itanium 2 with model 0, 1 or 2 for up to 3, 6 or 9 MB of L3; revision is not tabulated. Which of these fields a given McKinley or Madison reports is not stated in the manual.
+- **Errata.** Intel's specification update 251141-063 holds 233 numbered errata with a per-stepping status table (Summary Table of Changes, from p. 9). This repository does not restate them; the SN2 workarounds the kernel and firmware actually apply are on the [SHub](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches) and [TIOCE](../tioce/README.md#register-access-workaround-established-provider-revision-a-only) pages.
+
 ## Unknown, and what would settle it
 
 - **Whether a Madison (or McKinley) reports `ao` set or clear.** No held manual states the value. Settled by a `mov r, cpuid[4]` on a Madison (the SN2 PAL or an operating system boot log that prints the register would also settle it), or by a processor reference manual that tabulates the register per model.
 - **Whether a model that clears `ao` must therefore fault on `ld16`, `st16` and `cmp8xchg16`.** Yes by the architecture text above; whether the shipped Madison silicon raises the fault or executes the instruction regardless is **unknown** for the same reason.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [CPUID register 4 and the 16-byte atomics](#what-is-established); the architectural register files are in SDM volume 1 chapter 3 (245317) |
+| reset values | [State handed to firmware after reset](#architecture-facts-for-the-rest-of-the-checklist) (architectural); the model-specific CPUID 4 value is Unknown, see [unknown, and what would settle it](#unknown-and-what-would-settle-it) |
+| bring-up sequence | [Processor reset and PAL_A](../../platforms/sn2/boot-path.md#1-processor-reset-and-pal_a) and [state handed to firmware after reset](#architecture-facts-for-the-rest-of-the-checklist) |
+| interrupts | [Architecture facts: interrupts](#architecture-facts-for-the-rest-of-the-checklist) |
+| DMA and descriptor formats | Not applicable: the processor has no DMA engine; descriptors belong to the node controller and I/O bridges, see [SHub](../shub/README.md#behaviour-checklist) |
+| byte order | [Architecture facts: byte order](#architecture-facts-for-the-rest-of-the-checklist) |
+| error behaviour | [Translation register insert and purge](#translation-register-insert-and-purge-settled-from-the-architecture-text) (machine check abort on an overlapping insert) |
+| timing and ordering | [Architecture facts: memory ordering](#architecture-facts-for-the-rest-of-the-checklist) |
+| revision differences | [Architecture facts: model identification](#architecture-facts-for-the-rest-of-the-checklist) and [unknown, and what would settle it](#unknown-and-what-would-settle-it) |
+| software expectations | [What is established](#what-is-established) (`ao` gates `ld16`, `st16` and `cmp8xchg16`) and [the PAL and SAL pages](../../software/firmware/snprom/README.md) |
+| pixel formats and arithmetic | Not applicable: a general-purpose processor; its floating-point and multimedia arithmetic is architecture-defined in SDM volume 3 and not device-specific |
+| algorithms | Not applicable: no device-specific hash, filter or checksum; instruction semantics are the architecture's (SDM volume 3) |
+| errata and driver workarounds | [Errata](#architecture-facts-for-the-rest-of-the-checklist) (Intel specification update 251141-063) |
+| board wiring | [Which chips sit on the node board](../../platforms/sn2/altix-3000.md#chips); the processor has no GPIO assignment of its own |
+
+Checklist: complete
