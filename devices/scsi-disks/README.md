@@ -94,7 +94,7 @@ None recorded. The two caveats on this page are that IRIX issues no flush (SYNCH
 | byte order | Not applicable: the bits this page covers are single bits in one byte |
 | error behaviour | [What a drive model should do](#what-a-drive-model-should-do) |
 | timing and ordering | [What a drive model should do](#what-a-drive-model-should-do) |
-| revision differences | Unknown: the WCE default of each OEM drive model and firmware revision; would be settled by an `fx` parameters listing from a stock disk of each model |
+| revision differences | Unknown: the WCE default of each OEM drive model and firmware revision. A Library search for the IBM DCHS04Y and Ultrastar, Seagate Cheetah and Barracuda, Quantum Atlas and Fujitsu drive manuals found none; would be settled by an `fx` parameters listing from a stock disk of each model, or an OEM drive manual. The one listing held is under [Short answer](#short-answer) |
 | software expectations | [Short answer](#short-answer) and [What `fx` does with the bit](#what-fx-does-with-the-bit) |
 | pixel formats and arithmetic | Not applicable: a disk drive carries no pixel data |
 | algorithms | Not applicable: the page covers one configuration bit, not a computation |
