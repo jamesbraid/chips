@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8b308a8b92038c2fa56d72eb843a6e1e2ec8301ecc496cafbe84909de51dcf9a */
+/* input sha256 60a7dc2d195634d1995460a95bc328ca4b8a329821cb68a79e930072920b64e9 */
 /* NUMAlink 4 router (R4): global, local-block and per-port registers, as the
  * SN2 PROM's error and dump tables name them */
 #ifndef ROUTER_NL4_GEN_H
@@ -15,7 +15,8 @@
  * PROM register R4_STATUS_REV_ID. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* status_rev_id: r64, reset unknown */
+/* status_rev_id: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_STATUS_REV_ID_OFFSET              0x0u /* established */
 #define ROUTER_NL4_STATUS_REV_ID_LOCAL_POK_SHIFT     57 /* established */
 #define ROUTER_NL4_STATUS_REV_ID_LOCAL_POK_MASK      0x1ull
@@ -94,7 +95,8 @@
  * PROM register R4_GLOBAL_PARM0. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* global_parm0: rw64, reset unknown */
+/* global_parm0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_GLOBAL_PARM0_OFFSET               0x10u /* established */
 #define ROUTER_NL4_GLOBAL_PARM0_PORTH_DATELINE_SHIFT 23 /* established */
 #define ROUTER_NL4_GLOBAL_PARM0_PORTH_DATELINE_MASK  0x1ull
@@ -149,7 +151,8 @@
  * PROM register R4_GLOBAL_PARM1. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* global_parm1: rw64, reset unknown */
+/* global_parm1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_GLOBAL_PARM1_OFFSET               0x20u /* established */
 #define ROUTER_NL4_GLOBAL_PARM1_DEADLOCK_TO_TICK_SHIFT 16 /* established */
 #define ROUTER_NL4_GLOBAL_PARM1_DEADLOCK_TO_TICK_MASK 0x1full
@@ -165,7 +168,8 @@
  * PROM register R4_ASIC_TO_L1_STATUS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* asic_to_l1_status: r64, reset unknown */
+/* asic_to_l1_status: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_ASIC_TO_L1_STATUS_OFFSET          0x30u /* established */
 #define ROUTER_NL4_ASIC_TO_L1_STATUS_STATUS_SHIFT    0 /* established */
 #define ROUTER_NL4_ASIC_TO_L1_STATUS_STATUS_MASK     0x1ull
@@ -175,7 +179,8 @@
  * PROM register R4_ASIC_TO_L1_DATA. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* asic_to_l1_data: rw64, reset unknown */
+/* asic_to_l1_data: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_ASIC_TO_L1_DATA_OFFSET            0x38u /* established */
 #define ROUTER_NL4_ASIC_TO_L1_DATA_DATA_SHIFT        0 /* established */
 #define ROUTER_NL4_ASIC_TO_L1_DATA_DATA_MASK         0xffffffffffffffffull
@@ -185,7 +190,8 @@
  * PROM register R4_L1_TO_ASIC_STATUS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* l1_to_asic_status: rw64, reset unknown */
+/* l1_to_asic_status: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_L1_TO_ASIC_STATUS_OFFSET          0x40u /* established */
 #define ROUTER_NL4_L1_TO_ASIC_STATUS_STATUS_SHIFT    0 /* established */
 #define ROUTER_NL4_L1_TO_ASIC_STATUS_STATUS_MASK     0x1ull
@@ -195,7 +201,8 @@
  * PROM register R4_L1_TO_ASIC_DATA. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* l1_to_asic_data: r64, reset unknown */
+/* l1_to_asic_data: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_L1_TO_ASIC_DATA_OFFSET            0x48u /* established */
 #define ROUTER_NL4_L1_TO_ASIC_DATA_DATA_SHIFT        0 /* established */
 #define ROUTER_NL4_L1_TO_ASIC_DATA_DATA_MASK         0xffffffffffffffffull
@@ -205,7 +212,8 @@
  * PROM register R4_SCRATCH0. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch0: rw64, reset unknown */
+/* scratch0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH0_OFFSET                   0x1000u /* established */
 #define ROUTER_NL4_SCRATCH0_SCRATCH_64_SHIFT         0 /* established */
 #define ROUTER_NL4_SCRATCH0_SCRATCH_64_MASK          0xffffffffffffffffull
@@ -215,7 +223,8 @@
  * PROM register R4_SCRATCH0_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch0_alias: r64, reset unknown */
+/* scratch0_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH0_ALIAS_OFFSET             0x1008u /* established */
 #define ROUTER_NL4_SCRATCH0_ALIAS_SCRATCH_64_SHIFT   0 /* established */
 #define ROUTER_NL4_SCRATCH0_ALIAS_SCRATCH_64_MASK    0xffffffffffffffffull
@@ -225,7 +234,8 @@
  * PROM register R4_SCRATCH1. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch1: rw64, reset unknown */
+/* scratch1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH1_OFFSET                   0x1010u /* established */
 #define ROUTER_NL4_SCRATCH1_SCRATCH_64_SHIFT         0 /* established */
 #define ROUTER_NL4_SCRATCH1_SCRATCH_64_MASK          0xffffffffffffffffull
@@ -235,7 +245,8 @@
  * PROM register R4_SCRATCH1_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch1_alias: r64, reset unknown */
+/* scratch1_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH1_ALIAS_OFFSET             0x1018u /* established */
 #define ROUTER_NL4_SCRATCH1_ALIAS_SCRATCH_64_SHIFT   0 /* established */
 #define ROUTER_NL4_SCRATCH1_ALIAS_SCRATCH_64_MASK    0xffffffffffffffffull
@@ -245,7 +256,8 @@
  * PROM register R4_SCRATCH2. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch2: rw64, reset unknown */
+/* scratch2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH2_OFFSET                   0x1020u /* established */
 #define ROUTER_NL4_SCRATCH2_SCRATCH_64_SHIFT         0 /* established */
 #define ROUTER_NL4_SCRATCH2_SCRATCH_64_MASK          0xffffffffffffffffull
@@ -255,7 +267,8 @@
  * PROM register R4_SCRATCH2_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch2_alias: r64, reset unknown */
+/* scratch2_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH2_ALIAS_OFFSET             0x1028u /* established */
 #define ROUTER_NL4_SCRATCH2_ALIAS_SCRATCH_64_SHIFT   0 /* established */
 #define ROUTER_NL4_SCRATCH2_ALIAS_SCRATCH_64_MASK    0xffffffffffffffffull
@@ -265,7 +278,8 @@
  * PROM register R4_SCRATCH3. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch3: rw64, reset unknown */
+/* scratch3: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH3_OFFSET                   0x1030u /* established */
 #define ROUTER_NL4_SCRATCH3_SCRATCH_1_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH3_SCRATCH_1_MASK           0x1ull
@@ -275,7 +289,8 @@
  * PROM register R4_SCRATCH3_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch3_alias: rw64, reset unknown */
+/* scratch3_alias: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH3_ALIAS_OFFSET             0x1038u /* established */
 #define ROUTER_NL4_SCRATCH3_ALIAS_SCRATCH_1_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH3_ALIAS_SCRATCH_1_MASK     0x1ull
@@ -285,7 +300,8 @@
  * PROM register R4_SCRATCH4. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch4: rw64, reset unknown */
+/* scratch4: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH4_OFFSET                   0x1040u /* established */
 #define ROUTER_NL4_SCRATCH4_SCRATCH_1_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH4_SCRATCH_1_MASK           0x1ull
@@ -295,7 +311,8 @@
  * PROM register R4_SCRATCH4_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch4_alias: rw64, reset unknown */
+/* scratch4_alias: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH4_ALIAS_OFFSET             0x1048u /* established */
 #define ROUTER_NL4_SCRATCH4_ALIAS_SCRATCH_1_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH4_ALIAS_SCRATCH_1_MASK     0x1ull
@@ -305,7 +322,8 @@
  * PROM register R4_SCRATCH5. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch5: rw64, reset unknown */
+/* scratch5: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH5_OFFSET                   0x1050u /* established */
 #define ROUTER_NL4_SCRATCH5_SCRATCH_8_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH5_SCRATCH_8_MASK           0xffull
@@ -315,7 +333,8 @@
  * PROM register R4_SCRATCH5_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch5_alias: r64, reset unknown */
+/* scratch5_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH5_ALIAS_OFFSET             0x1058u /* established */
 #define ROUTER_NL4_SCRATCH5_ALIAS_SCRATCH_8_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH5_ALIAS_SCRATCH_8_MASK     0xffull
@@ -325,7 +344,8 @@
  * PROM register R4_SCRATCH6. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch6: rw64, reset unknown */
+/* scratch6: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH6_OFFSET                   0x1060u /* established */
 #define ROUTER_NL4_SCRATCH6_SCRATCH_8_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH6_SCRATCH_8_MASK           0xffull
@@ -335,7 +355,8 @@
  * PROM register R4_SCRATCH6_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch6_alias: r64, reset unknown */
+/* scratch6_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH6_ALIAS_OFFSET             0x1068u /* established */
 #define ROUTER_NL4_SCRATCH6_ALIAS_SCRATCH_8_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH6_ALIAS_SCRATCH_8_MASK     0xffull
@@ -345,7 +366,8 @@
  * PROM register R4_SCRATCH7. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch7: rw64, reset unknown */
+/* scratch7: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH7_OFFSET                   0x1070u /* established */
 #define ROUTER_NL4_SCRATCH7_SCRATCH_8_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH7_SCRATCH_8_MASK           0xffull
@@ -355,7 +377,8 @@
  * PROM register R4_SCRATCH7_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch7_alias: r64, reset unknown */
+/* scratch7_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH7_ALIAS_OFFSET             0x1078u /* established */
 #define ROUTER_NL4_SCRATCH7_ALIAS_SCRATCH_8_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH7_ALIAS_SCRATCH_8_MASK     0xffull
@@ -365,7 +388,8 @@
  * PROM register R4_SCRATCH8. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch8: rw64, reset unknown */
+/* scratch8: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH8_OFFSET                   0x1080u /* established */
 #define ROUTER_NL4_SCRATCH8_SCRATCH_8_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH8_SCRATCH_8_MASK           0xffull
@@ -375,7 +399,8 @@
  * PROM register R4_SCRATCH8_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch8_alias: r64, reset unknown */
+/* scratch8_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH8_ALIAS_OFFSET             0x1088u /* established */
 #define ROUTER_NL4_SCRATCH8_ALIAS_SCRATCH_8_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH8_ALIAS_SCRATCH_8_MASK     0xffull
@@ -385,7 +410,8 @@
  * PROM register R4_SCRATCH9. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* scratch9: rw64, reset unknown */
+/* scratch9: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_SCRATCH9_OFFSET                   0x1090u /* established */
 #define ROUTER_NL4_SCRATCH9_SCRATCH_8_SHIFT          0 /* established */
 #define ROUTER_NL4_SCRATCH9_SCRATCH_8_MASK           0xffull
@@ -395,7 +421,8 @@
  * PROM register R4_SCRATCH9_ALIAS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* scratch9_alias: r64, reset unknown */
+/* scratch9_alias: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_SCRATCH9_ALIAS_OFFSET             0x1098u /* established */
 #define ROUTER_NL4_SCRATCH9_ALIAS_SCRATCH_8_SHIFT    0 /* established */
 #define ROUTER_NL4_SCRATCH9_ALIAS_SCRATCH_8_MASK     0xffull
@@ -405,7 +432,8 @@
  * PROM register R4_ASIC_FIRST_ERROR. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* asic_first_error: rw64, reset unknown */
+/* asic_first_error: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_ASIC_FIRST_ERROR_OFFSET           0x2000u /* established */
 #define ROUTER_NL4_ASIC_FIRST_ERROR_LB_ERROR_SHIFT   8 /* established */
 #define ROUTER_NL4_ASIC_FIRST_ERROR_LB_ERROR_MASK    0x1ull
@@ -439,7 +467,8 @@
  * PROM register R4_ASIC_FIRST_ERROR_TIMESTAMP. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* asic_first_error_timestamp: rw64, reset unknown */
+/* asic_first_error_timestamp: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 #define ROUTER_NL4_ASIC_FIRST_ERROR_TIMESTAMP_OFFSET 0x2008u /* established */
 /* established */
 #define ROUTER_NL4_ASIC_FIRST_ERROR_TIMESTAMP_RTC_VALUE_SHIFT 0
@@ -450,7 +479,8 @@
  * PROM register R4_LB_ERROR_SUMMARY. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* lb_error_summary: rw64, reset unknown */
+/* lb_error_summary: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_LB_ERROR_SUMMARY_OFFSET           0x2010u /* established */
 #define ROUTER_NL4_LB_ERROR_SUMMARY_VCH3_DEADLOCK_TO_SHIFT 20 /* established */
 #define ROUTER_NL4_LB_ERROR_SUMMARY_VCH3_DEADLOCK_TO_MASK 0x1ull
@@ -520,7 +550,8 @@
  * PROM register R4_LB_FIRST_ERROR. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* lb_first_error: rw64, reset unknown */
+/* lb_first_error: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_LB_FIRST_ERROR_OFFSET             0x2020u /* established */
 #define ROUTER_NL4_LB_FIRST_ERROR_VCH3_DEADLOCK_TO_SHIFT 20 /* established */
 #define ROUTER_NL4_LB_FIRST_ERROR_VCH3_DEADLOCK_TO_MASK 0x1ull
@@ -590,7 +621,8 @@
  * PROM register R4_LB_ERROR_REPORT_MASK. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* lb_error_report_mask: rw64, reset unknown */
+/* lb_error_report_mask: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_LB_ERROR_REPORT_MASK_OFFSET       0x2030u /* established */
 /* established */
 #define ROUTER_NL4_LB_ERROR_REPORT_MASK_VCH3_DEADLOCK_TO_SHIFT 20
@@ -672,7 +704,8 @@
  * PROM register R4_LB_ERROR_DETAIL_1. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* lb_error_detail_1: rw64, reset unknown */
+/* lb_error_detail_1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_LB_ERROR_DETAIL_1_OFFSET          0x2050u /* established */
 #define ROUTER_NL4_LB_ERROR_DETAIL_1_COMMAND_SHIFT   56 /* established */
 #define ROUTER_NL4_LB_ERROR_DETAIL_1_COMMAND_MASK    0xffull
@@ -691,7 +724,8 @@
  * PROM register R4_LB_ERROR_DETAIL_2. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* lb_error_detail_2: rw64, reset unknown */
+/* lb_error_detail_2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_LB_ERROR_DETAIL_2_OFFSET          0x2060u /* established */
 #define ROUTER_NL4_LB_ERROR_DETAIL_2_SUPPLEMENTAL_SHIFT 48 /* established */
 #define ROUTER_NL4_LB_ERROR_DETAIL_2_SUPPLEMENTAL_MASK 0xffffull
@@ -725,7 +759,8 @@
  * PROM register R4_LB0_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* lb0_test_point_select_512: rw64, reset unknown */
+/* lb0_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 #define ROUTER_NL4_LB0_TEST_POINT_SELECT_512_OFFSET  0x2700u /* established */
 /* established */
 #define ROUTER_NL4_LB0_TEST_POINT_SELECT_512_NIBBLE7_NIBBLE_SEL_SHIFT 60
@@ -796,7 +831,8 @@
  * PROM register R4_LB_DATELINE. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* lb_dateline: rw64, reset unknown */
+/* lb_dateline: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_LB_DATELINE_OFFSET                0x4000u /* established */
 #define ROUTER_NL4_LB_DATELINE_EN_SHIFT              0 /* established */
 #define ROUTER_NL4_LB_DATELINE_EN_MASK               0x1ull
@@ -806,7 +842,8 @@
  * PROM register R4_LB_PREAGE. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* lb_preage: rw64, reset unknown */
+/* lb_preage: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 #define ROUTER_NL4_LB_PREAGE_OFFSET                  0x4010u /* established */
 #define ROUTER_NL4_LB_PREAGE_AGE_SHIFT               0 /* established */
 #define ROUTER_NL4_LB_PREAGE_AGE_MASK                0xffull
@@ -816,7 +853,8 @@
  * PROM register R4_PIO_TIME_OUT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* pio_time_out: rw64, reset unknown */
+/* pio_time_out: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_PIO_TIME_OUT_OFFSET               0x4020u /* established */
 #define ROUTER_NL4_PIO_TIME_OUT_VALUE_SHIFT          0 /* established */
 #define ROUTER_NL4_PIO_TIME_OUT_VALUE_MASK           0xffffull
@@ -826,7 +864,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_0. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_0: rw64, reset unknown */
+/* mcast_trans_table_0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_0_OFFSET        0x4e00u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_0_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_0_VALID_MASK    0x1ull
@@ -860,7 +899,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_1. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_1: rw64, reset unknown */
+/* mcast_trans_table_1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_1_OFFSET        0x4e08u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_1_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_1_VALID_MASK    0x1ull
@@ -894,7 +934,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_2. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_2: rw64, reset unknown */
+/* mcast_trans_table_2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_2_OFFSET        0x4e10u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_2_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_2_VALID_MASK    0x1ull
@@ -928,7 +969,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_3. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_3: rw64, reset unknown */
+/* mcast_trans_table_3: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_3_OFFSET        0x4e18u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_3_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_3_VALID_MASK    0x1ull
@@ -962,7 +1004,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_4. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_4: rw64, reset unknown */
+/* mcast_trans_table_4: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_4_OFFSET        0x4e20u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_4_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_4_VALID_MASK    0x1ull
@@ -996,7 +1039,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_5. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_5: rw64, reset unknown */
+/* mcast_trans_table_5: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_5_OFFSET        0x4e28u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_5_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_5_VALID_MASK    0x1ull
@@ -1030,7 +1074,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_6. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_6: rw64, reset unknown */
+/* mcast_trans_table_6: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_6_OFFSET        0x4e30u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_6_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_6_VALID_MASK    0x1ull
@@ -1064,7 +1109,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_7. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_7: rw64, reset unknown */
+/* mcast_trans_table_7: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_7_OFFSET        0x4e38u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_7_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_7_VALID_MASK    0x1ull
@@ -1098,7 +1144,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_8. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_8: rw64, reset unknown */
+/* mcast_trans_table_8: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_8_OFFSET        0x4e40u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_8_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_8_VALID_MASK    0x1ull
@@ -1132,7 +1179,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_9. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_9: rw64, reset unknown */
+/* mcast_trans_table_9: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_9_OFFSET        0x4e48u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_9_VALID_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_9_VALID_MASK    0x1ull
@@ -1166,7 +1214,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_10. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_10: rw64, reset unknown */
+/* mcast_trans_table_10: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_10_OFFSET       0x4e50u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_10_VALID_SHIFT  63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_10_VALID_MASK   0x1ull
@@ -1200,7 +1249,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_11. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_11: rw64, reset unknown */
+/* mcast_trans_table_11: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_11_OFFSET       0x4e58u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_11_VALID_SHIFT  63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_11_VALID_MASK   0x1ull
@@ -1234,7 +1284,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_12. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_12: rw64, reset unknown */
+/* mcast_trans_table_12: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_12_OFFSET       0x4e60u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_12_VALID_SHIFT  63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_12_VALID_MASK   0x1ull
@@ -1268,7 +1319,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_13. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_13: rw64, reset unknown */
+/* mcast_trans_table_13: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_13_OFFSET       0x4e68u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_13_VALID_SHIFT  63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_13_VALID_MASK   0x1ull
@@ -1302,7 +1354,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_14. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_14: rw64, reset unknown */
+/* mcast_trans_table_14: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_14_OFFSET       0x4e70u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_14_VALID_SHIFT  63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_14_VALID_MASK   0x1ull
@@ -1336,7 +1389,8 @@
  * PROM register R4_MCAST_TRANS_TABLE_15. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_trans_table_15: rw64, reset unknown */
+/* mcast_trans_table_15: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_15_OFFSET       0x4e78u /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_15_VALID_SHIFT  63 /* established */
 #define ROUTER_NL4_MCAST_TRANS_TABLE_15_VALID_MASK   0x1ull
@@ -1370,7 +1424,8 @@
  * PROM register R4_MCAST_DEST_TABLE. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* mcast_dest_table: rw64, reset unknown */
+/* mcast_dest_table: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_MCAST_DEST_TABLE_OFFSET           0x4e80u /* established */
 #define ROUTER_NL4_MCAST_DEST_TABLE_VALID_SHIFT      63 /* established */
 #define ROUTER_NL4_MCAST_DEST_TABLE_VALID_MASK       0x1ull
@@ -1389,7 +1444,8 @@
  * PROM register R4_MCAST_REP_GATHER_BUF. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_rep_gather_buf: rw64, reset unknown */
+/* mcast_rep_gather_buf: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_REP_GATHER_BUF_OFFSET       0x4f00u /* established */
 #define ROUTER_NL4_MCAST_REP_GATHER_BUF_FREE_SHIFT   63 /* established */
 #define ROUTER_NL4_MCAST_REP_GATHER_BUF_FREE_MASK    0x1ull
@@ -1429,7 +1485,8 @@
  * PROM register R4_MCAST_GATHER_CONFIG. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* mcast_gather_config: rw64, reset unknown */
+/* mcast_gather_config: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 #define ROUTER_NL4_MCAST_GATHER_CONFIG_OFFSET        0x4f80u /* established */
 #define ROUTER_NL4_MCAST_GATHER_CONFIG_GATHER_TO_TICK_SHIFT 8 /* established */
 #define ROUTER_NL4_MCAST_GATHER_CONFIG_GATHER_TO_TICK_MASK 0x1full
@@ -1442,7 +1499,8 @@
  * PROM register R4_MCAST_DEST_VEC_0. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* mcast_dest_vec_0: rw64, reset unknown */
+/* mcast_dest_vec_0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_MCAST_DEST_VEC_0_OFFSET           0x4f90u /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_0_EXP_COUNT_SHIFT  16 /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_0_EXP_COUNT_MASK   0xffull
@@ -1455,7 +1513,8 @@
  * PROM register R4_MCAST_DEST_VEC_1. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* mcast_dest_vec_1: rw64, reset unknown */
+/* mcast_dest_vec_1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_MCAST_DEST_VEC_1_OFFSET           0x4f98u /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_1_EXP_COUNT_SHIFT  16 /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_1_EXP_COUNT_MASK   0xffull
@@ -1468,7 +1527,8 @@
  * PROM register R4_MCAST_DEST_VEC_2. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* mcast_dest_vec_2: rw64, reset unknown */
+/* mcast_dest_vec_2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_MCAST_DEST_VEC_2_OFFSET           0x4fa0u /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_2_EXP_COUNT_SHIFT  16 /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_2_EXP_COUNT_MASK   0xffull
@@ -1481,7 +1541,8 @@
  * PROM register R4_MCAST_DEST_VEC_3. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* mcast_dest_vec_3: rw64, reset unknown */
+/* mcast_dest_vec_3: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_MCAST_DEST_VEC_3_OFFSET           0x4fa8u /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_3_EXP_COUNT_SHIFT  16 /* established */
 #define ROUTER_NL4_MCAST_DEST_VEC_3_EXP_COUNT_MASK   0xffull
@@ -1494,7 +1555,8 @@
  * PROM register R4_LB_LOCAL_TABLE. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* lb_local_table: rw64, reset unknown */
+/* lb_local_table: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_LB_LOCAL_TABLE_OFFSET             0x5000u /* established */
 #define ROUTER_NL4_LB_LOCAL_TABLE_VALID_SHIFT        63 /* established */
 #define ROUTER_NL4_LB_LOCAL_TABLE_VALID_MASK         0x1ull
@@ -1507,7 +1569,8 @@
  * PROM register R4_LB_GLOBAL_TABLE. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* lb_global_table: rw64, reset unknown */
+/* lb_global_table: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 #define ROUTER_NL4_LB_GLOBAL_TABLE_OFFSET            0x6000u /* established */
 #define ROUTER_NL4_LB_GLOBAL_TABLE_VALID_SHIFT       63 /* established */
 #define ROUTER_NL4_LB_GLOBAL_TABLE_VALID_MASK        0x1ull
@@ -1520,7 +1583,8 @@
  * PROM register R4_RTC_SOURCE. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* rtc_source: rw64, reset unknown */
+/* rtc_source: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_RTC_SOURCE_OFFSET                 0x1001900u
 #define ROUTER_NL4_RTC_SOURCE_PORTH_RTC_SELECT_SHIFT 32 /* established */
@@ -1555,7 +1619,8 @@
  * PROM register R4_RTC_INTRN_CNTRL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* rtc_intrn_cntrl: rw64, reset unknown */
+/* rtc_intrn_cntrl: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_RTC_INTRN_CNTRL_OFFSET            0x1001908u
 #define ROUTER_NL4_RTC_INTRN_CNTRL_COUNT_SHIFT       16 /* established */
@@ -1569,7 +1634,8 @@
  * PROM register R4_THROTTLE_INTERVAL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* throttle_interval: rw64, reset unknown */
+/* throttle_interval: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_THROTTLE_INTERVAL_OFFSET          0x1001910u
 #define ROUTER_NL4_THROTTLE_INTERVAL_COUNT_SHIFT     0 /* established */
@@ -1580,7 +1646,8 @@
  * PROM register R4_THROTTLE_TIME. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* throttle_time: rw64, reset unknown */
+/* throttle_time: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_THROTTLE_TIME_OFFSET              0x1001918u
 #define ROUTER_NL4_THROTTLE_TIME_COUNT_SHIFT         0 /* established */
@@ -1591,7 +1658,8 @@
  * PROM register R4_THROTTLE_STATUS. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* throttle_status: r64, reset unknown */
+/* throttle_status: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_THROTTLE_STATUS_OFFSET            0x1001920u
 #define ROUTER_NL4_THROTTLE_STATUS_TIME_SHIFT        32 /* established */
@@ -1605,7 +1673,8 @@
  * PROM register R4_THROTTLE_SKIP. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* throttle_skip: rw64, reset unknown */
+/* throttle_skip: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_THROTTLE_SKIP_OFFSET              0x1001928u
 #define ROUTER_NL4_THROTTLE_SKIP_NEXT_SHIFT          0 /* established */
@@ -1616,7 +1685,8 @@
  * PROM register R4_DEBUG_PORT_CONFIG. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* debug_port_config: rw64, reset unknown */
+/* debug_port_config: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_DEBUG_PORT_CONFIG_OFFSET          0x1001930u
 #define ROUTER_NL4_DEBUG_PORT_CONFIG_EN_SHIFT        0 /* established */
@@ -1627,7 +1697,8 @@
  * PROM register R4_VBIT_EMUL. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* vbit_emul: rw64, reset unknown */
+/* vbit_emul: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_VBIT_EMUL_OFFSET                  0x1001938u
 #define ROUTER_NL4_VBIT_EMUL_V_BIT_EMULATION_SHIFT   0 /* established */
@@ -1638,7 +1709,8 @@
  * PROM register R4_LB1_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* lb1_test_point_select_512: rw64, reset unknown */
+/* lb1_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_LB1_TEST_POINT_SELECT_512_OFFSET  0x1002700u
 /* established */
@@ -1710,7 +1782,8 @@
  * PROM register R4_HARD_RESET. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* hard_reset: rw64, reset unknown */
+/* hard_reset: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_HARD_RESET_OFFSET                 0x1003000u
 #define ROUTER_NL4_HARD_RESET_HARD_RESET_SHIFT       0 /* established */
@@ -1721,7 +1794,8 @@
  * PROM register R4_SOFT_RESET. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* soft_reset: rw64, reset unknown */
+/* soft_reset: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_SOFT_RESET_OFFSET                 0x1003008u
 #define ROUTER_NL4_SOFT_RESET_SOFT_RESET_SHIFT       0 /* established */
@@ -1732,7 +1806,8 @@
  * PROM register R4_PORT_RESET. Offset and field positions read from the table;
  * role inferred from the names.
  */
-/* port_reset: rw64, reset unknown */
+/* port_reset: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_PORT_RESET_OFFSET                 0x1003010u
 #define ROUTER_NL4_PORT_RESET_PORT_WARM_RESET_SHIFT  9 /* established */
@@ -1770,7 +1845,8 @@
  * PROM register R4_PROTECTION_CONFIG. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* protection_config: rw64, reset unknown */
+/* protection_config: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PROTECTION_CONFIG_OFFSET          0x1003018u
 /* established */
@@ -1849,7 +1925,8 @@
  * PROM register R4_PORTA_RST_MASK; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_rst_mask: rw64, reset unknown */
+/* port_rst_mask: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_RST_MASK_OFFSET              0x1003020u
 #define ROUTER_NL4_PORT_RST_MASK_COUNT               8
@@ -1883,7 +1960,8 @@
  * PROM register R4_PORT_PERF_WIN. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* port_perf_win: rw64, reset unknown */
+/* port_perf_win: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_WIN_OFFSET              0x1003100u
 #define ROUTER_NL4_PORT_PERF_WIN_FORCE_EN_SHIFT      63 /* established */
@@ -1900,7 +1978,8 @@
  * PROM register R4_TSF_ARM_MASK. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_arm_mask: rw64, reset unknown */
+/* tsf_arm_mask: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_ARM_MASK_OFFSET               0x1004000u
 #define ROUTER_NL4_TSF_ARM_MASK_MASK_SHIFT           0 /* established */
@@ -1911,7 +1990,8 @@
  * PROM register R4_TSF_COUNTER_PRESETS. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* tsf_counter_presets: rw64, reset unknown */
+/* tsf_counter_presets: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_TSF_COUNTER_PRESETS_OFFSET        0x1004080u
 #define ROUTER_NL4_TSF_COUNTER_PRESETS_COUNT_8A_SHIFT 56 /* established */
@@ -1931,7 +2011,8 @@
  * PROM register R4_TSF_DECREMENT_CTL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_decrement_ctl: rw64, reset unknown */
+/* tsf_decrement_ctl: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_DECREMENT_CTL_OFFSET          0x1004100u
 #define ROUTER_NL4_TSF_DECREMENT_CTL_CTL_SHIFT       0 /* established */
@@ -1942,7 +2023,8 @@
  * PROM register R4_TSF_DIAG_MSG_CTL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_diag_msg_ctl: rw64, reset unknown */
+/* tsf_diag_msg_ctl: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_DIAG_MSG_CTL_OFFSET           0x1004180u
 #define ROUTER_NL4_TSF_DIAG_MSG_CTL_ENABLE_SHIFT     0 /* established */
@@ -1953,7 +2035,8 @@
  * PROM register R4_TSF_DISARM_MASK. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_disarm_mask: rw64, reset unknown */
+/* tsf_disarm_mask: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_DISARM_MASK_OFFSET            0x1004200u
 #define ROUTER_NL4_TSF_DISARM_MASK_MASK_SHIFT        0 /* established */
@@ -1964,7 +2047,8 @@
  * PROM register R4_TSF_ENABLE_CTL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_enable_ctl: rw64, reset unknown */
+/* tsf_enable_ctl: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_ENABLE_CTL_OFFSET             0x1004280u
 #define ROUTER_NL4_TSF_ENABLE_CTL_CTL_SHIFT          0 /* established */
@@ -1975,7 +2059,8 @@
  * PROM register R4_TSF_SOFTWARE_ARM. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_software_arm: rw64, reset unknown */
+/* tsf_software_arm: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_SOFTWARE_ARM_OFFSET           0x1004300u
 #define ROUTER_NL4_TSF_SOFTWARE_ARM_BIT7_SHIFT       7 /* established */
@@ -2007,7 +2092,8 @@
  * PROM register R4_TSF_SOFTWARE_DISARM. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* tsf_software_disarm: rw64, reset unknown */
+/* tsf_software_disarm: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_TSF_SOFTWARE_DISARM_OFFSET        0x1004380u
 #define ROUTER_NL4_TSF_SOFTWARE_DISARM_BIT7_SHIFT    7 /* established */
@@ -2039,7 +2125,8 @@
  * PROM register R4_TSF_SOFTWARE_TRIGGERED. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* tsf_software_triggered: rw64, reset unknown */
+/* tsf_software_triggered: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_TSF_SOFTWARE_TRIGGERED_OFFSET     0x1004400u
 #define ROUTER_NL4_TSF_SOFTWARE_TRIGGERED_BIT7_SHIFT 7 /* established */
@@ -2071,7 +2158,8 @@
  * PROM register R4_TSF_TRIGGER_MASK. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_trigger_mask: rw64, reset unknown */
+/* tsf_trigger_mask: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_TRIGGER_MASK_OFFSET           0x1004480u
 #define ROUTER_NL4_TSF_TRIGGER_MASK_MASK_SHIFT       0 /* established */
@@ -2082,7 +2170,8 @@
  * PROM register R4_TSF_ARMED_STATE. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_armed_state: rw64, reset unknown */
+/* tsf_armed_state: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_ARMED_STATE_OFFSET            0x1005000u
 #define ROUTER_NL4_TSF_ARMED_STATE_STATE_SHIFT       0 /* established */
@@ -2093,7 +2182,8 @@
  * PROM register R4_TSF_COUNTER_VALUE. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* tsf_counter_value: rw64, reset unknown */
+/* tsf_counter_value: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_TSF_COUNTER_VALUE_OFFSET          0x1005080u
 #define ROUTER_NL4_TSF_COUNTER_VALUE_COUNT_8A_SHIFT  56 /* established */
@@ -2113,7 +2203,8 @@
  * PROM register R4_TSF_TRIGGERED_STATE. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* tsf_triggered_state: rw64, reset unknown */
+/* tsf_triggered_state: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_TSF_TRIGGERED_STATE_OFFSET        0x1005100u
 #define ROUTER_NL4_TSF_TRIGGERED_STATE_STATE_SHIFT   0 /* established */
@@ -2124,7 +2215,8 @@
  * PROM register R4_ROOT_TEST_POINT_SELECT. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* root_test_point_select: rw64, reset unknown */
+/* root_test_point_select: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_ROOT_TEST_POINT_SELECT_OFFSET     0x1006000u
 /* established */
@@ -2200,7 +2292,8 @@
  * PROM register R4_ROOT_TEST_POINT_COMPARE. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* root_test_point_compare: rw64, reset unknown */
+/* root_test_point_compare: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_ROOT_TEST_POINT_COMPARE_OFFSET    0x1006008u
 /* established */
@@ -2216,7 +2309,8 @@
  * PROM register R4_ROOT_TEST_POINT_TRIGGER_SELECT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* root_test_point_trigger_select: rw64, reset unknown */
+/* root_test_point_trigger_select: rw64, reset unknown; SGI SN2 PROM image
+ * 10.54: NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_ROOT_TEST_POINT_TRIGGER_SELECT_OFFSET 0x1006010u
 /* established */
@@ -2288,7 +2382,8 @@
  * PROM register R4_BRANCH1_TEST_POINT_SELECT. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* branch1_test_point_select: rw64, reset unknown */
+/* branch1_test_point_select: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH1_TEST_POINT_SELECT_OFFSET  0x1006020u
 /* established */
@@ -2364,7 +2459,8 @@
  * PROM register R4_BRANCH1_TEST_POINT_COMPARE. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* branch1_test_point_compare: rw64, reset unknown */
+/* branch1_test_point_compare: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH1_TEST_POINT_COMPARE_OFFSET 0x1006028u
 /* established */
@@ -2380,7 +2476,8 @@
  * PROM register R4_BRANCH1_TEST_POINT_TRIGGER_SELECT. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* branch1_test_point_trigger_select: rw64, reset unknown */
+/* branch1_test_point_trigger_select: rw64, reset unknown; SGI SN2 PROM image
+ * 10.54: NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH1_TEST_POINT_TRIGGER_SELECT_OFFSET 0x1006030u
 /* established */
@@ -2452,7 +2549,8 @@
  * PROM register R4_BRANCH2_TEST_POINT_SELECT. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* branch2_test_point_select: rw64, reset unknown */
+/* branch2_test_point_select: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH2_TEST_POINT_SELECT_OFFSET  0x1006040u
 /* established */
@@ -2528,7 +2626,8 @@
  * PROM register R4_BRANCH2_TEST_POINT_COMPARE. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* branch2_test_point_compare: rw64, reset unknown */
+/* branch2_test_point_compare: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH2_TEST_POINT_COMPARE_OFFSET 0x1006048u
 /* established */
@@ -2544,7 +2643,8 @@
  * PROM register R4_BRANCH2_TEST_POINT_TRIGGER_SELECT. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* branch2_test_point_trigger_select: rw64, reset unknown */
+/* branch2_test_point_trigger_select: rw64, reset unknown; SGI SN2 PROM image
+ * 10.54: NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH2_TEST_POINT_TRIGGER_SELECT_OFFSET 0x1006050u
 /* established */
@@ -2616,7 +2716,8 @@
  * PROM register R4_BRANCH1_DEBUG_DATA. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* branch1_debug_data: r64, reset unknown */
+/* branch1_debug_data: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH1_DEBUG_DATA_OFFSET         0x1007100u
 #define ROUTER_NL4_BRANCH1_DEBUG_DATA_TRIG_SHIFT     32 /* established */
@@ -2630,7 +2731,8 @@
  * PROM register R4_BRANCH2_DEBUG_DATA. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* branch2_debug_data: r64, reset unknown */
+/* branch2_debug_data: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_BRANCH2_DEBUG_DATA_OFFSET         0x1007108u
 #define ROUTER_NL4_BRANCH2_DEBUG_DATA_TRIG_SHIFT     32 /* established */
@@ -2644,7 +2746,8 @@
  * PROM register R4_ROOT_DEBUG_DATA. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* root_debug_data: r64, reset unknown */
+/* root_debug_data: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_ROOT_DEBUG_DATA_OFFSET            0x1007110u
 #define ROUTER_NL4_ROOT_DEBUG_DATA_TRIG_SHIFT        32 /* established */
@@ -2658,7 +2761,8 @@
  * PROM register R4_STOP_CLK_CONTROL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* stop_clk_control: rw64, reset unknown */
+/* stop_clk_control: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_STOP_CLK_CONTROL_OFFSET           0x1008000u
 #define ROUTER_NL4_STOP_CLK_CONTROL_ENABLE_SHIFT     8 /* established */
@@ -2681,7 +2785,8 @@
  * PROM register R4_STOP_CLK_DELAY_PHASE. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* stop_clk_delay_phase: rw64, reset unknown */
+/* stop_clk_delay_phase: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_STOP_CLK_DELAY_PHASE_OFFSET       0x1008080u
 #define ROUTER_NL4_STOP_CLK_DELAY_PHASE_DELAY_SHIFT  0 /* established */
@@ -2692,7 +2797,8 @@
  * PROM register R4_PERFORMANCE_COUNT0_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count0_control: rw64, reset unknown */
+/* performance_count0_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT0_CONTROL_OFFSET 0x1080000u
 /* established */
@@ -2761,7 +2867,8 @@
  * PROM register R4_PERFORMANCE_COUNT1_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count1_control: rw64, reset unknown */
+/* performance_count1_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT1_CONTROL_OFFSET 0x1090000u
 /* established */
@@ -2830,7 +2937,8 @@
  * PROM register R4_PERFORMANCE_COUNT2_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count2_control: rw64, reset unknown */
+/* performance_count2_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT2_CONTROL_OFFSET 0x10a0000u
 /* established */
@@ -2899,7 +3007,8 @@
  * PROM register R4_PERFORMANCE_COUNT3_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count3_control: rw64, reset unknown */
+/* performance_count3_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT3_CONTROL_OFFSET 0x10b0000u
 /* established */
@@ -2968,7 +3077,8 @@
  * PROM register R4_PERFORMANCE_COUNT4_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count4_control: rw64, reset unknown */
+/* performance_count4_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT4_CONTROL_OFFSET 0x10c0000u
 /* established */
@@ -3037,7 +3147,8 @@
  * PROM register R4_PERFORMANCE_COUNT5_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count5_control: rw64, reset unknown */
+/* performance_count5_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT5_CONTROL_OFFSET 0x10d0000u
 /* established */
@@ -3106,7 +3217,8 @@
  * PROM register R4_PERFORMANCE_COUNT6_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count6_control: rw64, reset unknown */
+/* performance_count6_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT6_CONTROL_OFFSET 0x10e0000u
 /* established */
@@ -3175,7 +3287,8 @@
  * PROM register R4_PERFORMANCE_COUNT7_CONTROL. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* performance_count7_control: rw64, reset unknown */
+/* performance_count7_control: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNT7_CONTROL_OFFSET 0x10f0000u
 /* established */
@@ -3244,7 +3357,8 @@
  * PROM register R4_PROFILE_DN_CONTROL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* profile_dn_control: rw64, reset unknown */
+/* profile_dn_control: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PROFILE_DN_CONTROL_OFFSET         0x1100000u
 #define ROUTER_NL4_PROFILE_DN_CONTROL_MODE_SHIFT     7 /* established */
@@ -3264,7 +3378,8 @@
  * PROM register R4_PROFILE_PEAK_CONTROL. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* profile_peak_control: rw64, reset unknown */
+/* profile_peak_control: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PROFILE_PEAK_CONTROL_OFFSET       0x1100080u
 #define ROUTER_NL4_PROFILE_PEAK_CONTROL_POLARITY_SHIFT 6 /* established */
@@ -3281,7 +3396,8 @@
  * PROM register R4_PROFILE_RANGE. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* profile_range: rw64, reset unknown */
+/* profile_range: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PROFILE_RANGE_OFFSET              0x1100100u
 #define ROUTER_NL4_PROFILE_RANGE_RANGE7_SHIFT        56 /* established */
@@ -3313,7 +3429,8 @@
  * PROM register R4_PROFILE_UP_CONTROL. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* profile_up_control: rw64, reset unknown */
+/* profile_up_control: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PROFILE_UP_CONTROL_OFFSET         0x1100180u
 #define ROUTER_NL4_PROFILE_UP_CONTROL_MODE_SHIFT     7 /* established */
@@ -3333,7 +3450,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_0. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_0: rw64, reset unknown */
+/* perf_trig_pattern_0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_0_OFFSET        0x1100200u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_0_BIT_EN_SHIFT  32 /* established */
@@ -3347,7 +3465,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_1. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_1: rw64, reset unknown */
+/* perf_trig_pattern_1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_1_OFFSET        0x1100208u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_1_BIT_EN_SHIFT  32 /* established */
@@ -3361,7 +3480,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_2. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_2: rw64, reset unknown */
+/* perf_trig_pattern_2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_2_OFFSET        0x1100210u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_2_BIT_EN_SHIFT  32 /* established */
@@ -3375,7 +3495,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_3. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_3: rw64, reset unknown */
+/* perf_trig_pattern_3: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_3_OFFSET        0x1100218u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_3_BIT_EN_SHIFT  32 /* established */
@@ -3389,7 +3510,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_4. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_4: rw64, reset unknown */
+/* perf_trig_pattern_4: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_4_OFFSET        0x1100220u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_4_BIT_EN_SHIFT  32 /* established */
@@ -3403,7 +3525,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_5. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_5: rw64, reset unknown */
+/* perf_trig_pattern_5: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_5_OFFSET        0x1100228u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_5_BIT_EN_SHIFT  32 /* established */
@@ -3417,7 +3540,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_6. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_6: rw64, reset unknown */
+/* perf_trig_pattern_6: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_6_OFFSET        0x1100230u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_6_BIT_EN_SHIFT  32 /* established */
@@ -3431,7 +3555,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_7. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_7: rw64, reset unknown */
+/* perf_trig_pattern_7: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_7_OFFSET        0x1100238u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_7_BIT_EN_SHIFT  32 /* established */
@@ -3445,7 +3570,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_8. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_8: rw64, reset unknown */
+/* perf_trig_pattern_8: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_8_OFFSET        0x1100240u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_8_BIT_EN_SHIFT  32 /* established */
@@ -3459,7 +3585,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_9. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_9: rw64, reset unknown */
+/* perf_trig_pattern_9: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_9_OFFSET        0x1100248u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_9_BIT_EN_SHIFT  32 /* established */
@@ -3473,7 +3600,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_10. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_10: rw64, reset unknown */
+/* perf_trig_pattern_10: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_10_OFFSET       0x1100250u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_10_BIT_EN_SHIFT 32 /* established */
@@ -3487,7 +3615,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_11. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_11: rw64, reset unknown */
+/* perf_trig_pattern_11: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_11_OFFSET       0x1100258u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_11_BIT_EN_SHIFT 32 /* established */
@@ -3501,7 +3630,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_12. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_12: rw64, reset unknown */
+/* perf_trig_pattern_12: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_12_OFFSET       0x1100260u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_12_BIT_EN_SHIFT 32 /* established */
@@ -3515,7 +3645,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_13. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_13: rw64, reset unknown */
+/* perf_trig_pattern_13: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_13_OFFSET       0x1100268u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_13_BIT_EN_SHIFT 32 /* established */
@@ -3529,7 +3660,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_14. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_14: rw64, reset unknown */
+/* perf_trig_pattern_14: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_14_OFFSET       0x1100270u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_14_BIT_EN_SHIFT 32 /* established */
@@ -3543,7 +3675,8 @@
  * PROM register R4_PERF_TRIG_PATTERN_15. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* perf_trig_pattern_15: rw64, reset unknown */
+/* perf_trig_pattern_15: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERF_TRIG_PATTERN_15_OFFSET       0x1100278u
 #define ROUTER_NL4_PERF_TRIG_PATTERN_15_BIT_EN_SHIFT 32 /* established */
@@ -3557,7 +3690,8 @@
  * PROM register R4_PERFORMANCE_COUNTER0. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter0: rw64, reset unknown */
+/* performance_counter0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER0_OFFSET       0x1110000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER0_COUNT_SHIFT  0 /* established */
@@ -3568,7 +3702,8 @@
  * PROM register R4_PERFORMANCE_COUNTER1. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter1: rw64, reset unknown */
+/* performance_counter1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER1_OFFSET       0x1120000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER1_COUNT_SHIFT  0 /* established */
@@ -3579,7 +3714,8 @@
  * PROM register R4_PERFORMANCE_COUNTER2. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter2: rw64, reset unknown */
+/* performance_counter2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER2_OFFSET       0x1130000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER2_COUNT_SHIFT  0 /* established */
@@ -3590,7 +3726,8 @@
  * PROM register R4_PERFORMANCE_COUNTER3. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter3: rw64, reset unknown */
+/* performance_counter3: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER3_OFFSET       0x1140000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER3_COUNT_SHIFT  0 /* established */
@@ -3601,7 +3738,8 @@
  * PROM register R4_PERFORMANCE_COUNTER4. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter4: rw64, reset unknown */
+/* performance_counter4: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER4_OFFSET       0x1150000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER4_COUNT_SHIFT  0 /* established */
@@ -3612,7 +3750,8 @@
  * PROM register R4_PERFORMANCE_COUNTER5. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter5: rw64, reset unknown */
+/* performance_counter5: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER5_OFFSET       0x1160000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER5_COUNT_SHIFT  0 /* established */
@@ -3623,7 +3762,8 @@
  * PROM register R4_PERFORMANCE_COUNTER6. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter6: rw64, reset unknown */
+/* performance_counter6: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER6_OFFSET       0x1170000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER6_COUNT_SHIFT  0 /* established */
@@ -3634,7 +3774,8 @@
  * PROM register R4_PERFORMANCE_COUNTER7. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* performance_counter7: rw64, reset unknown */
+/* performance_counter7: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PERFORMANCE_COUNTER7_OFFSET       0x1180000u
 #define ROUTER_NL4_PERFORMANCE_COUNTER7_COUNT_SHIFT  0 /* established */
@@ -3645,7 +3786,8 @@
  * PROM register R4_PROFILE_COUNTER. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* profile_counter: rw64, reset unknown */
+/* profile_counter: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PROFILE_COUNTER_OFFSET            0x1190000u
 #define ROUTER_NL4_PROFILE_COUNTER_COUNTER_SHIFT     0 /* established */
@@ -3656,7 +3798,8 @@
  * PROM register R4_PROFILE_PEAK. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* profile_peak: rw64, reset unknown */
+/* profile_peak: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PROFILE_PEAK_OFFSET               0x1190080u
 #define ROUTER_NL4_PROFILE_PEAK_COUNTER_SHIFT        0 /* established */
@@ -3667,7 +3810,8 @@
  * PROM register R4_PORTA_VC0_N_COUNT_INIT; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_vc0_n_count_init: rw64, reset unknown */
+/* port_vc0_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_VC0_N_COUNT_INIT_OFFSET      0x2000010u
 #define ROUTER_NL4_PORT_VC0_N_COUNT_INIT_COUNT       8
@@ -3713,7 +3857,8 @@
  * PROM register R4_PORTA_VC1_N_COUNT_INIT; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_vc1_n_count_init: rw64, reset unknown */
+/* port_vc1_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_VC1_N_COUNT_INIT_OFFSET      0x2000018u
 #define ROUTER_NL4_PORT_VC1_N_COUNT_INIT_COUNT       8
@@ -3759,7 +3904,8 @@
  * PROM register R4_PORTA_VC2_N_COUNT_INIT; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_vc2_n_count_init: rw64, reset unknown */
+/* port_vc2_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_VC2_N_COUNT_INIT_OFFSET      0x2000020u
 #define ROUTER_NL4_PORT_VC2_N_COUNT_INIT_COUNT       8
@@ -3805,7 +3951,8 @@
  * PROM register R4_PORTA_VC3_N_COUNT_INIT; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_vc3_n_count_init: rw64, reset unknown */
+/* port_vc3_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_VC3_N_COUNT_INIT_OFFSET      0x2000028u
 #define ROUTER_NL4_PORT_VC3_N_COUNT_INIT_COUNT       8
@@ -3851,7 +3998,8 @@
  * PROM register R4_PORTLB_ARBL_VC0_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbl_vc0_n_count_init: rw64, reset unknown */
+/* portlb_arbl_vc0_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBL_VC0_N_COUNT_INIT_OFFSET 0x2000120u
 /* established */
@@ -3875,7 +4023,8 @@
  * PROM register R4_PORTLB_ARBL_VC1_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbl_vc1_n_count_init: rw64, reset unknown */
+/* portlb_arbl_vc1_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBL_VC1_N_COUNT_INIT_OFFSET 0x2000128u
 /* established */
@@ -3899,7 +4048,8 @@
  * PROM register R4_PORTLB_ARBL_VC2_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbl_vc2_n_count_init: rw64, reset unknown */
+/* portlb_arbl_vc2_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBL_VC2_N_COUNT_INIT_OFFSET 0x2000130u
 /* established */
@@ -3923,7 +4073,8 @@
  * PROM register R4_PORTLB_ARBL_VC3_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbl_vc3_n_count_init: rw64, reset unknown */
+/* portlb_arbl_vc3_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBL_VC3_N_COUNT_INIT_OFFSET 0x2000138u
 /* established */
@@ -3947,7 +4098,8 @@
  * PROM register R4_PORTLB_ARBR_VC0_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbr_vc0_n_count_init: rw64, reset unknown */
+/* portlb_arbr_vc0_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBR_VC0_N_COUNT_INIT_OFFSET 0x2000140u
 /* established */
@@ -3971,7 +4123,8 @@
  * PROM register R4_PORTLB_ARBR_VC1_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbr_vc1_n_count_init: rw64, reset unknown */
+/* portlb_arbr_vc1_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBR_VC1_N_COUNT_INIT_OFFSET 0x2000148u
 /* established */
@@ -3995,7 +4148,8 @@
  * PROM register R4_PORTLB_ARBR_VC2_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbr_vc2_n_count_init: rw64, reset unknown */
+/* portlb_arbr_vc2_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBR_VC2_N_COUNT_INIT_OFFSET 0x2000150u
 /* established */
@@ -4019,7 +4173,8 @@
  * PROM register R4_PORTLB_ARBR_VC3_N_COUNT_INIT. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* portlb_arbr_vc3_n_count_init: rw64, reset unknown */
+/* portlb_arbr_vc3_n_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBR_VC3_N_COUNT_INIT_OFFSET 0x2000158u
 /* established */
@@ -4043,7 +4198,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* porta_d_count_init: rw64, reset unknown */
+/* porta_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTA_D_COUNT_INIT_OFFSET         0x2000400u
 #define ROUTER_NL4_PORTA_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4063,7 +4219,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* portb_d_count_init: rw64, reset unknown */
+/* portb_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTB_D_COUNT_INIT_OFFSET         0x2000408u
 #define ROUTER_NL4_PORTB_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4083,7 +4240,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* portg_d_count_init: rw64, reset unknown */
+/* portg_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTG_D_COUNT_INIT_OFFSET         0x2000410u
 #define ROUTER_NL4_PORTG_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4103,7 +4261,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* porth_d_count_init: rw64, reset unknown */
+/* porth_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTH_D_COUNT_INIT_OFFSET         0x2000418u
 #define ROUTER_NL4_PORTH_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4123,7 +4282,8 @@
  * PROM register R4_PORTLB_ARBL_D_COUNT_INIT. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* portlb_arbl_d_count_init: rw64, reset unknown */
+/* portlb_arbl_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBL_D_COUNT_INIT_OFFSET   0x2000420u
 /* established */
@@ -4145,7 +4305,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* portc_d_count_init: rw64, reset unknown */
+/* portc_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTC_D_COUNT_INIT_OFFSET         0x2000428u
 #define ROUTER_NL4_PORTC_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4165,7 +4326,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* portd_d_count_init: rw64, reset unknown */
+/* portd_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTD_D_COUNT_INIT_OFFSET         0x2000430u
 #define ROUTER_NL4_PORTD_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4185,7 +4347,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* porte_d_count_init: rw64, reset unknown */
+/* porte_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTE_D_COUNT_INIT_OFFSET         0x2000438u
 #define ROUTER_NL4_PORTE_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4205,7 +4368,8 @@
  * PROM register R4_PORTA_D_COUNT_INIT. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* portf_d_count_init: rw64, reset unknown */
+/* portf_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORTF_D_COUNT_INIT_OFFSET         0x2000440u
 #define ROUTER_NL4_PORTF_D_COUNT_INIT_D_INIT_VC3_SHIFT 24 /* established */
@@ -4225,7 +4389,8 @@
  * PROM register R4_PORTLB_ARBR_D_COUNT_INIT. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* portlb_arbr_d_count_init: rw64, reset unknown */
+/* portlb_arbr_d_count_init: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORTLB_ARBR_D_COUNT_INIT_OFFSET   0x2000448u
 /* established */
@@ -4247,7 +4412,8 @@
  * PROM register R4_THROTTLE_ENABLE_ARBL. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* throttle_enable_arbl: rw64, reset unknown */
+/* throttle_enable_arbl: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_THROTTLE_ENABLE_ARBL_OFFSET       0x2000500u
 /* established */
@@ -4383,7 +4549,8 @@
  * PROM register R4_THROTTLE_ENABLE_ARBR. Offset and field positions read from
  * the table; role inferred from the names.
  */
-/* throttle_enable_arbr: rw64, reset unknown */
+/* throttle_enable_arbr: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_THROTTLE_ENABLE_ARBR_OFFSET       0x2000508u
 /* established */
@@ -4519,7 +4686,8 @@
  * PROM register R4_AGE_RATE_PORTA; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* age_rate_port: rw64, reset unknown */
+/* age_rate_port: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_AGE_RATE_PORT_OFFSET              0x2000600u
 #define ROUTER_NL4_AGE_RATE_PORT_COUNT               8
@@ -4556,7 +4724,8 @@
  * PROM register R4_AGE_RATE_PORTLB. Offset and field positions read from the
  * table; role inferred from the names.
  */
-/* age_rate_portlb: rw64, reset unknown */
+/* age_rate_portlb: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_AGE_RATE_PORTLB_OFFSET            0x2000680u
 #define ROUTER_NL4_AGE_RATE_PORTLB_AGE_RATE_ENABLE_SHIFT 63 /* established */
@@ -4597,7 +4766,8 @@
  * PROM register R4_ARBL_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* arbl_test_point_select_512: rw64, reset unknown */
+/* arbl_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_ARBL_TEST_POINT_SELECT_512_OFFSET 0x2002700u
 /* established */
@@ -4669,7 +4839,8 @@
  * PROM register R4_ARBR_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* arbr_test_point_select_512: rw64, reset unknown */
+/* arbr_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_ARBR_TEST_POINT_SELECT_512_OFFSET 0x2002720u
 /* established */
@@ -4741,7 +4912,8 @@
  * PROM register R4_CDQ0_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* cdq0_test_point_select_512: rw64, reset unknown */
+/* cdq0_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_CDQ0_TEST_POINT_SELECT_512_OFFSET 0x2002740u
 /* established */
@@ -4813,7 +4985,8 @@
  * PROM register R4_CDQ1_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* cdq1_test_point_select_512: rw64, reset unknown */
+/* cdq1_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_CDQ1_TEST_POINT_SELECT_512_OFFSET 0x2002760u
 /* established */
@@ -4885,7 +5058,8 @@
  * PROM register R4_CDQ2_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* cdq2_test_point_select_512: rw64, reset unknown */
+/* cdq2_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_CDQ2_TEST_POINT_SELECT_512_OFFSET 0x2002780u
 /* established */
@@ -4957,7 +5131,8 @@
  * PROM register R4_CDQ3_TEST_POINT_SELECT_512. Offset and field positions read
  * from the table; role inferred from the names.
  */
-/* cdq3_test_point_select_512: rw64, reset unknown */
+/* cdq3_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_CDQ3_TEST_POINT_SELECT_512_OFFSET 0x2002800u
 /* established */
@@ -5029,7 +5204,8 @@
  * PROM register R4_PORTA_LOCAL_TABLE; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_local_table: rw64, reset unknown */
+/* port_local_table: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LOCAL_TABLE_OFFSET           0x8000000u
 #define ROUTER_NL4_PORT_LOCAL_TABLE_COUNT            8
@@ -5045,7 +5221,8 @@
  * PROM register R4_PORTA_GLOBAL_TABLE; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_global_table: rw64, reset unknown */
+/* port_global_table: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_GLOBAL_TABLE_OFFSET          0x8001000u
 #define ROUTER_NL4_PORT_GLOBAL_TABLE_COUNT           8
@@ -5061,7 +5238,8 @@
  * PROM register R4_PORTA_NEIGHBOR_TABLE; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_neighbor_table: rw64, reset unknown */
+/* port_neighbor_table: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_NEIGHBOR_TABLE_OFFSET        0x8001800u
 #define ROUTER_NL4_PORT_NEIGHBOR_TABLE_COUNT         8
@@ -5077,7 +5255,8 @@
  * PROM register R4_PORTA_PARMS; one per port A to H. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* port_parms: rw64, reset unknown */
+/* port_parms: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_PORT_PARMS_OFFSET                 0x8001840u
 #define ROUTER_NL4_PORT_PARMS_COUNT                  8
@@ -5161,7 +5340,8 @@
  * PROM register R4_PORTA_SPRAY_DIR; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_spray_dir: rw64, reset unknown */
+/* port_spray_dir: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_SPRAY_DIR_OFFSET             0x8001848u
 #define ROUTER_NL4_PORT_SPRAY_DIR_COUNT              8
@@ -5192,7 +5372,8 @@
  * PROM register R4_PORTA_SPRAY_CMD_3F_0; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_spray_cmd_3f_0: rw64, reset unknown */
+/* port_spray_cmd_3f_0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_SPRAY_CMD_3F_0_OFFSET        0x8001850u
 #define ROUTER_NL4_PORT_SPRAY_CMD_3F_0_COUNT         8
@@ -5205,7 +5386,8 @@
  * PROM register R4_PORTA_SPRAY_CMD_7F_40; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_spray_cmd_7f_40: rw64, reset unknown */
+/* port_spray_cmd_7f_40: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_SPRAY_CMD_7F_40_OFFSET       0x8001858u
 #define ROUTER_NL4_PORT_SPRAY_CMD_7F_40_COUNT        8
@@ -5218,7 +5400,8 @@
  * PROM register R4_PORTA_SPRAY_CMD_BF_80; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_spray_cmd_bf_80: rw64, reset unknown */
+/* port_spray_cmd_bf_80: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_SPRAY_CMD_BF_80_OFFSET       0x8001860u
 #define ROUTER_NL4_PORT_SPRAY_CMD_BF_80_COUNT        8
@@ -5231,7 +5414,8 @@
  * PROM register R4_PORTA_SPRAY_CMD_FF_C0; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_spray_cmd_ff_c0: rw64, reset unknown */
+/* port_spray_cmd_ff_c0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink
+ * 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_SPRAY_CMD_FF_C0_OFFSET       0x8001868u
 #define ROUTER_NL4_PORT_SPRAY_CMD_FF_C0_COUNT        8
@@ -5244,7 +5428,8 @@
  * PROM register R4_PORTA_LLP_CONFIG; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_config: rw64, reset unknown */
+/* port_llp_config: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_CONFIG_OFFSET            0x8001888u
 #define ROUTER_NL4_PORT_LLP_CONFIG_COUNT             8
@@ -5269,7 +5454,8 @@
  * PROM register R4_PORTA_LLP_TEST_CTL; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_test_ctl: rw64, reset unknown */
+/* port_llp_test_ctl: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_TEST_CTL_OFFSET          0x8001890u
 #define ROUTER_NL4_PORT_LLP_TEST_CTL_COUNT           8
@@ -5315,7 +5501,8 @@
  * PROM register R4_PORTA_LLP_STATE; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_state: r64, reset unknown */
+/* port_llp_state: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_STATE_OFFSET             0x8001898u
 #define ROUTER_NL4_PORT_LLP_STATE_COUNT              8
@@ -5334,7 +5521,8 @@
  * PROM register R4_PORTA_LLP_ERR1; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_err1: rw64, reset unknown */
+/* port_llp_err1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_ERR1_OFFSET              0x80018a0u
 #define ROUTER_NL4_PORT_LLP_ERR1_COUNT               8
@@ -5353,7 +5541,8 @@
  * PROM register R4_PORTA_LLP_ERR2; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_err2: rw64, reset unknown */
+/* port_llp_err2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_ERR2_OFFSET              0x80018a8u
 #define ROUTER_NL4_PORT_LLP_ERR2_COUNT               8
@@ -5381,7 +5570,8 @@
  * PROM register R4_PORTA_LLP_CAPT_WD1; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_capt_wd1: r64, reset unknown */
+/* port_llp_capt_wd1: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_CAPT_WD1_OFFSET          0x80018b0u
 #define ROUTER_NL4_PORT_LLP_CAPT_WD1_COUNT           8
@@ -5394,7 +5584,8 @@
  * PROM register R4_PORTA_LLP_CAPT_WD2; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_capt_wd2: r64, reset unknown */
+/* port_llp_capt_wd2: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_CAPT_WD2_OFFSET          0x80018b8u
 #define ROUTER_NL4_PORT_LLP_CAPT_WD2_COUNT           8
@@ -5407,7 +5598,8 @@
  * PROM register R4_PORTA_LLP_CAPT_SBCB; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_capt_sbcb: r64, reset unknown */
+/* port_llp_capt_sbcb: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_CAPT_SBCB_OFFSET         0x80018c0u
 #define ROUTER_NL4_PORT_LLP_CAPT_SBCB_COUNT          8
@@ -5436,7 +5628,8 @@
  * PROM register R4_PORTA_CREDIT; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_credit: rw64, reset unknown */
+/* port_credit: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_PORT_CREDIT_OFFSET                0x80018c8u
 #define ROUTER_NL4_PORT_CREDIT_COUNT                 8
@@ -5470,7 +5663,8 @@
  * PROM register R4_PORTA_DEBIT; one per port A to H. Offset and field positions
  * read from the table; role inferred from the names.
  */
-/* port_debit: rw64, reset unknown */
+/* port_debit: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4 router
+ * register description table */
 /* established */
 #define ROUTER_NL4_PORT_DEBIT_OFFSET                 0x80018d0u
 #define ROUTER_NL4_PORT_DEBIT_COUNT                  8
@@ -5513,7 +5707,8 @@
  * PROM register R4_PORTA_CREDIT_STATE; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_credit_state: r64, reset unknown */
+/* port_credit_state: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_CREDIT_STATE_OFFSET          0x80018d8u
 #define ROUTER_NL4_PORT_CREDIT_STATE_COUNT           8
@@ -5547,7 +5742,8 @@
  * PROM register R4_PORTA_LLP_PKT; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_llp_pkt: rw64, reset unknown */
+/* port_llp_pkt: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_LLP_PKT_OFFSET               0x80018e0u
 #define ROUTER_NL4_PORT_LLP_PKT_COUNT                8
@@ -5560,7 +5756,8 @@
  * PROM register R4_PORTA_ERROR_DETAIL; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_error_detail: r64, reset unknown */
+/* port_error_detail: r64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_ERROR_DETAIL_OFFSET          0x8002000u
 #define ROUTER_NL4_PORT_ERROR_DETAIL_COUNT           8
@@ -5573,7 +5770,8 @@
  * PROM register R4_PORTA_ERROR_DETAIL_CLEAR; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_error_detail_clear: rw64, reset unknown */
+/* port_error_detail_clear: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_ERROR_DETAIL_CLEAR_OFFSET    0x8002100u
 #define ROUTER_NL4_PORT_ERROR_DETAIL_CLEAR_COUNT     8
@@ -5586,7 +5784,8 @@
  * PROM register R4_PORTA_ERROR_SUMMARY; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_error_summary: rw64, reset unknown */
+/* port_error_summary: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_ERROR_SUMMARY_OFFSET         0x8002200u
 #define ROUTER_NL4_PORT_ERROR_SUMMARY_COUNT          8
@@ -5779,7 +5978,8 @@
  * PROM register R4_PORTA_FIRST_ERROR; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_first_error: rw64, reset unknown */
+/* port_first_error: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_FIRST_ERROR_OFFSET           0x8002210u
 #define ROUTER_NL4_PORT_FIRST_ERROR_COUNT            8
@@ -5962,7 +6162,8 @@
  * PROM register R4_PORTA_ERROR_REPORT_MASK; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_error_report_mask: rw64, reset unknown */
+/* port_error_report_mask: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_ERROR_REPORT_MASK_OFFSET     0x8002218u
 #define ROUTER_NL4_PORT_ERROR_REPORT_MASK_COUNT      8
@@ -6158,7 +6359,8 @@
  * PROM register R4_PORTA_TEST_POINT_SELECT_512; one per port A to H. Offset and
  * field positions read from the table; role inferred from the names.
  */
-/* port_test_point_select_512: rw64, reset unknown */
+/* port_test_point_select_512: rw64, reset unknown; SGI SN2 PROM image 10.54:
+ * NUMAlink 4 router register description table */
 /* established */
 #define ROUTER_NL4_PORT_TEST_POINT_SELECT_512_OFFSET 0x8002700u
 #define ROUTER_NL4_PORT_TEST_POINT_SELECT_512_COUNT  8
@@ -6232,7 +6434,8 @@
  * PROM register R4_PORTA_PERF_CONFIG; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_config: rw64, reset unknown */
+/* port_perf_config: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CONFIG_OFFSET           0x8007000u
 #define ROUTER_NL4_PORT_PERF_CONFIG_COUNT            8
@@ -6251,7 +6454,8 @@
  * PROM register R4_PORTA_PERF_CMD_LO; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cmd_lo: rw64, reset unknown */
+/* port_perf_cmd_lo: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CMD_LO_OFFSET           0x8007008u
 #define ROUTER_NL4_PORT_PERF_CMD_LO_COUNT            8
@@ -6285,7 +6489,8 @@
  * PROM register R4_PORTA_PERF_CMD_UP; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cmd_up: rw64, reset unknown */
+/* port_perf_cmd_up: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CMD_UP_OFFSET           0x8007010u
 #define ROUTER_NL4_PORT_PERF_CMD_UP_COUNT            8
@@ -6319,7 +6524,8 @@
  * PROM register R4_PORTA_PERF_CNTR0; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr0: rw64, reset unknown */
+/* port_perf_cntr0: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR0_OFFSET            0x8007018u
 #define ROUTER_NL4_PORT_PERF_CNTR0_COUNT             8
@@ -6332,7 +6538,8 @@
  * PROM register R4_PORTA_PERF_CNTR1; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr1: rw64, reset unknown */
+/* port_perf_cntr1: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR1_OFFSET            0x8007020u
 #define ROUTER_NL4_PORT_PERF_CNTR1_COUNT             8
@@ -6345,7 +6552,8 @@
  * PROM register R4_PORTA_PERF_CNTR2; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr2: rw64, reset unknown */
+/* port_perf_cntr2: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR2_OFFSET            0x8007028u
 #define ROUTER_NL4_PORT_PERF_CNTR2_COUNT             8
@@ -6358,7 +6566,8 @@
  * PROM register R4_PORTA_PERF_CNTR3; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr3: rw64, reset unknown */
+/* port_perf_cntr3: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR3_OFFSET            0x8007030u
 #define ROUTER_NL4_PORT_PERF_CNTR3_COUNT             8
@@ -6371,7 +6580,8 @@
  * PROM register R4_PORTA_PERF_CNTR4; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr4: rw64, reset unknown */
+/* port_perf_cntr4: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR4_OFFSET            0x8007038u
 #define ROUTER_NL4_PORT_PERF_CNTR4_COUNT             8
@@ -6384,7 +6594,8 @@
  * PROM register R4_PORTA_PERF_CNTR5; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr5: rw64, reset unknown */
+/* port_perf_cntr5: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR5_OFFSET            0x8007040u
 #define ROUTER_NL4_PORT_PERF_CNTR5_COUNT             8
@@ -6397,7 +6608,8 @@
  * PROM register R4_PORTA_PERF_CNTR6; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr6: rw64, reset unknown */
+/* port_perf_cntr6: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR6_OFFSET            0x8007048u
 #define ROUTER_NL4_PORT_PERF_CNTR6_COUNT             8
@@ -6410,7 +6622,8 @@
  * PROM register R4_PORTA_PERF_CNTR7; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr7: rw64, reset unknown */
+/* port_perf_cntr7: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR7_OFFSET            0x8007050u
 #define ROUTER_NL4_PORT_PERF_CNTR7_COUNT             8
@@ -6423,7 +6636,8 @@
  * PROM register R4_PORTA_PERF_CNTR8; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr8: rw64, reset unknown */
+/* port_perf_cntr8: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR8_OFFSET            0x8007058u
 #define ROUTER_NL4_PORT_PERF_CNTR8_COUNT             8
@@ -6436,7 +6650,8 @@
  * PROM register R4_PORTA_PERF_CNTR9; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr9: rw64, reset unknown */
+/* port_perf_cntr9: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR9_OFFSET            0x8007060u
 #define ROUTER_NL4_PORT_PERF_CNTR9_COUNT             8
@@ -6449,7 +6664,8 @@
  * PROM register R4_PORTA_PERF_CNTR10; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr10: rw64, reset unknown */
+/* port_perf_cntr10: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR10_OFFSET           0x8007068u
 #define ROUTER_NL4_PORT_PERF_CNTR10_COUNT            8
@@ -6462,7 +6678,8 @@
  * PROM register R4_PORTA_PERF_CNTR11; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr11: rw64, reset unknown */
+/* port_perf_cntr11: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR11_OFFSET           0x8007070u
 #define ROUTER_NL4_PORT_PERF_CNTR11_COUNT            8
@@ -6475,7 +6692,8 @@
  * PROM register R4_PORTA_PERF_CNTR12; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr12: rw64, reset unknown */
+/* port_perf_cntr12: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR12_OFFSET           0x8007078u
 #define ROUTER_NL4_PORT_PERF_CNTR12_COUNT            8
@@ -6488,7 +6706,8 @@
  * PROM register R4_PORTA_PERF_CNTR13; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr13: rw64, reset unknown */
+/* port_perf_cntr13: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR13_OFFSET           0x8007080u
 #define ROUTER_NL4_PORT_PERF_CNTR13_COUNT            8
@@ -6501,7 +6720,8 @@
  * PROM register R4_PORTA_PERF_CNTR14; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr14: rw64, reset unknown */
+/* port_perf_cntr14: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR14_OFFSET           0x8007088u
 #define ROUTER_NL4_PORT_PERF_CNTR14_COUNT            8
@@ -6514,7 +6734,8 @@
  * PROM register R4_PORTA_PERF_CNTR15; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr15: rw64, reset unknown */
+/* port_perf_cntr15: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR15_OFFSET           0x8007090u
 #define ROUTER_NL4_PORT_PERF_CNTR15_COUNT            8
@@ -6527,7 +6748,8 @@
  * PROM register R4_PORTA_PERF_CNTR16; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr16: rw64, reset unknown */
+/* port_perf_cntr16: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR16_OFFSET           0x8007098u
 #define ROUTER_NL4_PORT_PERF_CNTR16_COUNT            8
@@ -6540,7 +6762,8 @@
  * PROM register R4_PORTA_PERF_CNTR17; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr17: rw64, reset unknown */
+/* port_perf_cntr17: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR17_OFFSET           0x80070a0u
 #define ROUTER_NL4_PORT_PERF_CNTR17_COUNT            8
@@ -6553,7 +6776,8 @@
  * PROM register R4_PORTA_PERF_CNTR18; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr18: rw64, reset unknown */
+/* port_perf_cntr18: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR18_OFFSET           0x80070a8u
 #define ROUTER_NL4_PORT_PERF_CNTR18_COUNT            8
@@ -6566,7 +6790,8 @@
  * PROM register R4_PORTA_PERF_CNTR19; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr19: rw64, reset unknown */
+/* port_perf_cntr19: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR19_OFFSET           0x80070b0u
 #define ROUTER_NL4_PORT_PERF_CNTR19_COUNT            8
@@ -6579,7 +6804,8 @@
  * PROM register R4_PORTA_PERF_CNTR20; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr20: rw64, reset unknown */
+/* port_perf_cntr20: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR20_OFFSET           0x80070b8u
 #define ROUTER_NL4_PORT_PERF_CNTR20_COUNT            8
@@ -6592,7 +6818,8 @@
  * PROM register R4_PORTA_PERF_CNTR21; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr21: rw64, reset unknown */
+/* port_perf_cntr21: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR21_OFFSET           0x80070c0u
 #define ROUTER_NL4_PORT_PERF_CNTR21_COUNT            8
@@ -6605,7 +6832,8 @@
  * PROM register R4_PORTA_PERF_CNTR22; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr22: rw64, reset unknown */
+/* port_perf_cntr22: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR22_OFFSET           0x80070c8u
 #define ROUTER_NL4_PORT_PERF_CNTR22_COUNT            8
@@ -6618,7 +6846,8 @@
  * PROM register R4_PORTA_PERF_CNTR23; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr23: rw64, reset unknown */
+/* port_perf_cntr23: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR23_OFFSET           0x80070d0u
 #define ROUTER_NL4_PORT_PERF_CNTR23_COUNT            8
@@ -6631,7 +6860,8 @@
  * PROM register R4_PORTA_PERF_CNTR24; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr24: rw64, reset unknown */
+/* port_perf_cntr24: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR24_OFFSET           0x80070d8u
 #define ROUTER_NL4_PORT_PERF_CNTR24_COUNT            8
@@ -6644,7 +6874,8 @@
  * PROM register R4_PORTA_PERF_CNTR25; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr25: rw64, reset unknown */
+/* port_perf_cntr25: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR25_OFFSET           0x80070e0u
 #define ROUTER_NL4_PORT_PERF_CNTR25_COUNT            8
@@ -6657,7 +6888,8 @@
  * PROM register R4_PORTA_PERF_CNTR26; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr26: rw64, reset unknown */
+/* port_perf_cntr26: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR26_OFFSET           0x80070e8u
 #define ROUTER_NL4_PORT_PERF_CNTR26_COUNT            8
@@ -6670,7 +6902,8 @@
  * PROM register R4_PORTA_PERF_CNTR27; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr27: rw64, reset unknown */
+/* port_perf_cntr27: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR27_OFFSET           0x80070f0u
 #define ROUTER_NL4_PORT_PERF_CNTR27_COUNT            8
@@ -6683,7 +6916,8 @@
  * PROM register R4_PORTA_PERF_CNTR28; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr28: rw64, reset unknown */
+/* port_perf_cntr28: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR28_OFFSET           0x80070f8u
 #define ROUTER_NL4_PORT_PERF_CNTR28_COUNT            8
@@ -6696,7 +6930,8 @@
  * PROM register R4_PORTA_PERF_CNTR29; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr29: rw64, reset unknown */
+/* port_perf_cntr29: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR29_OFFSET           0x8007100u
 #define ROUTER_NL4_PORT_PERF_CNTR29_COUNT            8
@@ -6709,7 +6944,8 @@
  * PROM register R4_PORTA_PERF_CNTR30; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr30: rw64, reset unknown */
+/* port_perf_cntr30: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR30_OFFSET           0x8007108u
 #define ROUTER_NL4_PORT_PERF_CNTR30_COUNT            8
@@ -6722,7 +6958,8 @@
  * PROM register R4_PORTA_PERF_CNTR31; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr31: rw64, reset unknown */
+/* port_perf_cntr31: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR31_OFFSET           0x8007110u
 #define ROUTER_NL4_PORT_PERF_CNTR31_COUNT            8
@@ -6735,7 +6972,8 @@
  * PROM register R4_PORTA_PERF_CNTR32; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr32: rw64, reset unknown */
+/* port_perf_cntr32: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR32_OFFSET           0x8007118u
 #define ROUTER_NL4_PORT_PERF_CNTR32_COUNT            8
@@ -6748,7 +6986,8 @@
  * PROM register R4_PORTA_PERF_CNTR33; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr33: rw64, reset unknown */
+/* port_perf_cntr33: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR33_OFFSET           0x8007120u
 #define ROUTER_NL4_PORT_PERF_CNTR33_COUNT            8
@@ -6761,7 +7000,8 @@
  * PROM register R4_PORTA_PERF_CNTR34; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr34: rw64, reset unknown */
+/* port_perf_cntr34: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR34_OFFSET           0x8007128u
 #define ROUTER_NL4_PORT_PERF_CNTR34_COUNT            8
@@ -6774,7 +7014,8 @@
  * PROM register R4_PORTA_PERF_CNTR35; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr35: rw64, reset unknown */
+/* port_perf_cntr35: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR35_OFFSET           0x8007130u
 #define ROUTER_NL4_PORT_PERF_CNTR35_COUNT            8
@@ -6787,7 +7028,8 @@
  * PROM register R4_PORTA_PERF_CNTR36; one per port A to H. Offset and field
  * positions read from the table; role inferred from the names.
  */
-/* port_perf_cntr36: rw64, reset unknown */
+/* port_perf_cntr36: rw64, reset unknown; SGI SN2 PROM image 10.54: NUMAlink 4
+ * router register description table */
 /* established */
 #define ROUTER_NL4_PORT_PERF_CNTR36_OFFSET           0x8007138u
 #define ROUTER_NL4_PORT_PERF_CNTR36_COUNT            8

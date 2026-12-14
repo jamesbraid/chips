@@ -1,7 +1,7 @@
 """generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4c3ea2546f72bcace270f575e55b39b69ccbbb218f4ea2c4bd2699014b6f3a17
+input sha256 693961c0592ab47d69ed7413b7439282ba8ca1d87ce04940e18fa8fea8b500f3
 Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)"""
 
 UNIT = 'synergy'
