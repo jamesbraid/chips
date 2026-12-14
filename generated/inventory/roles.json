@@ -1389,6 +1389,7 @@
 "PROMOP_REG":["id holds a magic id mask id plus a command in bits # # and options in bits # #"],
 "PageMask":["pagemask outside the seven legal values leaves translation undefined"],
 "Partition":["id then id and the path id naming its own c brick each partition has one cpu bearing hub so it is its own master and sets its ii scratch # bit #"],
+"PenPartner":["the public linux driver id id id and id the pen device mode select and the usb hid # # specification report id global item get report get set protocol boot mouse format printed pp"],
 "PerfControl":["code id is slip cycles on # x and external cache misses on # x"],
 "Ph_ResetSCSI":["id # saves scb bytes id and id writes them id and id writes id # clears them id id writes id # assert scsi reset unpauses polls id for id writes id # clears the reset interrupt in id id reads id writes id id id the value read with bit # cleared id # then calls the delay routine with # restores the saved scb bytes and sets id software expectation nt"],
 "PortFacts":["id for port # over the handshake"],
