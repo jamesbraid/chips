@@ -65,9 +65,9 @@ faces and the error command word are answered in [routing-and-diagnostics.md](ro
   and `index < 1025` on type 1. The bound lets one index through past the 128 and 1024 entries the attach clears;
   whether that is slack in the check or a real extra entry is unknown.
 - **Windows above the registers** (census `census-windows.tsv`, handed to the IOC3, IOC4 and PCI-configuration work):
-  PCI type 0 configuration at `0x20000` (4 KB per device slot), type 1 configuration at `0x28000`, external translation
+  PCI type 0 configuration at `0x20000` to `0x27fff` for devices 0 to 7 (4 KB per device slot), type 1 configuration at `0x28000`, external translation
   RAM at `0x80000`, device windows from `0x200000` (the driver's own buckets: 2 MB at `0x200000` and `0x400000`, 1 MB at
-  `0x600000` and at each 1 MB step above). Nothing resolved touches `0x30000` (interrupt acknowledge) or `0xc00000`
+  `0x600000` and at each 1 MB step above, devices 2 to 7 filling `0x600000` to `0xbfffff`). Nothing resolved touches `0x30000` (interrupt acknowledge) or `0xc00000`
   (external flash window).
 - **Console record's configuration base.** On IP27 the console record in the configuration block stores the type 0
   configuration alias of the console IOC3's slot (`0x20000 + 0x1000 * device` in the widget window), not its device window:

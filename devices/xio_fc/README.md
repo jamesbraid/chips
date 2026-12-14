@@ -245,7 +245,7 @@ the board; it agrees with the driver's use and with the kernel's I/O-only decode
 | 0 | 0x10 | I/O space | 256 bytes | primary register window (`PCIIO_SPACE_WIN(0)`) |
 | 1 and 2 | 0x14, 0x18 | one 64-bit non-prefetchable memory BAR, occupying both slots | 4 KiB | none; the driver writes 0 to both |
 | 3 | 0x1c | I/O space | 256 bytes | sequencer-RAM window (`PCIIO_SPACE_WIN(3)`) |
-| 4 and 5 | 0x20, 0x24 | not implemented (read as 0) | none | none |
+| 4 and 5 | 0x20, 0x24 | not shown in the captured AHA-F950 listing, so unknown on the real chip (the model reads 0) | none | none |
 | Expansion ROM | 0x30 | ROM | 64 KiB | none |
 
 IRIX source: `fcadpattach` (command 0x55, BAR 1 and 2 cleared, windows 0 and 3 mapped 256 bytes
@@ -539,7 +539,7 @@ read from the binary. The additions it makes:
 |---|---|
 | `0x22` host control | `0x80` pause at top of loop, `0x40` pause, `0x20` I/O page, `0x10` access token, `0x08` power down, `0x04` interrupt enable, `0x02` Fibre Channel block reset, `0x01` chip reset. The reset the driver issues writes `0x43`. |
 | `0x23` error | bit names `0x80` CRPARERR, `0x40` MPARERR, `0x20` CMC_RAM_PERR, `0x10` DRHPARERR, `0x08` DSSPARERR, `0x04` DRCPARERR, `0x02` SQPARERR (sequencer parity), `0x01` ILLOPCODE (illegal opcode). All are error flags; the source gives no fuller expansion of the first six. |
-| `0x24` / `0x25` post status | `0x24`: `0x08` loop attention; `0x25`: `0x80` PCI error, `0x40` hardware error, `0x20` software error, `0x10` sequencer interrupt, `0x08` external, `0x04` completion-reporting-counter (host) interrupt, `0x02` break, `0x01` loop-initialisation interrupt. |
+| `0x24` / `0x25` post status | `0x24`: `0x08` loop attention; `0x25`: `0x80` PCI error, `0x40` hardware error, `0x20` software error, `0x10` sequencer interrupt, `0x08` external, `0x04` host real-time-clock expiry (CRTC_HST_INT, not a completion source), `0x02` break, `0x01` loop-initialisation interrupt. |
 | `0x62` size select (bank 4) | bits 1:0 scratch pages (0 = 2, 1 = 4, 2 = 8, 3 = 16), bits 5:3 external-variable table size, `0x80` eight 16-byte scatter/gather elements, `0x40` sixteen 8-byte elements. The driver writes `0x81` (64-bit addresses) or `0x41`; the RAM test skips scratch page 3. |
 | `0x63` clock generator control (bank 4) | the driver keeps bits 7:2 (mask `0xfc`; bit `0x40` is the low-frequency flag, `0x80` 20-bit mode, bits 3:2 clock out) and ORs in `0x02`, the full-reference-clock transmit setting. Source comment: the low two bits read back invalid when the chip sits behind the XIO bridge, so the driver forces 2. |
 | `0x7c` host command 0 (bank 4) | `0x80` master-parity check enable, `0x40` data-parity check enable, `0x02` dual interrupt request, `0x01` hold DMA channel. The init default `0xc0` enables both parity checks. |
@@ -631,7 +631,7 @@ or the firmware's PCI scan. The kudzu repository's kernel I/O page names the slo
 | Address zeroed only when the command word's I/O-decode bit is clear | flag stored at `0x8fb08`, applied by a conditional move at `0x8f8cc` | command word `0x7` keeps the address |
 | Size passed to the reserve | `0x8f8e0` to `0x8f910` | lowest set bit of the masked address (2 MB for `0x200000`, 4 MB for `0x400000`) |
 | Reserve call to `pcibr_bus_addr_alloc` (`0x91928`) | `0x8f918` | its space-code argument is read from a stack slot at `0x8f914` |
-| Space-code slot initialised once from the stack word at frame +0x38 | load at `0x8f620`, store at `0x8f628` | nothing on the I/O path writes it; it holds residue of an earlier deeper call |
+| Space-code slot (stack slot `+0x1b8`) initialised once from the stack word at frame +0x38 | load at `0x8f620`, store at `0x8f628`; the constant 5 is stored to it at `0x8fa24` and `0x8fa34` on the 64-bit memory path (space 4 recorded at `0x8fa24`); the BAR type bit only picks the I/O path at `0x8f8b8` | nothing on the I/O path writes it; it holds residue of an earlier deeper call |
 | Only other store to that slot is the constant 5 | `0x8fa34` | on the 64-bit-memory-BAR path, so a device with such a BAR (the on-board Bridge's) sets code 5 for its later BARs, I/O BARs included |
 | The I/O path stores the correct code 2, but in a different slot (+0x238) | `0x8f8dc` | the reserve call does not read that slot |
 | `pciio_device_win_alloc` and `rmalloc_reserve` | `0x96df4`, `0x18f494` | the reserve routine returns 0 on success and on failure alike, and the caller does not look at the result, so a failed reserve is silent |
@@ -1112,8 +1112,8 @@ doorbell** — that path, not a TCB field, is what marks the request as a LIP: i
 the loop-init microcode and runs it, and the driver tags its own software command record
 as a LIP. The hardware LIP TCB uses a distinct layout from a SCSI/login TCB: its frame
 header sets the destination loop address to 0xef, R_CTL 0x22, TYPE 0x01 and a
-LIP-specific F_CTL2 of 0x38; it carries a selector telling the sequencer the loop
-position table lives in **scratch-RAM page 1**; and it **names the loop-map result buffer
+LIP-specific F_CTL2 of 0x38; it carries a selector telling the sequencer the valid
+AL_PA list is in **scratch-RAM page 1** (the host fills it; an earlier reading called it a loop-position table, superseded in the loop bring-up section); and it **names the loop-map result buffer
 in a 64-bit host-address field at LIP-TCB offset 0x38** (this corrects an earlier reading
 that put it at the SCSI TCB's 0x58: the LIP TCB has its own layout, given in the next
 subsection). The
@@ -1548,7 +1548,7 @@ byte, INQUIRY opcode 0x12).
 |---|---|
 | PCI vendor/device, BAR/PIO windows, bridge/DMA/interrupt path | software expectation |
 | Primary register offsets and bit-level semantics for pause (0x22=0x40 on attach; reset 0x22=0x43 only on error recovery), bank select (0x2c), sequencer load, doorbell (0x2a), interrupt status (0x24/0x25) and enable (0x22 bit 0x04), SEEPROM | software expectation |
-| BAR type: BAR 0 and BAR 3 are **I/O-space** BARs, 256 bytes each (BARs 1 and 2 one 64-bit memory BAR of 4 KiB, none at 4 and 5, 64 KiB ROM); the driver enables command register 0x55 (I/O + master, never memory-space 0x02); config 0x40 bit 0x04 arms 64-bit DMA | software expectation for the writes and for the chip's BARs (lspci of an AIC-1160 card), inferred for the XIO board |
+| BAR type: BAR 0 and BAR 3 are **I/O-space** BARs, 256 bytes each (BARs 1 and 2 one 64-bit memory BAR of 4 KiB, none shown at 4 and 5 in the captured listing, 64 KiB ROM); the driver enables command register 0x55 (I/O + master, never memory-space 0x02); config 0x40 bit 0x04 arms 64-bit DMA | software expectation for the writes and for the chip's BARs (lspci of an AIC-1160 card), inferred for the XIO board |
 | Config-collection gates (bank-4 0x63 link-speed must read 0xbe/0x2e/0xfe/0x6e, else "error -2 in getting config"; then TCB-count probe echoes 0x66dd55aa through BAR 3) | software expectation |
 | Init RAM test (`sh_init_1160_ram`) covers scratch pages (BAR 3), per-bank cells under all 8 banks, TCB data (BAR 3), **scatter/gather RAM at bank-2 register 0x60** (rewind 0x8b, index 0x64), global cells 0x38, command buffer bank-4 0x20/0x9e | software expectation |
 | SEEPROM word 0 low nibble must read 0xF (else reprogram path); WWN at words 3–6 must be non-zero / not all-ones / not the unprogrammed signature | software expectation |
