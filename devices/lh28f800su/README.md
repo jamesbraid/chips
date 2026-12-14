@@ -97,6 +97,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - Bit 7 is ready when set and busy when clear. Bit 6 is erase suspended, bit 5 is erase error, bit 4 is program
   error, and bit 3 is low `VPP` detected during an operation. Bits 2 to 0 are reserved. (established)
 - Bits 5 and 4 both set after an erase attempt mean an improper command sequence. (established)
+- The low-`VPP` bit is sampled during an operation: it records that low `VPP` was detected then, not the pin's level at the time of the read, so it is not a live voltmeter. (inferred from the data sheet's wording "detected during an operation")
 
 ## Typical times (p. 6)
 

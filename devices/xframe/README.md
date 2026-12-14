@@ -219,6 +219,16 @@ OpenBSD distinguishes the Xframe I ("Xena", PCI device `0x5831`) from the Xframe
 - The IRIX driver writes the XAUI transmit-lane sync table at every start, with no state gating. Software expectation.
 - No vendor errata sheet is held. Would be settled by Neterion's errata for the Xframe I (not held).
 
+## Public-driver symbol citations
+
+Names the public drivers use for facts stated elsewhere on this page (software expectation, public OpenBSD `if_xgereg.h` and `if_xge.c`, Linux `s2io` and `s2io-regs.h`).
+
+- **Link-up test.** OpenBSD `xge_ifmedia_status` marks the media `IFM_ACTIVE` exactly when `(reg & (RMAC_REMOTE_FAULT|RMAC_LOCAL_FAULT)) == 0`. `RMAC_REMOTE_FAULT` is `1ULL<<57` and `RMAC_LOCAL_FAULT` is `1ULL<<56` in `if_xgereg.h` (Linux `s2io-regs.h` `s2BIT(6)` and `s2BIT(7)`). `xge_intr` re-enables the adapter on a link-state-change interrupt only if the link is restored, on the same test. Linux `LINK_IS_UP` is the identical mask.
+- **Scheduled interrupt chain.** The roll-up runs through the TXPIC leaf (`TXPIC_INT_REG`, `0x810`) and `PIC_INT_STATUS`'s `PIC_INT_TX` (`s2BIT(0)`) into `GENERAL_INT_STATUS`'s `GEN_INTR_TXPIC`. `SCHEDULED_INT_CTRL`'s `SCHED_INT_CTRL_TIMER_EN` is `s2BIT(0)`. `s2io-regs.h` marks `SCHED_INT_PERIOD` as TBD, so the period field is not defined by a public header.
+- **Interrupt delivery.** OpenBSD uses legacy INTx through `pci_intr_map` and `pci_intr_establish`, one line in `xge_attach`. Linux `s2io` supports INTA, MSI and MSI-X, MSI-X by default, with `XMSI_ADDRESS` and the `XMSI` swap-enable bits as the MSI plumbing.
+- **Multicast masks.** The citations behind the mask reading are `RMAC_ADDR_DATA1_MEM` and `IFF_ALLMULTI` in Linux, and OpenBSD's `0x8000...` and `0xF000...` all-multicast sentinels.
+- **Five-buffer receive.** Ring-mode value 2 in `PRC_CTRL` is `RING_MODE_5` (`RING_MODE_1`, `RING_MODE_3` and `RING_MODE_5` encode 0, 1 and 2); the two-buffer split is `RXD_MODE_3B`; the classification bits are `PROTO_IPV4`, `PROTO_IP_FRAG`, `RXD_FRAME_IP_FRAG` and `RXD_FRAME_VLAN_TAG`.
+
 ## Board wiring
 
 The card is a PCI and PCI-X add-in card with no board-specific wiring in a host. Its interrupt is INTA on the slot it sits in; the SGI card's subsystem id and whether it carries an EEPROM that the IRIX driver relies on are unknown ([Product and PCI](#product-and-pci)). On the Origin 3000 and Origin 350 the card sits behind an XBridge or PIC with the byte-stream flag ([Byte order and DMA](#byte-order-and-dma)). The Origin 200 is not on the guide's supported list.

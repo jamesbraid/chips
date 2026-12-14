@@ -17,6 +17,7 @@ facts. **Unknown** means not settled, with the route that would settle it.
 
 - **Tigon/PCI Ethernet Controller**, Alteon Networks, revision 1.04, part 020016, August 1997. Cited
   as `Alteon p. N` by printed page. Its PDF page numbers match the printed pages for the cited pages.
+  Retained in the project Library at `library/cache/network/alteon-tigon-tigonbk.pdf` (citation only).
 - **SGI IRIS Gigabit Ethernet Board User's Guide**, 007-3819-004. Cited as `007-3819-004 p. N` by
   printed page. The page numbers for the board facts below are the ones the source citation gives for
   the group.
@@ -544,6 +545,7 @@ checked against NetBSD trunk) and the IRIX utility; software expectation, not a 
 | 36 to 51 | RFC 1573 64-bit counters: `ifHCInOctets`, unicast, multicast, broadcast packets, then the four transmit counterparts |
 | 52 onward | `ifLinkUpDownTrapEnable`, `ifHighSpeed` (53), `ifPromiscuousMode`, `ifConnectorPresent`, then firmware bookkeeping: command counters (words 56 to 72), event counters (73 to 78), ring counters, DMA over/underrun and master abort counts, receive-buffer shortage counters (`nicNoMoreRxBDs` word 100, `nicJumboSpillOver` word 108, `nicMacRxTruncNoResources` word 115), MAC receive attention and cleanup counts, a transmit collision histogram and a 32-word profile array |
 
+- **Public-driver citations for the statistics block** (software expectation; line numbers as the earlier datasheet recorded them, not re-read for this page): `struct ti_stats` at NetBSD `if_tireg.h:443-624` (`:443-625` for the 32-bit-word declaration) and the refresh field at `if_tireg.h:631-645`; NetBSD `ti_gibinit` at `if_ti.c:1445-1450`; Linux `ace_init` `stats2_ptr` at `acenic.c:1203-1205` and `acenic.h:576-588`; the interface-group enumerations at `if_tireg.h:466-475`; the IFINDEX and IFMTU writes at `if_ti.c:2481-2488` and `acenic.c:1320,2231,2541`; the refresh commands at `if_tireg.h:855,877,879` and `acenic.h:384`; the two-second statistics tick at `if_ti.c:1561,1800` and `acenic.c:1329`; the statistics-updated event at `if_tireg.h:937` and `if_ti.c:518-519`. NetBSD's `ti_stats_update` reads the words through a `volatile uint32_t` declaration. Linux `acenic` reads the block nowhere (`acenic.c:1204-1205,2788-2798`) and was removed from mainline, per linux-mips patch `20260403220501.2263835-1-kuba@kernel.org`.
 - `ifAdminStatus` and `ifOperStatus` use the RFC's enumerations, 1 for up and 2 for down, spelled out in the same header.
 - **Two interface fields are the host's own**, handed to the card through registers rather than measured: IFINDEX (`0x65c`)
   and IFMTU (`0x660`). NetBSD writes both in `ti_init2` and follows with the general-communication update command; Linux writes
