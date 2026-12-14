@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0f5a559c9c14d597da816ced57aefaa892664834893d2c8e7a74c1a1ad745a73 */
+/* input sha256 4fa4d17d0edeca2050f489bd5ff0d99ea3a01dd06365c05715ad46725d4b0ce9 */
 /* Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet
  * card), the offsets, bits and layouts the held sources establish */
 #ifndef XFRAME_GEN_H
@@ -52,6 +52,13 @@
 #define XFRAME_SWAPPER_CTRL_LOW_OFFSET               0x908u /* established */
 /* established */
 #define XFRAME_SWAPPER_CTRL_LOW_VALUE                0xabffbfffu
+#define XFRAME_TXD_CTRL1_BUFFER0_SIZE_MASK           0xffffu /* inferred */
+/* inferred */
+#define XFRAME_TXD_CTRL1_GATHER_FIRST                0x20000000000ull
+/* inferred */
+#define XFRAME_TXD_CTRL1_GATHER_LAST                 0x10000000000ull
+/* inferred */
+#define XFRAME_TXD_CTRL1_OWN_BIT                     0x100000000000000ull
 #define XFRAME_TXD_WORDS                             0x4u /* inferred */
 #define XFRAME_TXPIC_INT_MASK_OFFSET                 0x818u /* inferred */
 #define XFRAME_TXPIC_INT_REG_OFFSET                  0x810u /* inferred */

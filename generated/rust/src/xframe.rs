@@ -1,7 +1,7 @@
 // @generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0f5a559c9c14d597da816ced57aefaa892664834893d2c8e7a74c1a1ad745a73
+// input sha256 4fa4d17d0edeca2050f489bd5ff0d99ea3a01dd06365c05715ad46725d4b0ce9
 // Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -41,6 +41,10 @@ pub const SWAPPER_CTRL_HIGH_OFFSET: u32 = 0x90c; // established
 pub const SWAPPER_CTRL_HIGH_VALUE: u32 = 0xffffeaff; // established
 pub const SWAPPER_CTRL_LOW_OFFSET: u32 = 0x908; // established
 pub const SWAPPER_CTRL_LOW_VALUE: u32 = 0xabffbfff; // established
+pub const TXD_CTRL1_BUFFER0_SIZE_MASK: u32 = 0xffff; // inferred
+pub const TXD_CTRL1_GATHER_FIRST: u64 = 0x20000000000; // inferred
+pub const TXD_CTRL1_GATHER_LAST: u64 = 0x10000000000; // inferred
+pub const TXD_CTRL1_OWN_BIT: u64 = 0x100000000000000; // inferred
 pub const TXD_WORDS: u32 = 0x4; // inferred
 pub const TXPIC_INT_MASK_OFFSET: u32 = 0x818; // inferred
 pub const TXPIC_INT_REG_OFFSET: u32 = 0x810; // inferred

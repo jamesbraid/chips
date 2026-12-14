@@ -1,7 +1,7 @@
 <!-- generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0f5a559c9c14d597da816ced57aefaa892664834893d2c8e7a74c1a1ad745a73 -->
+<!-- input sha256 4fa4d17d0edeca2050f489bd5ff0d99ea3a01dd06365c05715ad46725d4b0ce9 -->
 
 # Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 
@@ -50,6 +50,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `SWAPPER_CTRL_HIGH_VALUE` | 0xffffeaff | established | IRIX xg driver object (disassembly) | Value the IRIX driver writes to the high word of the byte-swapper control. |
 | `SWAPPER_CTRL_LOW_OFFSET` | 0x908 | established | IRIX xg driver object (disassembly) | Offset of the low word of the byte-swapper control that the IRIX driver writes at bring-up. The held sources do not say whether this offset is relative to the card's register base or absolute. |
 | `SWAPPER_CTRL_LOW_VALUE` | 0xabffbfff | established | IRIX xg driver object (disassembly) | Value the IRIX driver writes to the low word of the byte-swapper control after first writing all ones to both halves. |
+| `TXD_CTRL1_BUFFER0_SIZE_MASK` | 0xffff | inferred | Linux s2io driver (TXD_BUFFER0_SIZE, vBIT(val,48,16), v6.12 s2io.h) | Buffer 0 length, the low 16 bits of transmit control word 1. |
+| `TXD_CTRL1_GATHER_FIRST` | 0x20000000000 | inferred | Linux s2io driver (TXD_GATHER_CODE_FIRST, s2BIT(22), v6.12 s2io.h); a captured IRIX control word | First-of-gather-list flag of transmit control word 1, bit 41. |
+| `TXD_CTRL1_GATHER_LAST` | 0x10000000000 | inferred | Linux s2io driver (TXD_GATHER_CODE_LAST, s2BIT(23), v6.12 s2io.h); a captured IRIX control word | Last-of-gather-list flag of transmit control word 1, bit 40. A single-segment frame carries both flags. |
+| `TXD_CTRL1_OWN_BIT` | 0x100000000000000 | inferred | Linux s2io driver (TXD_LIST_OWN_XENA, s2BIT(7), checked against s2io.h in v6.12); a captured control word written by the IRIX xg driver | Ownership bit of transmit control word 1, bit 56 (the public header's s2BIT numbering puts bit n at 1 << (63 - n)). The driver sets it to hand the descriptor to the card; the Linux driver sets it once on the first descriptor of a gather list, not on each one. |
 | `TXD_WORDS` | 0x4 | inferred | Linux s2io driver (transmit descriptor layout) | 64-bit words in a transmit descriptor: control word 1 (which holds the ownership bit), control word 2, the buffer address, and the host control word. |
 | `TXPIC_INT_MASK_OFFSET` | 0x818 | inferred | Linux s2io driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf mask. The IRIX driver clears it at bring-up to unmask the scheduled-interrupt source. |
 | `TXPIC_INT_REG_OFFSET` | 0x810 | inferred | Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf status. The scheduled-interrupt source is reported here. The public drivers read it to acknowledge the source, and the IRIX driver writes it instead. The device's own acknowledgement rule is open; see the prose page. |

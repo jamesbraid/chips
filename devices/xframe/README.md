@@ -17,6 +17,7 @@ A software expectation is not a measurement. Where the held sources disagree, or
 - The card is a PCI and PCI-X add-in card. The public drivers match it by device ID alone, with no platform check (inferred).
 - The card is universal-voltage and PCI 2.3 compatible, so it can sit in a 5 V slot and negotiate conventional PCI (established for the universal 3.3 V and 5 V signalling and PCI 2.3 compliance by the guide, printed p. 2; the PCI-X negotiation is inferred from the drivers).
 - The guide (007-4669-003, printed p. 1) lists these supported systems: Altix XE, Altix 4700, 450, 3000 and 350, Prism, Origin 350, Onyx 4 and 350, Origin 3000 with an IX or PX brick, Onyx 3000 and Tezro (established). Origin 200 and Origin 2000 are not on the list (established as an absence from that list).
+- No IRIX source for the xg driver is held. The IRIX source trees held (6.5.5 and 6.5.7, 1999 and 2000) predate the card by years (the guide's first revision is dated May 2004 by one earlier record; not re-checked against the guide's front matter), and a name search finds no xg, Xframe or Neterion driver in them. So the contract cannot rest on IRIX source; it rests on the public drivers, the guide, and the driver object (software expectation, from the object's disassembly).
 - The SGI card's subsystem device ID is not established by any held source (unknown).
 - The PCI vendor and device IDs are not carried by this import. The constants table has no entry for them.
 
@@ -46,6 +47,8 @@ mask shows whether it re-asserts.
 
 The driver unmasks the source by clearing the PIC mask and the TXPIC leaf mask. The public drivers enable a general mask word by writing zero to it, and the IRIX driver does the same at the end of every interrupt (see above). The general interrupt status is at offset `0x0` and the general mask at `0x8` (software expectation, from the IRIX driver's accesses; the public Linux register header agrees). The offset of the PIC status word is not in the held sources (unknown).
 
+The public Linux header gives the general-status roll-up bit for the TXPIC leaf as `GEN_INTR_TXPIC` = s2BIT(0), which is bit 63, the same position as `PIC_INT_TX` in the PIC status word (inferred: public header only, not read from the IRIX driver). The PIC status word's own offset is still not given by the held sources.
+
 The scheduled source does not touch the GPIO link source or the MAC link latch (inferred, from the IRIX driver's behaviour). It therefore keeps the watchdog fed without a carrier change.
 
 **The period.** The IRIX driver computes the timer period at run time from the PCI bus speed. The public header marks the period as to-be-determined. The held sources do not give a value (unknown). The driver needs only an interrupt more often than its watchdog interval (inferred).
@@ -56,11 +59,24 @@ The scheduled source does not touch the GPIO link source or the MAC link latch (
 
 The IRIX driver keeps a software idle counter. Each interrupt entry clears it. A watchdog that re-arms every second adds to it, and when it reaches 15 the driver resets the card (inferred). An interface that is up but idle therefore needs an interrupt about every fifteen seconds, from any source. The driver does not unmask the TX and RX traffic interrupt sources, `TX_TRAFFIC_MASK` and `RX_TRAFFIC_MASK`, and their reset is all ones (inferred). The timer, not traffic, is the source that keeps the counter cleared.
 
+## The IRIX driver's transmit gate and drop counters
+
+From a behavioural reading of the shipped IRIX 6.5.x xg driver's transmit path (software expectation; the reading carried no code and no symbol names):
+
+- The transmit entry point gates every outbound frame on a readiness flag the driver keeps for itself, checked before the frame reaches the card's send queue or DMA rings. While the flag is not yet set, the driver logs one message, counts one output error, discards the whole pending output queue in one action, and returns without touching the device.
+- Each bring-up trips this gate at most once: it guards the network stack's first chance to transmit, and address configuration typically fires an automatic first frame (for example a duplicate-address probe) before any user traffic exists. Every later transmit either clears the gate or never reaches it. So one output error at bring-up is expected IRIX behaviour that no device state causes (inferred, from the reading above; the reader did not trace the exact condition that sets the flag).
+- Separately the driver keeps drop counters for an untrained link, for a full send queue and for a watchdog timeout. Each needs the gate to have passed already, or elapsed time, or accumulated traffic, so none of them can produce one synchronous drop at bring-up.
+- Inferred: the readiness flag reflects the driver's own initialisation order completing, not a live read of a card register.
+
+Unknown: whether the bring-up drop counter is the one `netstat -i` reports as the interface's output-error figure; which of the three counters, if any, feeds that figure during traffic; and the exact software condition that sets the flag. Would be settled by a read of the driver's counter bookkeeping, or by guest-side tracing of the transmit path. Neither `netstat -i` nor `netstat -m` surfaces any of the three counters.
+
 ## Link state
 
 **The link-up test.** The link is up when the two adapter-status fault bits are both clear: remote fault, bit 57, and local fault, bit 56 (inferred). The OpenBSD driver marks the media active on this test. Its link-state interrupt re-enables the adapter only when the link is restored, on the same test. The Linux `LINK_IS_UP` macro is the same mask (inferred). The offset of the adapter-status word is not in the held sources.
 
 **The GPIO link source.** The public Linux driver has link-up and link-down bits in the GPIO interrupt status. It writes that status when it sees both bits set (inferred). Whether a write clears those bits is not established. Which source carries link indication to the IRIX driver is not identified (unknown). The raw latch behaviour, whether status is kept while masked, and the GPIO acknowledgement rule are open (unknown).
+
+**What the IRIX driver does with the GPIO leaf (software expectation, from guest traces of the IRIX 6.5.30 driver).** A retained trace shows the interrupt routine reading the GPIO interrupt status, seeing link-up, and not writing the status back. That does not distinguish read-to-clear, automatic clearing or another acknowledgement. Linux writes the status when both link-up and link-down are set, which does not establish write-one-to-clear either. Separately, the driver writes the GPIO interrupt mask either as all ones or with only the top bit (the public header's s2BIT(0), named as the data-path error source) clear; it never clears the link-up or link-down mask bits, yet the driver reaches link-up. So the link indication it acts on need not arrive through a GPIO interrupt; the receive-MAC link source and the scheduled interrupt are the candidates, and which one carries it is not identified (unknown). In the first 64 register accesses of a cold bring-up the driver does only alternating 32-bit zero writes to the general interrupt mask at `+0` and `+4`; the driver does not read or write a GPIO leaf status register in that window. Zero is the enabling value the public drivers use, so the trace agrees with the public general-mask contract. It says nothing about whether the GPIO mask is effective in silicon, which the trace cannot test.
 
 **The MAC latch.** Bit 32 of the MAC error register, `MAC_RMAC_ERR_REG`, latches a link-state change. The OpenBSD driver acknowledges it by writing one to the bit. When that interrupt source is unmasked, the driver's read is non-destructive (inferred).
 
@@ -79,6 +95,8 @@ The IRIX driver keeps a software idle counter. Each interrupt entry clears it. A
 **Ring refill.** Both public drivers refill a live receive ring by setting the descriptor's ownership bit in host memory. Neither writes a register to do it. Both acknowledge the receive traffic interrupt before the refill (inferred). How the card notices a refilled descriptor is not described in the held sources (unknown).
 
 **Descriptors.** A transmit descriptor is four 64-bit words: control word 1, which holds the ownership bit, control word 2, the buffer address, and the host control word (inferred, from the public driver's layout). The Linux driver sets the ownership bit once on the first descriptor of a gather list, not on each one (inferred). A receive descriptor comes in one-, three- and five-buffer forms. Descriptor pages are 4 KB and chain to the next page by a physical pointer (inferred).
+
+**A captured transmit control word.** The IRIX xg driver's transmit control word 1 for a single-segment 66-byte frame was the eight bytes `01 00 03 00 00 00 00 42`, which read as one big-endian 64-bit word is `0x0100030000000042`: ownership (bit 56) set, first-of-list and last-of-list (bits 41 and 40) set, buffer length 66 in the low 16 bits. The buffer-pointer word of the same descriptor decoded the same way is a valid XKPHYS address (`0xa8000000034e9c36`). Read little-endian the same bytes give ownership clear and a one-byte length, so the descriptor words are big-endian, consistent with the byte-swapper value in [Byte order and DMA](#byte-order-and-dma). Seen in a guest memory capture taken while the IRIX 6.5.30 driver transmitted; the bit positions are the public Linux header's. Rated observed for the encoding of that one word, inferred for the positions as the card's contract. Roughly half of the later descriptors in a multi-descriptor list read back with their own ownership bit already clear: that matches the Linux driver's convention of setting ownership once on the first descriptor of a gather list (and nothing else is implied).
 
 **DMA channels.** The guide says the card has 16 DMA channels, 8 for reading and 8 for writing (established, 007-4669-003 printed p. 2). The held sources do not say how reading and writing map onto the transmit and receive paths (unknown).
 
@@ -100,6 +118,9 @@ How the IRIX driver treats a received frame (software expectation, from its comp
 
 - **TCP or UDP over IPv4.** The driver reads the IP header, including the fragment field and the UDP checksum field, from the first mbuf, so the headers must be in buffers 0 and 1. It marks the frame checksum-good only when both checksum fields read `0xffff`. A TCP or UDP frame that is not marked good is passed up with an error status and is then dropped by the Ethernet input code unless a packet filter is listening. That is what makes every TCP segment disappear when a model leaves the checksum fields at a value other than `0xffff`.
 - **Non-IP frames, such as ARP.** The driver does not look for headers in buffer 1. It pulls up to 144 bytes from the payload mbuf into the first mbuf, and frees the payload mbuf if that empties it. It accepts a payload length of zero. The length of the first mbuf is the sum of the buffer 0 and 1 sizes, and the payload mbuf's length is the sum of the sizes of buffers 2, 3 and 4 (inferred from the length arithmetic). IRIX does not show whether the card puts such a frame's body after the 14-byte header into buffer 1 or into buffer 2, and either lands correctly because of the pull-up, so the real placement is unknown.
+- **Any frame the card classifies as IPv4, not only TCP or UDP (software expectation).** The IRIX 6.5.30 driver expects the IP header (options included) in buffer 1 for every frame whose classification says IPv4, and a recognised TCP or UDP header after it. A guest was seen to drop every ICMP echo reply before IP input when the IPv4 classification and the L3 checksum verdict were reported with buffer 1 empty. What a real card puts in buffer 1 for an ICMP frame is inferred from the layer-split design, not seen.
+- **Fragments and short frames (inferred; no guest run or manual covers them).** An IPv4 fragment carries its IP header in buffer 1 and the fragment payload in buffer 2, with no TCP or UDP bit and no L4 checksum verdict. A first fragment does hold a complete transport header, and the public driver trusts a transport classification only when the fragment bit is clear, which suggests the chip may classify one; what the chip reports and places for a first fragment is unknown. A TCP or UDP frame too short for its transport header: IP header only, no TCP or UDP bit (inferred from the same rule). A VLAN-tagged frame: the public driver's VLAN bit shows the chip recognises a tag, but where an 18-byte header goes against IRIX's 14-byte buffer 0 is unknown.
+- **Completion counts of the overflow buffers (inferred).** Buffers 3 and 4 are posted with sizes in the low two 16-bit fields of the descriptor's first control word, beneath a driver bookkeeping value in the upper half. The IRIX driver computes the frame length by adding the delivered byte counts of buffers 0 to 4, so the card must write each overflow buffer's delivered count back into the field its posted size occupied (zero when unused) and leave the driver's upper half alone: an unchanged posted size would add up to a frame longer than the wire frame, which the driver rejects as an input error. Inferred from the posted layout and the driver's length arithmetic; no document states it. Would be settled by the Neterion programming manual or a capture of a completed five-buffer descriptor from a real card.
 - **What the real card reports in five-buffer mode** for the checksum fields and the classification bits of a frame that is split by layer is unknown. Only a capture from the card would settle it.
 
 Ring mode 0 is the one-buffer form. Ring mode 1 is the three-buffer form, which the IRIX driver does not select (inferred).
@@ -122,6 +143,8 @@ Steps 3 and 4 are not conditional on the interface state, link state or configur
 
 For a receive match entry, a mask bit that is clear means the bit must match, and a bit that is set means the bit is not checked (inferred). The public Linux driver uses this reading. It writes mask zero for an exact-match entry and a group-bit mask for all-multicast.
 
+The evidence for the reading above is concrete. The public Linux `s2io` driver is the vendor's own (its file header names Neterion and, after the company's acquisition, Exar). For all-multicast it writes the match address `0x010203040506` with mask `0xfeffffffffff`, and it writes mask 0 for each exact-match entry. If a set mask bit meant "must match", mask 0 would make every exact entry match every frame, which a shipping vendor driver cannot be doing; and with "set means do not care" the all-multicast mask checks only the group bit (bit 40) against the address's group bit, which is exactly "any multicast". So a set bit means do not care: inferred, with the vendor driver's behaviour as the evidence and the manual not held. OpenBSD's masks (all ones for an exact join, `0x8000...` and `0xf000...` sentinels for all-multicast) are inverted relative to that reading. An OpenBSD guest would then receive every frame the card sees and filter in software, as it would on real hardware; the vendor driver is the better evidence here, and the programming manual would settle the matter.
+
 The OpenBSD driver writes masks the other way around. Under the polarity above, its exact-match masks (all ones) match every frame, and its all-multicast sentinels do not reduce to "any multicast" under either polarity. Which driver is right is not settled by the held sources. The vendor programming manual would settle it, and it is not held (unknown). This import records the disagreement and does not pick a side.
 
 ## Byte order and DMA
@@ -132,11 +155,13 @@ The driver writes receive and transmit descriptors as big-endian 64-bit words (s
 
 **Byte-swapper control.** The driver writes all ones to both halves of the byte-swapper control. It then writes `0xabffbfff` to the low word at offset `0x908` and `0xffffeaff` to the high word at offset `0x90c` (software expectation, from disassembly). It checks the byte-swapper diagnostic against `0x0123456789abcdef` (software expectation, from disassembly).
 
+The same routine also checks the swapper's scratch: it reads back the byte-swapper diagnostic and the `XMSI_ADDRESS` scratch against `0x0123456789abcdef`, comparing the low half at the register's offset and the high half at the offset plus 4 (software expectation, from disassembly). Which 32-bit cycle the card takes as its high half is a property of the Bridge's PIO path and was not traced.
+
 Read as one 64-bit value, the written words give `0xffffeaff_abffbfff` (inferred, from the driver's convention). With the OpenBSD driver's bit names (a cross-check, not IRIX evidence), every flip-enable bit is set, and the swap-enable bits `PIF_R_SE`, `PIF_W_SE`, `TxP_SE` and `XMSI_SE` are set. The swap-enable bits `TxD_R_SE`, `TxD_W_SE`, `TxF_R_SE`, `RxD_R_SE`, `RxD_W_SE`, `RxF_W_SE` and `STATS_SE` are clear (inferred).
 
 Under the IRIX value the card's descriptor and frame swap enables are clear, and the Bridge supplies a byte stream. Which 32-bit cycle the card treats as the high half is unknown. The card's own placement of bytes under this value is unknown too. The public Linux driver says the card reads descriptors as big-endian by default, and that is the basis for the statement that it reads big-endian descriptors and byte-ordered frames (inferred). No held hardware document confirms it.
 
-**Statistics.** The statistics block layout and its byte order are not in the held sources. The Neterion programming manual would settle them, and it is not held (unknown).
+**Statistics.** The block's full layout and byte order are not in the held sources (the Neterion programming manual would settle them; not held). What the IRIX diagnostic tool shows (software expectation): `xgcmd get_all_stats` prints 104 MAC counters in the public driver's struct order with the fields inside each 64-bit word shown reversed, reads the transmit frame count from the first word (offset `0x000`) and the receive valid-frame count from offset `0x060`, and finds frame counts in the first 32-bit halves of those words, not in the octet fields the public struct declares beside them (inferred: only that arrangement made the tool's labels agree with the driver's own interface counts in a guest run). At bring-up the transmit ring's send and completion indices are equal, and the send index equals the driver's successful-transmit count and the block's transmit frame count. The overflow words at `0x218` and `0x260` need over 4 GiB of counted traffic, so their half order is unknown.
 
 ## What the IRIX driver waits on during `ifconfig up`
 
@@ -163,6 +188,8 @@ for the routines compared); **software expectation** for what each routine does,
   interrupt mask and reads it back (offset `0x008`) was not matched to a routine in the chain. **Unknown**; it would be settled
   by a stack sample of the stuck CPU in the live guest, which names the loop's routine, then reading that routine's exit test.
 
+A one-processor guest was seen to stall in `ifconfig up` with the link-up interrupt pending and never acknowledged afterwards. **Inferred**, not traced to a stack sample: the driver's base-level bring-up spin keeps the only processor from running the interrupt thread it waits on, which is a scheduling property of the driver and not a device defect. A stack sample of the stuck processor naming the spin routine would settle it.
+
 ## Reset values
 
 Unknown for every register except what the drivers write first: software reset is a write to the reset register at `0x100` followed by a 0.5 s wait ([Bring-up: PHY and SerDes](#bring-up-phy-and-serdes)), and the general interrupt mask is written zero at the end of each interrupt ([Interrupts](#interrupts)). Would be settled by the Neterion programming manual (not held; the Library has the SGI user's guide and the PCI specifications only) or a read of the registers on a card before the driver writes them.
@@ -176,9 +203,10 @@ Unknown for every register except what the drivers write first: software reset i
 
 ## Algorithms
 
+- What IRIX leaves to the card, and what it does not (observed, software expectation). IRIX computes the ICMP and ARP checksums in software, so ping, address resolution and even fragmented pings work on a card that offloads nothing. Only TCP segments rely on the card's checksum insertion. A zero UDP checksum is legal and means none, so UDP can pass without insertion working at all. At start-up the interface flags carry the large-send flag (`L2TCPSEG`). With an MTU of 1500, a capture of the transmit path showed IRIX handing the card TCP data as 2920-byte aggregates, two maximum segments under one set of headers, with checksums computed over that aggregate length. What is observed is that IRIX sets the large-send bit and passes a segment size and buffer sizes, and that segmenting to them makes a transfer complete; the per-segment header rewriting is the standard reading of the field, not something seen in silicon.
 - Transmit checksum insertion and transmit segmentation are requested by IRIX: the interface flags carry the large-send flag, the driver passes a segment size and a checksum request in the descriptor, and an unmodelled device leaves TCP segments with checksums the receiver rejects. These are driver expectations observed against a device model, not silicon measurements; the field-by-field layout of the offload request is in the descriptor words ([Receive path](#receive-path) for the receive side). Software expectation.
 - Receive checksum: the IRIX driver marks a TCP or UDP frame good only when both checksum fields in the first mbuf read `0xffff`, so the card reports its checksum verdict by leaving a checksum-result value in those fields. What a real card writes when it splits a frame by layer is unknown ([Five-buffer mode and header split](#receive-path)).
-- Multicast filter: a mask-and-match table, not a hash. Polarity is unresolved because OpenBSD and Linux disagree ([Multicast](#multicast)).
+- Multicast filter: a mask-and-match table, not a hash. Polarity is inferred from the vendor-written Linux driver, and OpenBSD disagrees ([Multicast](#multicast)).
 - The unit has no hash or CRC algorithm visible to software beyond the Ethernet FCS.
 
 ## Revision differences
@@ -203,12 +231,12 @@ The card is a PCI and PCI-X add-in card with no board-specific wiring in a host.
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up: PHY and SerDes](#bring-up-phy-and-serdes) |
 | interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | [Receive path](#receive-path) |
+| DMA and descriptor formats | [Receive path](#receive-path), including the captured transmit control word and the overflow-buffer completion counts |
 | byte order | [Byte order and DMA](#byte-order-and-dma) |
-| error behaviour | [Error behaviour](#error-behaviour) |
+| error behaviour | [Error behaviour](#error-behaviour) and [the IRIX driver's transmit gate and drop counters](#the-irix-drivers-transmit-gate-and-drop-counters) |
 | timing and ordering | [What the IRIX driver waits on during `ifconfig up`](#what-the-irix-driver-waits-on-during-ifconfig-up) |
 | revision differences | [Revision differences](#revision-differences) |
-| software expectations | [Watchdog in the IRIX driver](#watchdog-in-the-irix-driver) and [What the contract rests on](#what-the-contract-rests-on) |
+| software expectations | [Watchdog in the IRIX driver](#watchdog-in-the-irix-driver), [the transmit gate](#the-irix-drivers-transmit-gate-and-drop-counters) and [What the contract rests on](#what-the-contract-rests-on) |
 | pixel formats and arithmetic | Not applicable: a network controller moves frames and carries no pixel data |
 | algorithms | [Algorithms](#algorithms) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
@@ -220,7 +248,8 @@ Checklist: complete
 
 - The subsystem device ID of the SGI card.
 - The level or pulse behaviour of each interrupt status in the silicon, and the clear rule for each.
-- The offset of the PIC status word, and the bit number of `GEN_INTR_TXPIC`.
+- The offset of the PIC status word (the bit number of `GEN_INTR_TXPIC` is bit 63 by the public header only).
+- Which of the IRIX driver's three transmit drop counters feeds the output-error figure, what sets the driver's readiness flag, and the half order of the statistics overflow words at `0x218` and `0x260`.
 - Whether the INTx pin drops when the general mask is written, and whether status stays latched while masked. Settled by a pin capture across a mask write with a cause pending (see Interrupts).
 - The meaning in time of the link-utilisation sample-period codes.
 - The card's checksum and classification reporting and its placement of non-IP frame bodies in five-buffer mode.
