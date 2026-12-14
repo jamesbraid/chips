@@ -113,7 +113,7 @@ shows 6/13 replacing the "Setting the clock" section and 13 April 2005 updating 
 ## Calendar arithmetic
 
 **Established** (page 1, table 2): BCD year 00 to 99 with a separate century 00 to 39, automatic month-length and leap-year correction valid to 2100; day of week 01 to 07 is software-set. The part
-counts only two year digits, so the year base is software's: OpenBSD's IP35 branch uses 1968 and ignores the century ([system Timekeeper](../../platforms/ip34/system-timekeeper.md), [year base](../ioc4/bytebus-clock.md#year-base)).
+counts only two year digits, so the year base is software's: OpenBSD's IP35 branch reads the two-digit year relative to 1968, ignores the century, and writes the day of week and the year relative to that base when it sets the time ([system Timekeeper](../../platforms/ip34/system-timekeeper.md), [year base](../ioc4/bytebus-clock.md#year-base)).
 
 ## Errata and driver workarounds
 
@@ -145,6 +145,13 @@ Fuel: the DS1742W-120 package is marked on the IP34 board and is the L1's own st
   `0x800` bytes; whether it does, or the board selects a narrower window, is not known. A board schematic, a published byte-bus trace
   or a revision-specific measurement would settle it; the OpenBSD mapping alone cannot choose a mirror or a 32 KiB window.
 - Unknown: the reset state of the clock and RAM; would be settled by a measured read on a revision-specific board after an agreed read-only plan.
+- Unknown: what the chip returns when W is released with an impossible calendar date loaded (for example month 13); would be
+  settled by reading the clock before and after the release on a revision-matched part.
+- Unknown: whether an in-progress R or W latch survives a loss of external power; would be settled by a power-cycle measurement on
+  a revision-matched part, or a more specific part specification. The datasheet states only that bus access is blocked before the
+  part switches to the cell.
+- Unknown: whether the IO9 byte bus passes anything but byte accesses to the clock. IRIX, the PROM and OpenBSD use bytes only, so no
+  software held depends on wider accesses; would be settled by the IOC4 byte-bus description or a bus trace.
 
 ## Behaviour checklist
 
