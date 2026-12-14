@@ -517,7 +517,7 @@ back by the driver, so their readback behaviour is **unknown**.
 | Question | Answer | Grade |
 |---|---|---|
 | Connectors on the card | ADAT optical in and out; a DB15 breakout with AES-3id coaxial in and out and two video reference BNC loops; a feature connector that only Origin 200 servers use. No analog connector appears in the drawing, the specification table or the pinout table | **established** (board guide, pp. 2, 18, 19) |
-| Analog interfaces on board 13 | the driver creates no analog input or analog output interface on board mode 13. The board-13 branch skips both, in the IP27 object and in the IP35 interface-creation routine | **software expectation** |
+| Analog interfaces on board 13 | the driver creates no analog input or analog output interface on board mode 13. The board-13 branch skips both, in the IP27 object and in the IP35 interface-creation routine | **software expectation**. In the IP35 `rad_dd.o` (6.5.30, SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`) `rad_create_ifs` branches over the analog input and output resources when the board number is 13 (`.text` `0x18a8`) and again over their mapping (`0x1ccc`). It tests only board numbers 7, 12 and 13 and creates the analog resources for 7 and 12, so no other board number has a special path that could add analog. |
 | Analog channel registers on the die | types 0 and 1 have register blocks in the file. The ASIC is shared with the analog boards, so the registers are present on the die; the card has no analog circuit to drive | **inferred** |
 | Digital-only card | consistent with the connectors and with the missing analog interfaces. The board guide cannot tie this to board 13 directly: its own hinv example (p. 11) reads 12.0 | **inferred** |
 | Video reference and genlock | two BNC loops on the card; the driver measures video-field events through status slot bits | **established** (guide) for the loops; **software expectation** (driver) for the field events |
@@ -619,6 +619,8 @@ board-13 points the driver shows:
 | O2 | `RAD revision 13.0` as a PCI card in slot 3. Its analog audio is the onboard part, `A3 revision 0` | **established** (capture) |
 | Origin 2000 | one capture with `RAD revision 13.0, number 2` in a PCI slot | **established** (capture) |
 | Fuel | no RAD in any of 36 captures. 13 show a MAD (DM8) board | **established** (captures); whether a RAD works in a Fuel slot is **unknown** |
+
+In the published captures revision 12.0 is the Octane and Octane2 onboard part (24 of 29 Octane and 1 of 3 Octane2 captures; **established**, captures), so the 13.0 count above does not include them. In the Tezro captures that show `RAD revision 13.0`, the `10a9:0003` device listed alongside is the dual-serial card (one IOC3, see [dual-serial-pci-card](../dual-serial-pci-card/README.md)) and not audio (**established**, captures).
 
 Analog RAD exists only as the Octane and Octane2 onboard part (board 12) and the
 Onyx2 and Origin 2000 MediaIO daughtercard (board 7). A RAD on a Tezro, Origin 350
