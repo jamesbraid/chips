@@ -32,6 +32,14 @@ Bit tables are the words `KM_CSR_FORMAT` (offset `0x9c`) and `KM_RD_FORMAT` (off
   ports with the third setting, bits 23:22), then sets the timeout-enable bit of each port it finds. A stuck port is freed by
   pulling the clock low for 1.6 ms. **Established** (driver). The meaning of the three clamp settings beyond that is
   **unknown**, settled by the IOC3 specification.
+- **Behaviour the Linux serio driver relies on** (`drivers/input/serio/ioc3kbd.c`, Linux `db2ddb87143519e20a95aa36c60b36107b736a58`; software expectation). The controller is a bit-level line engine, not an 8042. It waits for the port's
+  write-pending bit to clear before each transmit write; its only initialisation write to the control register sets the keyboard and mouse hold-clock-low-after-three-characters bits, which arms receive; on the one
+  shared keyboard and mouse interrupt (status bit 22) it reads both receive registers and dispatches whichever carries valid flags, oldest first; and a read of a receive register drains it: the accumulated
+  bytes, their valid and error flags and the fourth-byte overflow flag clear and any clock clamp is released, so the next characters accumulate from empty. Linux assigns the timeout status to bits 16 and 17 and the
+  separate timeout interrupt enables to bits 18 and 19 (`KM_CSR_K_TO_EN`, `KM_CSR_M_TO_EN`; header lines 289 to 298) and says a timeout plus its enable can assert the shared source; enable readback, status
+  write handling and reset value are not established. The control register also holds an emulation-mode bit and a mode that runs the clock eight times faster, and two pairs of bits that hold the clock low after one or
+  three received characters. A PS/2 character is 11 bits, 0.66 to 1.1 ms at a 10 to 16.7 kHz clock, which is the pace a clamped device resumes at after the read that empties the holding; whether the data-available
+  line is per character or a level over the holding, and the chip's own resume gap, are unknown (a trace of the gap between a receive read and the next interrupt on a physical IOC3 would settle them).
 - **Boards with no external PS/2 ports.** The Origin 300 IO-8 board's IOC3 has no PS/2 connector (Linux's fall-through population for
   that identity enables Ethernet and PS/2 only, and the board has no external ports; inferred). Whether the keyboard and mouse register
   bank still decodes on such a board is **unknown** from a held source; a read of `0x9c` on a real IO-8 would settle it. Also unknown on
@@ -72,6 +80,21 @@ routine (software expectation). Page zero: Linux reads 16 bytes and checks 13; O
 a board-identity part and no table entry it prints "unknown flavour" and returns without attaching. Survey of the 31 published Origin 200 captures: they cover 40 controllers or buses and exactly one
 Ethernet-address part (family `0x91`) sits on each, 40 of 40; a board-identity part (families `0x0b` or `0x0f`, read by `owserial`) is never seen (observed).
 
+Further facts on the same part (software expectation from the drivers, part specification where stated):
+
+- OpenBSD's `owmac` selects the part by Match ROM with the eight identity bytes it found, never Skip ROM, so a Match ROM carrying a different 64-bit value must leave the part unselected; its match test needs
+  the custom-family flag, family byte `0x91` (or plain `0x09`) and the top twelve serial bits `0x5e7`. The remaining 36 serial bits are constrained by neither driver.
+- Page zero by byte index (the 32-byte page, not the 14-byte IRIX read above, which has the leading CRC-8 in front): byte 0 is `0x0a`, which Linux and OpenBSD both require; bytes 1 to 4 are unconstrained; bytes 5 to 10 hold
+  the station address reversed (the first octet reported is byte 10); bytes 11 and 12 hold the inverted CRC-16 low byte first, so a CRC-16 over bytes 0 to 12 leaves residue `0xb001`; bytes 13 to 31 are unconstrained.
+  Only Linux checks the CRC-16 (it asks for 16 bytes and examines 13); OpenBSD reads 32 and uses bytes 0 and 5 to 10.
+- Read Status (`0xaa`) at address `0x0001` answers with a redirection table. The part's status field is eight bytes: a write-protect byte at `0x0000`, one page-redirection byte for each of the four pages at `0x0001` to
+  `0x0004`, two reserved bytes, a factory-programmed `0x00` at `0x0007`, then a CRC-8 over the bytes read. This is an add-only part, so unprogrammed memory is all ones and a redirection byte of `0xff` means the page is not redirected.
+  OpenBSD's `owmac_read_redirect` reads the four bytes at `0x0001` and passes them through `owmem_redirect` only as a validity gate: the loop stops with success at the first `0xff` entry and fails after the
+  page count or on a pointer outside the table; the address actually read is recomputed from the page number.
+- OpenBSD's `0xf0` read discards one byte after the two address bytes, commenting it as a CRC it does not verify; IRIX requires that byte to be `0x8d` and then reads thirteen data bytes. The IP35 base I/O PROM's
+  Ethernet-address diagnostic (`0xc0000000130bfbac` in PROM 6.210) is the same reader; it takes the mapped IOC3 base plus `0x30` and `0x34`, accepts several family codes, uses the `0xf0 00 00` packet and CRC checks for the
+  custom `0x91` branch and returns status `0x7f` on failure. It does not show that a part is fitted on an Origin 300: its production Ethernet address comes from the IO8 board-information area through L1.
+
 Whether any other board carries a one-wire part with a different layout is covered on the chip page's board and identity-part
 tables; no layout other than the Ethernet-address one is read here. **Unknown:** the layout of an identity-only part, settled by
 a read of one on hardware.
@@ -101,3 +124,36 @@ TI datasheet SLLS222A, table 16, **established** for that part) is:
   every input high, and the pull direction on a real IOC3 board is **unknown**, settled by a read on hardware.
 - Which status bits the IRIX parallel driver tests is **unknown** here (not traced for this page); Linux registers no parallel
   child for the IOC3 on any board.
+
+## Parallel port register file and transfer sequence
+
+Software expectation from the IRIX parallel driver and public Linux and NetBSD PC parallel-port drivers; the part behind the registers is described above. The IRIX-only evidence rests on vendor
+objects, and neither Linux nor OpenBSD drives the IOC3 parallel port.
+
+| IRIX offset | Register | Bits |
+|---|---|---|
+| `0x20150` | data | the eight data lines; in compatibility modes also where the IEEE-1284 extensibility request is placed during negotiation; the FIFO path in ECP mode |
+| `0x20152` | control (PC layout) | bit 0 nStrobe, 1 nAutoFeed, 2 nInit, 3 nSelectIn, 5 direction (set reads from the peripheral) |
+| `0x20158` | FIFO, or configuration A in configuration mode | |
+| `0x20159` | configuration B | |
+| `0x2015a` | extended control (ECR) | bit 0 FIFO empty, bit 1 FIFO full, bit 2 service interrupt control, bit 3 DMA enable, bit 4 nFault interrupt control, bits 7:5 mode; reads `0x01` out of reset |
+
+- **Modes (ECR bits 7:5, standard ECP encoding).** `000` SPP, `001` PS/2, `010` compatibility FIFO (value `0x40`, the IRIX driver's default), `011` ECP (`0x60`), `100` EPP, `101` vendor, `110` test
+  (`0xc0`), `111` configuration (Linux `parport_pc.c`). The IRIX driver reaches ECP only after IEEE-1284 negotiation (extensibility request on the data register, nAutoFeed, nSelectIn and nStrobe
+  driven, Select, paper error and nAck watched) and falls back to compatibility FIFO when the peripheral does not confirm. The shipping driver is output-only. IOC3 support for EPP or the vendor mode is
+  not established.
+- **Test mode and probes (Linux `parport_pc.c` revision `db2ddb87143519e20a95aa36c60b36107b736a58`, lines 1489 to 1703; NetBSD `atppc.c`).** The ECR presence check wants low bits `01`; the FIFO depth probe writes
+  in test mode until ECR bit 1 sets (with a 1024-write software guard, not a hardware depth), and the threshold probes set and clear bit 2 and expect the part to set it when the FIFO reaches a service threshold,
+  so bit 2 is not passive storage. Linux enters mode `000` before filling and after testing to flush the FIFO, uses `001` before the reverse-direction test (control bit 5 set) and passes through `001`
+  when moving between modes numbered 2 or higher; in configuration mode it reads configuration A bits 6:4 to get the peripheral word size (0, 1, 2 mean 16, 8, 32 bits). The IOC3's FIFO depth, thresholds and whether
+  the DMA-state-machine reset also clears the SuperIO FIFO are unknown; TI SLLS222A p. 40 gives the TL16PIR552 a 16-byte parallel FIFO.
+- **Double-buffered DMA (IRIX).** Software loads context A's address and count at `0x80` to `0x88`, arms it (bit 30), marks it last (bit 31) only if the chain ends there, loads context B at `0x90` to `0x98`
+  for a second descriptor and refills whichever context just drained. It sets direction and engine enable in `0x8c`, sets ECR bit 3, and enables the four parallel interrupt sources (pass-through bit 18, contexts A
+  and B bits 19 and 20, PCI error bit 21). Each context raises its own completion bit; the driver acknowledges by writing it back, subtracts the context's byte count from the residual, and clears
+  that context's mask bit for the final descriptor.
+- **Completion and error.** The context carrying the last flag draining asserts terminal count and raises the pass-through interrupt: the driver quiets the service condition in the ECR first, acknowledges bit 18,
+  pulses `0x8c` bit 30 high then low to reset the state machine, and polls the chip-control arbiter diagnostic fields until the parallel master is idle. A PCI error raises bit 21 instead: the driver disables DMA, reads the busy flags to find the
+  active context, takes the residual from that context's count register and resets. Bit 18 follows its sub-block (level) while bits 19 and 20 latch.
+- **Unknown: ECR bits 2 and 4 polarity.** The IRIX driver holds both set while the port idles in compatibility mode and touches bit 2 around a DMA transfer, and a vendor comment describes the arming
+  conditions with them at zero; the exact active sense is not settled. A model can set the service condition at terminal count and drop it on the next ECR write without reading either bit.
+

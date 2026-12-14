@@ -66,6 +66,13 @@ posts the buffer and later tests `valid` in the first word.
   public Linux driver uses 5 (the 8-byte header plus its alignment pad, 10 bytes); the offset is software's choice, not a chip
   constant.
 
+The partial checksum in word 0 is the sixteen-bit one's-complement sum of the whole received frame, MAC header through the trailing FCS; a driver offloading the receive checksum finishes the transport
+checksum from it and marks the frame verified only when its reconstruction folds to all ones (inferred from the Linux and OpenBSD drivers). Receive status vector bits (SGI's `ioc3_erxbuf` and Linux agree): CRC
+error 0, framing 1, code 2, invalid preamble 3, length low three bits 14:12 and high ten bits 25:16 (length is the high field shifted left three, ORed with the low), multicast 26, broadcast 27, long event 28, bad packet
+29, good packet 30, carrier 31. On the transmit side the consume index carries an engine-idle bit in bit 31 that OpenBSD masks off before dividing the byte offset by the descriptor size. With MAC control bit 2 (pad
+enable) set the engine extends any frame it assembles shorter than 60 bytes to 60 with zeros and reports the padded length; two of the three drivers pad in software and leave the bit inert, while the third sets it
+and never pads in software (software expectation).
+
 Overflow of the receive ring or buffer RAM raises `rx_oflo` or `rx_buf_oflo`; the exact condition is **inferred** from the names.
 
 ## MAC control and interrupt bits

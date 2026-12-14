@@ -898,6 +898,44 @@ is generated from the binaries alone; the field tables are the words in [registe
   branch, or a published `ls -l /dev/ttyd*` and `/etc/ioconfig.conf` from a system with an MIO or MENET/MSER board. Also unsettled: which of the two IOC3s on
   an IO6G bridge serves `tty3` and `tty4` (route: a `hinv -v` with hardware-graph paths from an Onyx2 with an MIO).
 
+## More from the reviewed IOC3 datasheet (software expectation unless marked)
+
+- **The Ethernet MAC is not a catalogue part.** No IOC3 driver in IRIX, Linux or OpenBSD mentions SEEQ, and the register set and descriptor formats match no
+  catalogue part; the SEEQ 8003 belongs to Indy and Indigo2 behind the HPC bus with a different driver. OpenBSD's `if_iec.c` says it is heavily based on `if_mec.c`,
+  the O2 MACE Ethernet driver (OpenBSD `2df91d80c1`; verified in that file's header). The register list on this page and in [ethernet.md](ethernet.md) is the
+  only specification held.
+- **Receive offset is chosen by software, in halfwords.** MAC control bits 8:3 count 16-bit halfwords. The IRIX 6.5.7 driver computes it as the offset of the Ethernet header in its receive buffer
+  divided by two (`bsd/mips/if_ef.c`, `EMCR_RXOFF_SHIFT`; the datasheet reports 33 halfwords, 66 bytes, for that build) and the base I/O PROM's netboot driver programs 17. The
+  6.5.30 object and the Linux value are on [ethernet.md](ethernet.md#receive-ring-and-receive-buffer-established).
+- **Receive threshold sense.** The datasheet reads `0xfc` bits 8:0 as a low watermark on buffers still available, counted downward: Linux sets 15 against 64 supplied buffers and says it wants
+  to hear when supply runs low; OpenBSD sets one below the buffers it supplies, which fires at the first delivered frame. Both are driver evidence (inferred); the at-or-below comparison is
+  derived from OpenBSD's wording and stays **unknown** for the silicon. A model that raises the source once per frame regardless of the value satisfies OpenBSD only by accident.
+- **Interrupt-output timing (Device Driver Programmer's Guide 007-0911-180, chapter 6, pp. 135 to 139; established for the guide's user interface).** The guide gives a fixed level,
+  one pulse, a pulse train or a square wave, responding asynchronously to a PIO command, a 23.4 microsecond pulse, and termination of a running mode by a new command. Pulse-train
+  periods truncate to a multiple of 7.8 microseconds and square-wave toggle intervals to a multiple of 23.4 microseconds; the programmed square-wave interval separates state changes, so a
+  full cycle takes twice the interval. Linux's supported tick range is 3 to 65535 ticks, which with the count-plus-one conversion is raw counts `0x0002` to `0xfffe`; behaviour for `0`, `1`
+  and `0xffff` is unknown. The Origin 300 IO-8 board test shows a fixed level is visible to the very next read (500 reads after writing `0x80040001`) and that a periodic output (`0x60005`)
+  reads both levels, so the level is combinational on the chip clock; every rising edge posts status bit 27 even with the source masked (inferred from its `0x40005` then `0x5` sequence).
+- **Real-time loopback and double interrupts.** With both real-time sources enabled and a cable looping the output to the input, one strobe can raise two interrupts: bit 27 on the outgoing rising
+  edge and bit 28 on the returning falling edge a pulse width later. Both ride the SuperIO interrupt output (PCI pin D on a standard BaseIO) and are acknowledged by writing the status bits back.
+  The IRIX interface is the `ei` child of the IOC3 PCI vertex, `/hw/module/<module>/slot/io1/baseio/pci/2/ei`, with alias `/hw/external_int/1`. The Bridge input pin D reaches is unknown.
+- **Octane board inputs 2 and 3.** An owner's Octane2 read pin data `0x12d` and pin registers 2 and 3 both 1, with pins 2 and 3 not configured as outputs (measured, one machine, 2026-10-28). OpenBSD's
+  header defines pin 2 as a read-only input that is 1 on an Octane and 0 on an Octane2 (`sys/arch/sgi/sgi/ip30.h` lines 40 to 48, a driver definition); the Octane2 measurement contradicts that
+  for the Octane2, and the owner states no GPIO input identifies the product. Pin 8 also read high (the MicroLAN pin). The classic Octane's inputs are unmeasured.
+- **Clear-to-send in loopback under hardware flow control.** The IO-8 board test writes modem control `0x11` (DTR and loopback, no RTS) and later serial control `0x10120020`, sends `abcd`, masks each
+  received status byte with `0xdf` and requires `0xd0`: data valid, modem valid and clear-to-send. On a PC16550D in loopback CTS follows RTS and would read clear. Either hardware flow
+  control drives RTS while the receive side has room, or this part routes loopback differently; the test cannot tell them apart (mechanism unknown; the level is a software expectation).
+- **Byte-wide access and byte-bus clocks.** The SuperIO window and the four byte-bus selects are byte-wide; no guest issues a wider access and no source says what the chip does with one. The Origin 200's
+  Timekeeper at select 0 is a flat 32 KB window (the published block diagram labels it TOD / 32KB NVRAM); OpenBSD labels what it finds there a DS1742W, and the Origin 300 shows the same
+  label with the exact IP45 package and capacity unknown. The Octane's DS1687 uses select 1 as the address port and select 2 as the data port. The diagram routes that board's 1 MB flash to the Bridge,
+  not the IOC3's byte bus.
+- **PCI configuration reads under Linux.** For a Bridge-attached IOC3, Linux's Bridge host driver answers configuration reads itself: a synthetic subsystem identity at `0x2c` chosen per slot from a table
+  selected by the board part number read off the Bridge's own one-wire line, a manufactured interrupt pin at `0x3c`, the chip's real registers for `0x00` to `0x10` and `0x40` to `0x44`, and zero
+  elsewhere (`arch/mips/pci/pci-xtalk-bridge.c`). Linux therefore acts on that table, not the chip's `0x2c`; OpenBSD never reads `0x2c`. Both must yield `0xc303` on the Origin 200.
+- **UART clock.** The IRIX header gives a 22,000,000 Hz input clock with pre-divisor 3 (the PROM writes twice that, 6, to the scratch register). The ports are specified as 460 kilobaud, and a 16550 reaches 460,800 only from
+  7.3728 MHz, which times three is the standard 22.1184 MHz crystal, so the real crystal is probably 22.1184 MHz (inferred; the header rounds it and its figure gives 458,333 baud).
+- **Parallel port register bits** are on [the peripherals page](ports.md#parallel-port-register-file-and-transfer-sequence).
+
 ## Behaviour checklist
 
 | Section | Answer |
