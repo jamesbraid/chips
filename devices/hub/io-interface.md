@@ -273,6 +273,25 @@ Unknown (not on the register file): the resets of all I/O interface registers; w
 wstat bit placement; the manufacturer code; the width of the undefined retry field; the source of the widget-control reset; the short
 widget-ID mapping; the N-mode alias. Would be settled by an I/O interface register dump from a freshly reset Hub and a Hub specification.
 
+## Graphics node and widget map (`IIO_IGFX_0`, `IIO_IGFX_1`)
+
+Two registers at `0x40_0140` and `0x40_0148` route a graphics widget's write responses, as credits, to a processor slot's
+graphics credit counter (see the processor interface's graphics flow-control section).
+
+- Layout (established, SN0): widget number 3:0, node number 12:4 (nine bits), processor slot 16, valid 20. Source: the
+  `IIO_IGFX_INIT` macro and field constants in the public Linux SN0 `hubio.h` (lines 116 to 134 at the 2.5.40 history tag,
+  commit `7570df54ef8c`), which the v4.0 header (commit `39a8804455fb23f09157341d3ba7db6d7ae6ee76`) repeats.
+- IRIX dependence (established, binary reading): the IRIX 6.5.30 flow-control attach, `gfx_flow_attach_me` in the `IP27boot`
+  graphics object `gfxs.a(gfx_flow.o)` (SHA-256 `70f668a5a117d389f093a524a8a349c061698c7caa3b7d106946e14e09f21af0`, object
+  offsets `0x794` to `0x7e0`), writes the valid bit, the attaching processor's slot, its node and the pipe's widget number into
+  the entry the flow owns on the pipe's master node. Detach writes zero (`0x86c`). In doubleword credit mode IRIX uses only
+  the first entry.
+- The succeeding chip (established for it, inferred for SN0): the SN1 header describes the pair as matching write responses
+  from a graphics widget to the processor that started the operation and converting them to that processor's graphics
+  credits (`sn1/hubio.h` lines 1290 to 1296). SN1 moves the node to bits 12:5, adds a processor-interface bit at 4 and drops
+  the valid bit (`sn1/hubio_next.h` lines 93 to 109).
+- Unknown: what the Hub does with a response from a widget no valid entry names.
+
 ## Open
 
 - **Entry 0 and entry 6 overlap the census.** The census has `hub_piomap_alloc` at `0x400160`
