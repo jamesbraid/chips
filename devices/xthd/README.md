@@ -5,6 +5,8 @@ board is held, so this unit stops at identity, placement, the software chain as 
 a list of what is unknown.** It is written so that someone who has not seen a binary can tell which board this is, where it sits and
 what Discreet's Inferno 5.x and 6.x ask of it. No physical board was used.
 
+Also known as: XT-HD, XT-HDIO (the inventory name), HD I/O option board, HD I/O Board, HDTV1 (part 030-1282-001), `XT-HDIO Video` in `hinv`.
+
 The DM2 and DM3 (inventory name `XT-DIGVID`) are a different board; their start-up contract, which this unit used to
 describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup.md).
 
@@ -133,3 +135,25 @@ A model of this board needs a driver or register map. Neither is held. A reader 
 the HD I/O installation set (the inst product named in the guide's Appendix E, with the kernel object and the `xthd` Video Library
 module); a published hardware-graph or `hinv -vm` capture of an Onyx2 or Origin with the board; or the DM2 driver pages, treated as a
 hypothesis for the XG and GIF (inferred only). [questions.md](questions.md) lists each unknown with the smallest read-only test.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Unknown: no register window or widget identity is held, see [hardware contract](#4-hardware-contract); would be settled by the HD I/O install product's kernel object (first item of [open questions](questions.md)) |
+| reset values | Unknown: the guide gives no reset behaviour and no driver is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
+| bring-up sequence | [the guest software chain](#5-the-guest-software-chain) (the guide's installation and `hinv` check; the attach routine is not held) |
+| interrupts | Unknown: no interrupt wiring is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
+| DMA and descriptor formats | Unknown: the block diagram shows DMA units but no descriptor format is held, see [what the board is](#1-what-the-board-is); would be settled by the HD I/O install product's kernel object |
+| byte order | Unknown: no register or DMA access is held; would be settled by the HD I/O install product's kernel object |
+| error behaviour | Unknown: the guide describes link LEDs only, see [what the board is](#1-what-the-board-is); would be settled by the HD I/O install product's kernel object |
+| timing and ordering | [hardware contract](#4-hardware-contract) (UST and MSC rules and genlock, from the guide) |
+| revision differences | [identity as the software prints it](#2-identity-as-the-software-prints-it) and [what the board is](#1-what-the-board-is) (release 1.1 and 1.2 formats and the genlock daughtercard) |
+| software expectations | [the guest software chain](#5-the-guest-software-chain) and [how Discreet selects the board](#6-how-discreet-selects-the-board) |
+| pixel formats and arithmetic | [what the board is](#1-what-the-board-is) (link usage, formats, 13-bit gamma tables); packing layouts are unknown, would be settled by the board's Video Library module |
+| algorithms | Unknown: the board's colour-space and gamma arithmetic is not described beyond the guide's feature list; would be settled by the board's Video Library module or the HD I/O install product |
+| errata and driver workarounds | Unknown: no driver is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
+| board wiring | [placement](#3-placement) and [what the board is](#1-what-the-board-is) (connector, genlock BNCs, GPI) |
+
+Checklist: complete
+
