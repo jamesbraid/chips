@@ -1,5 +1,7 @@
 # LH28F800SU: x16 flash command set, status and pins
 
+Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", and the Intel-style 28F008SA-superset flash (command set compatible with the Sharp LH28F008SA).
+
 Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107
 (May 1996), printed pages 1 to 14. Page numbers are printed pages, which match the PDF pages. Every claim below
 was re-read against the published PDF. The one tie to an SGI board is the Octane (IP30) PROM, which accepts only this part's identifier pair `0x00b0` and `0x66a8` and issues this command set
@@ -91,8 +93,10 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 
 ## Typical times (p. 6)
 
-- Word program is 8 µs typical. Block erase is 0.7 s typical. The datasheet gives these as typical figures, not
-  guaranteed limits. (established)
+- Word program is 8 µs typical. Block erase is 0.7 s typical. Page 6 gives these as typical figures. The performance table on
+  p. 36 (5 V supply, 0 to 70 C) gives the same typicals and adds limits: block erase at most 10 s, a block word-write at most
+  1.0 s, full chip erase 11.2 s typical, and the table excludes system-level overhead. (established)
+- Endurance is 100,000 erase cycles per block (p. 1). (established)
 - While busy, CSR bit 7 is clear and `RY/BY` is low. (established from the status and pin descriptions)
 
 ## Reset and power (pp. 2, 4 to 7, 12)
@@ -121,3 +125,120 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - The pin-disable command for `RY/BY`.
 - The supply current of the programming level.
 - Which board uses this part, and the wiring of its chip select, byte lanes, `WP`, `VPP` and `RP`. (unknown)
+
+## Reset values
+
+- After `RP` low and after power-up the device is in read array mode and every status register is ready with its flags clear (p. 4,
+  established). The displayed BSR lock bits come up locked until an upload (p. 12, note 2, established).
+- The datasheet prints no hexadecimal reset values. The idle CSR byte `0x80` is arithmetic on the bit definitions on p. 12 (inferred).
+- Unknown: the factory state of the stored block lock bits of a new part; would be settled by a read of a new part's BSR bits after
+  the `0x97`, `0xd0` upload, or a later Sharp document. The device identity and the command tables carry no reset state.
+
+## Bring-up sequence
+
+- There is nothing to program for reads: the part powers up in array mode (p. 4), so the reset vector fetch works as with a ROM.
+- Software expectation (the IP30 kernel driver, the PROM and the user-level update tool): turn on the Bridge's flash write enable,
+  write `0x9090` at the flash base and read two halfwords, accept the part only when they are `0x00b0` and `0x66a8`, write `0xffff` to
+  return to array mode and turn the write enable off. If the pair is not at the base the driver tries the base plus `0x200000`. The
+  platform detail is on [the IP30 flash page](../../platforms/ip30/flash.md).
+- `VPP` must be at its programming level before a program or erase (p. 5); no held source says how the IP30 supplies it.
+
+## Interrupts
+
+- The part has no interrupt pin. Its open-drain `RY/BY` output reports busy and ready (p. 4) and can be OR-tied (p. 6).
+- Software expectation: the driver, the PROM and the update tool poll CSR bit 7 and never wait on an interrupt.
+- Unknown: whether `RY/BY` is connected to anything on the IP30; would be settled by a board schematic.
+
+## Byte order
+
+- In x16 mode (`BYTE` high) a word is 16 bits on `DQ0` to `DQ15` and `A0` is unused (p. 5, established). The part has no byte order of its
+  own; a byte-wide mode exists (`BYTE` low, `A0` picks the byte, p. 5) that this unit does not model.
+- Commands travel on `DQ0` to `DQ7` (p. 4). IRIX software writes every command with its byte repeated in both halves (`0x9090`, `0xffff`),
+  so it uses 16-bit accesses; that the board is wired x16 follows (inferred; no held source states the `BYTE` strap).
+- Which byte of a big-endian CPU word reaches which pins is the board's and the Bridge's, and is not stated in any held source (unknown).
+  The IP30 Bridge flash data path is 16 bits wide (Bridge specification rev 4.0, printed p. 12).
+
+## Error behaviour
+
+- The status fields (CSR bits 3 to 5, GSR bit 5, BSR bits 5 and 2) are above in [Status register](#status-register-csr-p-12) and [Failure cases](#failure-cases-pp-5-9-12-to-14).
+  An improper command sequence sets CSR bits 5 and 4 together (p. 12, established). `0x50` clears them.
+- Software expectation: the PROM accepts a finished operation only when the status byte is exactly `0x80`, and otherwise clears the status
+  register and fails the operation. The update tool does the same after its busy wait, which it abandons after 20 seconds, and
+  verifies the written image against headers and checksums afterwards. Nothing in the read sources retries a failed operation.
+- With the Bridge write enable off, a write to the flash window is refused by the Bridge and not completed (Bridge specification rev 4.0,
+  printed p. 21, established); the response on the bus is unknown ([IP30 flash](../../platforms/ip30/flash.md#unknown)).
+
+## Timing and ordering
+
+- Typical and maximum program and erase times are in [Typical times](#typical-times-p-6). At 5 V the write cycle is at least 70 ns
+  (5.0 V +/- 0.25 V) or 80 ns (+/- 0.5 V), `VPP` is set up 100 ns before `WE` goes high, and `WE` high to `RY/BY` low takes at most
+  100 ns (p. 30). `RP` must stay low at least 100 ns, must stay low until `VCC` is at its rated level, and data is valid at most
+  480 ns after `RP` rises (p. 28, 5 V +/- 10%). All established.
+- Ordering rules from the datasheet: a program or erase starts on its second cycle, reads follow the current read mode, and a suspend
+  stops an erase until the resume (p. 10).
+- Software expectation: each operation is command, data or confirm at the target address, a poll of the status, then `0xffff`. The update
+  tool erases the first main-PROM block first so an interrupted update leaves an invalid header, then programs the main PROM from
+  high addresses to low so that the header, which is at the start, is written last.
+
+## Revision differences
+
+- One datasheet revision is held (Sharp SMT96107, issued May 1996) and one ordering code, `LH28F800SUT-70` (70 ns, 56-pin TSOP; p. 37).
+  Its command set is a superset of the Sharp LH28F008SA's (p. 6). The identifier pair carries no revision field (p. 9).
+- Unknown: other speed grades, die revisions or later Sharp revisions of the document and what they change; would be settled by another
+  Sharp datasheet revision, none of which is held.
+
+## Software expectations
+
+- **Kernel driver (IP30, 6.5.7 source, own words).** At attach it checks the Bridge status bit that says PCI mode (GIO mode is skipped
+  because a probe there hung the bus, per the author's note), switches the write enable on, probes as described under bring-up and
+  turns the enable off again. It allows several readers or one writer, exposes the flash for mapping, switches the write enable on at map
+  time only when opened for writing, and off at unmap. A software power-off is refused while the device is open for writing, since losing power during a write could ruin the
+  part. Writes through the driver are refused; programming is done by the user-level tool through the mapping. Three counters in the real-time clock RAM count
+  how often the recovery PROM, main PROM and settings block were erased.
+- **User-level update tool.** Maps the whole 1 MiB. Layout in 64 KiB blocks: blocks 0 to 2 the recovery PROM (192 KiB), blocks 3 to 14 the
+  main PROM (768 KiB), block 15 the settings block. It checks the identifier pair first, uses command `0x4040` then the data word for a
+  program, `0x2020` then `0xd0d0` at the block address for an erase, polls CSR bit 7, requires `0x80`, and writes `0xffff` after
+  every operation.
+- **PROM.** The IP30 PROM probes and drives the part with the same set; its addresses are on [the IP30 flash page](../../platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted). It uses `0x7171` once; its purpose there is not decoded.
+- All of these are software expectations of the 6.5.7 source and the PROM 4.17 image; they do not show what the part does beyond the datasheet.
+
+## Errata and driver workarounds
+
+- No Sharp errata sheet is held. Unknown: any erratum for the part; would be settled by a Sharp product change notice or errata sheet.
+- Workarounds in software (software expectation): the GIO-mode skip above; the alternate probe base for recovering a damaged flash;
+  invalidate-the-header-first update order; the exact-`0x80` acceptance test; refusing power-off during a write.
+- Whether any of these works around a chip fault rather than a board or Bridge issue is not stated (unknown).
+
+## Board wiring
+
+- **Bridge side (Bridge specification rev 4.0, printed pp. 12, 13, 21; established).** The flash shares the local SSRAM address,
+  data and write-enable pins, has its own output enable and two chip selects, a 16-bit data path, and a strap that picks which chip select
+  serves the window at `0xc00000`. Bridge control bit 31 is the write enable and resets to 0. The window extent, response to a refused write and
+  board strap are on [the IP30 flash page](../../platforms/ip30/flash.md).
+- **Fitted part (inferred).** The PROM and the kernel driver accept only this part's identifier pair, so the fitted chip is taken to be
+  this part. No held photograph or schematic shows its marking.
+- **IOC3 pins (software expectation).** The PROM drives two IOC3 general-purpose pins around an erase or program; what they gate is unknown
+  (see the IP30 page).
+- Unknown: the wiring of `VPP`, `WP`, `RP`, `CE0`, `CE1`, `3/5` and `BYTE`; would be settled by an Octane board schematic or a board
+  photograph with traces.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Command set](#command-set-p-10) and [Extended status](#extended-status-pp-8-11-to-14) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: a memory part with no bus master; the Bridge's own DMA is not this device's |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Not applicable (algorithms, pixel formats and arithmetic): the part computes nothing visible to software; its program and erase algorithms run inside the write state machine (p. 6) and are not a sequence software performs beyond the commands above.
+
+Checklist: complete
