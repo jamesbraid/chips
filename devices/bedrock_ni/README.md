@@ -206,6 +206,31 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
   "reset L1 command" advice. The page numbers were copied from the earlier datasheet and not rechecked here; several are
   cited on platform pages.
 
+## Which Origin 3200 configurations ship, and where the console goes
+
+Established from the manuals (SGI Origin 3000 Series Technical Configuration Owner's Guide 007-4311-002, January 2001, and
+Owner's Guide 007-4240-002, December 2001); page numbers are printed pages and were not rechecked against another copy.
+
+- 007-4311-002 section 7.5.1 (pages 74 to 76) lists four Origin 3200 base bundles: a 2-processor C-brick; a single
+  4-processor C-brick; two 2-processor C-bricks; two 4-processor C-bricks. Each has one I-brick with a Fibre Channel PCI card
+  and an 18 GB system disk; the single-C-brick bundles carry one 1 m NUMAlink cable, the dual-C-brick bundles two.
+- Sizes are 2, 4, 6 or 8 processors in steps of 2 or 4 (sections 7.2 and 8.1, pages 70 and 84). The Origin 3200 definition
+  (Appendix A, page 87) is a minimum of one C-brick, a maximum of two, a minimum of 512 MB, at most two I/O bricks of which one
+  must be an I-brick, and no R-brick. 007-4240-002 page 15 says up to 8 processors, at least one I-brick, no routers.
+- The C-brick LINK (NI) connector goes to an R-brick, or to another C-brick when the system has no R-brick, as the Origin 3200
+  does; the XIO (II) connector goes to an I-, P- or X-brick (007-4240-002 pages 124 and 191). With one C-brick the LINK
+  connector is unused (a preliminary cabling guide, established for the intent; the cable count is inferred from the bundles,
+  since the lists do not name cable ends).
+- The stock PROM accepts a lone Bedrock with no neighbour: established for a one-chassis Origin 300 with the same PROM build
+  (`Local hub NUMAlink is down`, `Found 1 objects (1 hubs, 0 routers)`, `No other nodes present; becoming global master`);
+  inferred for a lone Origin 3200 C-brick with an I-brick, because no PROM run on that fit exists. A stock-PROM run of such a
+  fit would settle it.
+- Console on a pair (007-4240-002 pages 64 and 122, established): with no L2 controller a dumb terminal goes on the Console
+  connector of a C-brick, and with several C-bricks in a rack the console goes on the bottom-most C-brick that is connected
+  to an I-brick. The I-brick has no console connector. The PROM elects the node with the base I/O as global master, which is
+  the C-brick the manual points at. What the other node's PROM prints, and whether it reaches the master's terminal, is
+  unknown.
+
 ## What is unknown
 
 - Reset values of every register. The headers give none.

@@ -273,6 +273,17 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
   that fails prints "*** Exception while reading WIDGETID register" and "*** Returning without doing I/O discovery".
   "Status of local IO" at `0x1fc6a2c0` only reads. The order of the two routines is inferred.
 
+## Header and diagnostics-manual notes
+
+- The public Linux header's little-endian form of the BTE 0 length-status union is guarded by a misspelt macro, so it never
+  compiles; the one consumer uses masks that match the big-endian struct. Software expectation (public header); the
+  little-endian layout was never exercised.
+- The vendor's Origin 300 diagnostics manual (108-0264-004, printed pages 2-35 and 2-31) names a BTE test and says, for the
+  cache-coherency test, that PIO and BTE accesses "are not implemented yet". It gives vocabulary, not behaviour.
+- Which processor line each IO-8 interrupt bit reaches is unobserved. OpenBSD reports each IO-8 device's interrupt on the
+  bridge pin numbered as its PCI device and allocates Bedrock bank-0 bits 62 down to 59 for them in attach order. Unknown:
+  the processor line behind each bit; the interrupt-chain work would settle it.
+
 ## Open questions and the test that settles each
 
 | Question | What would settle it |

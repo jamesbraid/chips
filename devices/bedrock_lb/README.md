@@ -284,6 +284,30 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
 - Scratch 1 and 2 resets: the header says they are not reset; the PROM table lists 0. Both are recorded; they answer
   different questions.
 
+## Further node-number, scratch and clock observations
+
+- How a hub with processors gets its number (inferred from the PROM disassembly, not executed on one node): for a hub whose
+  PROM text prints `> Notifying Hub:`, the master vector-reads the hub's scratch 1, replaces bits 11:0 with the number and
+  vector-writes it back. That hub's own processor polls its own scratch 1 every 100,000 delay units of the PROM's delay
+  routine (about 100 ms, inferred) until bits 11:0 are no longer `0xfff`, then runs the same local sequence on its own
+  revision register. A second POD routine (`0x1fc28b04`, which warns that changing the node ID is very dangerous) either runs
+  the local sequence or rewrites a remote revision word through the POD vector primitive. On a directly cabled pair both
+  hubs have processors, so the only cross-node writes on this path are the vector writes to scratch 1 (inferred from the two
+  paths).
+- Scratch 2 at reset (software expectation, IP35 boot PROM 6.210 disassembly): the PROM tests scratch 2 at reset and skips its
+  primary instruction-cache diagnostics when it holds `0x0ead` with the no-diagnostics option. This conflicts with the
+  statement above that no public source says firmware reads it back; the PROM read is the stronger evidence for the PROM,
+  and the public-source statement is only about public trees.
+- Node numbers on a directly cabled pair are not settled by the captures. The Nekonomicon two-brick thread holds two
+  inventories of the same two modules. In its 2012 posts the modules are joined through a NUMAlink router and the PROM's
+  `hinv -v` shows module 001c01 at nasid 1 and 001c02 at nasid 0, so numbers come from discovery, not from the module number.
+  In its November 2010 post the modules are, by inference, cabled directly (the poster writes that he NUMAlinked the two
+  modules and only later hooked up a router); there the BASEIO PROM's `hinv -v` prints nasid 0 for both Bedrocks while listing
+  processors 4 to 7 on 001c02, unexplained (a print artefact is plausible but not shown). An OpenBSD-list capture of another
+  pair (two Origin 300 systems and a NUMA cable, no router in its inventory) prints nasid 0 on 001c01 and nasid 1 on 001c02.
+- Clock control (software expectation, seen on another emulator, IRIX 6.5.30 kernel): the kernel writes `0x4f0` and
+  `0x1000004f1` to the real-time clock control register.
+
 ## Open questions and the test that settles each
 
 | Question | What would settle it |
