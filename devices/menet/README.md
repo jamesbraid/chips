@@ -94,7 +94,7 @@ record on this page.
 - **Register map:** the Bridge ([registers](../bridge/registers.md)) and the IOC3 ([registers](../ioc3/registers.md)),
   with the IOC3 window layout in [the IOC3 page](../ioc3/README.md). Each IOC3 sits at PCI device 0 to 3.
 - **Reset values and bring-up:** the Bridge's reset expectations are in [the Bridge page](../bridge/README.md#reset-expectations)
-  and the IOC3 Ethernet bring-up order in [the IOC3 Ethernet page](../ioc3/ethernet.md#bring-up-order-established-irix-657-source-the-65-30-objects-stores-agree-wherever-the-chip-page-lists-them).
+  and the IOC3 Ethernet bring-up order in [the IOC3 Ethernet page](../ioc3/ethernet.md#bring-up-order-established-irix-657-source-the-6530-objects-stores-agree-wherever-the-chip-page-lists-them).
   The board adds only the installation procedure in the manual: power on, configure the `ef` interfaces and
   `tty` ports, check the LEDs and verify with `hinv` and `find /hw/module` (108-0151-001, section 2.8,
   pp. 2-8 to 2-10).
