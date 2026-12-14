@@ -64,7 +64,7 @@ Published manuals, all SGI:
 
 - **Established.** One R-brick holds one router ASIC with eight NUMAlink 3 ports. It also holds a power
   board, an L1 controller with a two-line, 12-character display, a USB hub, and two single-speed fans. The
-  fans are N+1 redundant, and only SGI support replaces them (`007-4240-002`, pp. 191 to 194;
+  fans are N+1 redundant and hot-swappable, and only SGI support replaces them (`007-4240-002`, pp. 191 to 194;
   `007-4311-002`, p. 36).
 - **Established.** It has no processors, memory or I/O. The architecture manual describes the ASIC as an
   arbiter with a crossbar between the ports (`108-0240-002`, pp. 2-19 and 2-21).
@@ -151,7 +151,7 @@ the `Series` text to a product is taken from either document. Whether the text r
 count, the product or both is open.
 
 **Board identity.** **Established** from the public listing: both R-bricks report as `ROUTER Board`, part
-`030-1634-002`, revision `-B`. The NUMAlink module of the Origin 300 and Origin 350 reports part
+`030-1634-002`, revision `-B`. The NUMAlink module of the Origin 300 and Origin 350 (the Origin 350 from a public `hinv -vm` posted 2009-12-12) reports part
 `030-1634-003`, revision `-A` (see [the Origin 300 NUMAlink module](origin300-numalink-module.md)). The
 shared root and the matching software revision are the only links. IRIX reports `Revision 1` for the router
 on both. That is a software label, not a silicon revision. Whether `-002` and `-003` carry the same ASIC
@@ -254,7 +254,7 @@ revision, or a register capture from a matching system, would settle them.
   R-brick (`007-4240-002`, pp. 234 and 262 to 269).
 - **Established.** The `router` command pair shows or sets the router type: `ordinary`, `meta` or `repeater`,
   with `ord` and `rep` as short forms. It exists on R-bricks only (`007-4240-002`, pp. 262 and 263; the `-001`
-  revision lists the same three types).
+  revision lists the same three types). The guide's sample output shows `ordinary`, and its example L1 prompt is `001r19-L1>` (p. 262; the format is explained on p. 269).
 - **Established.** The meta and repeater types are for eight-port
   bricks. Ordinary is for six- or eight-port bricks. The type can be set regardless of how many ports are enabled,
   and a wrong type may affect system function. A change takes effect at power-up or reset (`108-0301-001`,
@@ -456,7 +456,7 @@ listing shows R-bricks at `001r19` and `001r25`. The cabling draft has a unit co
 
 **Established** from a public `hinv -vm` listing of a 20-processor Origin 3400, posted in 2009. It shows five C-bricks
 (`001c07`, `001c10`, `001c13`, `001c16` and `001c27`) with 20 R12000 processors and two R-bricks (`001r19` and
-`001r25`). Both report `ROUTER Board`, part `030-1634-002`, revision `-B`. The two `ROUTER` software entries read
+`001r25`) and 21,504 MB of memory. Both report `ROUTER Board`, part `030-1634-002`, revision `-B`. The two `ROUTER` software entries read
 `Module 001c07/Slot 0, Revision 1, Active Ports [1,2,3,4,5,6]` and `Module 001c27/Slot 0, Revision 1, Active Ports [1,4,6]`.
 
 - **Inferred.** The first router has four C-bricks on ports 2 to 5 and links on ports 1 and 6. The second has one
@@ -810,7 +810,7 @@ describes what software expects. None of it is a measurement of the chip.
   fence-marked, and a set bit marks it explored (also fence-marked when its permit bit in `0x10` is clear). An
   explored port is probed by a vector read of the neighbour's local block revision register (`0x600000`): part
   `0x3012` is a hub, `0x3017` a router, anything else prints a status message and is skipped, and a failed read
-  prints `Discovery encountered bad link; continuing...`. A router port that is up while its neighbour is held in
+  prints `Discovery encountered bad link; continuing...` (branches at `0x1fc26fa0` and `0x1fc27074`; the link-working test spans `0x1fc26810` to `0x1fc26868`, with flag bit 1 set at `0x1fc2685c` for a fence-marked port; software expectation, PROM 6.210; that `0x1fc27074` is the probe routine itself is not confirmed). A router port that is up while its neighbour is held in
   reset therefore reads as a bad link if the neighbour does not answer (what a held neighbour's local block does on
   a vector read is unknown). A port down at discovery that comes up later is not explored on that boot; only the
   rediscovery triggered by the wait for peers revisits the table (inferred from the listing).
@@ -830,7 +830,7 @@ carry router-brick code: package 0, the generic 1 MB package (container offset 0
 package 2, a 2 MB package. Both dispatch brick type `R` (`0x52`) to a router descriptor initialiser (package 0:
 `0xffe44432` calls `0xffe4a330`; package 2: `0xffe4a4a2` calls `0xffe693d0`). Addresses below are package 0
 first-bank addresses, load base `0xffe00000`; the two initialisers write the same values, and the router tables
-after them differ in 30 words, each of them a flash pointer in both packages (compared word for word). That the
+after them (`0xffe4a3bc` to `0xffe4a5d3` in package 0, 536 bytes from `0xffe6945c` in package 2) differ in 30 words, each of them a flash pointer in both packages (compared word for word). That the
 router brick runs a 1 MB package is inferred from the later 1.62.1 container, which labels one of its 1 MB
 packages for the router brick; it changes no row. Software expectation throughout.
 
@@ -854,7 +854,7 @@ packages for the router brick; it changes no row. Software expectation throughou
   link on the rear L1 PORT connector (`007-4240-002`, p. 195), the whole published statement.
 - What the R personality does number: its NUMAlink ports. The router device registration (`0xffe4a234`) passes
   a port table of eight `0x18`-byte entries (table `0xffe4a510`, count 8) to the port-table set-up routine
-  (`0xffe4a2ce` to `0xffe4a2d8`). Entry *i* carries a pointer at `+0x8` to a one-letter label; the labels run A
+  (`0xffe4a2ce` to `0xffe4a2d8`), which steps through it in `0x18`-byte strides (`0xffe4f500` to `0xffe4f504`; the table ends at `0xffe4a5cf`). Entry *i* carries a pointer at `+0x8` to a one-letter label; the labels run A
   to H for entries 0 to 7 (`0xffe4a69b` to `0xffe4a6a9`). Byte `+0` selects one of four port-control I/O
   expanders, which pair the ports as H with A, B with C, D with E and F with G (expander records `0xffe4a3ec` to
   `0xffe4a42b`). Byte `+3` is a one-bit mask: `0x02` for A, doubling through `0x80` for G, and `0x01` for H
@@ -864,7 +864,7 @@ packages for the router brick; it changes no row. Software expectation throughou
 - Router initialiser: the registration calls it once (`0xffe4a2fc`) with a one-entry table at `0xffe4a5d0`; it
   (`0xffe49f40`) sets a done flag at `0x300000d8` and records the table pointer and count at `0x300000dc` and
   `0x300000e0` and nothing else. The router hook (`0xffe4a1b4`, descriptor `+0x9c`) walks those entries and calls
-  `0xffe4a060`, which reads persistent setting `0x3c`, keeps it when it is `0xc`, `0xe` or `0xf` and otherwise
+  `0xffe4a060`, which reads persistent setting `0x3c` (bits 7:4 of the byte at record `+0x17`), keeps it when it is `0xc`, `0xe` or `0xf` and otherwise
   stores `0xf`, writes it into the upper four bits of the router-control expander, and, when a further test
   passes (`0xffe4c6ac`), sets one bit of the power-control expander and writes the router-control expander
   under mask `0xd` as `0x9`, `0xd` and `0xc` with waits between (`0xffe4a082` to `0xffe4a1a6`). None of this

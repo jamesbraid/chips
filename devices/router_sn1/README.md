@@ -45,7 +45,7 @@ Discovery reads each router by vector route, in this order, after the identity s
 | 1 | `0x600000` (status alias) | Bits 27:12 are the chip identifier: `0x3017` takes the router path, `0x3012` the node (Bedrock) path; anything else prints `discover_object: unknown chip ID, path=..., status=...` and drops the object. |
 | 2 | `0x50` (`RR_JBUS_CONTROL`) | Bits 21:20 (inside the position field, bits 23:20) are inverted and kept as the router's two position bits; bits 23:22 are not used. |
 | 3 | `0x108` (scratch 1) | The low 16 bits are kept as the module identifier. |
-| 4 | `P(L)+0x8`, `L` = 1 to 8 | Each link error word is stored; nothing on the boot path tests it. |
+| 4 | `P(L)+0x8`, `L` = 1 to 8 | Each link error word is stored (the read loop spans `0x1fc26684` to `0x1fc266bc`, links 1 to 8; software expectation, PROM 6.210); nothing on the boot path tests it. |
 | 5 | `0x10` (protection configuration) | Used to mark ports to fence. A failed read prints `discover_router: vector_read failed path = ...` and the register is treated as zero. |
 
 A failed read 2, 3 or 4 prints `discover_router: could not read 0x... error reg: <text>` and the routine fails; the table entry is allocated and partly filled before those reads, so whether it still counts in "Found N objects" is unknown. Link state comes from the status word of read 1. The word tested for bit 63 and bits 62:56 is scratch 0 read before the others: bit 63 (the booted flag) sets a flag, bits 62:56 feed the router's local identifier and its low 16 bits are the key that matches the router to an existing table entry.
