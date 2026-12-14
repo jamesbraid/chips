@@ -111,9 +111,13 @@ Per brick, and for each of its five links:
 
 ## Not settled
 
-- **Unknown:** how the router's own module id is formed. The PROM prints "Warning: Unable to read router module id (vector
-  0x%lx from %M); using cbrick's id" (outer segment `0x72c48`), which says the router's id is read from the router chip
-  and falls back to the node's, but the read itself was not traced.
+- **Software expectation (PROM 6.210, from the R-brick reading):** the PROM reaches a router's L1 through the
+  router's L1 window and asks `0x0003` (and `0x000e`); it forms the router's module id from the reply's rack and
+  slot with the type letter forced to `R`. If that fails it prints "Unable to read router module id (vector
+  0x%lx from %M); using cbrick's id" and uses its own node's module id. The serial is asked with `0x0004`
+  (failure: "Unable to read router NIC ...; using random number."). The details are in
+  [the R-brick page](../bricks/rbrick.md#shipped-firmware-and-kernel-readings-inferred); the read itself at
+  the instruction level was not re-traced by this page.
 - **Unknown:** what a real Cx-brick controller sends on the wire. Everything above about it is the controller firmware's
   code, not a capture.
 - **Unknown:** which discovery entries take the stored variable `LastModule` instead of the controller. A second board

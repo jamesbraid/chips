@@ -47,4 +47,10 @@ The guide's tables from 2-19 (128 processors and up, with unit-38 MetaRouters) a
 
 ## Sources
 
-- `108-xxxx-PR2` and `007-4311-002` as above (not re-read here).
+- `108-xxxx-PR2` and `007-4311-002` as above.
+
+A later pass re-read the guide's tables for 48 to 128 processors against extracted text and checked the tables
+on pp. 2-33, 2-34, 2-57 and 2-60 against rendered pages. The lists above agree with it, link for link; they are
+the draft's content (established as what the draft prints) and not shipped wiring (inferred). The draft's own
+rack rule names 160 processors without a table entry, and its 96-processor table breaks the same-port rule
+(rack 002 to rack 003 joins port 8 to port 7).
