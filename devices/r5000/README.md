@@ -105,7 +105,7 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 
 ## FCR31 and the FPU
 
-- FCR31 fields: CC7 to CC1 at 31:25, FS 24, CC0 23, reserved 22:18, Cause 17:12, Enables 11:7, Flags 6:2, RM 1:0. Established (manual pages 188–189, Figures 8-4 and 8-5).
+- FCR31 fields: CC7 to CC1 at 31:25, FS 24, CC0 23, reserved 22:18, Cause 17:12, Enables 11:7, Flags 6:2, RM 1:0. Established (manual pages 188–189, Figures 8-4 and 8-5). The implemented fields together are `0xff83ffff`; bits 22:18 are reserved.
 - The FPU has single and double IEEE operations, FR-dependent register views, rounding control, condition codes, flags, enables and causes. Established (manual chapters 8 and 9).
 - FS: with FS set and the underflow and invalid-operation enables clear, a denormalised result is flushed instead of raising Unimplemented Operation; the flushed value is zero or the minimum normalised value, chosen by rounding mode (manual Table 8-4). A MADD, MSUB, NMADD or NMSUB whose intermediate multiply result is denormalised raises Unimplemented Operation whatever FS says. Established (manual Table 8-3 and the Control/Status FS description, printed pp. 188-190).
 - An Unimplemented Operation sets Cause bit E in FCR31 and uses the common vector with the FPE exception code; the manual tells the kernel to emulate the instruction. Established (manual sections 7.3.17 and 9.4.6).
