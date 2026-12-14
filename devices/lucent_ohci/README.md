@@ -38,7 +38,9 @@ configuration register `0x4C`. Whether the IO-8 firmware does so is unknown, so 
 not confirmed. The same applies to the BAR size as reported by this function, which no source held here states.
 
 The exact reset word of the PCI Command and Status registers is unknown. No source held here records it. A raw
-configuration-space read of the function just after PCI reset would settle it.
+configuration-space read of the function just after PCI reset would settle it. A model has to present some word: Command zero
+with Status `0x0200` (medium DEVSEL timing, nothing else set), reading `0x02000000`, becoming `0x02000006` once memory space and bus
+mastering are enabled and `0x02000000` again after another reset, is a modelling selection, not a hardware reading (approximation).
 
 ## Operational registers
 
@@ -47,9 +49,10 @@ configuration-space read of the function just after PCI reset would settle it.
   bits the part keeps there is unknown.
 - **Frame interval.** The specification gives the frame interval field and the toggle the reset values `0x2edf` and zero.
   It marks the largest data packet size field TBD, leaving it to the part. The USS-312 data sheet (Table 40) gives that field
-  a reset of zero, so the word resets to `0x00002edf`. The board test also requires zero.
+  a reset of zero, so the word resets to `0x00002edf`. The board test also requires zero. Linux instead programs `0x2778` into the field, which is the specification's formula
+  (6/7 of the frame interval less 210) applied to `0x2edf` (software expectation, public driver).
 - **Frame number.** The specification makes this register read-only to the driver, written only by the controller, with
-  reset zero. The board test writes `0xffff` to it while the controller is not operational and again during a USB reset,
+  reset zero, and a HostControllerReset clears it again (OpenHCI 1.0a section 7.1.3, established). The board test writes `0xffff` to it while the controller is not operational and again during a USB reset,
   and requires the read-back under mask `0x0000ffff`. The board test's register table gives the full 16-bit field that
   mask. Neither the specification nor the test says what a driver write does. Whether the part keeps a driver write
   while not operational is therefore an inference from the test, and what the part does with a write while operational
@@ -96,7 +99,8 @@ attached devices and reports nonresponsive devices and hub ports that supply no 
 register it tests, so the register set is not confirmed by it.
 
 The IO-8 board test manual, which the source material refers to without a document number, selects sections for the PCI
-configuration and reset checks, the USB section and a concurrent run of all IO-8 activity. Its device mask selects USB as
+configuration and reset checks, the USB section and a concurrent run of all IO-8 activity: section 0 covers PCI configuration-space
+access, PCI reset, device-reset propagation and device-to-device reads and writes, section 2 USB and section 4 all activity at once (established, the published manual). Its device mask selects USB as
 device 5. A skipped section, a timeout or a missing attachment is not a pass. The USB section's expected values are not in
 any published document, so they are held here only as the inferred expectations above.
 
@@ -162,7 +166,7 @@ Operational registers and Root-hub port power.
 Frame timing is a 1 ms frame whose interval comes from HcFmInterval (reset `0x2edf` in the interval field, see
 Operational registers), and the done-queue head is written back at the end of a frame when the writeback event is
 enabled (OpenHCI 1.0a sections 6.3 and 6.5.2; established). The board test waits 20 ms after a move to USBOPERATIONAL
-before reading the port status registers, and 400 ms between the port power commands (software expectation).
+before reading the port status registers, and 400 ms between the port power commands (software expectation). The Origin 300 BaseIO PROM also writes HcControl to USBOPERATIONAL, waits about 1 ms and reads HcFmNumber expecting it to have advanced, and its handling of a zero read has dereferenced a null object and stopped the boot (software expectation, from the PROM's behaviour); the counter therefore has to track the controller's own clock, not a lagging timer callback (inferred).
 
 ## Revision differences
 
