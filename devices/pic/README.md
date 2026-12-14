@@ -1,5 +1,7 @@
 # PIC
 
+Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a PROM or hinv listing prints), "pic" in IRIX pcibr code.
+
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). Every fact below comes from the
 IRIX 6.5.30 IP35 objects `pic.o` and `pcibr.o`, the IP35 CPU PROM and the IP27/IP30 kernels as cited.
 Hypothesis, not evidence: PIC descends from Bridge and XBridge, so a Bridge-like layout is a guess to test, never a
@@ -1458,3 +1460,24 @@ Independent re-read of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`) in
 **What an ARM L1 answers to `0x0013`.** Read in the 1.62.1 `l1` program (sha256 `22cb6287...`, `L1ReqIRouter` case `0x13`): for brick types other than `,`, `}`, `.`, `$` and with `brickNumSlots` of 1 or less: status 0, integer 0, then the brick type character unchanged (`F` stays `0x46`). For those four types or a multi-slot brick it answers status 0, the requester's slot and a halfword from the blade record, or `-106` plus the state when `bladeCheckState` fails. `brickNumSlots` is `bladeNumSlots() + 1`, or 1 when that is 0; whether an F brick reports 1 was not read. So a single-slot F answer becomes `0x66` and is refused. Real hardware can pass the list with a letter of `#`, `=`, `m`, `o` or `v` (a ColdFire L1 with `O`, `#`, `=`; an ARM L1 reporting `M`); whether a 350 does is unknown. An ARM F brick would not.
 
 **Not rechecked.** That `pic_attach` returns -1 without linking the two buses, the caller of the abort, `0xffb38260`'s per-type offsets, the irq arguments from `SN_SAL_IOIF_INTERRUPT`. **Grades.** As the page: the byte path, list, abort, BAR and register sequences established; the 350's letter inferred; window fields inferred.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](README.md#register-inventory) (census-derived table), [registers.md](registers.md#registers) and [field layouts](README.md#register-field-layouts-sgis-24-era-linux-pic-header). |
+| reset values | Unknown: no reset value is read before it is written ([Reset expectations](README.md#reset-expectations)) and no PIC specification is held (Library search 2026-12-13 found only the Linux header); would be settled by a PIC ASIC specification or a register dump taken straight after reset, which needs the owner's approval for a physical read. |
+| bring-up sequence | [Access sequences](README.md#access-sequences) (the attach order), [PROM set-up of a PIC](README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00) and [SAL runtime attach and PCI scan](README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0), both software expectations read from shipped firmware. |
+| interrupts | [Interrupt packets: edge-only delivery, recovery by software](README.md#interrupt-packets-edge-only-delivery-recovery-by-software) and [interrupt allocation](README.md#interrupt-allocation-and-the-pic-registers-it-writes). |
+| DMA and descriptor formats | [DMA address attributes and byte placement](README.md#dma-address-attributes-and-byte-placement-what-public-software-says); the translation and direct-mapped forms are in [bridge family DMA windows](../bridge/family.md#dma-windows). |
+| byte order | [Device register bit 19 (swap_direct)](README.md#device-register-bit-19-swap_direct-which-level-swaps) and [DMA address attributes and byte placement](README.md#dma-address-attributes-and-byte-placement-what-public-software-says); the shared swap controls are in [bridge byte-order.md](../bridge/byte-order.md#the-five-controls). |
+| error behaviour | [Config read to an empty slot](README.md#config-read-to-an-empty-slot), [PCI scan and the protected read](README.md#pci-scan-and-the-protected-read-stop-at-0xffb5cf50) and [late error interrupt set-up](README.md#late-error-interrupt-set-up-0xffb6cef0-bus-provider-0x88-run-by-ioif_init-and-the-first-0x55). |
+| timing and ordering | [Access sequences](README.md#access-sequences) (the programmed-I/O flush by forced interrupt and the target-flush read, inferred from structure) and [interrupt packets](README.md#interrupt-packets-edge-only-delivery-recovery-by-software). |
+| revision differences | [Revision differences](README.md#revision-differences-what-the-24-era-sgi-driver-sources-say) and [Origin 3000 PIC against the Altix PIC](README.md#origin-3000-pic-against-the-altix-pic). |
+| software expectations | [Against SGI's Altix Linux code](README.md#against-sgis-altix-linux-code-linux-53-pin-4d856f72c10e), [what the PROM needs from the model](README.md#what-the-prom-needs-from-the-model) and [what identifies a PIC](README.md#what-identifies-a-pic-established-pic_attach2-in-pico-read-in-full). |
+| pixel formats and arithmetic | Not applicable: the PIC is a PCI-X bridge between Crosstalk and PCI and carries no pixel data or pixel arithmetic. |
+| algorithms | [Which PIC pin an INTA-INTD lands on](README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1) and [bar sizing and window assignment](README.md#bar-sizing-and-window-assignment-0xffb36020-0xffb37520-0xffb37e70). |
+| errata and driver workarounds | [Revision differences](README.md#revision-differences-what-the-24-era-sgi-driver-sources-say): the nine SGI-driver workarounds (PV numbers), each a software expectation, none a measurement. |
+| board wiring | [Which widget a PIC sends its interrupts to](README.md#which-widget-a-pic-sends-its-interrupts-to-0x38-bits-5148-sal-504-shub1snprombin) and [what widens the device mask on the IX-brick base I/O bus](README.md#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504). |
+
+Checklist: complete
