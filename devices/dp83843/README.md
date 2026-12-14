@@ -53,6 +53,10 @@ would settle it.
   with its revision nibble dropped. Those are the model-0 and model-1 identities, so the probe takes the
   DP83843 as well as the DP83840 family. Software expectation: the accept list comes from the IOC3 page's
   reading of the probe, and the mapping of its values onto model numbers is inferred.
+- **Which part the page describes.** The source is the DP83843BVJE datasheet (TI SNLS021B), which identifies PHY model 1 and
+  revision field 0 (established). It does not say which package or silicon a given board carries, so revision 0 is a property of
+  the part's identification, not a measurement of any board's package. The Fuel base I/O board uses the same PHYTER as the
+  Origin 300 IO-8 (software expectation: the Fuel base I/O firmware reads out all 32 registers, see the IOC3 page).
 - **The Origin 200 DP83840A** answers at MII address 31 and reads as revision 1; see
   [DP83840A on the Origin 200](#dp83840a-on-the-origin-200).
 
@@ -260,6 +264,9 @@ bit 11, which would settle whether 7.6 affects them.
   [IOC3 page](../ioc3/README.md) holds the sequence (software expectation; that the line is the PHY reset is
   inferred there). Which board nets the DP83843
   straps (PHY address, bypass, repeater) are tied to is not held here; would be settled by the IO-8 schematic.
+  Unknown: whether the pin 5 line is the PHY's reset input and its polarity at the part (inferred only from the driver's
+  `ef_phyunreset` name); would be settled by the IO-8 schematic or a capture of the pin and the PHY reset input on a matching
+  IO-8 board and PHY revision.
 - The Fuel base I/O firmware's PHY register expectations are on the IOC3 page.
 
 ## Software expectations
