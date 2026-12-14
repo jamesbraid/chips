@@ -35,6 +35,33 @@ behaviour shows.
 
 The manual numbers nodes from 1 (its "Node 1" is the node whose node field is 0). This page uses the node field, NASID.
 
+## The five bases and the compatibility segments
+
+Processor-side bases of one node's slice (**established**: IRIX 6.5.7 SN0 address header, which also carries the
+rule that each space is a 4 GB slice per node in M mode):
+
+| Space | 64-bit base | Uncached attribute |
+|---|---|---|
+| Cac (cached memory) | `0xa800_0000_0000_0000` | (cached) |
+| HSpec (Hub special) | `0x9000_0000_0000_0000` | 0 |
+| I/O | `0x9200_0000_0000_0000` | 1 |
+| MSpec (fetch-and-op, special memory operations) | `0x9400_0000_0000_0000` | 2 |
+| Uncac (plain uncached memory) | `0x9600_0000_0000_0000` | 3 |
+
+The four uncached bases differ only in address bits 58:57, which the processor sends to the Hub as the attribute. The
+four-way numbering is the IRIX header's list of uncached attributes (**established**). The public Linux Origin
+address header confirms the mechanism and the value 3 for uncached memory, and the PROM manual's address-entry
+shortcuts for the power-on diagnostic monitor spell out the same five top bytes (108-0170-001; page not recorded
+here, **software expectation** for the manual's shortcuts).
+
+The compatibility segments are `0xffff_ffff_8000_0000` (cached) and `0xffff_ffff_a000_0000` (uncached), 512 MB each,
+covering node-local physical `0x0000_0000` to `0x1fff_ffff`. Both the kernel and the PROM reach the firmware
+parameter block (physical `0x1000` of the node, the ARCS system parameter block) through the compatibility cached
+segment, which needs no attribute chosen by software. Which attribute the processor then drives for a compatibility
+reference is open between the two readings on [the reset and ckseg1 page](../decode-reset-and-kseg1.md) (R10000 rule
+giving attribute 3, versus the boot vector sitting in LBoot, attribute 0); both PROM accesses at physical
+`0x1fc0_0000` through attribute 0 and attribute 3 reach the flash, which is why nothing below depends on it.
+
 ## The windows, and which of them mean "my own node"
 
 All offsets are within one node's 4 GB slice of each space, in M mode (4 GB per node, node field in address bits 39:32;
@@ -53,6 +80,19 @@ space, and attribute 0 is HSpec, 1 is I/O, 2 is MSpec (fetch-and-op), 3 is Uncac
 | IAlias | I/O, widget 1, first 8 MB (offsets 0x1000000 to 0x17fffff) | 8 MB | the Hub's own register file (processor, memory/directory, I/O and network interface blocks, 2 MB each). "Accesses to the lower 8 MB region are not checked for a NASID", and a processor cannot address a remote IAlias | established (manual p29; IRIX `LOCAL_HUB_ADDR`) |
 | Hub half of widget 1 | I/O, widget 1, second 8 MB (0x1800000 to 0x1ffffff) | 8 MB | NASID checked: a match maps to the IAlias block, so a remote node can use it | established (manual p29) |
 | Everything else in Cac, Uncac, MSpec and I/O | | | node field 0 names the system's first node, not the reader; "memory accesses map from node to node in 4 GB increments" (manual p13) | established (manual) |
+
+Two further facts about the Hub-special layout (offsets from a node's HSpec base):
+
+- **Back doors, per-bank stride.** The 1 GB back door onto the memory ECC bytes (`0x8000_0000`) and the 1 GB back door
+  onto the directory entries and page protection entries (`0xc000_0000`) each compress a node's memory address space
+  four to one: a bank's 512 MB stride in ordinary memory becomes 128 MB in the window. **Software expectation**, taken
+  from the public Linux address header for this platform (the address header defines upper-address masks for both back
+  doors, `BDDIR_UPPER_MASK` and `BDECC_UPPER_MASK`, one pair for M mode and one for N mode); the datasheet recorded the
+  ratio from there and I did not re-derive it from the masks, so treat the exact ratio as unverified here. The protection register `MD_HSPEC_PROTECT` (`0x20_0010`) covers the back doors and the two boot windows.
+- **Remote Hub-special accessor bias.** OpenBSD's remote Hub-special macro adds `0x2000_0000` to the target node's
+  HSpec base, and its local boot base is `0x1000_0000`: the bias converts the local boot window into the remote
+  one at `0x3000_0000` (RBoot), not a distinct window. It does not show a "named node's uncached memory" window at
+  `0x2000_0000`; that range is reserved in the manual's map (see the next conflict note).
 
 So the node-less aliases are exactly four: Calias (cached, size-bounded), Ualias and LBoot (HSpec, fixed 256 MB each) and
 IAlias (8 MB of widget 1). No Hub specification states any other node-less decode.
@@ -91,6 +131,27 @@ IAlias (8 MB of widget 1). No Hub specification states any other node-less decod
   **Established** (manual, PROM source).
 - **Backdoor spaces with a zero node field from a second node** address node 0's (inferred, above).
 
+### Worked address check: the Origin 200 console base
+
+**Observed** on a real Origin 200: an instrumented IRIX kernel that dumped the firmware's configuration graph while
+walking it printed the console descriptor's serial-port base as `0x9200_0000_0862_0178` (published boot-log
+capture, described generically). It decomposes into four constants that each come from a separate source:
+
+| Term | Value | Source |
+|---|---|---|
+| I/O space base (attribute 1) | `0x9200_0000_0000_0000` | IRIX address header (**established**) |
+| Widget 8 small window, 8 x 16 MB | `0x0800_0000` | small-window rule, Bridge firmware-chosen widget 8 (see [Hub I/O interface](../../devices/hub/io-interface.md#widget-numbers-on-a-direct-hub-to-bridge-link)) |
+| Bridge device window of the third device (device 2) | `0x60_0000` | Bridge map: devices 0 and 1 at `0x20_0000` and `0x40_0000`, 2 MB each; devices 2 to 7 at `0x60_0000` upward, 1 MB each ([Bridge](../../devices/bridge/routing-and-diagnostics.md#processor-access-to-bridge-widget-faces)) |
+| IOC3 serial block `0x2_0000` plus port A `0x178` | `0x2_0178` | [IOC3](../../devices/ioc3/README.md) |
+
+The sum is exactly `0x9200_0000_0862_0178`. The same capture lists the machine's bus as two disk controllers
+followed by the IOC3, which makes the IOC3 the third device and selects the `0x60_0000` term (observed). The check
+distinguishes the console base from two nearby real regions of one widget: the Bridge's PCI configuration space at
+widget offset `0x2_0000` and slot 0's device window at `0x20_0000`; an address of the form widget + `0x2_0178` lands in
+configuration space (it decodes and answers) and is not a serial port. A base of only `0x178` is `0x2_0000` short of
+the serial block and misses the device window; a generation check that reads only the low twelve bits cannot tell.
+Rating: the constants are established individually; the match is observed.
+
 ## Does the Hub compare address node bits with its own programmed node number?
 
 Yes for the Hub's own register window, and software behaves as if yes for memory.
@@ -108,6 +169,34 @@ Yes for the Hub's own register window, and software behaves as if yes for memory
 - **Hub-register or memory-configuration access naming node 0 from a CPU whose own Hub is still unprogrammed**: decodes as
   local to that Hub (same evidence). **Inferred.** The reset value of the node-number field is itself unknown (no read
   precedes the PROM's first use); the PROM's "node 0 cached RAM" mapping works on every node only if it is 0.
+
+- **M mode is read from a hardware bit, not assumed.** OpenBSD derives M or N mode from bit 18 of the network status
+  word (`0x600000`), computes its node shift from it, and prints the mode in its boot banner; two real Origin 200
+  captures taken years apart both print M mode (**observed**). A Hub whose network status register decodes but was
+  never reset reads zero for bit 18, which is M mode for this value; a model that left the register at some other
+  value would send a guest off with the wrong node shift and look otherwise healthy (inferred).
+- **The PROM's own accesses show the alias carries node field 0 by definition, before and after the node number
+  changes** (**software expectation**, IRIX 6.5.7 PROM): the own-number read at `0x1fc5_ac1c`, the `NI_STATUS_REV_ID`
+  store in the Change-Node-ID sequence (`0x1fc4_d320`) and the `NI_SCRATCH_REG1` accesses all use
+  `0x9200_0000_01xx_xxxx` with the node field zero, both while the number is still 0 and after it has been written. So
+  an IAlias access must be served as the node's own register file without comparing the node field to the
+  programmed number, while a small or big window naming another node (or this node through the non-alias window) is
+  compared. Linux defines `IALIAS_BASE` as node 0 widget 1 (`HUB_REGISTER_WIDGET`, 8 MB), builds its local register
+  accessors from it on nodes of any number, and the Programmer's Reference (007-3410-001, printed page 29) makes IAlias
+  the one I/O region not checked for a node number. If a second node's alias stores went to node 0's Hub the
+  likely symptom is a hang at the global barrier (**inferred**; not observed).
+- **Two Hubs holding one node number are not detected by anything read** (**inferred**): the decode is a compare at
+  each Hub against its own programmed number and no register or sequence read gives a Hub a view of another Hub's
+  number. An access whose field matches two Hubs goes where the programmed routes lead and that Hub claims it. The
+  normal path never reaches this because the assignment is barrier-synchronised (each node's local master writes its
+  own number with the routing tables already programmed, bracketed by inter-node barriers, so all nodes switch
+  together; **software expectation**, [Change-Node-ID](prom-change-node-id.md)). A decode that rejects a duplicated
+  number would strand a node that renumbers late: its route to the reset number 0 vanishes while neighbours still hold
+  it.
+- **Routing of a non-local access is table-driven and two-stage** (**software expectation**: the PROM programs
+  `NI_LOCAL_TABLE(target)` for each target before any node switches number; [routing tables](prom-routing-tables.md)). The
+  issuing Hub looks the target node up in its routing table and sends the request out over the CrayLink; the
+  receiving Hub claims it against its own programmed number. An unrouted target has nowhere to go.
 
 ## An access whose node number matches no hub
 
@@ -154,6 +243,23 @@ returns an address error" (p13). Who reports it, as far as the software shows:
 - There is no cached reader-local expectation beyond the Calias size; the reader-local behaviour beyond it is carried only
   by the attribute (HSpec) and not by a node field of zero. **Established** (manual p12 to p13, p21; IRIX source above).
 
+## Origin 200: which widget numbers reach the Bridge
+
+**Inferred** (topology plus firmware behaviour; not observed on hardware). The plain Origin 200 has no Crossbow
+between the Hub and its base Bridge: the Origin200 and Origin200 GIGAchannel Owner's Guide (007-3708-002, figures
+1-4 and 1-5, printed pages 6-7) draws the Hub linked directly to the base Bridge, and figure 1-5 keeps that path while
+a separate link reaches the GIGAchannel cabinet's Crossbow and second Bridge (**established** for physical
+connectivity only; the figures do not give a widget number). Reading that topology, the Hub's direct link carries every
+outbound small-window address to the one Bridge whatever the widget-number field says, except widget 1, which the Hub
+decodes locally as its own register window. So the Bridge's whole 16 MB face (registers, translation entries, PCI
+configuration apertures, programmed-I/O device windows, Bridge spec rev 4.0 tables 43 and 44, printed pages 55 and 56)
+would answer through widgets 0 and 2 to 15. Widget 8 stays the number firmware gives the Bridge and inventories, widget
+0 is the discovery address, and a reference through widget 2 does not show a second device. A bus error on a load at
+widget 2 offset `0x40_0208` (the I/O bus-error workaround address, see [Hub I/O interface](../../devices/hub/io-interface.md#a-load-to-an-absent-widget))
+fits this reading (the Bridge's device window 1 has no device behind it) as well as the reading that widget 2 is
+absent; the two are not distinguished by anything read. Unknown: whether the Hub itself filters on the widget number
+on a direct link; would be settled by a read of a Bridge register through widget 2 on a real Origin 200.
+
 ## The reset fetch and the compatibility segment (corrects an earlier open item)
 
 The PROM-reading page left the rule that makes 0x1fc00000 answer with flash as unknown and guessed that the processor drives
@@ -190,3 +296,4 @@ attribute 3 for ckseg1. The Hub manual and the kernel's own use settle it.
 | Whether other widget windows self-decode a zero node field | read another widget's identity register with a zero node field from a node with a nonzero number |
 | Reset value of the node-number field | a read before any PROM store |
 | The same rules on Bedrock (Origin 300/3000) | the Bedrock local-block reading; not covered by the sources above (the manual is for the Hub) |
+| Which uncached attribute the processor drives for a compatibility-segment reference (0 from the boot vector sitting in LBoot, 3 from the R10000 rule on VA bits 58:57) |

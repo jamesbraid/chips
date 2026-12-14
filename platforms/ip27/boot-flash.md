@@ -35,6 +35,39 @@ The module's own description and code agree:
 All of this is **established** from IRIX source. The shipped 6.156 PROM's own copy was not traced for this page; the IP35 PROM's
 flasher shows the same 8x store ([IP35 boot flash](../ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part)).
 
+## Entry points at the start of the flash
+
+Ten branch stubs, eight bytes apart (a jump and its delay slot each), start the flash; the shipped IP27 PROM image
+opens with eight such pairs covering its first sixty-four bytes. The IRIX 6.5.7 SN0 address header names each as a
+compatibility KSEG1 address (**established**):
+
+| Address | Role |
+|---|---|
+| `0x1fc0_0000` | reset entry |
+| `0x1fc0_0008` | restart |
+| `0x1fc0_0010` | slave-processor idle loop |
+| `0x1fc0_0018` | enter the power-on diagnostic monitor |
+| `0x1fc0_0020` | enter the monitor on the IOC3 serial port |
+| `0x1fc0_0028` | flash the front-panel lights |
+| `0x1fc0_0030` | re-enter the monitor |
+| `0x1fc0_0038` | launch a secondary processor (OpenBSD calls it by address to start its second processor) |
+| `0x1fc0_0040` | wait for a secondary processor |
+| `0x1fc0_0048` | poll a secondary processor |
+
+The PROM printf is at `0x1fc0_0050` ([PROM node numbering](prom-node-numbering.md)). The flash timing is carried by
+the Hub's memory and directory unit (five-bit cycle timing at bit 49 and five-bit write timing at bit 44 of
+`MD_MEMORY_CONFIG`, each with a programmed reset default, and the flash-ready bit in the slot-status register), which
+is why the flash is a memory-and-directory device; no register among the thirty-nine of that unit in the IRIX
+register table (protection, memory configuration, refresh, fetch-and-op status, page-migration group, four error
+registers with clear aliases, two initialisation registers, queue size, serial-bus control, six performance counters,
+general-purpose registers, slot identity and status, two indicator registers) holds a flash base, limit or enable
+(**established** as an absence in the IRIX headers and in the machine-readable register table; the table is what SGI's
+own diagnostics enumerate from, so the two instruments fail differently). How an access at node offset `0x1fc0_0000`
+selects flash rather than a memory bank is therefore a fixed hardware decode or an interaction with bank sizing
+(**unknown**; would be settled by a Hub specification or a capture). SGI's own address header defines the mapped boot
+PROM as the uncached-memory base combined with node offset `0x1fc0_0000` (`IP27PROM_BASE_MAPPED`) (**established**). Linux
+carries only the ready bit, none of the timing fields, so use the IRIX register definitions.
+
 ## Public drivers
 
 None shows a command path. Linux's IP27 port defines the window macros and no flash driver. OpenBSD defines the Hub's flash timing

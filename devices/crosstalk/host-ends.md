@@ -302,8 +302,17 @@ Family Memory Map 007-3410-001:
   mode; N mode from OpenBSD only (**inferred**).
 - **Which widgets exist.** Only widgets 0 and 8..F are addressable on the Crossbow
   (007-3410-001 p32). Widget 0 short-window access is unreliable on early Hub silicon: the PROM
-  remaps widget 0 through the last Big Window (entry 6, window 7) and OpenBSD does the same
-  (Linux `SWIN0_BIGWIN`). **Established** (OpenBSD comment and code, Linux).
+  remaps widget 0 through the last Big Window (entry 6, window 7).
+  Correction: OpenBSD does redirect (its single widget-address function returns the big-window address when the widget
+  number is zero, and its window allocator skips entry 6 and expects firmware to have set it up). **Linux does not for
+  its probe**: `xtalk_probe_node` and the other widget-address sites in `ip27-xtalk.c` form widget 0's address with the
+  raw macro (`RAW_NODE_SWIN_BASE(nasid, 0)` plus the identification offset `0x04`), so mainline reads widget 0 through
+  small window 0 directly; the substituting macro (`SWIN0_BIGWIN`) exists and has no live caller in the probe path.
+  **Established** (Linux and OpenBSD source read). Consequence: each guest reaches widget 0 by the path the other does
+  not, small window 0 must decode and big window 6 must be set by firmware, and both must reach the same device. No
+  Linux boot reveals an unset entry 6. The two accounts of why widget 0 is avoided (a processor-interface defect in the
+  Hub per the OpenBSD and Linux comments, versus the PROM's own comment that widget 0 has trouble with error handling)
+  are not shown to be the same defect; **unknown** whether they are.
 - **Addresses the IRIX kernel builds** (IRIX source, the SN0 address macros). Little
   ("small") Window: node I/O base plus widget number times `0x0100_0000` (24-bit window,
   widget number 4 bits). Big Window n (table entry n, 0..6): node I/O base plus

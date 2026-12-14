@@ -201,7 +201,7 @@ but is the same lineage. The older paragraph above that calls the reset unknown 
 writes" still holds as to hardware: this is software expectation, not an observed reset, and the register's reset is graded inferred in [registers-extra.md](registers-extra.md).
 
 **Operational values differ from reset.** The PROM read-modify-writes the register in two places. It reloads both
-flash timings from the flash configuration block (cycle 15, equal to reset; write 4, reset 7) and writes the second
+flash timings from the flash configuration block (cycle 15, equal to reset; write 4, reset 7) (these are the Origin 200 pair; the PROM 6.156 payload read on [the node configuration page](../../platforms/ip27/node-configuration.md) carries 8 and 1, the Origin 2000 pair, and which image this reading used is not recorded) and writes the second
 timing pair's write-speed field to a fixed value. It clears the ignore-ECC bit and sets it again only when the
 configuration block disables ECC, so after firmware with ECC on the bit is clear, the opposite of reset. The sizing
 code toggles directory-format bit 28 and forces bit 29 while probing and restores both afterwards.

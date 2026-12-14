@@ -2019,6 +2019,15 @@ revision 5 when a push from a thread completes (inferred). Which revision introd
 - The PI write-buffer time-out comes up at one value, the PROM sets another and the kernel writes different ones for
   systems with a metarouter (see [Open](#open)).
 
+- **Reply-level register offset conflict in the IRIX sources.** The IRIX 6.5.7 processor-interface header and the public
+  Linux header both place `PI_REPLY_LEVEL` at `0x00_0060` (inside the main block); only the IRIX machine-readable
+  register table (`hwreg_hub.hwreg`) gives it `0x01_0060`. Verified in the IRIX 6.5.7 tree: header `0x000060`, table
+  `0x010060`. Take `0x00_0060` (**established**: two sources agree and the table is known to carry transcription slips,
+  for example the register at `0x02_0068` is listed there as "PI_UNUSED" with the note "currently in use for soft reset
+  support" and reset value 1, while the header calls it `PI_HARDRESET_BIT`). No guest read touches the register, so
+  the conflict blocks nothing, but the table's unusual offsets want a second source each. `registers.toml`
+  (`pi_reply_level`, `0x60`) already follows the header.
+
 ## Board wiring
 
 - The Hub's interrupt pins on the Bridge and carrier boards: [interrupt-delivery.md](interrupt-delivery.md#carrier-bridges-which-levels-and-how-intb-reaches-the-bridge).

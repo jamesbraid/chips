@@ -75,6 +75,44 @@ SHA-256 is recorded in [ip27-prom-node-numbering.md](prom-node-numbering.md)
 - **Unknown**: the node count, processor population, assembly suffix and silicon
   stepping of any board. The configuration block does not carry them.
 
+The block is the IRIX 6.5.7 `ip27config` structure at flash offset `0x60` (node-local `LBOOT + 0x60`, or
+`NODE_RBOOT_BASE(n) + 0x60` for another node); OpenBSD's `struct ip27_config` is field-for-field the same with the
+same magic (**established**, both public). Full layout, byte offsets in the flash image (payload offsets above are the
+same numbers):
+
+| Offset | Width | IRIX field | Meaning |
+|---|---|---|---|
+| `0x60` | 32 | `time_const` | time constant, build value `0xb` |
+| `0x64` | 32 | `r10k_mode` | processor boot mode word, sent to the R10000 on the system bus at reset |
+| `0x68` | 64 | `magic` | `0x6970_3237_636f_6e66`, the ASCII text "ip27conf" |
+| `0x70` | 64 | `freq_cpu` | processor clock, Hz |
+| `0x78` | 64 | `freq_hub` | Hub clock, Hz |
+| `0x80` | 64 | `freq_rtc` | real-time counter, Hz; the source constant is 1250 kHz (800 ns cycle) |
+| `0x88` | 32 | `ecc_enable` | ECC enable flag, build value 1 |
+| `0x8c` | 32 | `fprom_cyc` | flash cycle-time control |
+| `0x90` | 32 | `mach_type` | SN0 (0) or SN00 (1) |
+| `0x94` | 32 | `check_sum_adj` | makes the block checksum zero again after the header overlay |
+| `0x98` | 32 | `flash_count` | incremented on each PROM flash |
+| `0x9c` | 32 | `fprom_wr` | flash write-time control |
+| `0xa0` | 32 | `pvers_vers` | PROM version |
+| `0xa4` | 32 | `pvers_rev` | PROM revision |
+| `0xa8` | 32 | `config_type` | special configurations; bit 0 set means the 12-processor, 4-I/O configuration |
+
+(**established** for the layout: IRIX source and OpenBSD; PROM 6.156 values stay as in the previous table.) The
+rows at `0x60`, `0x68`, `0x88`, `0x94`, `0x98` and `0xa8` were not in the earlier table. `IP27CONFIG_SN00_ADDR` is
+`IP27CONFIG_ADDR + 48`, i.e. the `mach_type` word.
+
+**Build constants** (IRIX 6.5.7 `ip27config.h`, **established**): flash write-time build value 1 for SN0 and 4 for
+SN00; flash cycle-time build value 8 for SN0 and 15 for SN00; machine types SN0 0 and SN00 1. The source's table of
+build configurations pairs each of these with a processor mode word, a processor clock and a Hub clock. Two entries
+have a 180 MHz processor and a 90 MHz Hub with a 1 MB secondary cache and the same mode word `0x1211_a785`: the SN00
+entry (machine type 1, cycle 15, write 4, the Origin 200 configuration) and the SN0 entry (machine type 0, cycle 8,
+write 1, the Origin 2000 configuration). The mode word is the sum of the IRIX `IP27C_R10000_*` fields: KSEG0CA 5 (bits 2:0), DEVNUM 0, CRPT 0, PER 0, PRM 3
+(bits 8:7), SCD 3 (bits 12:9), SCBS 1 (bit 13), SCCE 0, ME 1 (bit 15), SCS 1 (bits 18:16, the 1 MB secondary-cache
+size code), SCCD 2 (bits 21:19), SCCT 9 (bits 28:25), ODSC, ODSYS and CTM 0, which adds up to `0x1211_a785`
+(**established**: arithmetic on the source's constants; the names are IRIX's, the Config encoding is the R10000
+manual's, see the reset-mode section). The source's `SCD` mask macro is mistyped, which does not change the word.
+
 ## Processor reset mode
 
 The processor takes its reset mode from the system data bus, not from the boot flash.
