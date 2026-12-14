@@ -591,8 +591,7 @@ while its own figure shows 001, 002, 011 and 012.
 
 Inferred, and the point that matters for a model of the wiring: the shapes at 48, 64, 80, 96 and 112 processors
 are not hypercubes. At 64 the four routers join each other, and at 96 and 112 the closing links join ports of
-different numbers. The PROM's number calculation was replayed only on the 32-processor and 128-processor shapes,
-which are hypercubes, so what the stock PROM numbers on the others, and whether it accepts them, is unknown.
+different numbers. The PROM's number calculation was replayed on every shape from 48 to 128 processors ([MetaRouter page](../ip35/metarouter-route-and-roles.md#accepted-and-rejected-wiring-se-replay)): it rejects the 48-processor shape at the pair check and accepts the others, and on four routers all joined to each other (the 64-processor wiring) it numbers 0, 4, 8, 12 when the routers read back unnumbered and fails on stale equal numbers ([why](../ip35/nasid-numbering.md#why-a-router-that-was-already-numbered-can-fail-the-walk-software-expectation-replay)). Software expectation, not a hardware measurement.
 
 ### Rack numbering
 
