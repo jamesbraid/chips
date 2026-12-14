@@ -68,7 +68,7 @@ MemEnd (bit 15) selects big-endian or little-endian for memory and device byte l
 
 | Board | Where | Rating |
 | --- | --- | --- |
-| Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | established for the image contents; that the hardware replays it onto SysAD is inferred |
+| Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | software expectation for the image contents (shipped firmware); that the hardware replays it onto SysAD is inferred |
 | Origin 2000 195 MHz, 4 MiB | `0x1213a785` (bits 18:16 are 3), the encoding from IRIX 6.5.7 configuration data and the SGI service procedure | inferred (decoded from the IRIX data) |
 | Origin 300, Onyx 300, Fuel, Tezro (IP35) | the flash word, and the 500 and 600 MHz rows in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | inferred |
 | O2, Octane | board strap or module word | see the byte-order pages above; the O2 secondary block-size strap is unknown |

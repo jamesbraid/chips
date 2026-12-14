@@ -10,10 +10,10 @@ Sources and grades: MIPS, *R10000 Microprocessor User's Manual*, version 2.0, se
 
 - Secondary-cache Index Store Data and Index Load Data move one doubleword per operation through the TagLo, TagHi and ECC registers. The manual's order is TagHi = doubleword bits 63:32, TagLo = bits 31:0 (Figure 14-33, section 14.23). The IP35 PROM's staging routine behaves the opposite way (it loads a flash doubleword with the first big-endian word in the high half and writes the high half to TagLo and the low half to TagHi), and only that order reproduces a routine that works on silicon. So the hardware cannot be the manual's order for the path from the secondary data array to a primary-cache refill: the word held in TagLo reaches the lower address. This is a reading that fits a PROM that boots on silicon, not manual text. Rating: **inferred**, contradicting the manual's register figure. A test that stages one word in TagHi and another in TagLo of one doubleword and reads the lower address with a cached word load on a real R10000 would settle it.
 - Operand translation. Every CACHE operation's virtual address (base plus signed 16-bit offset) is translated to a physical address through the TLB, and a mapped operand can take a TLB refill or invalid exception on load (never a TLBS or Mod); an unmapped address avoids the TLB exceptions. For a primary Index operation the set comes from untranslated virtual address bits and the way from VA[0]; for a secondary Index operation the set is PA[cachesize-2:blocksize] of the translated address and the way is PA[0]. Established (R10000 manual, CACHE instruction description, section 14.27, and section 10.1). Every secondary Index operand in the IP35 staging routine is an unmapped xkphys alias, so there translation is the identity on the low 32 bits and the staging routine does not exercise the mapped case.
-- What range the IP35 staging routine covers at each of its eight call sites, and the one hand-built word (`jr $10` at physical `0x1fc04f10`), are tabulated in the staging question. Established from the code, by simulation.
+- What range the IP35 staging routine covers at each of its eight call sites, and the one hand-built word (`jr $10` at physical `0x1fc04f10`), are tabulated in the staging question. Software expectation, from the code and its simulation.
 - Index Store Data (I) writes a 36-bit word (TagHi[3:0] are bits 35:32, TagLo bits 31:0) and Index Load Data (I) returns 36 bits per instruction, four more than the instruction (manual sections 10.17 and 10.20). The words the PROM stores from its table are the predecoded form of an instruction, not the instruction: layout and class table below. Established for the manual's 36 bits; inferred that the table words are the hardware's own predecode.
-- Is predecode a function of the instruction alone: the 49 distinct table words follow one layout against the flash instructions at the same addresses (established for those words), so a model may predecode on refill from the instruction word. The inverse, how a fetch hit turns the stored word back into the executed instruction, is **unknown**: no source describes it. A model must either decode the seen classes or keep the architectural word beside the 36-bit value. What would settle the inverse: an Index Store Data (I) of a chosen 36-bit word followed by a fetch from that line on a real R10000, comparing the executed instruction with the word stored (varying the class bits), or an R10000 document that describes the predecode.
-- The PROM does not transform instruction words in software: every Index Store Data (I) in the three PROMs stores a direct table word, a readback from Index Load Data (I), a test pattern, or zero (table in the next section). Established.
+- Is predecode a function of the instruction alone: the 49 distinct table words follow one layout against the flash instructions at the same addresses (software expectation for those words), so a model may predecode on refill from the instruction word. The inverse, how a fetch hit turns the stored word back into the executed instruction, is **unknown**: no source describes it. A model must either decode the seen classes or keep the architectural word beside the 36-bit value. What would settle the inverse: an Index Store Data (I) of a chosen 36-bit word followed by a fetch from that line on a real R10000, comparing the executed instruction with the word stored (varying the class bits), or an R10000 document that describes the predecode.
+- The PROM does not transform instruction words in software: every Index Store Data (I) in the three PROMs stores a direct table word, a readback from Index Load Data (I), a test pattern, or zero (table in the next section). Software expectation.
 - Zero fill: the IP35 and IP27 PROMs clear the primary instruction cache with Index Store Data (I) of all-zero TagHi, TagLo and ECC. All-zero is the nop word. Whether zeroed lines are the final state before the first refill is **unknown** from these PROMs: they show the clear, not what the hardware fetches afterwards. What would settle it: after a clear on a real R10000, an Index Load Data (I) of the cleared lines and a fetch from a zero-tagged address, to see whether the line stays invalid and refills from the secondary cache or memory.
 - Refill victim: the staging routine marks way 1 Invalid and way 0 Valid with a non-matching tag and then reads back from way 1, which works only if a refill picks an Invalid way before a Valid one. Rating: inferred (the manual gives least-recently-used replacement and a one-bit LRU field in each primary tag, with the encoding unstated).
 - ECC and parity: the secondary data ECC code is not in the manual; the PROM computes its own check word from a table and the primary parity bit travels through ECC[0]. Index Store Data (I) stores ECC[0] as given (the pattern test stores bits that do not follow parity), so the cell is writable, not computed.
@@ -23,10 +23,10 @@ Sources and grades: MIPS, *R10000 Microprocessor User's Manual*, version 2.0, se
 Question. The 36-bit words some PROM code stores with Index Store Data (I) are not a plain instruction in TagLo with
 four extra bits in TagHi. What do they look like, and where do they come from?
 
-Short answer. Established from the code: the PROM does not transform instruction words in software. The only
+Short answer. Software expectation from the code: the PROM does not transform instruction words in software. The only
 36-bit words that are not raw flash words come from a table in the PROM (0x1fc89a20 to 0x1fc8a0a0), loaded verbatim by a
 separate routine at 0x1fc028cc. The routine of this page stores the words it reads back with Index Load Data (I)
-unchanged. Established by exact comparison with the flash instructions at the same addresses: the table words follow
+unchanged. Software expectation by exact comparison with the flash instructions at the same addresses: the table words follow
 one layout (the 26 non-opcode instruction bits rearranged, the 6-bit opcode replaced by 10 bits, the parity bit the
 even parity of all 36). Inferred: that the table is the hardware's own predecode output (a capture of what the cache
 holds after a refill) rather than something generated another way. `retools/tools/chips/predecode_table.py` reproduces the
@@ -37,18 +37,18 @@ scanning for the encoding and reading the surrounding instructions):
 
 | PROM | Site | TagHi, TagLo, ECC come from | Label |
 | --- | --- | --- | --- |
-| IP35 6.210 | 0x1fc02934 (routine 0x1fc028cc, called from 0x1fc00de8) | `lwu` of a 12-byte triple in the table at 0x1fc89a20 per word, sixteen per line, eight lines; before each line `cache 8` with the table's tag; direct flash data, no transform | established |
-| IP35 6.210 | 0x1fc04d44, 0x1fc04d4c (this page's routine) | Index Load Data (I) at 0x1fc04d40 and 0x1fc04d48, nothing in between; hardware readback of a line refilled from the secondary cache | established |
-| IP35 6.210 | 0x1fc02c90, 0x1fc02c94 (test at 0x1fc02c2c) | pattern table at 0x1fc8a130 (all ones, 0xaaaaaaaa, 0x55555555, 0; TagHi 0xf, 0xa, 0x5, 0; ECC bit 1, 0, 1, 0); stored then read back with Index Load Data (I) and compared on both ways | established |
-| IP35 6.210 | 0x1fc02f60, 0x1fc02f64 | TagHi, TagLo, ECC all zero (0x1fc02f18 to 0x1fc02f20): clears the cache | established |
-| IP27 6.156 | 0x1fc03210, 0x1fc03214 | pattern test, same shape as the IP35 test (table at 0x1fc74b30) | established |
-| IP27 6.156 | 0x1fc034cc, 0x1fc034d0 | zero (the same clear) | established |
-| IP30 4.17 | 0x1fc01908 and 0x1fc31cd8 (32 operations each) | zero | established |
+| IP35 6.210 | 0x1fc02934 (routine 0x1fc028cc, called from 0x1fc00de8) | `lwu` of a 12-byte triple in the table at 0x1fc89a20 per word, sixteen per line, eight lines; before each line `cache 8` with the table's tag; direct flash data, no transform | software expectation |
+| IP35 6.210 | 0x1fc04d44, 0x1fc04d4c (this page's routine) | Index Load Data (I) at 0x1fc04d40 and 0x1fc04d48, nothing in between; hardware readback of a line refilled from the secondary cache | software expectation |
+| IP35 6.210 | 0x1fc02c90, 0x1fc02c94 (test at 0x1fc02c2c) | pattern table at 0x1fc8a130 (all ones, 0xaaaaaaaa, 0x55555555, 0; TagHi 0xf, 0xa, 0x5, 0; ECC bit 1, 0, 1, 0); stored then read back with Index Load Data (I) and compared on both ways | software expectation |
+| IP35 6.210 | 0x1fc02f60, 0x1fc02f64 | TagHi, TagLo, ECC all zero (0x1fc02f18 to 0x1fc02f20): clears the cache | software expectation |
+| IP27 6.156 | 0x1fc03210, 0x1fc03214 | pattern test, same shape as the IP35 test (table at 0x1fc74b30) | software expectation |
+| IP27 6.156 | 0x1fc034cc, 0x1fc034d0 | zero (the same clear) | software expectation |
+| IP30 4.17 | 0x1fc01908 and 0x1fc31cd8 (32 operations each) | zero | software expectation |
 | IP30 4.17 | 0x1fc174d4, 0x1fc4b3e4 | a library routine storing the TagHi/TagLo/ECC its caller passes in memory | caller-supplied, not decoded |
 
 No instruction between a load of a flash word and an Index Store Data (I) shifts, masks or inserts bits: the table words
 are used as they are, and the copy routine's words are the hardware's. So the PROM does not transform. The table words
-sit beside the flash instruction at the same address and follow one regular layout (established); that they are
+sit beside the flash instruction at the same address and follow one regular layout (software expectation); that they are
 the hardware's predecode of that instruction is inferred from the regularity and from the PROM storing them without
 change, not shown by anything in the PROM or the manual.
 
@@ -72,7 +72,7 @@ distinct nonzero instruction words are in the five valid lines; samples (TagHi:T
 | 0x1fc028fc | 0xdc4c0000 `ld $12,0($2)` | 0x6:dc00080c | 0 |
 | 0x1fc02840 | 0xbc8b0000 `cache 0xb,0($4)` | 0x6:bc001160 | 1 |
 
-Layout, with `f` the flash word and `p` the 36-bit stored word (TagHi[3:0] is bits 35:32). Established for all 49 words
+Layout, with `f` the flash word and `p` the 36-bit stored word (TagHi[3:0] is bits 35:32). Software expectation for all 49 words
 except four (below), by exact comparison of bits 25:0:
 
 - `p[25:20] = f[5:0]` (funct, or immediate bits 5:0), `p[19:15] = f[10:6]` (shift amount, or immediate bits 10:6),
@@ -90,7 +90,7 @@ except four (below), by exact comparison of bits 25:0:
 - ECC[0] equals the even parity of the 36 stored bits in all 49 words (the bit is 1 when the data has an odd number of ones).
   The pattern test stores ECC bits that do not follow this rule (all ones with ECC 1, 0xaaaaaaaa with 0), so the cell is
   directly writable and not computed on Index Store Data (I).
-- Four words do not equal the flash instruction at their address (established): the `daddiu` at 0x1fc028d8 and
+- Four words do not equal the flash instruction at their address (software expectation): the `daddiu` at 0x1fc028d8 and
   0x1fc028f0 decode, through the layout, to immediate 0x1fc8 (flash has 0x1fc9), the ones at 0x1fc028e0 and 0x1fc028f8
   to 0x7620 and 0x7ca0 (flash has 0x9a20 and 0xa0a0). Every other field of those four follows the layout. The staged
   line is therefore not byte-equivalent to flash there. Inferred, not shown: that the table was produced from a build
@@ -132,11 +132,11 @@ p[4:0]: rt (`f[20:16]`, the operations that write rt) or the rd position (`f[15:
   opcodes of the code the PROM runs from the staged lines (by reading the code, not simulated): after the table is loaded, 0x1fc0295c jumps (`jr`) to
   0x980000001fc027f4, which executes table lines 0 to 4 (the `mtc0` sequence at 0x1fc027f4 to 0x1fc02824, the `dsll`
   and `cache` words through 0x1fc02884, the `daddiu`/`dsll` address building, the `jr $31` at 0x1fc028c4).
-  Class 0x1a does run (established, from the instructions in that loop: `ori` at 0x1fc027fc, 0x1fc02804 and
+  Class 0x1a does run (software expectation, from the instructions in that loop: `ori` at 0x1fc027fc, 0x1fc02804 and
   0x1fc02830, `addiu` at 0x1fc0280c, 0x1fc02818 and 0x1fc02824, `lui` at 0x1fc0282c and 0x1fc028ac, `addi` at
   0x1fc02898; that the staged words carry class 0x1a is the pairing in the class table, inferred). The loop holds
   no `or`, `ld` or `jal`, so classes 0x18, 0x36 and 0x40 are carried by the table but not run by the loop at
-  0x1fc027f4 to 0x1fc028c8 (established, from the instructions; the loop was read, not simulated).
+  0x1fc027f4 to 0x1fc028c8 (software expectation, from the instructions; the loop was read, not simulated).
 - Not instructions: 0x7f, 0x55, 0x2a, and the zero entry. They come from the pattern test (0x1fc02c90), which stores them,
   reads them back and compares, through the 0xa800000000000000 alias on both ways; the self-test is the only reader.
   Inferred: never fetched as code.
@@ -223,7 +223,7 @@ The secondary cache size and clock fields are Config bits 18:16 (SS) and 21:19 (
 
 | Board | Source | SS | Size | Rating |
 | --- | --- | --- | --- | --- |
-| Origin 2000 node, 180 MHz | flash mode word `0x1211a785` in PROM 6.11 and 6.156 | 1 | 1 MiB | established that the images carry the word and what SS = 1 means (manual Table 8-1); that a real board runs it is a software expectation |
+| Origin 2000 node, 180 MHz | flash mode word `0x1211a785` in PROM 6.11 and 6.156 | 1 | 1 MiB | software expectation (the shipped images carry the word; manual Table 8-1 gives SS = 1 as 1 MiB, established) |
 | Origin 2000 node, 195 MHz | mode word `0x1213a785`, from IRIX 6.5.7 configuration data and the SGI diagnostic roadmap | 3 | 4 MiB | software expectation (the word is not in a held image) |
 | Origin 300 and Fuel, IP35 PROM 6.210 speed table | words in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | 2, 3 and 4 | 2, 4 and 8 MiB | software expectation (firmware table, not read from a part) |
 | O2 | block size strap | | | unknown: the O2's 64 or 128-byte strap needs a schematic or a strap read |
@@ -235,7 +235,7 @@ SGI's firmware update procedure normally keeps the node's stored configuration; 
 Each is listed with its route; the evidence is on [the O2 cache page](../../platforms/ip32/cpu-cache.md).
 
 - **Cached and uncached access to one physical address at once.** The manual says uncached accesses bypass both caches and is silent on a dirty cached copy. Settled by a store-then-uncached-load measurement on a part.
-- **Secondary index width.** `PA[N-2:B]` for every allowed size, or the 18-bit `PA(23:6)` of the manual's read and write text. Settled by an errata entry or a corrected manual page.
+- **Secondary index width.** `PA[N-2:B]` for every allowed size, or the 18-bit `PA(23:6)` of the manual's read and write text. The manual's data-array table (Table 5-1, printed p. 62) gives the data index as PA(17:4) for 512 KiB up to PA(22:4) for 16 MiB plus the way bit, which agrees with `PA[N-2:B]` for the data array (established); the tag-side conflict with the read and write text remains. Settled by an errata entry or a corrected manual page.
 - **BadVAddr, Context and EntryHi after a CACHE operation raises a TLB exception.** Settled by another manual section or errata statement, or a trap on a part under a stated plan.
 - **Primary instruction refill way.** Which way a refill takes when one way is Invalid (the IP35 staging routine needs the Invalid way, inferred above) or both are valid, and the LRU update rule. Settled by a manual statement, or by reading refilled lines on a part.
 - **Hit after a virtual-index mismatch.** Whether the access continues or raises an exception after the primary purge the manual establishes. Settled by a measurement on a part under a stated plan.
