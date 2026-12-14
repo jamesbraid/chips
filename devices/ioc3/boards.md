@@ -34,7 +34,11 @@ Sources and ratings by column:
   expectation; what IRIX enables there is **unknown** from the objects read (the IP35 and IP30 attach code builds the word
   from the same routines, not re-read for this table).
 - **`0x91` is selected by the path `Ibrick/xtalk/15/pci/4`.** That is the IOC3 on PCI device 4 behind XBridge widget 15 of an
-  Origin 3000 I-brick (IO7 base I/O). **Established** that the match sets `0x91` and a second flag byte the I-brick tests;
+  Origin 3000 I-brick (IO7 base I/O). **Established** from the shipped IRIX 6.5.30 kernel objects: the path string is in the
+  `ioc3.o` of each of the IP27, IP30 and IP35 builds (file offsets `0x3350`, `0x2f10` and `0x34f8`), and `ioc3_attach` in the IP27
+  build (`0x338`) compares the vertex path name against it and, on a match, stores the mask `0x91` and a second flag byte the
+  I-brick tests (IRIX 6.5.7 source has no I-brick code, so this rests on the binary alone; the string positions were rechecked, the
+  store sequence was read in the disassembly, not re-read for this edit);
   that the bits mean Ethernet, port A and real-time interrupt rests on the header's list (**inferred**). A mask of `0x91` also
   makes `ioc3_intb_needed` true (`0x91 & 0xfa` is non-zero), so that chip allocates its second interrupt.
 - **Interrupt line rule.** IRIX allocates the Ethernet interrupt on PCI line A. The second (SuperIO) interrupt takes line B when
@@ -65,8 +69,10 @@ Sources and ratings by column:
   Origin 2000 BaseIO chips: **unknown**, settled by a published `hinv -v` or boot capture of those machines.
 - **PHY by board.** The driver finds the PHY by scanning addresses 0 to 31 and reading identifier registers 2 and 3; the
   IRIX 6.5.30 probe accepts the identifiers listed on the chip page.
-  - Origin 200: National DP83840A at MII address 31, revision 1. **Established** (observed: all 31 captures print the PHY
-    line at address 31, 19 with the full description string and 12 with a shorter one).
+  - Origin 200: National DP83840A at MII address 31, revision 1. **Observed** (not read from a register map: all 31 Origin 200
+    captures in the public OpenBSD dmesg archive's IP27 entries, for example numbers 6884, 6890, 7011, 7370 and 7371, print
+    the PHY line at address 31, 19 with the full description string and 12 with a shorter one). Every capture is one OpenBSD
+    boot, so the address is what that driver's scan found, not a board strap read.
   - Origin 300 IO-8 and the IP35 PROM path: a DP83843 at address 1, revision 0 (published OpenBSD capture of an Origin 300,
     **established** for that machine; the PROM helper hard-codes address 1, read on the chip page). Register map:
     [../dp83843/registers.md](../dp83843/registers.md).
