@@ -50,9 +50,9 @@ This page is about the SGI RAD audio ASIC (PCI `10a9:0005`). The PsiTech RAD1 gr
 |---|---|
 | register map | [registers.md](registers.md#registers) |
 | reset values | Unknown: no source records a register value before the driver's first write, and the driver's own block-reset writes are in [the board-13 startup writes](facts-outside-registers.md#startup-writes-that-differ-from-board-12); would be settled by a register dump of a freshly reset card, which is a physical test needing agreement |
-| bring-up sequence | [PCI configuration](facts-outside-registers.md#pci-configuration), [board-13 startup writes](facts-outside-registers.md#startup-writes-that-differ-from-board-12) and the probe record above |
+| bring-up sequence | [PCI configuration](facts-outside-registers.md#pci-configuration), [startup values by board mode](facts-outside-registers.md#startup-values-by-board-mode), [board-13 startup writes](facts-outside-registers.md#startup-writes-that-differ-from-board-12) and the probe record above |
 | interrupts | [Interrupts and DMA](facts-outside-registers.md#interrupts-and-dma): the shipped drivers connect none and poll |
-| DMA and descriptor formats | [DMA request](facts-outside-registers.md#dma-request), [status DMA and descriptors](facts-outside-registers.md#status-dma-and-descriptors) and the descriptor registers in [registers.md](registers.md#registers) |
+| DMA and descriptor formats | [channel types](facts-outside-registers.md#the-eight-channel-types), [ring header](facts-outside-registers.md#ring-header-and-pointer-handling), [DMA request](facts-outside-registers.md#dma-request), [status DMA and descriptors](facts-outside-registers.md#status-dma-and-descriptors) and the descriptor registers in [registers.md](registers.md#registers) |
 | byte order | [Access and byte order](facts-outside-registers.md#access-and-byte-order) |
 | error behaviour | [PCI configuration](facts-outside-registers.md#pci-configuration) (the status bits in a captured dump) and [not settled](facts-outside-registers.md#not-settled); the driver registers a PCI error handler only |
 | timing and ordering | [UST on board 13](facts-outside-registers.md#ust-on-board-13), [refill tick](facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio) and [status DMA](facts-outside-registers.md#status-dma-and-descriptors) |
