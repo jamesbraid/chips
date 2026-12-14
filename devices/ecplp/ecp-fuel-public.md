@@ -51,7 +51,7 @@ These are expectations of generic PC-style ECP controllers, not measurements of 
 
 ## Not settled
 
-See [the Fuel ECP FIFO question](../../questions/fuel-ecp-fifo-owner.md): the part and wiring of a revision G board, the FIFO
+See [the part page's revision G section](../tl16pir552/README.md#revision-g-and-the-ecp-fifo-owner): the part and wiring of a revision G board, the FIFO
 depth, reset and status behaviour on the fitted part, and what a write to a full test-mode FIFO does.
 
 ## Sources
