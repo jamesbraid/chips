@@ -125,7 +125,7 @@ a software expectation for Linux's code and unknown for IRIX. The Bridge's own i
 |---|---|
 | register map | The module has no register of its own: its Bridge's map is [the Bridge register page](../bridge/registers.md) and the port and widget are under [Crossbow port and the Bridge on the module](#crossbow-port-and-the-bridge-on-the-module) |
 | reset values | Unknown: the module's Bridge revision is not held and its reset state after the Crossbow link comes up is not read; would be settled by an Octane PROM capture of widget 13 or a widget-identification read, plus the [Bridge reset expectations](../bridge/README.md#reset-expectations) for the revision found |
-| bring-up sequence | [Slot device numbers](#slot-device-numbers) and [the PROM's probe order](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets); the Bridge sequences are on [the Bridge page](../bridge/README.md#established-sequences) |
+| bring-up sequence | [Slot device numbers](#slot-device-numbers) and [the PROM's probe order](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets); the Bridge sequences are on [the Bridge page](../bridge/README.md#software-expectation-sequences) |
 | interrupts | [Interrupt wiring](#interrupt-wiring) |
 | DMA and descriptor formats | Cards DMA through the Bridge; the module adds no descriptors. Translation: [the Bridge page](../bridge/README.md#how-irix-6523-picks-a-dma-translation) |
 | byte order | The Bridge's swap rules apply unchanged: [the Bridge byte-order page](../bridge/byte-order.md) |

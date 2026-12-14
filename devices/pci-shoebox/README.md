@@ -85,6 +85,6 @@ at PCI ids 0 and 1, and reports part `030-1062-002` revision C. A third card pos
 | pixel formats and arithmetic | Not applicable: a passive PCI carrier has no pixel data |
 | algorithms | Not applicable: a passive PCI carrier computes nothing |
 | errata and driver workarounds | Unknown: none documented for the carrier; would be settled by a read of the IRIX Bridge driver's hint tables for the `030-1062` part and the owner's guide errata |
-| board wiring | [Not yet settled](#not-yet-settled): the slot-to-device and interrupt-pin wiring is unknown, and the PCI id positions seen are in [What real captures show](#what-real-captures-show) |
+| board wiring | Unknown: which Bridge device and interrupt pin each carrier slot uses; would be settled by a `hinv -v` capture from a real carrier naming each slot's device, plus a trace or an INTB interrupt read. The PCI id positions seen are in [What real captures show](#what-real-captures-show); see [Not yet settled](#not-yet-settled) |
 
 Checklist: complete

@@ -70,6 +70,6 @@ card-level facts above ([Facts](#facts)).
 | pixel formats and arithmetic | Not applicable: a serial-only card has no pixel data |
 | algorithms | Not applicable: the card computes nothing beyond the IOC3's serial engines, whose baud-rate arithmetic is on the IOC3 page |
 | errata and driver workarounds | Unknown: none documented for the card; would be settled by the IRIX and OpenBSD IOC3 serial attach code for the `030-1657-` entry, which was read for the enable word only (see [Facts](#facts)) |
-| board wiring | [Facts](#facts): the photographed parts chain is IOC3, TL16PIR552 UART, Sipex transceivers, connectors; the line B interrupt wiring and the unpopulated header's use are not held ([Unknown](#unknown)) |
+| board wiring | Unknown: the traces from the IOC3 to the UART and connectors, the line B interrupt wiring and the use of the unpopulated header; would be settled by a continuity check on a real card. The photographed parts chain (IOC3, TL16PIR552 UART, Sipex transceivers, connectors) is in [Facts](#facts); see also [Unknown](#unknown) |
 
 Checklist: complete

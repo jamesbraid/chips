@@ -51,18 +51,18 @@ Software expectation. The O2's sequence is in the `ecplp.o` readings above and t
 | Section | Answer |
 |---|---|
 | register map | [Where the registers are](#where-the-registers-are) |
-| reset values | [Reset values](#reset-values) |
+| reset values | Unknown: the parallel registers' power-on values on any SGI board (the held TI TL16PIR552PH datasheet, SLLS222A, `library/cache/io-chip/ti-tl16pir552ph-datasheet.pdf`, says RESET clears them but gives no per-register values); would be settled by a read of the parallel registers before the first write on a real board, which needs the repository owner's approval. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | [IOC3 interrupts](../ioc3/README.md#interrupts) (pass-through bit 18, context bits 19 and 20, PCI error 21) and [the part's interrupts and DMA](../tl16pir552/README.md#interrupts-and-dma); the Fuel's wiring is unknown there |
+| interrupts | Unknown: how the Fuel's parallel port reaches the IOC3 and the Bridge (the part's IRQ and DMA lines); would be settled by a Fuel board schematic or a traced interrupt on a real board. The IOC3 side is [IOC3 interrupts](../ioc3/README.md#interrupts) (pass-through bit 18, context bits 19 and 20, PCI error 21) and the part's side is [the part's interrupts and DMA](../tl16pir552/README.md#interrupts-and-dma) |
 | DMA and descriptor formats | [IOC3 parallel DMA registers](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources) and [IOC3 DMA formats](../ioc3/README.md#dma-and-descriptor-formats) |
 | byte order | The IOC3's lane rule applies to the byte registers: [IOC3 byte order](../ioc3/README.md#byte-order) (IRIX offsets differ from Linux's by an exclusive-or with 3) |
-| error behaviour | [IOC3 error behaviour](../ioc3/README.md#error-behaviour) (parallel PCI error bit 21: IRIX disables DMA, finds the busy context and recovers the residual); what a write to a full test-mode FIFO does is [not settled](ecp-fuel-public.md#not-settled) |
+| error behaviour | Unknown: what a write to a full test-mode FIFO does on the fitted part; would be settled by a bounded physical test on a Fuel (the held TI TL16PIR552PH datasheet, SLLS222A, Library `library/cache/io-chip/ti-tl16pir552ph-datasheet.pdf`, gives the 16-byte FIFO and test-mode wrap-around on pp. 40 to 41 and 45 but not which byte survives), which needs the repository owner's approval ([not settled](ecp-fuel-public.md#not-settled)). The error path IRIX uses is [IOC3 error behaviour](../ioc3/README.md#error-behaviour) (parallel PCI error bit 21: IRIX disables DMA, finds the busy context and recovers the residual) |
 | timing and ordering | [IOC3 timing and ordering](../ioc3/README.md#timing-and-ordering) and the FIFO depth of 16 bytes in [the part page](../tl16pir552/README.md#register-contract-established-with-gaps) |
 | revision differences | [the part page](../tl16pir552/README.md#use-on-sgi-boards-inferred): the part is established on Fuel revision B only; revision G is inferred ([ecp-fuel-public.md](ecp-fuel-public.md#1-who-owns-the-fifo)) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: a parallel port carries bytes, not pixel data |
 | algorithms | Not applicable: no hash, filter or checksum; ECP run-length compression is reported unsupported by the part ([the part page](../tl16pir552/README.md#register-contract-established-with-gaps)) |
 | errata and driver workarounds | Unknown: none documented for the port on any board; would be settled by the TI datasheet errata page (SLLS222A) and a read of the IRIX `plp` routines for board-conditional code |
-| board wiring | [IOC3 board wiring](../ioc3/README.md#board-wiring) and [the part's Fuel wiring](../tl16pir552/README.md#fuel-wiring-unknown): the Fuel's decode, interrupt and DMA wiring is unknown |
+| board wiring | Unknown: the Fuel's address decode, interrupt and DMA wiring for the parallel port; would be settled by a Fuel revision G board schematic or a marking and trace survey. What is known: [IOC3 board wiring](../ioc3/README.md#board-wiring) and [the part's Fuel wiring](../tl16pir552/README.md#fuel-wiring-unknown) |
 
 Checklist: complete

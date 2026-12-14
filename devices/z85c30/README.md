@@ -274,7 +274,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | Section | Answer |
 |---|---|
 | register map | [Access scheme](#access-scheme-established) |
-| reset values | [Reset values](#reset-values-unknown-unless-noted) |
+| reset values | Unknown: every register's value after a hardware or channel reset (only the pointer, the transmit-buffer-empty behaviour and write register 15 bit 2 are known); would be settled by the Zilog user manual, which is not held in the Library, or a read before the first write on a board, which needs the repository owner's approval. See [Reset values](#reset-values-unknown-unless-noted) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |

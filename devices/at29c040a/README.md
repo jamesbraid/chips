@@ -215,7 +215,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 | register map | [Register map](#register-map) |
 | reset values | [Reset and power-on state](#reset-and-power-on-state) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | Not applicable: the part has no interrupt or ready pin (pin list, p. 1); the end of a program cycle is found by polling |
+| interrupts | Not applicable: the part has no interrupt or ready pin (pin list, Atmel AT29C040A datasheet 0333I-FLASH-05/02, p. 1, Library `library/cache/asic/at29c040a-datasheet.pdf`: no ready or interrupt pin among the pins); the end of a program cycle is found by polling |
 | DMA and descriptor formats | Not applicable: a byte-wide memory part with no bus master; any DMA to the ROM window is MACE's |
 | byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); the CPU's wider reads are split by MACE ([prom-rom.md](../../platforms/ip32/prom-rom.md#flash-access-established-mace-p-133)) |
 | error behaviour | [Error behaviour](#error-behaviour) |

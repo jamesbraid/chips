@@ -8,7 +8,7 @@ board by its package marking. The register facts the sources state are in `devic
 the generated reference is `devices/ds1742/registers.md`. This page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the manufacturer specification states it, as the
-source records it; what a driver or shipped software does is a **software expectation**. **Inferred** means a public driver, a board marking or a reasoned reading of one
+source records it; the data sheet relied on is Maxim (now Analog Devices) DS1742/DS1742W, 19-6715 revision 6/13, held in the Library at root `origami-docs`, path `library/cache/io-chip/analog-devices-ds1742-datasheet.pdf`; what a driver or shipped software does is a **software expectation**. **Inferred** means a public driver, a board marking or a reasoned reading of one
 supports it. **Unknown** means the sources do not settle it, with the route that would. No fact here
 was measured on a board.
 
@@ -153,7 +153,7 @@ Fuel: the DS1742W-120 package is marked on the IP34 board and is the L1's own st
 | register map | [Clock and calendar](#clock-and-calendar-established-with-a-gap) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | Not applicable: the part has no interrupt output (pin description, datasheet page 2; [Package and pins](#package-and-pins-established)) |
+| interrupts | Not applicable: the part has no interrupt output (pin description, Maxim 19-6715 revision 6/13, page 2, Library `library/cache/io-chip/analog-devices-ds1742-datasheet.pdf`; [Package and pins](#package-and-pins-established)) |
 | DMA and descriptor formats | Not applicable: a byte-wide memory-style part with no bus master or request pin (datasheet page 2) |
 | byte order | [Byte order and the byte bus](#byte-order-and-the-byte-bus) |
 | error behaviour | [Error behaviour](#error-behaviour) |

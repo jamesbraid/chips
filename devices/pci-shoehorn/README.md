@@ -106,6 +106,6 @@ Status: draft, not independently reviewed.
 | pixel formats and arithmetic | Not applicable: a passive PCI adapter has no pixel data |
 | algorithms | Not applicable: a passive PCI adapter computes nothing |
 | errata and driver workarounds | Unknown: none documented for the adapter; would be settled by the IRIX Bridge driver's hint tables for the `030-1275` part and the adapter's owner's guide |
-| board wiring | [Slot and card](#slot-and-card) and [Interrupts](#interrupts); the pin wiring is inferred and listed under [Unknown](#unknown) |
+| board wiring | Unknown: whether a card's INTB reaches Bridge input 5 on this board (the pin rule is inferred from the drivers); would be settled by a board trace or an interrupt-enable read under IRIX with a card that uses INTB. See [Slot and card](#slot-and-card), [Interrupts](#interrupts) and [Unknown](#unknown) |
 
 Checklist: complete

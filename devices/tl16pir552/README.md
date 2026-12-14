@@ -155,7 +155,7 @@ do not settle it. The FIFO is an IOC3 SuperIO-aperture byte register and the par
 | pixel formats and arithmetic | Not applicable: the part is a UART and a parallel port and carries no pixel data |
 | algorithms | [Algorithms](#algorithms) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | [Fuel wiring (unknown)](#fuel-wiring-unknown) |
+| board wiring | Unknown: the Fuel's address decode, IOC3 connection, interrupt and DMA wiring for the part; would be settled by a Fuel board schematic or a revision-specific measurement with its provenance recorded. See [Fuel wiring (unknown)](#fuel-wiring-unknown) |
 
 Checklist: complete
 

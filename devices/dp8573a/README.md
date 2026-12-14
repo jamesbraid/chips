@@ -48,7 +48,6 @@ The brief for this unit said DP8572A. The evidence says the software contract is
 - **NetBSD sgimips** `dev/dpclock.c` and `dev/dp8573areg.h`: register names, the 4-byte stride and the lane offset (3 on IP12 and IP20),
   and a time-save read sequence. NetBSD matches the clock at `0x1fb80e00` for both boards (and at `0x1fbc0000` for the older IP6/IP10).
 
-<a id="window-and-byte-lane-established"></a>
 
 ## Window and byte lane (software expectation)
 
@@ -344,7 +343,7 @@ Grades: the sentence "a million polling reads take far longer than 10 ms of emul
 | register map | [Register map](#register-map) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | [Interrupt routing (unknown)](#interrupt-routing-unknown) |
+| interrupts | Unknown: which interrupt input the chip's INTR output reaches on the Indigo boards, and whether a power-fail interrupt is the source of the AC-failure bit; would be settled by the IP20 board schematic or an INT2 status read with the chip's power-fail interrupt forced on a real board, which needs the repository owner's approval. See [Interrupt routing (unknown)](#interrupt-routing-unknown) |
 | DMA and descriptor formats | Not applicable: the chip is a byte-wide peripheral with no bus master or request pin (pin list, handbook page 2-74) |
 | byte order | [Window and byte lane](#window-and-byte-lane-software-expectation) |
 | error behaviour | [Error behaviour](#error-behaviour) |
