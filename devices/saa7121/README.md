@@ -11,11 +11,11 @@ Also called: "Video Encoder", the ENC, `chip_7121` (SGI's driver names), the Vis
 
 | Fact | Label | Basis |
 |---|---|---|
-| The encoder sits on the I2C master at physical `0xff005000` at 8-bit write address `0x88`, registers `0x26` to `0x7f` | established | `sgijack.sys` 5.2.2 chip table, entry "Video Encoder" |
-| The driver names the chip record `chip_7121` (nickname `ENC`), per [analog-video-option.md](../../software/visws/analog-video-option.md) | established as a name |
+| The encoder sits on the I2C master at physical `0xff005000` at 8-bit write address `0x88`, registers `0x26` to `0x7f` | software expectation | `sgijack.sys` 5.2.2 chip table, entry "Video Encoder" |
+| The driver names the chip record `chip_7121` (nickname `ENC`), per [analog-video-option.md](../../software/visws/analog-video-option.md) | software expectation (a name in the driver) |
 | The part is a Philips SAA712x-family encoder | inferred | Names and numbers of the registers `0x5a` to `0x7c` (chroma phase, gains, black and blanking levels, burst amplitude, subcarrier bytes, closed-caption bytes, receive port control, trigger, multi control, first and last active line, MSB vertical) match Linux `drivers/media/i2c/saa7127.c` for the SAA7126 to SAA7129, and `saa7185.c` for the SAA7185B (`0x61` standard control, `0x62` burst amplitude, `0x63` to `0x66` subcarrier, `0x67` to `0x6a` caption bytes) |
 | The part is an SAA7120 or SAA7121 rather than a SAA7127 | inferred | The driver has copy-guard, wide-screen-signalling and teletext registers at `0x26` to `0x2e` and `0x73` to `0x79`, and no `0x2d` output port control or `0x38` and `0x39` RGB gains, which `saa7127.c` has |
-| The values SGI writes are the SAA7127-family values | established | `sgival.dll` `AnalogSetTiming` (`0x6006b1be`): 525-line: burst start `0x19`, burst end `0x1d`, subcarrier bytes `0x1f 0x7c 0xf0 0x21`; 625-line: burst start `0x21`, burst end `0x1d`, subcarrier bytes `0xcb 0x8a 0x09 0x2a`; these equal the 60 Hz and 50 Hz tables in `saa7127.c` |
+| The values SGI writes are the SAA7127-family values | software expectation | `sgival.dll` `AnalogSetTiming` (`0x6006b1be`): 525-line: burst start `0x19`, burst end `0x1d`, subcarrier bytes `0x1f 0x7c 0xf0 0x21`; 625-line: burst start `0x21`, burst end `0x1d`, subcarrier bytes `0xcb 0x8a 0x09 0x2a`; these equal the 60 Hz and 50 Hz tables in `saa7127.c` |
 
 ## Registers SGI's driver exposes
 
@@ -58,7 +58,7 @@ dropped.
 
 ## Behaviour summary
 
-Source key: [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver page](../../software/visws/analog-video-option.md); [lib] is `sgival.dll` 5.2.2. No Philips data sheet is held (a search of the Library for SAA7120 and SAA7121 finds only Linux sources), so ratings are for what the shipped code does, not for the chip.
+Source key: [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver page](../../software/visws/analog-video-option.md); [lib] is `sgival.dll` 5.2.2. No SAA7121 data sheet is held (a Library search for SAA7120 and SAA7121 finds no data sheet; the Library holds the Philips SAA7185B preliminary specification of 3 July 1996, a different encoder whose register names Linux's `saa7185.c` shares with this part, a sibling and not evidence for this chip), so ratings are for what the shipped code does, not for the chip.
 
 - **Reset values.** Unknown: every register's power-on value; would be settled by the Philips data sheet for the part or a read before the first write on real hardware. The driver keeps a shadow copy and never reads the chip back ([driver] cache rule, software expectation). The model resets every register to 0 (approximation).
 - **Bring-up.** At start-up the driver writes every register of its table through the I2C master, from a registry entry or the table's default, and the library writes the burst, subcarrier and timing values when the standard changes: 525-line burst start `0x19`, end `0x1d`, subcarrier `1f 7c f0 21`; 625-line burst start `0x21`, end `0x1d`, subcarrier `cb 8a 09 2a` ([lib] `AnalogSetTiming`; software expectation, and the values equal Linux `saa7127.c`'s). Order beyond that is in [presence and load](../../software/visws/analog-video-option.md#presence-and-load).
@@ -68,7 +68,7 @@ Source key: [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver p
 - **Revisions.** SAA7120 or SAA7121 rather than SAA7127 is inferred from the missing `0x2d` output port control and RGB gains ([identification](#identification)).
 - **Pixel formats and algorithms.** Input is the 8-bit digital stream of the output video channel ([front end](../../software/visws/video-io.md#the-analogue-front-end-sgijacksys)). Unknown: the stream's format selection (`0x3a` input port control and `0x6b` receive port control bit meanings) and the encoder's modulation, filtering and gamma; would be settled by the data sheet. The model drops output pixels.
 - **Errata.** Unknown: no erratum source held; would be settled by a Philips errata sheet.
-- **Board wiring.** Write address `0x88` on the master at `0xff005000`, registers `0x26` to `0x7f` (established, [driver] chip table). Which jacks the encoder drives (composite and S-Video, inferred) and how its sync inputs reach the video channel are described in [what the board is](../../software/visws/analog-video-option.md#what-the-board-is); the pin-level wiring is unknown.
+- **Board wiring.** Write address `0x88` on the master at `0xff005000`, registers `0x26` to `0x7f` (software expectation, [driver] chip table). Which jacks the encoder drives (composite and S-Video, inferred) and how its sync inputs reach the video channel are described in [what the board is](../../software/visws/analog-video-option.md#what-the-board-is); the pin-level wiring is unknown.
 
 ## Behaviour checklist
 
