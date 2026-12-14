@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e92c529cb2bbb265e3723d89fc5bd3d81da1e957ab0763d431d0d757616456a0 -->
+<!-- input sha256 6e9c4fc0bc81c44b6bc94fd82ac647fb6a90c7af6c478f132d9212e4033e8bca -->
 
 # Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 
@@ -646,7 +646,7 @@ Performance profiling. The register's name and layout are from the header; the h
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `BTE_REGISTER_SIZE` | 0x30 | inferred |  | Extent of one block transfer engine's registers: six registers eight bytes apart from the engine's base (status, source, destination, control, notification, interrupt). The source defines the six offsets and the distance from engine 0 to engine 1, the stride of the engine registers here, but no size symbol, so the size is the end of the last register; nothing is defined between it and the next engine. |
-| `MANUFACTURER_BEDROCK` | 0x24 | inferred | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Manufacturer field of the Bedrock identity words: 0x24 in bits 11:1 of both power-on identity values in the firmware register table (the widget_id reset 0x1c110049 here and the revision register reset 0x23012049 in the local block). OpenBSD files the Bedrock under its 0x36 vendor, the same vendor it gives the Hub, whose own table reset also reads 0x24, so that grouping is a naming convenience and not a value read from the chip. Earlier versions of this map gave 0x36. Read on silicon unknown. |
+| `MANUFACTURER_BEDROCK` | 0x24 | inferred | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Manufacturer field of the Bedrock identity words: 0x24 in bits 11:1 of both power-on identity values in the firmware register table (the widget_id reset 0x1c110049 here and the revision register reset 0x23012049 in the local block). OpenBSD files the Bedrock under its 0x36 vendor, the same vendor it gives the Hub, whose own table reset also reads 0x24, so that grouping is a naming convenience and not a value read from the chip (the IRIX source's Hub register description also gives 0x24). Earlier versions of this map gave 0x36. Read on silicon unknown. |
 | `PART_BEDROCK` | 0xc110 | inferred | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Crosstalk part the SN1 header assigns to the Bedrock. The same value is named Bedrock in OpenBSD's device table. No consumer tests it and no read on silicon is recorded. |
 | `PI0_INTERRUPT_PENDING_MODIFY` | 0x1800090 | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Hard-coded target of an II interrupt packet from PI select 0, at this offset in PI0's register space on the named node (the header's interrupt-destination logic). |
 | `PI1_INTERRUPT_PENDING_MODIFY` | 0x1a00090 | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Hard-coded target of an II interrupt packet from PI select 1, at this offset in PI1's register space on the named node (the header's interrupt-destination logic). |

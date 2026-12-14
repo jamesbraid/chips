@@ -278,9 +278,12 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   stubs; `sn1/ip27config.h` line 50 gives 1250 kHz.
 - Observed (public posts), unexplained: the PROM `hinv -v` output in Nekonomicon thread 16724335 and OpenBSD list message
   marc-139223952727384 (nasid 0 and 1) mark BASEIO "(nasid 0)" on both Bedrocks.
-- Conflict: the widget identification manufacturer. A public widget table gives `0x036` (OpenBSD xbowdevs lines 21 and 80;
-  Linux `xwidget.h` lines 96 and 109). The PROM-table reset `0x23012049` gives `0x24` in bits 11:1, and the I/O interface
-  review on [its page](../bedrock_ii/README.md) settles on `0x24`. The PROM-table value is the stronger evidence.
+- Resolved by source and date: the widget identification manufacturer. A public widget table gives `0x036` (OpenBSD xbowdevs
+  lines 21 and 80; Linux `xwidget.h` lines 96 and 109). The PROM-table resets `0x23012049` and `0x1c110049` give `0x24` in bits
+  11:1, as does the IRIX 6.5.7 source's Hub register description. The OpenBSD line predates any Bedrock hardware and no
+  hardware read backs `0x036`; the reasoning is under
+  [the manufacturer code](../bedrock_ii/README.md#manufacturer-code-0x24-or-0x036). Software expectation for `0x24`; the word
+  a real Bedrock returns is unknown.
 - Scratch 1 and 2 resets: the header says they are not reset; the PROM table lists 0. Both are recorded; they answer
   different questions.
 

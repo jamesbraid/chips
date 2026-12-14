@@ -73,7 +73,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 
 ## Processor PIO and widget access
 
-- Local access protection resets to all ones (the header states this). A processor PIO is performed only when the
+- Local access protection resets with every region permitted (the header states this, without a number); the PROM register table gives `0x0fffffffffffffff`, sixty set bits (software expectation; whether bits 63:60 read set on silicon is unknown). A processor PIO is performed only when the
   requester's region bit is set; otherwise the access gets an error response. A widget PIO also needs its outbound
   widget bit.
 - The protection override register takes a 64-bit ASCII key, which sets the writer's own region bit. The header
@@ -140,15 +140,15 @@ stale for the Bedrock, so the routing stays unknown until a second node exists t
 
 ## Reset values
 
-Ratings: only local access protection's reset is stated (by the header). Everything else below is the PROM's register
-table, a printed PROM line from a real machine, or an inference; none is a hardware read of a register that firmware
-provably never wrote.
+Ratings: the header states only that every region of local access protection is permitted at reset, with no number. Every
+value below is the PROM's register table, a printed PROM line from a real machine, or an inference; none is a hardware read of a
+register that firmware provably never wrote.
 
 | Register | Value | Rating and source |
 |---|---|---|
-| local access protection | all ones | software expectation as the header's statement |
+| local access protection | `0x0fffffffffffffff` | software expectation (PROM 6.210 register table); the header says only that every region is permitted |
 | scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
-| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred; `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see the review below); the public widget tables' `0x036` is a vendor grouping, and the chip's own word is unobserved |
+| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred; `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see the review below) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
 | widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master |
 | link control and status | `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350 | observed: a PROM line printed early in boot; the word was read after the PROM had run, so it is not a reset value |
 | outbound and inbound widget access, device error mask | unknown | no public source; the PROM writes `0xff01` to the first two (widget 0 and widgets 8 to F), and no store to the device mask was found (disassembly, software expectation, a compressed PROM segment was not decoded) |
@@ -156,6 +156,19 @@ provably never wrote.
 | translation entries | unknown | a fresh entry reading widget 0 is a model choice |
 
 Settled by: a read of the three unknown registers after PROM hand-off on an Origin 300, or a Bedrock specification.
+
+### Manufacturer code: `0x24` or `0x036`
+
+The word in bits 11:1 of the widget identification (and of the local block's revision register) is `0x24` in this map
+(inferred). The PROM 6.210 register table resets give `0x24` for the Bedrock (`0x1c110049` and `0x23012049`) and for the Hub
+(`0x1c101048`), and the IRIX 6.5.7 source's Hub register description also gives manufacturer `0x24` for the Hub's widget
+identification. The public Linux and OpenBSD widget tables list
+the Bedrock under `0x036`, together with the Hub, the Bridge and Heart. That value is not a hardware read: OpenBSD's table
+line for the Bedrock part `0xc110` dates from the first cut of its crossbar support in April 2008, before it ran on any
+Bedrock machine; its October 2009 Origin 350 boot recognises widget 0 by a different line (manufacturer 0, part `0xd100`,
+the crossbar face) and prints "Bedrock" for that. The Linux table is a list of constants, with the Bridge at `0x036` and the XBridge
+at `0x024`. Rating: software expectation for `0x24` (firmware and IRIX tables); `0x036` is a naming grouping with no hardware
+evidence. Unknown: the word a real Bedrock returns. A read of the widget identification on an Origin 300 or 350 would settle it.
 
 ## Bring-up and software expectations
 

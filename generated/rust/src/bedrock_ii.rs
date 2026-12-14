@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e92c529cb2bbb265e3723d89fc5bd3d81da1e957ab0763d431d0d757616456a0
+// input sha256 6e9c4fc0bc81c44b6bc94fd82ac647fb6a90c7af6c478f132d9212e4033e8bca
 // Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
