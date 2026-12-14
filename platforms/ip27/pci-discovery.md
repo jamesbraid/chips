@@ -66,6 +66,22 @@ represent an empty slot either way. Returning all ones without raising a master 
 skip the slot cleanly. **Software expectation, so inferred**: this follows from what the kernel accepts, not
 from a Bridge specification.
 
+**The guest-slot skip is the kernel's alone, not the PROM's** (**software expectation**: observed in a boot trace of the two
+phases on an emulated Origin 200, PROM 6.156 and IRIX; the PROM side is firmware behaviour seen through a model, not read on a
+real machine). The firmware enumerates the bus first and is topology-blind: in its vendor-ID pass and its class-code pass it
+reads every device number, the guest device number included, and finds the guest slot empty exactly as it finds an unpopulated
+slot. The dual-slot knowledge lives in the kernel's platform code, so the skip before any read happens only at the kernel's
+Bridge attach. In the same trace the kernel's deep enumeration pass issues zero configuration accesses to the guest device
+number where an empty neighbour still receives one. That the IP27 PROM treats every device number alike is not read from its
+disassembly here: the PROM's own PCI pass has not been read for this page (**unknown** for the code path; settled by reading
+that pass).
+
+**Multifunction probing** (**established**, IRIX 6.5.7 Bridge driver): after a device number survives the three steps the driver
+reads the header type; if bit 7 (`0x80`, multifunction) is set it probes functions 1 to 7 as well and records one device-info
+entry per function that answered, otherwise it records function 0 only. A guest slot (the one flagged `has_host`) is skipped before this
+loop; the host slot is probed normally. The Origin 200's base and option devices are single-function, so
+the path is not exercised on that machine.
+
 ### Base address registers: no special case for BAR 3
 
 Question this answers: does the IRIX 6.5 IP27 path assign BAR 3 differently from IP30 (the Octane)? Searched as: BAR 3, XT-FC-2P, base address register placement.
@@ -111,6 +127,12 @@ it takes are the guests. The IP30 hint comment says the same for slot 4 (request
 (source text). Which physical Origin 200 board traces carry the stolen lines is not given: **unknown**.
 For a second 6.5.x release the 6.5.7m source is itself a second release beside the 6.5.22 and 6.5.30 binaries: it marks the same pairing, which closes
 the earlier open item.
+
+On the real board the host and guest slot numbers are taken to share one Bridge slot's request, grant and interrupt lines
+(**inferred** from the driver header's explanation; the datasheet's wording "on the real board those two share one Bridge
+slot's lines" states the inference as fact, and the board traces are not held). The host/guest arbitration and read-response-buffer
+accounting the pairing manages are Bridge-internal behaviour, owned by [Bridge family](../../devices/bridge/family.md), and
+are not needed to explain discovery.
 
 ## Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order
 
@@ -180,3 +202,8 @@ Verification note: [1] was re-read in the published guide and matches, including
 [8] IRIX software (source not cited), Bridge PCI attach and the Origin 200 platform setup, as a reading of the kernel code. The
     routines are the ones named in [ip27-kernel-bridge-routines.md](../../software/kernel/ip27/bridge-routines.md). No address in a
     chips binary is cited yet. **Inferred** (software expectation, not checked against a chips binary).
+
+[9] Public Usenet posts on comp.sys.sgi.hardware, 1999, messages `<37C80373.3C5272D1@nt.imp.univie.ac.at>` and
+    `<7m5t33$17k$1@carroll.library.ucla.edu>`: option SCSI boards at `/hw/module/1/slot/MotherBoard/node/xtalk/8/pci/6`,
+    chassis position not stated. **Observed.** (Shows a card at device 6 on the Bridge at widget 8; does not tie it to a
+    chassis slot.) Message ids as recorded earlier; not fetched again for this page.
