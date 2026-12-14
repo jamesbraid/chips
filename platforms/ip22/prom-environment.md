@@ -41,10 +41,12 @@ Each variable has a fixed offset and length, and its value is a NUL-terminated s
 | 239 | 1 | autopower |
 | 240 | 1 | monitor |
 | 241 | 1 | rebound |
-| 242 | 8 | free |
+| 242 | 8 | free (on IP26 and IP28, one-character `boottune` setting; see below) |
 | 250 | 6 | eaddr (above 250 is write-protected) |
 
 The offsets of the first 250 bytes come from the IRIX header; byte 250 onward is the protected Ethernet address. Established.
+
+On IP26 and IP28 offset 242 is the one-character `boottune` setting (the free area then starts at 243 and is 7 bytes); IP22 and IP24 leave all 8 bytes free. The IP28 player reads it ([boot-chime.md](boot-chime.md)); software expectation (IP22 NVRAM layout header; the offset arithmetic checks against volume at 232).
 
 ## Checksum
 

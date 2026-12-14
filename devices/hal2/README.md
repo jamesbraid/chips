@@ -196,8 +196,7 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
   `hal2_gain_info` maximum 15); the DAC attenuation fields are 5 bits in indirect register 0x1408 (right in bits 22:18, left in bits 27:23; 0 to 31, and
   Linux presents 31 minus the field). Linux mutes by setting both fields to 31 and the mute bit, 0x400, and writes the ADC
   control (0x1508) as zero at start (gain 0, both selects clear). The
-  headphone volume window (PBUS window 2, right at +0 and left at +4, 8-bit) is written only by NetBSD, once, with 0 ("master
-  volume to zero" in its comment): its range and the meaning of 0 are **unknown**. No source gives any HAL2 register's reset value.
+  headphone volume window (PBUS window 2, right at +0 and left at +4, 8-bit; physical `0x1fbd8800` and `0x1fbd8804`) is written by NetBSD once, with 0 ("master volume to zero" in its comment), and by the boot PROM every time it plays a tune, with the NVRAM `volume` value in both words (software expectation, IRIX 6.5.7 PROM source and the HAL2 header; see [boot-chime.md](../../platforms/ip22/boot-chime.md)). The PROM treats a `volume` of 0 as "stay silent" and does not write the window then; the factory defaults are 80 and a live capture shows 128 ([prom-environment.md](../../platforms/ip22/prom-environment.md)), so 80 and 128 are values firmware writes. The window's range above that and what the chip does with 0 are **unknown**. No source gives any HAL2 register's reset value.
 
 ## Not settled
 
