@@ -290,7 +290,7 @@ Software expectation, from Linux `qla1280` (the ISP1040 is device `0x1020` there
 
 ## Errata and driver workarounds
 
-- Linux programs the FIFO threshold into configuration register 1 for every revision except the ISP1040A (`ISP_CFG0_1040A` in configuration register 0), and leaves it alone on the 1040A; the reason is not stated. For other ISP1040 revisions Linux uses a threshold of 3 where later chips use 4.
+- Linux programs the FIFO threshold into configuration register 1 for every revision except the ISP1040A (`ISP_CFG0_1040A` in configuration register 0), where it leaves the field alone; the reason is not stated. For other ISP1040 revisions Linux uses a threshold of 3 where later chips use 4.
 - The IRIX standalone driver sets the burst size to 128 bytes before its RAM load and dump diagnostic as a workaround for a dump-RAM bug in the ISP1040B (see [Firmware download, checksum and RAM commands](#firmware-download-checksum-and-ram-commands)).
 - The IRIX driver's firmware step checks the host command register's parity-error bit after 32 word reads, and if parity fails it resets the chip with parity checking off ([init sequence](completions.md#init-sequence)). Whether this covers a known chip fault or only a diagnostic is not stated by any source held; would be settled by the vendor's release notes for the ISP1040B/C (not held).
 

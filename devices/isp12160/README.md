@@ -19,7 +19,7 @@ No QLogic programming manual for this part is held. The ISP12160A data sheet (fo
 - the shipped IRIX 6.5.30 IP35 controller object `ql.o` (sha256 `6d95ec4c32d288ce31a4ab38142db0154c22189736df282ae2ae393e7e22e23a`), which adds the ISP12160 and was read here routine by routine;
 - Linux `qla1280.c` and `qla1280.h` (mainline `db2ddb87143`), OpenBSD `sys/dev/ic/qlw.c`, `qlwreg.h` and `pci/qlw_pci.c` (`50f3b2c16c5b`), and NetBSD `sys/dev/ic/isp.c`, `ispreg.h`, `ispmbox.h` (`07004b2a9dac`).
 
-A fact is established when the IRIX source or object and at least one public driver state it. The three public drivers share ancestry, so their agreement alone is weaker; where a value rests on them alone it is inferred. No source states a register reset value: every reset value is unknown.
+A fact is a software expectation when the IRIX source or object and at least one public driver state it. The three public drivers share ancestry, so their agreement alone is weaker; where a value rests on them alone it is inferred. No source states a register reset value: every reset value is unknown.
 
 ## Host registers and banks
 
@@ -79,7 +79,7 @@ QEMU manual-page rating for what a stock PROM carries or relies on is *software 
 each hold a gzip stream of the base I/O PROM in their payload (payload offsets `0x66370` in 6.11, `0x75e00` in 6.156, `0x8bbb0` in 6.210 and
 6.211; the IO6 PROM's whole payload is such a stream). Inflated, each image carries its own copy of QLogic RISC microcode, in the vendor's array
 form: a branch word (`0x0078` for the ISP1020 and ISP1240 arrays, `0x0804` for the ISP1216 one), then `0x1041`, zero, the length in 16-bit words, zero, a banner
-string, and the code, big-endian, the words summing to zero modulo 65536 (checked for the ISP1020, ISP1240 and ISP1216 arrays). The ISP2200 image's banner `02.00.35` is present, but the image has no `0x1041` header word, so its length and word sum were not located: a zero sum for it is **unverified**. Established for the other three, *software expectation*; the images are not committed.
+string, and the code, big-endian, the words summing to zero modulo 65536 (checked for the ISP1020, ISP1240 and ISP1216 arrays). The ISP2200 image's banner `02.00.35` is present, but the image has no `0x1041` header word, so its length and word sum were not located: a zero sum for it is **unverified**. Checked on the image files for the other three (a measurement of the files, not of the chip); the images are not committed.
 
 | PROM | Inflated image offset of the array | Banner | Length (words) |
 |---|---|---|---|
@@ -89,11 +89,11 @@ string, and the code, big-endian, the words summing to zero modulo 65536 (checke
 | IP35 6.211 | the same four, 40 bytes earlier (the Fibre Channel banner at `0x14df9d`) | the same | the same |
 
 - **The part's own image is among them.** The ISP12160 image in IP35 6.210 and 6.211 is "ISP1216 Firmware Version 10.04", 13,623 words (`0x3537`), loaded
-  at RISC address `0x1000` if the PROM's driver follows every source above (its call was not read). The IRIX 6.5.30 kernel object's copy of the same banner is 13,853 words, so the PROM and the kernel copies of the 10.04 banner differ in length. Established; why is unknown.
+  at RISC address `0x1000` if the PROM's driver follows every source above (its call was not read). The IRIX 6.5.30 kernel object's copy of the same banner is 13,853 words, so the PROM and the kernel copies of the 10.04 banner differ in length. Observed on the image files; why is unknown.
 - **The older images also hold a QLogic self-test image.** "ISP1020 Self Test Firmware Version 01.00" sits in the 6.11, 6.156 and IO6 images beside the
   ISP1020 one. The 6.5.30 Octane PROM image carries the ISP1020 02.55 array twice and the self-test image once.
 - **The IP27 ISP1020 array is the one in the source tree.** The 11,190-word (`0x2bb6`) array in the standalone-driver header equals the 6.156 image word for word
-  over the first `0x2bb6` words; the banner inside says 02.55. Established.
+  over the first `0x2bb6` words; the banner inside says 02.55 (observed on the image file).
 
 **How the PROM loads it.** The IP27 base I/O PROM's driver, whose source is in the tree, does the following, and the 6.156 image carries the matching messages:
 soft-reset the chip (the interface control register's soft-reset bit, a delay, then the RISC reset and release commands, then the BIOS-enable write);
@@ -104,7 +104,7 @@ run the mailbox register test (command `0x0006`, mailboxes 1 to 7 loaded with `0
 string; the source selects the DMA load only for the IP30 build, so for the IP27 PROM it loads word by word (the string and the source agree). It then verifies: it sums the words as it writes them and compares the sum with the chip's verify-checksum command
 (`0x0007`; the image has "ISP Firmware Checksum mismatch: theirs, mine"), executes the firmware at the load address (command `0x0002`, the
 image carries "EXECUTE FIRMWARE Command Failed") and asks the chip about the firmware (`0x0008`). The image also has the read-back message
-("Firmware Data Mismatch"); the source reads the words back one at a time only when the checksums differ, so a model that gets the checksum right never sees it. Established for the source and the strings; the image's
+("Firmware Data Mismatch"); the source reads the words back one at a time only when the checksums differ, so a model that gets the checksum right never sees it. Software expectation for the source and the strings; the image's
 exact order of calls was not traced instruction by instruction, so the order is **inferred** from the source.
 
 The IP35 base I/O image carries a different driver ("qlfc_load_firmware failed", "Verify Checksum Command Failed", "RESET: starting firmware at address"), with
@@ -124,15 +124,15 @@ mailbox 1 and bus 1's in mailbox 2. The IP35 controller object builds its bus-re
 mailbox 2 and a byte it reads from the channel's state in mailbox 1.
 
 The QLA12160 installation guide gives the Fast!UTIL "SCSI bus reset delay" as 0 to 15 seconds per bus, default 5,
-and says that after a bus reset the firmware starts no SCSI activity for that many seconds. That is an established
+and says that after a bus reset the firmware starts no SCSI activity for that many seconds. That is a software-expectation
 statement about the setting. Taking the mailbox-1 value of command `0x0018` as the same hold-off, and the unit as
 seconds, is inferred from the ISP1040 drivers. Whether the chip refuses, holds or fails commands during that time,
 whether it posts an asynchronous reset event for a reset the host asked for, and whether one channel's reset quiets
 the other channel, are all unknown.
 
-The selection-timeout unit is milliseconds. IRIX's SCSI driver header (source release 6.5.7, which predates this part but whose kernel driver is the multi-channel ancestor of the shipped 6.5.30 object) defines the default as 250 ms and the kernel driver sends command `0x31` with bus 0's value in mailbox 1 and bus 1's in mailbox 2 (IRIX source, `ql_set_selection_timeout`; established for what the driver asks, inferred that the shipped object does the same). The Linux qla1280 driver (`qla1280.c` line 2046) uses 250 too. What the chip does when that command is never sent is unknown.
+The selection-timeout unit is milliseconds. IRIX's SCSI driver header (source release 6.5.7, which predates this part but whose kernel driver is the multi-channel ancestor of the shipped 6.5.30 object) defines the default as 250 ms and the kernel driver sends command `0x31` with bus 0's value in mailbox 1 and bus 1's in mailbox 2 (IRIX source, `ql_set_selection_timeout`; software expectation for what the driver asks, inferred that the shipped object does the same). The Linux qla1280 driver (`qla1280.c` line 2046) uses 250 too. What the chip does when that command is never sent is unknown.
 
-The bus-reset mailbox 1 byte that the shipped controller object reads from the channel's state is the channel's bus-reset delay in seconds: in the IRIX kernel driver source, `ql_set_bus_reset` sends the channel's `Bus_Reset_Delay` in mailbox 1 and the channel number in mailbox 2, and that field comes from the kernel tunable `ql_bus_reset_delay`, whose master file gives 1 and says seconds. The same value goes to the reset-delay parameters command `0x3a` as bus 0's delay in mailbox 1 and bus 1's in mailbox 2, once at start-up. Established for the source, inferred that the 6.5.30 object matches it. Whether the firmware holds bus activity for the period is unknown (see above).
+The bus-reset mailbox 1 byte that the shipped controller object reads from the channel's state is the channel's bus-reset delay in seconds: in the IRIX kernel driver source, `ql_set_bus_reset` sends the channel's `Bus_Reset_Delay` in mailbox 1 and the channel number in mailbox 2, and that field comes from the kernel tunable `ql_bus_reset_delay`, whose master file gives 1 and says seconds. The same value goes to the reset-delay parameters command `0x3a` as bus 0's delay in mailbox 1 and bus 1's in mailbox 2, once at start-up. Software expectation for the source, inferred that the 6.5.30 object matches it. Whether the firmware holds bus activity for the period is unknown (see above).
 
 Whether the stock PROM overlaps the waits of several controllers, or what it programs for this part's selection timeout, was not read for the ISP12160: the standalone PROM driver in the source tree drives the ISP1040 only (device `0x1020`). For the ISP1040 the PROM walks adapters strictly one after the other with no overlap, see [the ISP1040 page](../isp1040/README.md).
 
@@ -170,6 +170,57 @@ expectation, not a chip fact. OpenBSD and IRIX name bit 1 "status" but neither r
 - The part is a PCI bus master with 64-bit data and dual-address-cycle support (data sheet). Linux and IRIX name interface status bit 14 as the 64-bit slot indicator. Whether the IO-8 or IO9 wires the upper lanes, and so what bit 14 reads there, is unknown.
 - IRIX uses the 64-bit queue and load commands only; a driver restricted to 32-bit DMA addresses can use the 32-bit forms, as OpenBSD does.
 - PCI configuration: OpenBSD sets memory-write-invalidate, parity and SERR in the command register, a latency timer of `0x80` and a cache line size of `0x10`, and clears the expansion ROM enable. Those are driver choices, not stated chip requirements.
+
+## PCI configuration
+
+Software expectation unless marked; the Origin 300 IO-8 board diagnostic `io8bt` writes these registers and requires them to read back, and its configuration cycles were traced in a model run of the whole diagnostic.
+
+- Command (`0x04`): the diagnostic writes `0x156` (SERR enable, parity-error response, memory write and invalidate, bus master, memory space) and requires all five bits back, so the part implements them. Memory write and invalidate and parity response are corroborated by the data sheet (page 2: PCI cache commands supported; page 1: PCI 2.1 compliance). The other Command bits are unobserved. Inferred.
+- Cache line size and latency timer (`0x0c`): the diagnostic writes `0xf8ff` and requires it back, so the latency timer is implemented. Its width is unknown, because the test writes zeros in the low three bits. A configuration dump after an all-ones write to that byte would settle it.
+- Power management: capability pointer `0x44` and a version 1 power-management capability with a zero next pointer; the diagnostic writes `0x100` (event enable, state D0) to the control word at `0x48` and requires it back. The data sheet (page 2) claims the minimum capabilities of revision 1.0 and describes the states D0 to D3, with D3 entered by software (hot) or by removing power (cold). Whether the part advertises event support is unknown.
+- Status reset word `0x02b0` is a compatibility choice taken from public configuration captures of same-revision functions. The word and capability bytes of an Origin 300 IO-8 after reset are unknown; a raw configuration dump taken after a PCI reset would settle them.
+- The data sheet gives a 64-bit, 66 MHz or 33 MHz PCI interface with dual-address cycles. Whether the IO-8's on-board bus carries the upper 32 lanes is unknown ([Host-bus facts](#host-bus-facts-for-a-windows-nt-driver)).
+
+## Reset
+
+Unknown: no source states a register reset value (see "What the contract rests on"); would be settled by the vendor's programming manual, which is not held (the Library has the 1999 data sheet, four pages with no register map), or by reading every register on a chip before firmware writes it. What the drivers depend on after reset is in [Mailbox protocol](#mailbox-protocol): `0x04` in configuration 1 with the RISC paused, semaphore 0, mailbox 0 leaving busy, and the chip's PCI configuration in [PCI configuration](#pci-configuration).
+
+## Revision differences
+
+- The captured Origin 350 chip reports PCI revision `0x06` ([the IO9 wiring question](../../questions/ip35-io9-pci-wiring.md)). No other revision of the ISP12160 is held.
+- The ISP12160A (33 and 66 MHz versions) is "host-software compatible with the ISP12160" and pin compatible with the ISP12160 and ISP1280 (data sheet, page 1). Which one the SGI boards fit is unknown; would be settled by reading the marking on a board or a PCI revision capture from each board.
+- Linux treats the ISP10160 and ISP12160 alike (`IS_ISP1x160`): they use the Ultra3 target-parameter layout with a parallel-protocol-request enable, where the ISP1040 and ISP1080 use the older layout. Software expectation.
+
+## Errata and driver workarounds
+
+- Linux sets the FIFO threshold to 4 for this part (3 for the ISP1040), enables DMA arbitration between the two channels with bit 13 of configuration 1, and sets the "fast memory enable" parameter. Its comment says the values were found by testing on ISP12160s and that the vendor header is unreliable, so no source states the meaning. Software expectation.
+- The BIOS command after reset is sent by IRIX 6.5.7, OpenBSD and NetBSD with bit 0 clear, by Linux as part of one `0xb000` write, and not at all by the shipped 6.5.30 IP35 object ([Host registers and banks](#host-registers-and-banks)). A model must accept all three.
+- The IRIX burst-size workaround for the ISP1040B dump-RAM bug is on [the ISP1040 page](../isp1040/README.md#errata-and-driver-workarounds); no source says the ISP12160 has the same bug.
+
+## Board wiring
+
+One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300 IO-8 and at device 2 of the IO9's PIC on the Origin 350. The interrupt input follows the IRIX software rule for the device number ([the interrupt-input rule](../../platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule); the pin-level wiring is not documented). GPIO registers `0xcc` and `0xce` drive the SCSI terminators in Linux (`gpio_enable`, `gpio_data`: bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); which of these the SGI boards wire is unknown, and would be settled by the IO-8 or IO9 schematic or an IRIX `ql` attach trace.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Host registers and banks](#host-registers-and-banks) and [registers.md](registers.md) |
+| reset values | [Reset](#reset) |
+| bring-up sequence | [Mailbox protocol](#mailbox-protocol) |
+| interrupts | [Mailbox protocol](#mailbox-protocol) and [Semaphore](#semaphore) |
+| DMA and descriptor formats | [Queue entries](#queue-entries) |
+| byte order | [Queue entries](#queue-entries) and [Host registers and banks](#host-registers-and-banks) |
+| error behaviour | [Channels and bus resets](#channels-and-bus-resets) and [Queue entries](#queue-entries) |
+| timing and ordering | [Channels and bus resets](#channels-and-bus-resets) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What the Octane software does not do](#what-the-octane-software-does-not-do) and [Microcode carried in the CPU PROMs](#microcode-carried-in-the-cpu-proms) |
+| pixel formats and arithmetic | Not applicable: a SCSI controller moves bytes and carries no pixel data |
+| algorithms | Not applicable: the host-visible part has no hash, CRC or filter; the firmware checksum is a plain 16-bit word sum ([Firmware](#firmware-loading-and-the-licence-of-the-public-image)) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Not known
 
