@@ -171,7 +171,7 @@ in the order the PROM and IRIX exercise them:
 
 ## Reset values (unknown unless noted)
 
-The specification gives no per-register reset table and no shipped program reads a register before writing it, so **no register reset value
+The specification gives no per-register reset table (all 84 pages searched; its table list, Tables 1 to 13, has none) and no shipped program reads a register before writing it, so **no register reset value
 is established**. Two behaviours are relied on: after any reset the pointer is clear (every program writes the number first) and the
 transmit buffer reads empty once the transmitter is enabled (the PROM's console loop at `0xbfc0270c` polls RR0 bit 2 straight after
 enabling it; **inferred** from that loop). What the specification does state: RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part, without naming them (page 2); the SDLC FIFO enable, write register 15 bit 2, is zero after reset or power-on, which makes the part Z8530-compatible (page 29; **established**); the wait/request outputs reset to the wait function (pin description). The write register 9 reset field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named but no table says which bits each reset clears, so every other reset value stays unknown. The status FIFO pointer logic is cleared by a channel or power-on reset (page 29), and WR9 `0xc0` is a force-hardware-reset
@@ -274,7 +274,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | Section | Answer |
 |---|---|
 | register map | [Access scheme](#access-scheme-established) |
-| reset values | Unknown: every register's value after a hardware or channel reset, except write register 15 bit 2 (zero after reset, printed page 29). The held product specification (PS011708-0115, `library/cache/datasheets/sgi/indy/z85c30.pdf`) gives no per-register reset table on the printed pages read (29, 30, 32, 36 to 41); would be settled by the Zilog user manual (not held in the Library), or a read before the first write on a board, which needs the repository owner's approval. See [Reset values](#reset-values-unknown-unless-noted) |
+| reset values | Unknown: every register's value after a hardware or channel reset, except write register 15 bit 2 (zero after reset, printed page 29). The held product specification (PS011708-0115, `library/cache/datasheets/sgi/indy/z85c30.pdf`) gives no per-register reset table on any of its 84 pages (full text searched); would be settled by the Zilog user manual (not held in the Library), or a read before the first write on a board, which needs the repository owner's approval. See [Reset values](#reset-values-unknown-unless-noted) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
