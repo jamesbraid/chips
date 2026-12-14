@@ -112,7 +112,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":272,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":276,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":277,"section":"","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":278,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":278,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":279,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":280,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":281,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -126,6 +126,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":293,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":294,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":296,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":297,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":299,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":301,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":302,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -442,7 +443,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":714,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":715,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":716,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic/README.md#interrupt-packets-edge-only-delivery-recovery-by-software","grade":"named-only","row":717,"section":"Interrupt packets: edge-only delivery, recovery by software","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":717,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":718,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":719,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":720,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -478,6 +479,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":757,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":758,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":762,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":763,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":764,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":765,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full","grade":"named-only","row":766,"section":"What identifies the chip (established, `xbow_attach` in `xbow.o`, read in full)","state":"To do"}
@@ -701,7 +703,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1256,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1268,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1269,"section":"Graded register table","state":"To do"}
-{"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":1270,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":1270,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1271,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":1272,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":1273,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
@@ -962,12 +964,12 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":1791,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1792,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue","grade":"named-only","row":1793,"section":"The byte lane question (settled at the PCI level; one residue)","state":"To do"}
-{"doc":"devices/tiocp/README.md#behaviour-checklist","grade":"named-only","row":1794,"section":"Behaviour checklist","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":1794,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":1795,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1796,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":1797,"section":"The chain, in call order","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1798,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
-{"doc":"devices/ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue","grade":"named-only","row":1799,"section":"The byte lane question (settled at the PCI level; one residue)","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":1799,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1800,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1801,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":1802,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -1077,7 +1079,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":1906,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1907,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":1908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#probing-a-slot-pcibr_slot_info_init-0xffb36020","grade":"named-only","row":1909,"section":"Probing a slot (`pcibr_slot_info_init`, `0xffb36020`)","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":1909,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1910,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-software-expectation","grade":"named-only","row":1911,"section":"`tiocp_attach`, `0xff569f40` (software expectation)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1912,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -1090,10 +1092,10 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1919,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1920,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"platforms/ip35/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic","grade":"named-only","row":1921,"section":"5. Failed configuration reads at a PIC","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1922,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":1922,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/pic/README.md#config-read-to-an-empty-slot","grade":"named-only","row":1923,"section":"Config read to an empty slot","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1924,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1925,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":1925,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1926,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1927,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#pci-addresses-irix-assigns-to-base-address-registers","grade":"named-only","row":1928,"section":"PCI addresses IRIX assigns to base-address registers","state":"To do"}
@@ -1212,7 +1214,7 @@
 {"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":2050,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2077,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2084,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2086,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":2086,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2091,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2093,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2100,"section":"IP27 build","state":"To do"}
@@ -1264,7 +1266,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2236,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":2237,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2238,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":2239,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":2239,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":2240,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2241,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2242,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
@@ -5460,7 +5462,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18707,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18711,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18712,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18713,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":18713,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18714,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18715,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18716,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -5474,6 +5476,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18728,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses","grade":"named-only","row":18729,"section":"Which functions a board enables, and which Bridge input its SuperIO interrupt uses","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18731,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":18732,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18734,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":18736,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":18737,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -5826,6 +5829,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19192,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19193,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19197,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":19198,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19199,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19200,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19201,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -6049,7 +6053,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19703,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19704,"section":"Graded register table","state":"To do"}
-{"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":19705,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":19705,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19706,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":19707,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":19708,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
@@ -6833,7 +6837,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":25436,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":25445,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":25453,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":25454,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":25454,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":25455,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":25457,"section":"IP27 build","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25458,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
@@ -7579,7 +7583,7 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":29585,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29600,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29607,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29609,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":29609,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29614,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29616,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29623,"section":"IP27 build","state":"To do"}
@@ -7751,7 +7755,7 @@
 {"doc":"","grade":"named-only","row":31578,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":31579,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":31580,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":31581,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":31581,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"","grade":"named-only","row":31582,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":31583,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31584,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -8159,7 +8163,7 @@
 {"doc":"","grade":"named-only","row":33253,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":33254,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33255,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":33256,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":33256,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"","grade":"named-only","row":33257,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":33258,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33259,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -8346,12 +8350,12 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":33477,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33478,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue","grade":"named-only","row":33479,"section":"The byte lane question (settled at the PCI level; one residue)","state":"To do"}
-{"doc":"devices/tiocp/README.md#behaviour-checklist","grade":"named-only","row":33480,"section":"Behaviour checklist","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":33480,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":33481,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33482,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33483,"section":"The chain, in call order","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33484,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
-{"doc":"devices/ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue","grade":"named-only","row":33485,"section":"The byte lane question (settled at the PCI level; one residue)","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":33485,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33486,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33487,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":33488,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -8461,7 +8465,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":33592,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33593,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":33594,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#probing-a-slot-pcibr_slot_info_init-0xffb36020","grade":"named-only","row":33595,"section":"Probing a slot (`pcibr_slot_info_init`, `0xffb36020`)","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":33595,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33596,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-software-expectation","grade":"named-only","row":33597,"section":"`tiocp_attach`, `0xff569f40` (software expectation)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33598,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8474,10 +8478,10 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33605,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33606,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"platforms/ip35/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic","grade":"named-only","row":33607,"section":"5. Failed configuration reads at a PIC","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33608,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":33608,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/pic/README.md#config-read-to-an-empty-slot","grade":"named-only","row":33609,"section":"Config read to an empty slot","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33610,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33611,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":33611,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33612,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33613,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#pci-addresses-irix-assigns-to-base-address-registers","grade":"named-only","row":33614,"section":"PCI addresses IRIX assigns to base-address registers","state":"To do"}
@@ -8637,7 +8641,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33825,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":33826,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33827,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":33828,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":33828,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33829,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33830,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33831,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
@@ -13214,7 +13218,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55555,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55564,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55572,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55573,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":55573,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55574,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55576,"section":"IP27 build","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":55577,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
@@ -14037,7 +14041,7 @@
 {"doc":"","grade":"named-only","row":60616,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":60617,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":60618,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":60619,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":60619,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"","grade":"named-only","row":60620,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":60621,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60622,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -16806,7 +16810,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":72138,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":72147,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":72155,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":72156,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":72156,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":72157,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":72158,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-pciio.o.md#readings-ip32usrcpusysgenip32bootpciioo","grade":"located","row":72159,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pciio.o`","state":"Partial"}
@@ -19132,7 +19136,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83616,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83620,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83621,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83622,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":83622,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83623,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83624,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83625,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -19145,6 +19149,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83635,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":83637,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83638,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":83639,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83641,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":83643,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":83644,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -19433,7 +19438,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":84019,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":84020,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84021,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#interrupt-packets-edge-only-delivery-recovery-by-software","grade":"named-only","row":84022,"section":"Interrupt packets: edge-only delivery, recovery by software","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":84022,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":84023,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":84024,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84025,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -19694,7 +19699,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":84544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84546,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84547,"section":"Graded register table","state":"To do"}
-{"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":84548,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":84548,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84549,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":84550,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":84551,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
@@ -20591,7 +20596,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":90217,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":90226,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":90234,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":90235,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":90235,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":90236,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":90238,"section":"IP27 build","state":"To do"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90239,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
@@ -21356,7 +21361,7 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":94169,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":94184,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":94191,"section":"IP27 build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":94193,"section":"IP27 build","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#programmed-io-placement-byte-order-and-the-driver-guide","grade":"named-only","row":94193,"section":"Programmed-I/O placement, byte-order and the driver guide","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":94198,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":94200,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":94207,"section":"IP27 build","state":"To do"}
@@ -21547,7 +21552,7 @@
 {"doc":"","grade":"named-only","row":96518,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":96519,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":96520,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":96521,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"devices/bridge/family.md#widget-number-master-hub-and-link-reset-as-software-sees-them","grade":"named-only","row":96521,"section":"Widget number, master Hub and link reset as software sees them","state":"To do"}
 {"doc":"","grade":"named-only","row":96522,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":96523,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96524,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -21604,6 +21609,7 @@
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":102590,"section":"What it sends and expects","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":102591,"section":"What it sends and expects","state":"To do"}
 {"doc":"devices/l1/text-commands.md#the-service-established","grade":"named-only","row":103035,"section":"The service (established)","state":"To do"}
+{"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":103581,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"platforms/ip32/prom-r5000.md#what-else-the-reset-path-does-on-an-r5000-418-48-is-the-same-except-for-the-cpu-test","grade":"named-only","row":103778,"section":"What else the reset path does on an R5000 (4.18; 4.8 is the same except for the CPU test)","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"understood","row":103785,"section":"Serial recovery loader (established)","state":"Done"}
 {"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"named-only","row":103786,"section":"Serial recovery loader (established)","state":"To do"}
