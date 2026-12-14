@@ -1,13 +1,14 @@
 # Cad Duo PCI card (030-1155-002)
 
+Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, the `PCI_ENET` board in `hinv -vm` listings, the IOC3 keyboard and mouse card, the IOC3 "CAD DUO" population, option board 030-1155-002 (assembly prefix `030-1155-`).
+
 The Cad Duo is an SGI option board, part 030-1155-002. It is a PCI card with its own IOC3, which gives it one Ethernet
 interface and one PS/2 keyboard and mouse pair, and no serial ports. The chip's side of the card is on the
 [IOC3 page](../ioc3/README.md): the `CAD DUO` population, the `030-1155-` callback that sets subdevice mask
 `0x09`, and the absence of serial ports are all established there from IRIX and the public drivers. This page holds
 what that page does not.
 
-Grades: **established** means a capture or a published specification states the fact. **Inferred** means a software
-expectation (IRIX or a public driver) or arithmetic on one. **Unknown** means no source here settles it.
+Grades: **established** means a capture or a published specification states the fact. **Software expectation** means IRIX or a public driver reads it that way. **Inferred** means arithmetic or reasoning on one. **Unknown** means no source here settles it.
 
 ## Identity and board record
 
@@ -27,15 +28,56 @@ expectation (IRIX or a public driver) or arithmetic on one. **Unknown** means no
 
 ## Interrupts
 
-- **Inferred.** The card's keyboard and mouse interrupt leaves the card on PCI pin INTB. OpenBSD's IOC3 driver takes
+- **Software expectation.** The card's keyboard and mouse interrupt leaves the card on PCI pin INTB. OpenBSD's IOC3 driver takes
   an add-in IOC3's SuperIO interrupt from INTB and an on-board IOC3's from INTD. That fits the BaseIO page, which puts
   the system-board IOC3's SuperIO sources on pin D. Source: OpenBSD `sys/arch/sgi/pci/ioc.c` at the `references/code/openbsd` pin (`7011342f6a72`), lines 406-422: the super-I/O interrupt uses pin D when the IOC3 is on board and pin B otherwise, when the Ethernet interrupt takes pin A. A
   software expectation. The earlier commit `2df91d80c104` was not re-read.
-- **Derived from an established routine.** IRIX's `ioc3_intb_needed` returns 1 for any subdevice mask with a bit
+- **Software expectation (IRIX routine).** IRIX's `ioc3_intb_needed` returns 1 for any subdevice mask with a bit
   outside bits 0 and 2 (see the IOC3 page). Mask `0x09` has bit 3 set, so IRIX asks for the second interrupt line.
 - **Unknown.** Which Bridge input a card's INTB reaches. Software that treats INTB as Bridge input `slot ^ 4` is
   described in [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md), and that rule is a software convention, not board
   wiring. No capture of a Cad Duo in an option slot shows the wiring.
+
+## Board-identity record
+
+Software expectation (IRIX 6.5.30 IP27 kernel; the printed record is established by the capture above). The card carries its own record, read from its IOC3 one-wire bus, not from the Bridge line:
+
+- `ioc3_attach` hands the chip's one-wire control register (BAR offset `0x30`) and pin-control set register (`0x34`) to `nic_ioc3_vertex_info`, which sets pin-control bit 21 (the one-wire enable) and attaches what it finds to the card's own vertex. It skips this when the IOC3's hardware-graph path contains `baseio` or `menet`, whose records sit on their Bridge's line.
+- IRIX walks every part on the bus and formats a record only from family `0x0b` (DS2505) or `0x09` (DS2502); the station-address part (`0x91`) contributes nothing, which is why a card with both shows one record.
+- For a `0x0b` part it selects the part by Match ROM, reads the redirection map at `0x0100` in eight groups of eight bytes with a check each (CRC-16 residue `0xb001`, else the message `nic_read_mfg: invalid crc16 reading redirection map page`), then pages 0 and 1; the record layout is the one on [the BaseIO page](../baseio/README.md#board-identity-on-the-bridge-one-wire-bus).
+- The string becomes the vertex's `_nic` label, which `hinv -mv` prints as the board line, and is offered to the vendor-match callbacks. `ioc3_init` registers `pci_ioc3_enet_vmc` for the prefix `030-1155-` (subdevice mask `0x09`: Ethernet and keyboard/mouse, no serial) and `pci_ioc3_sio_vmc` for `030-1657-` and `030-1664-` (mask `0x30`).
+- The PROM 6.156 carries the same reader and strings, with no `030-1155-` string; whether a real PROM prints the card's record is not captured.
+
+Public drivers agree on the bus and the prefix: OpenBSD's IOC3 attach reads the record from the IOC3's own bus and names `030-1155-` the CADDuo with keyboard/mouse and Ethernet; mainline Linux does not read it and only picks the address part by family `09`, `89` or `91`. Inferred, not captured: that the record part's family is `0x0b` rather than `0x09`, and that the card carries exactly these two parts.
+
+## Reset values
+
+Unknown: nothing gives a power-on state for this card beyond the chip's; the IOC3 page says no routine reads a reset value ([reset expectations](../ioc3/README.md#reset-expectations)), and no capture of the card's registers or configuration space is held. Would be settled by a configuration-space dump of a real card.
+
+## Bring-up sequence
+
+The card needs no board-specific sequence: it is an IOC3 populated as in the table on [the IOC3 page](../ioc3/README.md), brought up by the Ethernet and PS/2 sequences there ([Ethernet bring-up order](../ioc3/ethernet.md#bring-up-order-established-irix-657-source-the-6530-objects-stores-agree-wherever-the-chip-page-lists-them)). The one board-level step is the record read in [Board-identity record](#board-identity-record), which decides which sub-devices IRIX enables.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [IOC3 register inventory](../ioc3/README.md#register-inventory); the card adds no registers of its own |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [IOC3 transmit descriptor](../ioc3/ethernet.md#transmit-descriptor-established) and [receive ring](../ioc3/ethernet.md#receive-ring-and-receive-buffer-established); the keyboard and mouse path has no DMA |
+| byte order | [IOC3 byte lane question](../ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue) |
+| error behaviour | [IOC3 error address registers](../ioc3/coverage.md#error-address-registers-config-0x40-0x44-established-decode); the card adds no error path |
+| timing and ordering | [IOC3 Ethernet bring-up order](../ioc3/ethernet.md#bring-up-order-established-irix-657-source-the-6530-objects-stores-agree-wherever-the-chip-page-lists-them) and the record read in [Board-identity record](#board-identity-record) |
+| revision differences | Unknown: whether other revisions of 030-1155 differ; the one captured card is revision D (see [Identity and board record](#identity-and-board-record)); would be settled by a capture of another revision's `hinv -vm` line or its subsystem ID |
+| software expectations | [Board-identity record](#board-identity-record) and [Interrupts](#interrupts) |
+| pixel formats and arithmetic | Not applicable: no display or pixel data; the card is an Ethernet and keyboard and mouse adapter |
+| algorithms | [IOC3 multicast hash](../ioc3/ethernet.md#multicast-hash-filter-established) and the record check in [Board-identity record](#board-identity-record) |
+| errata and driver workarounds | Unknown: no erratum or card-specific workaround is published; the record that sets the IRIX sub-device mask for this card is in [Board-identity record](#board-identity-record); would be settled by a vendor errata sheet for 030-1155 |
+| board wiring | [Interrupts](#interrupts) (INTA, INTB) and [Unknown](#unknown) (connectors and bill of materials) |
+
+Checklist: complete
 
 ## Unknown
 
