@@ -201,6 +201,51 @@ Unknown: no source states a register reset value (see "What the contract rests o
 
 One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300 IO-8 and at device 2 of the IO9's PIC on the Origin 350. The interrupt input follows the IRIX software rule for the device number ([the interrupt-input rule](../../platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule); the pin-level wiring is not documented). GPIO registers `0xcc` and `0xce` drive the SCSI terminators in Linux (`gpio_enable`, `gpio_data`: bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); which of these the SGI boards wire is unknown, and would be settled by the IO-8 or IO9 schematic or an IRIX `ql` attach trace.
 
+## What stock software requests of the controller, beyond the register contract
+
+**Selection timeout (`0x31`).** No ISP12160 document or capture states what the command does. Linux `qla1280.c` (db2ddb87) lines 2281 to 2284, NetBSD
+`isp.c` (07004b2a) lines 1266 to 1269 and OpenBSD `qlw.c` (50f3b2c1) lines 353 to 355 write mailbox 1 for bus 0 and mailbox 2 for bus 1, and `qlw.c`
+handles this chip (`QLW_GEN_ISP12160`, line 201); the cited lines have no part-specific branch. Everything about it for this part is inferred from the
+[ISP1040 evidence](../isp1040/README.md): the operand layout (the part has two buses, so both operands are meaningful); the unit (milliseconds, default
+250, one attempt; the ISP1040 page grades the unit inferred and the chip's own default unknown); that completion comes no earlier than the programmed value;
+and that a bus reset completes a command in selection with the reset status. Unknown: whether zero means no wait and whether queue initialisation leaves a
+waiting command alone.
+
+**RAM load and dump, checksum.** The stock base-I/O PROM 6.210 SCSI diagnostic prepares flat load RAM (`0x0001`) and dump RAM (`0x0003`) against this part
+in its DMA test (disassembly and a live debugger trace; software expectation); an implementation that rejects both answers invalid-command `0x4001` and the
+diagnostic prints "SCSI failed diag ... Failed SCSI DMA test". This supersedes any reading of those opcodes as unobserved on this part. The 16-bit address
+field does not prove all 65,536 words are populated, so the physical RAM size and reset contents are unknown, as are the DMA-failure result and partial-transfer
+behaviour. Checksum (`0x0007`) takes a start address in mailbox 1; the image length is the fourth image word (zero-based index 3 from the start); the sum
+of that many 16-bit words modulo 65,536 comes back in mailboxes 1 and 2 and the command succeeds only if it is zero. The IRIX 6.5.30 object carries a
+separate 27,706-byte ISP12160 program of `0x361d` words whose header's fourth word is also `0x361d` (software expectation; no program bytes are recorded
+here). The completion code for a malformed length or range is unknown.
+
+**Missing-target status flags (software expectation, observed in emulator runs).** IRIX 6.5.30 validates the status-flag word of a completion for an
+absent target. With the word clear the kernel declares a hard error for every absent target it scans; with selection-timeout bit `0x0040` set it accepts the
+empty slot silently. Both were observed on an emulated Origin 200 with this adapter as a plug-in at PCI device 4; the two built-in single-channel adapters
+keep the bit and logged nothing. This is one consumer's requirement, not a hardware measurement: what real silicon reports in this word, how long it takes
+and what it leaves in the residual field are open.
+
+**Abort device and bus reset requests.** The selected IRIX object builds abort device (`0x0016`) with mailbox 1 holding channel in bit 15, target in bits
+14:8 and LUN in bits 7:0 and mailboxes 2 and 3 zero (scope: outstanding requests for one LUN on one target and channel, a bounded reading of the explicit
+selector, since the object exposes no request handle), and bus reset (`0x0018`) with mailbox 1 a byte read from the channel's state and mailbox 2 the channel
+number (the object alone does not name the mailbox-1 value or its units). The bus-reset shape matches Linux's mailbox placement. Abort device differs from
+command abort (`0x0015`, which carries a handle) and from target reset (`0x0017`, whose reviewed Linux selector omits the LUN). Whether the hold-off is per
+channel is unknown for the part itself; a reset of one channel quieting the other is not established.
+
+**Semaphore busy bit.** The held QLogic documents (the 1999 ISP12160A data sheet, four pages, and the ISP1000, ISP1020B/1040B, ISP1040B, ISP1040C, ISP1080,
+ISP10160A, ISP1240 and ISP1280 data sheets) contain no register-level semaphore description and none of them contains the word "semaphore"; a scoped Library
+search of the project documents and technical publications found no QLogic technical manual. The board test fails a model that answers `0x1` with "Testing
+bus semaphore register busy bit (2^1). Tried to write semaphore when it was already set", so bit 1 is read as busy. Unknown: the rule; would be settled by a QLogic technical manual with the register definition or a register read on a real part.
+
+**PCI configuration.** The earlier "board diagnostic's writes were not decoded" entry in the list below is superseded by the Command, latency timer and
+power-management findings above. What remains unknown is the physical reset word and capability bytes: a raw configuration capture after IO-8 PCI reset
+would replace the compatibility selection (Status word `0x02b0`, pointer `0x44` at offset `0x34`, capability at `0x44` with ID `0x01`, power-management
+version 1 and a zero next pointer, the remaining capability bytes unobserved). The Command bits other than the five the diagnostic requires (I/O space,
+special cycles, VGA palette snoop, wait-cycle control and fast back-to-back) are unobserved. The event enable in the power-management word may be held
+without the capability advertising event support (PCI makes it read-only on a function reporting none); the data sheet claims only the minimum power
+management of revision 1.0 and the D0, D3 hot and D3 cold states. Two mailing-list configuration captures for same-revision functions would settle it.
+
 ## Behaviour checklist
 
 | Section | Answer |
@@ -229,9 +274,8 @@ Checklist: complete
 - Which SXP bank is which bus, and the SXP register layout for this part (no driver needs it while the firmware drives the bus).
 - Whether the public firmware, a later build than IRIX's, behaves on an IO9; IRIX's own image is the only one known to run on that board.
 - Whether the IO-8 on-board bus carries the 64-bit lines to this part.
-- The chip's reset value and capability bytes in PCI configuration space, and whether its Latency Timer is
-  implemented across its full width. The board diagnostic's own writes to configuration space were not decoded
-  here, so those bits are not recorded.
+- The chip's reset value and capability bytes in PCI configuration space, and the width of its Latency Timer (the
+  diagnostic's writes are recorded under PCI configuration).
 - The semaphore busy rule.
 - The operand layout of `0x3a` (reset delay parameters), the chip's selection timeout when unprogrammed, and whether a non-zero bus-reset
   delay holds bus activity on the chip itself.
