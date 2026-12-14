@@ -4,7 +4,7 @@ Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (th
 
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the
 Octane (IP30) Digital Video option reveals about its hardware and what a "board present, enumerates, opens" model
-needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md): **E** established, **I** inferred,
+needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md): **E** software expectation (read from shipped code; established only where a published document is cited), **I** inferred,
 **U** unknown. Where the request asked for a "software expectation" grade, that is **E** here when the whole
 routine or table was read from a shipped binary, and **I** when it is a reading from call lists or names.
 Nothing here depends on a physical board. No IRIX source or restricted held document was read.
@@ -1271,3 +1271,24 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 - The programmer's-guide headers `vl_mgv.h` and `vl_impact.h` are not held, so the `0x6d67....` ioctl structures are not
   decoded.
 - No `hinv -mv` capture with a widget location for this board was found.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [srv-register-map.md](srv-register-map.md#2-bit-table-every-entry) and [the VGI1 channel register map](#141-channel-register-map) |
+| reset values | Unknown: no shipped software reads a board register before writing it, see [what is still unknown](#1011-what-is-still-unknown); would be settled by a read-only capture of the board's status words after power-on, or the microcode load listing |
+| bring-up sequence | [probe and attach order](#21-probe-and-attach-order), [attach-time writes in order](srv-register-map.md#3-attach-time-writes-in-order) and [register writes in order, per block](#104-register-writes-in-order-per-block) |
+| interrupts | [interrupts](#24-interrupts) and [interrupt and completion](#143-interrupt-and-completion) |
+| DMA and descriptor formats | [DMA](#25-dma), [descriptors and cache handling](#193-descriptors-and-cache-handling) and [the CSC table DMA](#185-the-csc-table-dma) |
+| byte order | [the two register paths](#22-the-two-register-paths) (the byte-wide block access rule) |
+| error behaviour | [what an error does: the abort and requeue](#163-what-an-error-does-the-abort-and-requeue) and [the event-sequence check](#162-the-event-sequence-check-this-is-what-decides-abort) |
+| timing and ordering | [end-of-DMA against the next start](#221-can-end-of-dma-and-the-next-requests-first-vertical-coincide), [requests in flight](#222-how-many-requests-are-in-flight-and-what-the-driver-writes) and [the vertical pulse rate](#175-how-often-the-vgi1-vertical-pulse-comes-and-what-the-driver-does-with-it) |
+| revision differences | [identity](#1-identity) and [the identification register](#111-the-identification-register) |
+| software expectations | [the Discreet DL video layer](#9-the-discreet-dl-video-layer-software-expectation) and [the model contract](#8-present-enumerates-opens-the-model-contract) |
+| pixel formats and arithmetic | [the request fields](#192-the-request-fields), [the setup-word bits](#204-the-setup-word-bits-section-192) and [CSC block table and coefficient load](srv-register-map.md#7-csc-block-table-and-coefficient-load-and-the-vgi1-timing-constants-readme-17) |
+| algorithms | [zoom and decimation](#213-zoom-and-decimation) and [MSC and UST](#182-msc-and-ust-and-what-the-driver-needs-per-field) |
+| errata and driver workarounds | [TMI indirect register 129](#12-tmi-indirect-register-129-who-polls-it-and-what-makes-the-loop-exit) and [the CSC `vlSetControl` failure](#166-vlsetcontrol-failed-csc) |
+| board wiring | [identity](#1-identity), [why the graphics board matters](#23-why-the-graphics-board-matters) and [the graphics query behind "Unable to find IMPACT Graphics"](#13-the-graphics-query-behind-unable-to-find-impact-graphics-assuming-board-0) |
+
+Checklist: complete

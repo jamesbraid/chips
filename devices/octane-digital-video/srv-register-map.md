@@ -1,7 +1,7 @@
 # Octane Digital Video: register access paths of the `srv` driver
 
 Companion to [README.md](README.md) section 10. Machine-assisted reading of the IRIX 6.5.30 `impactvideo` overlay's
-`IP30boot/srv.a` (28 members) and `mgv.so`, by disassembly. Everything here is **E** (established: the routine, table
+`IP30boot/srv.a` (28 members) and `mgv.so`, by disassembly. Everything here is **E** (software expectation: the routine, table
 or code path was read in full) unless a row says otherwise; names of blocks and bits are the roles the code's own
 routine names give them, **I**. No instruction listings or firmware are reproduced. Block base offsets and the byte
 access rule are in README section 2.2.
