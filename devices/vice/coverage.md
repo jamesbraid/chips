@@ -9,14 +9,14 @@ full where cited), `usr/lib32/internal/libvice.so` (the user library, not stripp
 full for the routines cited), the VICE Design Specification 099-0123-003 (17 April 1997, [references/documents/specs.md](../../references/documents/specs.md)) and the CRIME 1.5
 specification ([references/documents/specs.md](../../references/documents/specs.md)) for the CRIME interrupt status bit. Spec page numbers are the printed ones.
 
-## Where it sits (established by agreement)
+## Where it sits (the specification, agreeing with the kernel)
 
 The window is physical `0x17000000` to `0x1700ffff` (VICE specification Table 2, p. 24). The kernel reaches it through the
 uncached segment at `0xb7000000`, which agrees. Registers are 64-bit slots; the IRIX code
 accesses them as 32-bit words at slot +4 (the low word of a big-endian doubleword), the same convention as CRIME's own
 registers.
 
-## The kernel's presence probe (established)
+## The kernel's presence probe (software expectation)
 
 The body that follows the 8-byte `add_ioboard` symbol in IP32 `kernel.o` (`0x8168` to `0x81dc`, read in full; the
 symbol's own body is a bare return) performs, in order:
@@ -34,13 +34,13 @@ symbol's own body is a bare return) performs, in order:
 
 So the probe is a loopback: arm an interrupt the part can raise by software, raise it, check that CRIME saw it. Every
 register offset and bit agrees with the published specification (a match between a driver reading and a published page:
-established for the offsets and bit positions). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other held kernel routine touches the VICE window.
+established as register facts by the specification pages; the probe sequence itself is a software expectation). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other held kernel routine touches the VICE window.
 The interrupt is routed to bit 31 of CRIME's interrupt status (step 3, CRIME specification table), so the routing at the CRIME input is established;
 which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown:** whether a later routine, such as a video compression driver,
 clears or changes the enable. Settled by: that driver's object, which is not in the held set; with it, rerun the VICE census over it and look for stores to the
 interrupt enable and reset registers.
 
-## Identification (established)
+## Identification (specification, with software expectation for the library)
 
 - The ID register at slot `0x008` is read-only and its reset value is `0xE1` (spec Table 6, p. 40). Bits 3:0 are the
   revision (1 = Vice-A, 2 = Vice-B "DX", 3 = Vice-C "TRE"), bits 7:4 the ID value `0xE` (spec Table 8, p. 44).
@@ -51,16 +51,16 @@ interrupt enable and reset registers.
   inventory state is that same register.
 - The library refuses to run when the upper half of the driver's version (ioctl `0x7678001f`) is not `0x6b7a`.
 
-## Error reporting (established)
+## Error reporting (software expectation)
 
 CRIME's CPU error status (`0x48`) carries a VICE group. In the three-bit layout bit 1 is "Write parity error"; in the
 ten-bit layout (CRIME revision 0 only) bits 8:5 are illegal instruction, SysAD parity error, SysCMD parity error and
 invalid address ([CRIME page](../crime/README.md#error-registers-established-decode)). The VICE error address
 register at CRIME `0x58` is saved by the bus-error path and passed to `vice_err`. In this build `vice_err`
 (`kernel.o` `0x1d554`, two instructions) is a return of 0: **the 6.5.30 IP32 kernel does nothing with a VICE error beyond
-printing it.** Established (the whole routine is read).
+printing it.** Software expectation (the whole routine is read from the disassembly).
 
-## What the user library tells us (established unless marked)
+## What the user library tells us (software expectation unless marked)
 
 `libvice.so` is generic: it holds no VICE register offsets. Its register access (`vice_pior`, `vice_piow`, `0xd001f18` and
 `0xd001e54`) is a byte, halfword, word or doubleword load or store at a caller-supplied offset from a per-unit base, so the
