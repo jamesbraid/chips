@@ -459,8 +459,14 @@ vendor driver's flag routine and what public software sets; no PIC specification
   the 64-bit address attribute. Whether that path consults the Device register on a PIC is **unknown**. Bit 19's effect on a real PIC 32-bit transfer is therefore not
   exercised by these three drivers except for the IOC4, whose value is whatever the PROM left.
 - **What the PROM expects in the Device registers (software expectation for the comparison; what it implies is inferred).**
-  Conflict: the check below sits on the path where the mode word's 0x40 bit is clear, while this page says a PIC takes the
-  0x40-set path (see the identification-word paths above), so it may never run for a PIC and the conclusion may be vacuous. Part answer: the 0x40 bit is `DIAG_FLAG_NORESET`, and the widget-initialisation caller passes mode 0, so the check runs on that path ([sys_end section](facts-outside-census.md#system-endianness-sys_end-and-the-swap-controls-on-a-little-endian-host)); the capture is of the verbose diagnostic command, which the IP27 PROM source runs with the flag set (not checked in the IP35 binary).
+  Which callers run the comparison below (established, instructions read): it runs when the mode word's 0x40 bit is clear and its low
+  nibble is not 2. The boot-time widget walk (`0x1fc69ff8` into `0x1fc66b08`, then `0x1fc431f8` or `0x1fc66c9c`) builds the mode word
+  from 0x10 (when a flag bit is set) and two single-bit inputs, so 0x40 is clear there; the call at `0x1fc4f2f0` passes 0; the call at
+  `0x1fc6832c` passes 2 and returns at once. So on every traced boot path the comparison runs for a PIC unless the low nibble is 2. The
+  diagnostic-command path (`0x1fc578ec`, reached from `0x1fc60760`) takes its mode from its caller, which was not traced: whether that
+  path sets 0x40 in the IP35 binary is Unknown, and would be settled by finding what calls `0x1fc60760` (no direct `jal`). The IP27
+  PROM source sets the same bit (`DIAG_FLAG_NORESET`, reset-value checking off) for its command-line diagnostics, so a capture of
+  the verbose diagnostic command need not have run the comparison.
   On the path where the mode word's 0x40 bit is clear, `bridge_sanity` (0xc00000001fc4d0d8 to 0xc00000001fc4d174) compares
   the low words at +0x204, +0x20c, +0x214 and +0x21c with `0x18001000`, `0x18001002`, `0x18001004` and `0x18001005`, and
   counts and prints a mismatch. Bit 19 (`0x80000`) is clear in all four, so a part passing that check has bit 19 clear
@@ -692,12 +698,12 @@ did not follow, so none of these sites were in the census. Read in full, 0xc0000
 - It reads the identification word (+0x4) through a helper that accepts parts 0xc002, 0xd002, 0xd102 and 0xd112
   and prints a warning for any other. Only 0xc002 gets an extra check (control word +0xc, bit 5). The path
   below does not branch on 0xd102 or 0xd112, so a PIC that reaches it runs the same sequence as a Bridge
-  (established for the code). That a PIC reaches this path (mode bit 0x40 set, low mode nibble not 2) is
-  inferred from a public capture that runs the diagnostic on PIC widgets; the mode word was not traced.
+  (established for the code). Which mode word a PIC gets is under "What the PROM expects in the Device registers" above.
 - Every access is a 32-bit `lw`/`sw` at an address of the form 8n+4, the low word of the big-endian doubleword at
   8n (established: the instructions). That this is the low half of a 64-bit PIC register is inferred from the
   byte order.
-- Sequence for the path with mode bit 0x40 set (established: the instructions and their order): read +0x104
+- Sequence common to both mode paths (established: the instructions and their order; the 0x40-clear path runs the comparisons
+  described above first and rejoins at 0x1fc4cbe8): read +0x104
   (prints a warning if nonzero); write 0xa5a5a5a5 to +0x3c and 0x5a5a5a5a to +0x34 and read each back (+0x3c
   compared whole, +0x34 under mask 0xfffff against 0xa5a5a); write 0x01000000 to +0x10c. Then for test number
   n = 0 and 7 to 19: write n to +0x12c and read it back; if equal, write 0xdeadbeef to +0x7c; poll +0x104 up to
@@ -712,8 +718,8 @@ did not follow, so none of these sites were in the census. Read in full, 0xc0000
   PIC does with it is unknown.
 - Register roles are unknown from this routine. The 0xa5a5/0x5a5a pattern, the bit 24 test and the +0x10c and
   +0x114 values are what the code does, not what the registers mean.
-- With mode bit 0x40 clear, another path reads +0x2c, +0x24, +0x204, +0x20c, +0x214 and +0x21c (all `lw`) and
-  writes +0x24 (`sw`). These are census sites; the path was not read in full (unknown meaning).
+- With mode bit 0x40 clear the routine first reads +0x2c, +0x24, +0x204, +0x20c, +0x214 and +0x21c (all `lw`) and compares
+  them with fixed values (see above); the instructions in the routine store nothing to +0x24.
 
 ## Against the PIC datasheet (reported after the reading above)
 

@@ -381,6 +381,9 @@ each 64-bit register at `+8k+4`.
 
 The register block runs only when bit `0x40` of the mode word in `a0` is clear (`0x1fc4cbd4` to `0x1fc4cbe0` branch to
 `0x1fc4d010` when it is clear). A mode word whose low nibble is 2 returns before any register access (`0x1fc4cb6c`, `0x1fc4cb70`).
+The two paths rejoin at `0x1fc4cbe8` (`0x1fc4d168`), so the later sequence runs either way. Of the callers, the boot-time widget walk
+(`0x1fc69ff8`, mode built from 0x10 and two single-bit inputs), the call at `0x1fc4f2f0` (mode 0) and the call at `0x1fc6832c`
+(mode 2, returns at once) never set 0x40; the diagnostic-command path's mode is Unknown (README, "What the PROM expects in the Device registers").
 The ID helper's result `s0` selects the branches: part `0xd002` (XBridge), `0xd102` (PIC) and `0xd112` (TIOCP) share the masked
 Control compare and the short PIC-style Device list is taken only for `0xd102` and `0xd112`; `0xc002` (Bridge) and the helper's -1
 take the exact compare and the long list. A mismatch never aborts the register block: each one adds 1 to the error count in
@@ -470,7 +473,7 @@ the `0x4200` variant have no source.
 - A model that returns zero for these registers fails `bridge_sanity` on every head; one that returns the sibling reset words passes it. A model that loads the values is
   an approximation of the hardware for those registers, not an established contract, and should say so.
 - Open: the Device offset reset values (the XBridge table defers to a chapter whose address map was not searched for defaults), the `0x0f004200` origin, whether the
-  hub-flag word at `0x1fc431d0` ever suppresses the check on an IX brick, and the mode word's 0x40 bit (not traced to its source). A read of the registers on a real PIC
+  hub-flag word at `0x1fc431d0` ever suppresses the check on an IX brick, and whether the diagnostic-command path (`0x1fc578ec`, mode from `0x1fc60760`'s caller, not traced) sets the mode word's 0x40 bit. A read of the registers on a real PIC
   before any firmware write is not possible; an Origin 350 or Octane2 PIC would need the owner's approval and a plan that avoids the registers with side effects.
 
 ## System endianness (`sys_end`) and the swap controls on a little-endian host
