@@ -159,3 +159,17 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 | Reset values | no routine reads one; an IRIX diagnostic's default table is the only declared source ([README](README.md#reset-expectations)) | read everything after a PCI reset |
 | Requester numbers 5 to 7 and 13 to 15 | silicon only | provoke each master's error and read config `0x40` |
 | Per-slot subdevice masks | settled: `0x91` is `Ibrick/xtalk/15/pci/4`, the rest in [boards.md](boards.md) | none |
+
+## Parallel DMA register bits as the IRIX header defines them
+
+The 6.5.5 parallel-port header (`irix/kern/sys/ecpplpreg.h`) and the PCI IOC3 header define the words at `0x88`, `0x98` and `0x8c`
+(software expectation; the header is a software definition, not a hardware measurement, and Linux's public headers carry no
+per-bit definition). Context count registers (`0x88`, `0x98`): bits 16:0 are the byte count (up to 131071) and read back the outstanding
+count; bit 30 marks the context ready; bit 31 marks it last, so terminal count is asserted after it. DMA control `0x8c`: bits 0 to 2 are
+context A (enabled, last, busy; read-only copies of its ready and last bits and a busy indication), bits 3 to 5 the same for context B, bit 29
+the direction (clear writes to the peripheral, set reads from it), bit 30 resets the DMA state machine in the IOC3 while held, and bit 31 enables the engine.
+That settles the meaning the table above leaves open for bit 29 and bit 30 at the level of software expectation: `plp_dma` clears bit 29, so
+the IRIX transfer is always toward the peripheral, and no routine read sets it. What the silicon does with bit 29 set is still **unknown**
+and would be settled by setting it alone and observing the transfer. Completion in the IRIX parallel driver pulses bit 30 high then low and
+then polls the arbiter diagnostic fields until the parallel master is idle (software expectation).
+

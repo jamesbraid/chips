@@ -55,13 +55,22 @@ is on the chip page; the part's memory layout is this.
 | byte | content |
 |---|---|
 | 0 | CRC-8 of the three command bytes; the value is `0x8d`, which software checks |
-| 1 | length of the data that follows, `0x0a` |
+| 1 | constant `0x0a` that software does not interpret; no source explains it (it may be a length of the data that follows, but nothing says so) |
 | 2 to 5 | four bytes assigned by the part's maker; read and ignored |
 | 6 to 11 | the Ethernet address, least significant octet first: address octet *i* is byte `11 - i` |
 | 12, 13 | CRC-16 over bytes 1 to 13, low byte first |
 
 The CRC-16 is the reflected `0xA001` polynomial with initial value 0, stored complemented, so running it over bytes 1 to 13 leaves
 the residue `0xb001`. Both checks were recomputed for this page. **Established** (source; arithmetic checked).
+
+Commands the drivers use on this part (software expectation, Linux and OpenBSD): Search ROM `0xf0`; Match ROM `0x55` (OpenBSD `owmac` always uses it); Skip ROM `0xcc` (Linux, with one
+part on the bus); plain Read Memory `0xf0`; Read Data with CRC `0xc3` (Linux); and Read Status `0xaa` at address `0x0001`, four redirection bytes (OpenBSD). Per the published part
+specification plain `0xf0` carries a leading CRC-8 and a final CRC only at the end of memory, while `0xc3` appends a CRC-8 per 32-byte page (established, Maxim/Dallas). The CRC-8 is the
+Dallas polynomial x^8+x^5+x^4+1 (reflected `0x8c`), seed 0, not inverted; the leading CRC over `{0xf0, 0, 0}` is `0x8d`. Family `0x91` is the custom-bit (`0x80`) variant of the DS2501 type `0x11`
+(512 bit); Dallas UniqueWare parts are `0x91` (DS2501-UNW) and `0x89` (DS2502-UNW). Linux sizes `0x91` at 64 bytes against 128 for a DS2502 and reads `0x09`, `0x89` and `0x91` through one page-read
+routine (software expectation). Page zero: Linux reads 16 bytes and checks 13; OpenBSD reads 32 and uses bytes 0 and 5 to 10. With no one-wire part OpenBSD sets the MAC to `ff:ff:ff:ff:ff:ff`; with
+a board-identity part and no table entry it prints "unknown flavour" and returns without attaching. Survey of the 31 published Origin 200 captures: they cover 40 controllers or buses and exactly one
+Ethernet-address part (family `0x91`) sits on each, 40 of 40; a board-identity part (families `0x0b` or `0x0f`, read by `owserial`) is never seen (observed).
 
 Whether any other board carries a one-wire part with a different layout is covered on the chip page's board and identity-part
 tables; no layout other than the Ethernet-address one is read here. **Unknown:** the layout of an identity-only part, settled by

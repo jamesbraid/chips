@@ -604,11 +604,13 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   board, so this column does not show the parallel port. **Inferred** (read from the driver, not from the
   hardware). IRIX does not use these identities.
 - **Octane lightbar, system-board IOC3 only (`0xc304`).** Pin 0 drives the white lamps and pin 1 the red fault lamp,
-  active high. The red polarity was seen on an owner's Octane2 in a capture this repository does not archive, so it is
-  **inferred** here. The white polarity is unmeasured. Pins 0 and 1 are outputs. The interrupt-output
+  active high. The red polarity was observed on an owner's Octane2 (written 1 and lit, written 0 and dark; **observed**, one
+  machine, 2026-10-28; the capture is not archived in this repository). The white polarity is unmeasured; the owner's white lamps are
+  presumed burned out. On that machine the PROM menu left pin register 1 at 0, pin register 0 at 1 and pins 0 and 1 read as outputs; the red lamp was briefly
+  lit at power-on (seen, no register read). The front-plane LED assignments are community-sourced only. Pins 0 and 1 are outputs. The interrupt-output
   route to pin 0 was off in that capture, so how the two interact is unknown.
 
-**Register `0xd0` (port A's shadow) and `0xec` (port B's): resolved.** It mirrors the 16550's line status (bits 7:0) and modem lines (carrier, CTS and their change flags at bits 23:16), and the driver and the firmware's diagnostic also write it to echo the modem-control value into bits 31:24 (DTR 24, RTS 25, OUT1 26, OUT2 27, loop 28); the IRIX driver reads carrier and CTS from it, not from the byte-wide modem status register (see the short answers above). So the register is read-write for software: **established** (driver and diagnostic source). What a write does inside the chip is unknown.
+**Register `0xd0` (port A's shadow) and `0xec` (port B's): resolved.** It mirrors the 16550's line status (bits 7:0) and modem lines (carrier, CTS and their change flags at bits 23:16), and the driver and the firmware's diagnostic also write it to echo the modem-control value into bits 31:24 (DTR 24, RTS 25, OUT1 26, OUT2 27, loop 28); the IRIX driver reads carrier and CTS from it, not from the byte-wide modem status register (see the short answers above). The IRIX driver ORs bits into it and then writes the 16550 modem-control register, and the firmware diagnostic writes `0x13000000` (a duplicate of its modem-control write); OpenBSD writes 0. Whether the register accepts a write that changes UART state, or those writes are redundant with the modem-control write, is **unknown**: the traces show no behavioural effect of a write (software expectation either way). Would be settled by a read-back after a write on hardware, or the IOC3 specification.
 
 Not imported: the reset values (read since from an IRIX diagnostic's default table, see [Reset expectations](#reset-expectations)), the
 ring-entry layout and the receive timer tick (no citation given; both are now read from IRIX in [ethernet.md](ethernet.md) and [ports.md](ports.md)), and the Ethernet block (already covered above in more
@@ -811,6 +813,60 @@ Pins 0 to 8 are the meaningful nine (pin data mask `0x1ff`); `0x40 + 4n` gives o
 ## PROM netboot driver
 
 The base I/O PROM of the Origin 200 and 300 carries its own IOC3 Ethernet driver for BOOTP and TFTP (one driver, byte-identical in structure on both; read from the shipped PROMs, **software expectation**). It polls and never takes an interrupt: receive timer `0x114` and threshold `0xfc` stay 0, the produce index is written with bit 31 clear, and the consume index `0x10c` is written to 0 once and never read; the driver keeps its own count. The valid bit of the first header word in the buffer at its next ring position is the whole completion test; it drains forward until a clear bit or its own produce index. It posts at most 65 buffers in the 512-entry ring, zeroes both header words of each, writes the ring entries and then writes the produce index once. It programs the receive offset field as 17 (34 bytes), with promiscuous, pad and buffer-RAM parity; the IRIX 6.5.30 object stores 21 ([ethernet.md](ethernet.md#receive-ring-and-receive-buffer-established)); the datasheet reads 33 halfwords from the 6.5.7 source, a difference not reconciled here, and the offset is each driver's buffer-layout choice. Frames under 89 payload bytes are copied inline into the descriptor, both command words stored before `0x134`. It acknowledges `0xf4` by writing back what it read and decodes only the error sources, and contains no `sync` or cache instruction. **Inferred:** a completion it cannot see stalls it for good. Add-in adapters: on an emulated Origin 200 the PROM's netboot sends nothing through a Tigon, BCM570x or Xframe card and lists only "Integral Fast Ethernet" (observed on the model, not on hardware).
+
+## What the IO-8 board test and the IRIX drivers require (software expectation)
+
+The Origin 300 IO-8 board test in the stock diagnostics (the sMDK `io8bt` package) checks the following of the IOC3 and its SuperIO block. These are
+what the diagnostic demands, read from its disassembly and source line references; they are not measurements of the part.
+
+- **UART registers.** A line-status write of `0x7f` reads back `0x7f` (bit 7 is not required, and bit 0 is accepted in FIFO mode). A modem-status write of
+  `0x0f` reads back the low four bits as `0x0f`, the change indicators. A modem-control write of `0x3f` reads back all six low bits; bit 5 is the auto-flow-control
+  enable of a TI-style 16550, which the PC16550D hardwires to zero, so the SuperIO is probably a TI-style part (inferred; the part's identity is not stated).
+- **Serial DMA control.** Control bit 16 reads set while a transmit delay entry runs, and bit 21 is a simulation aid that bypasses the clock divider (header names). The test
+  programs 9600 baud as divisor 12 with pre-divider `0x18`, 8N1, modem control `0x11`, and sets control bit 20. It reuses port A's UART window for both ports in its
+  per-port loop, which is a quirk of the test.
+- **Ring write test.** It selects 4 KB rings through `0xb4` = 1, writes produce `0xff8` then 0, writes consume `0xff8` and reads the consume value back.
+- **Ring entries.** An empty slot (control byte type 00) ends its entry: later slots of that entry are not sent (ring control bytes `0x40`, `0x00`, `0x40`, `0x40` in the test). A
+  type-none slot raises no interrupt even with its interrupt bit set, and the engine holds a fetched entry until its last slot is consumed (inferred). Loopback with flow
+  control reads status masked with `0xdf` and requires `0xd0` after writing control `0x10120020`.
+- **Serial timer (SRTR).** Writing the reload also loads the count; an unarmed timer holds its count. The test writes `0xfff` and expects `0x0fff0fff` under mask `0x0fff0fff`, and
+  after a 10 ms wait (10,000 us) requires the count above `0xf40`.
+- **`0x28` port fields.** Writing `0x00038000` (both port fields zero) detaches the DMA engine, and a character sent through port B's 16550 must then reach the UART rather than the
+  engine. The engine touches a port only while its field holds that port's offset (`0x2f` or `0x2e`); the behaviour at any other offset is **unknown**.
+- **Interrupt output `0x2c`.** Writing `0x4007ffff` (diagnostic, square wave, count `0xffff`) must read back under the mask: bits 18:0 and 30 hold what software writes and bit 31 is
+  the output state. A periodic write of `0x60005` read 500 times must show both levels, because the level is combinational on the chip clock; a fixed level (write `0x80040001`)
+  is visible to the very next read. Any rising edge posts interrupt-status bit 27 even when that source is masked (inferred from the test writing `0x40005` then `0x5`). A new valid command
+  terminates a running mode, internal loopback through output-pulse source bit 27 is independent of diagnostic bit 30, and a strobe programs one-pulse mode.
+- **Ethernet MAC diagnostic.** On `ETCDC` and `EBIR` (`0x120`, `0x124`) the 6.5.30 diagnostic resets the MAC control, polls arbiter idle, writes control zero, uses aligned 32-bit writes with
+  one comparison read and restores the saved values. The `EBIR` fields are at bits 4:0, 12:8, 22:14 and 31:23 (union mask `0xffffdf1f`). The firmware's buffer-RAM test writes MAC
+  control `0x200` first and, in its address-walk phase, writes bit 17 set and reads it back clear.
+- **Real-time interrupt names.** The IRIX real-time-interrupt driver exposes the hardware-graph names `/hw/module/<module>/slot/io1/baseio/pci/2/ei` and `/hw/external_int/1`
+  (6.5.30 object strings), which place the IOC3 at PCI slot 2 of a BaseIO (inferred). On a standard BaseIO the interrupt goes to PCI pin D (inferred); the Bridge input it
+  reaches is **unknown** and would be settled by the BaseIO schematics.
+- **Serial engine details.** The high-water mark counts ring entries; the IRIX 6.5.30 ring console programs 384 on 512-entry rings and then 4 for port A and 9 for port B, which is
+  timeout x baud / 4000 entries (4 at 9600 baud, 9 at 19200). Software can test the four validity flags with one 32-bit read of the status half (IRIX overlays the layout). The ring
+  entry layout comes from the ring-serial driver, not the register header. The quad-speed bit 20 of the serial control register is named "high-speed polling of the UART by the engine"
+  in a Linux driver comment and "4X speed" (`SSCR_HIGH_SPD`) in the Linux SN header; which is right, and the effect, is **unknown**.
+- **Byte order under swap-set.** With the slot's DMA swap control set, each IOC3 byte moves to position XOR 3 within its 32-bit word for 32-bit data phases (established for the relative
+  reversal from Bridge tables 36, 65-68, 73-76 and Appendix A, and the IRIX driver guide 007-0911-180); the absolute byte position is **unknown**.
+- **Parallel port completion.** The IRIX parallel driver completes by pulsing DMA reset (`0x8c` bit 30) high then low, polling the arbiter diagnostic fields until the master is idle between.
+- **Unknown, not covered above.** What the receive and transmit timer counts read after expiry or disarm, and whether an expired receive timer over an empty ring raises its interrupt source;
+  settled by the IOC3 specification or a hardware read.
+
+## Further board facts
+
+- **BaseIO block diagram** (SGI 007-3439-002 chapter 2, Figure 2-25, printed p. 69; MIO pp. 71-72): a 64Kx18 SRAM for the Ethernet buffer, MII to an external PHY with an oscillator and a media
+  expansion connector, two SCSI controllers with SRAM, real-time interrupt I/O through an opto-isolator, and a 1 MB flash on the Bridge rather than on the IOC3 byte bus. There are two
+  one-wire parts: one on the IOC3 and one on the Bridge's own board-identity line. The timekeeper's address and data nets run into the SuperIO block and the IOC3 as one shared address bus and
+  one shared data bus (observed on the vendor diagram; the SuperIO sitting on the byte bus is inferred).
+- **Dual-serial PCI card** (assembly 030-1657-003, IOC3 rev C): two nine-pin serial connectors and no Ethernet connector, magnetics or PHY (photograph); OpenBSD's board table entry for `030-1657-` enables ports A and B only.
+- **Origin 300 IO-8**: IOC3 at 00:04.0, identity `10a9:0003`, PCI revision 1, on the 33 MHz head-F bus; the subsystem vendor and device fields are unresolved (unknown; a real IO-8 PCI config
+  dump would settle them). OpenBSD's population mask for it is `0x17` (Ethernet, serial A, serial B, parallel; keyboard/mouse bit `0x08` and one-wire-identity bit `0x20` clear). The Origin 300
+  guide 007-4365-002 (printed pp. 9, 12, 14) shows no rear-panel parallel connector although OpenBSD selects the parallel driver, and OpenBSD `ioc.c` lines 530-546 take the MAC from the
+  brick EEPROM through L1, with no IOC3-attached identity part (software expectation; observed in the public posting at MARC 139223952727384).
+- **Octane IOC3 parts**: a TL16PIR552PH marking is seen on a 030-1467-001 rev D board photograph and on a 030-0887-003 rev F photograph, so the 16-byte FIFO (TI SLLS222A p. 40) applies to those specimens
+  (observed, photographs; established, part datasheet). Rev B of 030-1467-001 is unestablished.
+- **Octane front-panel records**: a published IP30 capture shows frontplane and power-supply identity records beside the Ethernet part, which prints as "1kb EPROM" with no raw family byte, so family `0x91` on an IP30 is unobserved.
 
 ## Open
 

@@ -637,6 +637,13 @@ All software expectations except where stated.
   a boot log listing the devices would settle them
   ([IP35 base I/O wiring](../../questions/ip35-io9-pci-wiring.md), [Altix 350 base I/O cards](../../questions/altix-base-io-cards.md)).
 
+## Keyboard and mouse receive word, and the Onyx4 USB card
+
+The IOC4 PS/2 receive word is the IOC3 layout as the shared OpenBSD controller code (`iockbc`) uses it: up to three received characters packed with per-slot valid bits, the IOC3-only source and
+overflow fields masked off, and the pull and clamp fields of the control word (inferred; IOC4 matching IOC3 rests on the shared driver code). On an idle attached PS/2 device the line bits (4, 5, 8, 9) are probably high and the idle bits (14, 15)
+probably set (inferred from the control-word layout, weak). The Onyx4 USB PCI card is documented in SGI 007-4634-002 (p. 70); the Onyx 350 USB card is on 007-4632-001 (pp. 8, 29) (observed, vendor guides).
+Unknown: whether an expired receive timer over an empty serial ring raises its interrupt source; would be settled by the IOC4 specification or a hardware test.
+
 ## Behaviour checklist
 
 | Section | Answer |
