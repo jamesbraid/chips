@@ -2,7 +2,7 @@
 
 Register constants are in [registers.toml](registers.toml) and [registers.md](registers.md). The TLB registers and FrameMask are on [the TLB page](../r10000_tlb/README.md). Identity and Config are on [the identity page](../r10000_identity/README.md).
 
-Also searched as: R10000, R12000, R14000, R16000, Count, Compare, Cause.IP7, timer interrupt, Status.EXL, ERET, LWR, LWL, uncached store, CACHE instruction, index operation, way bit, `cache 0x17`.
+Also searched as: coprocessor 0, CP0 registers, Cause register, Status register, interrupt pins IP2 to IP7, real-time timer, Cold Reset exception, Soft Reset, NMI, partial word load, R10000, R12000, R14000, R16000, Count, Compare, Cause.IP7, timer interrupt, Status.EXL, ERET, LWR, LWL, uncached store, CACHE instruction, index operation, way bit, `cache 0x17`.
 
 ## Sources and grades
 
@@ -38,6 +38,7 @@ No R14000 or R16000 manual is held, so each item below is inferred for those two
 - For a 64-bit LWR (or LWL) that does not fill the register, the MIPS IV architecture lets an implementation either preserve or sign-extend bits 63:32. The NEC instruction manual says so (Table 1-36). Linux's R2-to-R6 emulation preserves them. IRIX's trap code only lists the instruction as a load and does not specify the result.
 - The R14000 choice is already recorded as unknown on [the R14000 page](../r14000/README.md). No source held for this page states the R10000 result.
 - Per part: R10000, R12000, R12000A, R14000, R16000 all **unknown** as silicon behaviour. A register-contents test on each part (LWR into a register whose upper half is non-zero) would settle it.
+- Software expectation for the R10000 on IP27: IRIX's online processor random-instruction diagnostic (OLPERI 1.7.1, IRIX 6.5.30m, IP27) checks executed registers and memory against its own reference simulation. In a memory-only run a model run that sign-filled bits 63:32 of a partial big-endian LWR differed from the diagnostic at byte offsets 0, 1 and 2 (26 differences in all, two registers and 24 memory words), while the diagnostic's simulation kept the previous upper half. So the diagnostic's reference expects preservation. Rating: software expectation (the diagnostic is SGI's own check, but this is its simulation's expectation, not a silicon read). Linux's pre-Release-6 emulation also preserves. The single-category runs for integer, floating-point and branch operations passed, so only loads differ.
 
 ## Uncached access and a dirty cached line
 
@@ -58,3 +59,85 @@ No R14000 or R16000 manual is held, so each item below is inferred for those two
 - LWR result per part: the LWR register test above.
 - Hit CACHE with an odd address: a CACHE test on a part.
 - Dirty cached line plus uncached access: a store-then-uncached-load test on a part.
+
+## Registers and fields on this page
+
+| CP0 register | Number | Where described |
+| --- | ---: | --- |
+| Index, Random, EntryLo0, EntryLo1, Context, PageMask, Wired, EntryHi, FrameMask | 0 to 6, 10, 21 | [TLB page](../r10000_tlb/README.md) |
+| BadVAddr | 8 | preserved across Soft Reset, NMI and Cache Error exceptions; otherwise undefined (R10000 manual p. 244) |
+| Count, Compare | 9, 11 | [Count, Compare and Cause.IP7](#count-compare-and-causeip7) |
+| Status | 12 | [Status.EXL](#statusexl-and-interrupt-entry) |
+| Cause | 13 | below |
+| Config | 16 | [Config page](../r10000_config/README.md) |
+| PRId | 15 | [identity page](../r10000_identity/README.md) |
+| Diagnostic | 22 | [Diagnostic page](../r10000_diagnostic/README.md) |
+| TagLo, TagHi, ECC, CacheErr | 28, 29, 26, 27 | [cache page](../r10000_cache/README.md), [secondary-cache error page](../r10000_secondary_cache_ecc/README.md) |
+
+- **Cause.** BD is bit 31; CE bits 29:28; IP7 to IP0 are bits 15:8; ExcCode bits 6:2. Only IP1:0 are writable, as software interrupts; the rest are read-only. IP is unchanged by NMI, Soft Reset and Cache Error exceptions. ExcCode 0 is Int, 15 is FPE, 23 is WATCH. Established (R10000 manual pp. 252-253, Figure 14-13 and Table 14-13). The constant for IP7 is in [registers.md](registers.md).
+- **Status.** KSU (3 is undefined, implemented as user), ERL set by Reset, Soft Reset, NMI and Cache Error, EXL set by every other exception, IE enables interrupts. The Diagnostic Status field includes TS (a TLB write introduced a duplicate-matching entry, which the hardware invalidates before the write) and NMI (distinguishes NMI from Soft Reset, both of which set SR). Established (pp. 249-251).
+- **Coprocessors.** CP0 is always usable in kernel mode. If CU1 is clear every floating-point instruction raises Coprocessor Unusable. Coprocessor 2 exists only as an always-faulting definition. Established (p. 251).
+
+## Reset values and bring-up
+
+- **Cold reset exception.** The vector is `0xBFC00000` in 32-bit mode and `0xFFFFFFFFBFC00000` in 64-bit mode, in unmapped uncached space, so the caches and TLB need no setup. Every register is undefined except: Status SR and TS cleared and ERL and BEV set; Config loaded from the mode bits; Random at its upper bound; Wired 0; CacheErr.EW cleared; ErrorEPC holds the PC; FrameMask 0; branch-prediction bits 0; performance-counter Event field 0; pending cache errors, delayed watch exceptions and external interrupts cleared. Established (R10000 manual p. 336).
+- **So Count and Compare have no defined reset value**: neither is in that list (inferred from the absence), and a physical read at reset, before any firmware write, would be the only way to see one.
+- **Soft Reset and NMI.** Both set Status.SR and leave Cause.IP and BadVAddr unchanged; Soft Reset keeps the general, CP0 and CP1 registers and both caches, and normal operation resumes only after a cold reset. Established (pp. 163, 244, 252 and 249).
+- **After cold reset all general and floating-point registers must be written before being read.** Established (p. 160).
+- **Software expectation.** IRIX arms Compare from its scheduler-clock setup (below). No source held gives the PROMs' or IRIX's initial Count value, so it is unknown; reading Count at the first instruction of a PROM, or a Count trace from reset on a part, would settle it.
+
+## Interrupt pins by board
+
+Cause.IP7 is always the Count and Compare match (shared with the performance-counter overflow interrupt through IM[7]). IP6 to IP2 are the five external interrupt inputs, and what drives them is the board's:
+
+| Board | Pin assignment | Rating |
+| --- | --- | --- |
+| Origin 200 and 2000 (Hub) | IP2 pending register 0 AND mask, IP3 pending register 1 and cross-call, IP4 real-time compare, IP5 profiling compare, IP6 Hub error ([Hub interrupt delivery](../hub/interrupt-delivery.md)) | software expectation (IRIX interrupt header and pending-line masks) |
+| Octane (HEART) | HEART priority level 0 drives IP2 up to level 4 on IP6 ([HEART](../heart/README.md)) | software expectation (the IRIX header; the Linux header and the kernel's probe routines agree) |
+| O2 (CRIME) | CRIME interrupt bits 28 and 29 drive IP4 and IP5; bits 20 and 21 drive IP6, from the level-minus-3 rule ([CRIME](../crime/README.md)) | inferred |
+| Indigo | see [the Indigo interrupt page](../../platforms/ip20/interrupts.md) | not repeated here |
+
+## Exceptions and errors the CPU raises
+
+A CACHE operation never takes TLB Modified or watch; bus error, address error and TLB exceptions are as in the table above and the TLB page. A floating-point trap is ExcCode 15 with FCSR Cause E for an unimplemented operation ([FPU page](../r10000_fpu/README.md)). Secondary-cache errors set CacheErr and take the Cache Error exception ([secondary-cache error page](../r10000_secondary_cache_ecc/README.md#cp0-cacheerr-for-a-secondary-error)). Exception codes: established (R10000 manual p. 253).
+
+## What IRIX does with Compare on the Octane (software expectations)
+
+IRIX 6.5.30 for IP30 writes Compare in four places, all with interrupts masked (SHA-256 of the kernel `7aa0748337fff564070cb2ec483023658ecef61b6cd74a710b67e7e348b1a0f6`; only the trim routine's address was checked in the linked image, the others come from an earlier reading):
+
+| Routine | Sequence | Margin |
+| --- | --- | --- |
+| scheduler-clock reset, deadline passed | read Compare, read Count, write Count zero, up to eight register instructions, write Compare | target at least 1000 ticks after the Count write |
+| scheduler-clock reset, deadline not passed | read Compare, read Count, write the Count back, then either return or write Compare to the larger of the interval and 1000 | an absolute target, not necessarily 1000 ticks past the Count written back |
+| trim | read Count, read Compare, up to sixteen register instructions, write Compare | at least 1000 ticks after the value read |
+| counter initialisation | write Count zero, then Compare, adjacent | the caller's value |
+| latency reset | write Count one, then Compare zero, adjacent | a full wrap: a disarm |
+
+At 180 MHz 1000 ticks is 5.6 microseconds; the instructions in between take a few cycles (inferred from instruction timing, not measured). The IRIX 6.5 base and 6.5.13f IP30 kernels bound-check the trim with Count minus Compare, where 6.5.30 uses Compare minus Count, so an oversized trim wraps and writes a target behind the Count it read; 6.5.30 writes Count plus 1000 instead. Software expectation from disassembly of the 6.5.30 and 6.5-base kernels; the 6.5.13f reading is unverified in the linked image. These are software expectations of the equality comparator: a target a few ticks behind a fresh Count read waits a full counter wrap on hardware, which is why the margins exist.
+
+## Revision differences and errata
+
+- R10000 versus R12000: the NEC differences appendices list no change to Count, Compare, Status.EXL, LL/SC behaviour or the CACHE bit-0 rule (inferred, from absence). R12000 and later changes to Config, Diagnostic and the FPU are on their own pages.
+- R14000 and R16000: no manual held; everything on this page is inferred for them.
+- Manual inconsistency: the Count text says it increments every other PClk cycle and its figure caption says every processor cycle (p. 244); which is right is unknown, listed below.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers and fields on this page](#registers-and-fields-on-this-page), [registers.md](registers.md) |
+| reset values | [Reset values and bring-up](#reset-values-and-bring-up) |
+| bring-up sequence | [Reset values and bring-up](#reset-values-and-bring-up) |
+| interrupts | [Count, Compare and Cause.IP7](#count-compare-and-causeip7), [Interrupt pins by board](#interrupt-pins-by-board) |
+| DMA and descriptor formats | Not applicable: coprocessor 0 registers are not a bus master and have no descriptors |
+| byte order | [Partial-word load LWR in 64-bit mode](#partial-word-load-lwr-in-64-bit-mode) |
+| error behaviour | [Exceptions and errors the CPU raises](#exceptions-and-errors-the-cpu-raises) |
+| timing and ordering | [Count, Compare and Cause.IP7](#count-compare-and-causeip7), [LL/SC and interrupts](#llsc-and-interrupts) |
+| revision differences | [Revision differences and errata](#revision-differences-and-errata) |
+| software expectations | [What IRIX does with Compare on the Octane](#what-irix-does-with-compare-on-the-octane-software-expectations) |
+| pixel formats and arithmetic | Not applicable: CP0 holds no pixel or floating-point data |
+| algorithms | Not applicable: the only computation is the 32-bit Count to Compare equality test, described under Count and Compare |
+| errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata), [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
+| board wiring | [Interrupt pins by board](#interrupt-pins-by-board) |
+
+Checklist: complete
