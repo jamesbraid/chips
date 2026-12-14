@@ -51,6 +51,7 @@ IRIX does exactly that read. After reset it writes `0x4b657654` to the NIC SRAM 
 The public drivers differ from IRIX here. Linux `tg3` reads the address from NIC SRAM `0x0c14` (high half `0x484b` marks it valid) and `0x0c18`, then from NVRAM at offset `0x7c` (`0xcc` for the second MAC of a BCM5704, `0x10` for a BCM5906), then from the registers at `0x410`. Its NVRAM read uses the NVRAM interface when the part has one flagged, and the serial EEPROM registers (`0x6838`, `0x683c`, 1000 tries at 1 ms) for the 5700 and 5701. OpenBSD `bge` does the same chain: SRAM `0x0c14`, then the NVRAM interface only on a BCM5906, then the EEPROM through `0x6838`/`0x683c` at offset `0x7e`. The offset `0x7e` is therefore a byte offset into the board's serial EEPROM, the first of the six address bytes after a two-byte signature at `0x7c`, reached through the EEPROM address and data registers on a 5701, not through the NVRAM command interface (software expectation, `tg3_get_device_address`, `bge_get_eaddr`).
 
 For a driver: wait for the boot-code handshake, read `0x410`/`0x414`, and fall back to a registry value if the EEPROM is blank. Whether an EEPROM is fitted on every IO9 is unknown ([IO9 page](../../platforms/sn2/io9-board.md) lists it as open); the capture and IRIX's behaviour show the Origin 350's has a valid address.
+The IRIX driver reads the eight bytes at `0x0410` to `0x0417` individually. Through the Origin Bridge path they return two zero padding bytes then the six octets: `0x0410` holds zero in its upper half and the first two octets in its lower half, and `0x0414` holds the final four. The driver does not check validity: all-zero bytes register a zero address and are written into the four filter slots (software expectation).
 
 ## Descriptors, frame data and the station address in IRIX
 
@@ -215,6 +216,95 @@ PG105 pp. 168 to 169 (Table 81): the receive filter keeps a 128-bit multicast ha
 ## Board wiring
 
 The BCM5701 is the single Gigabit Ethernet port of the IO9 (Origin 350, Onyx 350, Tezro). On the Origin 350 it sits at logical device 3 of the PIC's first bus and raises logical interrupt input 3; on the Altix IX-brick it is at device 4 with the same PIC pin rule (`d - 1`). The details and their grades are on [the IO9 page](../../platforms/sn2/io9-board.md#pci-position) and [the IO9 wiring question](../../questions/ip35-io9-pci-wiring.md). The PHY is at MII address 1 ([PHY](#phy)). Whether an EEPROM is fitted on every IO9 is open ([Station address and EEPROM](#station-address-and-eeprom)).
+
+## Boards and SGI part numbers
+
+Established (SGI user's guide and manual page).
+
+- 007-4571 "SGI IRIS Release 2 Gigabit Ethernet Board" carries one BCM5701. The `tg(7M)` manual lists single-port SGI parts 9210283 (copper)
+  and 9210284 (fibre). The user's guide 007-4571-001 (printed p. 1) lists supported systems: Octane, Octane2, Origin 200, Origin 2000 and Onyx2
+  (both with an XIO adapter), Origin 300, Onyx 300, Origin 3000, Onyx 3000 and Fuel. It gives one board in an Origin 200 two-CPU system and
+  one per module in four-CPU and GIGAchannel systems (Table 1-4, p. 8), and describes "32-/64-bit, 33-/66-MHz PCI" and "32-/64-bit,
+  66-/133-MHz PCI-X" interfaces (pp. 2, 4) and "PCI/data/address 32-bit and 64-bit" (Table A-1, p. 29). It says nothing about byte order or
+  the width the board runs at in a given system, and neither do the IRIX 6.5.30 `tg(7M)`, `tgconfig(1M)`, `tgcmd(1M)` and `ethernet(7)` pages
+  or release notes.
+- 007-4324 "SGI IRIS Release 2 Dual-Port Gigabit Ethernet Board" carries one BCM5704 or BCM5704S. Inferred: the two ports are two PCI
+  functions of one multifunction device, not two devices behind a PCI-to-PCI bridge (the IRIX id table flags per-function virtual channels).
+  Unknown: the mapping of subsystem ids `0x8010` to `0x8014` to board part numbers; would be settled by a VPD or hardware dump, or the held
+  manuals 007-4324 and 007-4326.
+- IRIX registers on the raw Broadcom vendor `0x14e4` and device `0x1645`, `0x1648` or `0x16a8`, not an SGI primary vendor. At attach it reads
+  the subsystem vendor and device and requires the full four-tuple, so a generic Broadcom card passes the primary filter and is rejected at
+  attach. The subsystem vendor is at config `0x2C` and the subsystem device at `0x2E` (standard PCI). The bge `BGE_PCI_SUBSYS` macro labels
+  `0x2C`, but `if_bge.c` reads it as a dword and takes the low half as vendor, and `BGE_PCI_SUBVID` is mislabelled the same way (established
+  standard PCI plus software expectation, public bge).
+
+## Standard and jumbo receive rings
+
+Rating: established from PG105 unless marked. Page numbers are PG105's.
+
+- Ring selection (pp. 50, 91, 92, 120): a frame no longer than the standard ring's `Max_Len` takes a standard-ring descriptor, and a longer one
+  consumes a jumbo-ring descriptor. The jumbo RCB's own length half plays no part. IRIX writes the standard ring's `Max_Len` = `0x05EE` (1518).
+- Jumbo RCB length/flags word (Table 341, p. 438): the upper half is unused for the jumbo ring; the lower half bit 1 is
+  `RCB_FLAG_RING_DISABLED` and bit 0 is `RCB_FLAG_USE_EXT_RECV_BD` (selects the 64-byte extended descriptor, Table 33, p. 96). Init column: both 0,
+  so the ring starts enabled with 32-byte descriptors.
+- Software expectation (reported from a trace of IRIX's writes, not rechecked in the disassembly): the jumbo producer mailbox is `0x0274`
+  (`MAILBOX_RCV_JUMBO_PROD_IDX + 4`), IRIX posts 255 jumbo buffers at attach and again after `mtu 9000`, its jumbo descriptors are 32-byte with the
+  buffer address, index, a 9146-byte length and the jumbo flag preset, and a completed jumbo receive carries flag `0x0020`. Conflict: the
+  "Rings and status" reading above (from the driver disassembly) has IRIX writing the jumbo RCB flags 0 when the MTU exceeds 1500 and 2
+  (disabled) otherwise, which is hard to square with posting 255 jumbo buffers at attach under a disabled ring. Recheck the jumbo RCB stores in
+  `tg_init_card` before relying on either. Unknown (stated without a page): a frame longer than the posted jumbo buffer is dropped rather than
+  truncated, as for the standard ring.
+- Descriptor shortage: `nicNoMoreRXBDs` is "number of times NIC ran out of the Receive Buffer Descriptors", updated by the Receive List Placement
+  state machine (Table 49, p. 110). It sits at statistics-block SRAM offset `0x0898` within `0x0300` to `0x0AFF` (Table 54, p. 114); all
+  statistics are eight bytes (p. 107). Unknown: what the chip does with the frame when its host ring is empty, and whether one counter serves both
+  rings; would be settled by a capture of the counters against a driver that stops replenishing one ring. Pages 281, 394 and 470 concern the
+  on-chip mbuf pool, not host rings: received bytes go to that pool first (p. 120, Fig. 47 p. 117), the pool is 96 KB or 64 KB on the BCM5704
+  (Table 62, p. 150), and an mbuf carries 80 or 120 bytes of a chain, not a frame (pp. 151, 394).
+- Receive MAC Mode (`0x468`) bit 1 Enable has Init 0 and "controls whether the Receive MAC state machine is active"; it "remains 1 when read"
+  until halted (Table 268, p. 391). Inferred: a frame arriving before the driver sets it is not stored, because the chip cannot hold one for a
+  stopped receiver; the manual does not state the consequence. Open: a later trace of IRIX's guest writes reports four writes to `0x468` per
+  bring-up pass (enable, reset alone, enable, enable with flow control), ending `0x6` on the successful pass and `0x4` on an abandoned one, whereas
+  the reading above has three writes (2, 1, 2). The disassembly was not rechecked here.
+- Coalescing: IRIX programs 28, 42 or 56 microseconds of receive ticks and a maximum of 2 or 3 descriptors (traced IRIX 6.5.30 boot; software
+  expectation), so the adaptive path reaches at least those values. Under the guide's timer rule a lone frame on an idle ring is reported at once, and
+  one arriving within the budget of the last update waits for the tick (inferred). The four during-interrupt registers `0x3C18` to `0x3C24` are used in
+  place of the four main ones while Interrupt Mailbox 0 is nonzero or the interrupt is masked (pp. 454-455; established). The page above says IRIX
+  zeroes them; that disassembly reading is the better evidenced.
+
+## DMA placement by part and bus mode
+
+Written from PG105 tables and IRIX code; no hardware measurement.
+
+- PG105 `MODE_CTL` bits 5 and 4 word- and byte-swap frame data, and bits 2 and 1 non-frame data, "when DMAing [it] across the PCI bus" (Table 429,
+  p. 503). Tables 102 to 109 (pp. 235-237) place frame bytes on the bus for every combination at both bus widths, and Tables 112 to 115 (pp. 239-240)
+  give the send descriptor's host layout for each non-frame combination. Established.
+- BCM5701, or a BCM5704 with PCI State bit 2 clear (slot swap clear, all four chip swaps clear): with no swaps the first wire byte goes on PCI byte 7 of
+  each doubleword (Tables 102 and 103). Established for 32-bit phases: frames land with the two 32-bit halves of every doubleword exchanged, and IRIX's
+  descriptors (address high half first; Length and Flags in the third word, Table 115 layout) reach the chip exchanged against what it needs with no
+  swaps (Table 112). IRIX applies no correction.
+- Unknown for 64-bit phases, because the documents conflict. The IRIX Device Driver Programmer's Guide's word-values order is not conditioned on
+  width and gives the same exchanged result. The Bridge specification applies Appendix A to DMA through Table 36 and gives whole-doubleword reversal
+  (Table 80), which would deliver intact frames. The width an Origin 200 slot gives the card is unknown: the chip samples `REQ64` at reset (pp. 207,
+  721; PCI State bit 4, Table 177), the Bridge does not drive `REQ64#` at reset without external hardware, and no held board document says whether it
+  is fitted. IRIX reads the state dword but never tests bit 4 (software expectation).
+- BCM5704 or 5704S with PCI State bit 2 set (slot swap set, all four chip swaps set): byte stream at the Bridge puts the wire's first byte on PCI byte
+  0 (Tables 108 and 109), and the big-endian descriptor layout IRIX writes equals Table 115. Frames and descriptors arrive intact at either width.
+  Established.
+- 64-bit ring address and word swap (software expectation): IRIX writes each ring's 64-bit host address as one doubleword store into a register pair (for
+  example `0x2450` and `0x2454`) with misc host control word swap on. Linux `tg3` sets word swap on every host but writes each pair as two 32-bit stores
+  (lines 17745 to 17749 and 10260 to 10263 at `db2ddb871435`). With word swap set a 32-bit access at `+0` of an eight-byte field reaches the high word
+  (PG105 Figure 93, p. 234). The IRIX provider's direct-64 form is the master widget at bits 63:60 ORed with attribute bits and the 48-bit address; the
+  BCM driver requests a 64-bit command-channel translation (barrier, bit 56) and, for parts other than the BCM5704 and 5704S, a virtual-channel-1
+  request (bit 57). For a ring at `0xc10000` that is `0xa3000000_00c10000` (target A, virtual, barrier). The target-access swap rules are on
+  [the PIC facts page](../pic/facts-outside-census.md).
+
+## MII management register fields and start gating
+
+Software expectation (public `tg3` plus IRIX). `MI_COMM` (`0x044c`): command in bits 27:26 (`0x04000000` write, `0x08000000` read), PHY address in 25:21,
+register in 20:16, data in 15:0 and Start/Busy in bit 29 (`0x20000000`); the read command word above is that layout with PHY address 1. It is the only
+path to the integrated PHY. Inferred (a proposed contract from the public Broadcom specification and a trace): a transaction starts only when the write has
+bit 29 set, so a write with bit 29 clear that merely changes the command field is inert and the next write with bit 29 set is the trigger. Unknown: what
+the chip does with command values `00` and `11`; would be settled by Broadcom errata or a measurement on a real part.
 
 ## Behaviour checklist
 
