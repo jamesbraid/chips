@@ -532,6 +532,31 @@ shipped silicon (Fuel chips report revision 2) is not measured.
 - Reported symptom, observed (a report): a 2010 openbsd-sgi list thread (2010-06-15) attributes QLogic command timeouts during installation on an Origin
   3000 and an Origin 350 (PCI option cards) to an `xbridge(4)` DMA bug its author could not find, "only seen ... on IP35 class systems". Cause unknown.
 
+- Rear XIO connector of the Origin 300 (Origin 300 User's Guide 007-4365-002, rear I/O ports text, printed p. 8; established for the
+  manual's words). It is an external cable port, not a slot: the manual calls it a Crosstown2 connector that joins the server to an
+  InfiniteReality graphics pipeline over a NUMAlink 3 cable at 800 MB/s each way, and says the separate LINK connector (1.6 GB/s each
+  way) is the one for another Origin 300 or a peer-attached PCI expansion module. That the connector is served by the XBridge's crossbar
+  is inferred, because the Bedrock's own XIO port is already the XBridge's host port, `0xa`, so anything else can reach the Bedrock only
+  through the crossbar. Unknown: which of the six external ports `0x8` to `0xd` carries it; would be settled by `hinv` or the hardware
+  graph of an Onyx 300 with a graphics brick, or the XBridge's per-link widget-present status for ports `8` to `0xd` with that brick
+  connected. Whether the connector also accepts PCI or XIO expansion enclosures is not stated by any manual found; unknown.
+- A request addressed to the host's own port: the only statement is the arbitration-register note (spec rev 0.5, printed p. 68): a link
+  cannot send packets to itself, so the field for the host's own link is reused for widget 0 and should be programmed to `0x1f`. It does
+  not say what the chip does with a request whose destination is the port it arrived on. SGI's board-test and I/O-discovery diagnostics
+  for the Origin 300 expect an answer there (inferred: with nothing answering at port `0xa` the discovery reported that it found no
+  route to destination 0 and a global barrier failed in an emulator run); the stock IP35 PROM 6.210 makes no access there on its way
+  to the menu (observed in an emulator run). Unknown: what a real XBridge returns; would be settled by a read at the host's own port
+  number on an Origin 300.
+- Super Bridge mode (isolated PCI expansion fixture): not a configuration of the Origin 300. The one clear fact is ownership of the
+  one-wire pin: in that mode the bridge half attached to port F owns it, where in ordinary XBridge mode it is widget 0's register at
+  `0x70` (read from specification rev 0.5 in an earlier pass and not rechecked here: inferred). Whether other revision-A clauses about the mode hold on revision-B silicon, and how resets propagate
+  across such a board's links, are unknown; a matching revision-B mode and head-register capture would settle them.
+- Origin 300 IO8 station address and identity: production `ef` takes its address from the IO8 board-information area obtained from the
+  L1 controller, not from a one-wire part at the XBridge (see the IP35 IOC3 Ethernet address page); the Bridge-half NIC register `0xb0`
+  is inert in XBridge mode per revision A. The stock IP35 PROM's board-information call was not seen to touch either `0xb0` of widget 15
+  or widget 0 `0x70` in a bounded emulator run, so the old claim that it reads `0xb0` is withdrawn; this is an emulator-run negative,
+  not a silicon measurement, and which route a real revision-2 IO8 identity part uses is unknown.
+
 ## Unknowns and their tests
 
 | unknown | why it matters | settled by |
