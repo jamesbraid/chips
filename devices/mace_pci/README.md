@@ -98,6 +98,34 @@ Software expectation: Linux maps PCI I/O at `0x18000000` for 32 MiB.
 
 Established: the link between CRIME and MACE is big-endian, 64-bit doublewords sent as two 32-bit words, with no endian switching on that link (printed page 170). The host bridge registers are 32-bit words at 4-byte offsets. Software expectation: the CPU reaches PCI memory and I/O space with an address swizzle (`p ^ 3` for bytes, `p ^ 2` for halfwords, none for words) and no value swap; the PCI driver guide states the offset rule and all three public kernels agree. Bus-master data uses the two windows above. The full tables with ratings, the I/O versus memory space question and the little-endian CPU question are in [the platform page](../../platforms/ip32/mace-base.md#pci-byte-positions). No MACE page gives a byte-lane table, so the lane rules there are software expectation or inferred, never established for hardware.
 
+### Byte placement evidence, line by line
+
+- **Device-memory formula.** The software-expectation rule for CPU access to a device's memory BAR at PCI address `B` and byte register offset `r` is: CPU physical
+  `0x1a000000 + (B - 0x80000000) + (r ^ 3)` through the low alias (`B` in `0x80000000` to `0x81ffffff`), or `0x200000000 + B + (r ^ 3)` through the high window.
+  Window translation places the BAR, `r ^ 3` chooses its byte lane, the register offset stays `r` and bytes are not endian-swapped. Example, BAR at `0x80001000`: a byte access
+  at CPU `0x1a001084` or `0x280001084` reaches BAR byte `0x87`, while `+0x87` reaches `0x84`. Word accesses are not remapped or split. The addresses are selected examples, not
+  observed O2 BAR assignments. Linux selects the high device-memory window on 64-bit builds and the low alias on 32-bit builds (`mace.h`, `pci-ip32.c`); OpenBSD's Adaptec
+  driver takes the memory BAR when present and accesses its registers as bytes. Software expectation, public drivers.
+- **Published full-unit write, restated at the PCI pins.** The driver guide (007-3443-002, printed pages 379 and 380) says the O2 adapter does not answer REQ64#, so a 64-bit
+  logical transfer is two 32-bit data phases, and that swapping acts on 64-bit units; its one numeric example is a bus-master write of `0x0807060504030201` through a swapped address
+  arriving in memory as `0x0102030405060708`. PCI 2.1 puts the least significant byte of each data phase on lane 0 (printed page 9), a linear memory burst advances four bytes per
+  phase (page 28), and a 64-bit master that is refused REQ64# sends the upper word on the lower 32 data lines in the second phase (pages 109 to 111). For an aligned write with all
+  four byte enables on in each phase the item is therefore, on AD[31:0], `0x04030201` (lanes `01 02 03 04`, bytes `A+0` to `A+3`) then `0x08070605` (lanes `05 06 07 08`, bytes
+  `A+4` to `A+7`). If host memory presents `0x0102030405060708` in the big-endian format of the CRIME to MACE link, ascending memory bytes would also be `01` to `08`, so an identity copy
+  reproduces that one vector. **Inferred**: neither the guide nor the MACE specification shows the lane map between PCI and the link or observes byte-addressed RAM, so this does not
+  establish an identity or a swap for either window.
+- **The link.** MACE numbers bytes big-endian on the 64-bit CRIME link: byte 0 in the high bits, high 32-bit word first (printed page 170). In read and write sub-block packets bit 0 of the
+  eight-bit mask disables byte 7 (pages 176 and 177). CRIME 1.5 says a native reference preserves memory-system byte order and a reverse-endian sub-64-bit reference swaps bytes (PDF page
+  52), and its doubleword figure shows two 32-bit transfers on the link (PDF pages 66 and 67). **Established** as what the specifications say. None of these passages maps a PCI byte
+  enable and address to a RAM byte.
+- **What no source gives.** The mapping from each PCI byte address and transaction width in each window to RAM byte addresses and values, for reads and writes, including 8-, 16-, 32- and
+  64-bit transfers, disabled lanes, the upper native window and a burst that crosses a 32-bit, 128-byte or `0x40000000` boundary, is **unknown**. A published PCI to CRIME lane diagram or a
+  byte-addressed bus-master capture would settle it. The revision 0 erratum (a 64-bit master writing the native view with disabled lanes stores bad data, printed page 167) does not define
+  the swapped-window rule or behaviour on revision 1.
+- **Read-ahead wording.** The bridge's virtual PCI cache line is at most 128 bytes and a device's configured cache line may be smaller (printed pages 158 and 159). Memory Read and Memory
+  Read Line are treated alike and are what a master uses when it will stop before the next 128-byte boundary; Memory Read Multiple with bit 11 set may fetch the next 128-byte region. This
+  is a prefetch hint, not cache coherency. Bit 11 resets to zero (page 164).
+
 ## Error behaviour
 
 The error flags and the address register, what sets them and what each interrupt enable does, are in [the MACE page](../mace/README.md#error-reporting-for-a-refused-or-timed-out-cpu-access). In short (established, printed pages 161 to 163):
