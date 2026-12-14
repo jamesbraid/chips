@@ -162,6 +162,8 @@ One row per distinct tuple seen in published `hinv` listings (owners' posts and 
 | Onyx 350, Tezro (IP59) | R16000 3.0 | 1.0 GHz | 16 MB | "R16000B 1GHz" (2005 post quoting SGI) |
 | Origin 3900, Cx-brick | R16000 or R16000A | not stated | not stated | form 3399 p. 2 |
 
+One owner-reported 195 MHz revision 2.7 Octane shows PM10 `030-0888-004` revision B, IP30 `030-0887-003` revision F, HEART D, Crossbow 1.2 and 256 MiB of memory; a separate terminal inventory reports one 195 MHz revision 2.7 CPU and 128 MiB without naming the boards. Neither report contains a raw CP0 read. Observed as printed.
+
 - Secondary-cache size is a machine option, not a part property: R14000 2.4 appears with 2 MB at 500 MHz and 4 MB at 600 MHz; R12000 2.3 prints 1 MB in the O2, 2 MB in the Octane and 4 or 8 MB in the Origin 200 and Origin 2000.
 - Revision 3.0 prints for both 800 MHz R16000 parts (8 MB, IP53) and the 1 GHz part, and 2.2 prints for 800 MHz parts with 4 and 8 MB. Clock and cache do not determine the revision. The Tezro R16000 populations are on [the R16000 page](../r16000/README.md).
 
