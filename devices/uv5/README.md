@@ -1,5 +1,7 @@
 # UV5 (UV 500 generation) hub registers
 
+Also known as / searched as: UV5, UV 500, UV500, hub part 0xa171, RH10 address map, `uv_mmrs.h` UV5 section.
+
 Per-generation hub MMR map: part number 0xa171. Uses the RH10 address-map registers (0x470000 group) with wider base fields (bits 51:25); no BAU or GRU register groups appear in the kernel header, and the node id register loses the nodes-per-bit field. The generated map holds only the 25 registers the header defines for it.
 
 The map is generated mechanically from SGI's Linux platform header by [tools/uv-import](../../tools/uv-import/parse.py):
@@ -13,3 +15,28 @@ on the [platform page](../../platforms/uv/README.md). The BAU and GRU contracts 
 and [uv_gru](../uv_gru/README.md).
 
 Reference: [registers.toml](registers.toml), [registers.md](registers.md).
+
+## Access width, byte order and ordering
+
+Linux runs the hub's x86-64 processors little-endian. The kernel reads and writes hub registers as 64-bit loads and stores (`readq` and `writeq` in its local, global 64-bit and global 32-bit window helpers) and uses one-byte stores only for the 64 system-controller interface slots (linux-5.3 `uv_hub.h`; software expectation). The helpers add no read-back or barrier. Whether register stores are posted, and in what order they reach the hub, is **unknown**: no held source says. Routes: a UV hub reference, or a trace of a UV system. The UV administration guides 007-5629-005 and 007-5636-006 were searched on 2026-12-13 and hold no register facts.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [MMR address map by generation](../../platforms/uv/mmr-address-map.md#uv-hub-mmr-address-map) |
+| reset values | Unknown: the kernel header states no reset value; would be settled by a UV BIOS image or hub reference (none held; the UV guides 007-5629-005 and 007-5636-006 contain no register facts, searched 2026-12-13) or a read of an unwritten register on a UV system (needs the owner's approval) |
+| bring-up sequence | [Identifying the generation from the node id register](../../platforms/uv/README.md#hub-generations) and [UV BIOS interface](../../platforms/uv/README.md#firmware-interface-uv-bios) |
+| interrupts | [Interrupts, IPIs, NMI and the timer](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
+| DMA and descriptor formats | Unknown: the UV5 kernel header defines no BAU or GRU registers, so no descriptor layout is known for this generation; would be settled by a UV5 hub reference (none held) or a UV5 kernel carrying the unit |
+| byte order | [Access width, byte order and ordering](#access-width-byte-order-and-ordering) |
+| error behaviour | Unknown: what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node is not in the kernel header, and UV5 has no BAU or GRU registers there; would be settled by a hub reference (none held) or a UV trace |
+| timing and ordering | [Access width, byte order and ordering](#access-width-byte-order-and-ordering); the real-time clock and timer comparator are in [the interrupt and timer table](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
+| revision differences | [This generation versus the others](../../platforms/uv/README.md#hub-generations) and [the MMR address map](../../platforms/uv/mmr-address-map.md#uv-hub-mmr-address-map) |
+| software expectations | [Platform page: address spaces, node numbering and firmware interface](../../platforms/uv/README.md#address-spaces-the-cpu-sees) |
+| pixel formats and arithmetic | Not applicable: the hub routes memory and interrupt traffic and has no pixel interpretation |
+| algorithms | [Node numbering and global physical addresses](../../platforms/uv/README.md#node-numbering-and-global-physical-addresses) (NASID, gnode, pnode and the global address derivation) |
+| errata and driver workarounds | Unknown: the kernel names no hub workaround for this generation (the only named ones are in the BAU driver for UV1 and UV2); would be settled by a hub errata sheet (none held) |
+| board wiring | Unknown: blade-level wiring (hub to sockets, NUMAlink ports, base I/O) is not in any held source beyond blade names (007-5629-005 p. 8); would be settled by a UV blade schematic or hardware guide. NMI and system-controller signals reach the hub as event bits, see [the interrupt table](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
+
+Checklist: complete
