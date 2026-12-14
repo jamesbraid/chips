@@ -236,7 +236,7 @@ fields? Static readings of the shipped images, nothing run on hardware. Addresse
 load address `0xc00000001fc00000`), the BaseIO monitor is the gzip ELF at image offset `0x8cbb0` (ELF sha256
 `f903b3ce33b86c286f168ba43395f36a0073c24b1d4e703adce240f683b8c2d7`, load address `0xc000000013000000`). Neither image has symbols, so
 routines are named by address and by the message strings they print. Register names are the public SGI names in the table in
-[README.md](README.md#register-names); "+n" means the byte offset from the head's window base. Disassembly is objdump's (Ghidra loaded the images but exported no functions, so there is no second tool); the control flow of the routines listed in the table was read in full unless
+[README.md](README.md#register-inventory); "+n" means the byte offset from the head's window base. Disassembly is objdump's (Ghidra loaded the images but exported no functions, so there is no second tool); the control flow of the routines listed in the table was read in full unless
 marked "scanned".
 
 Grades follow the page: **established** is what an instruction does, **inferred** is a reading of purpose or of the chip, **unknown** has its test.
