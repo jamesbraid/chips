@@ -21,6 +21,8 @@ Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, 
 
 ## Addresses and widths (established)
 
+Rating: software expectation. What the shipped IRIX 6.5.30 code does is read from binaries, which shows what software expects of the chip; a hardware fact is established only where a specification page or the public IRIX header is cited.
+
 - The register block is at physical `0x14000000`. Every image builds it as `lui 0xb400` (the uncached 32-bit window);
   the kernel's exception and interrupt paths use that constant directly, with no pointer in memory.
 - Every kernel, monitor and PROM access in the census is a doubleword `ld` or `sd` (census width 8). The exceptions are
@@ -33,10 +35,12 @@ Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, 
 - No scanned image touches `0x248` (refresh counter) or `0x4048` (the 1.5 location of the CPU error status). The
   census window covers `0x0` to `0x40ff`.
   The IP32 PROM firmware segment (offset `0x9348`, loaded at `0x81000000`) is in the census as `ip32-prom-segment`
-  (15 sites, established): it reaches `0x0`, `0x4`, `0x8`, `0x38`, `0x200` and `0x208`. The bank loads at `0x210` to
+  (15 sites, software expectation): it reaches `0x0`, `0x4`, `0x8`, `0x38`, `0x200` and `0x208`. The bank loads at `0x210` to
   `0x240` are found by hand, not by the scan (inferred).
 
 ## What identifies the chip (established)
+
+Rating: software expectation. What the shipped IRIX 6.5.30 code does is read from binaries, which shows what software expects of the chip; a hardware fact is established only where a specification page or the public IRIX header is cited.
 
 - `get_crimerev` (`kernel.o` `0x11838`, read in full) loads the identification doubleword at `0x0`. It takes the low
   nibble as `rev` and the upper 32 bits (bits 63:32) as `hi`. If `hi` is 0 it returns 0 when `rev` is 0 and 0x11 for any
@@ -102,7 +106,7 @@ specification's, with the table in brackets, except `0x50` and `0x58`.
   `get_crimerev` picks the layout: a non-zero result selects the three-bit layout, zero the ten-bit one.
 - `0x14000050` (`0x50`): CPU error enable, the name the public NetBSD driver gives it (not in the CRIME 1.5 map). Inferred.
   Written only, at eight bytes. `mlreset` stores 0x3ff at 0x89a0 when `get_crimerev` returned 0. The PROM stores 0 at 0xbfc083bc during cold start.
-- `0x14000058` (`0x58`): VICE error address (not in the CRIME 1.5 map). Established.
+- `0x14000058` (`0x58`): VICE error address (not in the CRIME 1.5 map). Established from the public IRIX header, which names it the VICE error address; the kernel reads it as that.
   Read only. Touched by `VEC_dbe`, `VEC_ibe`, the save routine at 0xff08 and the monitor.
   `VEC_dbe` reads it at 0x1c318 and `VEC_ibe` at 0x20e1c. The save routine reads it at 0xff2c and saves it to `crm_vice_error_addr`, which is passed to `vice_err`. No routine read tests its bits.
 - `0x14000200` (`0x200`): MC Status/Control (spec Table 6-13, p. 6-30). Established.
@@ -157,23 +161,23 @@ pairing, `0x270` with "Repl", rests on that order alone, hence inferred.
 
 ### CPU interface control (`0x8`)
 
-- Written bits (established): `mlreset` reads the register, then writes it. For a processor whose implementation field
+- Written bits (software expectation): `mlreset` reads the register, then writes it. For a processor whose implementation field
   (`PRId` bits 15:8) is below 0x23 it clears bits 13, 12 and 9 (mask `0x3200`); otherwise it clears bit 9 and sets bits
   13:12 (`0x3000`). The PROM's reset code reads bits 13:12 and compares them with `0x3000`. The specification lists bit
   13 as the "R5000 SysADC check control" and bit 12 as the "CRIME SysADC check control", both marked not used in
   CRIME 1.5, and bit 9 as the watchdog enable. No census site sets bit 9, so these images never enable the watchdog.
-- Reset (established): `crm_softreset` stores `0x400` and `crm_hardreset` stores `0x800`, each followed by a loop that
+- Reset (software expectation): `crm_softreset` stores `0x400` and `crm_hardreset` stores `0x800`, each followed by a loop that
   never returns; the PROM, the monitor and the diagnostic carry the same pair. The specification names bit 10 "soft
   reset" (not used in 1.5) and bit 11 "cold reset".
 - The PROM clears bit 0 (read, AND with -2, write) in two routines (`0xbfc05c34`, `0xbfc06214`). The specification marks
   bits 4:0 reserved. Why is **unknown**.
 - Reads of `0x8` and `0x200` serve as write-buffer drains (`flushbus`, the probes, the monitor's `wbflush`, the
-  diagnostic's drain routine). The code is established; that a read from CRIME waits for the stores ahead of it is
+  diagnostic's drain routine). The code is a software expectation; that a read from CRIME waits for the stores ahead of it is
   inferred.
 
 ### Timer (`0x38`)
 
-Established: the PROM's microsecond delay stores 0 then polls the low 32 bits (sign-extended) until they exceed `66 * n`;
+Software expectation: the PROM's microsecond delay stores 0 then polls the low 32 bits (sign-extended) until they exceed `66 * n`;
 `_cpuclkper100ticks` stores 0 and waits for 23496 ticks while counting the processor's own cycle counter;
 `delay_calibrate` multiplies a tick difference by 15 and divides by 100000; `absolute_rtc_current_time` returns the low 32
 bits. So the counter is writable and 32 bits of it are used; the PROM's 66 ticks per microsecond puts it near 66.7 MHz
@@ -189,7 +193,7 @@ bits. So the counter is writable and 32 bits of it are used; the PROM's 66 ticks
   Inferred: the level argument is the R10000 interrupt number minus 3. All four registrations agree with the
   specification's Table 5-5 under that rule (bit 28 to IP4, 29 to IP5, 20 and 21 to IP6); `setcrimevector` accepts 0 to 5.
 - Software interrupt (`0x20`): `synthclock` clears bit 28 (AND `0xefffffff`). `synthackkgclock` clears bit 29 (AND `0xdfffffff`); `intr` reads the register and stores it back with bit 28 or 29 set
-  from the pending-clock counters `cause_ip5_count` and `cause_ip6_count`. Established. `intr` returns 0 or 1.
+  from the pending-clock counters `cause_ip5_count` and `cause_ip6_count`. Software expectation. `intr` returns 0 or 1.
 - Hardware interrupt (`0x28`): the graphics object's `crime_init` reads it, ANDs `0xfff0ffff` and stores it back,
   clearing the four GBE interrupt bits 19:16 (the specification says a GBE interrupt is cleared by writing 0 to its bit).
   The probes test bits 21, 20 and 7 (below).
@@ -200,20 +204,22 @@ bits. So the counter is writable and 32 bits of it are used; the PROM's 66 ticks
 
 ## Error registers (established decode)
 
+Rating: software expectation. What the shipped IRIX 6.5.30 code does is read from binaries, which shows what software expects of the chip; a hardware fact is established only where a specification page or the public IRIX header is cited.
+
 ### CPU error status (`0x48`) and address (`0x40`)
 
 The kernel handles two layouts, chosen by `get_crimerev` (zero or not). Its symbol names for the two printing routines are
 the reverse of the obvious reading: `print_buserr_rev1` (`0x102ec`) prints the three-bit layout, used when `get_crimerev`
-is non-zero; `print_buserr_rev0` (`0x103fc`) prints the ten-bit layout, used when it is 0. Established from both routines
+is non-zero; `print_buserr_rev0` (`0x103fc`) prints the ten-bit layout, used when it is 0. Software expectation, from both routines
 read in full and their message strings.
 
 **Three-bit layout** (revision non-zero), printed as `CPU Error/Addr 0x<stat & 5><...>: 0x<addr>` and `VICE Error/Addr`:
 
 | bit | meaning in the kernel's strings | Grade |
 |---:|---|---|
-| 2 | CPU "Invalid address" | established |
-| 1 | VICE "Write parity error" | established |
-| 0 | CPU "Write parity error" | established |
+| 2 | CPU "Invalid address" | software expectation |
+| 1 | VICE "Write parity error" | software expectation |
+| 0 | CPU "Write parity error" | software expectation |
 
 The routine tests `stat & 5` for the CPU line and `stat & 2` for the VICE line; bits 8:3 are never tested (the
 specification adds address bits 39:34 there, "if it can be implemented"). The address is printed as read, not shifted left
@@ -235,16 +241,16 @@ to `0x48` and `0x250` in `VEC_dbe`, `VEC_ibe`, the save routine at `0xff08` and 
 
 Decode routine at `kernel.o` `0x105c4` (read in full), printed as `MEMORY Error/Addr 0x<stat><<kind> during <access>>`:
 
-**Grade of the table.** Established: which status bit selects which printed string, and the mask arithmetic (the decode routine read in full). Inferred: that each string names the hardware condition that sets its bit, as for every kernel-string table here. The specification text quoted in the rows is a published source.
+**Grade of the table.** Software expectation: which status bit selects which printed string, and the mask arithmetic (the decode routine read in full). Inferred: that each string names the hardware condition that sets its bit, as for every kernel-string table here. The specification text quoted in the rows is a published source.
 
 | bits | meaning in the kernel's strings | Grade |
 |---|---|---|
-| 27, 26, 25 | invalid memory address on R/M/W, on write, on read (mask `0x0e000000`; exactly one tested at a time) | established |
-| 22 | multiple ECC errors, "on R/M/W" if bit 24 is set, otherwise "on read" | established |
-| 21 | hard ECC error, same bit-24 rule | established |
-| 20 | soft ECC error, same bit-24 rule | established |
-| 24 | R/M/W flag for 22, 21 and 20 (specification: "ECC read error during a read-modify-write") | established |
-| 18, 17, 16, 15, 7 | access source: CPU, VICE, GBE, RE, MACE (the single bit under mask `0x78080`; none or several prints "UNKNOWN ACCESS TYPE") | established |
+| 27, 26, 25 | invalid memory address on R/M/W, on write, on read (mask `0x0e000000`; exactly one tested at a time) | software expectation |
+| 22 | multiple ECC errors, "on R/M/W" if bit 24 is set, otherwise "on read" | software expectation |
+| 21 | hard ECC error, same bit-24 rule | software expectation |
+| 20 | soft ECC error, same bit-24 rule | software expectation |
+| 24 | R/M/W flag for 22, 21 and 20 (specification: "ECC read error during a read-modify-write") | software expectation (the specification gives the same bit meaning) |
+| 18, 17, 16, 15, 7 | access source: CPU, VICE, GBE, RE, MACE (the single bit under mask `0x78080`; none or several prints "UNKNOWN ACCESS TYPE") | software expectation |
 
 `ecc_handler` (`0xd894`, the R10000 cache-error exception path) reads `0x48`, `0x250`, `0x40` and `0x258`, tests
 `0x250 & 0x240000` (hard error with CPU access), `0x48 & 5 == 5` and, for the ten-bit layout, `0x48 & 0x201 == 0x201`, and in
@@ -274,6 +280,8 @@ the `crm_*` globals; store 0 to `0x250` then `0x48`; read `0x48` and `0x250` bac
 `0x268` and `0x260`, then stores 0 to `0x48` and `0x250`.
 
 ## Access sequences (established)
+
+Rating: software expectation. What the shipped IRIX 6.5.30 code does is read from binaries, which shows what software expects of the chip; a hardware fact is established only where a specification page or the public IRIX header is cited.
 
 - Cold start (PROM): store 0 to `0x200`, `0x18`, `0x20`, `0x28` and `0x50` in turn (`0xbfc08390` to `0xbfc083bc`). The
   sloader's first routine stores an argument register to `0x270` and 0 to `0x200`.
@@ -384,7 +392,7 @@ What sets each error bit, what is latched on a failed or timed-out uncached acce
 entries: "established" lines are read from the files above or cited from a specification page; each ends with what is
 not known.
 
-1. **What sets CPU error status bit 2 and which addresses count?** Established: bit 2 is the "Invalid address" of the
+1. **What sets CPU error status bit 2 and which addresses count?** Software expectation: bit 2 is the "Invalid address" of the
    three-bit layout; the kernel prints it and, in user mode, raises SIGBUS, otherwise "IRIX Killed due to Bus Error".
    Established by the specification: the CPU error address "is recorded in the event of SysAD Parity Error, Invalid
    Address" (p. 5-32), bus errors are generated "for all cache reads not to memory address space" (p. 9-5), and uncached
@@ -392,16 +400,16 @@ not known.
    decodes (p. 3-4) sets it. Unknown: which reserved ranges count, whether read and write differ in the three-bit layout
    (the ten-bit layout has separate bits 9 and 1), and whether a wrong-width access is an illegal address. The kernel
    never causes the error on purpose; its probes accept any of bits 21, 20 and 7.
-2. **What is latched on a failed uncached write or read?** Established: the exception paths and the save routine read the
+2. **What is latched on a failed uncached write or read?** Software expectation: the exception paths and the save routine read the
    CPU error address (`0x40`), status (`0x48`), VICE address (`0x58`) and the memory error pair, and print the address
    raw. Established by the specification: the address register holds address bits 33:2 and the address of the error
-   (p. 5-32); the memory error address holds a 30-bit address (p. 6-34). Unknown: whether a second error overwrites the
-   first (no code reads that case), whether status bits 8:3 are implemented, and what `0x58` holds after a CPU error.
-3. **How does the kernel learn that an uncached store failed?** Established: the five-step probe above (drain, read the
+   (p. 5-32); the memory error address holds a 30-bit address (p. 6-34). Established by the specification for memory errors (section 6.2.5, printed pages 6-25 and 6-26): the first hard error latches the status and address and a second only sets the multiple-error bit. Unknown: the same for CPU errors (no
+   code reads that case and the CPU error text is silent), whether status bits 8:3 are implemented, and what `0x58` holds after a CPU error.
+3. **How does the kernel learn that an uncached store failed?** Software expectation: the five-step probe above (drain, read the
    hardware interrupt register, test bits 21, 20 and 7); it never reads the status register to tell a write from a read.
    Unknown: whether the same failed store also takes a bus error exception on an R10000, and whether an uncached read of
    an undecoded address returns data or only sets the bits (the probe does not look at the value).
-4. **Which interrupts fire?** Established: the kernel registers `buserror_intr` for CRIME interrupt bits 21 and 20. A
+4. **Which interrupts fire?** Software expectation: the kernel registers `buserror_intr` for CRIME interrupt bits 21 and 20. A
    handler for the MACE PCI error exists (`pci_error_intr`, `0x10b48`): it reads the MACE flags at `0xbf080004`, panics
    ("catastrophic error on PCI bus") for any of flag bits `0x3d000000` and otherwise clears them. No object read registers
    it, so which CRIME bit it is attached to is not read (the specification's Table 5-5 gives bit 7, "MACE PCI Error
@@ -409,17 +417,16 @@ not known.
    read. Inferred: bits 20 and 21 reach processor interrupt 6 (level argument 3 plus the specification's table). Unknown:
    the order between the exception and the interrupt for one failure, and whether the interrupt asserts with its enable
    bit clear (the probes read the unmasked hardware register; the enable register at `0x18` gates delivery per Table 5-11).
-5. **Timed-out accesses.** Established: nothing in the scanned code or the specification gives CRIME a bus time-out other
+5. **Timed-out accesses.** Software expectation (absence in the scanned code) and the specification: nothing in the scanned code or the specification gives CRIME a bus time-out other
    than the watchdog (`0x30`, pp. 5-30 to 5-31). A MACE-side failure appears as bit 7 and the MACE flags. Unknown: whether
    any CPU access to MACE space can time out inside CRIME. Route: the MACE chip page (not read here).
-6. **Memory addresses.** Established: an invalid memory address on read, write and R/M/W sets status bits 25, 26 and 27
-   with the source bit and the address (kernel decode above; the specification lists the same bits). Unknown: the range
-   that is invalid (a bank hole, an address above the populated total, or an address no bank control register matches),
-   and whether a CPU uncached store to such an address is posted and reported only through these bits. The PROM's sizing
+6. **Memory addresses.** Established by the specification (section 6.2.5, printed page 6-25, Table 6-16): a memory address error is a request address that matches no bank control register, and it sets status bits 25, 26 or 27 (read, write, R/M/W) with the source bit and the address; the kernel decode above reads the same bits. The invalid range is therefore the addresses outside every bank's compare window (Table 6-14), holes and the area above the populated total included. Unknown: whether a CPU uncached store to such an address is posted and reported only through these bits. The PROM's sizing
    probes unpopulated ranges without reading `0x250` in the routines read, so it does not show it.
-7. **Second errors and clears.** Inferred: status bits are sticky until software stores 0 (the kernel and both public
-   drivers rely on it; none checks the result). Unknown: whether a store of 1 does anything, and what a new error between
+7. **Second errors and clears.** Established by the specification (Tables 5-17 and 6-16, printed pages 5-32 and 6-32): the status bits are set by hardware and cleared by software; the kernel and both public
+   drivers store 0 to clear. Unknown: whether a store of 1 does anything, and what a new error between
    the read and the clear does.
+
+Every Unknown in the questions above would be settled by a read or store test on a CRIME 1.5 part (the owner's approval is required), by a later revision of the specification, or by the CRIME 1.1 specification for the 1.1 cases; no shipped software depends on them.
 
 ## Byte order
 
@@ -430,7 +437,7 @@ not known.
 - Software expectation: every IRIX access to the block is a doubleword, and the 32-bit reads of the identification
   word and bank controls take the low word at `+4`, which is the big-endian low half ([Addresses and widths](#addresses-and-widths-established)).
   The shipped O2 kernels run big-endian only.
-- Unknown: whether a CRIME 1.5 honours a 32-bit access to a register (the specification says doubleword only); see
+- Unknown: whether a CRIME 1.5 honours a 32-bit access to a register (the specification says doubleword only); would be settled by a word-width read of a register on a CRIME 1.5 part, which needs the owner's approval; see
   [Against the published specification](#against-the-published-specification). Little-endian processor operation is
   covered in the crime repository's memory page, section "CPU access widths and a little-endian processor".
 
@@ -448,8 +455,14 @@ not known.
   with the layout of a table entry in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#cpu-address-windows-and-aliases-pass-6);
   MACE's per-channel descriptor blocks are on [the MACE video page](../mace_video_out/mace-video.md#dma-and-descriptor-formats)
   and the MACE audio and Ethernet pages; the VICE descriptors are on [the VICE page](../vice/README.md).
-- Unknown: the arbitration order among the masters and the burst size each gets. The specification chapters read do not
-  give them, and no shipped code configures them. Would be settled by the specification's arbiter chapter if a later revision prints one.
+- Established (Specification section 6.2.3.2 and Tables 6-3 to 6-5, printed pages 6-13 and 6-14): the memory controller has five
+  client queues (GBE, VICE, RE, CPU, MACE) and refresh, and an arbiter grants slots, each a run of requests from one client:
+  GBE up to 16 memory words with no page crossing, VICE up to 8 words with one page crossing or one read-modify-write,
+  RE, CPU and MACE up to 8 words or one read-modify-write, refresh 2 rows. The algorithm gives GBE 1/2 of the slots, MACE 1/4,
+  VICE 1/8, RE 1/16, CPU 1/32 and refresh 1/64; a client whose queue grant came first can retire after a higher-priority
+  client's. The longest slot is 12 cycles for 8 words, 18 for VICE with a crossing, 20 for GBE and 14 for refresh.
+- Unknown: the arbiter's choice of next client inside a round, which the text calls "an arbitration algorithm" and does not print;
+  only the slot shares are published. Would be settled by the specification's RTL or a later revision.
 
 ## Timing and ordering
 
@@ -459,8 +472,13 @@ not known.
 - Software expectation (IRIX `flushbus`, the probes and the monitor's write-buffer drain): a read of `0x8` or `0x200` after
   stores is used as a barrier, so IRIX assumes a read from CRIME completes after the stores ahead of it. The probe order is in
   [Probe sequence](#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed).
-- Unknown: how many cycles a store takes to reach a register, and whether the interrupt registers update in the same cycle as
-  the event. Would be settled by a hardware measurement, which needs the owner's approval; no shipped software depends on it.
+- Established (Specification section 6.2.5, printed pages 6-25 and 6-26): for memory errors, the first hard error updates both the memory error
+  status and address; a second hard error only sets the multiple-error bit (22); the first soft error with no hard error updates both; a
+  memory address error with no ECC error updates both. The ECC syndrome is captured with an ECC error. An address error is a request
+  address that matches no bank control register.
+- Unknown: the cycle count of a processor store to a CRIME register and whether the interrupt registers update in the cycle of the event;
+  the specification gives memory-read latency (printed pages 5-11 to 5-13) but not register-write latency. Would be settled by a hardware
+  measurement, which needs the owner's approval; no shipped software depends on it.
 
 ## Revision differences
 
