@@ -374,6 +374,19 @@ IP30 driver source serves the Octane2, so the Octane2's internal controller 0 fo
 only IRIX 6.5.13f on an Octane was traced). A disk placed at an ID of 4 or higher on controller 0 appears only after a
 manual rescan of that controller, which is what an administrator sees.
 
+## Which request format Linux uses on IP27, and where the driver sources come from
+
+- Linux/IP27 uses the 64-bit request format (command types `0x09` and `0x0a`) unconditionally, never the type-0 pair
+  (software expectation). `qla1280.c` chooses `qla1280_64bit_start_scsi()` or `qla1280_32bit_start_scsi()` at compile time on
+  `QLA_64BIT_PTR`, which follows `CONFIG_ARCH_DMA_ADDR_T_64BIT`; that option is true for every 64-bit kernel (it is
+  `def_bool 64BIT || PHYS_ADDR_T_64BIT` in the generic DMA Kconfig), mips64 included, with no runtime fallback. A project
+  boot of Linux on the IP27 model saw every command after chip diagnostics, firmware load and ring initialisation arrive as
+  a `0x09`/`0x0a` pair and none as type 0; that is this project's own observation, not something the driver source states.
+- The driver family is three lineages, not one. NetBSD's `isp` is the multiplatform driver that most ISP code descends from
+  (copyrights from 1997). Linux's `qla1280` is a separate line. OpenBSD's `qlw` was written separately between 2011 and 2014.
+  A source that inherits NetBSD's register definitions and agrees with it is inheritance, not corroboration; the
+  behaviour here is `qlw`-sourced and the register cross-check is Linux against NetBSD.
+
 ## Interrupts
 
 Software expectation, from Linux `qla1280` (the ISP1040 is device `0x1020` there) and the IRIX `ql` driver's interrupt path; no manual for the part states it.
