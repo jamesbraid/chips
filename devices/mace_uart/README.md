@@ -46,6 +46,7 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - MCR bit 3 (OUT2 on a standard 16550) enables the external serial interrupt output on the TI part ([ti] 30, registers
   page above). Whether the O2 gates the MACE input with it is unknown; IRIX never sets it and Linux's 8250 core does
   ([the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
+- Established ([ti] 28, Table 4): the part's four interrupt sources clear by software action: receiver line status by reading the line-status register, received data and character time-out by reading the receiver buffer, modem status by reading the modem-status register, and transmitter-holding-register empty by reading the interrupt-identification register (only when that interrupt is the one identified) or writing the transmitter holding register. A read of the identification register can therefore acknowledge a transmitter-empty interrupt. Whether the MACE-side status bit follows the part's output directly is as above.
 - With DMA enabled only the modem-status interrupt may be enabled ([mace] 129; see
   [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#uart-interaction)).
 
