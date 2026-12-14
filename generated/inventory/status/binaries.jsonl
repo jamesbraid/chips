@@ -825,7 +825,7 @@
 {"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3346,"section":"Sources","state":"To do"}
 {"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3347,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
 {"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3348,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
-{"doc":"platforms/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3349,"section":"Where the PROM writes Config","state":"Done"}
+{"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3349,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3350,"section":"The image and where code and strings sit","state":"Done"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3351,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3352,"section":"What the PROM adds to the census","state":"To do"}

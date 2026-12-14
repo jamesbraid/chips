@@ -67318,12 +67318,12 @@
   "schema": 1,
   "tables": [
     {
-      "done": 628,
+      "done": 627,
       "grades": {
         "located": 5,
-        "named-only": 205,
+        "named-only": 206,
         "no-software-dependency": 0,
-        "understood": 628,
+        "understood": 627,
         "undocumented": 2522
       },
       "out_of_scope": 0,
@@ -67335,8 +67335,8 @@
       "rows": 3360,
       "table": "binaries",
       "templated": 4,
-      "to_do": 2727,
-      "understood_distinct": 627,
+      "to_do": 2728,
+      "understood_distinct": 626,
       "understood_with_open": 0
     },
     {
