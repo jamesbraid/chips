@@ -5,11 +5,14 @@ holds no register contract of its own. It records the board's composition, PCI p
 panel connectors and the one-wire identity records that IRIX reads, and it says which of those facts the
 [IOC3 page](../ioc3/README.md) and the [Bridge page](../bridge/README.md) already hold.
 
+Names askers use: BaseIO, BASEIO (the `hinv` board name), BaseIO-G, IO6, IO6G (the IRIX and PROM board names), Origin 2000
+base I/O board, Onyx2 base I/O, MediaIO or MIO (the daughtercard), `baseio` (the IRIX hardware-graph node).
+
 A BaseIO connects to a Crossbow through a Bridge. A 32-bit PCI bus behind the Bridge carries one IOC3 and two
 SCSI controllers. The BaseIO-G, the Onyx2 variant, adds a MediaIO daughtercard (MIO) with a second IOC3 and a
 RAD1 audio ASIC. The Origin 200 has no BaseIO card: its System Board is integrated, and nothing here applies to it.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** (published manual page, public driver, or a hardware
+Labels follow [AGENTS.md](../../AGENTS.md): **established** (published manual page, a measurement, or a hardware
 listing printed by a real machine), **inferred** (a reading of a figure, a photograph, a name or a driver's
 expectations), **unknown** (what would settle it is named in the open questions). Facts that come from
 IRIX kernel disassembly are software expectations, so they are graded inferred unless a published source
@@ -181,7 +184,7 @@ A board whose slot name is not `baseio` would therefore skip NVRAM writes, but n
 
 ## The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)
 
-Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the IO6 PROM (`io6prom.img`, load `0x11c00000`, the same routine around `0x11c32a44`). **Established** for the sequence; the part behind family `0x91` is **unknown**.
+Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the IO6 PROM (`io6prom.img`, load `0x11c00000`, the same routine around `0x11c32a44`). **Software expectation** for the sequence (kernel and PROM disassembly); the part behind family `0x91` is **unknown**.
 
 - The routine enumerates the bus with Search ROM (`nic_next` `0xc000000000069128`) and takes the first part whose family byte is `0x04`, `0x06`, `0x08`, `0x09`, `0x0a`, `0x0c`, `0x89` or `0x91` (the compare chain at `0xc000000000069b4c` to `0xc000000000069b74`; PROM `0x11c32a44` to `0x11c32a70`).
   The IP30 PROM accepts the same set ([IP30 PROM environment](../../platforms/ip30/prom-environment.md)). For family `0x91` the path sets the serial pointer and goes to the common read.
@@ -281,3 +284,26 @@ Both SCSI controllers report single-ended, as noted above.
 
 [12] Public Usenet post on comp.sys.sgi.graphics, July 1998, message `<35AB0320.794B@kyb.tuebingen.mpg.de>`,
      an owner's report of keyboard and mouse pairs on two BaseIO assemblies.
+
+## Behaviour checklist
+
+The board has no register of its own; the chips on it carry the contract.
+
+| Section | Answer |
+|---|---|
+| register map | The board adds none. Its chips' maps: [IOC3 register inventory](../ioc3/README.md#register-inventory) and [the Bridge register inventory](../bridge/README.md#register-inventory); the chip list is [Chips on the board](#chips-on-the-board) |
+| reset values | [IOC3 reset expectations](../ioc3/README.md#reset-expectations) and [Bridge reset expectations](../bridge/README.md#reset-expectations); the board adds none |
+| bring-up sequence | [Subdevice enable word (IRIX)](#subdevice-enable-word-irix) and [Board identity on the Bridge one-wire bus](#board-identity-on-the-bridge-one-wire-bus) |
+| interrupts | [Interrupt paths](#interrupt-paths) |
+| DMA and descriptor formats | The board's IOC3 and SCSI controllers master the PCI bus behind the Bridge ([PCI placement on a BaseIO-G](#pci-placement-on-a-baseio-g)); the Bridge's translation is [on its page](../bridge/README.md#how-irix-6523-picks-a-dma-translation) and the IOC3's ring formats [on the IOC3 page](../ioc3/README.md#short-answers) |
+| byte order | [the Bridge byte-order page](../bridge/byte-order.md) and the IOC3's byte swap in [IOC3 short answers](../ioc3/README.md#short-answers); the board adds no swap |
+| error behaviour | Unknown: no board-level error path is documented beyond the chips' own; would be settled by the Theory of Operations error-reporting figures or an error injection on a real board, which needs the repository owner's approval |
+| timing and ordering | The real-time output pulse timing is the IOC3's ([IOC3 short answers](../ioc3/README.md#short-answers)); [Interrupt paths](#interrupt-paths) gives the board's side. No other board-level timing is documented |
+| revision differences | [Assemblies and part numbers](#assemblies-and-part-numbers) |
+| software expectations | [Subdevice enable word (IRIX)](#subdevice-enable-word-irix), [Board identity on the Bridge one-wire bus](#board-identity-on-the-bridge-one-wire-bus) and [Writes to the time-of-day part (IRIX)](#writes-to-the-time-of-day-part-irix) |
+| pixel formats and arithmetic | Not applicable: the board has no pixel path; its audio section is on [Chips on the board](#chips-on-the-board) |
+| algorithms | Not applicable: the board computes nothing beyond its chips |
+| errata and driver workarounds | Unknown: none documented for the board; would be settled by the IRIX board-hint code for the `030-1124` and `030-0734` parts and an owner's-guide errata search |
+| board wiring | [Interrupt paths](#interrupt-paths), [Panel connectors](#panel-connectors) and [Facts this page leaves open](#facts-this-page-leaves-open) |
+
+Checklist: complete
