@@ -5,6 +5,9 @@ The public IRIX hardware inventory of an Origin 300 IO-8 lists it at PCI device 
 Its register and identity constants are in [devices/lucent_ohci/registers.md](registers.md), generated from
 [devices/lucent_ohci/registers.toml](registers.toml). Each item there carries its grade and its source.
 
+Also searched as: Lucent USS-312, USS-302, AT&T/Lucent USB 2-port, `11c1:5802`, `11c1:5801`, OpenHCI, OHCI USB 1.1 host
+controller, Origin 300 USB, Fuel USB.
+
 ## What the contract rests on
 
 Three kinds of source are held. The OpenHCI 1.0a specification gives the driver-visible behaviour and the reset values the
@@ -17,10 +20,10 @@ The register offsets used here are confirmed by the USS-312 data sheet's registe
 
 ## Where it sits and what software does to it
 
-- **Placement** (established). Widget 15 (XBridge head F), bus 0, PCI device 5, function 0, on the Origin 300 and, in one Fuel inventory, on the Fuel. Two OpenBSD boots of an Origin 300 print `"AT&T/Lucent USB 2-port" rev 0x10: irq 5, version 1.0, legacy support`, so the PCI revision is `0x10` (revision C in the USS-312 data sheet's Revision ID table), the OHCI revision is 1.0 and the legacy-support bit is set. Interrupt input 5 follows the bridge's rule for INTA of device 5. Details, the connectors and the other machines: [platforms/ip35/usb-ohci.md](../../platforms/ip35/usb-ohci.md). The Fuel Hardware User's Guide (007-4480-001, appendix A) names the part a USS-312 behind a 32-bit, 33 MHz PCI interface.
-- **IRIX register set-up** (established, [the driver page](../../software/kernel/ip35/usb-ohci-driver.md)). `HcRhDescriptorA` is written `0x900` (per-port power switching, per-port over-current reporting, power-on-to-power-good time zero; the USS-312 reset word above is `0x10000902`, so the mode bits are written as they reset and the time is cleared) and `HcRhDescriptorB` `0xffff0000`. Every port's power is cleared, then set one port at a time. `FSLargestDataPacket` is set from the frame interval by the specification's formula, which this part's reset value of zero (Table 40) needs.
-- **Bridge workaround** (established for the code). IRIX raises the bridge's PCI retry hold field to 4 and a Hub timeout field to `0x4e20` when it finds `11c1:5801` or `11c1:5802` on a bus; OpenBSD does the retry hold part with the comment that the USS-302 and USS-312 need a larger retry hold. The cause is **unknown**.
-- **Byte order** (established flags, inferred effect). Registers are accessed as 32-bit words through base address register 0 with the bridge's word-values setting. The communication area, endpoint descriptors and transfer descriptors are mapped with no endian flag; control and interrupt packet data is byte-stream memory; no mapping call was found for bulk or isochronous buffers. If the bridge leaves its swap bits clear, a part driven this way sees a big-endian host's descriptor words as their numeric values (inferred).
+- **Placement** (observed). Widget 15 (XBridge head F), bus 0, PCI device 5, function 0, on the Origin 300 and, in one Fuel inventory, on the Fuel. Two OpenBSD boots of an Origin 300 print `"AT&T/Lucent USB 2-port" rev 0x10: irq 5, version 1.0, legacy support`, so the PCI revision is `0x10` (revision C in the USS-312 data sheet's Revision ID table), the OHCI revision is 1.0 and the legacy-support bit is set. Interrupt input 5 follows the bridge's rule for INTA of device 5. Details, the connectors and the other machines: [platforms/ip35/usb-ohci.md](../../platforms/ip35/usb-ohci.md). The Fuel Hardware User's Guide (007-4480-001, appendix A) names the part a USS-312 behind a 32-bit, 33 MHz PCI interface.
+- **IRIX register set-up** (software expectation, [the driver page](../../software/kernel/ip35/usb-ohci-driver.md)). `HcRhDescriptorA` is written `0x900` (per-port power switching, per-port over-current reporting, power-on-to-power-good time zero; the USS-312 reset word above is `0x10000902`, so the mode bits are written as they reset and the time is cleared) and `HcRhDescriptorB` `0xffff0000`. Every port's power is cleared, then set one port at a time. `FSLargestDataPacket` is set from the frame interval by the specification's formula, which this part's reset value of zero (Table 40) needs.
+- **Bridge workaround** (software expectation, from the code). IRIX raises the bridge's PCI retry hold field to 4 and a Hub timeout field to `0x4e20` when it finds `11c1:5801` or `11c1:5802` on a bus; OpenBSD does the retry hold part with the comment that the USS-302 and USS-312 need a larger retry hold. The cause is **unknown**.
+- **Byte order** (software expectation for the flags, inferred effect). Registers are accessed as 32-bit words through base address register 0 with the bridge's word-values setting. The communication area, endpoint descriptors and transfer descriptors are mapped with no endian flag; control and interrupt packet data is byte-stream memory; no mapping call was found for bulk or isochronous buffers. If the bridge leaves its swap bits clear, a part driven this way sees a big-endian host's descriptor words as their numeric values (inferred).
 
 ## Identity and PCI configuration
 
@@ -75,6 +78,109 @@ The IO-8 board test manual, which the source material refers to without a docume
 configuration and reset checks, the USB section and a concurrent run of all IO-8 activity. Its device mask selects USB as
 device 5. A skipped section, a timeout or a missing attachment is not a pass. The USB section's expected values are not in
 any published document, so they are held here only as the inferred expectations above.
+
+## Register map
+
+The operational registers follow the OpenHCI 1.0a layout (Table 7-1, printed p. 108; established): `00h` HcRevision,
+`04h` HcControl, `08h` HcCommandStatus, `0Ch` HcInterruptStatus, `10h` HcInterruptEnable, `14h` HcInterruptDisable,
+`18h` HcHCCA, `1Ch` HcPeriodCurrentED, `20h` HcControlHeadED, `24h` HcControlCurrentED, `28h` HcBulkHeadED, `2Ch`
+HcBulkCurrentED, `30h` HcDoneHead, `34h` HcFmInterval, `38h` HcFmRemaining, `3Ch` HcFmNumber, `40h` HcPeriodicStart,
+`44h` HcLSThreshold, `48h` HcRhDescriptorA, `4Ch` HcRhDescriptorB, `50h` HcRhStatus and `54h` onward one HcRhPortStatus per
+port (two here). The USS-312 data sheet's tables confirm the offsets named above (see What the contract rests on). The
+machine-readable file holds only the registers this repository has evidence for; see [registers.md](registers.md).
+
+## Interrupts
+
+The controller raises one PCI interrupt. HcInterruptStatus has the scheduling-overrun, writeback-done-head,
+start-of-frame, resume-detected, unrecoverable-error, frame-number-overflow and root-hub-status-change events in bits
+0 to 6, an ownership-change event in bit 30 and a master enable in HcInterruptEnable bit 31; writing one to a status
+bit clears it, and HcInterruptEnable and HcInterruptDisable set and clear enables (established, OpenHCI 1.0a
+sections 6.5 and 7.1.4 to 7.1.6). On the Origin 300 the function is at PCI device 5 of the head F XBridge and the
+interrupt pin it reaches is not in a held source (see Board wiring).
+
+## Host memory structures
+
+All of these are in host memory and shared with the controller (established, OpenHCI 1.0a):
+
+- The HCCA is 256 bytes on a 256-byte boundary: 32 interrupt-endpoint list pointers at offset 0, the 16-bit frame
+  number at `0x80`, a pad, and the done-queue head at `0x84` (section 4.4, printed pp. 34 to 35).
+- An endpoint descriptor is four doublewords: function address, endpoint number, direction, speed, skip, format and
+  maximum packet size; the TD queue tail pointer; the head pointer with halt and toggle-carry bits; and the next
+  endpoint descriptor (section 4.2.1, printed p. 16).
+- A general transfer descriptor is a 16-byte structure on a 16-byte boundary: buffer rounding, direction, delay
+  interrupt, data toggle, error count and condition code in doubleword 0, then the current buffer pointer, the next TD
+  and the buffer end (section 4.3.1, printed p. 19).
+- The condition codes run from no error through CRC, bit stuffing, data toggle mismatch, stall, device not
+  responding, PID check failure, unexpected PID, data overrun and underrun, to buffer overrun and underrun (section 4.3.3,
+  printed p. 32). Isochronous descriptors carry up to eight packet offsets and status words (section 4.3.2).
+
+## Reset and bring-up
+
+The specification's initialisation order is: locate the controller, check the revision field of HcRevision, take
+control of it from any firmware driver, set up the registers and the HCCA, then start sending start-of-frame tokens
+(OpenHCI 1.0a section 5.1.1, printed pp. 38 to 40; established). The reset values this repository holds are on the
+[register page](registers.md), and the IRIX driver's register set-up for this part is under "Where it sits and what
+software does to it" and on [the driver page](../../software/kernel/ip35/usb-ohci-driver.md).
+
+## Byte order
+
+Registers and every descriptor field are 32-bit words. Neither the OpenHCI 1.0a specification nor the USS-312 data
+sheet states a byte order, so none is established here. The Origin 300 handling (word-value register access and
+unswapped descriptors) is the "Byte order" bullet under "Where it sits and what software does to it" and is graded
+there.
+
+## Error behaviour
+
+A transfer's result is its condition code (see Host memory structures); an unrecoverable error stops the list and
+raises the unrecoverable-error event; an over-current or no-device-responding port shows in the port status
+registers (established, OpenHCI 1.0a sections 6.5.5 and 7.4.4). The Origin 300 board test's own checks are under
+Operational registers and Root-hub port power.
+
+## Timing and ordering
+
+Frame timing is a 1 ms frame whose interval comes from HcFmInterval (reset `0x2edf` in the interval field, see
+Operational registers), and the done-queue head is written back at the end of a frame when the writeback event is
+enabled (OpenHCI 1.0a sections 6.3 and 6.5.2; established). The board test waits 20 ms after a move to USBOPERATIONAL
+before reading the port status registers, and 400 ms between the port power commands (software expectation).
+
+## Revision differences
+
+The PCI revision reads `0x10` in two OpenBSD boots of an Origin 300 (observed); `11c1:5801` is the one-port sibling that
+IRIX and OpenBSD treat the same way for the retry hold (software expectation). No other revision of the two-port part is
+documented in a held source; unknown, would be settled by an inventory of another board that carries it.
+
+## Errata and driver workarounds
+
+The one workaround is the bridge retry-hold and Hub-timeout setting both operating systems apply for this part (see
+"Where it sits and what software does to it"). The USS-312 data sheet in the Library carries no errata list.
+
+## Board wiring
+
+The part is at widget 15 (XBridge head F), bus 0, PCI device 5, on the Origin 300 IO-8 and in one Fuel inventory;
+the board-level slot map is on [the Origin 300 head E and IO-8 option slots page](../../platforms/ip35/origin300-head-e-option-slots.md).
+Its interrupt pin and the two ports' connector wiring are not in a held source; unknown, would be settled by the IO-8
+board schematic or a read of the Bridge interrupt-pin routing for device 5.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) and [registers.md](registers.md) |
+| reset values | [Operational registers](#operational-registers) and [registers.md](registers.md) |
+| bring-up sequence | [Reset and bring-up](#reset-and-bring-up) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [Host memory structures](#host-memory-structures) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Where it sits and what software does to it](#where-it-sits-and-what-software-does-to-it) |
+| pixel formats and arithmetic | Not applicable: a USB host controller carries no pixel data |
+| algorithms | Not applicable: the list-walk is fixed by the specification's service order and the part adds no computation |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Not known
 
