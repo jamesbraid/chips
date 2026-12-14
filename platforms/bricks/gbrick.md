@@ -32,6 +32,13 @@ The graphics guide, IR4 addendum and architecture manual page cites were recheck
 corrections noted in the texture memory entries). The Onyx 300 guide cites and the forum captures were not
 reopened.
 
+Printed-to-PDF offsets: `007-4264-002` PDF page = printed page + 18; `108-0240-002` chapter 2 PDF page = printed page + 14; `007-4509-002` PDF
+page = printed page + 22. The cited cabling figures (Figure 1-5, p. 16; Figure 2-3, p. 40) are drawings and were read as rendered pages, as was
+Table 2-2 of `108-0240-002` (p. 2-42). The Onyx 3000 capture (an Onyx 3000 posted 2008-12-05, 12 processors, two InfiniteReality3 pipes, one behind an
+I-brick and one behind an X-brick; `hinv -vm` and `gfxinfo -v`) shows no G-brick enclosure record, no widget identity of the pipe beyond the
+board list and nothing behind an N-brick. A Library lookup of 2026-10-26 failed (service stopped), so no Library-wide negative is claimed for the
+manuals above.
+
 ## Enclosure
 
 - **Established** (graphics guide pp. 10, 35): the G-brick is an 18U brick. A system has G-bricks or
@@ -48,6 +55,27 @@ reopened.
   power switch brings up the L1 first. The on/off button then powers the boards.
 - **Established** (p. 42, Figure 2-5): the midplane carries the boards, the L1, a USB connection to the
   L1, fan power and a power busbar.
+
+- **Established** (graphics guide pp. 10, 35; architecture manual p. 2-39): the G-brick has no processors and no memory; compute and I/O come from
+  C-bricks and an I-, X- or N-brick. The host reaches each pipe over a Crosstown2 cable. The guest sees the pipe as an InfiniteReality graphics
+  device, not a PCI function.
+- **Established as printed** (graphics guide p. 8): the I-brick has two ports that connect to a C-brick, G-brick or V-brick. Which port serves which
+  peer is **unknown**.
+- **Inferred** (Onyx 300 guide p. 3, architecture manual p. 2-38): a pipe needs a C-brick of its own. The Onyx 300 guide says one compute module per
+  pipe; the architecture manual says each pipe needs connection to two processors, which does not say whether they share a C-brick. The V-brick's
+  dedicated C-brick per pipe (graphics guide p. 62) is a different brick.
+- **Inferred** (graphics guide Figures 1-4 and 1-5, pp. 15 to 16): an I- or X-brick has one Crosstown2 port facing the Ktown2 and the other facing a
+  C-brick. The figures do not label the ports A and B. The architecture manual draws both XBridge Crosstown2 ports as C-brick links (Figures 2-22,
+  2-23 and 2-25, pp. 2-27, 2-29, 2-33), so the two manuals draw the same ports differently.
+- **Inferred**: through an I- or X-brick the XBridge crossbar forwards packets between its two Crosstown2 ports, so the pipe appears as a widget on one
+  of them. The evidence is the cabling in Figures 1-4 and 1-5 (one XIO port of the brick faces the Ktown2, the other a C-brick) and the Onyx 3000
+  capture (the pipe listed at widget 11 of both bricks, which is port B by the inferred numbering). The architecture manual does not show it: its
+  p. 2-26 describes packets passing to XIO devices on ports 8, 9, C and D, not from port A to port B. The Onyx 350 capture puts the Ktown2 and GE16-4 at
+  `xtalk/10`, widget `0xa`, which agrees with port A as a pipe position on a direct attachment (another topology). No source shows a pipe behind an
+  N-brick. **Unknown**: whether the XBridge forwards between its two Crosstown2 ports; a G-brick system hardware graph would settle it.
+- **Inferred** (Onyx2 identity, same basis as the Onyx2 Xtown and Ktown): the pipe's host-visible XG widget is part `0xc102`, manufacturer `0x2aa`, as on
+  the Onyx2 pipe; no source shows the Onyx 3000 pipe's identity. The Ktown2 and the Crosstown2 cable present no widget of their own; a host-readable
+  register would show otherwise.
 
 ## Cabling to the C-brick
 
@@ -68,6 +96,25 @@ Three points here are not:
   (p. 58), or one pipe in each of three G-bricks behind one N-brick (Figure 3-5, p. 68). Whether C-brick
   *n* serves pipe *n* inside the N-brick is **unknown**.
 
+- **Established** (graphics guide pp. 8, 10, 62; architecture manual p. 2-10, Figure 2-7): the Ktown2 connector is cabled to an I-, X- or N-brick, and
+  that brick is cabled to a C-brick's I/O interface over Crosstown2.
+- **Conflict, unknown** (I-brick port speed): the graphics guide prints 800 MB/s each way for the I-brick (p. 8) and for the N-brick connectors (pp. 9,
+  58) but 1200 MB/s for the P-brick ports (p. 9); the architecture manual prints 1200 MB/s for the I-, P- and X-brick Crosstown2 ports (pp. 2-27, 2-29,
+  2-31, 2-33). A reconciled revision would settle it; neither I-brick number should be relied on.
+- **Established as printed** (host ports of the intermediaries, `108-0240-002`): the I-brick's XBridge has host ports A (10) and B (11) as Crosstown2 and
+  E and F serving the two PCI buses (pp. 2-27, 2-29); the X-brick's XBridge has A (10) and B (11) as Crosstown2 and ports 8, 9, C and D carrying four
+  legacy XIO slots (p. 2-33). The slots serve XIO cards, not pipes. Which of A or B faces the C-brick and which the Ktown2 is **unknown**.
+- **Established, N-brick internals** (N-brick Overview, revision 10/24/01, pp. 1, 3 to 4; read under the owner's ruling of 2026-10-26): the N-brick
+  holds four XBridge ASICs on four boards. Each chip uses only its two Crosstown2 ports A and B; ports 8, 9, C, D, E and F are "logically
+  disconnected"; the brick has no other I/O. This supersedes an earlier passive-enclosure reading. **Inferred**: each C-brick connector reaches one
+  pipe connector through one chip, the C-brick on one Crosstown2 port and the pipe on the other; the overview does not print which of A or B faces
+  the C-brick or which board serves which connector pair, and there is no switch between pairs. The N-brick text repeats the G-brick rule: as one faces
+  the G-brick, the top Ktown2 connector is the rightmost pipe and the bottom one the leftmost.
+- **Established as printed** (graphics guide p. 64, Figure 3-5 p. 68): an N-brick serves pipes in up to four G-bricks; Figure 3-5 shows one N-brick
+  serving three G-bricks with one pipe each.
+- **Unknown**: which intermediary an Onyx 3000 PROM prefers when more than one is cabled (a PROM trace would settle it); the XBridge port a Ktown2
+  occupies behind an N-brick and the resulting widget number (widget 11 is observed for an I- or X-brick, and that it is port B is inferred).
+
 ## Pipe board sets
 
 ### InfiniteReality3, the default set
@@ -84,6 +131,20 @@ Three points here are not:
   DG5-2 with DPLEX. The output count does not decide the board's host-visible identity.
 - **Established** (architecture manual p. 2-38): the G-brick also accepts the older InfiniteReality and
   InfiniteReality2 board sets. No source says how they pair with Ktown2, so that is **unknown**.
+
+- **Established** (roles of the IR3 boards: architecture manual p. 2-38; graphics guide p. 45; Onyx 300 guide pp. 12, 14): the GE16-4 has four
+  processors that take OpenGL commands and vertices from the host, transform and subdivide polygons and send triangles over the triangle bus, one per
+  pipe (lighting is described for the Onyx 300 GE board). The RM10 holds main graphics memory and 256 MB of texture memory and does scan conversion,
+  texture mapping and the frame buffer, one to four per pipe. The DG5 reads pixels from the RMs and drives analog RGB and composite outputs. The Ktown2
+  has two Crosstown2 connections, one per pipe, one board per G-brick. The IR2 set uses an RM9 (Onyx 300 guide p. 12).
+- **Established for the Onyx 3000 capture** (posted 2008-12-05, two IR3 pipes): Ktown2 `030-1593-001` rev H, barcode `MHZ137`, at the I-brick pipe's
+  `xtalk/11` (the X-brick pipe lists none; its `gfxinfo` prints `KT: No NIC serial number available`); GE16-4 `030-1398-002` rev B at both pipes (serials
+  `KJD735` and `KJD716`); RM `030-1402-002` and texture `030-1588-002` on both pipes, two of each per pipe; `gfxinfo -v` names each pipe KONAD with four
+  GEs, two RM10 boards, 256 MB texture per board and medium pixel depth, and reads DG `030-1242-001` with DGOPT `030-1511-004` on pipe 0 and DG
+  `030-1055-001` on pipe 1. The Onyx2 rack capture (posted 2007-12-03, original Ktown) reports the GE16-4 as `030-1398-001` rev E, RM `030-1402-001` and
+  texture `030-1588-001`. Inferred: the `-002` GE16-4 goes with the IP35 hosts (both captured ones), not with the IR3 or IR4 set; it is not universal
+  (a second Onyx 350 IR4 inventory reports GE16-4 `030-1800-001` rev K). Both captures name the board RM10 even where the older model names the
+  Onyx2 part RM9.
 
 ### InfiniteReality4
 
@@ -112,6 +173,14 @@ Three points here are not:
   TVO capture shows one RM is **unknown**.
 - **Unknown**: whether an IR3 and an IR4 pipe can share one G-brick, or share one pipe's boards. The
   addendum describes mixing only as a pipe-component upgrade.
+
+- **Inferred** (resolves the per-pipe wording): the addendum's "1024 MB per pipe" is a per-board figure, as the IR3 figures are: the architecture manual
+  gives 256 MB on each RM10 board and the addendum calls the same 256 MB "per pipe" (p. 4). A pipe's total texture memory is then the board count
+  times 1024 MB, a product no retained source prints. The captures print 1024 MB on every RM11 board.
+- **Observed** (source-page labels of the Onyx 350 captures): the `-v` report is "with 1 x KTOWN2, 1 x GE16-4, 2 x RM11, 1 x DG5-2/TVO"; the one-RM report
+  is "other gfxinfo report with the HDGVO port enabled"; the `-vv` report is "full hog 4 x RM11 InfiniteReality4". RM0 and RM1 carry the same serials in
+  the `-v` and `-vv` reports (the basis for the repopulation reading). The `brd:`, `ge:`, `rm0:` to `rm3:` and `dg:` lines are the pipe's chip words;
+  they come from matching components on another topology (an Onyx 350 behind a Ktown2) and are not an Origin 3000 capture.
 
 ### Raster manager counts per pipe
 
@@ -153,3 +222,22 @@ Three points here are not:
   a pipe. How the G-brick L1 is managed in an Onyx 3200 with no L2 is also **unknown**.
 
 The common L1 protocol is in [devices/l1/README.md](../../devices/l1/README.md).
+
+- **Established as printed** (graphics guide p. 131): the V-brick and N-brick L1s reach the L2 through their connection to the C-brick, which connects to
+  the R-brick and on to the L2; the G-brick's L1 USB connection goes directly to an L2's L1 port in a single rack, or through a USB hub in a multirack
+  system with two or more G-bricks (pp. 63 to 68). The System Controllers manual `108-0241-001` was not read by either source and would settle the open
+  L1 rows. No L1 reply or identity may be invented to make discovery pass.
+
+## What PROM 6.210 and IRIX 6.5.30 do with a G-brick
+
+Read by disassembly of the stock IP35 PROM 6.210 and the IRIX 6.5.30 IP35 kernel objects (software behaviour, not hardware).
+
+| Fact | Grade | Evidence and limit |
+|---|---|---|
+| No PROM or kernel routine read has a case for a G-brick type letter, upper- or lowercase. The letter switches cover `#` to `Y` uppercase; a G-brick letter would get a `WEIRDIO` board record, an `Unexpected I/O brick type` line and, in the kernel's bridge attach, `Unknown bricktype`. | established for the routines read | The PROM's link-speed check, board-record naming and crossbar arbitration; the kernel's XBridge and PIC attach, letter folding, module-id packing and brick naming. These routines see the letter of the brick cabled to the C-brick, which for a G-brick system is the I-, X- or N-brick, so a G-brick letter reaches none of them in a documented topology. |
+| No PROM L1 request site was found addressing a graphics brick's own L1. | inferred | The PROM's L1 cross-reference lists local, attached-I/O, concrete rack-and-bay and, for the flash bulk-transfer requests `0x3001` to `0x3003`, L2 destinations; none names a graphics brick. Where each concrete request takes its rack and bay was not traced. The G-brick's L1 reaches the L2 over USB, a path the PROM does not use. |
+| The PROM uses the attached-modules request `0x000c` only to find which of the bridge's two Crosstown2 ports, `0xa` or `0xb`, faces a compute brick. It folds `&` to `N` and `6` to `C`, packs the first two of the four pairs into module ids and tests each for the compute class: exactly one compute entry makes that port the master; none prints `FAIL`. For class `N` the PROM takes an N-brick branch and sends no `0x000c` at all. | established | The arbitration routine. A pipe's entry matters only by being not compute-class, and a letter the packer does not know fails its lookup and also counts as not compute, so the letter given for the G-brick does not change the result. The request is sent only for a class-0 brick whose I/O brick is not an N-brick (a brick answering `N` or `&` takes its own branch). |
+| Whether the pipe's KLCONFIG graphics record depends on any brick letter. | unknown | The PROM's strings for graphics records (`kona`, `Warning: Unknown GFX board (0x%x) at Module %M Slot %d`) suggest the widget identity selects it; that path was not read. |
+
+Unknown: what a real I-brick or N-brick L1 answers to `0x000c` (ports,
+letters, reply shape): an I-brick or N-brick L1 transcript or a PROM trace on hardware would settle it.
