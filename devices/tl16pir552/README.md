@@ -22,6 +22,9 @@ sources do not settle it. No fact here was measured on a board.
 - **Public board photographs.** A revision B Fuel system board (`030-1707-005`) and an Origin 200 IP29
   system board. Both show the TL16PIR552PH marking. The Origin 200 board revision is not established.
 
+- The TI datasheet copy is the Library file `ti-tl16pir552ph-datasheet.pdf` ; the key pages are
+  1, 5 and 40 to 45. The Fuel guide pages used are printed pp. 6, 28 to 29 and 124 to 130. Two board photographs are held.
+
 ## Use on SGI boards (inferred)
 
 - **Fuel revision B.** The marking on the board photograph establishes the part on that revision only.
@@ -49,6 +52,12 @@ the unit. These facts describe the TI part alone.
   sample depends on the board, so its reset value is **unknown**.
 - The DCR and DSR bit positions are established from Tables 17 and 16 (pp. 44 and 43). DCR INIT is
   active low.
+
+- In configuration mode (ECR mode `111`) offsets 0 and 1 of the ECPCS select the read-only CNFGA and CNFGB, and offset 2 is
+  still the ECR (TI p. 43). In the other modes offset 0 is the mode's own data register; offset 1 is CNFGB only in
+  configuration mode.
+- Standard mode resets the FIFO (p. 41). In the test FIFO mode a write while the FIFO is full overruns, and a read while it is
+  empty underruns, without stalling; the FULL and EMPTY bits of the ECR keep reporting the FIFO state (p. 45).
 
 ## Reset values
 
