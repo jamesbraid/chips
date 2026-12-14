@@ -505,10 +505,11 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   register grew a source-port field.
 - Translation RAM, revision A: `0x1_0000` to `0x1_0fff` (4 KB), 512 eight-byte entries (OCR 9067), mapping 8 MB with 16 KB pages (pp. 25, 44,
   181, 187). The read view is the Bridge's carried-over one: upper word at `0x1_0004`, lower at `0x1_1004` (Table 134, p. 252). Revisions
-  number from 1 = A (Table 38); the SN1 header names 1 `XBRIDGE_REV_A` and 2 `XBRIDGE_REV_B` (v2.5.40 lines 929 to 930). The SN1 header
-  describes 1024 internal ATEs and an 8 KB RAM (lines 33 to 37) running `0x1_0000` to `0x1_1fff` as doubleword writes with upper words
+  number from 1 = A (Table 38); the SN1 header names 1 `XBRIDGE_REV_A` and 2 `XBRIDGE_REV_B` (v2.5.40 lines 929 to 930). A public header
+  that the earlier datasheet cited as the SN1 header (that attribution was withdrawn, see the corrections note below, and the
+  header has not been identified since) describes 1024 internal ATEs and an 8 KB RAM (lines 33 to 37) running `0x1_0000` to `0x1_1fff` as doubleword writes with upper words
   readable at each entry's `+4`, and a lower-word view at `0x1_2000` to `0x1_3fff` with the comment "the xbridge read path for internal ates
-  starts at 0x12000. I don't believe we ever try to read the ates." (lines 264 to 290). The 2.4 tree's header adds that the RAM is "written as
+  starts at 0x12000. I don't believe we ever try to read the ates." (line numbers from that earlier datasheet, not rechecked). The 2.4 tree's header adds that the RAM is "written as
   doublewords and, due to internal design issues, read back as single words" (`include/asm-ia64/sn/pci/bridge.h` lines 61 to 65 and 497 to
   521). OpenBSD `xbridgereg.h` line 281 says 1024, while the SN1 driver's own comment says 512 and its code zeroes 1024. Software
   expectation. SGI's Origin 300 board diagnostic writes 512 entries as doublewords `(~i << 32 | i) & 0x0000ffffffffff1f`, reads upper words at
@@ -516,8 +517,8 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   on an Origin 300 (revision 2) and nothing is said about table size. Reading taken (inferred): the specification is revision A's design and the
   header describes revision B's larger table; the alternative is that the header describes every XBridge and the specification's figures were
   superseded before revision A shipped. Unknown: whether revision 2's page mapper reaches 1024 entries; would be settled by writing distinct
-  values to entries 0 and 512 on an Origin 300 and reading both views. (The corrections note below says an earlier attribution of these views to
-  the SN1 header was removed; the line cites above come from the earlier datasheet and were not rechecked against the tree.)
+  values to entries 0 and 512 on an Origin 300 and reading both views. (The corrections note below says the attribution of these views to
+  the SN1 header was removed; they are publicly described only for the PIC, so the source of this paragraph's description is unknown until the header is identified.)
 - XBridge DMA: a 32-bit PCI address `0x8000_0000` to `0xffff_ffff` is the direct map: the widget comes from DIR_W_ID (bits 23:20, reset 0), the
   2 GB window is placed by DIR_OFF, and attributes come from the requesting device's Device(x) register (prefetch bit 18, precise 17, coherent 16,
   barrier 15, guaranteed bandwidth 14, swap 19; sections 7.3.2 pp. 182-185, Tables 86, 88, 89, 52, 68). `0x4000_0000` to `0x7fff_ffff` is

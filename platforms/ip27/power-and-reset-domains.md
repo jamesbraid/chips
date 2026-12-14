@@ -100,7 +100,7 @@ The R10000 has three entries, selected by the Status register:
 
 The R5000 family has the same three entries and the same vector. Its details are on [r5000](../../devices/r5000/README.md).
 
-**What PROM 6.156 does with them** (software expectation, disassembly of `ip27prom.img`, 6.5.30, payload sha256 `0dbd5d5f...eba0e`, base `0x1fc00000`): the reset entry reads Status at `0x1fc00808` and saves it in CP0 register 17 at `0x1fc00818`. At `0x1fc00854` it masks that value with `0x180000` (the `SR` and `NMI` bits); when both are set it falls into the NMI path at `0x1fc00868`, otherwise it branches to `0x1fc00c20`. There it tests `SR` alone (`0x100000`); set takes the soft-reset path at `0x1fc02334`, clear runs the cold-start path. The only reset-marker read found is on the cold-start path (see "What survives it" above); the soft-reset path is traced only to its first routine, so whether it also reads the marker is **unknown**.
+**What PROM 6.156 does with them** (software expectation, disassembly of `ip27prom.img`, 6.5.30, image sha256 `0dbd5d5f...eba0e`, payload sha256 `c2c69bf3...437fdd`, base `0x1fc00000`): the reset entry reads Status at `0x1fc00808` and saves it in CP0 register 17 at `0x1fc00818`. At `0x1fc00854` it masks that value with `0x180000` (the `SR` and `NMI` bits); when both are set it falls into the NMI path at `0x1fc00868`, otherwise it branches to `0x1fc00c20`. There it tests `SR` alone (`0x100000`); set takes the soft-reset path at `0x1fc02334`, clear runs the cold-start path. The only reset-marker read found is on the cold-start path (see "What survives it" above); the soft-reset path is traced only to its first routine, so whether it also reads the marker is **unknown**.
 
 ### Module reset
 

@@ -22,10 +22,10 @@ The Technical Report presents the Analog Video Option and Digital Video
 Option as alternatives for video I/O. The Digital Video Option datasheet says
 that it occupies the digital media option slot, but the publications examined
 do not identify a mechanical interlock or settle whether both assemblies can
-be installed together. The manuals present the two video options as alternatives. That no chassis interlock is documented is not evidence that both can be fitted,
+be installed together. The manuals present the two video options as alternatives. That no chassis interlock is documented is not evidence that both can be fitted, and it is
 not a claim that the chassis physically prevents another combination. A
-matching published configuration or identified hardware observation would be
-needed to change that policy.
+matching published configuration or identified hardware observation would
+settle whether both can be fitted.
 
 ## O2Cam connector and signals
 
