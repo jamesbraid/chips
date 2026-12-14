@@ -1,5 +1,7 @@
 # SGI 1600SW flat-panel adapter board (O2)
 
+Also known as: 1600SW, SGI 1600SW flat panel adapter, "1600SW Flat Panel adapter board" (the `hinv` text), 7of9 / "7OF9" (internal board name), the O2 flat-panel option, `Flatpanel_1600SW` (the video format option name), panel type `0x84`. The deep behaviour (probe, timing records, what depends on the result) is on [the 1600SW page of the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md); this page keeps the adapter's own summary.
+
 The 1600SW adapter is the O2's optional flat-panel board, reached through the flat-panel I2C bus of the GBE graphics chip; this page collects what the repository establishes about how software finds it and the open points about its parts.
 
 Labels as in [AGENTS.md](../../AGENTS.md). Nothing here was read from a running machine. The identification and register-polarity facts live on the pages linked below and are not repeated.
@@ -13,7 +15,92 @@ Labels as in [AGENTS.md](../../AGENTS.md). Nothing here was read from a running 
 
 ## The backlight part (inferred)
 
-A prior note identified the adapter's backlight potentiometer as an X9221 (the X9221A datasheet, document FN8163, revision 2.00, 15 pages), from the 8-bit I2C address `0x50` and transfers with no data bytes that the note records for the guest's backlight control. The part number rests on that match to the datasheet's slave-byte and instruction-byte formats; the header that names the part and the address `0x50` were not re-read here. **Inferred; carried from a prior note; not re-read here.** It is a different address from the PROM's `0x70` and `0x82`: whether the PROM and IRIX address one board's parts differently, or two board revisions, is **unknown**.
+A prior note identified the adapter's backlight potentiometer as an X9221 (the X9221A datasheet, document FN8163, revision 2.00, 15 pages), from the 8-bit I2C address `0x50` and transfers with no data bytes that the note records for the guest's backlight control. The part number rests on that match to the datasheet's slave-byte and instruction-byte formats; the header that names the part and the address `0x50` were not re-read here. **Inferred.** The datasheet (X9221A, document FN8163 revision 2.00, 15 pages) was read for this page: its slave address is `0101` followed by the four address inputs and the read/write bit, so 8-bit write address `0x50` is address inputs zero; and the three instruction bytes the driver sends (`0x81`, `0x10`, `0x11`) are valid two-byte global-transfer instructions with no data byte (below). It is a different address from the PROM's `0x70` and `0x82`: whether the PROM and IRIX address one board's parts differently, or two board revisions, is **unknown**.
+
+## Register map
+
+The adapter has no register map of its own that any software reads beyond three I2C devices on the GBE flat-panel bus (bus registers on [the GBE page](../gbe/README.md)):
+
+| 8-bit address | Part | What software does |
+|---|---|---|
+| `0x70` (read byte `0x71`) | expander or port; unidentified | read one byte: bits 7:5 are the panel id, `101` for the 1600SW; write bit 2 to switch the panel on or off, the other bits written back as read |
+| `0x50` | backlight potentiometer, inferred X9221A | three transfers with no data byte (below) |
+| `0x82` | register chip, four registers (brightness steps) | driven by the PROM's panel-control code; unidentified |
+
+The probe, panel-type table, power bit and EDID read are in [the crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#how-the-guest-detects-it) (software expectation: IRIX 6.5.30 kernel and O2 PROM 4.18). An optional EEPROM at `0xa0` holds the panel's EDID; no shipped software compares its content.
+
+## Reset values
+
+Unknown: no document held states the state of the expander byte's low bits after power-up, and software never reads them before writing (the power switch is a read-modify-write, which does read bit 2 first). Would be settled by a read of the port before first write on a real adapter. The X9221A, if that is the part, loads its wiper from data register 0 at power-up (datasheet p. 7), which is the backlight's reset state.
+
+## Bring-up sequence
+
+Software expectation (PROM 4.18 and IRIX 6.5.30, see the crime page): idle the bus (up to 27 STOPs until both lines read 0), read the id byte at `0x71`, on id 5 treat the panel as a 1600SW, switch the panel on by setting bit 2 at `0x70` and re-reading until it reads back set, then send the backlight transfers `0x81`, `0x10`, wait 200 ms, `0x11`. A dual-channel display option answering at `0x7e` hides the panel.
+
+## Interrupts
+
+Not applicable: the adapter raises no interrupt; software finds it by polling a bus read at attach and by a timed re-probe (3000 ticks) until a panel answers (software expectation, crime page).
+
+## DMA and descriptor formats
+
+Not applicable: the adapter is an I2C peripheral and a pass-through of the GBE pixel stream; it has no bus master. Pixel data come from GBE's video output (see [GBE](../gbe/README.md)).
+
+## Byte order
+
+Not applicable: every adapter access is a single byte on a bit-serial bus, MSB first (software expectation, the bit-bang routines on [the O2 PROM video i2c page](../../platforms/ip32/prom-firmware-video-i2c.md#bus-and-registers-established)).
+
+## Error behaviour
+
+Software expectation (crime page): a missing ACK on the address returns "no panel"; a bus that never idles records "no panel"; a failed backlight transfer makes the power-on routine return without a message. Unknown: what the adapter does on a write to bits of the `0x70` port other than bit 2; would be settled by a write and read-back on a real adapter. The PROM page lists the stale-stack read when no panel answers ([PROM GBE page](../../platforms/ip32/prom-firmware-gbe.md)).
+
+## Timing and ordering
+
+Software expectation: after releasing SCL the software polls the clock line up to 61 times, 1 microsecond apart, then fails; the panel power-on waits 200 ms between backlight transfers. X9221A datasheet limits (data registers change in at most 10 ms, p. 7) apply if that is the part.
+
+## Revision differences
+
+Unknown: whether the adapter has revisions with different I2C parts; the 8-bit addresses `0x50` (IRIX guest) and `0x70` and `0x82` (PROM) come from different programs and are reconciled only as two parts of one board. Would be settled by a photograph of the board or the parts list.
+
+## Software expectations
+
+[What is established elsewhere](#what-is-established-elsewhere) and the probe on the crime page; the video format files named `1600x1024_48p`, `_50p` and `_60p` carry the option `Flatpanel_1600SW`.
+
+## Pixel formats and arithmetic
+
+Panel timing the guest programs: three formats, 1600 by 1024 active, 1900 by 1066 total at 97.2 or 101.3 MHz (48 and 50 Hz) and 1700 by 1066 at 108.7 MHz (60 Hz); the PROM uses the 50 Hz one. `FP_HDRV` `0x640` and `FP_VDRV` `0x1401` are written for a `0x84` panel. Table and registers: [crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#timing-and-register-settings-for-the-panel). The panel link is 24-bit RGB (inferred from the two 24-bit LVDS transmitters visible in the Library photograph); the panel is a 17.3 inch 1600 by 1024 active-matrix LCD (SGI data sheet, "Silicon Graphics 1600SW Flat Panel Monitor"). Unknown: the accepted pixel-clock range and sync polarity; would be settled by the owner's guide specification table or the decoded `.vfo` state tables.
+
+## Algorithms
+
+The backlight transfers are the only computation: with the X9221A reading above, `0x81` is "global transfer of both wiper registers to data register 1", `0x10` "global transfer of data register 0 to both wipers" and `0x11` the same from data register 1 (datasheet p. 6, Table 1): the current wiper settings are saved in register 1, register 0 is loaded, the software waits 200 ms, and register 1 is loaded back. Why the driver does this is unknown; the datasheet gives the transfers, not their intent.
+
+## Errata and driver workarounds
+
+No erratum is published. Driver behaviour that works around the board: the 27-attempt bus-idle loop, the re-read until the power bit reads back set, and the hot-probe timer (software expectation, crime page).
+
+## Board wiring
+
+The panel connector carries two 24-bit LVDS transmitters (Library photograph `o2_1600sw_fpa_back.jpg`, inferred); the flat-panel bus is GBE `I2CFP`, bit 0 data and bit 1 clock, both active low in the register (see [the GBE page](../gbe/README.md) and the PROM i2c page). Unknown: the expander's other port bits and the adapter's connector pinout; would be settled by a board trace or the schematic.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: the adapter has no interrupt; software polls and re-probes on a timer |
+| DMA and descriptor formats | Not applicable: an I2C peripheral with no bus master; pixels arrive from GBE's output |
+| byte order | Not applicable: single-byte transfers on a bit-serial bus, MSB first |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Not settled
 
