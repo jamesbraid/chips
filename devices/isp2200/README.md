@@ -362,7 +362,7 @@ Software expectation, from the three public drivers. The register window is 16-b
 | Section | Answer |
 |---|---|
 | register map | [Registers](#registers) and [registers.md](registers.md) |
-| reset values | [Product ID and reset mailboxes](#product-id-and-reset-mailboxes); every other register's reset state is listed under [Unknown](#unknown) |
+| reset values | Unknown: the reset value of every register other than the mailboxes the drivers check, which no held source gives; would be settled by the QLogic ISP2200 data sheet (not in the Library) or a register read after reset on a real board. What the drivers check after reset is under [Product ID and reset mailboxes](#product-id-and-reset-mailboxes) |
 | bring-up sequence | [Reset and RISC control](#reset-and-risc-control), [Firmware download](#firmware-download) and [Initialization control block](#initialization-control-block) |
 | interrupts | [Semaphore and interrupts](#semaphore-and-interrupts) |
 | DMA and descriptor formats | [Request and response rings](#request-and-response-rings) and [DMA and byte order](#dma-and-byte-order) |
@@ -372,7 +372,7 @@ Software expectation, from the three public drivers. The register window is 16-b
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [What IRIX's Fibre Channel driver does with it](#what-irixs-fibre-channel-driver-does-with-it) |
 | pixel formats and arithmetic | Not applicable: a Fibre Channel controller moves frames and bytes and carries no pixel data |
-| algorithms | Not applicable: the host-visible part has no hash or filter; the NVRAM and firmware checksums are byte and word sums described under [NVRAM](#nvram) and [Firmware download](#firmware-download) |
+| algorithms | [NVRAM](#nvram) (the image's bytes sum to zero) and [Firmware download](#firmware-download) (the verify command returns the 16-bit firmware sum; drivers accept a zero sum). The firmware sum is computed by the RISC, the driver only compares it (software expectation) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board and topology](#board-and-topology) |
 
