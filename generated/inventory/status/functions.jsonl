@@ -1670,7 +1670,7 @@
 {"doc":"","grade":"named-only","row":3366,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":3367,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":3368,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":3369,"section":"Graded register table","state":"To do"}
+{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":3369,"section":"Board wiring","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":3370,"section":"Identity and placement","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":3371,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":3372,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -8966,7 +8966,7 @@
 {"doc":"","grade":"named-only","row":35066,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35067,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":35068,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":35069,"section":"Graded register table","state":"To do"}
+{"doc":"devices/dp83843/README.md#board-wiring","grade":"named-only","row":35069,"section":"Board wiring","state":"To do"}
 {"doc":"devices/dp83843/README.md#identity-and-placement","grade":"named-only","row":35070,"section":"Identity and placement","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35071,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35072,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -15677,7 +15677,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65575,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65605,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65606,"section":"Other rows","state":"To do"}
-{"doc":"devices/bcm5701/README.md#byte-order-and-the-swap-group","grade":"named-only","row":65643,"section":"Byte order and the swap group","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#where-dma-bytes-land-the-part-appendix-a-does-not-state","grade":"named-only","row":65643,"section":"Where DMA bytes land (the part Appendix A does not state)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65697,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65703,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
