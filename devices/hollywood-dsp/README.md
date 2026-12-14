@@ -1,12 +1,14 @@
 # SGI Hollywood DSP audio block (HPC-attached 56000-family DSP)
 
+Also known as: Hollywood, HDSP (Indigo), the Indigo DSP audio system, the audio processor of the IP12 and IP20 Indigo, the HPC1/HPC1.5 DSP block, `hinv` audio class "Indigo DSP system" (type 0), the `hdsp` driver.
+
 Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is summarised in the section "The shipped programmer interface" below.
 
 Scope: the audio subsystem of the first-generation Indigo workstations, a Motorola 56000-family DSP whose host interface, DMA engine,
 interrupt logic and SRAM live inside the first-generation peripheral controller (HPC1 and HPC1.5), not behind a PCI or GIO device of
 its own. This page records where the block sits, which registers the host uses, how the host and the DSP talk, and what is not known.
 The software that drives it, its ioctl surface and ring-buffer protocol are in kudzu (`docs/hollywood-dsp-driver.md` there). Labels as in
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; a fact read only from driver or header code is a **software expectation**.
 
 ## Short answers (IRIX hdsp driver and the boot)
 
@@ -16,14 +18,14 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
 - **What the driver waits for after loading microcode.** The audio loader's first control call stores 9 to `+0x1b0` (reset), waits 50 microseconds, fills the first six
   SRAM words (command-ring address and size, reply-ring address and size) and word `0x18`, stores 8 to `+0x1b0` (run) and then sleeps in the
   kernel until the DSP interrupt arrives. It reads no SRAM word and polls no register while it waits. The interrupt handler reads `+0x198`: a value of 30 or more is the "DSP is
-  up" word that wakes the sleeper; a smaller value is a ring id. **Established** (5.3 and 6.5 driver objects).
+  up" word that wakes the sleeper; a smaller value is a ring id. **Software expectation** (5.3 and 6.5 driver objects).
 - **Timeout.** None. The wait is an untimed sleep at a priority a signal does not break, so a model cannot let it expire: without the interrupt the loader, and with it the
-  boot at the audio start-up script, wait forever. **Established.**
+  boot at the audio start-up script, wait forever. **Software expectation.**
 - **Smallest DSP-side response that lets it proceed.** After the run store, set DSP-to-host handshake word `+0x198` to a value of 30 or more (the shipped microcode writes `0xffff`
   as its first act) and raise host interrupt status bit 1 at `+0x1a0` with the DSP interrupt unmasked (the driver stores 6 to the mask at `+0x1a4`). The driver then clears bit 1 itself. The interrupt is INT2 local 1 bit 4. This is the microcode's first act, decoded but not run, so it is a stand-in (an approximation), not DSP behaviour: the command ring is never answered, so any client that sets an audio parameter then blocks.
 - **Does a normal boot need it?** No, if the PROM presents no audio node: the driver refuses to open (`ENODEV`), the loader prints one console line and exits, the boot continues and `hinv` shows no audio. If the PROM presents the node but the DSP never
-  answers, the boot hangs at the audio start-up script. **Established** (5.3 objects).
-- **A second reader of the revision word (SRAM word 1)?** None: the PROM probe is the only reader; the kernel takes the revision from the PROM's saved inventory node. **Established** for the objects read.
+  answers, the boot hangs at the audio start-up script. **Software expectation** (5.3 objects).
+- **A second reader of the revision word (SRAM word 1)?** None: the PROM probe is the only reader; the kernel takes the revision from the PROM's saved inventory node. **Software expectation** for the objects read.
 - **Pre-1.5 HPC1 and IP12.** The IP12 headers and `hdsp` object touch the same registers as the IP20's; whether the first-generation part has the `+0x198`/`+0x1a0` pair and the DSP interrupt is
   **unknown** (no board is known with such a part and a DSP). See [IP12 audio](../../platforms/ip12/audio.md#the-hpc1-dsp-block-against-the-r4000-boards).
 
@@ -31,12 +33,12 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
 
 - The driver object for this block **is held**, which an earlier revision of this page denied: IRIX 5.3 `usr/cpu/sysgen/IP20boot/hdsp.o` and `IP12boot/hdsp.o`, and in IRIX 6.5 the IP20 `indigo_dd.o` (no `hdsp` object exists in the 6.5 IP20 or IP22 directories).
   The register accesses it makes, the microcode loader and the wait for the DSP are on [the IP20 audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader). The 6.5.22 configuration trees for IP27, IP30 and IP35 carry the
-  `master.d/hdsp` entry, which says only: character device, prefix `hdsp`, major 53, comment "Hollywood DSP". **Established**
+  `master.d/hdsp` entry, which says only: character device, prefix `hdsp`, major 53, comment "Hollywood DSP". **Software expectation**
   (read in full).
 - Every register fact below comes from three shipped developer headers (the IP20 board header, the controller header and the driver's
   private header) and one public emulator source file for the controller (cited below without the project name, as the repository rules
   require). No binary I hold touches these registers. By this repository's labels that makes the register facts **inferred**, not
-  established: the shipped headers agree with each other, and with the emulator source where it overlaps, but nothing confirms them
+  software expectation: the shipped headers agree with each other, and with the emulator source where it overlaps, but nothing confirms them
   at an instruction address. The settling route is the driver object (open question 1). That route is now open: `hdsp.o` touches `+0x198`, `+0x1a0`, `+0x1a4` and `+0x1b0` at instruction addresses recorded on the IP20 audio page; the grades below were not revised.
 - Published SGI owner and hardware guides: the document library was unreachable when this page was written (connection refused on all
   three search backends), so no guide was read. Open question 7.
@@ -47,9 +49,9 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
 |---|---|---|
 | Indigo, R3000 (board IP12) | A DSP56001 at 20 MHz, three 32K x 8 SRAM chips forming 32K x 24 bits, and the DSP register block at HPC0 offset `+0x180`, are present in a public emulator's model of the board. | **inferred** (third-party model, no binary) |
 | Indigo, R4000/R4400 (board IP20) | The IP20 board header lists the DSP register addresses, its interrupt bit and vector, and the DSP-memory window. Boards with the VME option ("V50") have no audio hardware, per a comment in the same emulator's source. | **inferred** (header names the registers; V50 remark is the emulator's) |
-| Inventory class | `hinv`'s audio class has type 0 for "Indigo DSP system"; `sbin/hinv` prints `Iris Audio Processor: revision %d` for it. | **established** (hinv binary, see [drivers.md](../../software/kernel/audio-drivers.md); header comment for the product name) |
+| Inventory class | `hinv`'s audio class has type 0 for "Indigo DSP system"; `sbin/hinv` prints `Iris Audio Processor: revision %d` for it. | **software expectation** (hinv binary, see [drivers.md](../../software/kernel/audio-drivers.md); header comment for the product name) |
 | Indy, Indigo2, Power Indigo2 (IP22, IP26, IP28) | The IP22 and IP26 board headers mention no DSP; these machines use the HAL2 audio chip (inventory type 3). | **inferred** (absence in headers; not proven by a binary) |
-| Octane, O2, Origin, Onyx2, Origin 300 | None. Their audio drivers are RAD, A3 (MACE), MAD, USB, EMU; see [drivers.md](../../software/kernel/audio-drivers.md). | **established** for the objects held |
+| Octane, O2, Origin, Onyx2, Origin 300 | None. Their audio drivers are RAD, A3 (MACE), MAD, USB, EMU; see [drivers.md](../../software/kernel/audio-drivers.md). | **software expectation** for the objects held |
 
 Whether the 6.5.22 or 6.5.30 kernel ever ran this driver on IP12 or IP20 hardware is **unknown**: the master entry ships in the generic
 trees, but no IP20 kernel object of either release is held. The emulator's source comments mention IRIX 4.0.5 and 5.3 as the releases
@@ -88,7 +90,7 @@ All offsets are from the HPC0 base; widths are the valid bits of the 32-bit slot
 | `+0x198` | Handshake transmit | 16 | The word the DSP writes for the host; a DSP write raises interrupt source 2. | inferred |
 | `+0x19c` | Handshake receive | 16 | The word the host writes for the DSP; a DSP read of it raises interrupt source 4. | inferred |
 | `+0x1a0` | CPU interrupt status | 3 | One bit per source: 1 end of DMA, 2 DSP wrote the transmit word, 4 DSP read the receive word. How a bit is cleared is not stated. | inferred (clear: unknown) |
-| `+0x1a4` | CPU interrupt mask | 3 | Same three bits; 1 enables the source. Both IRIX drivers store 6 (see [the audio page](../../platforms/ip20/audio.md#what-hdspo-does-53)). | established |
+| `+0x1a4` | CPU interrupt mask | 3 | Same three bits; 1 enables the source. Both IRIX drivers store 6 (see [the audio page](../../platforms/ip20/audio.md#what-hdspo-does-53)). | software expectation |
 | `+0x1b0` | Miscellaneous control and status | 8 | Bit 0 hard-resets the DSP; bit 1 forces the DSP's IRQA input at the polarity in bit 2 (1 is high); bit 3 selects 32K (1) or 8K (0) of SRAM; bits 6:4 select how a narrow peripheral-bus read is widened to 32 bits (`0x70` 8-bit signed, `0x60` 16-bit signed, `0x40` 24-bit signed, `0` unsigned). | inferred |
 | `+0x1b4` | Burst control | 16 | The DMA "ballistics" register: burst length and spacing of the DMA on the GIO bus. Field layout not stated. | inferred (fields unknown) |
 
@@ -146,11 +148,11 @@ headphone/speaker mute and gain. The converters themselves, the digital receiver
 ## The shipped programmer interface (`hdsp.h`, `hdsp_kern.h`)
 
 Also searched as: Sonic HDSP driver interface, `sys/hdsp.h`, `sys/hdsp_kern.h`, HDSP ioctl numbers. Read in full from the IRIX 6.5
-base-set developer headers (`hdsp.h` revision 1.87, 668 lines; `hdsp_kern.h`, 183 lines). **Established** as header content (a software
+base-set developer headers (`hdsp.h` revision 1.87, 668 lines; `hdsp_kern.h`, 183 lines). **Software expectation** as header content (a software
 expectation of the driver, not a hardware fact). These two headers belong to this SGI audio framework, not to the Sonic Solutions PCI card:
 they say nothing about PCI, base address registers, a memory-map offset or an i960 messaging unit. Where the Sonic card's own driver
 (a different object, `sonic_HDSP_.o`) is read, it is in the stonewire repository's Sonic HDSP kernel interface page. Its headline results,
-**established** there from the IP30 object: ioctl requests with a nonzero low nibble go to a DMA-map handler (1 create, 2 release, 3 add
+**software expectation** there from the IP30 object: ioctl requests with a nonzero low nibble go to a DMA-map handler (1 create, 2 release, 3 add
 buffer, 4 remove, 5 dump, 6 drain), `0x10` returns system time, `0x20` and `0x40` turn driver messages on and off; the memory-map offsets
 are `0xA2000000` (a 0x40F8000-byte window on the first BAR window, so the card's BAR must be at least 128 MiB), `0x01000000` (accepted, maps
 nothing) and `0x08000000` (a 16 KiB shared address table); the driver touches no message-unit register and its interrupt handler is empty.
@@ -203,6 +205,30 @@ handshake send 2, handshake receive 4. Shared-memory word offsets: monitor flag 
 locations 40, left and right monitor attenuation 48 and 49. DSP commands: create ring 1, acquire sample ring 4, free 5, change 6, change
 audio parameters 7.
 
+## Reset values
+
+Unknown: no document held states the reset value of any host register or of the DSP-side SRAM; would be settled by the HPC1 and HPC1.5 specifications (not held: the Library search of 2026-12-13 for the part and the register names finds only the Challenge S owner's guide, which does not describe this block) or by a read of the block before first write. Software expectation: the IRIX loader does not rely on a reset state; it stores 9 to the miscellaneous register (hard reset), waits 50 microseconds and fills SRAM before releasing the DSP (see [short answers](#short-answers-irix-hdsp-driver-and-the-boot)).
+
+## Byte order
+
+Inferred (IP20 header): the byte-wide endian register at HPC0 `+0xc3` has a DSP-little-endian bit (`0x10`); the DSP side is word-oriented (24-bit words, one per 32-bit slot) so the question is how narrow peripheral-bus reads are widened, which bits 6:4 of the miscellaneous register select (see [the register table](#host-side-register-table-hpc0-base-0x1fb80000)). How the folded mode packs two DSP words into one memory word is unknown (open question 3).
+
+## Error behaviour
+
+Inferred (driver header): errors the DSP detects are reported through shared SRAM words, not interrupts: per-ring error flags at word 28, error types at 32, lengths at 36 and locations at 40 ([protocol](#host-to-dsp-protocol-what-the-headers-imply)). Unknown: what the HPC does on a DMA error or a bus error during a run, and whether the interrupt status bits are cleared by a write or a read; would be settled by the HPC1.5 specification or the driver's interrupt handler read in full.
+
+## Timing and ordering
+
+Software expectation (5.3 and 6.5 driver objects, [short answers](#short-answers-irix-hdsp-driver-and-the-boot)): hard reset store (9), 50 microsecond wait, fill the first SRAM words, run store (8), then an untimed wait for the DSP interrupt. DMA register write order is unknown (see [DMA](#dma)).
+
+## Algorithms
+
+Unknown: what the DSP microcode computes for audio (mixing, sample-rate conversion, gain) is not decoded; the image is not held. Would be settled by finding the microcode image the loader reads on IRIX 5.3 media and disassembling it with the DSP56000 family manuals, which the Library holds (`dsp56000-dsp56001-users-manual-1990.pdf`).
+
+## Errata and driver workarounds
+
+No erratum is published for this block in anything held. Driver behaviour that works around the hardware: the 50 microsecond wait after reset, the untimed wait for the first DSP interrupt, and the interrupt handler's rule that a handshake value below 30 is a ring id and 30 or more means the DSP is up ([short answers](#short-answers-irix-hdsp-driver-and-the-boot)); all software expectations.
+
 ## Open questions
 
 Recorded in [open-questions.md](../../questions/README.md) as "Hollywood DSP audio block".
@@ -218,3 +244,24 @@ Recorded in [open-questions.md](../../questions/README.md) as "Hollywood DSP aud
   single-source.
 - Not read: the HPC1 and HPC1.5 specifications, the Indigo owner and hardware guides (library unreachable), Linux and NetBSD trees
   (neither supports the Indigo's audio; the checkouts were not initialised, so this is from general knowledge and **unverified**).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Host-side register table](#host-side-register-table-hpc0-base-0x1fb80000) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Short answers](#short-answers-irix-hdsp-driver-and-the-boot) (loader order) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA](#dma) and [Host-to-DSP protocol](#host-to-dsp-protocol-what-the-headers-imply) (command and reply rings) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Which machines carry it](#which-machines-carry-it) and the HPC1 against HPC1.5 point in [short answers](#short-answers-irix-hdsp-driver-and-the-boot) |
+| software expectations | [The shipped programmer interface](#the-shipped-programmer-interface-hdsph-hdsp_kernh) and [short answers](#short-answers-irix-hdsp-driver-and-the-boot) |
+| pixel formats and arithmetic | Not applicable: an audio block with no pixels; the 24-bit sample word and its folded packing are under [DMA](#dma) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Where it sits](#where-it-sits) (HPC0 window, peripheral bus, INT2 source) |
+
+Checklist: complete
