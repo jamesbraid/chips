@@ -97,7 +97,7 @@ The installed X module reaches these only through display requests 17, 83, 88, 9
 | reset values | Unknown: no reset value of any TVO word is known, see [grades](#grades); would be settled by the firmware's own reset code read bit by bit or a capture of the display bus after power-on |
 | bring-up sequence | [the chain](guest-software.md#1-the-chain) and [install and selection](guest-software.md#2-install-and-selection-what-a-guest-needs) |
 | interrupts | [interfaces](#2-interfaces): none of its own; the video-output chips raise the pipe's interrupts |
-| DMA and descriptor formats | Not applicable: the board reads the display generator's frame buffer through the video-output chips and the host moves no data to it, see [interfaces](#2-interfaces) |
+| DMA and descriptor formats | Not applicable: inferred, not measured. No shipped software sets up a host DMA for the board and it reads the display generator's frame buffer through the video-output chips, so the host moves no data to it (graded inferred in [interfaces](#2-interfaces)); a hardware description of the board would confirm it |
 | byte order | [the firmware's accesses](#3-the-firmwares-accesses-by-address): display-bus words are 32-bit, one word per address; the serial packets are byte-wide |
 | error behaviour | Unknown: no shipped software reads a reply for the TVO, so error reporting is not known; would be settled by the breakout box's operating firmware |
 | timing and ordering | [the firmware's accesses](#3-the-firmwares-accesses-by-address) and [the chain](guest-software.md#1-the-chain) |

@@ -279,7 +279,7 @@ mailbox protocol and the board bus map.
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers), [the PIO window and register map](#2-pio-window-and-register-map-reachable-from-the-driver-dm2) and [the GIF register file](gif-registers.md#4-gif-register-map) |
-| reset values | [Reset, read, clear](gif-registers.md#7-reset-read-clear): hardware reset values are unknown, and [what is rewritten after a reset](fpga-load.md#12-after-a-reset-or-a-reload-what-is-rewritten) lists what the software writes instead |
+| reset values | Unknown: the hardware reset value of every register, because software never reads one before writing it; would be settled by a capture of a board's registers after power-on, under the physical-test agreement. See [Reset, read, clear](gif-registers.md#7-reset-read-clear) and, for what software writes after a reset instead, [what is rewritten](fpga-load.md#12-after-a-reset-or-a-reload-what-is-rewritten) |
 | bring-up sequence | [attach and first-use order](fpga-load.md#11-attach-and-first-use-order-with-addresses-k30-the-gif-ident-is-not-read-at-attach) and [firmware](#6-firmware-what-loads-from-which-file-by-whom-how-dm2) |
 | interrupts | [interrupt sources and their acknowledgement](interrupts-status.md#2-interrupt-sources-and-their-acknowledgement) and [the status ring](interrupts-status.md#3-the-ring-size-location-and-base-programming) |
 | DMA and descriptor formats | [the start path](dma.md#4-sequence), [map RAM](dma.md#2-map-ram-e-unless-marked) and [the 0x80-byte status entry](interrupts-status.md#5-the-0x80-byte-entry) |
@@ -287,7 +287,7 @@ mailbox protocol and the board bus map.
 | error behaviour | [XG error causes](#5-xg-error-causes-dm2), [DMA error handling](dma.md#6-error-handling) and [an invalid map-RAM entry and abort](interrupts-status.md#12-invalid-map-ram-entry-abort-and-what-the-driver-needs-the-board-to-post) |
 | timing and ordering | [when a pipe runs](pipes-timing.md#5-when-a-pipe-runs), [completion signalling](dma.md#5-completion-signalling) and [UST and MSC](ust-msc.md#2-where-ust-comes-from) |
 | revision differences | [build differences](dma.md#7-build-differences-e), [the IP27 and IP35 objects](interrupts-status.md#9-ip27-and-ip35-objects) and [the NIC record and the revision](fpga-load.md#13-the-nic-record-text-and-the-revision) |
-| software expectations | [what the library reads back after a load](fpga-load.md#5-what-libdigvidso-reads-back-in-one-table-decides-a-load-worked) and [what Flame 9.0 asks for](pixel-formats.md#4-what-flame-90-asks-for-by-default) |
+| software expectations | [what the library reads back after a load](fpga-load.md#5-what-libdigvidso-reads-back-in-one-table-decides-a-load-worked-e) and [what Flame 9.0 asks for](pixel-formats.md#4-what-flame-90-asks-for-by-default) |
 | pixel formats and arithmetic | [pixel formats](pixel-formats.md#1-what-the-dm2-offers) and [the rules a model needs](pixel-formats.md#5-rules-a-model-needs) |
 | algorithms | [the board DMA address space formulas](dma.md#layout-of-the-board-dma-address-space-e-for-the-formulas-i-for-the-reasons) and [the output raster](pipes-timing.md#6-the-output-raster-from-the-vbob-timing-record) |
 | errata and driver workarounds | [the error cause bits and the quirk](gif-registers.md#32-the-error-cause-bits-and-the-quirk) and [corrections to the earlier pages](dma.md#8-corrections-to-the-scoping-page) |

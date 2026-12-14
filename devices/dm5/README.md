@@ -82,7 +82,7 @@ No IRIX source was read.
 | register map | [registers.md](registers.md#registers): the control chip's command set over a two-wire bus, with [the interfaces](#2-interfaces) |
 | reset values | Unknown: no reset value of any DM5 register is known, see [grades](#grades); would be settled by the box's operating firmware or a capture of the option port after power-on |
 | bring-up sequence | [the chain](guest-software.md#1-the-chain) and [identity records and the probe](placement.md#3-identity-records-and-the-probe) |
-| interrupts | Not applicable: the DM5 has no host interrupt, see [interfaces](#2-interfaces) |
+| interrupts | Unknown: whether the box can raise an interrupt on the option port; the VPro driver has no interrupt code path for the DM5 (software expectation, see [interfaces](#2-interfaces)), so none is used; would be settled by the DCD option port's hardware description or the box's operating firmware |
 | DMA and descriptor formats | Not applicable: pixels pass over the DVI cables and never through host memory, see [interfaces](#2-interfaces) |
 | byte order | Unknown: the byte order of multi-byte payload words in the command messages is not read; would be settled by the box's operating firmware or a capture of the option port |
 | error behaviour | Unknown: no shipped software reads a reply for the DM5, so whether the box reports lock or an error is not known; would be settled by the box's operating firmware |

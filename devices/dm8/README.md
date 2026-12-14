@@ -148,7 +148,7 @@ The board has no ASIC of its own, so its behaviour is its controller's plus the 
 | byte order | [Windows and byte lanes](../ice1724/README.md#windows-and-byte-lanes) |
 | error behaviour | [ICE1724 error behaviour](../ice1724/README.md#error-behaviour) and the driver's error handler in [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) |
 | timing and ordering | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) (rate change order) and [ICE1724 converter timing](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) |
-| revision differences | [Chips on the board](#chips-on-the-board) (controller revision 1; SGI changes unknown, route in [Unknowns](#unknowns-and-what-would-settle-them)) |
+| revision differences | Unknown: whether SGI changed the board between revisions, and the board's own PCI revision beyond the controller's revision 1; would be settled by SGI parts lists or a board photograph, or a `hinv -vm` capture of another DM8 (see [Chips on the board](#chips-on-the-board) and [Unknowns](#unknowns-and-what-would-settle-them)) |
 | software expectations | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) |
 | pixel formats and arithmetic | Not applicable: an audio board with no pixels; the sample word layout is on [the ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma) |
 | algorithms | [Output gain table](../ice1724/README.md#output-gain-table) and the rate table on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) |

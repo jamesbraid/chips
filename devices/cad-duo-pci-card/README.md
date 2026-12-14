@@ -75,14 +75,14 @@ The card needs no board-specific sequence: it is an IOC3 populated as in the tab
 | pixel formats and arithmetic | Not applicable: no display or pixel data; the card is an Ethernet and keyboard and mouse adapter |
 | algorithms | [IOC3 multicast hash](../ioc3/ethernet.md#multicast-hash-filter-established) and the record check in [Board-identity record](#board-identity-record) |
 | errata and driver workarounds | Unknown: no erratum or card-specific workaround is published; the record that sets the IRIX sub-device mask for this card is in [Board-identity record](#board-identity-record); would be settled by a vendor errata sheet for 030-1155 |
-| board wiring | [Interrupts](#interrupts) (INTA, INTB) and [Unknown](#unknown) (connectors and bill of materials) |
+| board wiring | Unknown: the card's physical connectors, silkscreen and bill of materials; would be settled by a photograph of the card or SGI's parts list for 030-1155. The interrupt lines (INTA, INTB) are in [Interrupts](#interrupts) |
 
 Checklist: complete
 
 ## Unknown
 
 - The card's PCI subsystem ID. No capture of one was found, so the IOC3 page's population table covers it only by
-  name.
+  name. Would be settled by a `lspci -vv` or configuration dump of a card.
 - Whether a real PROM prints the card's board record. No PROM listing or capture that names a Cad Duo part is cited
-  here.
-- The card's physical connectors, silkscreen and bill of materials.
+  here. Would be settled by a PROM console capture with the card installed.
+- The card's physical connectors, silkscreen and bill of materials. Would be settled by a photograph of the card or SGI's parts list for 030-1155.

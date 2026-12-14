@@ -47,7 +47,7 @@ Not applicable: the adapter is an I2C peripheral and a pass-through of the GBE p
 
 ## Byte order
 
-Not applicable: every adapter access is a single byte on a bit-serial bus, MSB first (software expectation, the bit-bang routines on [the O2 PROM video i2c page](../../platforms/ip32/prom-firmware-video-i2c.md#bus-and-registers-established)).
+Every transfer is a sequence of single bytes on a bit-serial bus, most significant bit first, so there is no byte order inside a byte (software expectation, the bit-bang routines on [the O2 PROM video i2c page](../../platforms/ip32/prom-firmware-video-i2c.md#bus-and-registers-established)). A transfer to the backlight part is several bytes in a fixed order (slave byte, instruction byte, optional data byte, as in the X9221A datasheet and the section above), and that order is part of the part's protocol, not a byte-significance question. Multi-byte values do not occur on the adapter.
 
 ## Error behaviour
 
@@ -90,7 +90,7 @@ The panel connector carries two 24-bit LVDS transmitters (Library photograph `o2
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | Not applicable: the adapter has no interrupt; software polls and re-probes on a timer |
 | DMA and descriptor formats | Not applicable: an I2C peripheral with no bus master; pixels arrive from GBE's output |
-| byte order | Not applicable: single-byte transfers on a bit-serial bus, MSB first |
+| byte order | [Byte order](#byte-order): bytes go most significant bit first; a backlight transfer is a fixed sequence of single bytes (slave, instruction, optional data) and no multi-byte value exists |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |

@@ -224,6 +224,7 @@ with each register before and after it first writes it.
   upper bound is **unknown**.
 - **Widths.** Almost every access is a 32-bit load or store. Narrower accesses seen: the PROM's byte read of the revision
   (above), and the HAL's byte test of an entry's high word after writing it (`0x80016364`, a flush read).
+- **Byte order (software expectation).** The host is a little-endian x86 and every access the code makes is a plain 32-bit load or store (or the byte read above), with no byte-lane selection, so registers are words as the CPU sees them. Whether the chip swaps anything internally is unknown; would be settled by the Cobalt specification or a bus-level capture of a byte-wide access.
 - **CPU block above `+0x38`.** The HAL's cache flush routine (`0x8001b190`, `0x8001b1e0`, `0x8001b140`) uses three registers: it
   waits for bit 16 of `+0x40` to clear, stores the start address at `+0x48`, then stores `count | 0x10000` (plus `0x40000` for
   invalidate) at `+0x40`, where count is the number of 32-byte lines (at most `0xffff` per request). After the last request it
@@ -266,7 +267,7 @@ The chip also holds the 3D rendering engine and the video-out DMA; those are des
 | bring-up sequence | [As the NT HAL drives it](#as-the-nt-hal-drives-it-software-expectation-halborgdll-13) and [Sequence](#sequence-software-expectation-from-the-2633-interrupt-chip-methods) |
 | interrupts | [Interrupt controller](#interrupt-controller-the-cobalt-apic) and [Line assignments](#line-assignments-software-expectation-from-the-header) |
 | DMA and descriptor formats | The command and video DMA belong to the rendering engine and display back end: [graphics-engine.md](../cobalt-graphics/graphics-engine.md) (moved to the [cobalt repository](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/graphics-engine.md#command-interface-in-main-memory)); the system block itself has none |
-| byte order | [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (accesses are 32-bit words; the CPU is little-endian x86) |
+| byte order | [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (the byte-order bullet: little-endian x86, plain 32-bit words) |
 | error behaviour | [CPU-block status](#cpu-block-status-and-the-memory-controller-block-software-expectation-for-what-the-hal-touches) (cache-operation interrupt, memory errors in [cobalt_mc](../cobalt_mc/README.md#error-behaviour)) |
 | timing and ordering | [Timer](#timer-rate-reload-on-write-and-the-pending-bit) |
 | revision differences | [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (revision register `0xa0`, `0xa8` against the rest) and [cobalt_mc revision differences](../cobalt_mc/README.md#revision-differences) |

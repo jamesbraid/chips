@@ -140,7 +140,7 @@ hypothesis for the XG and GIF (inferred only). [questions.md](questions.md) list
 
 | Section | Answer |
 |---|---|
-| register map | Unknown: no register window or widget identity is held, see [hardware contract](#4-hardware-contract); would be settled by the HD I/O install product's kernel object (first item of [open questions](questions.md)) |
+| register map | Unknown: no register window or widget identity is held, see [hardware contract](#4-hardware-contract); a Library search of the held manuals, mirrors and source trees found only the board's inventory name and type, no driver or specification; would be settled by the HD I/O install product's kernel object or the board's Video Library module (first item of [open questions](questions.md)) |
 | reset values | Unknown: the guide gives no reset behaviour and no driver is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
 | bring-up sequence | [the guest software chain](#5-the-guest-software-chain) (the guide's installation and `hinv` check; the attach routine is not held) |
 | interrupts | Unknown: no interrupt wiring is held; would be settled by the HD I/O install product's kernel object, see [open questions](questions.md) |
