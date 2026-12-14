@@ -309,7 +309,7 @@ and never applied to this chip.
 - **Established.** 23 GPIOs. Each is bidirectional with a weak pull-up and 8 mA drive (p. 4-8).
 - **Established.** A GPIO data bit takes a write only while its write-mask bit is 0. The mask resets to all ones.
 - **Established.** GPIO 0 is the AC-link or I2S strap at reset, with AC-link as the default (p. 2-4). GPIO 3 is the EEPROM-present strap, with present as the default (p. 2-4).
-- **Established.** GPIO direction bit 2 is forced to input while the test-enable pin is active (p. 4-9).
+- **Established.** GPIO direction bit 2 is forced to input while the test-enable pin (`TESTEN#`) is active (p. 4-9).
 - **Expectation (public Linux board table, inferred for the DM8).** GPIO 1 is the converter serial clock, GPIO 3 the data out, GPIO 5 and 6
   the active-low chip selects, and GPIO 22 the mute line. The DM8 board wiring is not documented; see [devices/dm8/README.md](../dm8/README.md).
 - **Established (converter datasheets, not the ICE1724).** The converter frame is 16 bits: two chip address bits, a fixed write bit, a
