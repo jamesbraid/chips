@@ -145,6 +145,7 @@ The word comes from the board's one-wire identity [8]:
 
 The word lives in kernel memory, not in a register, and the values above are software expectations. No hardware
 read confirms them.
+Public drivers choose the population differently (software expectation, not a hardware statement). Linux mainline `db2ddb871435`: `arch/mips/pci/pci-xtalk-bridge.c` (`bridge_setup_ip27_baseio6g`, selected by Bridge board part `030-0734-` or `030-0880-`) gives PCI device 2 the BaseIO6G identity and device 6 the MIO identity, and `drivers/mfd/ioc3.c` (`ip27_baseio6g_setup` and `ip27_mio_setup`) both call `ioc3_kbd_setup`, so Linux enables keyboard and mouse on both. OpenBSD `2df91d80c104` (`sgi-is-alive-at-7.9`), `sys/arch/sgi/pci/ioc.c`: on an Origin 2000 Bridge it attaches the keyboard controller only on device 6 and chooses by PCI device number without reading the board part, so a BaseIO-G's base IOC3 gets the standard BaseIO set.
 
 ## Board identity on the Bridge one-wire bus
 
