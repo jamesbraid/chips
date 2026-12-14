@@ -37,9 +37,9 @@ flasher shows the same 8x store ([IP35 boot flash](../ip35/boot-flash.md#what-th
 
 ## Entry points at the start of the flash
 
-Ten branch stubs, eight bytes apart (a jump and its delay slot each), start the flash; the shipped IP27 PROM image
-opens with eight such pairs covering its first sixty-four bytes. The IRIX 6.5.7 SN0 address header names each as a
-compatibility KSEG1 address (**established**):
+Twelve branch stubs, eight bytes apart (a jump and its delay slot each), start the flash, counted in both shipped IP27 PROM
+images (an earlier count of eight came from decoding only the first sixty-four bytes). The IRIX 6.5.7 SN0 address header names
+the first ten as compatibility KSEG1 addresses (**established** for the names; **observed** for the count of twelve):
 
 | Address | Role |
 |---|---|
@@ -53,8 +53,10 @@ compatibility KSEG1 address (**established**):
 | `0x1fc0_0038` | launch a secondary processor (OpenBSD calls it by address to start its second processor) |
 | `0x1fc0_0040` | wait for a secondary processor |
 | `0x1fc0_0048` | poll a secondary processor |
+| `0x1fc0_0050` | no header names it; present in both shipped images; the PROM printf per [PROM node numbering](prom-node-numbering.md) |
+| `0x1fc0_0058` | no header names it; a subroutine call that returns to its caller, not a jump (what it does is unknown) |
 
-The PROM printf is at `0x1fc0_0050` ([PROM node numbering](prom-node-numbering.md)). The flash timing is carried by
+The slot table cannot be longer than twelve: the configuration block starts at `0x60` and, in the real image, the word after the last slot is that block's first field ([handoff structures](firmware-handoff-structures.md)). The flash timing is carried by
 the Hub's memory and directory unit (five-bit cycle timing at bit 49 and five-bit write timing at bit 44 of
 `MD_MEMORY_CONFIG`, each with a programmed reset default, and the flash-ready bit in the slot-status register), which
 is why the flash is a memory-and-directory device; no register among the thirty-nine of that unit in the IRIX
