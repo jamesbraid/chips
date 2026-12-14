@@ -92,7 +92,7 @@ What a model of the L2 needs for an Altix 3700, 3700 Bx2, 4700 or 450, graded an
 | Section | Answer |
 |---|---|
 | register map | Not applicable: the L2 is a board with its own CPU and firmware, not a memory-mapped device; "a node never reads or writes an L2 register" (page intro) |
-| reset values | Not applicable: no registers are visible to a node; the L2's own boot images are in [what it is](#what-it-is) and the sysco board contract ([L2 board contract](https://github.com/jamesbraid/sysco/blob/main/platforms/l2/board-contract.md)) |
+| reset values | Unknown: what the L2 itself does at power-on and reset (a node sees none of it; its boot images are listed in [what it is](#what-it-is)); would be settled by a read of the L2 boot image and the sysco [L2 board contract](https://github.com/jamesbraid/sysco/blob/main/platforms/l2/board-contract.md). |
 | bring-up sequence | [What a host sees of it](#what-a-host-sees-of-it) (PROM mediation on SN2, firmware replacement) and [what it is](#what-it-is) (boot and kernel images, `flashsc --l2recover`) |
 | interrupts | Not applicable: the L2 raises no interrupt to a node; a node talks to its own L1 over the UART and the L1 forwards, see [what a host sees of it](#what-a-host-sees-of-it) |
 | DMA and descriptor formats | [What a host sees of it](#what-a-host-sees-of-it) (messages carry a target address whose type field names L1, L2 or L3) and the router packet in [sysco](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l2/router-packet.md); the L2 has no DMA |

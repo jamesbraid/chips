@@ -234,7 +234,7 @@ state codes, the work done at L1 `0xffe7296c`, and the L2 controller.
 | software expectations | [Call chain](#call-chain-established) and [objects](#objects-established-every-routine-read) |
 | pixel formats and arithmetic | Not applicable: the tunnel carries scan-chain bits of a router and no pixel data |
 | algorithms | [Packed position to address](#packed-position-to-address-established-arithmetic-inferred-reading) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
-| errata and driver workarounds | Not applicable: none is named in the objects read in full or in the Linux headers; the one caution (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
+| errata and driver workarounds | The one caution recorded (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established); the objects read in full and the Linux headers name no other erratum. |
 | board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (the L1 shares the scan chain with an RJ45 probe connector) and the L1 link in [the L1 page](../l1/README.md) |
 
 Checklist: complete

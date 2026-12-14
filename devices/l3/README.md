@@ -52,12 +52,12 @@ No SGIconsole product disc or L3 software newer than 1.62.0 is held.
 | DMA and descriptor formats | [What the sources say](#what-the-sources-say) (the address field with its type nibble) and the shared router packet in [how the L3 reaches the controllers](#how-the-l3-reaches-the-controllers) |
 | byte order | Unknown: the wire format between an L3 and an L2 beyond the shared router packet is not read; would be settled by reading the held `libsnxsc` 1.62.0 (package `snxsc_l3`) or a capture of an SGIconsole talking to an L2; the L1 packet fields are big-endian, see [L1 message body](../l1/host-link.md#message-body) |
 | error behaviour | Unknown: how an L3 reports or handles controller errors is not read; would be settled by the same `libsnxsc` reading or an SGIconsole capture; see [open](#open) |
-| timing and ordering | Not applicable: the L3 is not in any node or boot path; a modelled machine boots without it ([what a model needs](#what-a-model-needs)) |
+| timing and ordering | Unknown: how the L3 orders its console and controller traffic; the page records only that no node or boot path depends on it ([what a model needs](#what-a-model-needs)); would be settled by the SGI L3 controller software, which is not held. |
 | revision differences | [What the sources say](#what-the-sources-say) (SGIconsole 2.1 limits, package `snxsc_l3` 1.62.0) and [open](#open) (no newer L3 software held) |
 | software expectations | [What a model needs](#what-a-model-needs) |
 | pixel formats and arithmetic | Not applicable: a console host with no pixel data |
-| algorithms | Not applicable: the page records no computation on the L3 side |
-| errata and driver workarounds | Not applicable: no erratum or workaround is recorded for a console host that a node never contacts |
+| algorithms | Unknown: whether the L3 software computes anything of its own (the page records none); would be settled by the SGI L3 controller software, which is not held. |
+| errata and driver workarounds | Unknown: whether any erratum or workaround exists for the L3 software; none is recorded and a node never contacts it; would be settled by the SGI L3 controller software release notes, not held. |
 | board wiring | [How the L3 reaches the controllers](#how-the-l3-reaches-the-controllers) (Ethernet to the L2 subnet, USB or RS-232 to an L1) |
 
 Checklist: complete
