@@ -148,3 +148,11 @@ is right); a timed console capture from start of tune to the end of diagnostics 
   descriptor, or whether a write to a live entry takes effect. The RAM is 16 entries of 12 bytes at `0x400` (established); its sharing between channels
   is not. Settled by running the analog output on a self-linked entry on a real Octane, writing that entry's address or length mid-stream, and
   reading `0x4f8`, `0x4fc` and the output.
+
+## Unknown
+
+- Whether control-word bit 2 ends a transfer, or the ring runs on until the `0x88 = 2` write (the start-strobe reading above), and what it does
+  with chained descriptors or reprogramming while running. A read of `0x58` on a real Octane during the tune would settle it.
+- Whether the master select takes effect without a reload of the generator. A capture of the output rate with the select written before and after the load would settle it.
+- Which bits of `0x58` other than 0, 25 and 31:29, and bit 9 of `0xa0`, do anything (see [the RAD1 page](../../devices/rad1/facts-outside-registers.md)).
+- Whether the tune is audible on a real Octane, and its real duration.
