@@ -136,11 +136,22 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 - The ten silicon errata of the R10000 errata list for revisions 2.3 to 2.5 do not concern secondary-cache ECC. The closest are the two that concern how an Error completion response is associated with a speculative load, store or prefetch (errata 9 and 10). Established for what that list says. Errata for later revisions are not held, so whether any later erratum touches ECC is unknown.
 - The Cache Error handler's choice to treat a clean line as disposable is IRIX policy, not a hardware workaround.
 
+## Board wiring
+
+What the held documents say about where the processor's error signals and the SCCorEn mode bit go on one board. Read for this section: the R10000 manual and NEC UM4 chapter 9 (signal behaviour, as above), and the CRIME 1.5 specification (revision 0.3, 2 June 1997) sections 2.3.15, 5.2 (Figure 5-2), Table 5-5, 8.5 (Table 8-1) and 9.2.15.
+
+- O2: SysCorErr* is wired to CRIME's CPU_SysCorErr_n input, described as the processor reporting a corrected single-bit error on an internal data path (CRIME 1.5 section 2.3.15, printed p. 2-12; pin list and the processor-to-CRIME connection drawing, Figure 5-2, printed p. 5-4). Established for the specification. The signal asserts for corrected data and tag errors alike (NEC UM4 printed p. 196).
+- CRIME turns each assertion into interrupt status bit 30, which feeds processor interrupt level 6 with the other interface errors (Table 5-5, printed pp. 5-18 and 5-19, and the note above it). Established for the specification; the specification's section 9.2.16 text says level 7 for the same grouping, so the specification disagrees with itself and the level is unresolved.
+- CRIME keeps no counter of these events and expects software to count them (section 9.2.15, printed p. 9-6). Established for the specification.
+- SysUncErr* does not appear in the CRIME 1.5 pin list or block diagram. Inferred: the O2 reference design leaves the uncorrectable tag-error output unconnected to CRIME. A processor module could still use it, and none of the held documents says.
+- SCCorEn: the CRIME 1.5 mode table (Table 8-1, printed p. 8-5) lists bit 14 with default 0 and the text "secondary cache access always through the corrector", followed by question marks. That text is the reverse of the manual's meaning of a zero (check parity first, correct only after a parity error), and the mode word itself comes from a serial ROM programmed per processor speed (printed pp. 8-2 to 8-5). Established that the specification lists default 0; the meaning is a conflict the specification marks as doubtful, and the word a shipped module carries is unknown.
+- Octane, Origin and other boards: the held documents give no schematic or connector pin list for SysCorErr*, SysUncErr* or SysAD[14]. Unknown.
+
 ## Unknown, and what would settle it
 
 - **Full syndrome decoder.** The manual gives the matrix and not the decoder, so classification is only established for one or two bad bits. Settled by a decoder published for the part, or a fault-injection capture on a real processor under a stated plan.
 - **Parity-bit-only error.** The manual does not say which signal results when only ECC[9] is wrong and the nine-bit syndrome is zero. Settled by the manual's signal description or a capture.
-- **SCCorEn on a given system.** Whether SysAD[14] is wired, and to which value, on any particular processor module. Settled by the module's schematic or its reset capture.
+- **SCCorEn and the error outputs on a given board.** Which SysAD[14] value each shipped module's reset word carries, where SysUncErr* goes on the O2, and where either error output goes on the Octane, Origin and other boards. The CRIME 1.5 specification, the R10000 manual and NEC UM4 were read for this (see Board wiring) and do not say. Settled by a Config read (bit 14 is SK, the SCCorEn mode bit) from each module, a module schematic, or the Octane and Origin interface specifications.
 - **Secondary block size.** The block size of the fitted secondary cache sets which index width the SIdx field carries. Settled by the cache size and line configuration of the system.
 - **D and TA bit values.** The manual gives the way layout of the D and TA fields (`way1 || way0`) and not what value marks a failing way or tag condition. Settled by a capture of CacheErr after a known fault.
 - **R12000 silicon.** The R12000 documents print the same matrices and list no change, but no capture shows what an R12000 part does. Settled by a fault-injection capture on an R12000 under a stated plan.
@@ -164,6 +175,6 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 | pixel formats and arithmetic | Not applicable: error protection for cache arrays; no pixel data |
 | algorithms | [Check bits for the secondary data array](#check-bits-for-the-secondary-data-array) and [Check bits for the secondary tag array](#check-bits-for-the-secondary-tag-array) |
 | errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |
-| board wiring | Unknown: which value each processor module drives on SysAD[14] (SCCorEn) and where SysCorErr* and SysUncErr* go; would be settled by a Config read (bit 14 is SK, the SCCorEn mode bit) from each module or the module's schematic |
+| board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
