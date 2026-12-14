@@ -58,6 +58,9 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 - **PROM, serial.** UART 1 is the PROM's console and UART 2 its second port, both 16550 compatible, initialised with line
   control 0x80, divisor (12 for 9600), line control 3, interrupt enable 0, modem control 3 and FIFO control 7.
 
+- Floppy status register A: the PROM's `dir fd(0)\` on a one-file FAT12 disk lists the file without an "IO error" when the register does not read with bit 7 permanently set; with bit 7 always set (the value of an unclaimed port) the same command fails on the Visual Workstation 320 (software expectation; seen on an emulator run, not on hardware, so the requirement is that the register be claimed by the floppy controller and not read as an unclaimed port).
+
+
 ## Board wiring
 
 - **GPIO at 0xfc0.** The block's data byte `p1_data`. The low seven bits are the board revision per Linux and the PROM; the

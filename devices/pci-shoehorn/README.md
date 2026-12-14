@@ -40,6 +40,18 @@ Status: draft, not independently reviewed.
 | Origin 200 (GIGAchannel) | unknown. A `030-1275-004` board appears in a photograph from a reseller lot that included an XBOX cabinet, but no capture shows one fitted in that cabinet's five XIO slots | unknown |
 | Origin 3000 and later | unknown. No source addresses an XIO slot there. The PCI carriers on those machines are XBridge-based and separate ([origin300-pci-expansion-module.md](../../platforms/bricks/origin300-pci-expansion-module.md)) | unknown |
 
+
+Platform attribution (three sources, reconciled). The 030-1275 board is a cross-platform XIO-to-PCI adapter, used on both Octane and Origin 2000; the reseller's "Origin 200" attribution is the weakest source.
+
+1. Octane: a web parts catalogue lists `030-1275-003`, `-004` and `-005` as "Octane 1 Slot PCI Shoehorn" (type "IP30 Option Board"; a catalogue record, not a capture). A real Octane2 inventory then shows `XTALK_PCI Board: part 030-1275-005 rev A` at `/hw/node/xtalk/10` beside an Octane PCI module at `xtalk/13`, so the Octane fitment is observed.
+2. Origin 2000, the strongest evidence: a real PROM 6.156 transcript prints "Found an io Board with nic 030-1275-002" and "...-004"; its PROM `hinv` shows `XTALK_PCI IO Board` at io5 and io6, each on a Bridge Rev 4, and a separate `PCI_XIO IO Board` at io2 on a Bridge Rev 3. The "Origin PCI XIO board, module 1 slot 2: Revision 3" line therefore belongs to the PCI_XIO cardcage (part `030-1062-002`, see [the shoebox page](../pci-shoebox/README.md)), not to a shoehorn. An owner's Origin 2000 `hinv -mv` lists two shoehorns as `XTALK_PCI Board: part 030-1275-004 rev A` at `/hw/module/1/slot/io9/xtalk_pci` and `part 030-1275-003 rev A` at `.../io3/xtalk_pci`.
+3. Origin 200, the weakest: a reseller listing of a `030-1275-002` rev B board labelled Origin 200 by the seller. A real Origin 200's own Bridge board reports `030-1244-001`, not 030-1275.
+
+`030-1275-004` appears on both an Octane and an Origin 2000, the same revision on both platforms. Which platform a given physical unit came from, and the exact nic-to-board mapping in the Origin 2000 transcript, are unknown (a fuller capture would settle them). On Origin 2000 the reserved PCI-expansion XIO slot is io2, XIO widget 12 (physical port 4) per the Origin/Onyx2 Hardware Quick Reference Booklet and SGI 108-0175-001; a real shoehorn was seen at io5 and, per one listing, io3, so the board fits any empty XIO slot.
+
+The IP27 PROM's board part-number prefix table has no entry for `030-1275`, so the PROM types the board as unknown and `hinv` lists it only through its PCI functions; no "PCI XIO board" line is printed for it (software expectation, PROM disassembly). In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
+
+
 ## Slot and card
 
 - **One PCI slot, software slot 1.** On Origin 2000, the card behind the board appears in hardware graph paths
@@ -88,6 +100,10 @@ Status: draft, not independently reviewed.
 - [pci-shoebox.md](../pci-shoebox/README.md): the three-slot Origin 2000 PCI carrier, a different board with a different part.
 - [octane-pci-module.md](../octane-pci-module/README.md): the three-slot Octane PCI card cage.
 - [interconnect-naming.md](../../references/interconnect-naming.md): the names the IP27 board list gives the PCI boards.
+
+- XBOX / GIGAchannel: the Origin 200 external XIO expansion enclosure, an external Crossbow reached over Crosstown cables (SGI 007-3708-002). The photographed cabinet's preprinted model number reads CMN A019, it has five XIO slots silkscreened 15 to 11, a Crosstown panel labelled XIO A and XIO B, four PCI openings labelled 0 to 3, a 100 to 240 V, 6 to 3 A, 720 W rating and backplane `030-1250-00x` (last digit illegible); "CRAYLINK" on it is a paper site label, not a port. It is not a shoebox and not a shoehorn.
+- The Origin 2000/Onyx2 three-slot carrier is the "PCI Carrier Assembly" (SGI 007-3456-003 printed pages 34 and 98: two full and one half PCI slot in XIO slot 2, 75 W). The word "shoebox" never appears in that manual; a different manual (007-0911-180 printed page 83) ties it to the `io2/pci_xio` board. A preterhuman wiki and an interior photograph show a three-slot XIO PCI card cage that registers in `hinv` as "XIO PCI adapter", in two physically distinct variants (the Octane module and an Origin 2000 variant whose own assembly part number is not established; the one part number in the sources, 040-1358-001, is a bottom-lid bracket).
+
 
 ## Behaviour checklist
 

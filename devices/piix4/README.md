@@ -43,6 +43,10 @@ code on [boot-and-detection](../../platforms/visws/boot-and-detection.md).
 | HAL | reads `pmsts`, writes `pmen` 0x0100 and `pmcntrl` 1, suspends by writing `pmcntrl` 0x2000, writes bit 0 of GPOREG byte 1 (GPO8), sets `f0_rtccfg` bit 2 before the extended clock RAM, reboots by writing 0x06 to the reset control register on all but the earliest boards | |
 | Linux | powers off with `pmcntrl` 0x2000 and, up to 2.6.20, a shutdown special cycle through the host bridge; reboots with 0x06 to `rc`; reads `gpireg` byte 2 | |
 
+- The PROM chooses between two clock RAMs, the PIIX4's 256 bytes and the Super I/O's 64 bytes, by bit 0 of the PIIX4's RTC configuration register (`0xcb`): its `dumpcmos` shows them separately and `dumpcmos -3` the 307's (software expectation, PROM; the PROM's own decode is not archived). A model that served both from one array would show the same bytes in both.
+- NT 4.0 and Windows 2000 shut the machine down through the power-management block (`pmcntrl`, see the HAL row above) on both the 320 and the 540 (software expectation, from emulator runs).
+
+
 ## Board wiring
 
 - **Board id, GPI21 to GPI18.** `gpireg` bits 21:18, port 0xfb2 bits 5:2: 0 on a 320, 1 on a 540 in the firmware's and Linux's

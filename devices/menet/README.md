@@ -85,6 +85,10 @@ functions hang on `pci/4`, so the example and the device numbers agree. No real 
   for the driver's behaviour. Whether a real MENET carries such a record on its IOC3 buses is **unknown**. IRIX never
   reads those buses for a MENET chip, and no real listing shows a per-chip record.
 
+- The IOC3 PCI devices sit at 0 to 3 on every real listing; the manual's serial-test example path ending `/menet/pci/4` agrees, because IRIX hangs a dual-slot chip's SuperIO functions on its second slot's vertex, so device 0's serial ports appear under `pci/4` (and devices 1, 2 under `pci/5`, `pci/6`). No device answers PCI configuration at 4 to 7 (inferred).
+- OpenBSD gives serial ports only to a MENET chip with `pa_device != 3`, which agrees with the IRIX words (software expectation).
+
+
 ## Where each behaviour lives
 
 The board has no register set of its own: its only programmable parts are the Bridge and the four IOC3s. Each
@@ -129,6 +133,7 @@ Other software's view is the only driver-specific treatment of it (software expe
 - The configuration-space subsystem value a real IOC3 returns on a MENET. A read-only configuration read on a real
   board would settle it.
 - Whether the `0x31` and `0x01` words hold for every board revision. Three boards are documented.
+- The MENET board identity record bytes (part `030-0873-`, name `MENET`, revisions C, J and A seen) follow the 64-byte two-page layout of the BaseIO record, whose CRC-16 residue after each page is `0xb001`; the byte-for-byte contents of a real board's record are not captured (unknown; would be settled by a dump of a real MENET's one-wire memory).
 
 ## Sources
 

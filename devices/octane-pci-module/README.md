@@ -100,7 +100,7 @@ Bridge devices and the guide numbers none of them.
 Device N: INTA and INTC reach Bridge interrupt pin N, INTB and INTD reach pin `N ^ 4`, so slot 1 uses pins 1 and 5, slot 2 pins 2 and 6, slot 3 pins 3 and
 7. **Inferred.** Two public drivers agree on this default (OpenBSD `xbridge_intr_map`, whose header comment says pins B and D of devices 0 to 7 map to sources
 4 to 7 then 0 to 3; Linux `pci-xtalk-bridge.c`, `int_mapping[slot][1] = slot ^ 4`), and IRIX's `pcibr_intr_bits` applies it (below). Both drivers also override it per
-board (Linux for the IP27 BaseIO and the IP30 system board), so it is a property of each board's traces and no trace of this module is held; a rule that matches every
+board (Linux for the IP27 BaseIO and the IP30 system board, both to pin 4, and the Origin 200 board to pin 3; OpenBSD notes that the wiring of pin B may vary and routes an onboard IOC3's pin B to the first empty slot), so it is a property of each board's traces and no trace of this module is held; a rule that matches every
 platform is not independent evidence for this one. The Bridge's pins send an XIO interrupt packet to HEART (widget 8); which bit is the OS's choice,
 a software expectation for Linux's code and unknown for IRIX. The Bridge's own interrupt registers are on [the Bridge page](../bridge/README.md#register-inventory). Cards that use INTB (an add-in IOC3's SuperIO) are where a wrong rule would show.
 
