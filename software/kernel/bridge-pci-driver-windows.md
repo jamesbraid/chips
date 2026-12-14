@@ -63,6 +63,21 @@ Established from `pcibr_dmamap_alloc` 0x20c0 and `pcibr_dmatrans_addr` 0x2e28:
 - A translation-entry (mapped) DMA address is `0x4000_0000 + (entry index << 14)`, each entry mapping a 16 KiB page (0x2430). The entry word carries the crossbow widget number in bits 15:8 and bits 4:0 are flags (`pcibr_flags_to_ate` 0x47f0): bit 0 valid and bit 1 coherent always; bit 3 prefetch for a data stream (DMA data, or an explicit prefetch request) and cleared for a command stream; bit 4 barrier for a command stream (or explicit); bit 2 precise by request.
 - A direct 32-bit DMA address is in the 2 GiB window from `0x8000_0000` (the limit `0x8000 << 16` at 0x2f88); 64-bit direct addresses carry attributes in the top bits (bit 59 prefetch, 58 precise, 56 barrier, 55 swap, target widget in 63:60; helper at 0x1f0c).
 
+## XBridge mapping rules in IRIX 6.5.30
+
+Software expectation (`unix.IP27` and `unix.IP35` disassembly). On an XBridge IRIX places a mapping's swap request as follows. The 6.5.5
+and 6.5.7 source does not know the XBridge.
+
+| Window | Where IRIX puts the swap request |
+|---|---|
+| 32-bit direct | Device register bit 19, per request. |
+| 64-bit direct | Address bit 55: set by a byte-stream request, cleared by a word-values one. The Device register is never consulted and never gets bit 19. |
+| Translated | PCI address bit 29, starting from the slot's bit-20 shadow. It never writes Device bit 20. |
+
+In PCI-X mode a 64-bit mapping keeps only attribute bits 55 and 56. IRIX never sets ATE bit 5. Control bits 22 and 23 and Device bit 13
+follow the Bridge's first-use and per-PIO-mapping rules. The IP27 addresses for the programmed-I/O placement routine are on
+[the Bridge byte-order page](../../devices/bridge/byte-order.md).
+
 ## PCI addresses IRIX assigns to base-address registers
 
 `xbridge_attach` builds three allocation maps of PCI address space in the soft state with `pciio_device_win_map_new` and `pciio_device_win_populate` (IP30 `xbridge.o` 0x644 to 0x6ac; IP27 0x684 to 0x6e8, same values), granule 1 MiB unless stated. The base passed is `0x200000` (the register `s5` holds the constant `lui 0x20` from 0x47c to 0x658, read in both builds).

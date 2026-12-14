@@ -127,6 +127,97 @@ Consequences for the questions that keep coming up:
 - Which Origin 200 slots are 32-bit or 64-bit, and whether the `xg` adapter's slot is 64-bit, is board wiring: unknown
   from the Bridge side.
 
+## Where software programs byte order: IRIX defaults, card flags and the unresolved 64-bit placement
+
+- IRIX 6.5.30 sets swap per mapping request, from the driver flag word (the direct window writes Device bit 19, the translated window
+  bit 20). A request that conflicts with a live mapping in the same window of the same slot fails. At attach the kernel reads each
+  device register, adjusts non-swap bits and writes it back, so bits 13, 19 and 20 start as firmware left them. Device(x) bit 22 is
+  written only by `pcibr_device_flags_set`, whose one caller (a Fibre Channel driver) passes a no-write-gather flag. No caller of the
+  whole-slot endianness routine exists in either kernel by the call patterns searched (direct `jal`, provider-table loads, `jalr`
+  through offset `0xf0`); a run-time computed dispatch would not be found. Established (disassembly).
+- Flags requested by driver (6.5.30): QLogic ISP1040 `ql` byte stream and 64-bit, on firmware load, queues and data; IOC3 `ef`
+  neither; Tigon 2 `eg` neither; BCM5701 `tg` (SGI subsystems `10a9:8010` to `8012`) neither; BCM5704 and 5704S `tg` (`10a9:8013` and
+  `8014`) byte stream when PCI State bit 2 is set and neither when clear; Xframe `xg` byte stream (the `xg` object is IP35's, run on
+  an Origin 200: a configuration IRIX does not ship). Card-side values IRIX leaves: Tigon `HostCtrl` `0x22000022`, mode word
+  `0x4000020c`, `PciState` `0x760600b4`; BCM5701 `MODE_CTL` swap group `0x36` cleared; BCM5704 group all set (bit 2 set) or cleared
+  (bit 2 clear); `MISC_CTL` `0xba` on every path; Xframe `SWAPPER_CTRL` `0xffffeaff_abffbfff`. The `tg` driver tests only PCI State
+  bit 2 (for the 5704 and 5704S), never bit 4. Established (disassembly). The Tigon bit-18 naming (`0x00040000`,
+  `TI_PCISTATE_NO_SWAP_READ_DMA` in NetBSD `if_tireg.h`; Linux `acenic.h` names every other set bit of `0x760600b4`) is public-source
+  naming only; no held Tigon document defines the bits. 6.5.5 and 6.5.7 differ for QLogic: they map the queues through the translated
+  window with word-value order, where 6.5.30 uses byte stream and the 64-bit direct window for queues too (software expectation).
+- OpenBSD sets Device bits 19 and 20 on every slot except IOC3, IOC4 and RAD1 (cleared there; `xbridge.c` lines 2456 to 2468, 7.9
+  branch) and confines DMA to the 31-bit direct window. Neither Linux nor OpenBSD sets bit 13. Software expectation.
+- Which placement a swap-clear 64-bit DMA data phase gets is unresolved, and the Bridge documents conflict. Specification Table 36 refers
+  to Appendix A for DMA, giving whole-doubleword reversal `7 - k` for a 64-bit phase (Table 80) and `k ^ 3` for a 32-bit phase. The
+  driver guide defines the swap-clear order as `k ^ 3` without a width condition. The `tg` BCM5701 descriptors are right only under
+  `7 - k`, and `eg` Tigon only under per-word reversal without half exchange (`k ^ 3`). Neither placement applied at both widths
+  satisfies both drivers; they agree only if the BCM5701 runs 64-bit phases and the Tigon 2 runs 32-bit phases (card premises: BCM57XX
+  guide 57XX-PG105-R Tables 102, 103, 112 (printed p. 239) and 115; public `tg3` and `acenic`). Unknown for hardware placement; IRIX's
+  expectation is established from the disassembly, which is not a hardware fact.
+- Where the width is stated: Origin Servers Technical Report (April 1997) section 2.2.4 p. 26 and section 2.3.4 pp. 31-32, and
+  Origin200 Owner's Guide 007-3415-003 printed pp. 7 and 12: the Origin 200 base board bus is PCI-64 with slots taking 32- or 64-bit
+  cards. 007-3439-002 Figure 2-25 (printed p. 69): the Origin 2000 BaseIO IOC3 and SCSI sit on a "32-bit Parent PCI bus". OCTANE Technical
+  Report p. 2-25: the IOC3 "connects via a 32-bit PCI interface". The BCM570x samples REQ64 at reset into PCI State bit 4 (57XX-PG105-R pp.
+  207 and 721, Table 177 p. 333). Established per the cited text. No document says whether the Origin 200 board drives REQ64# at reset,
+  and IRIX never tests a bus-width bit (BCM570x PCI State bit 4, Tigon `PciState` bit 20) nor sets Device(x) bit 22 (disassembly). Unknown
+  for each slot's width; would be settled by an Origin 200 board document naming the REQ64# reset driver, or a physical measurement.
+- IOC3 DMA with swap set moves every byte to position XOR 3 within its 32-bit word relative to the swap-clear placement. Established for
+  32-bit data phases from Table 36 with Tables 65-68 against 73-76 and the guide's two orders. The absolute hardware result is unknown
+  because the IOC3's own swap-clear placement is undocumented (no IOC3 specification held).
+- RAD audio card (PCI `10a9:0005`) on an XBridge or PIC: IRIX `rad_dd` (IP27 and IP35 builds) maps with flags `0x50` (try 64-bit direct
+  `0x40`, barrier on and prefetch off `0x10`, neither byte-stream nor word-values). The address is the master widget in 63:60, barrier
+  (bit 56) set, prefetch, precise and swap (59, 58, 55) clear, plus the 48-bit physical address. The widget is never 0, so the upper 32
+  bits are non-zero and the card must drive dual-address cycles, or IRIX takes the fallback (the 32-bit direct window on conventional PCI,
+  a failed mapping on PCI-X). The driver writes a 64-bit address into the card (low half BAR0 `0x500`, high half `0x528`); within the
+  traced reach (25 instructions per address) it stores no 64-bit field in DMA memory, polls a completion word and registers no interrupt.
+  Established (disassembly). Unknown: whether the RAD ASIC turns those two registers into a DAC; its byte order; burst length; board number
+  (`RAD revision 13.0` in a real four-CPU Tezro inventory against board 12 on Octane); the IP35 `rad_dd` board-12 path against the IP30
+  object. See [the RAD page](../rad1/README.md).
+
+## Programmed-I/O placement, byte-order and the driver guide
+
+- IRIX 6.5.30 IP27 `pcibr_addr_pci_to_xio` (`0xc00000000006a114`): bit 13 of Device(x) is chosen for a mapping landing in a device window
+  from the byte-stream flag (`0x1000`); the flag is tested at `0x…6a2a8`, bit 13 is set at `0x…6a74c` and cleared at `0x…6a990`. A window
+  selector (spaces 8 and up) is replaced by the space IRIX recorded for that BAR (`0x…6a1cc` to `0x…6a218`); a ROM request becomes space 4
+  with the ROM's base (`0x…6a53c`). Space 4 or 5 adds `0x4000_0000` (`0x…6a478`), space 6 adds `0x8000_0000` (`0x…6a634`, `0x…6a638`),
+  space 2 adds `1 << 32` (`0x…6a680` to `0x…6a68c`). A mapping that fits no device window goes to a range above the face chosen by the
+  requested space (`0x…6a3c4` to `0x…6a3e4`). It claims Control bit 22 (memory) or 23 (I/O) on first use per space: the mode is computed at
+  `0x…6a494` to `0x…6a4b4`, the bit is set at `0x…6a888` for byte stream and cleared at `0x…6a9a4` otherwise, and a later conflicting request
+  fails. `pcibr_piomap_alloc` (`0x…6a9e4`) and `pcibr_piotrans_addr` (`0x…6acc4`) pass flags through unchanged. Established (disassembly).
+- Public Linux history names the space numbers: 1 ROM, 2 I/O, 4 memory, 5 32-bit memory, 6 64-bit memory, 7 configuration, 8 to 13 BAR windows
+  (linux-history `include/asm-ia64/sn/pci/pciio.h` at v2.5.0, lines 58 to 69); that IRIX 6.5.30 uses the same numbering is inferred.
+  `pcibr_slot_info_init` records every memory BAR (32- or 64-bit) as space 4 and every I/O BAR as space 2: the only stores into the
+  recorded-space field are 4 (`0x…750e0`, `0x…7515c`, `0x…75170`) and 2 (`0x…74ff4`), and a 64-bit BAR only advances the BAR index
+  (`0x…74f0c` to `0x…74f1c`). So a BAR-window mapping never reaches `0x8000_0000`; only a caller passing space 6 itself does. Kernel drivers
+  pass a BAR window selector (8 to 11), configuration space (7), or for the VME bridge (`universe_pio_setup`) space 5; none passes 6 or 2.
+  The user-level paths `pciba_map` and `usrpci_map` pass a run-time space, and the public `pciba` lists a 64-bit memory space
+  (`arch/ia64/sn/io/pciba.c` lines 178 to 182 at v2.5.0), so a user program may reach the 64-bit or I/O range (inferred); whether any
+  shipped program does is unknown. Established (disassembly) for the kernel facts.
+- RAD4 driver `rad4pciattach` (a PsiTech object): passes PIO flags of 0 on every mapping (`pciio_piomap_alloc` at `0x92c` BAR0 `0x80` bytes,
+  `0x95c` BAR2 8 MiB, `0xb70` expansion ROM; `pciio_piotrans_addr` at `0xa98`, `0xb2c`), spaces 8, 10 and 1. BAR2 is too large for a device
+  window so it goes through the `0x4000_0000` range, and Control bit 22 is therefore clear whenever that mapping exists since both memory
+  ranges share bit 22. Established (two disassemblies together).
+- IRIX 6.5.30 IO6 and IP27 PROMs change only Device(x) bits 11:0: a search of both listings finds no store to Control (offset `0x20` or its
+  data half `0x24`) within eight instructions of a constant that sets or clears bit 22 or 23. Inferred that firmware leaves Device bits 13 and
+  22 and Control bits 22 and 23 at reset (clear). OpenBSD's comment on its Control write says the swap "should not have been enabled by ARCS,
+  since IOC serial console relies on this" (`xbridge.c` lines 2086 to 2091).
+- Linux and OpenBSD clear Control bits 22 and 23 (mainline Linux `db2ddb871435`, v7.2-rc7, `arch/mips/pci/pci-xtalk-bridge.c` lines 677 to
+  681; OpenBSD `xbridge.c` lines 2085 to 2094, 7.9 branch). Neither writes Device(x) bit 13 or 22. Linux defines `BRIDGE_DEV_DEV_SWAP` and
+  `BRIDGE_DEV_DEV_SIZE` (`arch/mips/include/asm/pci/bridge.h` lines 664 and 655) and uses neither. Narrow accessors compute offset XOR
+  (4 - width) in software (OpenBSD `xbridge.c` lines 1626 to 1648; Linux `mangle-port.h`). OpenBSD exempts IOC3, IOC4 and RAD1 by vendor and
+  device ID from its software address correction; hardware DEV_SWAP has no notion of PCI identity. Software expectation.
+- The IRIX Device Driver Programmer's Guide 007-0911-210 ("Byte Order for PIO", printed pp. 718-719) says a 32-bit PIO to a 32-bit boundary
+  puts system-bus byte 0 on PCI byte 3 (its Table 20-1); 8- and 16-bit units are reached by XOR of the address and a 64-bit PIO is two
+  32-bit units with the more significant half at the lower PCI address. This matches specification Tables 73, 75 and 76. The guide gives
+  XOR 3 for 16-bit units, which lands a halfword at an odd address; specification Table 74 and both public drivers use XOR 2, and the table
+  governs. The guide describes no byte-stream PIO and no 64-bit device. Software expectation.
+- The XBridge's own swap tables (Tables 101 to 103, pp. 228-229; 109 to 111, pp. 232-233) are identical to the Bridge's: narrow-access
+  placement is offset XOR (4 - width) with the swap bit clear and a plain byte stream with it set, and a 64-bit device is offset XOR
+  (8 - width). Established (specification, per comparison of the tables). Unknown: whether revision 2 uses the target's negotiated
+  data-phase width for word placement through the 64-bit big-memory alias. The revision A specification places a big-endian word in
+  different PCI data lanes for a 32-bit phase (Table 111, p. 233) and a 64-bit phase (Table 115, p. 235), and its pin table says the
+  target acknowledges 64 bits with ACK64# (p. 37). Would be settled by a PCI capture recording ACK64# and the returned lanes.
+
 ## Unknown
 
 - Unknown: where a 1 to 3 byte trailing DMA transfer lands for word-value data-in. Would be settled by a bus capture or a
