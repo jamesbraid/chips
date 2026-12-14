@@ -73,7 +73,7 @@ MemEnd (bit 15) selects big-endian or little-endian for memory and device byte l
 | Origin 300, Onyx 300, Fuel, Tezro (IP35) | the flash word, and the 500 and 600 MHz rows in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | inferred |
 | O2, Octane | board strap or module word | see the byte-order pages above; the O2 secondary block-size strap is unknown |
 
-The IP27 flash holds the mode word inside an 80-byte configuration record laid over bytes `0x60` to `0xaf` (clocks, machine type, flash controller fields, firmware version). SGI's update procedure normally preserves the stored configuration and its reconfigure option sets CPU clock, Hub clock, machine type and cache capacity; all node boards in one Origin 2000 must match in speed (SGI diagnostic roadmap 108-0164-002, printed E-2 to E-3), and a node-to-node PROM copy needs equal clocks and equal secondary-cache capacities (IP27 PROM reference 108-0170-001, p. 4-34).
+The IP27 flash holds the mode word inside an 80-byte configuration record laid over bytes `0x60` to `0xaf` (clocks, machine type, flash controller fields, firmware version). SGI's update procedure normally preserves the stored configuration and its reconfigure option sets CPU clock, Hub clock, machine type and cache capacity; all node boards in one Origin 2000 must match in speed (SGI diagnostic roadmap 108-0164-002, printed E-2, PDF page 106, and E-4, PDF page 108; E-3 holds only the jumper figures), and a node-to-node PROM copy needs equal clocks and equal secondary-cache capacities (IP27 PROM reference 108-0170-001, p. 4-34).
 
 ## Revision differences
 

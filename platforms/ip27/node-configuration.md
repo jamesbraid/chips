@@ -24,11 +24,17 @@ software expectation taken from a shipped binary.
 
 ## Mixing node boards
 
-- **Established** (same manual, printed E-4): a system functions best when all node
-  boards, across every module and not only within one, share a PROM revision level.
-  All node boards must run at the same clock speed, and each must be flashed with the
-  correct user-entered values.
-- **Established** (same page): the rule is about board speed, not about the processor
+- **Established** (same manual, printed E-2, PDF page 106, the note under the clock
+  oscillator text): all node boards in an entire Origin 2000 or Onyx2 system must be
+  the same speed, and all midplanes jumpered to identical oscillator frequencies.
+  Mixing different-speed node boards within a module risks overclocking some of the
+  components, and CrayLink-connected modules jumpered to different speeds show
+  communication problems, typically excessive retries.
+- **Established** (same manual, printed E-4, PDF page 108): a system functions best when
+  all node boards, across every module and not only within one, share a PROM revision
+  level. All node boards must run at the same clock speed, and each must be flashed with
+  the correct user-entered values.
+- **Established** (the same two pages): the rule is about board speed, not about the processor
   part. The manual does not say whether a system may hold two processor types at
   once, so that question is unknown here.
 
@@ -175,7 +181,7 @@ boot took, so the grades below are inferred.
 
 ## Sources
 
-- SGI 108-0164-002, *Origin2000 and Onyx2 Diagnostic Roadmap*, printed E-4, PDF page 108.
+- SGI 108-0164-002, *Origin2000 and Onyx2 Diagnostic Roadmap*, printed E-2 and E-4, PDF pages 106 and 108.
 - SGI 108-0170-001, *Origin200/2000 IP27 PROM Technical Reference Manual*, printed 4-34,
   PDF page 88.
 - The PROM 6.156 payload, SHA-256 `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`,
