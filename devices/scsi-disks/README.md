@@ -27,6 +27,16 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
 CD-ROM drives (logical block length, MODE SENSE and MODE SELECT, what the PROMs and IRIX do with the INQUIRY text) are
 on [the CD-ROM page](cdrom.md).
 
+- **What the one posted listing also says.** The 1999 `fx` listing (comp.sys.sgi.admin, 1999-10-04, "Re: Fibre channel
+  striping performance", by an SGI Belgium systems engineer) is `fx` version 6.5 of 1999-07-11 on the O2's IBM DCHS04Y
+  system drive: "Drive buffered writes disabled" with command queueing enabled to a depth of 2; the poster says "the system
+  drive is shipped with CTQ enabled". The 2000 post is comp.sys.sgi.hardware, 2000-03-07, "Re: HD write-cache enabling ?"
+  (call write buffering via `fx -x`, then label, set, param, "rather dangerous for a journaling filesystem"). The 2001
+  listing is comp.sys.sgi.misc, 2001-06-22, "Re: recommended disk drive parameters to set in fx"; it is a user's listing
+  quoted in the post, the drive is not named, and it also reads "Drive buffered writes disabled". The 1999 and 2000 posts
+  carry their author's disclaimer that they are personal views, not SGI's; the 2001 post has none. These are evidence of
+  what shipped, not SGI documentation. Shipped default off stays **inferred** (one drive's listing plus statements).
+
 ## How the drive shows up
 
 A published Origin 200 `hinv -mvvv` lists the system disk as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
