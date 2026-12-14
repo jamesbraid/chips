@@ -102,8 +102,8 @@ reset behaviour, and no driver is held. The following are the only contract fact
 
 | Step | What | Grade |
 |---|---|---|
-| Install | an inst product from the HD I/O software CDs, with IRIX 6.5.4 or later from the same set; its name and file list are not held. After installation and a reboot `hinv` must print the XT-HDIO line | established (G3 p. 95); unknown (product and file names) |
-| Kernel driver | not held. The base kernel trees (6.5.22, 6.5.30 IP27 and IP35) carry no HD I/O object: a search of their strings finds the line in section 2 in `hinv` only | software expectation (absence from the IRIX releases examined) |
+| Install | an inst product from the HD I/O software CDs, with IRIX 6.5.4 or later from the same set; its name and file list are not held; the HD I/O 1.2 software disc (part 812-0958-004) is not held. After installation and a reboot `hinv` must print the XT-HDIO line | established (G3 p. 95); unknown (product and file names) |
+| Kernel driver | not held. The base kernel trees (6.5.22, 6.5.30 IP27 and IP35) carry no HD I/O object: a search of their strings finds the line in section 2 in `hinv` only; a name-only listing of 190 held 6.5, video and digital-media install discs finds no product or subsystem named `xthd`, `hdio`, `xt-hd` or `vl_xthd` (see [open questions](questions.md)), so the driver is not held as its own product either | software expectation (absence from the IRIX releases examined) |
 | User API | Video Library. A program includes `dmedia/vl.h` and `dmedia/vl_xthd.h`, links `-lvl`, needs `dmedia_dev` and `dmedia_eoe`, and uses DMbuffers | established (G2 p. 7, 9) |
 | Nodes | one video source (the video input), one video drain (the video output), one memory source and one memory drain; each transfer path has exactly one video node and one memory node | established (G2 p. 9) |
 | Device controls | device-dependent controls have the prefix `VL_XTHD_`: `EE_MODE`, `INTERFACE_PRECISION`, `LOOPBACK`, `OUTPUT_REPEAT` appear in the index, and the guide's examples set the sync source to `VL_XTHD_SYNC_HOUSE` | established (G2 index, pp. 33, 34) |
