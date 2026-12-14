@@ -6,6 +6,9 @@ Indigo2 captures). It sits on the HPC3's peripheral bus (PBUS): four PIO windows
 [registers-extra.md](registers-extra.md) (the HPC3 registers it uses), generated from [registers.toml](registers.toml) and
 [registers-extra.toml](registers-extra.toml).
 
+Also searched as: HAL2, A2 audio, "A2" (the `hinv` name), the Indy and Indigo2 audio chip, `hal2.h`, `a2_dd`, `haltwo`, the Indy audio module, Indy bell
+(its only PROM sound is the HAL2 start-up tune).
+
 **No HAL2 specification, schematic or data sheet is held.** Every fact comes from software: the IRIX `a2_dd.o` kernel driver
 (IRIX 6.5 base set, `usr/cpu/sysgen/IP22boot/a2_dd.o`, SHA-256 `fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516`), the IP22 PROM
 5.3 Rev E (`7b3eb338…`, see [prom-software.md](../../platforms/ip22/prom-software.md)), the public IRIX 6.5.7 header and audio diagnostics
@@ -214,3 +217,101 @@ Linux `sound/mips/hal2.c`, `hal2.h`, `arch/mips/include/asm/sgi/hpc3.h` (`db2ddb
 Read: `a2_dd.o` routines `hal2_probe`, `hal2_init`, `hal2_start_dma`, `hal2_stop_dma`, `hal2_configure_dma`, `hal2_configure_pio`, `hal2_write_dma_config`,
 `hal2_write_clockgen`, `hal2_calculate_rate_frac`, `hal2_create_mclks`, `hal2_create_clockgen`, `hal2_init_descriptor`, `hal2_init_aesrx` and `hal2_init_aestx` in full; the codec gain and subcode routines and the
 interface-parameter routines were read by their register stores only. The `a2_dd.o` reading is not yet in the inventory manifest.
+
+## Reset values
+
+**Unknown.** No source gives a reset value for any register. The shipped kernel driver does not assert reset before its first write; it
+writes `isr` = `0x18` directly, and the diagnostics assert reset first (write 0, wait 990 microseconds, write `0x18`, wait 70). A model must
+therefore not depend on a state before the first write. Settled by the HAL2 specification (not held; the Library has no HAL2 document under
+any title, only drivers and an emulator's notes) or by a hardware read before any write (needs the owner's approval; no Indy or Indigo2 audio
+module is owned).
+
+## Error behaviour
+
+- **Established** (HPC3 spec pp. 26-27): HAL2's FIFOs overflowing or underflowing because the PBUS did not serve them in time is, by the
+  specification's own definition, a failure; the specification's worst-case analysis has the least significant audio channel
+  ready about 32 microseconds after the start of the analysis, before the next request at 40, at a 25 MHz GIO clock.
+- **Software expectation** (kernel driver, PROM, diagnostics): software polls the busy bit of `isr` after each indirect access with no timeout in the kernel
+  driver. If the AES receiver probe does not read back what it wrote (`0xab` and `1`), the driver prints that the receiver is not responding
+  and fails. Bit 15 of `rev` set means no audio module and the driver and PROM stop.
+- **Unknown**: what HAL2 does on an underrun or overrun (silence, repeat or noise), whether any status bit records it (no register in any source does),
+  and the AES receiver's lock and error bits (`aesrx_sr` is not decoded by any software read). Settled by the HAL2 specification or a play test
+  that starves a channel, on hardware.
+
+## Timing and ordering
+
+- **Software expectation** (kernel driver, Linux, NetBSD): an indirect register write is data registers first, then the address; software waits for
+  `isr` bit 0 to clear before touching the data registers again. A rate change writes increment 0 and modulus `0xffff` first, then the master
+  select, then the new pair ([Clocks and sample rates](#clocks-and-sample-rates)). A reset sequence has the delays above.
+- **Established** (HPC3 spec pp. 26-31, a design analysis, not a measurement): the audio sample period is 20 microseconds at 48 kHz; the four
+  channels carry samples of 8, 16, 16 and 24 bytes; HAL2 holds one sample on the host side, moves it to the device side and requests PBUS
+  service about once per period, so HPC3 has about one period to respond. PIO to a PBUS device is limited to 480 nanoseconds so it cannot
+  starve DMA, and PBUS PIO and DMA alternate. The specification says PROM and battery-RAM PIO shall not happen while audio runs in real time.
+- **Unknown**: when a PBUS channel's buffer pointer advances relative to the stores (see [Not settled](#not-settled)).
+
+## Revision differences
+
+- **Inferred**: `hinv` prints `A2 revision 4.1.0` on Indy captures and `1.1.0` on Indigo2 captures (`rev` reads `0x4010` and `0x1010`); the board
+  value is bits 14:12 and the chip major and minor are bits 7:4 and 3:0 ([Where it sits](#where-it-sits)). The diagnostics accept board values 0, 1 and 4
+  and major revision 1.
+- **Unknown**: what differs between the Indy and Indigo2 audio modules beyond the revision, and whether the 64-bit IP26 and IP28 `a2_dd.o`
+  objects differ from the IP22 one in anything but word size. Settled by comparing those objects (held in the 6.5 base set) and by the HAL2
+  specification.
+
+## Software expectations
+
+- **IRIX kernel driver** (read in full for the routines named in [Sources](#sources); software expectation): no interrupts (it clears `xie` in every
+  descriptor and polls), the shipped `cfgdma` word `0x08248844`, the shipped PIO words, big-endian on every layer, port enable `0x1e`, PBUS drive
+  `0xf`, relay 1. The start-up order is in [Indirect registers](#indirect-registers).
+- **PROM**: plays the start-up tune through the AES transmitter only, with the same `cfgdma` word (channels 1 to 4) and PIO words.
+- **Linux and NetBSD**: use the interrupt, a four-sample FIFO per direction, and the word `0x8208844`
+  ([HPC3 PBUS configuration](#hpc3-pbus-configuration)). Neither has run from a little-endian CPU.
+
+## Sample formats and arithmetic
+
+- **Software expectation** (drivers): stereo samples are 16-bit; on every shipped big-endian CPU they are big-endian halfwords in memory, left before
+  right (the little-endian-CPU order is unknown: [DMA byte order](#dma-byte-order-with-a-little-endian-cpu)). The gain, attenuation and rate
+  arithmetic is under [Recording, stopping and the volume ranges](#recording-stopping-and-the-volume-ranges) and
+  [Clocks and sample rates](#clocks-and-sample-rates).
+- **Unknown**: the converters' resolution and the headphone volume window's range and zero (the converter parts are not named by any source).
+
+## Errata and driver workarounds
+
+- **Established** as to who writes what: Linux's comment says to ignore the specification's `cfgdma` word and use `0x8208844`, which differs from the
+  specification and the shipped code in one bit (`ds_16`); NetBSD copies it. What the chip needs is unknown ([HPC3 PBUS configuration](#hpc3-pbus-configuration)).
+- **Established** (HPC3 spec pp. 37 and 59): the HPC3 DMA interrupt status reads in two pieces, which the IRIX interrupt dispatcher handles; the
+  PBUS FIFO RAM write address is misaligned relative to the read address ([HPC3 errata](../hpc3/README.md#errata-and-driver-workarounds)).
+- Linux's receive stop writes only the load-enable bit with `ch_act` clear, which aborts without flushing ([Recording, stopping and the volume
+  ranges](#recording-stopping-and-the-volume-ranges)).
+- No HAL2-specific erratum is held. A HAL2 specification or an SGI service note would settle it.
+
+## Board wiring
+
+- **Established** ([Where it sits](#where-it-sits)): HAL2 is on PBUS PIO windows 0 to 3 of the first HPC3 (`0x1fbd8000` plus `0x400` each) and uses PBUS DMA
+  channels 0 to 3: codec output on 0, codec input on 1, the AES transmitter on 3 and, inferred, the AES receiver on 2. Its interrupt is the shared
+  HPC3 DMA line, local 1 bit 4 of INT2 or INT3.
+- **Inferred**: the relay pin (`relay_c`, written 1 by every driver) is the headphone-mode relay (a diagnostic comment); the jacks behind codec input select 1 and
+  the headphone volume window are unknown.
+- The audio module is on the Indy and Indigo2 boards; a server board with no module reads `rev` = `0xffff` (inferred, a diagnostic comment). The
+  converters and AES chips behind HAL2 are not named by any source, and the board schematic is not held; it would settle them.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register file](registers.md#registers) and [HPC3 registers it uses](registers-extra.md#registers) |
+| reset values | Unknown: no source gives any register's reset value ([details](#reset-values)); would be settled by the HAL2 specification or a hardware read before any write |
+| bring-up sequence | [Indirect registers](#indirect-registers) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [HPC3 PBUS configuration](#hpc3-pbus-configuration) |
+| byte order | [DMA byte order with a little-endian CPU](#dma-byte-order-with-a-little-endian-cpu) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Sample formats and arithmetic](#sample-formats-and-arithmetic) |
+| algorithms | [Clocks and sample rates](#clocks-and-sample-rates) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
