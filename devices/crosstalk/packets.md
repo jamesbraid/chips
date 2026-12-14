@@ -354,13 +354,13 @@ are swapped on the way back. A Hub keeps the TNUM of an incoming request
 | 3 | reserved | the Crossbow's micropacket-count table treats 3 like 2 for read response and write request (Table 25, p. 94), but nothing uses it |
 
 The Hub's incoming-request record uses the same encoding for its size field
-(0 = 8 bytes, 1 = 32 bytes, 2 = 128 bytes, 3 reserved). **Established.**
+(0 = 8 bytes, 1 = 32 bytes, 2 = 128 bytes, 3 reserved). **Software expectation.**
 
 **Data enables.** Only doubleword and quarter-line packets carry a data-enable
 word (Bridge spec section 7.2, printed pp. 86-87): a doubleword packet uses the
 low 8 bits to pick bytes of its one data doubleword; a quarter-line write uses 32
 bits, one per byte of its four doublewords. A full-line packet has no enables and
-transfers all 128 bytes. The enabled bytes need not be adjacent. **Established**
+transfers all 128 bytes. The enabled bytes need not be adjacent. **Software expectation**
 (Bridge). Whether a quarter-line *read* request carries enables, and what the
 enables of a read mean to the responder, is **unknown** (settling test: the Crossbow request-packet table for read packets): the Bridge spec
 describes enables for "the double-word read/write packets and the quarter
@@ -383,7 +383,7 @@ word would be `0xf0`, not `0x0f`. Either the two specifications number the
 enables from opposite ends, or "0x0f" is shorthand for the four enables in the
 low word. **Unknown.** Test: capture the enable word of any 32-bit register read
 and see whether its set bits are the low four or the high four of the byte field.
-Established either way: the 32-bit register is in the low half of the doubleword,
+Software expectation either way: the 32-bit register is in the low half of the doubleword,
 which is why software reaches every register at the 8-byte slot offset plus 4.
 
 Only doubleword packets reach a Crossbow or Bridge register. Any other packet
@@ -442,7 +442,7 @@ Crossbow spec p. 72), and SGI's Bridge text describes the whole 16 MB widget
 space as reached by doubleword packets. What a 1-, 2- or 4-byte store to a
 *device window* becomes (the enables chosen) follows from the same packet; the
 processor-side rules differ per host. **Inferred** for the device windows,
-**established** for registers.
+**software expectation** for registers.
 
 ### 4.2 Reads of a block
 
@@ -460,8 +460,8 @@ and 2.3.1.1). A Bridge picks the size by the kind of PCI read:
 Bridge spec printed pp. 72-74 (read buffers and prefetch) and 88; the
 precise-read shape and the attribute bits come from the XBridge specification
 0.5 section 9.3 (pp. 210-214) and the Linux Bridge header (`BRIDGE_DEV_PRECISE`,
-`BRIDGE_DEV_BARRIER`). **Established** for Bridge prefetch and buffers;
-precise reads are **established** for XBridge and **inferred** for the Bridge
+`BRIDGE_DEV_BARRIER`). **Software expectation** for Bridge prefetch and buffers;
+precise reads are **software expectation** for XBridge and **inferred** for the Bridge
 from the shared device-register bit.
 
 A response for a block read comes back as a read response of the same DS. Its
@@ -501,7 +501,7 @@ from the same source; the Hub keeps a bit vector of earlier request-buffer entri
 that must retire before a barrier operation is processed (IRIX 6.5.30 `hubio.h`,
 CRB register D). The Bridge sets the barrier bit from a per-device, per-page-entry
 or 64-bit-address attribute (Bridge spec Device(x) register; XBridge Tables 86-93).
-**Established** that the bit exists and who sets it; its precise ordering
+**Software expectation** that the bit exists and who sets it; its precise ordering
 guarantee on the wire is **unknown** (settling test: the specification's ordering-rules section).
 
 A read of a widget's **target flush** register (offset 0x50) completes only after
@@ -526,7 +526,7 @@ gets a programmable count of GBR packets per fixed interval at each destination;
 when it is spent the packet drops to the normal "remainder ring", which is served
 round-robin with a per-source weight of 1 to 8 packets (Crossbow spec section 3.1.3, pp. 71-72, and the arbiter text, pp. 119-120; OCTANE report 2.1.4; US 5,909,594 and US 5,784,569). This is arbitration
 inside a switch; it changes order and latency but not packet contents.
-**Established.**
+**Software expectation.**
 
 ## 5. Interrupts are write packets
 
@@ -560,7 +560,7 @@ repeated in the data (**inferred**: an interrupt is an ordinary write packet).
   Bridge header (`BRIDGE_INT_ADDR_FLD`, `BRIDGE_INT_ADDR_HOST`).
   An interrupt pin assigned to a device also flushes that device's write buffers
   first, so the interrupt packet follows the data on the wire (Bridge spec p.
-  118). **Established.**
+  118). **Software expectation.**
 - **Interrupt TNUM.** A Bridge's interrupt packets carry `0x18` + device number,
   or `0x1f` for errors (3.4).
 
@@ -568,11 +568,11 @@ repeated in the data (**inferred**: an interrupt is an ordinary write packet).
 
 | Host | Address the widget is told to write | Source | Grade |
 |---|---|---|---|
-| HEART (Octane, Octane2) | offset `0x80` of HEART's own widget space, where the IRIX 6.5 base-release HEART header places an interrupt status register | OpenBSD `sys/arch/sgi/xbow/xheart.c` (`xbow_intr_address = 0x80`); Linux `arch/mips/sgi-ip30/ip30-xtalk.c` (`HEART_INTR_ADDR 0x80`) | established (two public drivers agree on the value; that it is an interrupt status register is the IRIX header's statement, inferred here) |
-| Hub (Origin 200/2000/Onyx2) | address bit 47 set, plus `0x0180_0000`, plus offset `0x90`, the processor interface's "write to set pending interrupts" register; the node number is merged in through each Bridge pin register | Linux `arch/mips/sgi-ip27/ip27-xtalk.c` (`BIT_ULL(47) + 0x01800000 + PI_INT_PEND_MOD`), `arch/mips/pci/pci-xtalk-bridge.c`, `asm/sn/sn0/hubpi.h` | established (the public Linux sources; not cross-checked against a shipped binary) |
+| HEART (Octane, Octane2) | offset `0x80` of HEART's own widget space, where the IRIX 6.5 base-release HEART header places an interrupt status register | OpenBSD `sys/arch/sgi/xbow/xheart.c` (`xbow_intr_address = 0x80`); Linux `arch/mips/sgi-ip30/ip30-xtalk.c` (`HEART_INTR_ADDR 0x80`) | software expectation (two public drivers agree on the value; that it is an interrupt status register is the IRIX header's statement, inferred here) |
+| Hub (Origin 200/2000/Onyx2) | address bit 47 set, plus `0x0180_0000`, plus offset `0x90`, the processor interface's "write to set pending interrupts" register; the node number is merged in through each Bridge pin register | Linux `arch/mips/sgi-ip27/ip27-xtalk.c` (`BIT_ULL(47) + 0x01800000 + PI_INT_PEND_MOD`), `arch/mips/pci/pci-xtalk-bridge.c`, `asm/sn/sn0/hubpi.h` | software expectation (the public Linux sources; not cross-checked against a shipped binary) |
 | Bedrock | not examined for this page | | unknown. Settling test: in the Origin 350 generation kernel object, read the routine that programs a Bedrock's interrupt destination (the I/O interface register at `0x138`, devices/bedrock/README.md) for the address it hands each widget |
 
-**Established** for the first two rows above as software settings (public driver statements); the Bedrock row is unknown. What the host does
+**Software expectation** for the first two rows above as software settings (public driver statements); the Bedrock row is unknown. What the host does
 with the packet (decode vector, set a pending bit, raise a processor interrupt)
 is host-specific.
 
@@ -617,7 +617,7 @@ whose revision code is above 2, and 3 behind revision codes 1 and 2 (Crossbow
 revisions 1.0 and 1.1); a Hub writes 3 or 4 by the same rule, and the Hub header
 says 3 is required by Crossbow 1.1 (IRIX 6.5.30 `<sys/xtalk/xbow.h>` and
 `<sys/SN/SN0/hubio.h>`, the Crossbow credit constants of 4, 3 and 4).
-**Established** for the values. That the early revisions have three usable input
+**Software expectation** for the values. That the early revisions have three usable input
 buffers rather than four is **inferred** from the "required by" comment; the
 Crossbow spec describes four.
 
@@ -661,7 +661,7 @@ otherwise).
 A Hub tracks outstanding processor I/O requests per target widget in a "PRB" with
 a credit count and a mode: a plain mode in which writes wait for responses
 ("conveyor belt") and a "fire and forget" mode that does not wait (IRIX 6.5.30
-`<sys/SN/SN0/hubio.h>`, PRB register entries). **Established** that the
+`<sys/SN/SN0/hubio.h>`, PRB register entries). **Software expectation** that the
 mechanism and its two modes exist. Which credit counts and modes software
 programs for which widgets, and why, is **unknown** here: no shipped header or
 manual states it. Whether a write to a Crossbow's link-reset control returns a
@@ -683,7 +683,7 @@ map in the Hub (`IIO_IGFX_0/1`, offsets `0x400140` and `0x400148`; Linux
 the incoming responses from the graphics widget to the processor that initiated
 the graphics operation"). Whether the widget identifies the stream by a transaction number is
 **unknown**: no shipped header or manual states which TNUM a graphics pipe uses.
-**Established** that the registers exist and what software writes; **inferred**
+**Software expectation** that the registers exist and what software writes; **inferred**
 that the response is the credit.
 
 ## 7. Routing by widget number
@@ -720,7 +720,7 @@ and 3).
   of request credits, the "max request timeout" bit is set and the port then takes
   requests so the backlog drains (spec pp. 66-67, 115-117). Software sees which
   sources were hurt in the target link's auxiliary status register (timed-out
-  source location field). **Established** for a link that was alive. For a port
+  source location field). **Software expectation** for a link that was alive. For a port
   that never came up the existing contract in crosstalk-link.md says the request
   is dropped with nothing recorded at the switch, which does not match this
   timeout path; which is right is **unknown** (item 15 in section 11).
@@ -751,7 +751,7 @@ and 3).
 - **Switchless hosts.** With one Bridge directly on a Hub or HEART and no
   Crossbow, the widget number is a convention, not a route: the host presents
   whatever widget identity it is configured for and the Bridge answers every
-  address (crosstalk-link.md section 2.8). **Established** for the base Origin 200
+  address (crosstalk-link.md section 2.8). **Software expectation** for the base Origin 200
   design; Linux's IP27 and IP30 code treats both cases through the same paths.
 - **Two hosts on one Crossbow.** Two host ports can share a Crossbow, with its six
   device ports split statically; one host can be reconfigured to own all six if
@@ -764,24 +764,24 @@ and 3).
 ### 8.1 Timeout ladder
 
 Every layer has its own clock, so a missing response is reported at the layer
-that waits longest last. Values below are **established** unless noted; tick sizes
+that waits longest last. Values below are **software expectation** unless noted; tick sizes
 that appear in crosstalk-link.md are not repeated.
 
 | Layer | What waits | Where | Result when it expires | Grade |
 |---|---|---|---|---|
-| LLP | one micropacket, retries counted | max retry field, widget `0x48` | link fatal error, needs link reset (2.2) | established |
+| LLP | one micropacket, retries counted | max retry field, widget `0x48` | link fatal error, needs link reset (2.2) | software expectation |
 | Crossbow | a packet received but not delivered | packet timeout register `0x28`, 1.28 µs per tick, reset `0xfffff` (Crossbow spec p. 88; the first interval after reset is shorter, 2.56 µs) | destination timeout, packet dropped, error logged | established |
 | Crossbow | a packet being received stalls | same register | source timeout: the packet is completed with filler data marked "sideband invalid" (spec pp. 67, 113) | established |
 | Crossbow | a destination out of request credit | same register | "max request timeout", port begins taking requests to drain (spec pp. 66-67) | established |
 | Crossbow widget 0 | its own response or interrupt packet is not accepted | same | "connection timeout" in widget-0 status (spec p. 69) | established |
 | Bridge | a read response | request timeout value register `0x28`, one tick per 960 ns (32 PCI clocks) | interrupt status bit 9 "PCI to Crosstalk read request timeout"; PCI address, buffer number, device saved (Bridge spec printed p. 23 and Table 30) | established |
-| Hub | a request-buffer entry | CRB timeout and prescaler (`0x4003b8`, `0x4003c0`) | request-buffer error code "timeout" (IRIX `hubio.h`) | established |
-| HEART | a processor I/O read | widget error type "PIO read timeout" bit 3 | bus error to the processor, with the failing address saved (IRIX 6.5 base-release `heart.h`) | established |
-| Hub | credits below threshold | `0x4001e0` | credit-timeout interrupt (6.4) | established |
+| Hub | a request-buffer entry | CRB timeout and prescaler (`0x4003b8`, `0x4003c0`) | request-buffer error code "timeout" (IRIX `hubio.h`) | software expectation |
+| HEART | a processor I/O read | widget error type "PIO read timeout" bit 3 | bus error to the processor, with the failing address saved (IRIX 6.5 base-release `heart.h`) | software expectation |
+| Hub | credits below threshold | `0x4001e0` | credit-timeout interrupt (6.4) | software expectation |
 
 Linux sets the Hub request timeout to 5 ms, below the processor interface timeout
 of 10 ms (`arch/mips/sgi-ip27/ip27-init.c`): the requester must give up before
-the processor does so the failure can be attributed. **Established** (a
+the processor does so the failure can be attributed. **Software expectation** (a
 comment in the Linux code, a software choice, not a hardware constant).
 
 The width of the widget request timeout field in a widget other than a Bridge (20
@@ -794,14 +794,14 @@ bits at `0x28`) and its tick size outside the Bridge are **unknown** (settling t
 
 | Fault | Bridge | Crossbow widget 0 | Grade |
 |---|---|---|---|
-| Write response where none was asked | unexpected response; command word saved | "invalid packet type": register-access error | established |
-| Fetch, store, special request, or a response aimed at it | "unsupported operation"; address and command word saved | register-access error; address and command word saved | established |
-| Response with TNUM above 15, or buffer not armed | unexpected response | n/a | established |
-| Data size disagrees with the head and tail framing | bad request packet (request) or a flag in the read buffer, later bad response packet when the PCI device reads it (response) | register-access error | established |
-| Command-word ERROR bit set, or sideband invalid during data | request: "request crosstalk error", and a write is **not performed**; reads do not check it. Response: flag in the buffer, "response crosstalk error" when read | "crosstalk error" in widget-0 status | established |
-| Request address the widget does not support | "invalid address" | register-access error | established |
-| Request arrives when the request FIFO is full | request FIFO overflow (credit misprogramming) | n/a (input overallocation on the link) | established |
-| Request to a read-only register | n/a | register-access error | established |
+| Write response where none was asked | unexpected response; command word saved | "invalid packet type": register-access error | software expectation |
+| Fetch, store, special request, or a response aimed at it | "unsupported operation"; address and command word saved | register-access error; address and command word saved | software expectation |
+| Response with TNUM above 15, or buffer not armed | unexpected response | n/a | software expectation |
+| Data size disagrees with the head and tail framing | bad request packet (request) or a flag in the read buffer, later bad response packet when the PCI device reads it (response) | register-access error | software expectation |
+| Command-word ERROR bit set, or sideband invalid during data | request: "request crosstalk error", and a write is **not performed**; reads do not check it. Response: flag in the buffer, "response crosstalk error" when read | "crosstalk error" in widget-0 status | software expectation |
+| Request address the widget does not support | "invalid address" | register-access error | software expectation |
+| Request arrives when the request FIFO is full | request FIFO overflow (credit misprogramming) | n/a (input overallocation on the link) | software expectation |
+| Request to a read-only register | n/a | register-access error | software expectation |
 
 The ERROR bit in a command word is how a responder reports "I could not do it";
 the Bridge sets it on a response when its SSRAM has a parity error (Bridge spec
@@ -815,7 +815,7 @@ error bit set to hub %d", IP27 `kernel.o`, string at file offset 0x49508). A
 sideband-invalid indication means "the data after this point is not valid"; it is
 what a switch asserts on padding after a stalled source, and the Bridge table
 gives the same example (a failure after the command word was sent) for it.
-Both indications (error bit, invalid sideband) are **established** as distinct
+Both indications (error bit, invalid sideband) are **software expectation** as distinct
 signals that a Bridge handles alike: each raises the crosstalk-error status bit of
 its direction.
 
@@ -835,7 +835,7 @@ Error"; and for widget 0 "Multiple Error", "XIO Error" and "Register Access Erro
 widget 0 status registers (bit positions in the shipped `<sys/xtalk/xbow.h>`).
 The kernel treats every one of them except a handled illegal destination and a
 transmitter retry (a Bridge/Xbridge workaround) as fatal and panics with "XIO Bus
-Error". **Established.**
+Error". **Software expectation.**
 
 ## 9. A worked example
 
