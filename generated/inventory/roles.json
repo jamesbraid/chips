@@ -183,6 +183,7 @@
 "Config0":["config reset latching and writable mask whether reset loads config bits # # from the mode word as the r manual describes for its own part is unknown for the r", "fields are from the config layout in nec um p", "rows # and # share bits # # and differ only in tap so the # mhz mode bits do not by themselves say which of the two a part uses", "the # mhz # mhz bus # mib reset word that the irix # # # flash updater holds is the same word as row # of the prom speed table id see platforms ip ip prom cpu config table md that is a firmware table value", "the prom speed table has one row per candidate part the table read in full in prom # # at offset id"],
 "ConsoleDevice":["it picks the device id id id that carries the cpu prom s own console with id the default when it is unset"],
 "ConsoleOut":["id is id and id is id when id is not id and the machine has graphics"],
+"ContextControl":["id # software sets and clears"],
 "CrayLink":["sources m # # # p p p", "what llp is the link level protocol of both the router network and the xio link"],
 "Crosstown2":["crosstown and xtown had different machine lists confirmed both spellings label the same port in the same bricks # # # uses xtown for the i p and x brick ports", "crosstown xtown origin # and # generation"],
 "DCOK":["id is a crime output # ma lvttl power stable indication to r k r k processor table # #"],
