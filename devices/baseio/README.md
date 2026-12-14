@@ -70,7 +70,7 @@ read from photographs are inferred until a board is read directly.
 - Audio section on the MediaIO: a Cirrus Logic CS8412-CS AES3/S-PDIF receiver, a Texas Instruments TLC320AD58
   stereo codec, and a Cirrus Logic CS3310-KS digital volume control. One unit shows a single CS3310; a claim of
   three is not confirmed.
-- Time-of-day part on the base board: ST M48T35Y Timekeeper NVRAM.
+- Time-of-day part on the base board: ST M48T35Y Timekeeper NVRAM (observed in board photographs: the SNAPHAT SOIC variant).
 - Flash on the base board: AMD AM29LV800B, 1 MiB.
 - Two HV51-100 crystal oscillators near the audio section, at 11.2896 MHz and 12.288 MHz. These are the usual
   master-clock rates for 48 kHz-family digital audio.

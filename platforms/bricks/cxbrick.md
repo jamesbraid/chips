@@ -87,11 +87,9 @@ control" element beside the Bedrock. The text does not describe it.
 two-processor form.
 
 **Established** (`007-4653-001` p. 64). The four processors on one board run at one speed, and the
-guide says the boards in one brick may carry processors of different speeds. **Unknown:** whether
-boards may differ. The addendum's configuration rules say the opposite, "Processor speed must be the
-same for each IP53 node board" (`007-4572-001` p. 13). Both are published. Which one governs a
-shipped brick is not settled. Route: a Cx-brick `hinv` from a brick with mixed boards, or a later
-revision of either document.
+guide says the boards in one brick may carry processors of different speeds. The addendum's rule,
+"Processor speed must be the same for each IP53 node board" (`007-4572-001` p. 13), is read per
+board, not per brick, so the two published statements agree (settled below).
 
 **Established** (`3399 p. 2`). The processor family is R16000 or R16000A. The datasheet gives
 no clock, and the addendum says only that the brick "supports MIPS processors" (p. 2).
@@ -161,6 +159,7 @@ NUMAlink 3 connection to the router and an XIO connection.
 
 **Inferred.** A memory-only node is a full NUMAlink node whose memory and directory are homed
 locally, with no processors. The basis is the Bedrock, NUMAlink and XIO connections above.
+The stock IP35 PROM has a numbering path for a hub with no processor (software expectation: PROM 6.210 disassembly, see [Bedrock local block](../../devices/bedrock_lb/README.md) and [Bedrock network interface](../../devices/bedrock_ni/README.md); it was not executed on a one-node boot). That shows the firmware anticipates such hubs, not that a memory-only Cx-brick boots.
 
 **Unknown.** Whether the stock PROM, the kernel and the L1 treat a Bedrock with memory and no
 processors as a normal node. Route: a `hinv` or console capture of a memory-only Cx-brick.
@@ -262,7 +261,7 @@ Cx routers and four Cx-bricks joined without an R-brick. The figures do not labe
 **Established** (`007-4572-001` p. 12, Table 4). The NUMAlink link rate is 1.6 GB/s each direction
 (3.2 GB/s full duplex). This is a product rating, not a timing contract.
 
-**Established** (`3399 p. 2`). The Cx-brick router is an "8 port" router.
+**Established** (`3399 p. 2`). The Cx-brick router is an "8 port" router. This matches the eight differential NUMAlink 3 ports of the R-brick (`108-0240-002` p. 2-19, a December 2000 statement about the R-brick), whose router is an arbiter with a crossbar between ports; it does not say the Cx-brick ASIC is the same silicon revision.
 
 **Established** (`007-4572-001` pp. 4 to 5, 11). A 48 V to 2.5 V converter on the router board
 feeds the router ASIC.
@@ -353,7 +352,7 @@ NASIDs in a fixed order that is not the board order. Board 1 is NASID *n*, board
 connectors: XIO-2 is *n*+1, XIO-1 is *n*, XIO-3 is *n*+3 and XIO-0 is *n*+2. So board 0, the L1's
 default console node, is not the lowest NASID.
 
-**Unknown.** The NASID base *n*, and the order when fewer than four boards are fitted. Route: a
+**Unknown.** The NASID base *n*, and the order when fewer than four boards are fitted. The Origin 300 evidence shows that NASIDs there come from discovery, not from the module number (three captures that disagree on pairs; see [Bedrock local block](../../devices/bedrock_lb/README.md)). Route: a
 PROM trace over a multi-node brick, checked against a real capture. The PROM's NASID calculation and
 what IRIX does with the numbers are in [origin3000-nasid-numbering.md](../ip35/nasid-numbering.md).
 
