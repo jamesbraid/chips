@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cb4de6063bc690d8fe37df97f30ea9109917cfdf23941706611106a8c2987baf */
+/* input sha256 5c829c9a58240ce34453f5ca712e05a8581fe4502cabfa281bacd6da1e146859 */
 /* Hub processor interface registers, bit layouts and constants outside the
  * census */
 #ifndef HUB_GEN_H
@@ -550,7 +550,10 @@
  * PI_ERR_STATUS0_A_RCLR in the header. The header's comment says a read clears
  * the register. The IRIX register table confirms the access. Established by the
  * header's comment 'clear on read' for the whole register: the cor mask is all
- * bits.
+ * bits. PROM 6.156 stores a 64-bit zero to the 0x438 alias to discard a stale
+ * record; that this store clears status 0 is a software expectation (the
+ * specification does not state the write behaviour). Nonzero values and
+ * narrower stores: unknown.
  */
 /* pi_err_status0_a_rclr: r64, reset unknown */
 #define HUB_PI_ERR_STATUS0_A_RCLR_OFFSET             0x438u /* established */
@@ -657,7 +660,9 @@
  * PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears
  * the register. The IRIX register table confirms the access. Established by the
  * header's comment 'clear on read' for the whole register: the cor mask is all
- * bits.
+ * bits. No held code touches this alias, so its write contract is inferred by
+ * symmetry with the processor A alias (a 64-bit zero store); nonzero values and
+ * narrower stores: unknown.
  */
 /* pi_err_status0_b_rclr: r64, reset unknown */
 #define HUB_PI_ERR_STATUS0_B_RCLR_OFFSET             0x458u /* established */

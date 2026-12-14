@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6e9c4fc0bc81c44b6bc94fd82ac647fb6a90c7af6c478f132d9212e4033e8bca -->
+<!-- input sha256 4dba277abf961e791b7eabaa53a976e23399b19dfb2b592d2caf6b30ba659c2f -->
 
 # Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 
@@ -21,13 +21,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `widget_control` | 0x400020 | rw | 64 |  |  | 0x4011 (established) | inferred |  |
 | `local_access_protection` | 0x400100 | rw | 64 |  |  | 0xfffffffffffffff (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `protection_override` | 0x400108 | w | 64 |  |  | unknown | inferred |  |
-| `outbound_widget_access` | 0x400110 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `inbound_widget_access` | 0x400118 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `inbound_device_error_mask` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `outbound_widget_access` | 0x400110 | rw | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `inbound_widget_access` | 0x400118 | rw | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `inbound_device_error_mask` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `link_control` | 0x400128 | rw | 64 |  |  | 0x3fc03ff040a (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `llp_log` | 0x400130 | rw | 64 |  |  | 0x0 (established) | inferred |  |
 | `interrupt_destination` | 0x400138 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `graphics_map` | 0x400140 | rw | 64 | 2 |  | 0x0 (established) | inferred |  |
+| `graphics_map` | 0x400140 | rw | 64 | 2 |  | 0x0 (software expectation) | inferred |  |
 | `scratch` | 0x400150 | rw | 64 | 2 |  | 0x0 (established) | inferred |  |
 | `translation_table_entry` | 0x400160 | rw | 64 | 7 |  | 0x0 (established) | inferred |  |
 | `pio_request_buffer_w0` | 0x400198 | rw | 64 |  |  | 0xf (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
@@ -185,7 +185,7 @@ Destination of every II-detected non-BTE error interrupt. The header's struct pu
 
 ### Register `graphics_map`
 
-IO graphics node-widget map, two registers (0 and 1) eight bytes apart. The header states no access type, so rw is assumed. No field layout is recorded here.
+IO graphics node-widget map, two registers (0 and 1) eight bytes apart. The header states no access type, so rw is assumed.
 
 Array of 2 registers, stride 8.
 

@@ -1,7 +1,7 @@
 // @generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 cb4de6063bc690d8fe37df97f30ea9109917cfdf23941706611106a8c2987baf
+// input sha256 5c829c9a58240ce34453f5ca712e05a8581fe4502cabfa281bacd6da1e146859
 // Hub processor interface registers, bit layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

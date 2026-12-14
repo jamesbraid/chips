@@ -79,7 +79,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IP35 PROM 6.210 register table, entry II_IOWA at image offset 0x15fa90 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 doc = "Qualifies every PIO and graphics write the Bedrock launches toward a widget. The stock PROM enables widget 0 and widgets 8 to F in it; IRIX saves it, writes zero and restores it around PIO request-buffer programming."
 
@@ -93,7 +93,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IP35 PROM 6.210 register table, entry II_IIWA at image offset 0x15faa8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 doc = "Qualifies every request a widget launches at the Bedrock, including DMA and interrupt writes. The stock PROM enables widget 0 and widgets 8 to F. IRIX and the Itanium port read it only. The header's text also exempts incoming replies from the mask."
 
@@ -107,7 +107,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0xffffffffffffffff
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IP35 PROM 6.210 register table, entry II_IIDEM at image offset 0x15fac0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 doc = "Eight bits per widget, one per DMA master (device) 0 to 7. A request passes when its device bit and the widget's inbound bit are both set. The header says the bits are set by writing a one. IRIX clears a device by writing back the old value with the device bit cleared, which under write-one-to-set clears nothing. Which behaviour the hardware has is unknown. Hardware clears a bit itself when an error requires the device to be shut out."
 
@@ -455,10 +455,10 @@ count = 2
 stride = 0x8
 grade = "inferred"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IP35 PROM 6.210 register table, entry II_IGFX0 to II_IGFX1 at image offset 0x15fb20 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 from = "IRIX software (source not cited), II_IGFX0 (offset and name; the header states no access); Linux 2.5.40 SN1 register headers: IIO_IGFX0 and IIO_IGFX1 (name and offset)"
-doc = "IO graphics node-widget map, two registers (0 and 1) eight bytes apart. The header states no access type, so rw is assumed. No field layout is recorded here."
+doc = "IO graphics node-widget map, two registers (0 and 1) eight bytes apart. The header states no access type, so rw is assumed."
 
 [registers.scratch]
 offset = 0x400150

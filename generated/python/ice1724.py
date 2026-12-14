@@ -1,7 +1,7 @@
 """generated from devices/ice1724/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 dd9a3eb1279d5d296b0ebe4786280e365b30feac027d7ff9ddb8d012a80e8ecf
+input sha256 5fe0514ffc498781966111caeda24568c0b13c74e9611e8e82d540a45904b3ca
 VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller registers"""
 
 UNIT = 'ice1724'

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6e9c4fc0bc81c44b6bc94fd82ac647fb6a90c7af6c478f132d9212e4033e8bca */
+/* input sha256 4dba277abf961e791b7eabaa53a976e23399b19dfb2b592d2caf6b30ba659c2f */
 /* Bedrock I/O interface (II) registers: field layouts, block transfer engines
  * and reset values */
 #ifndef BEDROCK_II_GEN_H
@@ -280,8 +280,7 @@
 
 /*
  * IO graphics node-widget map, two registers (0 and 1) eight bytes apart. The
- * header states no access type, so rw is assumed. No field layout is recorded
- * here.
+ * header states no access type, so rw is assumed.
  */
 /* graphics_map: rw64, reset 0x0 */
 #define BEDROCK_II_GRAPHICS_MAP                      0x400140 /* inferred */

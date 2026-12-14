@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dd9a3eb1279d5d296b0ebe4786280e365b30feac027d7ff9ddb8d012a80e8ecf */
+/* input sha256 5fe0514ffc498781966111caeda24568c0b13c74e9611e8e82d540a45904b3ca */
 /* VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller registers */
 #ifndef ICE1724_GEN_H
 #define ICE1724_GEN_H
@@ -194,8 +194,9 @@
 
 /*
  * S/PDIF transmitter enable and capability bits. Bit 6 is read only and
- * reflects the SPDTX pin during reset, reversed: 0 means the transmitter is on
- * the board.
+ * reflects the SPDTX pin (92) during reset, in reverse polarity: 1 means the
+ * internal transmitter is implemented (the board pulls the pin down), 0 means
+ * it is not.
  */
 /* ccs_spdif_config: rw8, space ccs, reset 0x1 */
 #define ICE1724_CCS_SPDIF_CONFIG_OFFSET              0x7u /* established */

@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cb4de6063bc690d8fe37df97f30ea9109917cfdf23941706611106a8c2987baf -->
+<!-- input sha256 5c829c9a58240ce34453f5ca712e05a8581fe4502cabfa281bacd6da1e146859 -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
@@ -131,7 +131,7 @@ Layout of the real-time counter local control register, the register the census 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `use_internal` | established |  |  | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. The PROM sets it at reset; the second-stage PROM leaves it set on the clock master and clears it on every other node. |
+| 16 | `use_internal` | established |  |  | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. PROM 6.156's setup routine stores bit 16 alone as its first store of the register, then writes 0x10047 (use internal, maximum count 35 in bits 7:1, global clock enable) in later stores (software expectation); the register's own reset value is unknown (the PROM's table gives a max-count reset of 0x100, which does not fit its field). The second-stage PROM leaves it set on the clock master and clears it on every other node. |
 | 15 | `gclk` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock flag, bit 15, named PRLC_GCLK in the header. The header gives no behaviour beyond the name. |
 | 14:8 | `gclk_count` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock count, seven bits at 14:8, named PRLC_GCLK_COUNT in the header. |
 | 7:1 | `max_count` | established |  |  | Maximum count, seven bits at 7:1, named PRLC_MAX_COUNT. The divisor of the counter clock: the PROM writes (Hub clock / counter rate) halved, minus one; 35 for a 90 MHz Hub and the 1.25 MHz counter. |
@@ -315,7 +315,7 @@ Bit pairs are B then A (even bit B, odd bit A) for bits 0 to 23.
 
 ### Register `pi_err_status0_a_rclr`
 
-Clear-on-read alias of error status 0 for processor A, named PI_ERR_STATUS0_A_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits.
+Clear-on-read alias of error status 0 for processor A, named PI_ERR_STATUS0_A_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to the 0x438 alias to discard a stale record; that this store clears status 0 is a software expectation (the specification does not state the write behaviour). Nonzero values and narrower stores: unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -367,7 +367,7 @@ Established by the header's comment 'clear on read' for the whole register: the 
 
 ### Register `pi_err_status0_b_rclr`
 
-Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits.
+Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. No held code touches this alias, so its write contract is inferred by symmetry with the processor A alias (a 64-bit zero store); nonzero values and narrower stores: unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

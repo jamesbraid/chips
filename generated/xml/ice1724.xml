@@ -2,7 +2,7 @@
 <!-- generated from devices/ice1724/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 dd9a3eb1279d5d296b0ebe4786280e365b30feac027d7ff9ddb8d012a80e8ecf -->
+<!-- input sha256 5fe0514ffc498781966111caeda24568c0b13c74e9611e8e82d540a45904b3ca -->
 <genxml unit="ice1724" prefix="ICE1724" title="VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller registers">
   <space name="pci" unit="byte"/>
   <space name="ccs" unit="byte"/>
@@ -122,7 +122,7 @@
     <field name="other_ids" start="0" size="3" type="uint" grade="unknown"/>
   </struct>
   <struct name="CCS_SPDIF_CONFIG" size="1" grade="established" register="yes" offset="0x7" access="rw" space="ccs" reset="0x1">
-    <doc>S/PDIF transmitter enable and capability bits. Bit 6 is read only and reflects the SPDTX pin during reset, reversed: 0 means the transmitter is on the board.</doc>
+    <doc>S/PDIF transmitter enable and capability bits. Bit 6 is read only and reflects the SPDTX pin (92) during reset, in reverse polarity: 1 means the internal transmitter is implemented (the board pulls the pin down), 0 means it is not.</doc>
     <field name="transmitter_enable" start="7" size="1" type="uint" grade="established"/>
     <field name="transmitter_present" start="6" size="1" type="uint" grade="established"/>
     <field name="spdif_ids" start="2" size="4" type="uint" grade="unknown"/>

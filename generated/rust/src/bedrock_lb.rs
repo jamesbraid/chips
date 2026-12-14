@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_lb/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b37d365dbb57af8f38c2d786617250b65c049cb8d901dc94e622247577944aba
+// input sha256 c3cc6965a52b39bb8b8577b559ef4d4719ecabe6bae5f681174dc2cc167c73b1
 // Bedrock local block (LB) registers: field layouts, reset statements and the vector engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
