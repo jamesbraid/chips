@@ -419,6 +419,127 @@ connector contact and copper route to the Hub; public photographs do not settle 
 for Bridge, Crossbow and XBridge). Would be settled by an IP29 or PIMM schematic, assembly drawing, bill of materials, package close-ups or a
 continuity measurement. Also unknown: the pulse width and sample offset a real part needs, and what the two phase fields shape.
 
+## More from the reviewed memory and directory datasheet
+
+Software expectation from IRIX 6.5.7 firmware source and the public Linux header unless stated.
+
+- **Three one-wire masters on a base Origin 200.** This Hub's `MD_MLAN_CTL`, the Bridge's one-wire master and the I/O controller's MicroLAN are all present, and the GIGAchannel variant keeps all three. The Crossbow's NIC register exists but its MicroLAN controller is nonfunctional. The buses have different responders: the I/O controller's supplies the Ethernet address, the Bridge's the IP29 board identity, and this Hub's a DS2505-compatible record describing the PIMM (population, part number, revision, barcode serial). A reading from one bus does not identify another bus's responder. Which package holds this responder is unknown (see below).
+- **Bit 30 of the memory configuration.** The public header names it `MMC_ARB_MLSS`, an arbitration bit. It resets clear and its meaning is unknown.
+- **Block layout at `0x220000`.** Two eight-register blocks sit at `0x220000` to `0x220038` and `0x220080` to `0x2200f8`, each named "uController/UART" in the IRIX register table. The public Linux header names sixteen offsets of the second range `MD_UREG1_0` to `MD_UREG1_15` at an eight-byte stride; the junk-bus serial port takes the upper eight, and the stride belongs to the junk bus rather than to the 16550 (an NS16550's registers are a byte wide). The port takes no interrupt (nothing drives or reads one; the driver has no handler).
+- **Console-selection order.** The firmware's selection routine takes an ordered list of candidates from its caller and stops at the first whose presence test answers. Three different lists are passed at three call sites. The bring-up serial port heads all of them. After it the lists disagree: one tries the I/O controller's UART before the module system controller, another reverses the two, and the earliest names no I/O controller because it runs before I/O is up; a network fallback is last wherever it appears. The PROM reference documentation gives the I/O-controller-first order as normal. SGI's published Origin2000 and Onyx2 hardware quick-reference booklet documents an operator command `junk` ("Use the junk bus UART"), and a public reproduction of the POD progress-code table names code `0x1b` "Probe for Junk UART". The production PROM image has no `hubuart` or `junkuart` string and `ioc3` 29 times, and its embedded build flags carry `-DIOC3_UART` and no `-DSABLE` (checked as an exact flag; a case-insensitive substring match for `sable` gives 43 hits, all `disable` and kin).
+- **I/O PROM.** The base I/O board's separate PROM is reached by half-word cycles with the offset strided by two and the upper byte unused. It is a different device and path from the Hub boot flash; the strided-by-eight mapping must not be applied to it.
+- **Per-node memory on later boards.** Held inventories with 512 MB banks are IP31 node boards on this same Hub, not IP27 boards, so they show what the Hub decodes and nothing about a 512 MB bank on an IP27 board (observed, third-party captures):
+
+| Capture | Board and product | Banks per node |
+|---|---|---|
+| Onyx2 deskside, posted 2024-07-21 | IP31 (030-1523), 350 MHz R12000 | eight 512 MB (4096 MB) on one node, six on the other |
+| Onyx2 rack, posted 2007-12-03 | IP31 (030-1523, 030-1255); module 1 nodes 500 MHz R14000, modules 2 and 3 400 MHz R12000 | eight 512 MB on most nodes |
+| Origin 2400 rack, posted 2016-11-20 | IP31 (030-1255, 030-1523), 250 and 300 MHz | 128, 256 and 512 MB banks; 256 MB bank 0 on several nodes; up to 4096 MB a node |
+| Origin 2200 `hinv -vm`, posted 2015-04-17 | IP31 (030-1255), 250 MHz R10000 | eight 128 MB (1024 MB) |
+| Onyx2 PROM `hinv -v`, posted 2010-04-19 | IP31 by clock (PROM label "IP27 Node Board"), 300 MHz R12000 | four 512 MB, bank 0 included |
+| Origin 2000 PROM `hinv -v`, posted 2013-06-22 | IP31 by clock (same label), 250 MHz R10000 | 128 MB and 256 MB banks |
+| Onyx2, posted 2012-10-15 | not named, 400 MHz, "4 CPUs on 2 nodes" | 8192 MB total, so 4096 MB a node (inferred) |
+
+  A real Origin 2000 with 256 MB on node n1 reports two 128 MB banks. The IP27 node manual 007-3439-002 pp. 35-36 gives 64, 128 and 512 MB banks and at most 4 GB a node; that maximum, and bank 0 being 512 MB, rest on that manual alone (established, vendor document).
+- **Bank-size trap.** A bank's size is a three-bit code (4 MB shifted left by the code) in this register and a plain megabyte count in the configuration graph. Writing a code where a count belongs shrinks the bank (128 reads as 5 MB for code 5); writing a count where a code belongs truncates (128 MB becomes 0, which declares the bank absent).
+- **Back-door probe classification.** The directory-entry probe writes a `0x55` byte pattern to the first entry and zero to the second, eight bytes on, reads back only the first, and saves and restores both entries. Low 48 bits matching the pattern means premium-width directory storage, otherwise low 16 bits matching means standard width, otherwise the bank is absent. The two writes go to different addresses and only the first is compared; the zero write disturbs the data lines. The sizing path has no fault guard and widens the decoder first. Two sizing twins fire from different size codes (the 32 MB check from the 64 MB capacity, the 256 MB check from 512 MB). Before probing, the firmware writes every bank to its maximum size with the premium directory format and restores the register afterwards, to widen the decode so the probe cannot reach an address hole.
+- **One-wire register width.** The upper phase field starts at bit 27 and is seven bits wide, so the written value occupies bits 33 to 27 and the register is at least 34 bits wide. Truncating the access to 32 bits turns phase value 44 into 12. The control word software writes always has bits 1:0 clear.
+- **Slot register layout per variant.** The SN0 layout of `0x220048` gives a reversed-sense slot, a clock select and a network-synchronisation select; the SN00 layout (Origin 200) has none of them. No reset is declared for either. Bits 3 to 7 sample external signals (controller interrupt, boot-flash ready, clock and network synchronisation inputs). The SN00 bit names in the register table are `SC_MSTSLV` (7), `PCIBAD3` (5), `XJMP_ID` (2), `P_HIGH` (1) and `FPROM_RDY` at both bits 4 and 0, whose note reads "Bits 0 and 4 are same".
+- **Indicator registers.** Both are write-only eight-bit fields resetting to zero. The firmware's indicator routine writes the register of the calling processor's slice with a single 64-bit store, no read-modify-write. The firmware's character-wait routine reuses the register to flash a device-identifying pattern XORed against `0x80`. OpenBSD writes it twice under a comment about initialising on-board devices, and mainline Linux writes the same value to enable an Ethernet transceiver on a second module, so a value there is not necessarily a progress code.
+
+### Progress and failure code tables
+
+Software expectation, IRIX 6.5.7 `prom_leds.h` revision 1.41, meanings in our own words. Progress codes run `0x00` to `0x60` in boot order; failure codes run `0x81` to `0xb5` and are unordered. `0x55`, `0x94` and `0xaa` are marked reserved in the source.
+
+Progress:
+
+| Value | Stage | Value | Stage |
+|---|---|---|---|
+| `0x00` | processor reset | `0x31` | handling a non-maskable interrupt |
+| `0x01` | initializing the CPU | `0x32` | slave invalidating instruction and data caches |
+| `0x02` | testing the floating-point unit | `0x33` | slave invalidating the secondary cache |
+| `0x03` | TLB test | `0x34` | writing the configuration entry |
+| `0x04` | testing the instruction cache | `0x35` | initializing the real-time clock |
+| `0x05` | testing the data cache | `0x36` | real-time clock initialization complete |
+| `0x06` | testing the secondary cache | `0x37` | taking a hardware lock |
+| `0x07` | flushing caches | `0x38` | synchronization barrier cleared |
+| `0x08` | checking the Hub's local registers | `0x39` | hardware lock acquired |
+| `0x09` | checking the Hub's configuration | `0x3a` | initializing the flash PROM |
+| `0x0a` | invalidating the instruction cache | `0x3b` | flash PROM initialization complete |
+| `0x0b` | invalidating the data cache | `0x3c` | jumping to uncached RAM code |
+| `0x0c` | invalidating the secondary cache | `0x3d` | running from uncached RAM, confirmed |
+| `0x0d` | early `main()` entry | `0x3e` | jumping to cached RAM code |
+| `0x0e` | measuring processor speed | `0x3f` | running from cached RAM, confirmed |
+| `0x0f` | processor speed measured | `0x40` | switching the stack to RAM |
+| `0x10` | initializing the data cache | `0x41` | stack running from RAM, confirmed |
+| `0x11` | initializing the instruction cache | `0x42` | signalling a slave processor |
+| `0x12` | initializing coprocessor 0 | `0x43` | calling a slave processor's routine |
+| `0x13` | flushing the TLB | `0x44` | slave's routine returned |
+| `0x14` | clearing cache tags | `0x45` | waiting in the processor-launch loop |
+| `0x15` | UART init failed (one path) | `0x46` | processor-launch interrupt received |
+| `0x16` | initializing the Hub | `0x47` | calling the launched routine |
+| `0x17` | UART init failed (another path) | `0x48` | processor launch complete |
+| `0x18` | UART init failed, no clock detected | `0x49` | computing the UART base address |
+| `0x19` | Hub initialization complete | `0x4a` | beginning memory/directory setup |
+| `0x1a` | probing the system controller | `0x4b` | configuring the memory/directory unit |
+| `0x1b` | probing the Junk UART | `0x4c` | starting I2C bus initialization |
+| `0x1c` | console device probing complete | `0x4d` | I2C bus initialization complete |
+| `0x1d` | initializing the UART | `0x4e` | beginning configuration-graph construction |
+| `0x1e` | UART initialization complete | `0x4f` | discovering I/O widgets |
+| `0x1f` | checking the Hub chip | `0x50` | writing the Hub's own configuration entry |
+| `0x20` | entering POD diagnostics | `0x51` | writing a router's configuration entry |
+| `0x21` | running the POD diagnostic loop | `0x52` | initializing I/O devices |
+| `0x22` | at the POD command prompt | `0x53` | locating the console device |
+| `0x23` | POD mode | `0x54` | console device located |
+| `0x24` | arbitrating for local resources | `0x55` | reserved |
+| `0x25` | initializing the system controller | `0x56` | I/O device initialization complete |
+| `0x26` | arbitrating for boot-master status | `0x57` | Hub error-status registers saved |
+| `0x27` | elected boot master | `0x58` | Hub error-status registers cleared |
+| `0x28` | waiting at a synchronization barrier | `0x59` | Hub error-interrupt checking enabled |
+| `0x29` | checking the primary data cache | `0x5a` | I/O widget discovery complete |
+| `0x2a` | setting up the boot stack | `0x5b` | setting up the NMI path |
+| `0x2b` | entering `main()` | `0x5c` | testing interrupts |
+| `0x2c` | loading the I/O-board firmware | `0x5d` | resetting I/O devices |
+| `0x2d` | checking secondary cache RAM | `0x5e` | processor has exited reset |
+| `0x2e` | checking secondary cache tags | `0x5f` | about to reset the I2C bus |
+| `0x2f` | entering slave-processor mode | `0x60` | I2C bus reset complete |
+| `0x30` | jumping into the loaded firmware | | |
+
+Failure:
+
+| Value | Failure | Value | Failure |
+|---|---|---|---|
+| `0x81` | floating-point unit self-test | `0x9d` | I/O widget discovery |
+| `0x82` | restarting after failure | `0x9e` | writing the Hub's configuration entry |
+| `0x83` | instruction cache self-test | `0x9f` | writing a router's configuration entry |
+| `0x84` | data cache self-test | `0xa0` | Hub I/O interface initialization |
+| `0x85` | secondary cache self-test | `0xa1` | node configuration-graph construction |
+| `0x86` | processor disabled by another processor | `0xa2` | router chip diagnostics |
+| `0x87` | real-time counter broken | `0xa3` | fabric link diagnostics |
+| `0x88` | ECC error | `0xa4` | Hub built-in self-test |
+| `0x89` | unexpected extended TLB miss | `0xa5` | router built-in self-test |
+| `0x8a` | unexpected user TLB miss | `0xa6` | waiting for a reset to complete |
+| `0x8b` | unexpected kernel TLB miss | `0xa7` | fabric protocol failed after reset |
+| `0x8c` | exception outside every handled category | `0xa8` | fabric protocol never came up after reset |
+| `0x8d` | unimplemented-instruction exception | `0xa9` | no good local memory found |
+| `0x8e` | cache parity or ECC fault | `0xaa` | reserved |
+| `0x8f` | the operating system requested this code | `0xab` | surveying the interconnect fabric failed |
+| `0x90` | Hub interrupt self-test | `0xac` | node-id calculation |
+| `0x91` | Hub local-register self-test | `0xad` | computing routing paths |
+| `0x92` | Hub configuration self-test | `0xae` | distributing the routing table |
+| `0x93` | a node reported non-premium unexpectedly | `0xaf` | node-id distribution |
+| `0x94` | reserved (POD re-entry via NMI requested) | `0xb0` | boot master assigned no node id |
+| `0x95` | Hub UART initialization | `0xb1` | module-id arbitration |
+| `0x96` | Hub cross-processor interrupt self-test | `0xb2` | SN0 node mixed with SN00 node |
+| `0x97` | execution fell out of `main()` | `0xb3` | partition-configuration error |
+| `0x98` | node has no memory of its own | `0xb4` | error copying mode bits |
+| `0x99` | an impossible I2C condition | `0xb5` | error calculating the backplane frequency |
+| `0x9a` | processor disabled by an environment variable | | |
+| `0x9b` | a data transfer into memory did not complete correctly | | |
+| `0x9c` | could not set the core-debug register | | |
+
+The four pairs `0x4e`/`0xa1`, `0x4f`/`0x9d`, `0x50`/`0x9e` and `0x51`/`0x9f` are one activity's progress and failure codes sharing a source name; every other code is unique.
+
 ## Behaviour checklist
 
 | Section | Answer |
