@@ -1589,12 +1589,15 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3139,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":3143,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3145,"section":"Byte order in host memory","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":3158,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3162,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":3163,"section":"The five controls","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3165,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":3166,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3171,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3172,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":3176,"section":"Init sequence","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":3180,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3188,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":3190,"section":"Channels and bus resets","state":"To do"}
@@ -2674,7 +2677,7 @@
 {"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":7366,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":7419,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":7421,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":7427,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip30/system-board.md#what-octane2-means-and-the-owners-measured-octane2","grade":"named-only","row":7427,"section":"What Octane2 means, and the owner's measured Octane2","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7443,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7445,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7454,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -6643,7 +6646,7 @@
 {"doc":"platforms/ip32/mace-base.md#o2-mace-base-pci-bridge-interrupt-routing-serial-and-rtc-frontends","grade":"named-only","row":24091,"section":"O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":24280,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":24281,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":24291,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip30/system-board.md#what-octane2-means-and-the-owners-measured-octane2","grade":"named-only","row":24291,"section":"What Octane2 means, and the owner's measured Octane2","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":24310,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"platforms/everest/io4.md#the-io4-flash","grade":"named-only","row":24313,"section":"The IO4 flash","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":24315,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -7248,12 +7251,15 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":26167,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":26171,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26173,"section":"Byte order in host memory","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":26186,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26190,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":26191,"section":"The five controls","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26193,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":26194,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26199,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26200,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":26204,"section":"Init sequence","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":26208,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":26216,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26217,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":26219,"section":"Channels and bus resets","state":"To do"}
@@ -7267,6 +7273,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26267,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26344,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26348,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":26374,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26377,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":26392,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26394,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -8908,12 +8915,15 @@
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":34754,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34756,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34766,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":34770,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34774,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":34775,"section":"The five controls","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34777,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":34778,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34783,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34784,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":34788,"section":"Init sequence","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":34792,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34799,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":34801,"section":"Channels and bus resets","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34810,"section":"Mailbox commands","state":"To do"}
@@ -9841,7 +9851,7 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":37635,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":37636,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":37637,"section":"Interrupts","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":37644,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip30/system-board.md#what-octane2-means-and-the-owners-measured-octane2","grade":"named-only","row":37644,"section":"What Octane2 means, and the owner's measured Octane2","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37658,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":37675,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37688,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -13125,7 +13135,7 @@
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":54325,"section":"Accesses, in order, on a lone node","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54528,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":54529,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":54539,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip30/system-board.md#what-octane2-means-and-the-owners-measured-octane2","grade":"named-only","row":54539,"section":"What Octane2 means, and the owner's measured Octane2","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":54558,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"platforms/everest/io4.md#the-io4-flash","grade":"named-only","row":54559,"section":"The IO4 flash","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":54561,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -13648,12 +13658,15 @@
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":56277,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56279,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56289,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":56293,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56297,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":56298,"section":"The five controls","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56300,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":56301,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56306,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56307,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":56311,"section":"Init sequence","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":56315,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56323,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":56325,"section":"Channels and bus resets","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56334,"section":"Mailbox commands","state":"To do"}
@@ -13666,6 +13679,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56373,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56448,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56452,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":56478,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56481,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":56496,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56499,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -16729,7 +16743,7 @@
 {"doc":"platforms/ip32/mace-base.md#o2-mace-base-pci-bridge-interrupt-routing-serial-and-rtc-frontends","grade":"named-only","row":70882,"section":"O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":71071,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":71072,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":71083,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip30/system-board.md#what-octane2-means-and-the-owners-measured-octane2","grade":"named-only","row":71083,"section":"What Octane2 means, and the owner's measured Octane2","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":71102,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"platforms/everest/io4.md#the-io4-flash","grade":"named-only","row":71103,"section":"The IO4 flash","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":71105,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -17032,6 +17046,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72661,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72736,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72740,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":72766,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72769,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":72784,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72786,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -20431,7 +20446,7 @@
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":88880,"section":"Accesses, in order, on a lone node","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":89085,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":89086,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":89096,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip30/system-board.md#what-octane2-means-and-the-owners-measured-octane2","grade":"named-only","row":89096,"section":"What Octane2 means, and the owner's measured Octane2","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":89115,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"platforms/everest/io4.md#the-io4-flash","grade":"named-only","row":89118,"section":"The IO4 flash","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":89120,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -21057,12 +21072,15 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":90957,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":90961,"section":"Firmware download, checksum and RAM commands","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90963,"section":"Byte order in host memory","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":90976,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90980,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":90981,"section":"The five controls","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":90983,"section":"Mailbox commands","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":90984,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90989,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90990,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":90994,"section":"Init sequence","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":90998,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":91006,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":91008,"section":"Channels and bus resets","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":91017,"section":"Mailbox commands","state":"To do"}
@@ -21075,6 +21093,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91056,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91131,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91135,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":91161,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91164,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":91180,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91182,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
