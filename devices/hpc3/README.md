@@ -16,7 +16,7 @@ SCSI, GIO64 and EEPROM registers yet. Labels as in [AGENTS.md](../../AGENTS.md):
 - *HPC3 Chip Specification*, revision 1.4, 22 January 1993, 65 pages (printed page numbers equal PDF page numbers). Cited "HPC3 spec p. N".
   A published specification: facts it states are **established** for what it says; it is not a measurement of silicon.
 - The public IRIX 6.5.7 source: the HPC3 header, the IP22 kernel board code (`set_endianness`, `hpcdma_intr`, the bus-error save routine and
-  the second-HPC3 set-up). What IRIX does is **established** as a software expectation, not as a hardware contract.
+  the second-HPC3 set-up). What IRIX does is a **software expectation**, not a hardware contract.
 - Linux `arch/mips/include/asm/sgi/hpc3.h` and NetBSD `hpcreg.h` (commits in [hpc3_enet](../hpc3_enet/README.md)).
 - Nothing was run and no hardware was read.
 
@@ -126,14 +126,14 @@ The Ethernet-only registers at `0x1fb98000`, `0x1fb9a000` and `0x1fb9a004` that 
 - **Established** (spec p. 8): a transmit-type descriptor with `xie` interrupts when its last byte is in the FIFO, or at the last byte to the
   device if `eox` is also set; a receive descriptor interrupts when its last byte is in memory. A receive channel flushed with `flush` writes
   out the FIFO and follows further descriptors until the chain or the data runs out.
-- **Established**: the FIFOs are 384 bytes for each SCSI channel and for the PBUS, 160 bytes for Ethernet transmit and 128 for receive (the
+- **Established** (spec pp. 2, 25): the FIFOs are 384 bytes for each SCSI channel and for the PBUS, 160 bytes for Ethernet transmit and 128 for receive (the
   last two split in halves) (spec p. 2). The PBUS FIFO is shared out in 8-byte rows: each channel has `fifo_beg` and `fifo_end` (rows 0 to 47)
   and a high-water mark (spec p. 25). GIO64 service order is Ethernet, then PBUS, then SCSI (spec p. 2); HPC3 identifies its DMA channel in the
   GIO64 byte-count cycle (ID `0x0f` down to `0x08` PBUS channels 0 to 7, `0x07` and `0x06` SCSI 0 and 1, `0x05` Ethernet receive, `0x04`
   Ethernet transmit; spec p. 11).
-- **Established**: SCSI DMA is 8 or 16 bits (`dma_16`); with 16 bits the byte count must be even, and for a receive the first buffer starts on
+- **Established** (spec pp. 19-21): SCSI DMA is 8 or 16 bits (`dma_16`); with 16 bits the byte count must be even, and for a receive the first buffer starts on
   an even address. The bus to the Fujitsu 86603 is little-endian; `dma_swap` swaps the two bytes of each halfword (spec p. 21).
-- **Established**: after a stray-byte condition on a PBUS receive the FIFO pointers `gio` and `gen` differ, and software can read the bytes
+- **Established** (spec p. 25): after a stray-byte condition on a PBUS receive the FIFO pointers `gio` and `gen` differ, and software can read the bytes
   through the FIFO RAM port (spec p. 25).
 - **Unknown**: when a PBUS or SCSI channel's current buffer pointer advances relative to the data stores ([hal2](../hal2/README.md#not-settled)
   lists the same gap); it would be settled by a hardware read of the pointer during a transfer.
@@ -149,7 +149,7 @@ Boot-PROM reads return bits, not bytes, so one image runs under either order.
 - **Established** (HPC3 spec pp. 12, 20-21, 37-38): HPC3 generates and checks odd parity on GIO64 data. A bus error sets the bus-error register
   and the `bus_error_intr` pin (above). A SCSI channel's `parity_error` bit covers PIO and DMA parity errors on the SCSI interface when
   enabled; only a PIO parity error interrupts.
-- **Established**: a GIO64 transfer with a byte count above 4 to a register makes HPC3 return one word, assert `gio_slvdly` and then release it,
+- **Established** (spec p. 5): a GIO64 transfer with a byte count above 4 to a register makes HPC3 return one word, assert `gio_slvdly` and then release it,
   so the bus master times out; a block transfer to a register address is not supported (spec p. 5).
 - **Established**: writing a register of an active DMA channel gives no guarantee of behaviour (spec p. 10).
 - **Software expectation**: the IP22 kernel's bus-error handler saves the bus-error register and the `0x1fbd9900` status and
@@ -162,13 +162,13 @@ Boot-PROM reads return bits, not bytes, so one image runs under either order.
 - **Established** (HPC3 spec p. 10): HPC3 has a one-entry PIO write queue. For on-chip ports, writes and reads complete in arrival order. For
   an external device, a read waits for earlier writes to the same device only; order across different external devices, or between an
   external device and an on-chip port, is not kept.
-- **Established**: HPC3 is serviced on the GIO64 bus about every 30 microseconds (spec p. 2), runs the bus at up to 33 MHz (the SCSI text also gives 25 MHz), and cannot be
+- **Established** (spec pp. 2, 11): HPC3 is serviced on the GIO64 bus about every 30 microseconds (spec p. 2), runs the bus at up to 33 MHz (the SCSI text also gives 25 MHz), and cannot be
   preempted through the GIO64 protocol; the external `gio_timeout_n` input makes it release the bus after the current transfer unless a
   real-time channel is waiting and `en_real_time` is set (spec p. 11).
-- **Established**: PBUS PIO and DMA alternate for the bus; real-time DMA channels are not preempted, general channels are preempted at any
+- **Established** (spec p. 24): PBUS PIO and DMA alternate for the bus; real-time DMA channels are not preempted, general channels are preempted at any
   time and after `burst_count` transfers; on a tie the lower channel number wins (spec p. 24). The timing words set the state lengths P1 to
   P4 and D1 to D5 in `gio_clk` cycles.
-- **Established**: a read of any DMA descriptor register must be preceded back to back by a read of another HPC3 register to flush the write
+- **Established** (spec pp. 10, 59): a read of any DMA descriptor register must be preceded back to back by a read of another HPC3 register to flush the write
   queue (spec pp. 10 and 59); the Ethernet page records the IRIX dummy read.
 
 ## Revision differences

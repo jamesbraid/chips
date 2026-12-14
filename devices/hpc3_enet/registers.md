@@ -1,11 +1,11 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2c7abbcb1c2985fa52c20dcda340386f2c9f75c597cf6a1b52429578511083c2 -->
+<!-- input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893 -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
-The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means read in the HPC3 specification, a public driver or the shipped IRIX driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such.
+The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is a software expectation and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such.
 
 Unit `hpc3_enet`, macro prefix `HPC3_ENET`.
 Default source: HPC3 Chip Specification, revision 1.4, 22 January 1993.
@@ -37,9 +37,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `tx_cntl` | 0x17004 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, p. 44 |
 | `tx_gio` | 0x17008 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 43 |
 | `tx_dev` | 0x1700c | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 43 |
-| `rx_cur_desc` | 0x18000 | rw | 32 |  | hpc3 | unknown | established | IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification. |
-| `tx_first_cur` | 0x1a000 | r | 32 |  | hpc3 | unknown | established | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification. |
-| `tx_first_prev` | 0x1a004 | r | 32 |  | hpc3 | unknown | established | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification. |
+| `rx_cur_desc` | 0x18000 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification. |
+| `tx_first_cur` | 0x1a000 | r | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification. |
+| `tx_first_prev` | 0x1a004 | r | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification. |
 
 ### Register `rx_cbp`
 

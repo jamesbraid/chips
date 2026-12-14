@@ -5,7 +5,7 @@ both hung off the first peripheral controller ([HPC1](../hpc1/README.md)), plus 
 converters' control, the digital-audio (AES/EBU class) receiver and transmitter interface, a sample clock selector and a small
 interrupt block. The R4000 PROM calls that gate array **HAL1** (the identifier string of its audio configuration node, and the
 `hinv` label is "Iris Audio Processor"); the IRIX diagnostics that drive it call it the Actel part. Labels as in
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. The host side of the whole block is on
+[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. No hardware specification of HAL1 is held, so what a program stores to it (tagged **[PROM]** or **[source]** below) is a **software expectation**; only the DSP56001 manual and the IP12 board schematic establish hardware facts here. The host side of the whole block is on
 [the audio platform page](../../platforms/ip20/audio.md); the registers of the DSP-facing interface are in
 [registers.md](registers.md) and [registers.toml](registers.toml).
 
@@ -46,11 +46,11 @@ A cycle is a store (or load) of port B's data register `x:$ffe4`, with the pins'
 
 | Port B bits | Use | Label |
 |---|---|---|
-| 7:0 | data byte (output on a write, input on a read) | established **[PROM]** |
-| 11:8 | register index 0 to 12 used | established **[PROM]** (5, 6, 2, 9, 10, 12); 0, 1, 3, 7, 8, 11 **[source]** |
-| 13 | read strobe, idle high, taken low for a read | established **[PROM]** (the read word has it low) |
-| 14 | write strobe, idle high; a write stores the word three times, strobe set, clear, set | established **[PROM]** (every write triple in the table) |
-| 12 | never set by any word; on the R3000 board it is wired as a fifth register-address line to the gate array (drawing, [IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)), so whether the part decodes it is unknown | established (absence in the programs; the wiring from the drawing) |
+| 7:0 | data byte (output on a write, input on a read) | software expectation **[PROM]** |
+| 11:8 | register index 0 to 12 used | software expectation **[PROM]** (5, 6, 2, 9, 10, 12); 0, 1, 3, 7, 8, 11 **[source]** |
+| 13 | read strobe, idle high, taken low for a read | software expectation **[PROM]** (the read word has it low) |
+| 14 | write strobe, idle high; a write stores the word three times, strobe set, clear, set | software expectation **[PROM]** (every write triple in the table) |
+| 12 | never set by any word; on the R3000 board it is wired as a fifth register-address line to the gate array (drawing, [IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)), so whether the part decodes it is unknown | software expectation (absence in the programs); established (the wiring, from the schematic) |
 | 15 | not a port B pin (the DSP's port B has 15 pins, bits 14:0) | established (DSP56001 manual) |
 
 `x:$ffe0` (port B control) is set to 0, which makes all pins general-purpose I/O (DSP56001 manual, port B). **[PROM]** The direction register
@@ -64,14 +64,14 @@ The DSP's SSI pins are made the serial port by writing `0x01f8` to the port C co
 SSI pins). The programs configure SSI control register A as `0x6000`: word length bits `11` (**24-bit words**, DSP56001 manual
 11.3.2.1.3), no prescaler, divide ratio one. Control register B is `0x0100` while transfer is off and `0x3100` to run: bit 12
 (transmit enable) and bit 13 (receive enable) set, frame-sync length bit 8 set, clock-direction bit 5 clear (the SSI takes its bit
-clock from the outside, i.e. from HAL1), asynchronous mode. **Established [PROM]** for the values (all of them are in the shipped table). The bit decode follows the DSP56001 manual
+clock from the outside, i.e. from HAL1), asynchronous mode. **Software expectation [PROM]** for the values (all of them are in the shipped table). The bit decode follows the DSP56001 manual
 (11.3.2.1 and 11.3.2.2) and was checked in review: WL = 11, TE and RE set, FSL bit 8, SCKD and SYN clear: established for the manual. That the
 bit clock then comes from HAL1 is **inferred**, since no HAL1 document says what the external clock is. The PROM program also writes the DSP's
 operating mode register with 6 (mode 2, data ROM on) before touching port B.
 
 The transmit and receive ready flags in the SSI status register (`x:$ffee` bits 6 and 7) are polled; a stereo frame is two
 24-bit words, left then right, in both directions. The headphone and speaker gain converters are not behind HAL1: they are
-the two registers at DSP addresses `y:$fffc` (left) and `y:$fffd` (right). The DSP program writes both (**established**);
+the two registers at DSP addresses `y:$fffc` (left) and `y:$fffd` (right). The DSP program writes both (software expectation);
 that they are the two converters the PROM's host code clears at `HPC1+0xd30` and `+0xd34` is **inferred** from the
 [HPC1 page](../hpc1/README.md)'s reading of that block as the headphone gain converters, not shown by any binary.
 
@@ -111,17 +111,17 @@ shipped `hdsp.h`. The input gain index is 1.5 dB per step (the shipped diagnosti
 
 Also searched as "Actel A1020", "AUD1", "hdsp.lod", "HDSP", "Iris Audio Processor" and "DSP56001 audio". Each answer below links the page that holds the derivation.
 
-- **Command and reply words, head, tail, request and fill point.** Every control-ring command starts with its length in words then its command number, and every reply the same; the host produces on the command ring and the DSP on the reply ring, each side writes its data first and then stores its own index, and the DSP raises the host interrupt when the request word is non-zero and the free or queued measure falls below the fill point. Word layouts for commands 4, 5 and 7 and the update rules are on [the ring page](../../platforms/ip20/audio-rings.md#who-moves-which-index) (established for the microcode and the 6.5 and 5.3 host drivers).
+- **Command and reply words, head, tail, request and fill point.** Every control-ring command starts with its length in words then its command number, and every reply the same; the host produces on the command ring and the DSP on the reply ring, each side writes its data first and then stores its own index, and the DSP raises the host interrupt when the request word is non-zero and the free or queued measure falls below the fill point. Word layouts for commands 4, 5 and 7 and the update rules are on [the ring page](../../platforms/ip20/audio-rings.md#who-moves-which-index) (software expectation, from the microcode and the 6.5 and 5.3 host drivers).
 - **What `hdsp.lod` stores to HAL1, and the interrupt polarities.** `tx_ctl` 1, `aes_ctl` 6 then 7, `adc_left` `0x32`, `adc_right` `0x30`, then rate registers 9 and 10 from the client's rate (see above and [the microcode page](../../platforms/ip20/audio-microcode.md)). Interrupt status reads 0 for a pending source and is cleared by writing ones; `int_enable` is also active low. Both are **inferred** (no part document is held; the microcode and the audio diagnostic agree).
 - **Clock for `tx_ctl` = `0x8d`.** Bits 3:2 = 3 select the AES receiver as the sample-clock source, bit 0 starts the transmitter. The rate that source delivers with no digital input is **unknown**; the chime tune is written for 48 kHz ([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)). The production microcode uses `tx_ctl` = 1, the internal 48 kHz source.
 - **Converters, word alignment and gain law.** R3000 board (schematic read): AD7118 input attenuators (1.5 dB per step, 45 steps), CS5336 ADC, YM3434 filter feeding an AD1864 DAC, YM3436 receiver, YM3437 transmitter, and one AD7528 dual multiplying DAC for headphone and speaker level (headphone gain is linear in an 8-bit value, 128 nominal). On the SSI a stereo frame is two 24-bit words, left then right. The R4000 board's converters are **unknown** (no schematic held). See [the converters section](../../platforms/ip20/audio-microcode.md#converters-and-gain) and [the IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09).
-- **DSP clock and SRAM wait states.** The R3000 board feeds the DSP56001 (20 MHz grade) a 20 MHz clock (a 40 MHz oscillator divided by two); the R4000 board's crystal is unknown. Both the PROM's program and `hdsp.lod` set the bus-control register to `0x0004`: zero wait states for the external SRAM in all three memory spaces and four for external I/O (the HPC1 interface, serial controllers and converters), established from the register value and the DSP56001 manual ([microcode page](../../platforms/ip20/audio-microcode.md), bus control). Not every IP20 board carries the audio block: the VME-based variant has none ([audio page](../../platforms/ip20/audio.md#does-every-ip20-board-carry-the-dsp)).
+- **DSP clock and SRAM wait states.** The R3000 board feeds the DSP56001 (20 MHz grade) a 20 MHz clock (a 40 MHz oscillator divided by two); the R4000 board's crystal is unknown. Both the PROM's program and `hdsp.lod` set the bus-control register to `0x0004`: zero wait states for the external SRAM in all three memory spaces and four for external I/O (the HPC1 interface, serial controllers and converters), software expectation for the value written, with its meaning established by the DSP56001 manual ([microcode page](../../platforms/ip20/audio-microcode.md), bus control). Not every IP20 board carries the audio block: the VME-based variant has none ([audio page](../../platforms/ip20/audio.md#does-every-ip20-board-carry-the-dsp)).
 - **Is the SCI timer vector at `$1c` raised by any shipped microcode path?** Yes, once: `hdsp.lod` enables the timer interrupt (one interrupt per 512 instruction cycles) and its handler only counts ticks; the one queued timer node does nothing ([DSP56001 page](../../platforms/ip20/audio-dsp56001.md#the-sci-timer-1c), established).
 
 ## Evidence and open questions
 
-Established **[PROM]**: the port word format and every register value stored by the PROM's DSP program (the two PROM builds carry
-identical tables; the port B and SSI constants in them match the public source of the same program). Established **[source]** only: every
+Software expectation **[PROM]**: the port word format and every register value stored by the PROM's DSP program (the two PROM builds carry
+identical tables; the port B and SSI constants in them match the public source of the same program). Software expectation **[source]** only: every
 value the audio diagnostic stores or reads that the PROM does not, including the whole interrupt block and the receive data register.
 Inferred: the meaning of each value, the field layout inside them, the active-low sense of the interrupt enable register and of the interrupt
 status reads. Unknown: everything the three programs do not
@@ -130,7 +130,7 @@ differently from the register index the DSP stores (the DSP instruction reads in
 
 ## Revision values seen on boards (2026-11-27)
 
-The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revision: `get_dsp_hinv_info` (`kernel.o 0x4ff4`) walks the PROM's inventory list for the audio entry and keeps its state field (`dsp_rev_level`), and `hinv` prints that as `Iris Audio Processor: revision N` [binary, established]. So the printed number is the revision the PROM's DSP program read from the gate array's revision key. Published `hinv` captures (Usenet, 2026-11-27, about 100 post snippets per board family, reposts possible): R3000 Indigos print 3 (38) or 10 (25); R4000 Indigos print 10 in every one that shows it (70). No capture records the board id word, PROM revision or chip revision beside the audio revision, so which board revision gives 3 or 10 is **unknown**; see the pairings with the SCSI chip on [the IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows).
+The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revision: `get_dsp_hinv_info` (`kernel.o 0x4ff4`) walks the PROM's inventory list for the audio entry and keeps its state field (`dsp_rev_level`), and `hinv` prints that as `Iris Audio Processor: revision N` [binary; software expectation]. So the printed number is the revision the PROM's DSP program read from the gate array's revision key. Published `hinv` captures (Usenet, 2026-11-27, about 100 post snippets per board family, reposts possible): R3000 Indigos print 3 (38) or 10 (25); R4000 Indigos print 10 in every one that shows it (70). No capture records the board id word, PROM revision or chip revision beside the audio revision, so which board revision gives 3 or 10 is **unknown**; see the pairings with the SCSI chip on [the IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows).
 
 The service parts lists for the R3000 board name two audio gate arrays, HAL1 (a programmed part, first assembly only) and AUD1 (every later R3000 assembly and the R4000 board); **inferred** that revision 3 is HAL1 and 10 AUD1 ([board revisions](../../platforms/ip12/board-revisions.md)).
 
@@ -161,8 +161,8 @@ soft interrupt is never raised; the rate fields of registers 9 and 10 match the 
 
 ## Follow-up (2026-11-26, chime rate)
 
-Decoded the tune data in both PROMs: the notes are equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat (about 1.47 semitones) at 44.1 kHz, so the tune was written for 48 kHz (**established**; see [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)).
-A chime pitch of 284.9 Hz reported from a model run was a WAV read at the wrong rate (the file is 44,100 Hz); read at its own rate it shows 261.8, 329.7, 392.3 and 523.5 Hz. The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver), re-checked against the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (**established**). The clock source 3 delivers with no digital input and the sense of bit 7 stay **unknown**
+Decoded the tune data in both PROMs: the notes are equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat (about 1.47 semitones) at 44.1 kHz, so the tune was written for 48 kHz (software expectation; see [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)).
+A chime pitch of 284.9 Hz reported from a model run was a WAV read at the wrong rate (the file is 44,100 Hz); read at its own rate it shows 261.8, 329.7, 392.3 and 523.5 Hz. The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver), re-checked against the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (software expectation). The clock source 3 delivers with no digital input and the sense of bit 7 stay **unknown**
 ([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)).
 
 ## Reset values
@@ -176,7 +176,7 @@ before any write (needs the owner's approval; no Indigo is owned).
 ## Interrupts
 
 - The gate array has one interrupt output, wired to the DSP's IRQB pin. The audio diagnostic's DSP program uses it at priority 0 and the
-  production microcode installs the IRQB vector (**established** for the wiring in the programs; [microcode page](../../platforms/ip20/audio-microcode.md#interrupts-vectors-and-priorities)).
+  production microcode installs the IRQB vector (software expectation for the wiring in the programs; [microcode page](../../platforms/ip20/audio-microcode.md#interrupts-vectors-and-priorities)).
 - Five sources: receive block (bit 0, used by the diagnostic only), receive non-audio (bit 1), transmit block (bit 2), transmit non-audio (bit 3)
   and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Both
   registers read as active low: a pending source reads 0, writing ones clears, writing 0 forces the interrupt, and the enable value is the

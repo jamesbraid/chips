@@ -10,8 +10,9 @@ the HPC3. The register offsets, widths, field bits and reset notes, each with it
 [`devices/hpc3_enet/registers.toml`](registers.toml); the generated reference is
 `devices/hpc3_enet/registers.md`. This page holds what the unit does not carry.
 
-Each fact carries one label. **Established** means the source states it: the HPC3 specification, a public
-driver, or the shipped IRIX driver, read in full for that path. **Inferred** means a reasoned reading, and
+Each fact carries one label. **Established** means the HPC3 specification states it (page cited). What a public
+driver or the shipped IRIX driver does, read in full for that path, is a **software expectation**, not a hardware contract;
+a heading or sentence that says "established" about a driver means that. **Inferred** means a reasoned reading, and
 the reasoning is given. **Unknown** means the sources do not settle it. No fact here was measured on a
 board.
 
@@ -34,7 +35,7 @@ board.
 - The Ethernet channels have one interrupt output of their own. The other DMA channels share a separate
   pin (HPC3 spec p. 8, p. 56).
 - On the Indy that output is local interrupt 0, bit 3 of the INT2 interrupt controller. The Linux `ioc.h`
-  and `ip22.h` headers give the bit; the drivers rely on it.
+  and `ip22.h` headers give the bit; the drivers rely on it (software expectation).
 - Sources: receive end of frame with the interrupt bit set; receive channel stopped at end of chain; receive
   buffer overflow; SEEQ receive FIFO overflow; transmit frame done with the interrupt bit set; late
   collision, sixteen collisions, and transmit underflow (HPC3 spec pp. 15-16, 41).
@@ -51,7 +52,7 @@ board.
   already reaped that frame. A completion that lands between the status read and the clear is cleared with
   the rest; every driver tolerates that, because it scans the rings after clearing.
 
-Driver sequences (established):
+Driver sequences (software expectation):
 
 | Driver | Sequence |
 |---|---|
@@ -148,7 +149,7 @@ IRIX's bit-14 read and its active-bit read is reaped on the next interrupt.
 The IRIX driver writes the receive current descriptor pointer at initialisation, with the descriptor it marks
 end-of-chain, before it writes the next descriptor pointer. Later, when it finds the channel stopped, it
 compares this register with the descriptor it recorded as last, and treats equal values as the plain "ran out
-of descriptors" case (established, IRIX driver).
+of descriptors" case (software expectation, IRIX driver).
 
 **Inferred, weak:** the hardware updates the pointer to each descriptor it fetches. After a stop at end of
 chain it then names that descriptor, and after a stop for another reason it names an earlier one. This is
@@ -175,7 +176,7 @@ and after a SEEQ overflow stop settles it.
   interrupt with overflow status in the receive control bits 5 to 0. The active state does not change in
   either case.
 
-### Receive recovery in the IRIX driver (established, from the driver's interrupt handler)
+### Receive recovery in the IRIX driver (software expectation, from the driver's interrupt handler)
 
 1. Read the reset register. If bit 1 is set, write 2.
 2. Reap: from the oldest armed descriptor, while bit 14 of word 1 is clear and armed descriptors remain, take
@@ -199,14 +200,14 @@ The comparison is not with the last descriptor the pass reaped. The driver compa
 current descriptor with the descriptor it recorded as the end of the chain, taken before the refill in step 3
 or, when the stop is only seen after the refill, the new last descriptor from step 4. A match means the ring
 ran out of descriptors: the driver restarts from that descriptor's next pointer and loses nothing. Any other
-stop resets the interface, which re-arms the whole ring and discards frames still waiting in it (established,
+stop resets the interface, which re-arms the whole ring and discards frames still waiting in it (software expectation,
 IRIX source, the Ethernet interrupt routine). The public source also restarts, without a reset, when a stop
 carries the receive buffer overflow status (a frame longer than its buffer); the steps above, read from the
 shipped driver, do not show that branch, so whether the shipped build has it is unknown, and a binary read of
 that test would settle it.
 
 Linux and the BSDs recover differently. They do not read the current descriptor pointer. They restart at their
-next unreaped descriptor whenever the active bit is clear after a reap (established, from their drivers). Both
+next unreaped descriptor whenever the active bit is clear after a reap (software expectation, from their drivers). Both
 styles recover from a channel that stops at end of chain. Only the IRIX style also needs the current descriptor
 pointer.
 
@@ -333,7 +334,7 @@ All established (HPC3 spec pp. 14-16, 39-44) unless noted:
 ## Software expectations
 
 Software expectation, for what each driver does; the sequences are in the interrupt table above and the IRIX recovery steps in
-[Receive recovery in the IRIX driver](#receive-recovery-in-the-irix-driver-established-from-the-drivers-interrupt-handler). IRIX counts a reaped
+[Receive recovery in the IRIX driver](#receive-recovery-in-the-irix-driver-software-expectation-from-the-drivers-interrupt-handler). IRIX counts a reaped
 receive descriptor in its interface input counter before it examines the frame's status, length or address (software expectation), so that
 counter includes frames the driver then drops. Linux and the BSDs restart a stopped receive channel at their next unreaped descriptor; IRIX also
 needs the pointer at `0x18000`.
@@ -356,8 +357,8 @@ filter and the multicast hash are in the SEEQ ([seeq_8003](../seeq_8003/README.m
 
 ## Board wiring
 
-- **Established** (HPC3 spec pp. 8, 56; Linux headers): the Ethernet channels have their own interrupt pin, routed to local 0 bit 3 of INT2 on the
-  Indy. The SEEQ registers are at the Ethernet device window `0x1fbd4000`, and the HPC3 of the Indy sits at `0x1fb80000`.
+- **Established** (HPC3 spec pp. 8, 56): the Ethernet channels have their own interrupt pin. **Software expectation** (Linux headers): it is routed to
+  local 0 bit 3 of INT2 on the Indy. The SEEQ registers are at the Ethernet device window `0x1fbd4000`, and the HPC3 of the Indy sits at `0x1fb80000`.
 - **Software expectation** (public IRIX 6.5.7 header, board status and control words in the HPC3's peripheral window): a status word has
   an Ethernet link bit (low means twisted-pair link, `0x80`) and an Ethernet power bit (`0x40`, +12 V present); a control word has bits for Ethernet
   auto or manual selection (`0x08`), port select (`0x04`, low TP, high AUI), 150 ohm or 100 ohm twisted pair (`0x02`) and a 4.5 dB threshold (`0x01`).
