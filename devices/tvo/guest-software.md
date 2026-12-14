@@ -5,13 +5,30 @@
 | Layer | What it does for the TVO | Grade |
 |---|---|---|
 | Kernel (`kona`, the pipe driver) | nothing: it carries no TVO access and does not detect the option. It moves the display generator's identity word to user space like any other | software expectation (absence; the InfiniteReality repository lists what the driver can reach) |
-| Display-generator firmware | detects the option from the identity word and a probe of the chip ids 0x5e-0x60, sets the option mode word, runs the serial controller, configures the breakout box for each loaded format and forwards phase and blank | software expectation |
+| Display-generator firmware | detects the option from the identity word and a probe of the chip ids 0x5e-0x60, sets the option mode word, runs the serial controller, configures the breakout box for each loaded format and forwards phase and blank | software expectation A monitor-data request for the first video-output chip resets the serial controller (word `0xa000`) and runs an EDID reader only if the reset succeeded (software expectation, firmware listing). |
 | X module (`konal.so`, one of four sibling modules) | adds the option channel (id 0x5e) to the screen record, applies the checker's rules, loads the `HDGVO_*.vfo` formats, sends data-format, phase and command requests | software expectation |
 | `ircombine` and the combination files | a combination names the `tvo` (slot 13) or `hdgvo` (slot 14) channel, its source rectangle and the external sync format | software expectation; published (manual page) |
 | `setmon` | checks and loads a combination or format: requires external sync for HDGVO, two channels, and the format's sync format | software expectation |
 | `gfxinfo` | prints "TVO option detected" | software expectation; published (007-4636-001) |
 | `vbob` package (VBOB Execution Environment 1.3 or later) | the flashing tools `vbob_update1` and `vbob_update2` for the breakout box | published (007-4636-001) |
 | `irsaudit` | the TVO diagnostic group `-tvo`: boundary scan, VOC register and double-buffer tests, the one-wire record check | software expectation |
+
+### The format record the firmware reads
+
+The TVO's format record is the 383-word load-format payload. The words the nine configuration packets read are word 19
+(frame rate times 65536), 20 (fields per frame), 21 (total lines), 22 (total pixels per line), 24 (active pixels per line),
+25 (pixel-clock divisor), 275 (the flag that makes the hdgvo channel send the packets), 303 (field 0 line count) and 304
+(the next line-count word). Software expectation (display-generator firmware `arm1`, IRIX 6.5.30m, read as a listing; not
+re-disassembled in this pass).
+
+The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
+(checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`
+plus `0x23` gives `0x3bf0a3` = 3928227.
+
+Rules the X module applies to the TVO (read from the module's listing by an earlier pass; the module is not in the registry, so
+there is no firmware-registry citation): it refuses a TVO on a first-generation Onyx and on any target whose channel count is not
+2; the combination tool needs an external sync source for an hdgvo channel. The display board's channel count is its identity
+word bits 18 to 16 plus one: software expectation (a firmware parse); nothing read observes the hardware's channel count.
 
 ## 2. Install and selection (what a guest needs)
 
@@ -21,6 +38,8 @@
   The flash can run through a DM3's LVDS link, which needs the `xtdigvid` package 1.1.1 or later. **Established** (007-4636-001).
 - No OpenML or Video Library device is created for the TVO: it is not a transfer device. The published flashing note shows `dmquery`
   listing the DM3 (`xt-digvid`) and `RAD1`, and no TVO entry. **Established** (007-4636-001 p. 2).
+- Eleven `HDGVO_*.vfo` format files exist on the 6.5.30 media; the X module and `setmon` name a 625-line file that is not on the
+  media. Whether that load fails is unknown (already open question 6).
 
 ## 3. How Discreet selects it
 

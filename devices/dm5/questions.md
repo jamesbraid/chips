@@ -15,3 +15,9 @@ Every unknown of the [DM5 unit](README.md) with the smallest test. No hardware w
 | 9 | Whether the VBOB reports lock or error through the reply read | no held software reads a reply for the DM5; the reader exists in the kernel | none needed |
 
 Tried and empty: a string search of the shipped IRIX 6.5.22 and 6.5.30 trees for `DM5` and `Denali` finds them only in the VPro kernel driver (`odyssey.a` and the IP30 kernel that links it), the VPro X module, and the tools `gfxinfo`, `gfxinit`, `sgcombine` and `dmconf`; no Video Library module and no `hinv` line.
+
+Whether the TVO and DM5 reach one receiving device is inferred, not shown. Evidence both ways: the DM5 never sends the TVO's
+`0xa4` pairs (2, 8), (4, 8), (2, 9) and (4, 0x0a), nor its `0x9a` and `0xa3` commands; the TVO never sends `0xa1`, `0x9d` or `0xa9`;
+the flag byte differs; and the published flashing note says the box carries different firmware for the two products. The `0xa0` and
+`0xa4` values the DM5 sends agree with the TVO's where both send them (compared case by case). The byte counts of the nine TVO
+packets and the ten DM5 requests agree with their length bytes (recomputed). Software expectation.

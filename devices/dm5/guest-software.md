@@ -11,6 +11,16 @@
 | VBOB | the box's own firmware and tools (`vbob` package); the box is a separate device the host reaches only by DVI and the two-wire messages | published (007-4515-001, 007-4636-001) |
 | Video Library, OpenML | not involved: no node, no transfer, no device in `vlinfo` or `dmquery` | established for the held binaries (no call); the VPro notes found no video path |
 
+### What the loader reads (software expectation, VPro X module and kernel driver, read as listings)
+
+The DM5 loader in the X module reads the combination block at byte offsets `0x1484` (format selector), `0x148c` and `0x1490`
+(input rectangle origin), `0x1488`, `0x14a4` to `0x14b8` (six timing words), `0x14bc`, `0x14c0`, `0x14c8` and `0x300`. The
+Odyssey board record words are at `+0x1d0` (loader enable) and `+704` (the word that is 4 for "DM5 attached" or a channel number).
+
+Whether a DM5 ever sees the kernel's clock-part prelude (writes to the option card's clock part registers 0 and 5 before a
+control message) is open: the notes say it runs "before a control message" and also that it is skipped when the board record word
+is 4, the value also used for "DM5 attached". Unknown; would be settled by reading the kernel's option-port message routine.
+
 ## 2. What a guest needs
 
 - Hardware inventory: nothing for the DM5. `hinv` shows the V12 as an ordinary VPro board; the DCD option is a property of it.

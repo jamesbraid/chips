@@ -43,7 +43,7 @@ No reset value of any DM5 register is known.
 | Tag | Source | Used for |
 |---|---|---|
 | G | SGI *DMediaPro DM5 Graphics-to-Video-Out User's Guide*, 007-4515-001, printed pp. 1-2, 4-7, 9-10 (read) | product, hosts, cabling, `dmconf`, `gfxinfo`, troubleshooting |
-| V | SGI *Video Breakout Box Owner's Guide*, 007-4243-003, printed pp. xi, 8, 9 (read) | the box, its DVI option, genlock |
+| V | SGI *Video BreakOut Box User's Guide*, 007-4243-003 (the cover title; earlier revisions -001 and -002 are titled "Owner's Guide"), printed pp. xi, 8, 9 (read) | the box, its DVI option, genlock |
 | F | SGI *Flashing the VBOB for Use with HD GVO (DG5-2/TVO)*, 007-4636-001, p. 1 (read) | the box firmware difference between DM5 and HD GVO |
 | X | the VPro X module (`odyssey.so`), kernel driver (`odyssey.a`, member `odsy_ddc.o`), and the tools `dmconf` and `gfxinfo` of the IRIX 6.5.30 install | the message framing, the ten loader requests, the strings |
 | P | the VPro repository's notes on the published sources, for the DCD hosts | which hosts take the DCD |
@@ -74,6 +74,10 @@ No IRIX source was read.
 | DMA, interrupts | none | software expectation (no code path) |
 | Firmware or FPGA load | none from the host: the box carries its firmware, flashed by the box's own tools; the host sends configuration messages only | established (F); software expectation |
 | Presence | the kernel's probe of the control chip fills a board-record word (4 means "DM5 attached"; a dual channel number otherwise); the X module sends the format requests only when the option card is present | software expectation |
+- The sources agree that 0x77 is the 7-bit slave address and 0xee and 0xef are the bus bytes (write and read). They do not show whether
+  the VPro driver or its controller adds the direction bit. Unknown; settled by the kernel's option-port byte-send routine.
+- The DM5 presence probe (bytes 2, 0, 0x40, then a poll for status 10) and the option card identity read at address byte 0x1f are
+  carried from an earlier reading of the VPro driver and were not re-read: inferred.
 
 ## Behaviour checklist
 

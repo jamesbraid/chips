@@ -1,7 +1,7 @@
 <!-- generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 de4e120c2d1b5f7a89f6fb0ca081cc6af5fd2a5bf9117035e834bf66e4aa80a2 -->
+<!-- input sha256 2905684ccdfdc339e7cd7ce868fbeb536a9a7a40f19b30cec9ae156c5885e8b6 -->
 
 # TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it
 
@@ -46,11 +46,11 @@ Option mode word. The TVO path keeps a saved copy of it in the firmware's displa
 
 ### Register `i2c_data`
 
-Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used.
+Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used. The reset stores 0x50 here after the 0x80 control write, and the initialisation routine later reads it back and requires the low byte to be 0x50.
 
 ### Register `i2c_ctl`
 
-Serial-bus controller control and status word. Written with 0x80 (reset), 0xc1 (enable), 0xc5 (start) and 0xc3 (stop); read as the status, bit 7 busy and bit 3 no acknowledge. Before the last byte of a read the firmware writes 0x40, which is inferred to stop the controller acknowledging. The firmware sleeps 22000 ticks between steps. Inferred from the values to be an I2C controller of the PCF8584 kind; no source names the part.
+Serial-bus controller control and status word. Written with 0x80 (reset), 0xc1 (enable), 0xc5 (start) and 0xc3 (stop); read as the status, bit 7 busy and bit 3 no acknowledge. Before the last byte of a read the firmware writes 0x40, which is inferred to stop the controller acknowledging. The firmware sleeps 22000 ticks between steps. Inferred from the values to be an I2C controller of the PCF8584 kind; no source names the part. The controller initialisation routine in the pipe controller firmware (`i2c_init`, `0x0c00d6fc`) is: a pause after every store; control byte 0x80; own-address byte 0x50 in the data word; control 0xa0; the clock byte 0x1c (0x14 when the controller word is not 0xa000); control 0x80; a readback of the data word whose low byte must be 0x50, otherwise the routine returns -1; then 0x80, 0x50 and finally 0xc0. A stand-in that merely acknowledges every byte fails the readback.
 
 ## Constants
 

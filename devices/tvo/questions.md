@@ -17,7 +17,14 @@ owner's agreement first, and none is proposed because the first four have a docu
 | 10 | Which Discreet release's `hdgvo` preview opens which channel, and what it does with no option | read the Inferno 6.2.5 video classes; the program binary is not among the media examined | missing binary |
 | 11 | The `TOI` option's role inside the box (TMDS to SDI conversion is inferred from the guide) | the box's service guide or the TOI part's documentation | missing document |
 | 12 | Whether the HD GVO output locks to anything the host can read | no shipped software reads lock or error bits for the TVO; the X server lock handler reads video chip 1 only | none needed |
+| 13 | The VPro option port controller's register set, and a driver for the XT-HDIO (identity only is on its own page) | the controller's datasheet or a driver | missing document |
 
 Tried and empty: a string search of the shipped IRIX 6.5.30 trees (kernel, X modules, tools, firmware and format files) for
 `TVO` and `HDGVO` finds the board only in `gfxinfo`, `gfxinit`, `setmon`, `ircombine`, `irsaudit`, the four X modules, the microcode and the format files, never in the
 kernel or `hinv`. The Library search for TVO and HD GVO documents found only 007-4264-002, 007-4636-001 and 007-4243-003.
+
+Whether the TVO and DM5 reach one receiving device is inferred, not shown. Evidence both ways: the DM5 never sends the TVO's
+`0xa4` pairs (2, 8), (4, 8), (2, 9) and (4, 0x0a), nor its `0x9a` and `0xa3` commands; the TVO never sends `0xa1`, `0x9d` or `0xa9`;
+the flag byte differs; and the published flashing note says the box carries different firmware for the two products. The `0xa0` and
+`0xa4` values the DM5 sends agree with the TVO's where both send them (compared case by case). The byte counts of the nine TVO
+packets and the ten DM5 requests agree with their length bytes (recomputed). Software expectation.
