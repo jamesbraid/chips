@@ -50,7 +50,8 @@
 | [heart/](heart/README.md) | HEART | Also known as: the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number... |
 | [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is... |
 | [hpc1/](hpc1/README.md) | HPC1: the Indigo's peripheral controller | The first-generation peripheral controller (HPC1, and the HPC1.5 revision) of the SGI Indigo, on both the R3000... |
-| [hpc3_enet/](hpc3_enet/README.md) | HPC3 Ethernet DMA channels | The HPC3 is the peripheral controller on the Indy's GIO64 bus. |
+| [hpc3/](hpc3/README.md) | HPC3: the Indy and Indigo2 peripheral controller | Also searched as: HPC3, HPC 3, High performance Peripheral Controller, the third-generation HPC, I/O controller of... |
+| [hpc3_enet/](hpc3_enet/README.md) | HPC3 Ethernet DMA channels | Also searched as: HPC3 Ethernet, Indy Ethernet, IP22 Ethernet, `sgiseeq`, `if_ec2`, `if_sq`, `enetr` and `enetx`... |
 | [hub/](hub/README.md) | Hub | Mode: no-spec (see references/documents/specs.md: no Hub specification is held). |
 | [hub_md/](hub_md/README.md) | Hub memory and directory | The Hub's memory and directory unit is its memory controller and the keeper of the coherence directory. |
 | [hub_ni/](hub_ni/README.md) | Hub network interface | The Hub network interface is the port onto CrayLink, the fabric that joins nodes. |
@@ -164,9 +165,3 @@
 | Page | Title | Summary |
 |---|---|---|
 | [ecp-fuel-public.md](ecplp/ecp-fuel-public.md) | Fuel parallel port: who owns the ECP FIFO, and what public drivers expect of an ECP test-mode FIFO | The Fuel's ECP FIFO is a byte register in the IOC3's SuperIO aperture, separate from the IOC3's own parallel DMA... |
-
-## hpc3
-
-| Page | Title | Summary |
-|---|---|---|
-| [byte-order.md](hpc3/byte-order.md) | HPC3: byte order for a little-endian CPU, and for DMA | How the Indy and Indigo2's HPC3 treats byte order: programmed I/O from a processor running either order, DMA data on... |
