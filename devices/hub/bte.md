@@ -99,7 +99,7 @@ not describe the engine's registers. Nothing here is a hardware measurement.
 ## DMA, interrupts and byte order
 
 The engines read and write ordinary physical memory 128 bytes at a time, cache-coherently; the public header's
-request-buffer encodings name block-read, exclusive-read and write-invalidate message types for them (established as the
+request-buffer encodings name block-read, exclusive-read and write-invalidate message types for them (software expectation as the
 header's naming). They produce no interrupt wiring of their own: completion in interrupt mode is a pending bit on a
 processor interface and an error raises the Hub I/O error interrupt ([io-interface.md](io-interface.md)). The notification
 write is one 64-bit doubleword in guest byte order; nothing crosses a Bridge or crosstalk widget, so the Bridge's

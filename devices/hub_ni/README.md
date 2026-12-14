@@ -56,7 +56,7 @@ unknown, and the header's default constants are graded inferred as values softwa
 Also searched as: vector PIO, vector read, vector write, vector exchange, null route, zero-hop vector, vector timeout,
 `NI_VECTOR_PARMS`, `NI_VECTOR_STATUS`, `NET_ERROR_TIMEOUT`.
 
-The IRIX kernel and the IP27 PROM use the same three routines (read, write and exchange; established, IRIX source).
+The IRIX kernel and the IP27 PROM use the same three routines (read, write and exchange; software expectation, IRIX source).
 Each performs these steps, in this order, against the Hub that launches the operation (local or through the node
 alias):
 

@@ -163,7 +163,7 @@ comments, which describe behaviour and so are graded inferred:
   both of that processor's records.
 - The status 1 write flag is bit 42 (0 read, 1 write). The shipped kernel prints these buffers as RRB and WRB, and the
   header does not expand either. The error type codes in the Bedrock header (`hubpi_next.h`, Linux v2.5.40), given
-  for the error stack record (established from the header; the IP27 Hub printer's tables differ, below): read 0 access error, 1 uncached
+  for the error stack record (software expectation from the header; the IP27 Hub printer's tables differ, below): read 0 access error, 1 uncached
   partial read, 2 directory error, 3 timeout, 4 poison access violation, 5 excessive NACKs, 6 response data error, 7 packet
   length error; write 0 access error, 1 uncached write error, 3 timeout, 6 response data error, 7 packet length error. Write
   codes 2, 4 and 5 are not defined. Which fault sets which pending bit or code is unknown. The IP27 kernel's Hub printer
@@ -224,7 +224,7 @@ shipped binary; none is a hardware measurement.
 
 - The pending-modify register takes a value with bit 8 set to set the named bit and clear to clear it, with bit 6
   choosing the bank. Bits 54, 55, 62 and 63 of bank 1 cannot be changed this way. Whether a crosstalk write with bit 8
-  clear can clear a bit is not excluded by the header. Rating: the header's description is established as the header's
+  clear can clear a bit is not excluded by the header. Rating: the header's description is software expectation as the header's
   claim; consumers rely on it (software expectation).
 - A crosstalk write to the node-named pending-modify address carries the same value word a processor would write.
 - Each processor's level-2 line follows pending bank 0 and mask 0, level 3 follows pending bank 1 and mask 1 (with the

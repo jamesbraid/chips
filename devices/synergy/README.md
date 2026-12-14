@@ -24,7 +24,7 @@ stated. The chip's role, placement and the platform around it are in
 
 The only bring-up code held is SGI's simulator fake PROM. Per Synergy it writes all ones to the eight vector-mask
 registers, then `FSB_CONFIG` with `(nasid << 16) | (synergy << 9)`; the order and where this sits among the other node
-setup is in [fake-prom.md](../../platforms/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (established as a software
+setup is in [fake-prom.md](../../platforms/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (software expectation as a software
 expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
 the A (slot 0) or B (slot 1) mask register and clearing it in the other, as
 [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) describes. What a real
@@ -67,7 +67,7 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
 ## Timing and ordering
 
 - A remote read is one 64-bit load at the offset; a remote write is four 64-bit stores at the offset times four, then a
-  memory fence (`mf.a`); a local write is one 64-bit store then `mf.a`. Established as software expectations (Linux
+  memory fence (`mf.a`); a local write is one 64-bit store then `mf.a`. Software expectation (Linux
   2.4.18 and v2.5.0 `synergy.h`), described at
   [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use).
 - PIO write barrier: after a read of the Bedrock revision register, the kernel polls `0x330` (Synergy 0) or `0x338`
@@ -95,7 +95,7 @@ specification or a PROM image that reads an ID.
 ## Errata and driver workarounds
 
 - The kernel's cache flush routine exists because the Synergy's `fc` implementation purges all other caches but not its
-  own L4; software walks all eight L4 ways through `0xae0`. Established as the code's behaviour, inferred as the reason;
+  own L4; software walks all eight L4 ways through `0xae0`. Software expectation as the code's behaviour, inferred as the reason;
   see [synergy.md](../../platforms/sn1-ia64/synergy.md#further-facts-from-the-24-series-patches-and-unread-v250-headers).
 - The v2.5.0 and 2.4.18 kernels disagree on how a vector above 127 maps back to a pending bit; the v2.5.0 form clears a
   different bit than raised the interrupt (a kernel defect, not a hardware erratum), same page.

@@ -63,7 +63,7 @@ emulator's access log names it; `outgoing_request_queue_size` in [registers.md](
 - The header says software must ask the system controller whether a DIMM is x4 or x8/x16 before it sets the
   width. The header gives no encoding of the width bit.
 
-- IA-64 view (established, SGI's Linux port for the Itanium node, Linux v2.5.0; [platforms/sn1-ia64](../../platforms/sn1-ia64/README.md)):
+- IA-64 view (software expectation, SGI's Linux port for the Itanium node, Linux v2.5.0; [platforms/sn1-ia64](../../platforms/sn1-ia64/README.md)):
   the same eight 1 GB software banks per node and the same size codes (1 to 5 for 64 MB to 1 GB, two banks per size
   nibble) appear in `mmzone_sn1.h`, and the port's fake firmware builds its memory map from them. The Itanium node's
   junk bus also carries the Synergy processor-bus ASIC that the timing register's `synergy_*` fields name.
@@ -108,7 +108,7 @@ Directory word formats (both flavors use bits 1:0 for the format):
 The header names the states but not the transitions. The expected protocol is inferred for Bedrock from the
 Origin 2000 Hub paper and from the processor side.
 
-- Established for the Origin 2000 Hub, from Laudon and Lenoski (ISCA 1997, section 3.2): a read of an unowned line
+- Software expectation for the Origin 2000 Hub, from Laudon and Lenoski (ISCA 1997, section 3.2): a read of an unowned line
   makes the reader the exclusive owner. A read of a shared line adds the reader to the sharers. A read of a line
   another processor owns ends shared between the two after an intervention. A read-exclusive or upgrade makes the
   requester the owner and invalidates other copies. An owner's write-back returns the line to unowned. Clean

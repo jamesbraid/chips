@@ -146,7 +146,7 @@ provably never wrote.
 
 | Register | Value | Rating and source |
 |---|---|---|
-| local access protection | all ones | established as the header's statement |
+| local access protection | all ones | software expectation as the header's statement |
 | scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
 | widget identification | part `0xc110`, manufacturer `0x036`, revision as the local block | inferred; the manufacturer comes from two public widget tables (OpenBSD and mainline Linux), the chip's own word is unobserved |
 | widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master |
@@ -182,7 +182,7 @@ Settled by: a read of the three unknown registers after PROM hand-off on an Orig
 
 - The II's error interrupt goes to the interrupt-destination register's node and level through hard-coded addresses
   (`0x1800090` for interface 0 and `0x1a00090` for interface 1); credit and tail timeouts use the same destination.
-  Rating: header, established as the header's claim.
+  Rating: header, software expectation as the header's claim.
 - Misc error mask: the header says the hub clears each field when an error requires widget 0 or an engine to be shut
   down, and software sets it by writing one; the companion header's macro comments instead call bits 0, 4 and 8 "shut down
   due to error". The register description and a later chip's recovery write agree that setting a bit re-enables the source.

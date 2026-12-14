@@ -12,14 +12,14 @@ v2.5.72, same content with small edits) one cross-check in the Bedrock memory pa
 
 | Fact | Grade | Source |
 |---|---|---|
-| Two Synergies per node, numbered 0 and 1; each fronts one FSB; each FSB holds two processor slots (0 and 1). A processor's LID `eid` field is `synergy << 1 | slot`; the NASID is the LID `id`. | established | `sn_cpuid.h` |
+| Two Synergies per node, numbered 0 and 1; each fronts one FSB; each FSB holds two processor slots (0 and 1). A processor's LID `eid` field is `synergy << 1 | slot`; the NASID is the LID `id`. | software expectation | `sn_cpuid.h` |
 | Synergy 0 faces PI0 (slices 0 and 1) and Synergy 1 faces PI1 (slices 2 and 3). | inferred | the code gives both pairings (slice to synergy, slice to subnode) but never states that a Synergy connects to the PI with the same number; the subnode numbering and the Synergy numbering agree for every slice |
-| A Synergy is reached by ordinary uncached loads and stores. From a remote node its registers are in the Bedrock's hub special space: node `n`'s remote register window (`HSPEC_BASE + n << 33 + 0x30000000`) plus `0x04000000` for Synergy 0 or `0x05000000` for Synergy 1 (16 MB apart, `HS_SYNERGY_STRIDE`). | established | `synergy.h` (`RSYN_REG_OFFSET`, `NODE_LREG_BASE`) |
-| From its own processors a Synergy is reached at physical `0xe0000000000` plus the register offset (`SSPEC_BASE`, `LB_REG_BASE`), uncached. Which Synergy a local access reaches is the one on the processor's own bus (the code's own comment says "which fsb?" and does not answer). | established for the address; inferred for the selection | `synergy.h` |
-| The Bedrock's junk-bus timing register has setup-and-hold and enable fields for a device named Synergy, next to the flash and the UART. So Synergy hangs off the Bedrock's junk bus. | inferred (the field names are established; that they are the same chip is the Linux header's own name for the device) | [devices/bedrock_md/registers.toml](../../devices/bedrock_md/registers.toml), `junk_bus_timing` |
+| A Synergy is reached by ordinary uncached loads and stores. From a remote node its registers are in the Bedrock's hub special space: node `n`'s remote register window (`HSPEC_BASE + n << 33 + 0x30000000`) plus `0x04000000` for Synergy 0 or `0x05000000` for Synergy 1 (16 MB apart, `HS_SYNERGY_STRIDE`). | software expectation | `synergy.h` (`RSYN_REG_OFFSET`, `NODE_LREG_BASE`) |
+| From its own processors a Synergy is reached at physical `0xe0000000000` plus the register offset (`SSPEC_BASE`, `LB_REG_BASE`), uncached. Which Synergy a local access reaches is the one on the processor's own bus (the code's own comment says "which fsb?" and does not answer). | software expectation for the address; inferred for the selection | `synergy.h` |
+| The Bedrock's junk-bus timing register has setup-and-hold and enable fields for a device named Synergy, next to the flash and the UART. So Synergy hangs off the Bedrock's junk bus. | inferred (the field names are software expectation; that they are the same chip is the Linux header's own name for the device) | [devices/bedrock_md/registers.toml](../../devices/bedrock_md/registers.toml), `junk_bus_timing` |
 | The processor's own accesses to its Synergy (fake PROM and kernel) go to physical `0xe0000000000` plus the offset, with no node number in the address. The simplest reading of the kernel's "which fsb?" comment is that the Synergy on the issuing bus decodes the address itself, so no choice is made. | inferred | `synergy.h`, `fprom/main.c` (base `0x80000e0000000000`), `klgraph_hack.c` (`SYNERGY_WIDGET 0xc0000e0000000000`) |
 | The remote path (through the Bedrock's hub special space, four 64-bit stores per write, each carrying a 16-bit slice of the value) differs from the local path (one 64-bit store). Both reach the same registers. A consistent explanation: the local path is a front-side-bus access to the chip, the remote path goes through the Bedrock and the junk bus that carries 16-bit writes. | inferred | `synergy.h`; [devices/bedrock_md](../../devices/bedrock_md/registers.toml) `junk_bus_timing` |
-| The simulator control file gives its Synergy model a cache: `synergy_cache_type syn_cac_64m_8w`, which by the setting's name is 64 MB, 8-way. Whether silicon had a cache in Synergy is not stated; the simulator ran with `coherency_type nasid`. | established for the settings; inferred for the reading | `arch/ia64/sn/fprom/runsim`, v2.5.0 |
+| The simulator control file gives its Synergy model a cache: `synergy_cache_type syn_cac_64m_8w`, which by the setting's name is 64 MB, 8-way. Whether silicon had a cache in Synergy is not stated; the simulator ran with `coherency_type nasid`. | software expectation for the settings; inferred for the reading | `arch/ia64/sn/fprom/runsim`, v2.5.0 |
 
 ## Register offsets the kernel and the fake PROM use
 
@@ -27,15 +27,15 @@ All 64-bit, offsets in the Synergy's own register space. `0x450` is from the fak
 
 | Offset | Name | Use | Grade |
 |---|---|---|---|
-| `0x2a0` / `0x2a8` | `VEC_MASK3A` / `VEC_MASK3B` | Interrupt vector enable mask for vectors 192 to 255, slot A and slot B | established |
-| `0x2b0` / `0x2b8` | `VEC_MASK2A` / `VEC_MASK2B` | Vectors 128 to 191 | established |
-| `0x2c0` / `0x2c8` | `VEC_MASK1A` / `VEC_MASK1B` | Vectors 64 to 127 | established |
-| `0x2d0` / `0x2d8` | `VEC_MASK0A` / `VEC_MASK0B` | Vectors 0 to 63 | established |
-| `0x450` | `FSB_CONFIG` (the comment's name) | Written once by the fake PROM, per Synergy, with `(nasid << 16) \| (synergy << 9)`, so bits 23:16 (at least) carry the node's NASID and bit 9 the Synergy number. No other bit is written or read by anything held. | established for the offset, the written value and the name; inferred for "NASID" and "Synergy number" as the field meanings, from the comment and the arguments; unknown for every other bit |
-| `0xab0`, `0xab8` | `PERF_CNTL0_A`, `PERF_CNTL0_B` | Performance control, FSB 0, counter A and B (only with `CONFIG_IA64_SGI_SYNERGY_PERF`) | established as offsets; field layout unknown except bit 45 (enable) |
-| `0xac0`, `0xac8` | `PERF_CNTL1_A`, `PERF_CNTL1_B` | Performance control, FSB 1 | established as offsets |
-| `0xad0`, `0xad8` | `PERF_CNTR0_A`, `PERF_CNTR0_B` | Performance counters, FSB 0 | established as offsets |
-| `0xaf0`, `0xaf8` | `PERF_CNTR1_A`, `PERF_CNTR1_B` | Performance counters, FSB 1 | established as offsets |
+| `0x2a0` / `0x2a8` | `VEC_MASK3A` / `VEC_MASK3B` | Interrupt vector enable mask for vectors 192 to 255, slot A and slot B | software expectation |
+| `0x2b0` / `0x2b8` | `VEC_MASK2A` / `VEC_MASK2B` | Vectors 128 to 191 | software expectation |
+| `0x2c0` / `0x2c8` | `VEC_MASK1A` / `VEC_MASK1B` | Vectors 64 to 127 | software expectation |
+| `0x2d0` / `0x2d8` | `VEC_MASK0A` / `VEC_MASK0B` | Vectors 0 to 63 | software expectation |
+| `0x450` | `FSB_CONFIG` (the comment's name) | Written once by the fake PROM, per Synergy, with `(nasid << 16) \| (synergy << 9)`, so bits 23:16 (at least) carry the node's NASID and bit 9 the Synergy number. No other bit is written or read by anything held. | software expectation for the offset, the written value and the name; inferred for "NASID" and "Synergy number" as the field meanings, from the comment and the arguments; unknown for every other bit |
+| `0xab0`, `0xab8` | `PERF_CNTL0_A`, `PERF_CNTL0_B` | Performance control, FSB 0, counter A and B (only with `CONFIG_IA64_SGI_SYNERGY_PERF`) | software expectation as offsets; field layout unknown except bit 45 (enable) |
+| `0xac0`, `0xac8` | `PERF_CNTL1_A`, `PERF_CNTL1_B` | Performance control, FSB 1 | software expectation as offsets |
+| `0xad0`, `0xad8` | `PERF_CNTR0_A`, `PERF_CNTR0_B` | Performance counters, FSB 0 | software expectation as offsets |
+| `0xaf0`, `0xaf8` | `PERF_CNTR1_A`, `PERF_CNTR1_B` | Performance counters, FSB 1 | software expectation as offsets |
 
 The header comments label the `A` and `B` performance registers "on FSB0" (control and counters 0) and "on FSB1" (set 1). The kernel's multiplexer (`synergy_perf_update`, 2.4.18 and v2.5.0) instead reads `PERF_CNTR0_A` through Synergy 0 and `PERF_CNTR0_B` through Synergy 1, and writes the same event word to `PERF_CNTL0_A` on Synergy 0 and `PERF_CNTL0_B` on Synergy 1. So `A` and `B` may name the Synergy rather than a bus-side counter, and the FSB0/FSB1 labels may not mean a bus number. Not settled; grade unknown.
 

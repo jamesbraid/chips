@@ -118,7 +118,7 @@ Also searched as: flash controller, flash PROM command register, strided flash w
 The Hub has **no separate flash controller register block**. The boot flash is memory-mapped through the Hub, and the
 only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (write timing at 48:44, cycle timing at
 53:49) and the flash-ready bit 4 of `MD_SLOTID_USTAT`. Everything else is plain loads and stores to the flash window
-(established, IRIX source of the flash programmer, which handles Am29F080 and Am29LV800 parts):
+(software expectation, IRIX source of the flash programmer, which handles Am29F080 and Am29LV800 parts):
 
 - **Reads** may only be word or doubleword loads; the Hub turns them into four- and eight-byte flash reads. Bytes
   are contiguous, so byte *n* of the chip is at window offset *n* and software extracts it from the word.
@@ -134,7 +134,7 @@ only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (wr
 
 Also searched as: node slot id, slot bits, hub slot, third node of an Origin 2000, parking a node's processor.
 
-Software reads only the low byte; the slot field is not the node number (that is `NI_STATUS_REV_ID`, see [node numbers](../../platforms/ip27/node-ids-and-assignment.md)) and does not name the module. Established, IRIX source (`hub_slotbits_to_slot`, `get_my_slotid`, `get_node_slotid`):
+Software reads only the low byte; the slot field is not the node number (that is `NI_STATUS_REV_ID`, see [node numbers](../../platforms/ip27/node-ids-and-assignment.md)) and does not name the module. Software expectation, IRIX source (`hub_slotbits_to_slot`, `get_my_slotid`, `get_node_slotid`):
 
 | Bits 2:0 | Slot reported | Where |
 |---|---|---|

@@ -123,7 +123,7 @@ significant bit first.
 
 ## What survives a reset
 
-Ratings: the survivors list is the headers' text (established as the header's claim); which reset event it means is
+Ratings: the survivors list is the headers' text (software expectation as the header's claim); which reset event it means is
 unknown, because the header names none.
 
 - The processor interface's CPU protect, I/O protect, region present, cached-alias size, CPU enables and error-stack

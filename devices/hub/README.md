@@ -49,10 +49,10 @@ Which addresses mean "my own node" (node field zero, Calias, Ualias, LBoot, IAli
 
 Census result over two images (kernel 730 sites, PROM 292 sites; 1,022 site records, the kernel count including the five
 `save_hub_*` accessors seeded with the Hub base): 166 census rows, 132 distinct offsets once the two aliases are folded, of
-which the base-plus-index row `0x0` is not a register: **131 registers**. Grades: **51 established, 74 inferred, 6 unknown** (unknown here means touched by code whose role is not read). By block:
-PI 28 established, 15 inferred, 0 unknown; LB 1 established, 1 inferred, 0 unknown; MD 8 established, 15 inferred, 4 unknown; II 10 established, 28 inferred, 2 unknown; NI 4 established, 15 inferred, 0 unknown.
+which the base-plus-index row `0x0` is not a register: **131 registers**. Grades: **51 software expectation, 74 inferred, 6 unknown** (unknown here means touched by code whose role is not read). By block:
+PI 28 software expectation, 15 inferred, 0 unknown; LB 1 software expectation, 1 inferred, 0 unknown; MD 8 software expectation, 15 inferred, 4 unknown; II 10 software expectation, 28 inferred, 2 unknown; NI 4 software expectation, 15 inferred, 0 unknown.
 
-Grades follow AGENTS.md. A row is **established** when a routine that uses it was read in full and its offset, width and a role or
+Grades follow AGENTS.md. A row is **software expectation** when a routine that uses it was read in full and its offset, width and a role or
 field use are in the code, or when the shipped decode text states the field; **inferred** when the role rests on the routine names,
 the offset match to a public header or a partial reading; **unknown** when touched but not read. No census row has a name in the
 binaries: every name is the public Linux header name at that offset (inferred) except the CRB entry words, named by the shipped
@@ -64,76 +64,76 @@ reset value, except where a section says otherwise).
 | Offset | Name | Width | Access | Alias | Grade | What the held code shows |
 |---|---|---|---|---|---|---|
 | `0x18` | `PI_REGION_PRESENT` | 8 | rw | local/node | inferred | One bit per region (a node, or eight nodes in coarse mode). `mlreset` stores the mask of regions holding a probed node ORed with 1 through the node alias on every node (6.5.22 `0x26138`, 6.5.30 `0x2638c`); `handle_cac_buserr` is the only reader and uses it to report a cached bus error in an absent region. The census shows the register as read-only because it lists the node-alias store as a separate indexed row. A clear bit turns a cached access to that region into an error reply (inferred); see [decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md). |
-| `0x20` | `PI_CPU_NUM` | 8 | rw | local | established | Processor number within the node. `get_slice` (at 0xc00000000001d680) returns the low word of this register; the kernel tests `slice == 0` to pick the A-side registers below. The PROM reads it on every boot path. The PROM also stores three values (the cause, the exception PC and the bad address) to this address in its exception path (`0x1fc02998`); why a store goes to a processor-number register is not read: unknown. |
-| `0x28` | `PI_CALIAS_SIZE` | 8 | rw | local/node | established (access), inferred (role) | Size code of the cached alias of local memory. `memory_iscalias` (load at 0xc00000000002b0b0, read in full) takes a physical address and answers no when the register is zero; otherwise it answers yes when the address's low 32 bits are below `4096 << (value - 1)`. `page_local_calias` (load at 0xc00000000002b10c) makes the same test on a page number shifted left 14. `mlreset` stores 2 to every node on its list through the node alias (store at 0xc000000000026394) and the IP27 PROM stores 1 through the local alias (store at 0xc00000001fc01140). Inferred: the span at the bottom of node memory that is also reachable through the cached alias, from how the two readers use it. |
+| `0x20` | `PI_CPU_NUM` | 8 | rw | local | software expectation | Processor number within the node. `get_slice` (at 0xc00000000001d680) returns the low word of this register; the kernel tests `slice == 0` to pick the A-side registers below. The PROM reads it on every boot path. The PROM also stores three values (the cause, the exception PC and the bad address) to this address in its exception path (`0x1fc02998`); why a store goes to a processor-number register is not read: unknown. |
+| `0x28` | `PI_CALIAS_SIZE` | 8 | rw | local/node | software expectation (access), inferred (role) | Size code of the cached alias of local memory. `memory_iscalias` (load at 0xc00000000002b0b0, read in full) takes a physical address and answers no when the register is zero; otherwise it answers yes when the address's low 32 bits are below `4096 << (value - 1)`. `page_local_calias` (load at 0xc00000000002b10c) makes the same test on a page number shifted left 14. `mlreset` stores 2 to every node on its list through the node alias (store at 0xc000000000026394) and the IP27 PROM stores 1 through the local alias (store at 0xc00000001fc01140). Inferred: the span at the bottom of node memory that is also reachable through the cached alias, from how the two readers use it. |
 | `0x30` | `PI_MAX_CRB_TIMEOUT` | 8 | w | node | inferred | CRB timeout limit, written by `per_hub_init` from kernel variables. The unit is not read. |
 | `0x38` | `PI_CRB_SFACTOR` | 8 | w | node | inferred | CRB timeout scale factor, written by `per_hub_init` next to the previous register. Unit not read. |
-| `0x40` | `PI_CPU_PRESENT_A` | 8 | r | local | established | CPU A present. `hub_error_init` (at 0xc0000000000324f4) reads it and, when nonzero, copies the CPU A error-stack address (0x418) into the node record. |
-| `0x48` | `PI_CPU_PRESENT_B` | 8 | r | local | established | CPU B present. `hub_error_init` (at 0xc0000000000324f4) reads it and, when nonzero, copies the CPU B error-stack address (0x420) into the node record. |
-| `0x50` | `PI_CPU_ENABLE_A` | 8 | r | local | established | CPU A enabled. `hub_error_init` (at 0xc0000000000324f4) tests it to choose the error interrupt masks; `save_hub_pi_error` (at 0xc00000000002fa8c) tests it before saving the A error latches. |
-| `0x58` | `PI_CPU_ENABLE_B` | 8 | r | local | established | CPU B enabled. `hub_error_init` (at 0xc0000000000324f4) tests it to choose the error interrupt masks for the B side. |
+| `0x40` | `PI_CPU_PRESENT_A` | 8 | r | local | software expectation | CPU A present. `hub_error_init` (at 0xc0000000000324f4) reads it and, when nonzero, copies the CPU A error-stack address (0x418) into the node record. |
+| `0x48` | `PI_CPU_PRESENT_B` | 8 | r | local | software expectation | CPU B present. `hub_error_init` (at 0xc0000000000324f4) reads it and, when nonzero, copies the CPU B error-stack address (0x420) into the node record. |
+| `0x50` | `PI_CPU_ENABLE_A` | 8 | r | local | software expectation | CPU A enabled. `hub_error_init` (at 0xc0000000000324f4) tests it to choose the error interrupt masks; `save_hub_pi_error` (at 0xc00000000002fa8c) tests it before saving the A error latches. |
+| `0x58` | `PI_CPU_ENABLE_B` | 8 | r | local | software expectation | CPU B enabled. `hub_error_init` (at 0xc0000000000324f4) tests it to choose the error interrupt masks for the B side. |
 | `0x70` | `PI_NMI_A` | 8 | w | node | inferred | Non-maskable interrupt to CPU A (node alias). Written by the NMI dump and tick paths with a constant; the CPU B register is the next slot, 0x78, which no code reaches. |
-| `0x90` | `PI_INT_PEND_MOD` | 8 | w | local/node | established | Interrupt pending modify. `intr_connect_level` (at 0xc0000000000383ec) stores `level + (group << 6)` here through the node alias; the PROM stores through the local alias at four places. Level numbers run 0 to 127: bits 5:0 the bit, bit 6 the pending register, **bit 8 set (1) or clear (0)**: IRIX sends `0x100 | level` and clears with the bare level, and its dispatcher clears each level before calling its handler ([interrupt-delivery.md](interrupt-delivery.md); IRIX source, macros and `intpend0`/`intpend1`). |
+| `0x90` | `PI_INT_PEND_MOD` | 8 | w | local/node | software expectation | Interrupt pending modify. `intr_connect_level` (at 0xc0000000000383ec) stores `level + (group << 6)` here through the node alias; the PROM stores through the local alias at four places. Level numbers run 0 to 127: bits 5:0 the bit, bit 6 the pending register, **bit 8 set (1) or clear (0)**: IRIX sends `0x100 | level` and clears with the bare level, and its dispatcher clears each level before calling its handler ([interrupt-delivery.md](interrupt-delivery.md); IRIX source, macros and `intpend0`/`intpend1`). |
 | `0x98` | `PI_INT_PEND0` | 8 | r | local/node | inferred | Interrupt pending, levels 0 to 63. Read by the interrupt dispatch and by `intr_connect_level` (at 0xc0000000000383ec) after the modify store; also by `gfx_flow_detach_me` (at 0xc0000000003966c8) and the PROM. |
 | `0xa0` | `PI_INT_PEND1` | 8 | r | local/node | inferred | Interrupt pending, levels 64 to 127. Read by `check_ni_errors` (at 0xc000000000032f40) and the PROM. The NI error interrupt (level 126) lives here. |
 | `0xa8` | `PI_INT_MASK0_A` | 8 | rw | node | inferred | Interrupt mask, group 0, CPU A. Set at connect and left set during a handler; the dispatcher never writes it ([interrupt-delivery.md](interrupt-delivery.md)). `intr_connect_level` and `intr_disconnect_level` read-modify-write it with `1 << level`; `intr_clear_all` clears it. |
 | `0xb0` | `PI_INT_MASK1_A` | 8 | rw | node | inferred | Interrupt mask, group 1, CPU A. As 0xa8 for levels 64 to 127. |
 | `0xb8` | `PI_INT_MASK0_B` | 8 | rw | node | inferred | Interrupt mask, group 0, CPU B. Reached by `intr_clear_all` and `intr_dumpvec` only (the A and B registers are 0x10 apart, which the connect routine uses). |
 | `0xc0` | `PI_INT_MASK1_B` | 8 | rw | node | inferred | Interrupt mask, group 1, CPU B. `do_intr_block_bit` stores an in-memory copy of the mask here after changing one bit, and when blocking reads it back until it matches the copy. |
-| `0x108` | `PI_RT_COMPARE_A` | 8 | w | node | established | Real-time compare, CPU A. `set_timer_intr` (read in full, `IP27/unix` at 0xc000000000046648) stores the absolute counter value at which the timer interrupt is wanted, through the node alias, then reads the counter back to see whether the time has already passed; slice 0 writes this register, slice 1 writes 0x110. Software writes zero to disarm the timer; a value at or behind the counter is handled in software and is not expected to fire (inferred); see [real-time-counter.md](real-time-counter.md). |
-| `0x110` | `PI_RT_COMPARE_B` | 8 | w | node | established | Real-time compare, CPU B. As 0x108, selected when the slice is nonzero. |
-| `0x118` | `PI_PROFILE_COMPARE` | 8 | w | local | established | Profile compare. `startkgclock` (at 0xc0000000000485c0) stores the counter plus `1250` here, after setting the per-slice profile enable; `prof_intr` rewrites it. The profiling clock period is 1250 counter ticks. |
-| `0x120` | `PI_RT_PEND_A` | 8 | w | local | established | Real-time interrupt pending, CPU A. `acktmoclock` (at 0xc000000000048550) stores zero to acknowledge the timer interrupt. |
-| `0x128` | `PI_RT_PEND_B` | 8 | w | local | established | Real-time interrupt pending, CPU B. `acktmoclock` (at 0xc000000000048550) stores zero here when the byte at +1312 of the processor record is nonzero. |
-| `0x130` | `PI_PROF_PEND_A` | 8 | w | local | established | Profile interrupt pending, CPU A. `ackkgclock` (at 0xc000000000048588) stores zero to acknowledge. |
-| `0x138` | `PI_PROF_PEND_B` | 8 | w | local | established | Profile interrupt pending, CPU B. `ackkgclock` (at 0xc000000000048588) stores zero here when the byte at +1312 of the processor record is nonzero. |
-| `0x140` | `PI_RT_EN_A` | 8 | w | node | established | Real-time interrupt enable, CPU A. `hub_rtc_init` (read in full) stores 1 through the node alias. |
-| `0x148` | `PI_RT_EN_B` | 8 | w | node | established | Real-time interrupt enable, CPU B. `hub_rtc_init` stores 1. |
-| `0x150` | `PI_PROF_EN_A` | 8 | w | local/node | established | Profile interrupt enable, CPU A. `startkgclock` (at 0xc0000000000485c0) stores 1 for slice 0; `hub_rtc_init` (at 0xc0000000000484f8) stores 0 at init. |
-| `0x158` | `PI_PROF_EN_B` | 8 | w | local/node | established | Profile interrupt enable, CPU B. `startkgclock` (at 0xc0000000000485c0) stores 1 here for slice 1. |
-| `0x160` | `PI_RT_LOCAL_CTRL` | 8 | rw | local | established | Real-time local control: bit 16 use the internal clock, bits 7:1 divisor (Hub clock over counter rate, halved, minus one), bit 0 clock enable and, on the master, drive the global clock. The PROM routine `0x1fc5ac50` (six sites) also writes the counter at 0x30100. Fields, rate and global-clock distribution: [real-time-counter.md](real-time-counter.md). Bits 15 and 14:8 are named only. |
+| `0x108` | `PI_RT_COMPARE_A` | 8 | w | node | software expectation | Real-time compare, CPU A. `set_timer_intr` (read in full, `IP27/unix` at 0xc000000000046648) stores the absolute counter value at which the timer interrupt is wanted, through the node alias, then reads the counter back to see whether the time has already passed; slice 0 writes this register, slice 1 writes 0x110. Software writes zero to disarm the timer; a value at or behind the counter is handled in software and is not expected to fire (inferred); see [real-time-counter.md](real-time-counter.md). |
+| `0x110` | `PI_RT_COMPARE_B` | 8 | w | node | software expectation | Real-time compare, CPU B. As 0x108, selected when the slice is nonzero. |
+| `0x118` | `PI_PROFILE_COMPARE` | 8 | w | local | software expectation | Profile compare. `startkgclock` (at 0xc0000000000485c0) stores the counter plus `1250` here, after setting the per-slice profile enable; `prof_intr` rewrites it. The profiling clock period is 1250 counter ticks. |
+| `0x120` | `PI_RT_PEND_A` | 8 | w | local | software expectation | Real-time interrupt pending, CPU A. `acktmoclock` (at 0xc000000000048550) stores zero to acknowledge the timer interrupt. |
+| `0x128` | `PI_RT_PEND_B` | 8 | w | local | software expectation | Real-time interrupt pending, CPU B. `acktmoclock` (at 0xc000000000048550) stores zero here when the byte at +1312 of the processor record is nonzero. |
+| `0x130` | `PI_PROF_PEND_A` | 8 | w | local | software expectation | Profile interrupt pending, CPU A. `ackkgclock` (at 0xc000000000048588) stores zero to acknowledge. |
+| `0x138` | `PI_PROF_PEND_B` | 8 | w | local | software expectation | Profile interrupt pending, CPU B. `ackkgclock` (at 0xc000000000048588) stores zero here when the byte at +1312 of the processor record is nonzero. |
+| `0x140` | `PI_RT_EN_A` | 8 | w | node | software expectation | Real-time interrupt enable, CPU A. `hub_rtc_init` (read in full) stores 1 through the node alias. |
+| `0x148` | `PI_RT_EN_B` | 8 | w | node | software expectation | Real-time interrupt enable, CPU B. `hub_rtc_init` stores 1. |
+| `0x150` | `PI_PROF_EN_A` | 8 | w | local/node | software expectation | Profile interrupt enable, CPU A. `startkgclock` (at 0xc0000000000485c0) stores 1 for slice 0; `hub_rtc_init` (at 0xc0000000000484f8) stores 0 at init. |
+| `0x158` | `PI_PROF_EN_B` | 8 | w | local/node | software expectation | Profile interrupt enable, CPU B. `startkgclock` (at 0xc0000000000485c0) stores 1 here for slice 1. |
+| `0x160` | `PI_RT_LOCAL_CTRL` | 8 | rw | local | software expectation | Real-time local control: bit 16 use the internal clock, bits 7:1 divisor (Hub clock over counter rate, halved, minus one), bit 0 clock enable and, on the master, drive the global clock. The PROM routine `0x1fc5ac50` (six sites) also writes the counter at 0x30100. Fields, rate and global-clock distribution: [real-time-counter.md](real-time-counter.md). Bits 15 and 14:8 are named only. |
 | `0x320` | `PI_GFX_INT_CMP_A` | 8 | w | node | inferred | Graphics interrupt compare, CPU A. Written by the graphics flow-control routine at 0x395efc (no symbol), together with 0x348, 0x20068 and register 0x400140 in the I/O interface. |
 | `0x348` | `PI_GFX_INT_CMP_B` | 8 | w | node | inferred | Graphics interrupt compare, CPU B. See 0x320. |
-| `0x400` | `PI_ERR_INT_PEND` | 8 | rw | local/node | established | Error interrupt pending. Read in full in `hubpi_eint_handler`, `hub_error_init`, `save_hub_pi_error`; see the error section for every bit. Each serviced bit is cleared by storing that bit mask back (write-one-to-clear is inferred from the stores, `hubpi_eint_handler` stores the bit it just handled). `handle_uncac_buserr` clears the uncached-load bits the same way. |
-| `0x408` | `PI_ERR_INT_MASK_A` | 8 | rw | local/node | established | Error interrupt mask for CPU A. `hub_error_init` (at 0xc0000000000324f4) writes `0x016555aa` (both CPUs enabled), `0x01aaaaaa` (only A) and removes bit 21 afterwards; `hubpi_eint_handler` (at 0xc000000000032b28) reads the mask of the processor it runs on. |
-| `0x410` | `PI_ERR_INT_MASK_B` | 8 | rw | local/node | established | Error interrupt mask for CPU B. `hub_error_init` (at 0xc0000000000324f4) writes `0x009aaa55` (both CPUs enabled) or `0x01555555` (only B) and removes bit 20. |
-| `0x418` | `PI_ERR_STACK_ADDR_A` | 8 | rw | local/node | established | Error stack address, CPU A: the memory address of the error stack. `hub_error_init` (at 0xc0000000000324f4) reads it when CPU A is present and keeps a software copy as the read pointer; `hubpi_spool_get_next` (at 0xc000000000033dac) advances that copy and compares it with this register to see whether hardware has written new entries. |
-| `0x420` | `PI_ERR_STACK_ADDR_B` | 8 | rw | local | established | Error stack address, CPU B. `hub_error_init` (at 0xc0000000000324f4) reads it when CPU B is present, as it does the CPU A register. |
-| `0x428` | `PI_ERR_STACK_SIZE` | 8 | r | local/node | established | Error stack size code. `hub_error_init` (at 0xc0000000000324f4) computes the stack size as 4096 shifted left by (code - 1) bytes (code 0: no stack); `dump_error_spool` (at 0xc0000000000354e0) reads it. |
-| `0x430` | `PI_ERR_STATUS0_A` | 8 | r | local | established | Error status 0, CPU A. First-error latch: valid bit 63, overrun 62, address, command, type. Fields in the error section; read by `save_hub_pi_error` (at 0xc00000000002fa8c) and `hubpi_spool_get_next` (at 0xc000000000033dac). |
-| `0x440` | `PI_ERR_STATUS1_A` | 8 | r | local | established | Error status 1, CPU A. Spool count, CRB timeout counter, invalidate counter, WRB or RRB number, CRB status, message source. Fields below. |
-| `0x448` | `PI_ERR_STATUS1_A_RCLR` | 8 | w | local | established | Clear alias for error status 1, CPU A. `hubpi_spool_get_next` (at 0xc000000000033dac) and `hub_error_init` (at 0xc0000000000324f4) store zero here to release the status registers after a read; the register is not read by any held code. |
-| `0x450` | `PI_ERR_STATUS0_B` | 8 | r | local | established | Error status 0, CPU B. The same fields as the CPU A status at 0x430, which `save_hub_pi_error` (at 0xc00000000002fa8c) reads. |
-| `0x460` | `PI_ERR_STATUS1_B` | 8 | r | local | established | Error status 1, CPU B. As 0x440. |
-| `0x468` | `PI_ERR_STATUS1_B_RCLR` | 8 | w | local | established | Clear alias for error status 1, CPU B. `hubpi_spool_get_next` (at 0xc000000000033dac) and `hub_error_init` (at 0xc0000000000324f4) store zero here as well. |
+| `0x400` | `PI_ERR_INT_PEND` | 8 | rw | local/node | software expectation | Error interrupt pending. Read in full in `hubpi_eint_handler`, `hub_error_init`, `save_hub_pi_error`; see the error section for every bit. Each serviced bit is cleared by storing that bit mask back (write-one-to-clear is inferred from the stores, `hubpi_eint_handler` stores the bit it just handled). `handle_uncac_buserr` clears the uncached-load bits the same way. |
+| `0x408` | `PI_ERR_INT_MASK_A` | 8 | rw | local/node | software expectation | Error interrupt mask for CPU A. `hub_error_init` (at 0xc0000000000324f4) writes `0x016555aa` (both CPUs enabled), `0x01aaaaaa` (only A) and removes bit 21 afterwards; `hubpi_eint_handler` (at 0xc000000000032b28) reads the mask of the processor it runs on. |
+| `0x410` | `PI_ERR_INT_MASK_B` | 8 | rw | local/node | software expectation | Error interrupt mask for CPU B. `hub_error_init` (at 0xc0000000000324f4) writes `0x009aaa55` (both CPUs enabled) or `0x01555555` (only B) and removes bit 20. |
+| `0x418` | `PI_ERR_STACK_ADDR_A` | 8 | rw | local/node | software expectation | Error stack address, CPU A: the memory address of the error stack. `hub_error_init` (at 0xc0000000000324f4) reads it when CPU A is present and keeps a software copy as the read pointer; `hubpi_spool_get_next` (at 0xc000000000033dac) advances that copy and compares it with this register to see whether hardware has written new entries. |
+| `0x420` | `PI_ERR_STACK_ADDR_B` | 8 | rw | local | software expectation | Error stack address, CPU B. `hub_error_init` (at 0xc0000000000324f4) reads it when CPU B is present, as it does the CPU A register. |
+| `0x428` | `PI_ERR_STACK_SIZE` | 8 | r | local/node | software expectation | Error stack size code. `hub_error_init` (at 0xc0000000000324f4) computes the stack size as 4096 shifted left by (code - 1) bytes (code 0: no stack); `dump_error_spool` (at 0xc0000000000354e0) reads it. |
+| `0x430` | `PI_ERR_STATUS0_A` | 8 | r | local | software expectation | Error status 0, CPU A. First-error latch: valid bit 63, overrun 62, address, command, type. Fields in the error section; read by `save_hub_pi_error` (at 0xc00000000002fa8c) and `hubpi_spool_get_next` (at 0xc000000000033dac). |
+| `0x440` | `PI_ERR_STATUS1_A` | 8 | r | local | software expectation | Error status 1, CPU A. Spool count, CRB timeout counter, invalidate counter, WRB or RRB number, CRB status, message source. Fields below. |
+| `0x448` | `PI_ERR_STATUS1_A_RCLR` | 8 | w | local | software expectation | Clear alias for error status 1, CPU A. `hubpi_spool_get_next` (at 0xc000000000033dac) and `hub_error_init` (at 0xc0000000000324f4) store zero here to release the status registers after a read; the register is not read by any held code. |
+| `0x450` | `PI_ERR_STATUS0_B` | 8 | r | local | software expectation | Error status 0, CPU B. The same fields as the CPU A status at 0x430, which `save_hub_pi_error` (at 0xc00000000002fa8c) reads. |
+| `0x460` | `PI_ERR_STATUS1_B` | 8 | r | local | software expectation | Error status 1, CPU B. As 0x440. |
+| `0x468` | `PI_ERR_STATUS1_B_RCLR` | 8 | w | local | software expectation | Clear alias for error status 1, CPU B. `hubpi_spool_get_next` (at 0xc000000000033dac) and `hub_error_init` (at 0xc0000000000324f4) store zero here as well. |
 
 ### LB: PI-space registers outside the contiguous map
 
 | Offset | Name | Width | Access | Alias | Grade | What the held code shows |
 |---|---|---|---|---|---|---|
 | `0x20068` | `PI_HARDRESET_BIT` | 8 | w | node | inferred | Written once by the graphics flow-control routine at 0x395efc (no symbol). Name from the offset match only; role not read. |
-| `0x30100` | `PI_RT_COUNT` | 8 | rw | local | established | Real-time counter. Read as a doubleword by `set_timer_intr` (at 0xc000000000046648) and `startkgclock` (at 0xc0000000000485c0), and by the time-of-day code (161 sites): a free-running count used as the time base, compared as an unsigned difference. The PROM routine at 0x1fc5ac50 stores to it twice (initialisation, not read in full). Rate 1.25 MHz (800 ns per count), established from the PROM and the kernel's clock constants: [real-time-counter.md](real-time-counter.md). |
+| `0x30100` | `PI_RT_COUNT` | 8 | rw | local | software expectation | Real-time counter. Read as a doubleword by `set_timer_intr` (at 0xc000000000046648) and `startkgclock` (at 0xc0000000000485c0), and by the time-of-day code (161 sites): a free-running count used as the time base, compared as an unsigned difference. The PROM routine at 0x1fc5ac50 stores to it twice (initialisation, not read in full). Rate 1.25 MHz (800 ns per count), software expectation from the PROM and the kernel's clock constants: [real-time-counter.md](real-time-counter.md). |
 
 ### MD: memory and directory
 
 | Offset | Name | Width | Access | Alias | Grade | What the held code shows |
 |---|---|---|---|---|---|---|
-| `0x200018` | `MD_MEMORY_CONFIG` | 8 | rw | local/node | established (access), inferred (role) | Memory configuration word, read and written through the node alias. `check_dir_access` (read in full, load at 0xc00000000002a1c0) shifts it left 35 and tests the sign, so bit 28 selects the directory-entry layout: with the bit set it returns bit 7 of the 64-bit entry, with it clear bit 5 of the entry's low 16 bits. `mdir_xlate_addr_mem` (load at 0xc000000000049990) XORs bits 33:32 with address bits 31:29 to form the DIMM number it prints in a memory-error message. `cpuprom_map` (load at 0xc00000000006bb28, store at 0xc00000000006bb3c) clears bits 53:44 with the mask `0xffc00fffffffffff` and sets that field to 0x1e4, or to 0x101 when the byte at 0xffffffffffffc4a3 that the `sn00_*` routines test is zero. Twelve more routines load it, among them `get_dir_ent`, `handle_cac_buserr`, `kf_memory_bank_disable` and `write_hub_dir_mem`. Inferred: bits 33:32 are a DIMM select that the PROM sets to 2 while it exchanges bank-pair size codes; the layout is in [hub_md](../hub_md/README.md) and the decode effects in [decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md). |
+| `0x200018` | `MD_MEMORY_CONFIG` | 8 | rw | local/node | software expectation (access), inferred (role) | Memory configuration word, read and written through the node alias. `check_dir_access` (read in full, load at 0xc00000000002a1c0) shifts it left 35 and tests the sign, so bit 28 selects the directory-entry layout: with the bit set it returns bit 7 of the 64-bit entry, with it clear bit 5 of the entry's low 16 bits. `mdir_xlate_addr_mem` (load at 0xc000000000049990) XORs bits 33:32 with address bits 31:29 to form the DIMM number it prints in a memory-error message. `cpuprom_map` (load at 0xc00000000006bb28, store at 0xc00000000006bb3c) clears bits 53:44 with the mask `0xffc00fffffffffff` and sets that field to 0x1e4, or to 0x101 when the byte at 0xffffffffffffc4a3 that the `sn00_*` routines test is zero. Twelve more routines load it, among them `get_dir_ent`, `handle_cac_buserr`, `kf_memory_bank_disable` and `write_hub_dir_mem`. Inferred: bits 33:32 are a DIMM select that the PROM sets to 2 while it exchanges bank-pair size codes; the layout is in [hub_md](../hub_md/README.md) and the decode effects in [decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md). |
 | `0x200020` | `MD_REFRESH_CONTROL` | 8 | r | local | inferred | Refresh control. Read once by a PROM routine (0x1fc04700); no kernel access. |
 | `0x200028` | `MD_FANDOP_CAC_STAT` | 8 | r | node | inferred | Fetch-and-op cache status, read by `fetchop_flush`. |
 | `0x200030` | `MD_MIG_DIFF_THRESH` | 8 | rw | node | inferred | Page migration difference threshold: `migr_effthreshold_diff_set`, the migration interrupt handler and its prologue read and write it. |
 | `0x200038` | `MD_MIG_VALUE_THRESH` | 8 | rw | node | inferred | Page migration value threshold: `migr_refcnt_init`, `numa_tune`, `mem_refcnt_ioctl` and the migration handlers read and write it. |
 | `0x200048` | `MD_MIG_CANDIDATE_CLR` | 8 | r | node | inferred | Migration candidate, read-to-clear alias: the migration interrupt handler reads it to fetch the latest candidate. |
-| `0x200050` | `MD_DIR_ERROR` | 8 | r | local/node | established | Directory error latch: `save_hub_md_error` (read in full) copies it when bit 63 is set; also read by `memerror_sbe_intr`. Fields below. |
-| `0x200058` | `MD_DIR_ERROR_CLR` | 8 | r | local/node | established | Directory error, read-and-clear alias: `hub_error_clear`, `log_md_errors` and `memerror_sbe_intr` read it to clear the latch (the read value is discarded or logged). |
-| `0x200060` | `MD_PROTOCOL_ERROR` | 8 | r | local | established | Protocol error latch: `save_hub_md_error` copies it when bit 63 is set. Fields below. |
-| `0x200068` | `MD_PROTOCOL_ERROR_CLR` | 8 | r | node | established | Protocol error, read-and-clear alias, read by `hub_error_clear` and `log_md_errors`. |
-| `0x200070` | `MD_MEM_ERROR` | 8 | r | local/node | established | Memory error latch: `save_hub_md_error` copies it when bit 63 is set; read by `memerror_sbe_intr`. Fields below. |
-| `0x200078` | `MD_MEM_ERROR_CLR` | 8 | r | local/node | established | Memory error, read-and-clear alias, read by `hub_error_clear`, `log_md_errors`, `memerror_sbe_intr` and a PROM routine. |
-| `0x200080` | `MD_MISC_ERROR` | 8 | r | local | established | Miscellaneous error latch: `save_hub_md_error` copies it when nonzero. The shipped decode prints it as "MD Misc Error" with no field breakdown. |
-| `0x200088` | `MD_MISC_ERROR_CLR` | 8 | r | node | established | Miscellaneous error, read-and-clear alias, read by `hub_error_clear` and `log_md_errors`. |
+| `0x200050` | `MD_DIR_ERROR` | 8 | r | local/node | software expectation | Directory error latch: `save_hub_md_error` (read in full) copies it when bit 63 is set; also read by `memerror_sbe_intr`. Fields below. |
+| `0x200058` | `MD_DIR_ERROR_CLR` | 8 | r | local/node | software expectation | Directory error, read-and-clear alias: `hub_error_clear`, `log_md_errors` and `memerror_sbe_intr` read it to clear the latch (the read value is discarded or logged). |
+| `0x200060` | `MD_PROTOCOL_ERROR` | 8 | r | local | software expectation | Protocol error latch: `save_hub_md_error` copies it when bit 63 is set. Fields below. |
+| `0x200068` | `MD_PROTOCOL_ERROR_CLR` | 8 | r | node | software expectation | Protocol error, read-and-clear alias, read by `hub_error_clear` and `log_md_errors`. |
+| `0x200070` | `MD_MEM_ERROR` | 8 | r | local/node | software expectation | Memory error latch: `save_hub_md_error` copies it when bit 63 is set; read by `memerror_sbe_intr`. Fields below. |
+| `0x200078` | `MD_MEM_ERROR_CLR` | 8 | r | local/node | software expectation | Memory error, read-and-clear alias, read by `hub_error_clear`, `log_md_errors`, `memerror_sbe_intr` and a PROM routine. |
+| `0x200080` | `MD_MISC_ERROR` | 8 | r | local | software expectation | Miscellaneous error latch: `save_hub_md_error` copies it when nonzero. The shipped decode prints it as "MD Misc Error" with no field breakdown. |
+| `0x200088` | `MD_MISC_ERROR_CLR` | 8 | r | node | software expectation | Miscellaneous error, read-and-clear alias, read by `hub_error_clear` and `log_md_errors`. |
 | `0x2000a0` | `MD_MOQ_SIZE` | 8 | w | node | inferred | Outgoing queue size, written once by `per_hub_init`. |
-| `0x2000a8` | `MD_MLAN_CTL` | 8 | rw | node | established | Microlan (NIC, one-wire) control, used to read the board identification chip. Bit 0 read data, bit 1 done; fields in [Reading the node's one-wire identity](#reading-the-nodes-one-wire-identity). |
+| `0x2000a8` | `MD_MLAN_CTL` | 8 | rw | node | software expectation | Microlan (NIC, one-wire) control, used to read the board identification chip. Bit 0 read data, bit 1 done; fields in [Reading the node's one-wire identity](#reading-the-nodes-one-wire-identity). |
 | `0x2000c8` | - | 8 | w | node | inferred | Written once by `per_hub_init` (0xc000000000026ca8, unconditionally) with the 32-bit kernel variable `hub_core_arb_ctrl` (0xc0000000014cabc0, sign-extended). The role, a core arbitration control, is the variable's name only; no field is read. No name in the public header. |
 | `0x2000d0` | - | 8 | r | node | inferred | Polled by `hub_ifdr_fix_value` until bits 23:17 (a seven-bit count) are zero; on a time-out its value is saved in the kernel variable `last_reqqd_val`. The name suggests a request-queue depth (inferred from the variable name alone). No name in the public header. |
 | `0x2000d8` | `HUB_REPLY_QUEUE_DEPTH` | 8 | r | node | inferred | Polled with `0x2000d0` in the same loop on the same bits 23:17; on a time-out its value is saved in `last_repqd_val` (a reply-queue depth by the same reading). The poll waits for both counts to drain before the I/O FIFO depth field is rewritten. No name in the public Linux or OpenBSD headers: the name is ours, from that use. |
@@ -142,28 +142,28 @@ reset value, except where a section says otherwise).
 | `0x210010` | `MD_PERF_CNT0` | 8 | w | local | inferred | Memory performance counter 0; one PROM store (0x1fc0087c), probably a clear. |
 | `0x220000` | `MD_UREG0_0` | 8 | rw | local/node | inferred | Junk-bus microcontroller register 0 ("UART 0 data/command"). The I2C master routines (`i2c_init`, `i2c_arb`, `i2c_master_xmit`, `i2c_master_recv`; the kernel prints "Hub I2C") read and write it to bit-bang the board identification bus, timed with the real-time counter; the PROM stores to it early in boot. |
 | `0x220008` | `MD_UREG0_1` | 8 | rw | local/node | inferred | Junk-bus microcontroller register 1, used with 0x220000 by the same I2C routines (36 sites), and by the PROM. |
-| `0x220048` | `MD_SLOTID_USTAT` | 8 | r | local/node | software expectation (slot mapping), inferred (field names) | Slot identification. `get_my_slotid` (local alias, load at 0xc00000000003cd68) and `get_node_slotid` (node alias, load at 0xc00000000003cd44) pass its low byte to `hub_slotbits_to_slot` (at 0xc00000000003caec, read in full), and `sn0drv_ioctl` reads it too (load at 0xc00000000006b070). That routine returns `2 - bit 7` when the byte at 0xffffffffffffc4a3 is nonzero (the one-node `SN00` case). Otherwise it indexes a table of eight words by bits 2:0 and returns each word's low byte: when bit 0 of the word at physical 0x100000a8 is clear the table at 0xc0000000014168a0 gives 0xf0, 0xf0, 0x52, 0x51, 4, 3, 2, 1 for values 0 to 7, and when it is set the table at 0xc0000000014168c0 gives 0xf0, 0xf0, 6, 5, 4, 3, 2, 1; 0xf0 is also the routine's default for an out-of-range value. For slots 1 to 4 the field therefore reads `8 - slot`, and in the first table values 2 and 3 name positions 0x52 and 0x51. The IP27 PROM 6.156 only reads it: the local alias at 0x1fc5aaf0 (an uncalled helper that returns whether the low byte is below 3; 0x1fc5aa80 is the `PI_CPU_NUM` read, not this one), and the node alias (`+0x1a20048` from the node's address) at 0x1fc3a1d4 and 0x1fc511c0, once per discovered node, the low byte going to the node record. No store to it turned up in the address-constant searches. The public Linux header `hubmd.h` (v2.6.18, GPL) gives the layout: bits 2:0 slot id, bit 3 I2C interrupt, bit 4 flash PROM ready, bits 7:5 clock and network-sync test inputs. The IRIX source (established) also defines bits 7:4 as one four-bit field, `PIMM_PSC`, for the IP31 (Origin 3000-class processor-module) boards: value `0xf` means "no processor module present", any other value is a processor-module code used to pick the flash configuration; the one-node (SN00) case instead takes the slot from bit 7 as `2 - bit 7`. In the table decode, values 0 and 1 of the slot field map to the invalid slot class (`0xf0`) in every table, so a model that answers 0 or 1 gets "invalid slot" from both the kernel and the PROM; the table values for 2 to 7 are above. Whether the shipped 6.156 PROM was written knowing a particular model's answer is a question about a model, not this chip. |
-| `0x220050` | `MD_LED0` | 8 | w | local/node | established (access), inferred (role) | LED register of processor slice 0; the register of slice 1 is `0x220058`, and the kernel picks between them with the slice byte at +1312 of the processor record. Kernel stores, each a doubleword: `per_hub_init` writes 15 for every slice with no enabled processor (store at 0xc000000000026bf0); `hubni_error_handler` writes 158 (0x9e) just before it prints the network state and panics, only when the byte at 0xffffffffffffc4a3 is zero (store at 0xc0000000000332f0); the tail of `sn00_rrb_alloc` (routine at 0xc000000000025998) writes 9, or 1 when the slot id's low nibble is 1, twice in a row (stores at 0xc000000000025a34 and 0xc000000000025a38, or at 0xc000000000025a54 and 0xc000000000025a5c); the routine at 0xc00000000003eb4c, entered once, writes 0 on every node after its optional call to `llp_pfail_switch` (store at 0xc00000000003ebcc). The PROM stores a progress code at 37 sites (the first at 0xc00000001fc009ac), each to this register plus 8 per slice when the flash word at physical 0x10000090 is zero and to `0x220080` plus 32 per slice when it is not (branch at 0xc00000001fc00960; the same test precedes the four other sites checked). Inferred: a front-panel LED latch, because the codes are progress values and the error handler writes a fixed fault code. |
+| `0x220048` | `MD_SLOTID_USTAT` | 8 | r | local/node | software expectation (slot mapping), inferred (field names) | Slot identification. `get_my_slotid` (local alias, load at 0xc00000000003cd68) and `get_node_slotid` (node alias, load at 0xc00000000003cd44) pass its low byte to `hub_slotbits_to_slot` (at 0xc00000000003caec, read in full), and `sn0drv_ioctl` reads it too (load at 0xc00000000006b070). That routine returns `2 - bit 7` when the byte at 0xffffffffffffc4a3 is nonzero (the one-node `SN00` case). Otherwise it indexes a table of eight words by bits 2:0 and returns each word's low byte: when bit 0 of the word at physical 0x100000a8 is clear the table at 0xc0000000014168a0 gives 0xf0, 0xf0, 0x52, 0x51, 4, 3, 2, 1 for values 0 to 7, and when it is set the table at 0xc0000000014168c0 gives 0xf0, 0xf0, 6, 5, 4, 3, 2, 1; 0xf0 is also the routine's default for an out-of-range value. For slots 1 to 4 the field therefore reads `8 - slot`, and in the first table values 2 and 3 name positions 0x52 and 0x51. The IP27 PROM 6.156 only reads it: the local alias at 0x1fc5aaf0 (an uncalled helper that returns whether the low byte is below 3; 0x1fc5aa80 is the `PI_CPU_NUM` read, not this one), and the node alias (`+0x1a20048` from the node's address) at 0x1fc3a1d4 and 0x1fc511c0, once per discovered node, the low byte going to the node record. No store to it turned up in the address-constant searches. The public Linux header `hubmd.h` (v2.6.18, GPL) gives the layout: bits 2:0 slot id, bit 3 I2C interrupt, bit 4 flash PROM ready, bits 7:5 clock and network-sync test inputs. The IRIX source (software expectation) also defines bits 7:4 as one four-bit field, `PIMM_PSC`, for the IP31 (Origin 3000-class processor-module) boards: value `0xf` means "no processor module present", any other value is a processor-module code used to pick the flash configuration; the one-node (SN00) case instead takes the slot from bit 7 as `2 - bit 7`. In the table decode, values 0 and 1 of the slot field map to the invalid slot class (`0xf0`) in every table, so a model that answers 0 or 1 gets "invalid slot" from both the kernel and the PROM; the table values for 2 to 7 are above. Whether the shipped 6.156 PROM was written knowing a particular model's answer is a question about a model, not this chip. |
+| `0x220050` | `MD_LED0` | 8 | w | local/node | software expectation (access), inferred (role) | LED register of processor slice 0; the register of slice 1 is `0x220058`, and the kernel picks between them with the slice byte at +1312 of the processor record. Kernel stores, each a doubleword: `per_hub_init` writes 15 for every slice with no enabled processor (store at 0xc000000000026bf0); `hubni_error_handler` writes 158 (0x9e) just before it prints the network state and panics, only when the byte at 0xffffffffffffc4a3 is zero (store at 0xc0000000000332f0); the tail of `sn00_rrb_alloc` (routine at 0xc000000000025998) writes 9, or 1 when the slot id's low nibble is 1, twice in a row (stores at 0xc000000000025a34 and 0xc000000000025a38, or at 0xc000000000025a54 and 0xc000000000025a5c); the routine at 0xc00000000003eb4c, entered once, writes 0 on every node after its optional call to `llp_pfail_switch` (store at 0xc00000000003ebcc). The PROM stores a progress code at 37 sites (the first at 0xc00000001fc009ac), each to this register plus 8 per slice when the flash word at physical 0x10000090 is zero and to `0x220080` plus 32 per slice when it is not (branch at 0xc00000001fc00960; the same test precedes the four other sites checked). Inferred: a front-panel LED latch, because the codes are progress values and the error handler writes a fixed fault code. |
 | `0x220080` | `MD_UREG1_0` | 8 | w | node | inferred | Junk-bus register written instead of 0x220050 (plus 32 per slice, not 8) at each of the 37 PROM progress-code sites when the flash word at physical 0x10000090 is nonzero, and by `per_hub_init` when the byte at 0xffffffffffffc4a3 is set; named UART 1 in the public header. What the PROM sends through it is not read. |
 
 ### II: I/O interface
 
 | Offset | Name | Width | Access | Alias | Grade | What the held code shows |
 |---|---|---|---|---|---|---|
-| `0x400008` | `IIO_WSTAT` | 8 | r | local/node | established | Widget status. `hubii_eint_handler` tests bit 32 (the "crazy" error bit, a link failure) and bits 9, 6 and 5 for the reason (micro-packet retry, crosstalk tail and credit timeout); `save_hub_io_error` copies it. Decode string: "32: Error (crazy) bit set". |
-| `0x400020` | `IIO_WCR` | 8 | r | node | established | Widget control. `hub_widget_id` returns its low four bits as the node controller's own widget number. |
+| `0x400008` | `IIO_WSTAT` | 8 | r | local/node | software expectation | Widget status. `hubii_eint_handler` tests bit 32 (the "crazy" error bit, a link failure) and bits 9, 6 and 5 for the reason (micro-packet retry, crosstalk tail and credit timeout); `save_hub_io_error` copies it. Decode string: "32: Error (crazy) bit set". |
+| `0x400020` | `IIO_WCR` | 8 | r | node | software expectation | Widget control. `hub_widget_id` returns its low four bits as the node controller's own widget number. |
 | `0x400110` | `IIO_IOWA` | 8 | rw | node | inferred | Outbound widget access mask: `hub_set_piomode`, `is_widget_pio_enabled` read it; `hub_widgetdev_shutdown` clears bits; one bit per widget (inferred from the widget-number shifts). |
 | `0x400118` | `IIO_IIWA` | 8 | r | node | inferred | Inbound widget access: `hub_dma_enabled` and `hub_device_inquiry` read it. |
 | `0x400120` | `IIO_IIDEM` | 8 | rw | node | inferred | Inbound device error mask: `hub_widgetdev_enable` and `hub_widgetdev_shutdown` read-modify-write it with a bit per device. |
-| `0x400128` | `IIO_ILCSR` | 8 | rw | local/node | established | LLP control and status. `hubii_eint_init` reads it and tests bit 13 (link up): with the bit clear it clears bit 10 and returns without arming the I/O error interrupt; with it set it connects the interrupt. `hub_xtalk_link_up` reads it for link state; the PROM uses it in 0x1fc0230c. |
+| `0x400128` | `IIO_ILCSR` | 8 | rw | local/node | software expectation | LLP control and status. `hubii_eint_init` reads it and tests bit 13 (link up): with the bit clear it clears bit 10 and returns without arming the I/O error interrupt; with it set it connects the interrupt. `hub_xtalk_link_up` reads it for link state; the PROM uses it in 0x1fc0230c. |
 | `0x400130` | `IIO_ILLR` | 8 | rw | local/node | established | Link-level log of the I/O link (IRIX source): two saturating 16-bit counters, bits 31:16 check-bit errors and bits 15:0 sequence-number errors, read and reset by a kernel monitor (see [what IRIX expects](../../software/kernel/ip27/hub-register-expectations.md#the-link-error-counter-iio_illr)). `ii_llp_error_monitor` (read in full) loads it (at 0xc000000000035098) and clears it in the next instructions (store at 0xc0000000000350a8): bits 31:16 are added to one 64-bit total in the caller's record and bits 15:0 to a second at +8, and a field that reads 0xffff bumps a one-byte overflow counter (at +16 or +17) instead of being added. `capture_hub_stats` does the same through the node alias (load at 0xc000000000043278, clear at 0xc00000000004327c) and `init_hub_stats` clears it at start-up (store at 0xc0000000000433bc). The IRIX source's field names (check-bit count and sequence-number count) settle the role that the binary reading could only infer. |
-| `0x400138` | `IIO_IIDSR` | 8 | rw | node | established | Interrupt destination (the I/O error interrupt). `hubii_eint_init` (read in full) composes the word: bits 6:0 the level that `intr_heuristic` allocated, bits 16:8 the node number, bit 24 the enable, and stores that word alone (it does not read +0x138 first, so every other bit is written as zero); `hubii_eint_handler` clears bit 24 after servicing, so the interrupt stays off until re-armed. `bte_stall_node` and `hub_error_clear` also read or write it. |
+| `0x400138` | `IIO_IIDSR` | 8 | rw | node | software expectation | Interrupt destination (the I/O error interrupt). `hubii_eint_init` (read in full) composes the word: bits 6:0 the level that `intr_heuristic` allocated, bits 16:8 the node number, bit 24 the enable, and stores that word alone (it does not read +0x138 first, so every other bit is written as zero); `hubii_eint_handler` clears bit 24 after servicing, so the interrupt stays off until re-armed. `bte_stall_node` and `hub_error_clear` also read or write it. |
 | `0x400140` | `IIO_IGFX_0` | 8 | rw | node | inferred | Graphics node and widget register 0, written by the graphics flow-control routine at 0x39ba34. |
-| `0x400160` | - | 8 | rw | node | established | Big-window translation table, entry 0 of seven (`0x400160` to `0x400190`, one per window 1 to 7 of the Hub address space at `0x20000000` steps of 512 MiB; the window number is bits 31:29 of the physical address). Entry layout: bits 11:8 the widget number, bits 4:0 the Crosstalk address bits 33:29. `hub_piomap_alloc` writes `((widget & 0xf) << 8) \| (address >> 29 & 0x1f)` into entry `slot` (slots 0 to 5 are windows 1 to 6); `hub_piomap_free` stores 0x300 into the entry (bits 9:8 set, address bits zero); `hub_ioerror_handler` takes the window number from bits 31:29 of the faulting address, reads entry `window - 1` and rebuilds the widget and the full address from it. Not named in the public header. |
-| `0x400190` | - | 8 | w | node | inferred | Entry 6 of the big-window table above (`0x160 + 8 * 6`; window 7, which `hub_ioerror_handler` indexes the same way). `mlreset` stores zero to it for every node when the current node id equals the halfword at gp-32620 (0xc000000000026398). No other code touches it, so only the zeroing is established. |
-| `0x400198` | `IIO_IOPRB_0` | 8 | rw | node | established | PIO read buffer entry 0 (`PRB[%d]` in the shipped decode). `hubiio_prb_error_handler` (read in full) tests bit 48, "Write Resp Pkt Error", on entry 0 and then on entries 8 to 15 (0x1a0 to 0x1d8, indexed by eight); a set bit sends the entry to the CRB error path. `hub_setup_prb` programs the entries. **Full addresses (IRIX source, `IIO_IOPRB` macro and `hub_setup_prb`; established):** the entry for widget `w` (only 0 and 8 to 15 have one) is at offset `0x400198 + 8 * (w < 8 ? w : w - 7)`, so widget 0 is `0x400198` and widgets 8 to 15 are `0x4001a0` to `0x4001d8`. Entry 0 through the **local alias** is `0x9200000001400198` (`0x9200000001000000 + 0x400198`). Through the **node-addressed alias** it is `0x9200000001c00198 + (node << 32)` (`0x9200000001800000 + 0x400198`; the shift is 31 in the N-mode build, 32 in M mode, the shift the 6.5.30 kernel and the PROM use here). The Bedrock keeps the same offset and the same alias bases, with the node shifted left 33 ([Bedrock I/O interface](../bedrock_ii/README.md); [graphics widget attach](../../platforms/ip35/graphics-widget-attach.md)). |
-| `0x4001e8` | `IIO_IMEM` | 8 | rw | node | established | Miscellaneous enable mask. `hubii_eint_handler` tests bits 0, 4 and 8 to name a shutdown ("Hub Widget 0 has been Shutdown", "BTE 0 ...", "BTE 1 ...") when no timeout bit in 0x400008 explains the error; `hub_xp_error_handler` and `bte_error_handler` write it. |
-| `0x4001f8` | `IIO_IECLR` | 8 | rw | local/node | established (access), inferred (effect and engine mapping) | I/O error clear: each store clears the error bits it carries. `hubii_eint_handler` (store at 0xc000000000034f78), after it has called `hubiio_crb_error_handler` and `hubiio_prb_error_handler`, and `hub_error_clear` (store at 0xc0000000000324d8) write `0xffffff`, every error bit. The routine at 0xc000000000034db0 logs an error and then clears one bit, `1 << n` for its third argument (store at 0xc000000000034e04). The block-transfer code uses one bit per engine: the routine at 0xc00000000002bf5c stores 0x20000 for engine 0 and 0x40000 for engine 1 (stores at 0xc00000000002c038 and 0xc00000000002c014), and `bte_error_handler` loads the register (at 0xc00000000003abc0), ORs in the failing engine's bit and stores it back (at 0xc00000000003abe0). |
+| `0x400160` | - | 8 | rw | node | software expectation | Big-window translation table, entry 0 of seven (`0x400160` to `0x400190`, one per window 1 to 7 of the Hub address space at `0x20000000` steps of 512 MiB; the window number is bits 31:29 of the physical address). Entry layout: bits 11:8 the widget number, bits 4:0 the Crosstalk address bits 33:29. `hub_piomap_alloc` writes `((widget & 0xf) << 8) \| (address >> 29 & 0x1f)` into entry `slot` (slots 0 to 5 are windows 1 to 6); `hub_piomap_free` stores 0x300 into the entry (bits 9:8 set, address bits zero); `hub_ioerror_handler` takes the window number from bits 31:29 of the faulting address, reads entry `window - 1` and rebuilds the widget and the full address from it. Not named in the public header. |
+| `0x400190` | - | 8 | w | node | inferred | Entry 6 of the big-window table above (`0x160 + 8 * 6`; window 7, which `hub_ioerror_handler` indexes the same way). `mlreset` stores zero to it for every node when the current node id equals the halfword at gp-32620 (0xc000000000026398). No other code touches it, so only the zeroing is software expectation. |
+| `0x400198` | `IIO_IOPRB_0` | 8 | rw | node | software expectation | PIO read buffer entry 0 (`PRB[%d]` in the shipped decode). `hubiio_prb_error_handler` (read in full) tests bit 48, "Write Resp Pkt Error", on entry 0 and then on entries 8 to 15 (0x1a0 to 0x1d8, indexed by eight); a set bit sends the entry to the CRB error path. `hub_setup_prb` programs the entries. **Full addresses (IRIX source, `IIO_IOPRB` macro and `hub_setup_prb`; software expectation):** the entry for widget `w` (only 0 and 8 to 15 have one) is at offset `0x400198 + 8 * (w < 8 ? w : w - 7)`, so widget 0 is `0x400198` and widgets 8 to 15 are `0x4001a0` to `0x4001d8`. Entry 0 through the **local alias** is `0x9200000001400198` (`0x9200000001000000 + 0x400198`). Through the **node-addressed alias** it is `0x9200000001c00198 + (node << 32)` (`0x9200000001800000 + 0x400198`; the shift is 31 in the N-mode build, 32 in M mode, the shift the 6.5.30 kernel and the PROM use here). The Bedrock keeps the same offset and the same alias bases, with the node shifted left 33 ([Bedrock I/O interface](../bedrock_ii/README.md); [graphics widget attach](../../platforms/ip35/graphics-widget-attach.md)). |
+| `0x4001e8` | `IIO_IMEM` | 8 | rw | node | software expectation | Miscellaneous enable mask. `hubii_eint_handler` tests bits 0, 4 and 8 to name a shutdown ("Hub Widget 0 has been Shutdown", "BTE 0 ...", "BTE 1 ...") when no timeout bit in 0x400008 explains the error; `hub_xp_error_handler` and `bte_error_handler` write it. |
+| `0x4001f8` | `IIO_IECLR` | 8 | rw | local/node | software expectation (access), inferred (effect and engine mapping) | I/O error clear: each store clears the error bits it carries. `hubii_eint_handler` (store at 0xc000000000034f78), after it has called `hubiio_crb_error_handler` and `hubiio_prb_error_handler`, and `hub_error_clear` (store at 0xc0000000000324d8) write `0xffffff`, every error bit. The routine at 0xc000000000034db0 logs an error and then clears one bit, `1 << n` for its third argument (store at 0xc000000000034e04). The block-transfer code uses one bit per engine: the routine at 0xc00000000002bf5c stores 0x20000 for engine 0 and 0x40000 for engine 1 (stores at 0xc00000000002c038 and 0xc00000000002c014), and `bte_error_handler` loads the register (at 0xc00000000003abc0), ORs in the failing engine's bit and stores it back (at 0xc00000000003abe0). |
 | `0x400200` | `IIO_IBCN` | 8 | w | node | inferred | CRB count (BTE), written once by `per_hub_init`. |
 | `0x4002c8` | - | 8 | r | node | inferred | First of a family of eight-byte registers indexed by the widget number (`0x4002c8 + 8 * widget`; the index is the low byte of the widget id, so the extent is the widget count, not read). `hub_error_devenable` (error code 5 only) reads the register of the widget and, when bit 56 is set, stores the widget number ORed with 0x10 into `IIO_IPDR` (`0x400388`). What bit 56 means is not read. No name in the public header. |
 | `0x400308` | `IIO_PRTE_0` | 8 | rw | node | inferred | PIO read address table entry 0 (base of a family): `hub_widget_reset` read-modify-writes entries. |
@@ -174,11 +174,11 @@ reset value, except where a section says otherwise).
 | `0x4003b0` | `IIO_ICCR` | 8 | rw | node | inferred | CRB control: read and written seven times by `bte_crb_error_handler`. |
 | `0x4003b8` | `IIO_ICTO` | 8 | w | node | inferred | CRB timeout, written once by `per_hub_init`. |
 | `0x4003c0` | `IIO_ICTP` | 8 | w | node | inferred | CRB timeout prescaler, written once by `per_hub_init`. |
-| `0x400400` | `IIO_ICRB_A` | 8 | rw | node | established | CRB entry 0, word A (first of a family: 15 entries of four words A to D, 0x20 apart; the loop in `save_hub_io_error` runs 15 times). The shipped decode of word A: bit 0 write, bit 1 valid, bits 39:2 network address, bits 44:40 crosstalk transaction number, bits 48:45 source, bit 49 crosstalk error, bit 50 marked, bit 51 uncorrectable data error, bits 55:52 error code, bit 56 error present. |
-| `0x400408` | `IIO_ICRB_B` | 8 | rw | node | established | CRB entry 0, word B (also entry 1, word B, at 0x400428). Read by `save_hub_err_ext` for all 15 entries, `crbx`, `dump_crb`, `kf_hub_analyze`. |
+| `0x400400` | `IIO_ICRB_A` | 8 | rw | node | software expectation | CRB entry 0, word A (first of a family: 15 entries of four words A to D, 0x20 apart; the loop in `save_hub_io_error` runs 15 times). The shipped decode of word A: bit 0 write, bit 1 valid, bits 39:2 network address, bits 44:40 crosstalk transaction number, bits 48:45 source, bit 49 crosstalk error, bit 50 marked, bit 51 uncorrectable data error, bits 55:52 error code, bit 56 error present. |
+| `0x400408` | `IIO_ICRB_B` | 8 | rw | node | software expectation | CRB entry 0, word B (also entry 1, word B, at 0x400428). Read by `save_hub_err_ext` for all 15 entries, `crbx`, `dump_crb`, `kf_hub_analyze`. |
 | `0x400410` | `IIO_ICRB_C` | 8 | r | node | inferred | CRB entry 0, word C. Read by `crbx`, `dump_crb`, `bte_stall_node`. |
 | `0x400418` | `IIO_ICRB_D` | 8 | r | node | inferred | CRB entry 0, word D. Read by `crbx` and `dump_crb`. |
-| `0x400428` | `IIO_ICRB_B` | 8 | r | local | established | CRB entry 1, word B, read by `save_hub_err_ext` in the loop over entries. |
+| `0x400428` | `IIO_ICRB_B` | 8 | r | local | software expectation | CRB entry 1, word B, read by `save_hub_err_ext` in the loop over entries. |
 | `0x410000` | `IIO_IBLS_0` | 8 | rw | local/node | inferred | Block transfer engine 0 length and status. `save_hub_io_error` reads it; `bte_stall_node` writes it to stop the engine. The shipped decode: bits 15:0 length in cache lines, bit 16 error. |
 | `0x410008` | `IIO_IBSA_0` | 8 | r | local | inferred | Block transfer engine 0 source address, read by `save_hub_io_error`. |
 | `0x410010` | `IIO_IBDA_0` | 8 | r | local | inferred | Block transfer engine 0 destination address, read by `save_hub_io_error`. |
@@ -195,13 +195,13 @@ reset value, except where a section says otherwise).
 
 | Offset | Name | Width | Access | Alias | Grade | What the held code shows |
 |---|---|---|---|---|---|---|
-| `0x600000` | `NI_STATUS_REV_ID` | 8 | r (PROM also writes bits 17 and 16:8) | local/node | established | Network status, revision and identity. `get_nasid` (read in full) returns bits 16:8 as the node number; `get_hub_chiprev` returns bits 7:4 as the chip revision (the kernel compares it with 5 and 6 in `per_hub_init`). The PROM reads it very early (`start`). The PROM writes the node field and region-size bit 17 (`net_node_set`, `set_coarse_mode`, vector writes for headless hubs); the kernel only reads. The PROM zeroes the node field early in every pass; its power-on value is unknown. See [node-ids-and-assignment.md](../../platforms/ip27/node-ids-and-assignment.md). **Local NUMAlink peer (established, IRIX 6.5.7m public source, PROM network code):** bit 29 is the link-up flag and bit 28 the reason it is down (0 failed after reset, 1 never came out of reset). The PROM's discovery tests bit 29 of the local copy; clear means no peer, it prints that the local network link is down and leaves only the local Hub in the node list. Crossbow arbitration sets its "network OK" flag for the Hub's link from the same bit. Other fields: bit 30 8-bit mode, bit 18 more nodes (1) or more memory (0), bit 17 region size (1 fine, 0 coarse), bits 16:8 node, 7:4 revision, 3:0 chip type. |
-| `0x600008` | `NI_PORT_RESET` | 8 | w | local | established (access), inferred (action) | Port reset; the stored value picks the action. `ni_reset_port` (read in full, store at 0xc00000000001d76c), `force_system_shutdown` (store at 0xc00000000003fcb4, after a failed `elsc_system_reset`), the restart routine at 0xc000000000029814 (store at 0xc000000000029968, same shape) and the PROM (store at 0xc00000001fc00ee0) write 129 (0x81). `hubni_error_handler` (store at 0xc000000000033240, taken only on the local network error interrupt) and `llp_pfail_intr` (store at 0xc00000000003e618, on its one-node path, after it edits NI_DIAG_PARMS bit 12) write 2. Inferred: 129 resets the port and 2 a smaller part of it, because the error paths that expect the link to recover use 2 and the shutdown paths use 129. |
-| `0x600010` | `NI_PROTECTION` | 8 | r | local | established (access), inferred (role) | Read only to test for zero when a network port error needs deciding. `hubni_error_handler` (read in full) loads it (at 0xc0000000000331cc) when NI_PORT_ERROR bit 37 is set: zero is the benign case, which calls `cmn_err` with level 21, reads NI_PORT_ERROR_CLEAR (at 0xc000000000033318) and returns, and any other value goes on to the panic path. `check_ni_errors` (loads at 0xc000000000032fe0 and 0xc0000000000330c8) makes the same test on two paths: zero calls `cmn_err` with level 21, reads the clear alias and returns 0, and non-zero calls it with level 20 and returns 1. Inferred: it records a protection fault on the port, and a clear register means the error did not come from one. |
+| `0x600000` | `NI_STATUS_REV_ID` | 8 | r (PROM also writes bits 17 and 16:8) | local/node | software expectation | Network status, revision and identity. `get_nasid` (read in full) returns bits 16:8 as the node number; `get_hub_chiprev` returns bits 7:4 as the chip revision (the kernel compares it with 5 and 6 in `per_hub_init`). The PROM reads it very early (`start`). The PROM writes the node field and region-size bit 17 (`net_node_set`, `set_coarse_mode`, vector writes for headless hubs); the kernel only reads. The PROM zeroes the node field early in every pass; its power-on value is unknown. See [node-ids-and-assignment.md](../../platforms/ip27/node-ids-and-assignment.md). **Local NUMAlink peer (software expectation, IRIX 6.5.7m public source, PROM network code):** bit 29 is the link-up flag and bit 28 the reason it is down (0 failed after reset, 1 never came out of reset). The PROM's discovery tests bit 29 of the local copy; clear means no peer, it prints that the local network link is down and leaves only the local Hub in the node list. Crossbow arbitration sets its "network OK" flag for the Hub's link from the same bit. Other fields: bit 30 8-bit mode, bit 18 more nodes (1) or more memory (0), bit 17 region size (1 fine, 0 coarse), bits 16:8 node, 7:4 revision, 3:0 chip type. |
+| `0x600008` | `NI_PORT_RESET` | 8 | w | local | software expectation (access), inferred (action) | Port reset; the stored value picks the action. `ni_reset_port` (read in full, store at 0xc00000000001d76c), `force_system_shutdown` (store at 0xc00000000003fcb4, after a failed `elsc_system_reset`), the restart routine at 0xc000000000029814 (store at 0xc000000000029968, same shape) and the PROM (store at 0xc00000001fc00ee0) write 129 (0x81). `hubni_error_handler` (store at 0xc000000000033240, taken only on the local network error interrupt) and `llp_pfail_intr` (store at 0xc00000000003e618, on its one-node path, after it edits NI_DIAG_PARMS bit 12) write 2. Inferred: 129 resets the port and 2 a smaller part of it, because the error paths that expect the link to recover use 2 and the shutdown paths use 129. |
+| `0x600010` | `NI_PROTECTION` | 8 | r | local | software expectation (access), inferred (role) | Read only to test for zero when a network port error needs deciding. `hubni_error_handler` (read in full) loads it (at 0xc0000000000331cc) when NI_PORT_ERROR bit 37 is set: zero is the benign case, which calls `cmn_err` with level 21, reads NI_PORT_ERROR_CLEAR (at 0xc000000000033318) and returns, and any other value goes on to the panic path. `check_ni_errors` (loads at 0xc000000000032fe0 and 0xc0000000000330c8) makes the same test on two paths: zero calls `cmn_err` with level 21, reads the clear alias and returns 0, and non-zero calls it with level 20 and returns 1. Inferred: it records a protection fault on the port, and a clear register means the error did not come from one. |
 | `0x600018` | `NI_GLOBAL_PARMS` | 8 | rw | node | inferred | Global parameters, read-modify-written by `per_hub_init`. |
-| `0x600100` | `NI_SCRATCH_REG0` | 8 | rw | local/node | established (layout from PROM source), inferred (register behaviour) | PROM scratch: bits 47:0 hub NIC, 55:48 partition id (all ones until set), the whole word all ones while a peer is not running; peers read it by vector during discovery. One PROM store at 0x1fc00e94. See [cross-node-boot-checks.md](../../platforms/ip27/cross-node-boot-checks.md). |
-| `0x600108` | `NI_SCRATCH_REG1` | 8 | rw | local/node | established (layout from PROM source, bit tests in the 6.156 code), inferred (register behaviour) | The PROM's advertisement word: 15:0 object count, then node number (`0xffff` none); 17 barrier; 22 discovery done; 39:24 barrier call-site line number after the election; 51 booted; 53 exception; and more. Bit table: [cross-node-boot-checks.md](../../platforms/ip27/cross-node-boot-checks.md). The PROM uses it as a state word across 0x1fc0230c and 0x1fc02d3c (14 sites). |
-| `0x600110` | `NI_DIAG_PARMS` | 8 | rw | local/node | established (access), inferred (role) | Read-modify-written in two kernel routines. `per_hub_init` (load at 0xc000000000026c88, store at 0xc000000000026c90) clears bit 18 of the node's copy, only when the word at gp+2324 is nonzero, in the same step that it ORs `0xffff << 32` into NI_GLOBAL_PARMS. `llp_pfail_intr`, the network-link power-fail interrupt, does so on the path where the `vector_read` at 0xc00000000003e4ac returns a zero low nibble and the byte at 0xffffffffffffc4a3 is set: it makes the same edit through `vector_read` and `vector_write` (calls at 0xc00000000003e5b4 and 0xc00000000003e5dc), then loads the register (at 0xc00000000003e5e8), sets bit 12 when the word at gp+2480 equals 8 and clears it otherwise, stores it (at 0xc00000000003e608) and, after a 100 microsecond wait, writes NI_PORT_RESET with 2 (store at 0xc00000000003e618). Inferred: diagnostic and link-recovery control bits. |
+| `0x600100` | `NI_SCRATCH_REG0` | 8 | rw | local/node | software expectation (layout from PROM source), inferred (register behaviour) | PROM scratch: bits 47:0 hub NIC, 55:48 partition id (all ones until set), the whole word all ones while a peer is not running; peers read it by vector during discovery. One PROM store at 0x1fc00e94. See [cross-node-boot-checks.md](../../platforms/ip27/cross-node-boot-checks.md). |
+| `0x600108` | `NI_SCRATCH_REG1` | 8 | rw | local/node | software expectation (layout from PROM source, bit tests in the 6.156 code), inferred (register behaviour) | The PROM's advertisement word: 15:0 object count, then node number (`0xffff` none); 17 barrier; 22 discovery done; 39:24 barrier call-site line number after the election; 51 booted; 53 exception; and more. Bit table: [cross-node-boot-checks.md](../../platforms/ip27/cross-node-boot-checks.md). The PROM uses it as a state word across 0x1fc0230c and 0x1fc02d3c (14 sites). |
+| `0x600110` | `NI_DIAG_PARMS` | 8 | rw | local/node | software expectation (access), inferred (role) | Read-modify-written in two kernel routines. `per_hub_init` (load at 0xc000000000026c88, store at 0xc000000000026c90) clears bit 18 of the node's copy, only when the word at gp+2324 is nonzero, in the same step that it ORs `0xffff << 32` into NI_GLOBAL_PARMS. `llp_pfail_intr`, the network-link power-fail interrupt, does so on the path where the `vector_read` at 0xc00000000003e4ac returns a zero low nibble and the byte at 0xffffffffffffc4a3 is set: it makes the same edit through `vector_read` and `vector_write` (calls at 0xc00000000003e5b4 and 0xc00000000003e5dc), then loads the register (at 0xc00000000003e5e8), sets bit 12 when the word at gp+2480 equals 8 and clears it otherwise, stores it (at 0xc00000000003e608) and, after a 100 microsecond wait, writes NI_PORT_RESET with 2 (store at 0xc00000000003e618). Inferred: diagnostic and link-recovery control bits. |
 | `0x600200` | `NI_VECTOR_PARMS` | 8 | w | node | inferred | Vector parameters. The vector routines (`vector_write_node`, `vector_read_node`, `vector_exch_node`) store it to start a router access; the order is data (0x210), vector (0x208), the age register, then parameters. |
 | `0x600208` | `NI_VECTOR` | 8 | w | node | inferred | Vector (router path) for a vector access; first of the stores before the parameter store. |
 | `0x600210` | `NI_VECTOR_DATA` | 8 | w | node | inferred | Vector data for a write. |
@@ -210,7 +210,7 @@ reset value, except where a section says otherwise).
 | `0x600380` | `NI_VECTOR_CLEAR` | 8 | r | node | inferred | Vector clear (read to clear): read by all three vector routines before a new access. |
 | `0x600500` | `NI_AGE_CPU0_MEMORY` | 8 | rw | node | inferred | Age register for CPU 0 memory (public header name), read and rewritten by the vector routines (a bit cleared, 0x400 set) around each access. |
 | `0x600510` | `NI_AGE_CPU1_MEMORY` | 8 | rw | node | inferred | As 0x600500 for CPU 1; selected by the processor slice. |
-| `0x608008` | `NI_PORT_ERROR` | 8 | r | local/node | established | Port error latch, read without clearing it. The mask `0x3eff000000` (bits 31:24 and 37:33) marks a fault: `check_ni_errors` (load at 0xc000000000032f50) tests it and branches to its report path, `hubni_error_handler` (load at 0xc0000000000331a4) tests bit 37 alone, and `ni_llp_error_monitor` (load at 0xc000000000035104) logs a message and skips its counting when any of bits 37:33 is set. `hubni_print_state` (load at 0xc000000000032f14) passes the value to `show_ni_port_error`, whose decode is in the error section, and `save_hub_ni_error` (load at 0xc00000000002fdd0) stores it at +16 of the 32-byte record it fills. |
+| `0x608008` | `NI_PORT_ERROR` | 8 | r | local/node | software expectation | Port error latch, read without clearing it. The mask `0x3eff000000` (bits 31:24 and 37:33) marks a fault: `check_ni_errors` (load at 0xc000000000032f50) tests it and branches to its report path, `hubni_error_handler` (load at 0xc0000000000331a4) tests bit 37 alone, and `ni_llp_error_monitor` (load at 0xc000000000035104) logs a message and skips its counting when any of bits 37:33 is set. `hubni_print_state` (load at 0xc000000000032f14) passes the value to `show_ni_port_error`, whose decode is in the error section, and `save_hub_ni_error` (load at 0xc00000000002fdd0) stores it at +16 of the 32-byte record it fills. |
 | `0x608088` | `NI_PORT_ERROR_CLEAR` | 8 | r | local/node | established (access), inferred (effect) | Read-and-clear alias of NI_PORT_ERROR: the value has the same layout and the read resets the latch. `ni_llp_error_monitor` (load at 0xc000000000035120) adds bits 23:16, 15:8 and 7:0 to 64-bit totals at +0, +8 and +16 of the caller's record, and a field that reads 0xff bumps a one-byte overflow counter (+24, +25, +26) instead. `capture_hub_stats` (load at 0xc0000000000431ec) splits it the same way and calls `hubni_error_handler` when the fault mask is set; `init_hub_stats` reads it once to drop stale counts (load at 0xc0000000000433c8). `hub_error_clear` (load at 0xc0000000000324b0) and `check_ni_errors` (loads at 0xc000000000033008 and 0xc0000000000330f0) read it and ignore the value, and `llp_pfail_intr` polls it (loads at 0xc00000000003e510 to 0xc00000000003e570) until bit 37 reads clear. |
 | `0x638000` | `NI_META_TABLE0` | 8 | w | node | inferred | First meta-router table entry, written by an unnamed kernel routine (0x3ebf0). |
 | `0x638100` | `NI_LOCAL_TABLE0` | 8 | w | node | inferred | First local routing table entry, written by the same routine. |
@@ -234,27 +234,27 @@ The decode text the kernel prints for this register (the "HUB error interrupt re
 are CPU A, even are CPU B (every pair is B at the even bit); the order agrees with `hub_error_init` and the handler, which pick
 the A bit when the processor's slice is 0.
 
-**Grade of the table.** Established: the bit-to-text mapping (the 25 strings the kernel prints, in bit order) and the pairing of odd bits with CPU A and even with CPU B (the routines named above, read in full). The handler-class column is established for the routines read in full and inferred for `hubii_eint_handler`, `handle_uncac_buserr` and the other routines listed above as not read in full. Inferred: that each text names the condition that sets its bit.
+**Grade of the table.** Software expectation: the bit-to-text mapping (the 25 strings the kernel prints, in bit order) and the pairing of odd bits with CPU A and even with CPU B (the routines named above, read in full). The handler-class column is software expectation for the routines read in full and inferred for `hubii_eint_handler`, `handle_uncac_buserr` and the other routines listed above as not read in full. Inferred: that each text names the condition that sets its bit.
 
 | Bit | Mask | Shipped text | Handler class | Grade |
 |---|---|---|---|---|
-| 0, 1 | `0x1`, `0x2` | B, A spool count compare | misc: `process_error_spool`, then clear | established (text); established (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
-| 2, 3 | `0x4`, `0x8` | B, A spurious message | misc: message printed, clear | established (text); established (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
-| 4, 5 | `0x10`, `0x20` | B, A write response block, **timeout** error | misc: `process_error_spool`, then clear | established (text); established (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
-| 6, 7 | `0x40`, `0x80` | B, A write response block, **write** error | misc: `process_error_spool`, then clear | established (text); established (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
-| 8, 9 | `0x100`, `0x200` | B, A SysState parity error | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 10, 11 | `0x400`, `0x800` | B, A SysAd error during data cycle | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 12, 13 | `0x1000`, `0x2000` | B, A SysAd error during address cycle | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 14, 15 | `0x4000`, `0x8000` | B, A SysCmd parity error (the text says "address cycle") | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 16, 17 | `0x10000`, `0x20000` | B, A SysCmd parity error (the text says "data cycle") | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 18, 19 | `0x40000`, `0x80000` | B, A write or timeout error during spool | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 20, 21 | `0x100000`, `0x200000` | B, A received uncorrectable error during an uncached load | the handler has a print-and-clear branch, but `hub_error_init` masks both bits out, so it never runs; the bits are read through the bus-error path | established (bits and text); established (the `0x100000`/`0x200000` test in `hubpi_eint_handler`, and that `hub_error_init` masks both out, as above) |
-| 22, 23 | `0x400000`, `0x800000` | SysState tag error (the text says B for both) | fatal | established (text); established (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
-| 24 | `0x1000000` | memory/directory uncorrectable error | `log_md_errors` | established (bit and text, read from the kernel string table); inferred (class: `log_md_errors` read only to its call list) |
+| 0, 1 | `0x1`, `0x2` | B, A spool count compare | misc: `process_error_spool`, then clear | software expectation (text); software expectation (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
+| 2, 3 | `0x4`, `0x8` | B, A spurious message | misc: message printed, clear | software expectation (text); software expectation (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
+| 4, 5 | `0x10`, `0x20` | B, A write response block, **timeout** error | misc: `process_error_spool`, then clear | software expectation (text); software expectation (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
+| 6, 7 | `0x40`, `0x80` | B, A write response block, **write** error | misc: `process_error_spool`, then clear | software expectation (text); software expectation (class: the handler tests this A/B pair of pending bits and takes the misc path); inferred (condition) |
+| 8, 9 | `0x100`, `0x200` | B, A SysState parity error | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 10, 11 | `0x400`, `0x800` | B, A SysAd error during data cycle | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 12, 13 | `0x1000`, `0x2000` | B, A SysAd error during address cycle | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 14, 15 | `0x4000`, `0x8000` | B, A SysCmd parity error (the text says "address cycle") | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 16, 17 | `0x10000`, `0x20000` | B, A SysCmd parity error (the text says "data cycle") | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 18, 19 | `0x40000`, `0x80000` | B, A write or timeout error during spool | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 20, 21 | `0x100000`, `0x200000` | B, A received uncorrectable error during an uncached load | the handler has a print-and-clear branch, but `hub_error_init` masks both bits out, so it never runs; the bits are read through the bus-error path | software expectation (bits and text); software expectation (the `0x100000`/`0x200000` test in `hubpi_eint_handler`, and that `hub_error_init` masks both out, as above) |
+| 22, 23 | `0x400000`, `0x800000` | SysState tag error (the text says B for both) | fatal | software expectation (text); software expectation (class: inside the `0xcfff00` test that sends `hubpi_eint_handler` to its fatal path); inferred (condition) |
+| 24 | `0x1000000` | memory/directory uncorrectable error | `log_md_errors` | software expectation (bit and text, read from the kernel string table); inferred (class: `log_md_errors` read only to its call list) |
 
-**Grade of the table.** Established: the bit numbers and the shipped text of all 25 entries (the kernel's decode strings, one per bit from 0 to 24, in order, read from the `IP27/unix` string table; for example "0: CPU B spool count compare", "24: Memory/Directory uncorrectable error") and the handler class of bits 0 to 23 (`hubpi_eint_handler`, read in full). Inferred: what hardware condition raises each bit, since the text is all the kernel says (the spool count compare, the spurious message and the two write-response-block errors are named, not described). Bit 24 goes to `log_md_errors`, which was read only as far as its call list (it snapshots four memory-controller register groups through `save_md_error`, with one path to `kl_panic`), so its handler class stays inferred. `hub.h`, generated from the census, carries no names for these bits.
+**Grade of the table.** Software expectation: the bit numbers and the shipped text of all 25 entries (the kernel's decode strings, one per bit from 0 to 24, in order, read from the `IP27/unix` string table; for example "0: CPU B spool count compare", "24: Memory/Directory uncorrectable error") and the handler class of bits 0 to 23 (`hubpi_eint_handler`, read in full). Inferred: what hardware condition raises each bit, since the text is all the kernel says (the spool count compare, the spurious message and the two write-response-block errors are named, not described). Bit 24 goes to `log_md_errors`, which was read only as far as its call list (it snapshots four memory-controller register groups through `save_md_error`, with one path to `kl_panic`), so its handler class stays inferred. `hub.h`, generated from the census, carries no names for these bits.
 
-"Fatal" is established from `hubpi_eint_handler`: when `pending & mask & 0xcfff00` is nonzero (bits 8 to 19 and 22 to 23)
+"Fatal" is software expectation from `hubpi_eint_handler`: when `pending & mask & 0xcfff00` is nonzero (bits 8 to 19 and 22 to 23)
 it calls `enter_panic_mode`, prints "Fatal PI error interrupt received" and `kl_panic`. The misc bits (0 to 7, 20, 21) are
 handled and cleared by storing the bit mask back to `0x400`.
 
@@ -289,8 +289,8 @@ bit number is **inferred** (the table is indexed by it; the dispatcher was not r
   is `0x428`. `hubpi_spool_get_next` keeps two software pointers per processor, advances the read pointer by 8 and compares it
   with the hardware pointer; entries are read from memory, not through registers. The ring is naturally aligned to its size: after
   the advance the pointer wraps (the size is subtracted) when its low bits below the size are all zero, and the size is `4096 << (code - 1)`
-  bytes, so the size register counts in bytes of ring, not entries (established: `hubpi_spool_get_next`, `hub_error_init`, `dump_error_spool`).
-- **Error stack entry layout** (established, from the kernel's printer `print_spool_entry` in `IP27/unix` at 0xc000000000035428, read in full,
+  bytes, so the size register counts in bytes of ring, not entries (software expectation: `hubpi_spool_get_next`, `hub_error_init`, `dump_error_spool`).
+- **Error stack entry layout** (software expectation, from the kernel's printer `print_spool_entry` in `IP27/unix` at 0xc000000000035428, read in full,
   with `decode_xrb_err` at 0xc000000000035390 and `decode_crb_stat` at 0xc0000000000353c4). An entry is one doubleword, and a spool read fills only the first output
   word of `hubpi_spool_get_next`. It is packed differently from the two status registers:
 
@@ -306,7 +306,7 @@ bit number is **inferred** (the table is indexed by it; the dispatcher was not r
   | 63:31 | cache line address, printed as the field shifted left 7 |
 
   (The public header gives the type two bits; the printer masks three, and all valid types fit two.)
-  **Grade and the status 0 address.** The field positions in this table are established by `print_spool_entry`: its shift and mask immediates are 7 (the type, "supp", "T5 req #" and "CRB #" masks, plus the left shift of the address), 3, 6, 9 and 13 (right shifts), `0x3ff` (the ten-bit CRB status passed to `decode_crb_stat`), 23, `0xff` (the command), 31 (the address shift) and a shift by 51 that moves bit 12 to the sign for the write-or-read test (re-read with `retools/tools/hostfacts.py`; the pairing of each immediate with its field was checked against the printed labels, not traced instruction by instruction). The meaning of "supp" and "T5 req #" is unknown beyond the printed label. The address line is not in conflict with the status 0 bullet above: the stack entry and status 0 are different registers with different packing. Both reach a 40-bit physical address, 33 bits shifted left 7 here (a 128-byte line address) against 37 bits shifted left 3 there (a doubleword address).
+  **Grade and the status 0 address.** The field positions in this table are software expectation by `print_spool_entry`: its shift and mask immediates are 7 (the type, "supp", "T5 req #" and "CRB #" masks, plus the left shift of the address), 3, 6, 9 and 13 (right shifts), `0x3ff` (the ten-bit CRB status passed to `decode_crb_stat`), 23, `0xff` (the command), 31 (the address shift) and a shift by 51 that moves bit 12 to the sign for the write-or-read test (re-read with `retools/tools/hostfacts.py`; the pairing of each immediate with its field was checked against the printed labels, not traced instruction by instruction). The meaning of "supp" and "T5 req #" is unknown beyond the printed label. The address line is not in conflict with the status 0 bullet above: the stack entry and status 0 are different registers with different packing. Both reach a 40-bit physical address, 33 bits shifted left 7 here (a 128-byte line address) against 37 bits shifted left 3 there (a doubleword address).
   `get_matching_spool_addr` uses the same positions (address from 63:31, buffer kind from bit 12). Inferred: that the hardware writes the entries
   (no kernel routine read stores into the ring; the kernel only reads it through the `0x9600000000000000` window) and that `0x418` and `0x420` are
   the hardware's write pointers (the software read pointer is compared with them and refreshed from them when the ring looks empty).
@@ -333,7 +333,7 @@ level number is not a constant in the binary, but the allocator is read in full:
   whose in-use bit (bit 0 of the word at +4652 of a 48-byte record) is clear, sets the bit and returns the index plus 64. The levels already used
   when `hub_error_init` runs are the hardwired ones that `intr_reserve_hardwired` (called just before it in `per_hub_init`) reserves, none of which
   is 64 (list below). So the II error interrupt is level 64 unless another caller took it first on that processor; that none did is not read.
-- **Hardwired levels** (established from the table `intr_reserve_hardwired` walks, 16-byte records of level (first byte), flags (word at +4) and
+- **Hardwired levels** (software expectation from the table `intr_reserve_hardwired` walks, 16-byte records of level (first byte), flags (word at +4) and
   a name pointer (doubleword at +8), starting at 0xc0000000014165f8 and ending at a record whose level byte is 0xff): level 0 "Reserved",
   1 "Gfx A", 2 "Gfx B", 3 "Migration" (flags 8), 4 "Hub I2C", 5 "Crosscall A", 6 "Crosscall B", 7 "CPU Action A", 8 "CPU Action B",
   9 "MSC Message" (flags 8); then, all with flags 4: 121 "IO Error", 122 "Clock Error", 123 "Correctable Error A", 124 "Correctable Error B",
@@ -341,7 +341,7 @@ level number is not a constant in the binary, but the allocator is read in full:
   match the network-interface levels `hubni_eint_init` connects. A level named "IO Error" at 121 is therefore reserved but is not the one the
   II error interrupt receives: `hubii_eint_init` allocates its own.
   The public IRIX 6.5.7m interrupt header (the SN interrupt header) states the same assignments by bit of each pending
-  register (established, and it agrees with the table above): pending register 0 bits 0 reserved, 1 and 2 graphics A and B, 3 page migration, 4 UART (the 6.5.30 table above calls level 4 "Hub I2C"),
+  register (software expectation, and it agrees with the table above): pending register 0 bits 0 reserved, 1 and 2 graphics A and B, 3 page migration, 4 UART (the 6.5.30 table above calls level 4 "Hub I2C"),
   5 and 6 `CC_PEND` A and B (the table above calls them crosscall), 7 and 8 CPU action A and B, 9 system-controller message; pending register 1 bits 39 and 40 network broadcast error B and A
   (levels 103 and 104), 41 and 42 link power-fail B and A (105, 106), 57 I/O error ("set up by prom"), 58 clock error, 59 and 60 correctable error A and B, 61 memory/directory
   correctable error, 62 network error, 63 system-controller panic. The same header comments the processor lines: L0 and L1 software interrupts, L2 pending
@@ -350,14 +350,14 @@ level number is not a constant in the binary, but the allocator is read in full:
   for 2 and 3, and for 8 and above) and stores the handler (doubleword) and its argument (word) in the 16-byte record at `16 * level` of a table.
   The interrupt dispatcher `intr` (0xc0000000000392d8) tests bits `0x100 << n` of its fourth argument and, for the first set bit in the order
   n = 6, 3, 5, 7, 4, 0, 2, 1, calls the handler of record n. **The fourth argument is the processor's raw Cause register
-  (established, `IP27boot/kernel.o` and `IP35boot/kernel.o`, same code in both).** The exception entry `ecommon` (`kernel.o` 0x2d770 in the IP35 object)
+  (software expectation, `IP27boot/kernel.o` and `IP35boot/kernel.o`, same code in both).** The exception entry `ecommon` (`kernel.o` 0x2d770 in the IP35 object)
   executes `mfc0 a3, Cause`, saves Status in `s0`, takes `(Cause & 0x7c)` as the exception code and jumps through a table indexed by it; the
   table entry for code 0 is `VEC_int`, which passes Status as the third argument (`move a2, s0`) and calls `intr` with the
   frame, the exception code, Status and Cause. `intr` first requires `Status & Cause & 0xff00` to be nonzero (otherwise it takes
   a no-pending-interrupt path), then picks the handler from the raw Cause bits, not from the masked set: a pending line that Status has
   masked off still outranks a lower-priority enabled one if its bit comes earlier in the order above (it tests `0x4000`, `0x800`,
   `0x2000`, `0x8000`, `0x1000`, `0x100`, ... in turn). Bits 15:8 of Cause are the interrupt-pending field, so cause level 6 is the Cause IP6 bit
-  (`0x4000`): **established** for the dispatcher side. Before calling the handler it runs `splx` with the word at `+8` of the record
+  (`0x4000`): **software expectation** for the dispatcher side. Before calling the handler it runs `splx` with the word at `+8` of the record
   (`cause_intr_connect`'s third argument, which `hub_error_init` passes as 1) and `intr` returns in `v0` the word it reloads from `+0xc` of the record after the handler runs (`cause_intr_connect` stores only the handler at `+0` and its third argument at `+8`; who writes `+0xc` was not read). The handler is
   called with the exception frame as its only argument. What still rests on inference is that the PI error pending
   bits are wired to that line by the hardware: no software writes the wiring.
@@ -369,7 +369,7 @@ The shipped decode text, with field positions:
 - **Directory error** (`0x50`, clear alias `0x58`): bit 0 multiple correctable directory ECC, 1 multiple protection-rights error,
   2 multiple uncorrectable directory ECC, 28:3 bad directory space address, 38:32 bad directory syndrome, 41:39 bad access
   encoding, and the text table holds three valid-bit strings whose leading numbers read "61: uncorrectable", "62: protection rights ecc error" and "63: correctable".
-  **The leading numbers are mis-typed, not the meaning** (established, `show_hub_md_err` in `IP27/unix` at 0xc000000000030cc0, 1160 bytes, read in full).
+  **The leading numbers are mis-typed, not the meaning** (software expectation, `show_hub_md_err` in `IP27/unix` at 0xc000000000030cc0, 1160 bytes, read in full).
   The routine tests bit 63 and prints the string numbered 61 ("uncorrectable directory ecc"), tests bit 62 and prints the string numbered 62, and tests
   bit 61 and prints the string numbered 63 ("correctable directory ecc"). It also prints the three "multiple" strings only beside their partner:
   bit 0 ("multiple correctable") only when bit 61 is set, bit 1 ("multiple protection rights") only when bit 62 is set, and bit 2
@@ -451,7 +451,7 @@ Evidence, store sites in the 6.5.22 and 6.5.30 kernels, and the register-by-regi
 
 ## Reset expectations
 
-Established: `hub_error_init` and `hubii_eint_init` re-arm the error system from scratch (they do not read a register to compare
+Software expectation: `hub_error_init` and `hubii_eint_init` re-arm the error system from scratch (they do not read a register to compare
 it with a reset value). Reset values: the register table carries a system reset initial value for each register that the IRIX
 software's register description states one for (the entry cites it; the same table is in the IP27 PROM 6.156 image), graded as
 that entry says; every other reset value is unknown. No held code reads a register before writing it except to
@@ -462,14 +462,14 @@ registers on a node controller before the PROM runs.
 
 Graded answers to the write-error questions, from the shipped kernel and PROM only. The sections above hold the evidence.
 
-1. **What sets each error bit.** *Established as text, not as stimulus.* The shipped decode names the conditions. A write that
+1. **What sets each error bit.** *Software expectation as text, not as stimulus.* The shipped decode names the conditions. A write that
    the interconnect answers with an error sets the write-buffer bit "write response block, write error" (`0x40` B / `0x80` A);
    a write that gets no answer within the CRB time-out sets "write response block, timeout error" (`0x10` B / `0x20` A);
    a failure to write the error record to memory sets "write or timeout error during spool" (`0x40000` B / `0x80000` A, fatal in
    the kernel). A failed uncached **load** sets "received uncorrectable error during an uncached load" (`0x100000` B /
    `0x200000` A). Which transaction raises which response (a partial store, a store to a protected region, a store to a
    non-existent node, a router drop) is **unknown**: the decode says what the bit is called, no held code causes one.
-2. **What is latched on a failed or timed-out write.** *Established.* The first error is held in status 0 and status 1 for the
+2. **What is latched on a failed or timed-out write.** *Software expectation.* The first error is held in status 0 and status 1 for the
    processor that issued it: valid (bit 63) and overrun (bit 62) flags, the target physical address (bits 61:25, shifted right by 3),
    the message command, supplemental and request number, the error type (write buffer: 0 write error, 1 uncached partial write
    error, 3 timeout), the CRB timeout counter, the write buffer number, the CRB status and the message source; the hardware also
@@ -478,13 +478,13 @@ Graded answers to the write-error questions, from the shipped kernel and PROM on
    same registers hold a read-buffer type (read access error, uncached partial read error, directory error, timeout error), and the
    CPU additionally takes a bus-error exception: `handle_uncac_buserr` first looks the faulting address up in the spool
    (`get_matching_spool_addr`), and only when none matches tests and clears the uncached-load pending bit.
-3. **Which interrupt vectors fire.** *Established for the processor side.* PI errors: the processor-level-6 error interrupt, gated by
+3. **Which interrupt vectors fire.** *Software expectation for the processor side.* PI errors: the processor-level-6 error interrupt, gated by
    `0x408` (CPU A) and `0x410` (CPU B); misc bits clear after service, fatal bits panic; the uncached-load bits are masked
    out, so a failed read arrives only as the bus error. NI errors: levels 126 (local) and 103 and 104 (per slice remote). II errors:
    a run-time level programmed into `0x400138`. *Inferred*: that a failed write to a **widget** raises the II error rather
    than the PI one (the "Hub nasid %d got a PIO Write error from widget %d" message is in the II path; the PI write-buffer bits are for
-   writes the PI itself sees fail). *Established for the dispatcher* (see "Interrupts to the processor"): cause level 6 is the Cause IP6 bit; the II error level is 64 (inferred).
-4. **A refused write to a Hub register itself.** *Established for the reporting, unknown for the trigger.* `hub_ioerror_local`
+   writes the PI itself sees fail). *Software expectation for the dispatcher* (see "Interrupts to the processor"): cause level 6 is the Cause IP6 bit; the II error level is 64 (inferred).
+4. **A refused write to a Hub register itself.** *Software expectation for the reporting, unknown for the trigger.* `hub_ioerror_local`
    (read in full) tests one bit of PI register `0` of the target node, selected by the accessor's node number, through the node
    alias and, whichever way that goes, calls `kl_panic` with "Hub Register Access Permission error" or "Hub Register Access
    error", naming the register address, node and processor. Which register writes are refused (PI/MD/II protection registers) is not read.
@@ -503,11 +503,11 @@ header names used in the tables above.
   runs on. It reads the halfword at absolute address `0xffffffffffffc420` (the processor number), indexes a table of
   16-byte entries with it, follows the pointer at entry +8 and tests the byte at +1312 of that record. A zero byte
   makes it store a zero doubleword to address 0x9200000001000130 (`PI_PROF_PEND_A`, local alias); any other value
-  makes it store the zero to address 0x9200000001000138 (`PI_PROF_PEND_B`). Established for the stores; inferred that
+  makes it store the zero to address 0x9200000001000138 (`PI_PROF_PEND_B`). Software expectation for the stores; inferred that
   the byte is the processor's slice number.
 - `acktmoclock` (`IP27/unix` `0xc000000000048550`, 56 bytes) is the same code path for the real-time (timeout)
   interrupt: the byte at +1312 of the processor record chooses between storing zero to address 0x9200000001000120
-  (`PI_RT_PEND_A`, byte zero) and address 0x9200000001000128 (`PI_RT_PEND_B`). Established for the stores; inferred
+  (`PI_RT_PEND_A`, byte zero) and address 0x9200000001000128 (`PI_RT_PEND_B`). Software expectation for the stores; inferred
   that the byte is the slice number.
 - `startkgclock` (`IP27/unix` `0xc0000000000485c0`, 280 bytes, 32-byte frame) turns on the profiling clock for the
   calling processor under the lock at gp+2608. It takes that lock with `mutex_spinlock_spl` (second argument
@@ -518,7 +518,7 @@ header names used in the tables above.
   the processor record is zero or to address 0x9200000001000158 (`PI_PROF_EN_B`) otherwise. When the word at +18736
   became 1, or when `cnodetocpu` of the halfword at address 0xffffffffffffc422 equals the processor number, it stores
   `PI_RT_COUNT + 1250` at +18728 of that record and again to address 0x9200000001000118 (`PI_PROFILE_COMPARE`). It
-  ends by incrementing the word at gp-32356 and unlocking. Established.
+  ends by incrementing the word at gp-32356 and unlocking. Software expectation.
 - `slowkgclock` (`IP27/unix` `0xc0000000000486d8`, 216 bytes, 16-byte frame) is the opposite of
   `startkgclock`. The first call runs `spinlock_init` on the lock at gp+2608 with the name string "kgclock" and sets
   the word at gp-32352. It then takes the lock with `mutex_spinlock_spl`; when the halfword at gp-26608 equals the
@@ -526,7 +526,7 @@ header names used in the tables above.
   it stores zero to `PI_PROF_EN_A` (address 0x9200000001000150, slice byte zero) or `PI_PROF_EN_B` (address
   0x9200000001000158), decrements the counters at gp-32356 and at +18736 of the current record when the word at
   gp-32360 is set, clears the word at address 0xffffffffffffc534, unlocks with `mutex_spinunlock` and calls
-  `ackkgclock`. Established.
+  `ackkgclock`. Software expectation.
 - `set_timer_intr` (`IP27/unix` `0xc000000000046648`, 248 bytes) arms the real-time compare of the processor numbered
   in its first argument for the absolute counter value in its second. When that value is zero or not later than
   `PI_RT_COUNT` (address 0x9200000001030100) it stores nothing, calls `timepoke` directly if the target is the calling
@@ -534,127 +534,127 @@ header names used in the tables above.
   (the halfword at +1060 of its processor record) shifted left 32 to address 0x9200000001800000 and stores the value
   at +264 (`PI_RT_COMPARE_A`, slice byte zero) or +272 (`PI_RT_COMPARE_B`), runs `sync`, and reads the counter again.
   Calling itself, it runs `timepoke` and returns 0 when the counter has reached the value; for another processor it
-  does so when the value is within 2 ticks of the counter. In every other case it returns 1. Established.
+  does so when the value is within 2 ticks of the counter. In every other case it returns 1. Software expectation.
 - `hub_rtc_init` (`IP27/unix` `0xc0000000000484f8`, 88 bytes) initialises the real-time and profile interrupt enables
   of one node, and only when its argument equals the result of `get_compact_nodeid`. It looks the node number up in
   the halfword table at `0xc0000000014d4e80`, adds it shifted left 32 to address 0x9200000001800000 and stores 1 at
   +320 (`PI_RT_EN_A`) and +328 (`PI_RT_EN_B`) and 0 at +336 (`PI_PROF_EN_A`) and +344
-  (`PI_PROF_EN_B`). Established.
+  (`PI_PROF_EN_B`). Software expectation.
 - `us_delay` (`IP27/unix` `0xc000000000047c0c`, 164 bytes) busy-waits for the number of microseconds in its first
   argument (taken as an unsigned 32-bit value). It multiplies by 1,250,000 (`0x1312d0`), divides by
   1,000,000 (`0xf4240`) and spins reading
   `PI_RT_COUNT` (address 0x9200000001030100) until the count is no longer below the start value plus that quotient.
   The constants give 1.25 counter ticks per microsecond, which matches the 1250-tick profile period of `startkgclock`
-  being one millisecond (inferred). Established for the loop, which reads the counter five times per pass of its
+  being one millisecond (inferred). Software expectation for the loop, which reads the counter five times per pass of its
   unrolled body.
 - `get_realtime_ticks` (`IP27/unix` `0xc0000000000479a8`, 40 bytes) returns the signed quotient of
   `PI_RT_COUNT` minus the doubleword at address 0xc0000000014d2b40 (gp+2512) divided by the doubleword at address
-  0xc0000000014d2b90 (gp+2592), truncated to its low 32 bits. The divisor is checked with a trap on zero. Established;
+  0xc0000000014d2b90 (gp+2592), truncated to its low 32 bits. The divisor is checked with a trap on zero. Software expectation;
   inferred that gp+2512 is the count at boot and gp+2592 the ticks per output unit, because `init_timebase` writes the
   neighbouring words.
 - `rtc_read` (`IP27/unix` `0xc0000000000465dc`, 12 bytes) returns the doubleword at address 0x9200000001030100
-  (`PI_RT_COUNT`, local alias) and nothing else. Established.
+  (`PI_RT_COUNT`, local alias) and nothing else. Software expectation.
 - `init_timebase` (`IP27/unix` `0xc000000000045c68`, 216 bytes) starts the kernel's time base. It calls `rtodc` to
   read the time-of-day chip and stores the value at gp+6264 and through the pointer at gp-19488, stores `PI_RT_COUNT`
   at gp+2528, clears the words at gp+2524 and gp+2520 and the doublewords at gp+2552, gp+2544 and +8 of that pointer,
   then spins until the counter has advanced by 2,500,000 (`0x2625a0`, two seconds at the tick rate derived under
   `us_delay`). It calls `rtodc` again and, if the value is unchanged, calls `cmn_err` with level 4 and the message
-  "System time-of-day chip is not advancing." followed by "CHECK AND RESET THE DATE!". Established; the two-second
+  "System time-of-day chip is not advancing." followed by "CHECK AND RESET THE DATE!". Software expectation; the two-second
   figure follows from the inferred tick rate.
 - `get_nasid` (`IP27/unix` `0xc00000000001d664`, 28 bytes) returns bits 16:8 of the doubleword at address
   0x9200000001600000 (`NI_STATUS_REV_ID`, local alias): shift right 8, mask `0x1ff`, then sign-extend the low
-  halfword. Established; the field is the node number because `getcpuid` and `get_hub_chiprev`'s callers use it as
+  halfword. Software expectation; the field is the node number because `getcpuid` and `get_hub_chiprev`'s callers use it as
   one.
 - `get_slice` (`IP27/unix` `0xc00000000001d680`, 16 bytes) returns the low 32 bits of the doubleword at address
-  0x9200000001000020 (`PI_CPU_NUM`, local alias). Established.
+  0x9200000001000020 (`PI_CPU_NUM`, local alias). Software expectation.
 - `getcpuid` (`IP27/unix` `0xc000000000027178`, 116 bytes, 32-byte frame) raises the interrupt level with the routine
   at `0xc00000000003b30c` (the entry shared by `splhi` and the other `spl` names), calls `get_nasid`, reads
   `PI_CPU_NUM`, passes both to `nasid_slice_to_cpuinfo`, restores the level with `splx` and returns the halfword at
   +30 of the record found. When no record is found it calls `assfail` with the text "klcpu" and line number 1333.
-  Established.
+  Software expectation.
 - `get_hub_chiprev` (`IP27/unix` `0xc00000000001d6a4`, 28 bytes) returns bits 7:4 of
   `NI_STATUS_REV_ID` read through the node alias: it adds its first argument (a node number) shifted left 32 to
-  address 0x9200000001e00000, loads the doubleword there, shifts right 4 and masks 15. Established.
+  address 0x9200000001e00000, loads the doubleword there, shifts right 4 and masks 15. Software expectation.
 ### Widget, slot and device lookups
 
 - `hub_widget_id` (`IP27/unix` `0xc00000000001d64c`, 24 bytes) returns the low four bits of the doubleword at offset
   32 from address 0x9200000001c00000 plus its first argument (a node number) shifted left 32, which is `IIO_WCR`
-  (`0x400020`) through the node alias. Established.
+  (`0x400020`) through the node alias. Software expectation.
 - `hub_check_is_widget0` (`IP27/unix` `0xc00000000003c1cc`, 124 bytes) tells whether an uncached address belongs to
   the node controller's own widget. It takes bits 39:32 of its first argument as the node number, forms
   `N = node << 32`, and returns 1 when the address lies in `[N + 0x9200000000000000, N + 0x9200000001000000)` or in
-  `[N + 0x92000000e0000000, N + 0x9200000100000000)` and 0 otherwise. Established for the two ranges; inferred that
+  `[N + 0x92000000e0000000, N + 0x9200000100000000)` and 0 otherwise. Software expectation for the two ranges; inferred that
   they are widget 0's I/O windows, because the first ends where the register file at address 0x9200000001000000
   begins.
 - `is_widget_pio_enabled` (`IP27/unix` `0xc000000000027be8`, 104 bytes) tells whether programmed I/O to a widget is
   allowed. Its argument is a device record: the halfword at +12 is a compact node number (-1 returns 0), looked up in
   the halfword table at `0xc0000000014d4e80` (-1 returns 0); the byte at +7 is the widget number. It reads the
   doubleword at offset 272 from address 0x9200000001c00000 plus the node number shifted left 32 (`IIO_IOWA`,
-  `0x400110`, node alias) and returns 1 when the bit with the widget's number is set. Established.
+  `0x400110`, node alias) and returns 1 when the bit with the widget's number is set. Software expectation.
 - `hubdev_cnodeid_get` (`IP27/unix` `0xc00000000004c20c`, 48 bytes) calls `hwgraph_info_get_LBL` with its argument and
   the label string at `0xc00000000140fa18`, then returns the halfword at +8 of the record the call stored.
-  Established.
+  Software expectation.
 - `hubdev_prombase_get` (`IP27/unix` `0xc00000000004c1d0`, 60 bytes) makes the same
   `hwgraph_info_get_LBL` call as `hubdev_cnodeid_get` and returns the halfword at +10 of the record shifted left 32
-  and added to address 0x9000000030000000. Established; inferred that the halfword is the node number and the sum the
+  and added to address 0x9000000030000000. Software expectation; inferred that the halfword is the node number and the sum the
   node's PROM window.
 - `hub_slot_to_crossbow` (`IP27/unix` `0xc00000000003cbc0`, 36 bytes) maps a slot byte to a crossbow number: the
   branch at address 0xc00000000003cbd0 returns 0 when the high nibble (mask `0xf0`) equals 80 (`0x50`), otherwise it
-  returns `(slot - 1) & 1`. Established.
+  returns `(slot - 1) & 1`. Software expectation.
 - `hub_slot_get` (`IP27/unix` `0xc00000000003cee0`, 36 bytes) calls `get_my_slotid` and returns the low four bits of
-  the result. Established.
+  the result. Software expectation.
 - `hub_xtalk_link_up` (`IP27/unix` `0xc000000000042fa0`, 40 bytes) returns 1 when bit 13 (`0x2000`) of the doubleword
   at offset 296 from address 0x9200000001c00000 plus its first argument (a node number) shifted left 32 is set, which
-  is `IIO_ILCSR` (`0x400128`) through the node alias, and 0 otherwise. Established.
+  is `IIO_ILCSR` (`0x400128`) through the node alias, and 0 otherwise. Software expectation.
 ### Small wrappers and one-register routines
 
 - `ni_reset_port` (`IP27/unix` `0xc00000000001d760`, 16 bytes) stores 129 (`0x81`) as a doubleword to address
-  0x9200000001600008 (`NI_PORT_RESET`, local alias). Established.
+  0x9200000001600008 (`NI_PORT_RESET`, local alias). Software expectation.
 - `md_perf_stop_count` (`IP27/unix` `0xc00000000005b9d8`, 24 bytes) stores a zero doubleword to address
   0x9200000001a10000 plus the node number shifted left 32, which is `MD_PERF_SEL` (`0x210000`) through the node alias;
-  the node number is the halfword at +26 of its argument. Established.
+  the node number is the halfword at +26 of its argument. Software expectation.
 - `sn0_skip_dump` (`IP27/unix` `0xc00000000003590c`, 24 bytes) calls `dumptlb` with the processor number from address
-  0xffffffffffffc420 and then branches to itself, so it never returns. Established.
+  0xffffffffffffc420 and then branches to itself, so it never returns. Software expectation.
 - `intr_block_bit` (`IP27/unix` `0xc0000000000389a0`, 28 bytes) calls `do_intr_block_bit` with its two arguments and a
-  third argument of 1, which selects blocking, and returns. Established; inferred that 1 means block, from the partner
+  third argument of 1, which selects blocking, and returns. Software expectation; inferred that 1 means block, from the partner
   routine passing 0.
 - `intr_unblock_bit` (`IP27/unix` `0xc0000000000389bc`, 28 bytes) calls `do_intr_block_bit` with its two arguments and
-  a third argument of 0 and returns, the unblocking counterpart of `intr_block_bit`. Established.
+  a third argument of 0 and returns, the unblocking counterpart of `intr_block_bit`. Software expectation.
 - `hub_intr_alloc` (`IP27/unix` `0xc00000000003bfbc`, 28 bytes) calls the symbol-less routine at `0xc00000000003bd0c`
   with a fourth argument of 0 and returns its result. The listing labels that address `hub_dmalist_drain`+0x64, which
-  is a neighbouring symbol with no claim to it. Established.
+  is a neighbouring symbol with no claim to it. Software expectation.
 - `hub_intr_alloc_nothd` (`IP27/unix` `0xc00000000003bfd8`, 28 bytes) calls the symbol-less routine at address
   0xc00000000003bd0c, as `hub_intr_alloc` does, with the fourth argument 1 instead of 0, and returns its result.
-  Established.
+  Software expectation.
 - `hub_intr_cpu_get` (`IP27/unix` `0xc00000000003c158`, 28 bytes) takes the halfword at +36 of its argument as a
   processor number, finds that processor's record through the 16-byte table at `0xc0000000014d5020` (pointer at entry
-  +8) and returns the word at +0x734 (1844) of it. Established.
+  +8) and returns the word at +0x734 (1844) of it. Software expectation.
 - `hub_provider_shutdown` (`IP27/unix` `0xc00000000003c1b0`, 28 bytes) calls `xtalk_provider_unregister` and returns
-  its result. Established.
+  its result. Software expectation.
 - `early_counter_intr` (`IP27/unix` `0xc000000000047bb4`, 28 bytes) calls `resetcounter` with the argument formed by
-  `lui 0xf000` and returns its result. Established.
+  `lui 0xf000` and returns its result. Software expectation.
 - `router_reg_read` (`IP27/unix` `0xc00000000001b344`, 48 bytes) calls `hub_vector_read` with the halfword at +2, the
   doubleword at +24 and the word at +32 of its first argument (a router record) followed by its own second and third
-  arguments. Established.
+  arguments. Software expectation.
 - `router_reg_write` (`IP27/unix` `0xc00000000001b374`, 48 bytes) makes the same call as `router_reg_read` but to
   `hub_vector_write`, with the halfword at +2, the doubleword at +24 and the word at +32 of the router record and its
-  own second and third arguments. Established.
+  own second and third arguments. Software expectation.
 - `hubni_eint_handler` (`IP27/unix` `0xc000000000033324`, 36 bytes) calls `hubni_error_handler` with the string "NI
-  interrupt" and 1. Established.
+  interrupt" and 1. Software expectation.
 - `hubni_rmteint_handler` (`IP27/unix` `0xc000000000033348`, 36 bytes) calls `hubni_error_handler` with the string
-  "Remote NI interrupt" and 0 where `hubni_eint_handler` passes 1. Established.
+  "Remote NI interrupt" and 0 where `hubni_eint_handler` passes 1. Software expectation.
 - `bte_avail` (`IP27/unix` `0xc00000000002c11c`, 12 bytes) returns 1 when the word at address 0xc0000000014cae78
-  (gp-29432) is zero and 0 otherwise. Established; inferred that the word is a software flag, since no register is
+  (gp-29432) is zero and 0 otherwise. Software expectation; inferred that the word is a software flag, since no register is
   touched.
 - `bte_disable` (`IP27/unix` `0xc00000000002d9d8`, 12 bytes) stores 1 to the word at address 0xc0000000014cae78
-  (gp-29432) that `bte_avail` tests, which makes `bte_avail` return 0 from then on. Established.
+  (gp-29432) that `bte_avail` tests, which makes `bte_avail` return 0 from then on. Software expectation.
 - `callout_time_to_hz` (`IP27/unix` `0xc000000000046bf0`, 48 bytes) converts an absolute counter value to a tick
   count: the unsigned quotient of (argument minus `PI_RT_COUNT`) and the doubleword at address 0xc0000000014d2b90
-  (gp+2592), truncated to 32 bits and raised to 1 when it is below 1. Established.
+  (gp+2592), truncated to 32 bits and raised to 1 when it is below 1. Software expectation.
 - `clear_hub_pi_error` (`IP27/unix` `0xc00000000002f634`, 88 bytes) walks two 8-byte slots of the error record in its
   argument. For each slot whose doubleword at +0x28 is nonzero it subtracts the doubleword at +0x18 from
   `PI_RT_COUNT`; when the difference exceeds
-  90,000,000 (`0x55d4a80`) it stores zero doublewords at +0x38 and +0x28. Established; inferred that +0x18 holds the
+  90,000,000 (`0x55d4a80`) it stores zero doublewords at +0x38 and +0x28. Software expectation; inferred that +0x18 holds the
   time of the last error and the threshold is 72 seconds at the tick rate under `us_delay`.
 
 ## Against the public headers (reported after the reading above)
@@ -1944,7 +1944,7 @@ treats 0 as the other driver (`mem_refcnt_*`, from another object) and anything 
 ## Reading the node's one-wire identity
 
 Also called: NIC, number in a can, Hub NIC, Microlan, one-wire, DS2505, DS1982, `hub_nic_get`, `MD_MLAN_CTL`, `ADVERT_HUB_NIC`.
-Ratings: **established** from the IRIX 6.5.7 PROM and kernel source (written in our own words); not re-read in the 6.156 binary.
+Ratings: **software expectation** from the IRIX 6.5.7 PROM and kernel source (written in our own words); not re-read in the 6.156 binary.
 
 - **Register `MD_MLAN_CTL` (`0x2000a8`).** Bit 0 `MLAN_RD_DATA`: the data bit sampled from the wire. Bit 1 `MLAN_DONE`: the pulse has
   finished. Bits 9:2: the sample point and bits 19:10 the pulse length (microsecond counts). Two 7-bit phase fields sit at shifts 20
@@ -1989,7 +1989,7 @@ stores. See [config-write-timing.md](config-write-timing.md) and
 
 - Incoming widget DMA is one fixed identity transform in the Hub (the node number rides in the address as a processor would
   form it); any mapping or byte swap is the widget's (the Bridge's), see
-  [Incoming DMA](io-interface.md#incoming-dma-how-a-widgets-memory-address-reaches-node-memory). Established from the IRIX
+  [Incoming DMA](io-interface.md#incoming-dma-how-a-widgets-memory-address-reaches-node-memory). Software expectation from the IRIX
   6.5.7 Crosstalk address header as a software expectation.
 - The block transfer engines are the Hub's own DMA engines: [bte.md](bte.md#dma-interrupts-and-byte-order).
 - Byte order: registers are 64 bits wide and accessed whole by every consumer read; no Hub byte-swap mode is known

@@ -107,7 +107,7 @@ Ratings: software expectations from the public IRIX, Linux and OpenBSD sources a
   real-time comparator, line 3 (bit 13) the profiling comparator, line 4 (bit 14) the Hub error-pending register gated by
   the processor's error mask. Line 5 is the processor's own count and compare. All five are level-triggered: they follow
   pending and mask state and drop when software clears the last visible pending bit. Stated identically by the IRIX header
-  and by Linux's and OpenBSD's setup code (established as a software expectation).
+  and by Linux's and OpenBSD's setup code (software expectation as a software expectation).
 - **Device to Hub path.** A device raises a level at a Bridge; the Bridge writes the crosstalk view of the interrupt-modify
   register (bit 47 set, destination node at bit 38, offset `0x0180_0090`); the write sets pending bit `n` when it carries
   bit 8 and clears it without. Linux and OpenBSD compute the same constant independently. That a write to the register does
