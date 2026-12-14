@@ -52,6 +52,17 @@ values above show what the part reports by default, which is consistent with
 model 2, revision 3, but do not show what an Octane board's part does. Transfer of
 any such address to the Octane2 is likewise unknown.
 
+Three public linux-mips posts are reported to print this identity at MII address 1 (link up at 100 Mb/s on each):
+`20050709093403.GB1586@hattusa.textio` (2005-07-09, dual 195 MHz R10000 Octane, frontplane `030-0891-003`, HEART E, Bridge C, Linux
+2.6.12-ip30, half duplex), `42FB71D4.9040408@gentoo.org` (2005-08-11, an IP30 with no board revision given, full duplex) and
+`060345a6-bef2-ec17-e264-eccda29f5c8b@gentoo.org` (2019-06-26, dual R14000 Octane, HEART F, Bridge D, in a base64 text attachment). The
+Linux ioc3-eth driver prints the vendor field as `(id1 << 12) | (id2 >> 4)`, which includes the model bits and is not an OUI, and its
+`meth.h` names `0x0015f42` as ICS1890, so the printed `0x15f42` decodes to words `0x0015` and `0xf423` (model 2, revision 3). Rating:
+observed for those three machines, as read by the project that supplied the datasheet; the posts could not be re-read when this page was updated,
+so the paragraph above stays until they are. Transfer to an Octane2 is inferred from the later HEART F capture and is unmeasured for its PHY package and straps.
+Of the public OpenBSD captures, the one at miod.online.fr (OpenBSD 4.3-beta, SGI story part 4) has no Ethernet attachment line and
+establishes neither the address nor the identity.
+
 The Origin 200 and Origin 300 use other PHYs, the DP83840A and DP83843, which
 [devices/dp83843/README.md](../dp83843/README.md) covers. Their identities differ from this part's.
 
@@ -62,6 +73,11 @@ datasheet says it may be zero or one. Writes must use zero, and a write of one m
 stop the part from operating correctly (datasheet p. 29). The defs unit records
 this as established and leaves the read value unknown. A driver or a model should
 not expect either value on read.
+
+Software expectation: the stock IP30 IDE `enet` register test compares register 16 against a value with bit 4 set (it expects `0x0058`;
+an emulator that returned `0x0048` failed it, mask `0xffff`), so the shipped diagnostic reads the reserved bit as one on the part it
+was written for. That is a firmware expectation seen on an emulator run, not a measured PHY value, and the datasheet's "zero or one"
+still stands for the part. The same test also exercises IOC3 and PHY internal loopback at 10 and 100 Mb/s and waits for the PHY's reset to clear.
 
 ## Register map
 
