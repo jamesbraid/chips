@@ -254,6 +254,68 @@ Established (`mvpreg_trace_fields`, N32 `usr/lib32/dmedia/video/mvp.so`, functio
 Established agreement with the specification entries above and with the driver: `vhw_cfg` has the chip revision at bits 35:32 (as `mvpprobe` reads it) and the general-purpose output at bit 18; `field_size` has the line count at bits 21:12 and the width in the low 12 bits; `oconfig` has the genlock source at bits 7:6 and the reset-release bit at bit 5 (as `mvpreg_setpassthru` writes them); and `mvpreg_initmace`'s output default words `0x980e35` and `0x980a35` give the odd count 3 at bits 13:10 and the even count 2 at bits 25:22, as the table lays them out.
 Inferred: the table gives the output `mem_mode` two bits (22:21), which overlap bit 22 of `genlock_sof_count_even`; the output channel has only linear and tiled memory modes, so the library probably reuses the two-bit input field, and the overlap is a quirk of the library's table, not a second register field. Unknown: no code read here tests that bit.
 
+## Reset values
+
+- Established ([mace] section 2.3.5.1 and 2.3.5.2): the control and status registers of every channel reset to all bits zero, so no interrupt is enabled and no cause is latched after a chip reset. Bit 0 of status (DMA active) and bit 10 of the input status (sync present) are live state and read the current condition, not a latched value.
+- Established ([mace] PDF 37-40): the processing-enable bit of each configuration register (input bit 0, output bit 0) is a reset line, and the channel powers up in reset with it clear; it must stay clear while the other configuration bits change. The genlock enable (output bit 5) and the input D1 enable (bit 1) are the same kind of reset line.
+- Inferred ([mace] PDF 33, 54): the chip revision code in `VHW_CFG` bits 35:32 is a status field (the register summary lists only bits 18:0 as the writable width); the other defined bits are writable. The shipped driver's initialiser writes the defaults it needs rather than relying on any reset value (see [Defaults written by `mvpreg_initmace`](#defaults-written-by-mvpreg_initmace)).
+- Unknown: the reset value of every other register (next-descriptor, offsets, line width, clip and pad registers, alpha, generation delay, `VHW_CFG` writable bits, the descriptor words). The specification gives none, and no shipped code reads one before writing it. Would be settled by a read of an unwritten register on a physical O2 before the driver's first write, which needs the owner's approval; no shipped software depends on it. A model that zero-fills them is making a policy choice, not reproducing a measurement.
+- Inferred ([mace] PDF 54; hinv captures): bits 35:32 read 1 on every fitted board, since all 252 hinv captures that print the video line carry major version 1. See [Revision differences](#revision-differences-and-the-hinv-video-version).
+
+## Bring-up sequence
+
+- Software expectation (`mvpprobe`, `mvpreg_init` and `mvpreg_initmace`, [Defaults written by `mvpreg_initmace`](#defaults-written-by-mvpreg_initmace)): the probe reads the revision code from `VHW_CFG`; the initialiser then loads the clip, pad, line-width, alpha, offset and configuration defaults for input 1, input 2, the output channel and the GBE capture block in that order, and ends by setting pass-through, which releases the port reset bits of `VHW_CFG`. A timing change repeats the register writes but leaves the configuration register alone.
+- Established ([mace] PDF 40-44): to produce any output, including free-running output, the output configuration must have processing enable and the genlock enable both set. To capture, the input configuration enable and D1 enable are set after the source and format are programmed. Both are held in reset while geometry changes.
+- Established ([mace] PDF 34-35, 44): a field is started by writing the next-descriptor register with its valid bit set while control bit 0 (DMA enable) is set; the hardware clears the valid bit when it has copied the descriptor address.
+- Unknown: whether the silicon accepts a configuration write while DMA is enabled. The driver never does it during a stream. Would be settled by the specification's later revision or a physical read-back test.
+
+## Interrupts and status
+
+- Established ([mace] PDF 34-37): each channel has its own interrupt output, with control enables and status causes in the same bit positions. The eight causes are start of field (bit 1), DMA complete (2), lost sync or lost genlock (3), field buffer overflow (4), line overflow (5), field overflow (6), FIFO overflow or underflow (7) and CRIME memory error (8); input also has the general-purpose input (9) and live sync present (10). Output has no bits 5, 6 or 9. Start of field occurs for an active video signal even when no pixel DMA runs.
+- Established ([mace] PDF 36-37): a status read returns the causes pending at that moment and clears exactly those, so a cause that arrives after the read survives. A write has no effect. Bit 0 and the input sync-present bit are live and are not cleared.
+- Established ([spec] PDF 107-108): the three channel outputs reach CRIME interrupt inputs 0, 1 and 2 through the MACE-routed inputs (see [Windows and interrupts](#windows-and-interrupts)); no unrelated MACE peripheral status register acknowledges them.
+- Inferred ([mace] PDF 35): a cause latches whether or not its enable is set, and the channel output is asserted while an enabled cause is pending; changing an enable does not discard a pending cause. The text gives the status-read clear rule but no explicit statement about masking.
+- Unknown: whether the general-purpose input cause re-asserts at once after a status read while the pin is still active, since the source specifies an active level and a read-to-clear. Would be settled by a physical read with the pin held, or the specification's later revision.
+
+## DMA and descriptor formats
+
+- Established ([mace] PDF 44, 56): the next-descriptor register holds a 64-byte-aligned address (bits 31:6) of a descriptor block, a valid bit that the hardware clears after copying, and for input a two-bit field choice (next field, next odd, next even); for output bit 0 chooses odd or even. An invalid next descriptor skips the next field; it neither completes nor reports an error.
+- Established ([mace] PDF 28, 56): a descriptor block holds 32 sixteen-bit entries, each the upper 16 bits (31:16) of the physical address of a 64 KB page; four entries are packed most-significant first into each of eight doubleword words at `+0x80` to `+0xb8`. Pages of 4 KB are not supported.
+- Established ([mace] PDF 28-30, 44-45): the field offset gives the first byte within the first page, 8-byte aligned for linear and 512-byte aligned for tiled buffers; linear lines follow one another across the pages in order, and a line that crosses a page boundary continues on the next. In interleaved mode the line width is added after each stored or fetched line to leave the other field's line. Tiles are 512 bytes wide and 64 KB in total.
+- Inferred ([mace] PDF 56 and the byte-width reading): the video DMA reads and writes through the chip's own memory interface into CRIME-decoded RAM, not through PCI byte-swapped space.
+- Unknown: ordinary tiled row traversal, partial-tile behaviour, and what a zero entry means in a tiled field. The detailed descriptor text says a zero tiled entry means that tile size is not wanted, while the general error text calls a zero entry an overflow, and the tile drawing's "sixteen-bit" caption disagrees with its 128-pixel subdivision. Would be settled by a later revision of the specification or a capture into a tiled buffer on a physical O2.
+
+## Byte order
+
+- Established ([mace] PDF 27, 32, 37, 40): the registers take naturally aligned 64-bit accesses in the big-endian CPU view, and the pixel data in memory is big-endian only. Ten-bit components are left-aligned in 16 bits. Undefined register bits read as zero.
+- Unknown: what a narrow, unaligned or undefined-slot access does on the silicon. The specification says 64-bit accesses and gives no error response. Would be settled by a physical test; the shipped driver only uses doubleword accesses.
+
+## Error behaviour
+
+- Established ([mace] PDF 35): an input FIFO overflow or an output FIFO underflow stops that channel's memory transfer and raises cause 7; no further transfer happens for that field. A zero linear descriptor entry ends the field, raises the field overflow cause and resets the FIFO. A CRIME memory-transfer error raises cause 8.
+- Established ([mace] PDF 35): completed transfers stay completed. Input completion means the last bytes have reached memory; output completion means the last byte left the FIFO.
+- Unknown: the recovery sequence after either error, the FIFO depth, memory-latency tolerance and what part of a burst is committed on a memory error. The specification publishes none. Would be settled by a later specification revision or a physical overflow test. The driver's own recovery is to clear control bit 0, reprogram and enable again (software expectation, `mvptransfer_cleardma` and `mvptransfer_fix_output`).
+
+## Timing and ordering
+
+- Established ([mace] PDF 34, 44-45, 59): next-descriptor, field offset and line width or field size are double-buffered: a new value takes effect at the next field, when the hardware copies it. Field size is the one the revision history calls out (item 46).
+- Established ([mace] PDF 56): the media counters count at the end of a field while a real video signal is active; with no signal they do not advance. They are written by software and read as one 64-bit value ([Timer block](#timer-block)). Bit 0 of the counter is 0 for odd and 1 for even; bits 31:1 count fields. The time stamp is a snapshot of the MACE uptime counter at start of field, whose tick is 960 ns ([mace] PDF 148).
+- Established ([mace] PDF 34-37): completion causes are raised after the data they describe is in memory (input) or out of the FIFO (output), so a handler that reads the status then reads the buffer sees the complete field.
+- Unknown: the exact cut-over race between a software write of the next descriptor and the hardware's end-of-field load, and how the frame count advances on a repeated or unexpected field ID. The specification gives a prefetch-in-vertical-blank description without one ordered state machine. Would be settled by a physical test of a late descriptor write.
+
+## Revision differences and the hinv video version
+
+- Established ([mace] PDF 54): the chip revision code is `VHW_CFG` bits 35:32. This page and the MACE register inventory describe chip revision 2.0.
+- Software expectation (IRIX 6.5.30 video driver and `hinv`): the driver reads that nibble at probe and keeps it as the low nibble of the version it registers, with its own constant in the next nibble; `hinv` prints `Video: MVP unit 0 version M.N` from them. Established for what the captures show (published `hinv` records from real machines): 1.4 in 183 records, 1.2 in 62 and 1.3 in 7, so M is 1 in all 252.
+- Inferred: the revision nibble reads 1 on every fitted board. N varies with the driver release (the shipped 6.5.30 driver's constant is 4), so it is a software constant, not a hardware revision; 1.2 and 1.3 are older drivers on the same chip. The numeric encoding of the nibble is not published, so 1 is an observed value, not a decoded revision name.
+- Unknown: what a pre-1.5 revision of the video block did differently, and whether any machine other than the fitted O2 shows another nibble. Would be settled by a hinv capture from a differing board.
+
+## External connections and signal polarity
+
+- Established ([mace] PDF 13-20, 53-55): the source and port routing, the two sync outputs to the audio codec and the framelock output to GBE are in [Ports and routing](#ports-and-routing). The general-purpose output pin is `VHW_CFG` bit 18 and the general-purpose input pin raises cause 9 while it is at logic 1.
+- Established ([mace] PDF 35): cause 9 is raised while the general-purpose input pin is at logic 1. The polarity of the camera button's own pin is not stated in the video chapter.
+- Unknown: the board net between the camera connector and the chip's general-purpose input (whether an inverter sits there, since the button polarity is not stated), the physical analog decoder chip fitted, and which I2C address selects it. Would be settled by the board schematic or a decoded photograph of the board, or by the analog A/V module notes. No shipped software depends on the polarity.
+
 ## Agreement and conflicts with what this repository already holds
 
 - Agreement: the window addresses and sizes in the inventory configuration match [mace] table 4 once the base is `0x1f000000` (above). The video interrupt inputs match [spec] table 5-5.
