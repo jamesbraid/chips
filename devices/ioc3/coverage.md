@@ -156,6 +156,6 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 |---|---|---|
 | Why the device swap bit is clear for the IOC3 window yet IRIX and Linux offsets mirror each other | the routine is identified (above); the PROM's control stores leave bits 23:22 clear (above), so the remaining path is the large-window state or fixed lane mirroring | read the device register bit 13 and the control register bits 23:22 on running IRIX and before it loads |
 | `0x8c` bit 29 and the exact meaning of bit 30 | silicon, or a published IOC3 data sheet | set bit 29 alone and observe the transfer |
-| Reset values | no routine reads one | read everything after a PCI reset |
+| Reset values | no routine reads one; an IRIX diagnostic's default table is the only declared source ([README](README.md#reset-expectations)) | read everything after a PCI reset |
 | Requester numbers 5 to 7 and 13 to 15 | silicon only | provoke each master's error and read config `0x40` |
 | Per-slot subdevice masks | settled: `0x91` is `Ibrick/xtalk/15/pci/4`, the rest in [boards.md](boards.md) | none |
