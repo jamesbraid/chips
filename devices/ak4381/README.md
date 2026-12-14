@@ -42,6 +42,8 @@ Established (datasheet pp. 9, 14 and 16): bring PDN low after power-up with MCLK
 
 Software expectation (IRIX 6.5.30 `mad_init_revolution`, values on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path), decoded here against the datasheet): register 0 `0x0c` (manual clock mode, 24-bit I2S, PW and RSTN clear), register 1 `0x03` (de-emphasis off, soft-mute on, normal speed), register 2 `0`, both attenuators `0xff`, then register 0 `0x0f` to release the part. Register 1 carries `0x0b` for 60 to 120 kHz and `0x13` above (double and quad speed, mute still set), and the driver clears SMUTE to unmute.
 
+Software expectation (public Linux `sound/pci/ice1712/revo.c` with `sound/i2c/other/ak4xxx-adda.c`, commit `db2ddb87143519e20a95aa36c60b36107b736a58`): the front DAC (chip address 1) is started with registers 0 to 4 = `0x0c`, `0x02`, `0x00`, `0x00`, `0x00`, then register 0 = `0x0f`. Against the IRIX sequence (`0x0c`, `0x03`, `0x00`, `0xff`, `0xff`, `0x0f`) register 1 differs in SMUTE (bit 0), which IRIX sets and Linux clears, and the attenuators (registers 3 and 4) are `0x00` (mute) in Linux and `0xff` (0 dB) in IRIX; Linux's mixer sets the attenuation later. Linux selects DFS (register 1 bits 4:3) 0 up to 48 kHz, 1 up to 96 kHz and 2 above, where IRIX switches at 60000 and 120000 Hz, the edges of the AKM ranges; the two agree at all 15 valid rates. The field meanings are established by the AK4381 datasheet (p. 9); that these are the DM8's chips is inferred.
+
 ## Interrupts
 
 Not applicable: the part has no interrupt output. Its only status outputs are the zero-detect pins DZFL and DZFR (datasheet pp. 2 and 13); how the DM8 connects them is unknown (see board wiring).
