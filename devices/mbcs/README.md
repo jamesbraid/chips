@@ -1,5 +1,7 @@
 # MBCS (RASC Core Services)
 
+Also known as / searched as: MBCS, MOATB Core Services, RASC Core Services, SGI FPGA Core Services, RASC FPGA registers, `mbcs.c`, `mbcs.h`, `mbcs.ko`, RC100 blade core services, CM_CONTROL, CM_STATUS.
+
 Mode: **no-spec**. **Not a chip**: MBCS is the register block of the "Core Services" part of an SGI RASC FPGA bitstream. It exists only
 when such a bitstream is loaded behind the TIO's FPGA port ([TIOCX](../tiocx/README.md)). SGI's Linux driver `drivers/char/mbcs.c` and its header
 `mbcs.h` (linux-5.3 pin 4d856f72c10e; copyright 2005) define it. For this generation that code is the vendor's software
@@ -50,6 +52,15 @@ The driver's register-write macro stores, then loads the same address into an un
 Driver quirks an emulator will meet: the host-to-RAM path clears the write-DMA completion flag instead of the read flag, so after the first read-DMA completion its wait returns at once (a driver bug, observable as a model that completes late);
 the probe ignores the result of the interrupt allocation; the user mapping is one page of the start region, so `status` and `control` are reachable from user space.
 
+## Resets, run control, clocks and completion ordering (published design guide)
+
+Source: SGI, *RASC Algorithm FPGA hardware design guide* in 007-4718-007 (RASC 2.20 release), printed pp. 22 to 26, 32, 42, 58 to 60 and 213. It describes the Core Services block as a bitstream design input, so it is the hardware-facing statement of the block's behaviour; it contains no register table (the register names occur only in prose and the sample test bench).
+
+- **Resets.** The primary reset is the `CM_RESET` signal on the SSP port; it is both a clock reset and the basis of a full-chip logic reset, which is also asserted when a clock manager loses lock. A synchronous `core_rst` derives from it and is used throughout Core Services; the guide says it is controlled by programmed I/O to the TIO (pp. 42 and 60). The algorithm block gets a separate reset from the algorithm controller: after a full-chip reset it stays asserted until software starts the algorithm the first time, and each later start (`alg_go` in `control`) holds it for four algorithm clock cycles before release (pp. 42 and 60).
+- **Run modes and clock.** Normal mode runs the algorithm to completion; debug mode runs it in steps of one or more cycles so the debug registers can be read between steps (p. 25). The algorithm clock is 50, 66, 100 or 200 MHz, gated, fixed when the bitstream is synthesised (p. 26).
+- **Completion ordering.** The interrupt generator sends the host an interrupt packet for DMA done and `alg_done` (p. 24). With streaming output an `alg_done` interrupt can arrive before all streamed data is in host memory unless the algorithm waits for the stream's flushed signal (p. 32); with SRAM buffering the data is in SRAM when `alg_done` is raised.
+- **Error record.** When a process access to SRAM hits a parity error the kernel driver logs `cm_status`, `cm_error_status`, `cm_error_detail` and `cm_error_detail1` and kills the process unless the caller asked to ignore parity (library manual page in the guide, Appendix A). The driver's interrupts are for DMA and algorithm completion only; AMO completion was future work in that revision (p. 213).
+
 ## Not known
 
 Reset values of every register; the access type of each bit (write-one-to-clear, self-clearing go bits); the meaning of the `cm_id` field of `control`, `max_trans`, `address_mode`, `credit_limit`, `force_gap_war`, `prescalar_byp`
@@ -86,3 +97,24 @@ Independent review on 2026-11-15 by a reviewer who did not write these pages. Sc
 **Cleared scope.** The register offsets, field ranges, constants, access sequences and driver quirks on this page and in `registers.toml` as graded software definitions, and the TIOCX and RASC packaging statements as corrected. Not cleared: the reading of the guide's chapters 5 to 9, any reset value or access type, and the packet format; findings 1 and 2 need a follow-up pass before the status bit names above 56 and `err_status` access are relied on.
 
 **Not checked.** The decompiler was not used and the module's full control flow was not read; the DMA-control layout and the interrupt-allocation arguments in the shipped module were not compared. The Linux history tree 2.4 root and the community kernel trees were not consulted. The loader FPGA and the download driver were not checked (unknown on the page).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) (27 registers) and [address layout](#address-layout-established-header-and-driver) |
+| reset values | Unknown: reset value of every register; the RASC design guide 007-4718-007 has no register table (searched 2026-12-13), so would be settled by a Core Services register reference (not held) or a read of an unwritten register on a RASC blade (needs the owner's approval); reset behaviour of the block as a whole is in [resets, run control and clocks](#resets-run-control-clocks-and-completion-ordering-published-design-guide) |
+| bring-up sequence | [How software drives it](#how-software-drives-it-established-driver) (attach sequence) and [identification](#identification-established-driver-inferred-the-link-to-rasc) |
+| interrupts | [Completion step of the driver sequence](#how-software-drives-it-established-driver) (three engines, one handler) and [interrupt generator](#resets-run-control-clocks-and-completion-ordering-published-design-guide) |
+| DMA and descriptor formats | [Host to local RAM and local RAM to host sequences](#how-software-drives-it-established-driver) and the [DMA control registers](registers.md#register-rd_dma_ctrl) |
+| byte order | Unknown: no statement of byte order for the registers or the DMA data in the driver, header or 007-4718-007 (text search for endian found none); would be settled by a bitstream test bench on hardware or the Core Services register reference (not held) |
+| error behaviour | [Error record and parity handling](#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [attach sequence error setup](#how-software-drives-it-established-driver); error detail fields are listed as unknown in [not known](#not-known) |
+| timing and ordering | [Completion ordering and clock](#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [the driver's write-then-read macro](#how-software-drives-it-established-driver); Altix-wide posting rules in [the SHub page](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [Identification](#identification-established-driver-inferred-the-link-to-rasc) (RASC 2.20 additions and the part numbers 0xfff0 and 0xf001) |
+| software expectations | [How software drives it](#how-software-drives-it-established-driver) including the driver quirks an emulator will meet |
+| pixel formats and arithmetic | Not applicable: Core Services moves 64-bit values and 128-byte lines and interprets no pixel data; the algorithm block is bitstream-defined |
+| algorithms | Not applicable: Core Services has no hash, filter or checksum function; the algorithm block that runs is the user's bitstream, not part of this device |
+| errata and driver workarounds | [Driver quirks an emulator will meet](#how-software-drives-it-established-driver) (wrong completion flag cleared, ignored interrupt allocation result) |
+| board wiring | [RASC packaging](../../platforms/sn2/rasc.md#packaging-established-guide) and [TIOCX port](../tiocx/README.md#what-the-driver-establishes) |
+
+Checklist: complete
