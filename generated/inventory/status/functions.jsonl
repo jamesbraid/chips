@@ -2668,6 +2668,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":7312,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":7359,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":7365,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":7366,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":7419,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":7421,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":7427,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
@@ -6697,6 +6698,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":24493,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":24543,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":24549,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":24550,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":24591,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":24599,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":24605,"section":"Behaviour summary","state":"To do"}
@@ -9905,6 +9907,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":38753,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":38823,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":38829,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":38830,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":38883,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":38885,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":38890,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
@@ -13163,6 +13166,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":54707,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":54757,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":54763,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":54764,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":54805,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":54813,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":54819,"section":"Behaviour summary","state":"To do"}
@@ -16765,6 +16769,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":71281,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":71326,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":71332,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":71333,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":71365,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":71373,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":71379,"section":"Behaviour summary","state":"To do"}
@@ -20469,6 +20474,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":89284,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":89334,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":89340,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":89341,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":89382,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":89390,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":89396,"section":"Behaviour summary","state":"To do"}
@@ -21787,8 +21793,10 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106477,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":106496,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106533,"section":"What a standalone program sees after the fallback","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":106535,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":106546,"section":"Addresses other code depends on (established)","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":106547,"section":"Entry and the handoff block (established)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#which-processors-reach-the-loop","grade":"named-only","row":106549,"section":"Which processors reach the loop","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":106556,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":106557,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":106558,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -21949,6 +21957,7 @@
 {"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":107260,"section":"The flash open and the LBI byte registers","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":107265,"section":"Addresses other code depends on (established)","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":107266,"section":"Entry and the handoff block (established)","state":"To do"}
+{"doc":"platforms/ip35/partitioning.md#which-processors-reach-the-loop","grade":"named-only","row":107268,"section":"Which processors reach the loop","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":107274,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107278,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107280,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
