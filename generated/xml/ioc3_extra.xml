@@ -2,7 +2,7 @@
 <!-- generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245 -->
+<!-- input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9 -->
 <genxml unit="ioc3_extra" prefix="IOC3" title="IOC3 registers outside the census">
   <struct name="ONE_WIRE_CTL" size="4" grade="established" register="yes" offset="0x30" access="rw" reset="unknown">
     <doc>The 32-bit microlan control register the shipped IRIX one-wire access routine drives: it writes the pulse width shifted left 10 ORed with the sample time shifted left 2, polls bit 1 (done) with no limit, and returns bit 0 (the sampled line level). Only the lowest bit of the pulse and sample fields is recorded as a position.</doc>
@@ -64,15 +64,15 @@
     <doc>Layout of the Ethernet MAC control register emcr (0xf0). Bit meanings beyond the names are inferred from the names; the write order that enables the MAC is in the Ethernet page.</doc>
     <field name="rst" start="31" size="1" type="uint" grade="established"/>
     <field name="arb_diag_idle" start="21" size="1" type="uint" grade="established"/>
-    <field name="arb_diag" start="18" size="3" type="uint" grade="inferred"/>
-    <field name="loopback" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="arb_diag" start="18" size="3" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="loopback" start="17" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no shipped routine sets it"/>
     <field name="rxen" start="16" size="1" type="uint" grade="established"/>
     <field name="rxdmaen" start="15" size="1" type="uint" grade="established"/>
     <field name="txen" start="14" size="1" type="uint" grade="established"/>
     <field name="txdmaen" start="13" size="1" type="uint" grade="established"/>
-    <field name="bufsiz" start="12" size="1" type="uint" grade="inferred"/>
-    <field name="badpar" start="11" size="1" type="uint" grade="inferred"/>
-    <field name="rampar" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="bufsiz" start="12" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header and its use in the buffer-RAM probe"/>
+    <field name="badpar" start="11" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"/>
+    <field name="rampar" start="9" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header and its use in the buffer-RAM probe"/>
     <field name="rxoff" start="3" size="6" type="uint" grade="established"/>
     <field name="paden" start="2" size="1" type="uint" grade="established"/>
     <field name="promisc" start="1" size="1" type="uint" grade="established"/>
@@ -80,8 +80,8 @@
   </struct>
   <struct name="ERCSR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet init routine">
     <doc>Receive control and status ercsr (0xfc). The driver writes the receive threshold only.</doc>
-    <field name="diag_oflo" start="31" size="1" type="uint" grade="established"/>
-    <field name="rx_tmr" start="30" size="1" type="uint" grade="established"/>
+    <field name="diag_oflo" start="31" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the IOC3 header defines the mask with a simulation-only comment; no routine uses it"/>
+    <field name="rx_tmr" start="30" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the IOC3 header defines the mask with a simulation-only comment; no routine uses it"/>
     <field name="thresh" start="0" size="9" type="uint" grade="established"/>
   </struct>
   <struct name="ERPIR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines">
@@ -122,12 +122,12 @@
   </struct>
   <struct name="ETCIR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the transmit-reclaim routine">
     <doc>Transmit consume index etcir (0x130). The transmit produce index etpir (0x134) has the same 16-bit position. Both count bytes in steps of the 128-byte descriptor.</doc>
-    <field name="idle" start="31" size="1" type="uint" grade="established"/>
+    <field name="idle" start="31" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the IOC3 header defines the mask next to the consume-index mask; no routine tests it, so the transmit-idle meaning comes from the name"/>
     <field name="consume" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="ETCSR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet init routine">
     <doc>Transmit control and status etcsr (0x118): three 7-bit inter-frame gap fields.</doc>
-    <field name="notxclk" start="31" size="1" type="uint" grade="inferred"/>
+    <field name="notxclk" start="31" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"/>
     <field name="ipgr2" start="16" size="7" type="uint" grade="established"/>
     <field name="ipgr1" start="8" size="7" type="uint" grade="established"/>
     <field name="ipgt" start="0" size="7" type="uint" grade="established"/>
@@ -156,26 +156,26 @@
     <doc>Keyboard and mouse control and status km_csr (0x9c). Where a bit's role is only its name, the name is the only evidence.</doc>
     <field name="m_clamp_three" start="23" size="1" type="uint" grade="established"/>
     <field name="k_clamp_three" start="22" size="1" type="uint" grade="established"/>
-    <field name="m_clamp_one" start="21" size="1" type="uint" grade="inferred"/>
-    <field name="k_clamp_one" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="m_clamp_one" start="21" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"/>
+    <field name="k_clamp_one" start="20" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"/>
     <field name="m_to_en" start="19" size="1" type="uint" grade="established"/>
     <field name="k_to_en" start="18" size="1" type="uint" grade="established"/>
     <field name="m_to" start="17" size="1" type="uint" grade="established"/>
     <field name="k_to" start="16" size="1" type="uint" grade="established"/>
-    <field name="m_sm_idle" start="15" size="1" type="uint" grade="inferred"/>
-    <field name="k_sm_idle" start="14" size="1" type="uint" grade="inferred"/>
-    <field name="sim_mode" start="13" size="1" type="uint" grade="inferred"/>
-    <field name="emm_mode" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="m_sm_idle" start="15" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="k_sm_idle" start="14" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="sim_mode" start="13" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"/>
+    <field name="emm_mode" start="12" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"/>
     <field name="m_pull_clk" start="11" size="1" type="uint" grade="established"/>
-    <field name="m_pull_data" start="10" size="1" type="uint" grade="inferred"/>
-    <field name="m_clk" start="9" size="1" type="uint" grade="inferred"/>
-    <field name="m_data" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="m_pull_data" start="10" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="m_clk" start="9" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="m_data" start="8" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
     <field name="k_pull_clk" start="7" size="1" type="uint" grade="established"/>
-    <field name="k_pull_data" start="6" size="1" type="uint" grade="inferred"/>
-    <field name="k_clk" start="5" size="1" type="uint" grade="inferred"/>
-    <field name="k_data" start="4" size="1" type="uint" grade="inferred"/>
-    <field name="m_lcb" start="3" size="1" type="uint" grade="inferred"/>
-    <field name="k_lcb" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="k_pull_data" start="6" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="k_clk" start="5" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="k_data" start="4" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header"/>
+    <field name="m_lcb" start="3" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"/>
+    <field name="k_lcb" start="2" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"/>
     <field name="m_wrt_pend" start="1" size="1" type="uint" grade="established"/>
     <field name="k_wrt_pend" start="0" size="1" type="uint" grade="established"/>
   </struct>
@@ -185,7 +185,7 @@
     <field name="valid1" start="30" size="1" type="uint" grade="established"/>
     <field name="valid2" start="29" size="1" type="uint" grade="established"/>
     <field name="oflo" start="28" size="1" type="uint" grade="established"/>
-    <field name="mouse" start="27" size="1" type="uint" grade="inferred"/>
+    <field name="mouse" start="27" size="1" type="uint" grade="inferred" from="shipped IRIX public source: the bit name in the IOC3 header; the drivers pick the port by register, not by this bit"/>
     <field name="frame_err0" start="26" size="1" type="uint" grade="established"/>
     <field name="frame_err1" start="25" size="1" type="uint" grade="established"/>
     <field name="frame_err2" start="24" size="1" type="uint" grade="established"/>

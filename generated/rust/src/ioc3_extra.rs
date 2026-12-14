@@ -1,7 +1,7 @@
 // @generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245
+// input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9
 // IOC3 registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -482,7 +482,7 @@ pub mod emcr_format {
 /// Receive control and status ercsr (0xfc). The driver writes the receive threshold only. (established)
 pub mod ercsr_format {
     pub const WIDTH: u32 = 32;
-    pub mod diag_oflo { // bits 31:31, established
+    pub mod diag_oflo { // bits 31:31, inferred
         pub const SHIFT: u32 = 31;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -492,7 +492,7 @@ pub mod ercsr_format {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod rx_tmr { // bits 30:30, established
+    pub mod rx_tmr { // bits 30:30, inferred
         pub const SHIFT: u32 = 30;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -746,7 +746,7 @@ pub mod etcdc_format {
 /// Transmit consume index etcir (0x130). The transmit produce index etpir (0x134) has the same 16-bit position. Both count bytes in steps of the 128-byte (established)
 pub mod etcir_format {
     pub const WIDTH: u32 = 32;
-    pub mod idle { // bits 31:31, established
+    pub mod idle { // bits 31:31, inferred
         pub const SHIFT: u32 = 31;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

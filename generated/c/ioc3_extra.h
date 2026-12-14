@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245 */
+/* input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9 */
 /* IOC3 registers outside the census */
 #ifndef IOC3_GEN_H
 #define IOC3_GEN_H
@@ -208,10 +208,10 @@
 /* word ERCSR_FORMAT: 32 bits; shipped IRIX public source: the IOC3 header and
  * the Ethernet init routine */
 #define IOC3_ERCSR_FORMAT_WIDTH                      32 /* established */
-#define IOC3_ERCSR_FORMAT_DIAG_OFLO_SHIFT            31 /* established */
+#define IOC3_ERCSR_FORMAT_DIAG_OFLO_SHIFT            31 /* inferred */
 #define IOC3_ERCSR_FORMAT_DIAG_OFLO_MASK             0x1u
 #define IOC3_ERCSR_FORMAT_DIAG_OFLO_INPLACE (IOC3_ERCSR_FORMAT_DIAG_OFLO_MASK << IOC3_ERCSR_FORMAT_DIAG_OFLO_SHIFT)
-#define IOC3_ERCSR_FORMAT_RX_TMR_SHIFT               30 /* established */
+#define IOC3_ERCSR_FORMAT_RX_TMR_SHIFT               30 /* inferred */
 #define IOC3_ERCSR_FORMAT_RX_TMR_MASK                0x1u
 #define IOC3_ERCSR_FORMAT_RX_TMR_INPLACE (IOC3_ERCSR_FORMAT_RX_TMR_MASK << IOC3_ERCSR_FORMAT_RX_TMR_SHIFT)
 #define IOC3_ERCSR_FORMAT_THRESH_SHIFT               0 /* established */
@@ -330,7 +330,7 @@
 /* word ETCIR_FORMAT: 32 bits; shipped IRIX public source: the IOC3 header and
  * the transmit-reclaim routine */
 #define IOC3_ETCIR_FORMAT_WIDTH                      32 /* established */
-#define IOC3_ETCIR_FORMAT_IDLE_SHIFT                 31 /* established */
+#define IOC3_ETCIR_FORMAT_IDLE_SHIFT                 31 /* inferred */
 #define IOC3_ETCIR_FORMAT_IDLE_MASK                  0x1u
 #define IOC3_ETCIR_FORMAT_IDLE_INPLACE (IOC3_ETCIR_FORMAT_IDLE_MASK << IOC3_ETCIR_FORMAT_IDLE_SHIFT)
 #define IOC3_ETCIR_FORMAT_CONSUME_SHIFT              0 /* established */

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245",
+ "input_sha256": "bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9",
  "schema": "defs-flat/1",
  "source": "devices/ioc3/registers-extra.toml",
  "profile": "public",
@@ -430,7 +430,8 @@
    "name": "EMCR_FORMAT.arb_diag",
    "hi": 20,
    "lo": 18,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -438,7 +439,8 @@
    "name": "EMCR_FORMAT.loopback",
    "hi": 17,
    "lo": 17,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no shipped routine sets it"
   },
   {
    "unit": "ioc3_extra",
@@ -482,7 +484,8 @@
    "name": "EMCR_FORMAT.bufsiz",
    "hi": 12,
    "lo": 12,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header and its use in the buffer-RAM probe"
   },
   {
    "unit": "ioc3_extra",
@@ -490,7 +493,8 @@
    "name": "EMCR_FORMAT.badpar",
    "hi": 11,
    "lo": 11,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"
   },
   {
    "unit": "ioc3_extra",
@@ -498,7 +502,8 @@
    "name": "EMCR_FORMAT.rampar",
    "hi": 9,
    "lo": 9,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header and its use in the buffer-RAM probe"
   },
   {
    "unit": "ioc3_extra",
@@ -550,7 +555,8 @@
    "name": "ERCSR_FORMAT.diag_oflo",
    "hi": 31,
    "lo": 31,
-   "grade": "established"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the IOC3 header defines the mask with a simulation-only comment; no routine uses it"
   },
   {
    "unit": "ioc3_extra",
@@ -558,7 +564,8 @@
    "name": "ERCSR_FORMAT.rx_tmr",
    "hi": 30,
    "lo": 30,
-   "grade": "established"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the IOC3 header defines the mask with a simulation-only comment; no routine uses it"
   },
   {
    "unit": "ioc3_extra",
@@ -812,7 +819,8 @@
    "name": "ETCIR_FORMAT.idle",
    "hi": 31,
    "lo": 31,
-   "grade": "established"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the IOC3 header defines the mask next to the consume-index mask; no routine tests it, so the transmit-idle meaning comes from the name"
   },
   {
    "unit": "ioc3_extra",
@@ -837,7 +845,8 @@
    "name": "ETCSR_FORMAT.notxclk",
    "hi": 31,
    "lo": 31,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"
   },
   {
    "unit": "ioc3_extra",
@@ -1021,7 +1030,8 @@
    "name": "KM_CSR_FORMAT.m_clamp_one",
    "hi": 21,
    "lo": 21,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"
   },
   {
    "unit": "ioc3_extra",
@@ -1029,7 +1039,8 @@
    "name": "KM_CSR_FORMAT.k_clamp_one",
    "hi": 20,
    "lo": 20,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"
   },
   {
    "unit": "ioc3_extra",
@@ -1073,7 +1084,8 @@
    "name": "KM_CSR_FORMAT.m_sm_idle",
    "hi": 15,
    "lo": 15,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1081,7 +1093,8 @@
    "name": "KM_CSR_FORMAT.k_sm_idle",
    "hi": 14,
    "lo": 14,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1089,7 +1102,8 @@
    "name": "KM_CSR_FORMAT.sim_mode",
    "hi": 13,
    "lo": 13,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"
   },
   {
    "unit": "ioc3_extra",
@@ -1097,7 +1111,8 @@
    "name": "KM_CSR_FORMAT.emm_mode",
    "hi": 12,
    "lo": 12,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine sets it"
   },
   {
    "unit": "ioc3_extra",
@@ -1114,7 +1129,8 @@
    "name": "KM_CSR_FORMAT.m_pull_data",
    "hi": 10,
    "lo": 10,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1122,7 +1138,8 @@
    "name": "KM_CSR_FORMAT.m_clk",
    "hi": 9,
    "lo": 9,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1130,7 +1147,8 @@
    "name": "KM_CSR_FORMAT.m_data",
    "hi": 8,
    "lo": 8,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1147,7 +1165,8 @@
    "name": "KM_CSR_FORMAT.k_pull_data",
    "hi": 6,
    "lo": 6,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1155,7 +1174,8 @@
    "name": "KM_CSR_FORMAT.k_clk",
    "hi": 5,
    "lo": 5,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1163,7 +1183,8 @@
    "name": "KM_CSR_FORMAT.k_data",
    "hi": 4,
    "lo": 4,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header"
   },
   {
    "unit": "ioc3_extra",
@@ -1171,7 +1192,8 @@
    "name": "KM_CSR_FORMAT.m_lcb",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"
   },
   {
    "unit": "ioc3_extra",
@@ -1179,7 +1201,8 @@
    "name": "KM_CSR_FORMAT.k_lcb",
    "hi": 2,
    "lo": 2,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; no routine reads it"
   },
   {
    "unit": "ioc3_extra",
@@ -1249,7 +1272,8 @@
    "name": "KM_RD_FORMAT.mouse",
    "hi": 27,
    "lo": 27,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "shipped IRIX public source: the bit name in the IOC3 header; the drivers pick the port by register, not by this bit"
   },
   {
    "unit": "ioc3_extra",
