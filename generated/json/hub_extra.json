@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f",
+ "input_sha256": "2573c7254cba5a9ead09059744df0772626b6e89e1091e3086af2ea3390bb88e",
  "schema": "defs-flat/1",
  "source": "devices/hub/registers-extra.toml",
  "profile": "public",
@@ -202,7 +202,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 6000845784439612787,
    "grade": "established"
   },
   {

@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853 -->
+<!-- input sha256 916dcc192eae2f0cf8ef7b9180f0c5e63c35ad2f23640e45a287971744bf9cc2 -->
 
 # Hub (Origin 2000 node controller)
 
@@ -24,7 +24,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `pi_cpu_present_b` | 0x48 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 1 routines |
 | `pi_cpu_enable_a` | 0x50 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
 | `pi_cpu_enable_b` | 0x58 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
-| `pi_nmi_a` | 0x70 | w | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
+| `pi_nmi_a` | 0x70 | w | 64 |  |  | 0x0 (established) | established | census: 3 sites, 3 routines |
 | `pi_int_pend0` | 0x98 | r | 64 |  |  | 0x0 (established) | established | census: 11 sites, 8 routines (r); census: 2 sites, 2 routines (r, indexed) |
 | `pi_int_pend1` | 0xa0 | r | 64 |  |  | 0x0 (established) | established | census: 5 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed) |
 | `pi_int_mask0_a` | 0xa8 | rw | 64 |  |  | 0x0 (established) | established | census: 4 sites, 4 routines |
@@ -58,8 +58,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ifdr_fix_value` | 0x2000d0 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `reply_queue_depth` | 0x2000d8 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `rev_war_ctrl` | 0x2000e0 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
-| `md_ureg0_0` | 0x220000 | rw | 64 |  |  | unknown | established | census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed) |
-| `md_ureg0_1` | 0x220008 | rw | 64 |  |  | unknown | established | census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed) |
+| `md_ureg0_0` | 0x220000 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed) |
+| `md_ureg0_1` | 0x220008 | rw | 64 |  |  | 0x0 (established) | established | census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed) |
 | `md_ureg1_0` | 0x220080 | w | 64 |  |  | 0x0 (established) | established | census: 38 sites, 9 routines |
 | `iio_iidem` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (established) | established | census: 5 sites, 3 routines |
 | `piomap_alloc` | 0x400160 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 4 routines |
@@ -77,7 +77,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `iio_ibsa_0` | 0x410008 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `iio_ibda_0` | 0x410010 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `iio_ibsa_1` | 0x420008 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
-| `iio_ibda_1` | 0x420010 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
+| `iio_ibda_1` | 0x420010 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
 | `iio_ibna_1` | 0x420020 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `ni_scratch_reg0` | 0x600100 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `ni_scratch_reg1` | 0x600108 | rw | 64 |  |  | 0x0 (established) | established | census: 14 sites, 2 routines |

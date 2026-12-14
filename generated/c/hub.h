@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853 */
+/* input sha256 916dcc192eae2f0cf8ef7b9180f0c5e63c35ad2f23640e45a287971744bf9cc2 */
 /* Hub (Origin 2000 node controller) */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -35,7 +35,7 @@
 /* pi_cpu_enable_b: r64, reset 0x0; census: 2 sites, 2 routines */
 #define HUB_PI_CPU_ENABLE_B                          0x000058 /* established */
 
-/* pi_nmi_a: w64, reset unknown; census: 3 sites, 3 routines */
+/* pi_nmi_a: w64, reset 0x0; census: 3 sites, 3 routines */
 #define HUB_PI_NMI_A                                 0x000070 /* established */
 
 /* pi_int_pend0: r64, reset 0x0; census: 11 sites, 8 routines (r); census: 2
@@ -145,11 +145,11 @@
 /* rev_war_ctrl: rw64, reset 0x0; census: 3 sites, 1 routines */
 #define HUB_REV_WAR_CTRL                             0x2000e0 /* established */
 
-/* md_ureg0_0: rw64, reset unknown; census: 6 sites, 2 routines (w); census: 22
+/* md_ureg0_0: rw64, reset 0x0; census: 6 sites, 2 routines (w); census: 22
  * sites, 6 routines (rw, indexed) */
 #define HUB_MD_UREG0_0                               0x220000 /* established */
 
-/* md_ureg0_1: rw64, reset unknown; census: 9 sites, 2 routines (w); census: 36
+/* md_ureg0_1: rw64, reset 0x0; census: 9 sites, 2 routines (w); census: 36
  * sites, 5 routines (rw, indexed) */
 #define HUB_MD_UREG0_1                               0x220008 /* established */
 
@@ -213,7 +213,7 @@
  * sites, 1 routines (w, indexed) */
 #define HUB_IIO_IBSA_1                               0x420008 /* established */
 
-/* iio_ibda_1: rw64, reset unknown; census: 1 sites, 1 routines (r); census: 1
+/* iio_ibda_1: rw64, reset 0x0; census: 1 sites, 1 routines (r); census: 1
  * sites, 1 routines (w, indexed) */
 #define HUB_IIO_IBDA_1                               0x420010 /* established */
 

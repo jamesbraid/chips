@@ -1,7 +1,7 @@
 // @generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f
+// input sha256 2573c7254cba5a9ead09059744df0772626b6e89e1091e3086af2ea3390bb88e
 // Hub block transfer engine registers and control bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -202,7 +202,7 @@ pub mod iio_ilapr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400100;
 }
-/// Protection override register, named and placed by the public header. The header gives no unlock value or behaviour, so none is imported. The IRIX regi (established)
+/// Protection override register, named and placed by the public header. The header gives no behaviour, so none is imported. The IRIX register table confi (established)
 pub mod iio_ilapo {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400108;

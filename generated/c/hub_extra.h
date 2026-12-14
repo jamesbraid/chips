@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f */
+/* input sha256 2573c7254cba5a9ead09059744df0772626b6e89e1091e3086af2ea3390bb88e */
 /* Hub block transfer engine registers and control bits outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -94,10 +94,11 @@
 
 /*
  * Protection override register, named and placed by the public header. The
- * header gives no unlock value or behaviour, so none is imported. The IRIX
- * register table confirms the access.
+ * header gives no behaviour, so none is imported. The IRIX register table
+ * confirms the access and lists the key (IIO_PROTECT_OVRRD_KEY) as the single
+ * field's value.
  */
-/* iio_ilapo: w64, reset unknown */
+/* iio_ilapo: w64, reset 0x53474972756c6573 */
 #define HUB_IIO_ILAPO                                0x400108 /* established */
 
 /*

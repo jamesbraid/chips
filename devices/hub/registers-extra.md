@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f -->
+<!-- input sha256 2573c7254cba5a9ead09059744df0772626b6e89e1091e3086af2ea3390bb88e -->
 
 # Hub block transfer engine registers and control bits outside the census
 
@@ -17,7 +17,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `iio_wstat` | 0x400008 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
 | `iio_wcr` | 0x400020 | r | 64 |  |  | 0x4001 (established) | established | census: 2 sites, 2 routines |
 | `iio_ilapr` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (established) | established |  |
-| `iio_ilapo` | 0x400108 | w | 64 |  |  | unknown | established |  |
+| `iio_ilapo` | 0x400108 | w | 64 |  |  | 0x53474972756c6573 (established) | established |  |
 | `iio_iowa` | 0x400110 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 3 routines |
 | `iio_iiwa` | 0x400118 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
 | `iio_ilcsr` | 0x400128 | rw | 64 |  |  | 0x3fc03ff000a (established) | established | census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed) |
@@ -88,7 +88,7 @@ Local access protection register, named and placed by the public header. The hea
 
 ### Register `iio_ilapo`
 
-Protection override register, named and placed by the public header. The header gives no unlock value or behaviour, so none is imported. The IRIX register table confirms the access.
+Protection override register, named and placed by the public header. The header gives no behaviour, so none is imported. The IRIX register table confirms the access and lists the key (IIO_PROTECT_OVRRD_KEY) as the single field's value.
 
 ### Register `iio_iowa`
 

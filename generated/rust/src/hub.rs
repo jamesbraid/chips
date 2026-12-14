@@ -1,7 +1,7 @@
 // @generated from devices/hub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853
+// input sha256 916dcc192eae2f0cf8ef7b9180f0c5e63c35ad2f23640e45a287971744bf9cc2
 // Hub (Origin 2000 node controller)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

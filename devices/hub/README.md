@@ -469,10 +469,12 @@ value. As a prose rating they are **software expectation**: a vendor software ta
 has transcription slips (see the reply-level register offset conflict under Revision differences), so each value wants a second source before a model
 treats it as a measurement. Decoding the compiled table reproduces every reset recorded in the two files (checked against the 6.5.7 table, no
 mismatch). A register with no flagged field, or a field the table marks `-`, states no reset and stays unknown: the NI vector and table
-registers, the I2C and MD error-clear registers and other reserved or self-test fields. The two files also leave unrecorded a few
-registers whose table value is a flagged 0 (or, for `IIO_ILAPO`, the same pass-phrase constant as `PI_PROT_OVRRD`): `IIO_IBDA_1`, `IIO_IECLR`,
-`IIO_IGFX_0`, `IIO_IGFX_1`, `IIO_IMEM`, `IIO_IPCR`, `IIO_IPPR`, `IIO_ILAPO`, `MD_UREG0_0`, `MD_UREG0_1` and `PI_NMI_A`; most are write-only or
-act-on-write registers, where a reset value cannot be read back.
+registers, the I2C and MD error-clear registers and other reserved or self-test fields. Five registers whose table value is a flagged 0, or for `IIO_ILAPO` the pass-phrase constant that `PI_PROT_OVRRD` also carries, are
+recorded in the toml files: `IIO_IBDA_1`, `MD_UREG0_0`, `MD_UREG0_1`, `PI_NMI_A` and `IIO_ILAPO`. `PI_NMI_A` is write-only with its value ignored and `IIO_ILAPO` is
+write-special, so neither value is something a read returns. Six more (`IIO_IECLR`, `IIO_IGFX_0`, `IIO_IGFX_1`, `IIO_IMEM`, `IIO_IPCR`,
+`IIO_IPPR`) show a flagged 0 only because their table entries point at a placeholder record whose own note says the definition is not
+available (a 64-bit hardwired-zero field named as not done yet). In the compiled table `IIO_IMEM` points at the same placeholder, and the
+field list written under it in the source is dropped. That 0 is not a stated reset, so these six stay unknown.
 
 Unknown: what any register reads after a hardware reset; settled by a Hub specification, or a read of the unwritten registers on a node
 controller before the PROM runs.
@@ -1591,7 +1593,7 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   and the second status register (0x440 or 0x460) into `*a1` from `0x9200000001000000`; if bit 1 of the halfword at -0x3adc is clear and
   bit 63 of `*a0` is clear it returns 0, and if bit 63 is set it stores 0 to the status clear alias (0x448 or 0x468). It then stores the
   value of the stack address register (offset 0x418 for slice 0, 0x420 for slice 1) into the write pointer; with bit 1 of the halfword clear it
-  calls `klsave_spool_registers` (the two words, 2) and returns 2, and with it set it re-compares the pointers and returns 0 if they are now
+  calls `klsave_spool_registers` (the two words, 2) and returns 2, and with it set it re-compares the pointers and returns 0 if they are
   equal. A nonempty spool reads one doubleword from `0x9600000000000000 | (nasid << 32) | read pointer` into `*a0`, advances the read pointer by
   8, wraps it by subtracting the stack size at record +0x1930 when the new pointer is aligned to it, and returns 1. The level is restored
   with `splx` on every path. Inferred: the register names at offsets 0x430 to 0x468, which the hub datasheet gives under those names for this

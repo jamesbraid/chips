@@ -557,7 +557,7 @@
 "HUB_IIO_IBIA_1":["rw reset # established"],
 "HUB_IIO_IBNA_0":["rw reset # established"],
 "HUB_IIO_IGFX_1":["rw reset unknown inferred"],
-"HUB_IIO_ILAPO":["w reset unknown established"],
+"HUB_IIO_ILAPO":["w reset # established"],
 "HUB_IIO_ILAPR":["rw reset # established"],
 "HUB_IIO_ITTE":["rw reset # established"],
 "HUB_IIO_LNK_STAT_WORKING":["enum iio lnk stat established"],

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853",
+ "input_sha256": "916dcc192eae2f0cf8ef7b9180f0c5e63c35ad2f23640e45a287971744bf9cc2",
  "schema": "defs-flat/1",
  "source": "devices/hub/registers.toml",
  "profile": "public",
@@ -128,7 +128,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "census: 3 sites, 3 routines"
   },
@@ -604,7 +604,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed)"
   },
@@ -618,7 +618,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed)"
   },
@@ -870,7 +870,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed)"
   },
