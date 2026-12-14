@@ -20,6 +20,7 @@ What differs between an Origin 2000 and an Onyx2 is therefore hardware presence 
 | The pipe record is matched by widget number, then by equal module id and equal crossbar of the two nodes (`get_module_id`, `get_node_crossbow`), so two pipes at the same widget number under different modules stay separate | established | `kona_attach` (`IP27boot/kona_edtinit_hip2.o` 0xed4, calls at 0x1288 and 0x12cc) |
 | The crossbar's identity word (offset 4 of `0x92000000e0000000 + (nasid << N)`) picks N = 3 or 4: a nonzero part number gives 4, a zero part number gives 3 below revision 3 and 4 from revision 3 | established (selection rule), unknown (what the two values address on a Crossbow) | `kona_reset_adaptor`, kona `platforms/ir/ip35-attach.md` |
 | The graphics flow-control registers (`PI_GFX_PAGE`, `PI_GFX_CREDIT_CNTR`, `PI_GFX_BIAS`, one set per processor slice) and the Hub revision test around the hard-reset bit are in the driver's flow-control layer | recorded in the kona repository's kernel notes; not re-read here | kona `software/kernel/kernel.md`, flow-control layer |
+| `kona_attach` with no matching record prints `unexpected graphics pipe: node 0x%x, widget 0x%x` and returns without attaching; the kernel has no deskside-or-rack test on this path, so a deskside pipe is accepted only at the widget the deskside table gave it (widget 8, board `io4`) | software expectation | see [Onyx2](onyx2-deskside-and-rack.md#the-pipe); format at `0xc000000000472e28`, call at `0xc000000000416fcc` |
 
 ## What is not decided by a shipped binary
 
