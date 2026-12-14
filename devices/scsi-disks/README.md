@@ -24,6 +24,9 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
   pages (`0x3f`) at open. Software expectation (IRIX source, the disk driver's request templates and its pass-through sense and select
   cases; shipped-binary confirmation on the kernel page above).
 
+CD-ROM drives (logical block length, MODE SENSE and MODE SELECT, what the PROMs and IRIX do with the INQUIRY text) are
+on [the CD-ROM page](cdrom.md).
+
 ## How the drive shows up
 
 A published Origin 200 `hinv -mvvv` lists the system disk as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
