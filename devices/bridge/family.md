@@ -471,6 +471,38 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   those seven values in order is inferred. Unknown: whether the bridge half compares an incoming destination with its widget-ID field (the
   specification gives a widget's own number only as the source ID in packets it originates); would be settled by a PROM trace of writes to
   the two heads' control registers (the `0xe`/`0xf` assignment).
+- Crossbar-half reset and warm-reset propagation (rev 0.5, printed pages as stated; established for the design as written, not measured).
+  Power-on reset initialises every register and every link. A link reset resets one port only; it comes from the far end or from a write
+  to that port's reset register, which is a two-clock one-shot that also drives the remote reset, and a link reset affects no other link or
+  link controller (p. 122). A warm reset received on any port is treated as a power-on reset of the core and is forwarded to every port
+  whose reset fence admits the source, the source's own link included (pp. 27, 57, 81 and 122). Each port's link layer ignores further
+  reset patterns for 1024 cycles after one (p. 122); the core clock is the single 100 MHz clock (p. 86), but the page does not say which
+  clock those cycles count (10.24 microseconds is derived: inferred), and it gives the window to each port's LLP, so whether one window
+  covers the whole chip is not stated.
+  Fences. Each fence gates one destination: widget 0's names the source ports from which widget 0 accepts a warm reset, and link n's
+  names the sources from which link n accepts one, itself included (p. 81). Established: all eight bits of every fence, a link's own bit
+  included, are read/write with reset value 1 (the fence tables give "Enable = 1, Disable = 0, Default = 1" with no read-only marking, pp.
+  81 and 82; the change list's port 8 fence row gives every bit access R/W and reset 1, p. 27; the register map lists all nine, p. 28; the
+  widget 0 address map marks all nine read/write, p. 59). So an unprogrammed chip forwards warm resets as older Crossbows did. The note
+  that "for normal operation a link 8 should always be enabled to accept a warm reset from itself" (p. 81) is advice to software, not a
+  bit the chip holds; an earlier reading of it as a forced bit rested on that note alone. Software expectation consistent with this: SGI's
+  sMDK register test writes a fence value with the link's own bit clear and expects it back. The dual-host description is per link: its
+  example programs link F's fence so that only resets originating at port B reach link F, to stop one host resetting the other (p. 57).
+  A link whose fence rejects the source transmits no pattern and its widget is not reset, whatever widget 0's fence says (pp. 81 and 57:
+  established). Inferred, for the combination the specification does not state: the fences are independent gates on one received reset,
+  so a warm reset that widget 0's fence rejects still reaches every link whose fence admits the source. The reset chapter describes only
+  the unfenced default (p. 122). It says an accepted warm reset resets all core logic without saying whether a link controller's own
+  registers count as core logic, so whether a fenced-out link's control and status registers survive the core reset is **unknown**.
+  Two readings conflict on the fences themselves: the change list says the nine fences "are reset only by power on reset" (p. 27), while the
+  reset chapter calls an accepted warm reset a power-on reset of the core (p. 122). Whether the fences keep their programmed values across
+  an accepted warm reset is **unknown**; a warm reset on a two-host XBridge followed by a fence read would settle it, and so would the
+  register-transfer source.
+  The link-reset pattern is stated two ways: the link reset register's page says it makes the LLP assert the remote link reset signal
+  (p. 70), the reset chapter that it asserts SendWarmReset (p. 122). The same conflict stands for the Crossbow. A present link's
+  initialisation time after reset is not stated (unknown). At reset the widget-ID field reads `0xf` in both halves (OCR 6912) and the PCI
+  reset pins read deasserted (`0xf`). In XBridge mode the crossbar delivers a packet to internal port `0xe` or `0xf` by its destination
+  field; the specification gives a widget's own number only as the source ID in packets it originates, which is why widget 0's status
+  register grew a source-port field.
 - Translation RAM, revision A: `0x1_0000` to `0x1_0fff` (4 KB), 512 eight-byte entries (OCR 9067), mapping 8 MB with 16 KB pages (pp. 25, 44,
   181, 187). The read view is the Bridge's carried-over one: upper word at `0x1_0004`, lower at `0x1_1004` (Table 134, p. 252). Revisions
   number from 1 = A (Table 38); the SN1 header names 1 `XBRIDGE_REV_A` and 2 `XBRIDGE_REV_B` (v2.5.40 lines 929 to 930). The SN1 header
