@@ -749,7 +749,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":1457,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":1458,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1496,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1581,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/ioc3/README.md#algorithms","grade":"named-only","row":1581,"section":"Algorithms","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1582,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":1583,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":1584,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
@@ -1029,7 +1029,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1859,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1860,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/octane-pci-module/README.md#not-yet-in-this-repository","grade":"named-only","row":1861,"section":"Not yet in this repository","state":"To do"}
+{"doc":"devices/octane-pci-module/README.md#limits-software-sees-and-what-irix-and-the-prom-show","grade":"named-only","row":1861,"section":"Limits software sees, and what IRIX and the PROM show","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1863,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1864,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -1295,7 +1295,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2268,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#system-endianness-sys_end-and-the-swap-controls-on-a-little-endian-host","grade":"named-only","row":2269,"section":"System endianness (`sys_end`) and the swap controls on a little-endian host","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":2270,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/ioc4/README.md#what-identifies-the-chip-established","grade":"named-only","row":2271,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/ioc4/README.md#what-identifies-the-chip-software-expectation","grade":"named-only","row":2271,"section":"What identifies the chip (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2272,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":2273,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2274,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -2715,7 +2715,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":7958,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":7967,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":7968,"section":"1. Identity","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":8000,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":8000,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":8052,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":8053,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":8074,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -4278,7 +4278,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15630,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15631,"section":"IP30 boot set","state":"To do"}
 {"doc":"platforms/ip20/interrupts.md#local-0-status-0x1fb801c3-mask-0x1fb801c7","grade":"named-only","row":15640,"section":"Local 0 (status `0x1fb801c3`, mask `0x1fb801c7`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":15641,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":15641,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"","grade":"named-only","row":15644,"section":"","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":15645,"section":"Other rows","state":"To do"}
 {"doc":"","grade":"named-only","row":15648,"section":"","state":"To do"}
@@ -4287,12 +4287,12 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":15652,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15657,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15658,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":15659,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":15659,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15660,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15661,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":15662,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15663,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":15664,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":15664,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":15666,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":15667,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15668,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
@@ -6692,7 +6692,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":24722,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":24723,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":24756,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":24816,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":24816,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":24834,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":24847,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"understood","row":24862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"Done"}
@@ -8073,7 +8073,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":33052,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":33053,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33091,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33176,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/ioc3/README.md#algorithms","grade":"named-only","row":33176,"section":"Algorithms","state":"To do"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":33177,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":33178,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
 {"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"understood","row":33179,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"Done"}
@@ -8407,7 +8407,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33545,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33546,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/octane-pci-module/README.md#not-yet-in-this-repository","grade":"named-only","row":33547,"section":"Not yet in this repository","state":"To do"}
+{"doc":"devices/octane-pci-module/README.md#limits-software-sees-and-what-irix-and-the-prom-show","grade":"named-only","row":33547,"section":"Limits software sees, and what IRIX and the PROM show","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":33548,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33549,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33550,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -8662,7 +8662,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33857,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#system-endianness-sys_end-and-the-swap-controls-on-a-little-endian-host","grade":"named-only","row":33858,"section":"System endianness (`sys_end`) and the swap controls on a little-endian host","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":33859,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/ioc4/README.md#what-identifies-the-chip-established","grade":"named-only","row":33860,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/ioc4/README.md#what-identifies-the-chip-software-expectation","grade":"named-only","row":33860,"section":"What identifies the chip (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33861,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":33862,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33863,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -9955,7 +9955,7 @@
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":39428,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":39429,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":39434,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":39455,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":39455,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":39507,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":39508,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":39529,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -11400,7 +11400,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47268,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47269,"section":"IP30 boot set","state":"To do"}
 {"doc":"platforms/ip20/interrupts.md#local-0-status-0x1fb801c3-mask-0x1fb801c7","grade":"named-only","row":47278,"section":"Local 0 (status `0x1fb801c3`, mask `0x1fb801c7`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":47279,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":47279,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"","grade":"named-only","row":47282,"section":"","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":47283,"section":"Other rows","state":"To do"}
 {"doc":"","grade":"named-only","row":47286,"section":"","state":"To do"}
@@ -11409,12 +11409,12 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":47290,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47296,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":47297,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":47297,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":47300,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":47302,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":47302,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":47304,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":47305,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47306,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
@@ -13144,7 +13144,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":54935,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":54936,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":54969,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":55021,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":55021,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":55039,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":55052,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":55067,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -16743,7 +16743,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":71492,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":71493,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":71526,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":71582,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":71582,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":71598,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":71606,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":71607,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -17940,7 +17940,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79745,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79746,"section":"IP30 boot set","state":"To do"}
 {"doc":"platforms/ip20/interrupts.md#local-0-status-0x1fb801c3-mask-0x1fb801c7","grade":"named-only","row":79755,"section":"Local 0 (status `0x1fb801c3`, mask `0x1fb801c7`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":79756,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":79756,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"","grade":"named-only","row":79759,"section":"","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":79760,"section":"Other rows","state":"To do"}
 {"doc":"","grade":"named-only","row":79763,"section":"","state":"To do"}
@@ -17949,12 +17949,12 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":79767,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79773,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":79774,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":79774,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79775,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79776,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":79777,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79778,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":79779,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":79779,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":79781,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":79782,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79783,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
@@ -18360,31 +18360,31 @@
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":81596,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81625,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":81637,"section":"Glyph and font format","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"understood","row":81675,"section":"ATA controller (established offsets; inferred roles)","state":"Done"}
-{"doc":"devices/ioc4/README.md#what-identifies-the-chip-established","grade":"named-only","row":81677,"section":"What identifies the chip (established)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81679,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81680,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81681,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#interrupt-registers-0x8-to-0x1c-established","grade":"understood","row":81682,"section":"Interrupt registers (`0x8` to `0x1c`): established","state":"Done"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81683,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-established-by-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81684,"section":"The ATA DMA block `0x140 + 4n` (roles now established by a public driver; a header and the code agree)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-established-by-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81692,"section":"The ATA DMA block `0x140 + 4n` (roles now established by a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/README.md#graded-register-table","grade":"named-only","row":81675,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc4/README.md#what-identifies-the-chip-software-expectation","grade":"named-only","row":81677,"section":"What identifies the chip (software expectation)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81679,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81680,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81681,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#interrupt-registers-0x8-to-0x1c-software-expectation","grade":"understood","row":81682,"section":"Interrupt registers (`0x8` to `0x1c`): software expectation","state":"Done"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81683,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81684,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81692,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
 {"doc":"devices/ioc4/README.md#graded-register-table","grade":"named-only","row":81696,"section":"Graded register table","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81697,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81700,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81703,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-established-by-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81707,"section":"The ATA DMA block `0x140 + 4n` (roles now established by a public driver; a header and the code agree)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-established-by-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81715,"section":"The ATA DMA block `0x140 + 4n` (roles now established by a public driver; a header and the code agree)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-established-by-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81717,"section":"The ATA DMA block `0x140 + 4n` (roles now established by a public driver; a header and the code agree)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81720,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-established-by-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81726,"section":"The ATA DMA block `0x140 + 4n` (roles now established by a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81697,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81700,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81703,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81707,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81715,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81717,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81720,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81726,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
 {"doc":"devices/ioc4/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":81736,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81737,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81738,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81737,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81738,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
 {"doc":"devices/ioc4/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":81739,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81740,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81741,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"named-only","row":81743,"section":"ATA controller (established offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81740,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81741,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
+{"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81743,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81757,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81758,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81759,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -18714,12 +18714,12 @@
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82604,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82605,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82606,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82607,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82607,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82608,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82609,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82610,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82611,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
-{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"understood","row":82612,"section":"Routines in the IP35 `ioc4.o` build","state":"Done"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82610,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82611,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
+{"doc":"devices/ioc4/README.md#routines-in-the-ip35-ioc4o-build","grade":"named-only","row":82612,"section":"Routines in the IP35 `ioc4.o` build","state":"To do"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82613,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4.o.md#readings-ip35usrcpusysgenip35bootioc4o","grade":"located","row":82614,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"located","row":82615,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"Partial"}
@@ -20439,7 +20439,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":89513,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":89514,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":89547,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":89600,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":89600,"section":"Interrupts and the alarm","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":89618,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":89631,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"","grade":"named-only","row":89646,"section":"","state":"To do"}
@@ -21181,8 +21181,8 @@
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92100,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92101,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92102,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
-{"doc":"devices/ioc4/README.md#serial-ports-established-hardware_init-ioc4_serial_attach-ioc4_enable_tx","grade":"understood","row":92103,"section":"Serial ports (established: `hardware_init`, `ioc4_serial_attach`, `ioc4_enable_tx`)","state":"Done"}
-{"doc":"devices/ioc4/uart-clock.md#irix-6530-ip35-kernel","grade":"located","row":92104,"section":"IRIX 6.5.30 IP35 kernel","state":"Partial"}
+{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"located","row":92103,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"Partial"}
+{"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92104,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92105,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92106,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92107,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
@@ -21202,7 +21202,7 @@
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92121,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92122,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92123,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
-{"doc":"devices/ioc4/coverage.md#serial-transceiver-select-established","grade":"understood","row":92124,"section":"Serial transceiver select (established)","state":"Done"}
+{"doc":"devices/ioc4/coverage.md#serial-transceiver-select-software-expectation","grade":"understood","row":92124,"section":"Serial transceiver select (software expectation)","state":"Done"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92125,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92126,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92127,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
@@ -21364,7 +21364,7 @@
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#attach-which-pci-functions-the-driver-takes","grade":"named-only","row":94305,"section":"Attach: which PCI functions the driver takes","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":94309,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":94398,"section":"DMA: which memory is swapped","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#attach-which-pci-functions-the-driver-takes","grade":"named-only","row":94399,"section":"Attach: which PCI functions the driver takes","state":"To do"}
+{"doc":"devices/opti_82c861/README.md#reset-values","grade":"named-only","row":94399,"section":"Reset values","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#root-hub-power-over-current-reset-usb_ohci_rh_init-0x10b8-and-the-routines-it-feeds-read-in-full","grade":"named-only","row":94401,"section":"Root hub: power, over-current, reset (`usb_ohci_rh_init` 0x10b8 and the routines it feeds, read in full)","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":94402,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#root-hub-power-over-current-reset-usb_ohci_rh_init-0x10b8-and-the-routines-it-feeds-read-in-full","grade":"named-only","row":94404,"section":"Root hub: power, over-current, reset (`usb_ohci_rh_init` 0x10b8 and the routines it feeds, read in full)","state":"To do"}

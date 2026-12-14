@@ -36,12 +36,13 @@
 | [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board. |
 | [dp83843/](dp83843/README.md) | DP83840A and DP83843 Ethernet transceivers | The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches its 10/100 Mb/s transceiver only... |
 | [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time... |
-| [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22 and IP28 boards keep their time of day in a Dallas DS1286 Timekeeper: a clock and a calendar on eight... |
+| [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22 and IP28 boards keep their time of day in a Dallas DS1286 Timekeeper: a clock and a calendar, an alarm, a... |
 | [ds1685/](ds1685/README.md) | DS1685/DS1687 real-time clock and battery-backed RAM | Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on... |
-| [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel L1) | The DS1742W is a 3.3 V, 2,048-byte battery-backed SRAM with a clock, identified on a revision B Fuel board by its... |
-| [ds1744/](ds1744/README.md) | DS1744 nonvolatile timekeeping SRAM | The DS1744 is a 32 KiB byte-wide battery-backed SRAM with a clock in its top eight bytes. |
-| [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | The Maxim DS2502 is a 1-Wire add-only memory: a factory-lasered 64-bit ROM (family code, unique serial number and... |
+| [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel L1) | Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the Fuel... |
+| [ds1744/](ds1744/README.md) | DS1744 nonvolatile timekeeping SRAM | Also called: DS1744P, DS1744W, the M48T35-class Timekeeper, "the IO9 NVRAM", "the IO9 clock", "the Origin 350, Onyx... |
+| [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part"... |
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
+| [ecplp/](ecplp/README.md) | ECP parallel port (IRIX `ecplp` driver) | The IEEE 1284 parallel port on the SGI machines that have one: behind the IOC3's super-I/O window on the Octane... |
 | [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Mode: no-spec. |
 | [flat-panel-1600sw/](flat-panel-1600sw/README.md) | SGI 1600SW flat-panel adapter board (O2) | The 1600SW adapter is the O2's optional flat-panel board, reached through the flat-panel I2C bus of the GBE graphics... |
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
@@ -61,8 +62,8 @@
 | [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Mode: no-spec (the driver-derived facts below come from the binary; the vendor datasheet in the section after them... |
 | [ics1890/](ics1890/README.md) | ICS1890 Ethernet PHY (Octane base I/O) | The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the Ethernet transceiver on the Octane and... |
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
-| [ioc3/](ioc3/README.md) | IOC3 | Mode: no-spec (see references/documents/specs.md: no specification is held). |
-| [ioc4/](ioc4/README.md) | IOC4 | Mode: no-spec (see references/documents/specs.md: no specification is held). |
+| [ioc3/](ioc3/README.md) | IOC3 | Also asked for as: IOC3, base I/O controller, BaseIO IOC3, Super I/O (the serial and parallel part it fronts)... |
+| [ioc4/](ioc4/README.md) | IOC4 | Also called: SGI IOC4 (PCI `10a9:100a`, the string OpenBSD prints for it), the base I/O controller of the IO9 and... |
 | [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
 | [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql`; the controller on the Origin 300... |
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. |
@@ -70,7 +71,7 @@
 | [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, MSC (Altix... |
 | [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Mode: no-spec. |
 | [l3/](l3/README.md) | L3 system controller (a console host, not a controller) | Mode: no-spec. |
-| [lh28f800su/](lh28f800su/README.md) | LH28F800SU: x16 flash command set, status and pins | Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107 (May 1996), printed... |
+| [lh28f800su/](lh28f800su/README.md) | LH28F800SU: x16 flash command set, status and pins | Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", and the... |
 | [lithium/](lithium/README.md) | Lithium: the Visual Workstation I/O ASIC (two PCI bridges and the audio engine) | Mode: no-spec. |
 | [lsisas1064/](lsisas1064/README.md) | LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih | Also searched as: SAS1064, LSI SAS1064, Fusion-MPT SAS, MPI, `mptbase`, `mptscsih`, `mptsas`. |
 | [lucent_ohci/](lucent_ohci/README.md) | AT&T/Lucent 11C1:5802 two-port OHCI USB host controller | The part is a two-port USB host controller with an OpenHCI register interface, PCI vendor `0x11c1`, device `0x5802`. |
@@ -91,10 +92,10 @@
 | [mc/](mc/README.md) | MC memory controller (Indigo R4000, Indy, Indigo2) | Mode: spec-backed. |
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |
 | [mscsi/](mscsi/README.md) | MSCSI: the four-channel SCSI XIO board | The MSCSI is an XIO board for the Origin 2000 and Onyx2, and for the GIGAchannel of the Origin 200. |
-| [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307, also PC97307, SIOC1, SIOC2, PMC2) as wired in the Visual Workstation 320 and 540 | Mode: spec-backed. |
+| [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307, also PC97307, SIOC1, SIOC2, PMC2) as wired in the Visual Workstation 320 and 540 | Also called the Super I/O, SuperI/O, the "307" (the PROM's label for its 64-byte clock RAM), the NS87307 or the... |
 | [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it). |
 | [octane-pci-module/](octane-pci-module/README.md) | OCTANE PCI module (the Octane PCI card cage) | The OCTANE PCI module is the optional three-slot PCI card cage of the Octane and Octane2. |
-| [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | PCI vendor `0x1045`, device `0xc861`. |
+| [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | Also written Opti 82C861, OPTi 82C861 FireLink, "the OPTi USB chip" or PCI `1045:c861`; on the Fuel it is the... |
 | [pci-shoebox/](pci-shoebox/README.md) | PCI shoebox: the Origin 2000 PCI carrier assembly | The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. |
 | [pci-shoehorn/](pci-shoehorn/README.md) | PCI shoehorn (the single-slot XIO-to-PCI adapter, 030-1275) | The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. |
 | [pic/](pic/README.md) | PIC | Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a... |
@@ -159,9 +160,3 @@
 | [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Also known as: XT-FC-2P (030-0927-00x, Origin 2000, Origin 200 and Onyx2), X9-FC-2P (013-2119-00x, Octane and... |
 | [xthd/](xthd/README.md) | XT-HD (XT-HDIO): the HD I/O option board for Onyx2 and Origin | Status: first pass, not independently reviewed. |
 | [z85c30/](z85c30/README.md) | Z85C30 serial communications controller | The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each... |
-
-## ecplp
-
-| Page | Title | Summary |
-|---|---|---|
-| [ecp-fuel-public.md](ecplp/ecp-fuel-public.md) | Fuel parallel port: who owns the ECP FIFO, and what public drivers expect of an ECP test-mode FIFO | The Fuel's ECP FIFO is a byte register in the IOC3's SuperIO aperture, separate from the IOC3's own parallel DMA... |
