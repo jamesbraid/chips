@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95 -->
+<!-- input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a -->
 
 # Hub memory and directory register layouts and constants outside the census
 
@@ -17,7 +17,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_io_protect` | 0x200000 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_IO_PROTECT (offset and name) |
 | `md_io_prot_ovrrd` | 0x200008 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_IO_PROT_OVRRD (offset and name) |
 | `md_hspec_protect` | 0x200010 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_HSPEC_PROTECT (offset and name) |
-| `md_memory_config` | 0x200018 | rw | 64 |  |  | 0x1e7fbc3fffffff (established) | established | census: 3 sites, 3 routines (r); census: 13 sites, 12 routines (rw, indexed) |
+| `md_memory_config` | 0x200018 | rw | 64 |  |  | 0x1e7fbc3fffffff (inferred) | established | census: 3 sites, 3 routines (r); census: 13 sites, 12 routines (rw, indexed) |
 | `md_refresh_control` | 0x200020 | r | 64 |  |  | 0x400 (established) | established | census: 1 sites, 1 routines |
 | `md_fandop_cac_stat` | 0x200028 | r | 64 |  |  | 0xc0 (established) | established | census: 1 sites, 1 routines |
 | `md_mig_diff_thresh` | 0x200030 | rw | 64 |  |  | unknown | established | census: 6 sites, 3 routines |
@@ -389,7 +389,7 @@ Layout of the page migration candidate. The header's initiator and node-number m
 | `MD_DIR_SHARED` | 0x0 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Directory state shared, from the header's state constants. |
 | `MD_DIR_UNOWNED` | 0x7 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Directory state unowned, from the header's state constants. |
 | `MD_DIR_WAIT` | 0x5 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Directory state wait, from the header's state constants. |
-| `MD_MEMORY_CONFIG_RESET_DEFAULTS` | 0x1e7fbc3fffffff | established |  | Composite default of the memory configuration register, built from the header's default constant. The header gives it as a value software writes, not a reset read from hardware. Eight bank codes of 7, reply guarantee 15, both directory and ignore-ECC bits set, and the four timing fields at their header values. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
+| `MD_MEMORY_CONFIG_RESET_DEFAULTS` | 0x1e7fbc3fffffff | inferred |  | Composite default of the memory configuration register, built from the header's default constant. The header gives it as a value software writes, not a reset read from hardware. Eight bank codes of 7, reply guarantee 15, both directory and ignore-ECC bits set, and the four timing fields at their header values. The IRIX header defines the macro with this value, and the PROM writes it to the register. Whether the silicon resets to it is not shown: the table and the header are one lineage. |
 | `MD_MEM_BANKS_M_MODE` | 0x8 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank count in the header's M-mode build, the default when N mode is not configured. |
 | `MD_MEM_BANKS_N_MODE` | 0x4 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank count in the header's N-mode build (CONFIG_SGI_SN_N_MODE). |
 | `MD_MLAN_CTL_ACCESS_BYTES` | 0x8 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Access size in bytes of the one-wire control register in the shipped IRIX kernel accessor: its loads and stores there are doubleword (census context). Bit 33 belongs to the upper phase field, so a 32-bit access cannot write the whole register; that consequence follows from the field layout, not from a trace. |

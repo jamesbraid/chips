@@ -198,7 +198,7 @@ every bank code 7, reply guarantee `0xf`, directory-format and ignore-ECC bits b
 0, flash write timing 7, flash cycle timing 15, second timing pair 15 (bits 38:34) and 31 (bits 43:39); 54 bits are
 defined and the rest read zero. The composite default constant in the IRIX memory header evaluates to the same value
 but is the same lineage. The older paragraph above that calls the reset unknown and the table value "a value software
-writes" still holds as to hardware: this is software expectation, not an observed reset.
+writes" still holds as to hardware: this is software expectation, not an observed reset, and the register's reset is graded inferred in [registers-extra.md](registers-extra.md).
 
 **Operational values differ from reset.** The PROM read-modify-writes the register in two places. It reloads both
 flash timings from the flash configuration block (cycle 15, equal to reset; write 4, reset 7) and writes the second
@@ -459,6 +459,8 @@ Checklist: complete
 ## The part on the Hub's one-wire line (MD_MLAN_CTL, `0x2000a8`)
 
 Also searched as: Hub NIC, number-in-a-can, microlan, node-board identity part, DS2505, family code `0x0b`, "Laser:" serial.
+
+On a base Origin 200 (IP29 board) three ASICs each carry a one-wire master: this Hub's, the [Bridge](../bridge/README.md)'s and the [IOC3](../ioc3/README.md)'s MicroLAN engine (inferred, from the board's component list and each part's own register page). They serve different responders: IOC3 supplies the Ethernet address, Bridge the board identity, and the Hub reaches the DS2505-compatible memory that records the PIMM's population, part number, revision and barcode serial (the roles are software expectations from the PROM and IRIX readers described below). Crossbow's NIC register exists, but no source shows its MicroLAN controller doing anything (unknown).
 
 The Hub's line carries a Dallas manufacturing-data memory of **family code `0x0b`, the DS2505** (16 Kb add-only memory), not a MAC-address part and not a
 DS2502 (`0x09`). Established from the public IRIX 6.5.7m source: the PROM's Hub NIC read (`hub_nic_get`) runs the generic search-ROM walk on this register, then
