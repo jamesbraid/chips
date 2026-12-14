@@ -158,6 +158,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [address-map.md](ip35/address-map.md) | IP35 physical address map: processor-side spaces, Hub register and special windows, the PROM reset window, node low memory | The node field, unit bases, board-identification register, reset-window requirements and the OpenBSD start-up sequence. |
 | [boot-flash.md](ip35/boot-flash.md) | IP35 boot flash: the address windows and the two PROM positions | The IP35 node controller (Bedrock) drives a boot flash that holds the CPU PROM code and the system configuration and... |
 | [dual-boot.md](ip35/dual-boot.md) | IP35 family: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the IP35 family node boards (Origin 300 and 350, Fuel, Tezro), can firmware choose the byte... |
 | [graphics-widget-attach.md](ip35/graphics-widget-attach.md) | IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350 | Question. |
