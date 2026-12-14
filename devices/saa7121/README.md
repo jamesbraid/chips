@@ -5,6 +5,8 @@ and `sgival.dll` writes the NTSC and PAL set-up. The video DMA engine that feeds
 [software/visws/video-io.md](../../software/visws/video-io.md). No datasheet is held; this page records what the shipped drivers
 and public Linux drivers support.
 
+Also called: "Video Encoder", the ENC, `chip_7121` (SGI's driver names), the Visual Workstation's analogue video output encoder, an SAA7120 or SAA7121-family part. These chips are on the Visual Workstation 320 and 540, not the O2; no held evidence puts either on an O2.
+
 ## Identification
 
 | Fact | Label | Basis |
@@ -53,3 +55,38 @@ inputs are the receive-port and trigger registers.
 An I2C slave at `0x88` that accepts byte writes to `0x26` to `0x7f` and stores them (the `sgival.dll` writes above are
 write-only; the driver's shadow copy means it never needs to read back). No read-only status is used. Output pixels can be
 dropped.
+
+## Behaviour summary
+
+Source key: [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver page](../../software/visws/analog-video-option.md); [lib] is `sgival.dll` 5.2.2. No Philips data sheet is held (a search of the Library for SAA7120 and SAA7121 finds only Linux sources), so ratings are for what the shipped code does, not for the chip.
+
+- **Reset values.** Unknown: every register's power-on value; would be settled by the Philips data sheet for the part or a read before the first write on real hardware. The driver keeps a shadow copy and never reads the chip back ([driver] cache rule, software expectation). The model resets every register to 0 (approximation).
+- **Bring-up.** At start-up the driver writes every register of its table through the I2C master, from a registry entry or the table's default, and the library writes the burst, subcarrier and timing values when the standard changes: 525-line burst start `0x19`, end `0x1d`, subcarrier `1f 7c f0 21`; 625-line burst start `0x21`, end `0x1d`, subcarrier `cb 8a 09 2a` ([lib] `AnalogSetTiming`; software expectation, and the values equal Linux `saa7127.c`'s). Order beyond that is in [presence and load](../../software/visws/analog-video-option.md#presence-and-load).
+- **Interrupts and DMA.** None used by the driver (software expectation). The encoder has no DMA of its own: it takes the output channel's digital stream, which the channel's DMA fills ([video-io.md](../../software/visws/video-io.md#dma-model)).
+- **Ordering and timing.** Writes are byte transfers on the master ([master section](../../software/visws/analog-video-option.md#the-i2c-master-at-0xff005000)); the driver keeps a cache and retries each write twice on a timeout. Chip settling times are unknown (data sheet).
+- **Errors.** The encoder has no readable status in the driver's table (the model needs no read-only status); missing acknowledge and bus errors belong to the master.
+- **Revisions.** SAA7120 or SAA7121 rather than SAA7127 is inferred from the missing `0x2d` output port control and RGB gains ([identification](#identification)).
+- **Pixel formats and algorithms.** Input is the 8-bit digital stream of the output video channel ([front end](../../software/visws/video-io.md#the-analogue-front-end-sgijacksys)). Unknown: the stream's format selection (`0x3a` input port control and `0x6b` receive port control bit meanings) and the encoder's modulation, filtering and gamma; would be settled by the data sheet. The model drops output pixels.
+- **Errata.** Unknown: no erratum source held; would be settled by a Philips errata sheet.
+- **Board wiring.** Write address `0x88` on the master at `0xff005000`, registers `0x26` to `0x7f` (established, [driver] chip table). Which jacks the encoder drives (composite and S-Video, inferred) and how its sync inputs reach the video channel are described in [what the board is](../../software/visws/analog-video-option.md#what-the-board-is); the pin-level wiring is unknown.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers SGI's driver exposes](#registers-sgis-driver-exposes) |
+| reset values | Unknown: the power-on value of each register; would be settled by the Philips data sheet for the part or a read before the first write on real hardware |
+| bring-up sequence | [Behaviour summary](#behaviour-summary) and [presence and load](../../software/visws/analog-video-option.md#presence-and-load) |
+| interrupts | [Behaviour summary](#behaviour-summary) |
+| DMA and descriptor formats | [Behaviour summary](#behaviour-summary) |
+| byte order | [The I2C master](../../software/visws/analog-video-option.md#the-i2c-master-at-0xff005000): every register is one byte, sent as a serial byte transfer, so no multi-byte ordering arises |
+| error behaviour | [Behaviour summary](#behaviour-summary) |
+| timing and ordering | [Behaviour summary](#behaviour-summary) |
+| revision differences | [Identification](#identification) |
+| software expectations | [Registers SGI's driver exposes](#registers-sgis-driver-exposes) and [what a model needs](#what-a-model-needs) |
+| pixel formats and arithmetic | [Behaviour summary](#behaviour-summary) |
+| algorithms | Unknown: the encoder's modulation and filtering; would be settled by the Philips data sheet for the part |
+| errata and driver workarounds | Unknown: no erratum sheet held and the driver names no workaround; would be settled by a Philips errata sheet |
+| board wiring | [Behaviour summary](#behaviour-summary) and [what the board is](../../software/visws/analog-video-option.md#what-the-board-is) |
+
+Checklist: complete
