@@ -108,6 +108,18 @@ page does not name them.
   PCI devices and lists Origin 300 support. It does not give the width negotiated in an installed
   slot. The chip on those boards, and the one bus-width flag it reads, are on [tigon.md](../../devices/tigon/README.md).
 
+## The rear XIO connector and which port it uses
+
+- The Origin 300 User's Guide 007-4365-002 (printed p. 8) describes the rear XIO connector: "This Crosstown2 connector connects an SGI
+  Origin 300 server to an InfiniteReality graphics pipeline. This connection is made with a NUMAlink 3 cable at 800 MB/s in each
+  direction." Established (manual statement). The same page says a peer-attached PCI expansion module connects through the LINK
+  (NUMAlink) connector. No held manual says the connector also takes P-brick and X-brick enclosures; that is unknown.
+- Inferred: the XBridge crossbar section serves the connector, since the Bedrock's own XIO port is the host port `0xa`. Unknown: which of
+  ports 8 to `0xd` it is wired to. Would be settled by `hinv` or the hardware graph of an Onyx 300 with a graphics brick, or by the
+  per-link widget-present status for links 8 to `0xd`.
+- Unknown: which host port (A or B) a boot I-brick uses on an Origin 3000, and what revision line it reports. 108-0240-002 names both ports
+  without a boot-path rule; [the P-brick page](pbrick.md) states a similar unknown.
+
 ## Unknown
 
 | Open item | Evidence that would settle it |
