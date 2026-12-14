@@ -200,7 +200,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":389,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":390,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":391,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":401,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":401,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":405,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":410,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"located","row":421,"section":"Readings: `IP27/unix`","state":"Partial"}
@@ -962,7 +962,7 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":1791,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1792,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue","grade":"named-only","row":1793,"section":"The byte lane question (settled at the PCI level; one residue)","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#the-windows-established-pcibr_addr_pci_to_xio-0xff555600-and-the-register-helpers","grade":"named-only","row":1794,"section":"The windows (established, `pcibr_addr_pci_to_xio`, `0xff555600`, and the register helpers)","state":"To do"}
+{"doc":"devices/tiocp/README.md#behaviour-checklist","grade":"named-only","row":1794,"section":"Behaviour checklist","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":1795,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1796,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":1797,"section":"The chain, in call order","state":"To do"}
@@ -1025,7 +1025,7 @@
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1854,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1855,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1856,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#what-identifies-a-pic-established-pic_attach2-in-pico-read-in-full","grade":"named-only","row":1857,"section":"What identifies a PIC (established, `pic_attach2` in `pic.o`, read in full)","state":"To do"}
+{"doc":"devices/pic/README.md#what-identifies-a-pic-software-expectation-pic_attach2-in-pico-read-in-full","grade":"named-only","row":1857,"section":"What identifies a PIC (software expectation, `pic_attach2` in `pic.o`, read in full)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1859,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1860,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -1079,9 +1079,9 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":1908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/pic/README.md#probing-a-slot-pcibr_slot_info_init-0xffb36020","grade":"named-only","row":1909,"section":"Probing a slot (`pcibr_slot_info_init`, `0xffb36020`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1910,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established","grade":"named-only","row":1911,"section":"`tiocp_attach`, `0xff569f40` (established)","state":"To do"}
+{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-software-expectation","grade":"named-only","row":1911,"section":"`tiocp_attach`, `0xff569f40` (software expectation)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1912,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established","grade":"named-only","row":1913,"section":"`tiocp_attach`, `0xff569f40` (established)","state":"To do"}
+{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-software-expectation","grade":"named-only","row":1913,"section":"`tiocp_attach`, `0xff569f40` (software expectation)","state":"To do"}
 {"doc":"devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0","grade":"named-only","row":1914,"section":"SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)","state":"To do"}
 {"doc":"platforms/ip27/pci-discovery.md#pci-discovery-and-the-origin-200-device-number-map","grade":"named-only","row":1915,"section":"PCI discovery and the Origin 200 device-number map","state":"To do"}
 {"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":1916,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
@@ -1150,7 +1150,7 @@
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"understood","row":1979,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"Done"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"understood","row":1980,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"Done"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"understood","row":1981,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"Done"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":1982,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":1982,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"understood","row":1983,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"Done"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"understood","row":1984,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"Done"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":1985,"section":"Access sequences","state":"To do"}
@@ -2542,7 +2542,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6034,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6036,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":6043,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":6044,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":6044,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":6045,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6050,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6051,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -3183,7 +3183,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11791,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":11793,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":11795,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"located","row":11796,"section":"Reset and firmware (sequencer) load","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11796,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":11797,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":11798,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":11799,"section":"Done queue and consumer index","state":"To do"}
@@ -3191,7 +3191,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":11801,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":11803,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":11804,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"located","row":11805,"section":"Completion and the FCP response","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":11805,"section":"Done queue and consumer index","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11806,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11807,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11810,"section":"Composition","state":"To do"}
@@ -3199,7 +3199,7 @@
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11812,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":11813,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":11816,"section":"Serial SEEPROM (identity store)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"located","row":11817,"section":"Posting: producer index and command doorbell","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11817,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11818,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11820,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11821,"section":"Evidence and grading","state":"To do"}
@@ -3208,7 +3208,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11834,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11835,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11839,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":11840,"section":"Done queue and consumer index","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"named-only","row":11840,"section":"Queue and status-block setup (how the chip finds the rings)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11841,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11844,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11852,"section":"Evidence and grading","state":"To do"}
@@ -4430,7 +4430,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15933,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15934,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15938,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"understood","row":15939,"section":"Done queue and consumer index","state":"Done"}
+{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"named-only","row":15939,"section":"Queue and status-block setup (how the chip finds the rings)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15940,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15943,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":15951,"section":"Evidence and grading","state":"To do"}
@@ -4454,7 +4454,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15974,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15975,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":15976,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"understood","row":15978,"section":"Posting: producer index and command doorbell","state":"Done"}
+{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15978,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":15979,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15980,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15981,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4489,7 +4489,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16054,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":16056,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":16058,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":16059,"section":"Reset and firmware (sequencer) load","state":"Done"}
+{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":16059,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":16060,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":16061,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":16062,"section":"Done queue and consumer index","state":"To do"}
@@ -4497,7 +4497,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":16064,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":16066,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":16067,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":16068,"section":"Completion and the FCP response","state":"Done"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":16068,"section":"Done queue and consumer index","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16069,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":16070,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":16073,"section":"Composition","state":"To do"}
@@ -5545,7 +5545,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":18824,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":18825,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":18826,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":18836,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":18836,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18840,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18845,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18856,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -6558,7 +6558,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23573,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23575,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":23582,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":23583,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":23583,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":23584,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23589,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23590,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -7055,10 +7055,10 @@
 {"doc":"devices/bridge/README.md#register-inventory","grade":"named-only","row":25679,"section":"Register inventory","state":"To do"}
 {"doc":"","grade":"named-only","row":25680,"section":"","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":25681,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":25682,"section":"Registers whose use is established by reading the code","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":25683,"section":"Established sequences","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":25682,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":25683,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":25684,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":25685,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":25685,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":25686,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":25687,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":25688,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -7071,7 +7071,7 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":25695,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":25696,"section":"Against the public drivers","state":"To do"}
 {"doc":"devices/pic/README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00","grade":"named-only","row":25697,"section":"PROM set-up of a PIC in `main_three` (`0xffab0c00`)","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":25698,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":25698,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":25699,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":25700,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":25701,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -7082,8 +7082,8 @@
 {"doc":"","grade":"named-only","row":25706,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":25707,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":25708,"section":"","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":25709,"section":"Registers whose use is established by reading the code","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":25710,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":25709,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":25710,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":25711,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":25712,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":25713,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -7410,7 +7410,7 @@
 {"doc":"devices/l1/readings/IP35-sduart.a-sio_l1.o.md#readings-ip35usrcpusysgenip35bootsduartasio_l1o","grade":"located","row":27632,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_l1.o)`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-sduart.a-sio_l1.o.md#readings-ip35usrcpusysgenip35bootsduartasio_l1o","grade":"located","row":27633,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_l1.o)`","state":"Partial"}
 {"doc":"","grade":"named-only","row":27637,"section":"","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#the-error-path-in-1054-established","grade":"named-only","row":27669,"section":"The error path in 10.54 (established)","state":"To do"}
+{"doc":"devices/tiocp/prom-attach.md#the-error-path-in-1054-software-expectation","grade":"named-only","row":27669,"section":"The error path in 10.54 (software expectation)","state":"To do"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27689,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27690,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
@@ -7967,7 +7967,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32655,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":32656,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":32657,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":32667,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":32667,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32671,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32674,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":32684,"section":"","state":"To do"}
@@ -8340,7 +8340,7 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":33477,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33478,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/ioc3/coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue","grade":"named-only","row":33479,"section":"The byte lane question (settled at the PCI level; one residue)","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#the-windows-established-pcibr_addr_pci_to_xio-0xff555600-and-the-register-helpers","grade":"named-only","row":33480,"section":"The windows (established, `pcibr_addr_pci_to_xio`, `0xff555600`, and the register helpers)","state":"To do"}
+{"doc":"devices/tiocp/README.md#behaviour-checklist","grade":"named-only","row":33480,"section":"Behaviour checklist","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":33481,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33482,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33483,"section":"The chain, in call order","state":"To do"}
@@ -8403,7 +8403,7 @@
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33540,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33541,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33542,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#what-identifies-a-pic-established-pic_attach2-in-pico-read-in-full","grade":"named-only","row":33543,"section":"What identifies a PIC (established, `pic_attach2` in `pic.o`, read in full)","state":"To do"}
+{"doc":"devices/pic/README.md#what-identifies-a-pic-software-expectation-pic_attach2-in-pico-read-in-full","grade":"named-only","row":33543,"section":"What identifies a PIC (software expectation, `pic_attach2` in `pic.o`, read in full)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33545,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33546,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -8457,9 +8457,9 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":33594,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/pic/README.md#probing-a-slot-pcibr_slot_info_init-0xffb36020","grade":"named-only","row":33595,"section":"Probing a slot (`pcibr_slot_info_init`, `0xffb36020`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33596,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established","grade":"named-only","row":33597,"section":"`tiocp_attach`, `0xff569f40` (established)","state":"To do"}
+{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-software-expectation","grade":"named-only","row":33597,"section":"`tiocp_attach`, `0xff569f40` (software expectation)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33598,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established","grade":"named-only","row":33599,"section":"`tiocp_attach`, `0xff569f40` (established)","state":"To do"}
+{"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-software-expectation","grade":"named-only","row":33599,"section":"`tiocp_attach`, `0xff569f40` (software expectation)","state":"To do"}
 {"doc":"devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0","grade":"named-only","row":33600,"section":"SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)","state":"To do"}
 {"doc":"platforms/ip27/pci-discovery.md#pci-discovery-and-the-origin-200-device-number-map","grade":"named-only","row":33601,"section":"PCI discovery and the Origin 200 device-number map","state":"To do"}
 {"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":33602,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
@@ -9794,7 +9794,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37587,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37589,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":37596,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":37597,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":37597,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":37598,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37603,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37604,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -10433,7 +10433,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43643,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":43645,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":43647,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"located","row":43648,"section":"Reset and firmware (sequencer) load","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43648,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":43649,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":43650,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":43651,"section":"Done queue and consumer index","state":"To do"}
@@ -10441,7 +10441,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":43653,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":43655,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":43656,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"located","row":43657,"section":"Completion and the FCP response","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":43657,"section":"Done queue and consumer index","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43658,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43659,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43662,"section":"Composition","state":"To do"}
@@ -10449,7 +10449,7 @@
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43664,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":43665,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":43668,"section":"Serial SEEPROM (identity store)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"located","row":43669,"section":"Posting: producer index and command doorbell","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43669,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43670,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43672,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43673,"section":"Evidence and grading","state":"To do"}
@@ -10458,7 +10458,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43686,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43687,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43691,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"located","row":43692,"section":"Done queue and consumer index","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"named-only","row":43692,"section":"Queue and status-block setup (how the chip finds the rings)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43693,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43696,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43704,"section":"Evidence and grading","state":"To do"}
@@ -11516,7 +11516,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47500,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":47502,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":47504,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":47505,"section":"Reset and firmware (sequencer) load","state":"Done"}
+{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":47505,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":47506,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":47507,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":47508,"section":"Done queue and consumer index","state":"To do"}
@@ -11524,7 +11524,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":47510,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":47512,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":47513,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":47514,"section":"Completion and the FCP response","state":"Done"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":47514,"section":"Done queue and consumer index","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47515,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":47516,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":47519,"section":"Composition","state":"To do"}
@@ -12503,7 +12503,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50326,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":50327,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":50328,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":50338,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":50338,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50342,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50345,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":50355,"section":"","state":"To do"}
@@ -13025,7 +13025,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53864,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53866,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":53873,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":53874,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":53874,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":53875,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53880,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53881,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -13364,9 +13364,9 @@
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55732,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55733,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":55734,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":55735,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55735,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/pic/README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00","grade":"named-only","row":55736,"section":"PROM set-up of a PIC in `main_three` (`0xffab0c00`)","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":55737,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":55737,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55738,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55739,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/ioc4/README.md#control-gpio-and-the-unnamed-0x24","grade":"named-only","row":55740,"section":"Control, GPIO and the unnamed `0x24`","state":"To do"}
@@ -13374,7 +13374,7 @@
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55742,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55743,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55744,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":55745,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55745,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55746,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55747,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":55748,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
@@ -13405,14 +13405,14 @@
 {"doc":"devices/pic/facts-outside-census.md#what-the-6530-kernel-does-with-these-registers-before-writing-them-established-as-code","grade":"named-only","row":55773,"section":"What the 6.5.30 kernel does with these registers before writing them (established as code)","state":"To do"}
 {"doc":"","grade":"named-only","row":55774,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55775,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":55776,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":55776,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55777,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55778,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55779,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55780,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":55781,"section":"Access sequences","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":55782,"section":"Established sequences","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":55783,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":55782,"section":"Software expectation sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":55783,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":55784,"section":"Access sequences","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55785,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":55786,"section":"Access sequences","state":"To do"}
@@ -13430,10 +13430,10 @@
 {"doc":"devices/bridge/README.md#register-inventory","grade":"named-only","row":55798,"section":"Register inventory","state":"To do"}
 {"doc":"","grade":"named-only","row":55799,"section":"","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":55800,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":55801,"section":"Registers whose use is established by reading the code","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":55802,"section":"Established sequences","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55801,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":55802,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":55803,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":55804,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":55804,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55805,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55806,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55807,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -13446,7 +13446,7 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55814,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":55815,"section":"Against the public drivers","state":"To do"}
 {"doc":"devices/pic/README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00","grade":"named-only","row":55816,"section":"PROM set-up of a PIC in `main_three` (`0xffab0c00`)","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":55817,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55817,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":55818,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55819,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":55820,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -13457,8 +13457,8 @@
 {"doc":"","grade":"named-only","row":55825,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55826,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55827,"section":"","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":55828,"section":"Registers whose use is established by reading the code","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":55829,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55828,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55829,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":55830,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":55831,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":55832,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -15801,7 +15801,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66258,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":66259,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":66260,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":66270,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":66270,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66274,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66277,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":66287,"section":"","state":"To do"}
@@ -16614,7 +16614,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70374,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70376,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":70383,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":70384,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":70384,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":70385,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70388,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70389,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -17115,7 +17115,7 @@
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":74019,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":74021,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":74037,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/tiocp/prom-attach.md#the-error-path-in-1054-established","grade":"named-only","row":74072,"section":"The error path in 10.54 (established)","state":"To do"}
+{"doc":"devices/tiocp/prom-attach.md#the-error-path-in-1054-software-expectation","grade":"named-only","row":74072,"section":"The error path in 10.54 (software expectation)","state":"To do"}
 {"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":74096,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":74254,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":74255,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -18110,7 +18110,7 @@
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80078,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":80080,"section":"Attach failure codes","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":80082,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":80083,"section":"Reset and firmware (sequencer) load","state":"Done"}
+{"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":80083,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":80084,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":80085,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":80086,"section":"Done queue and consumer index","state":"To do"}
@@ -18118,7 +18118,7 @@
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":80088,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":80090,"section":"ADISC accept (address discovery)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":80091,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":80092,"section":"Completion and the FCP response","state":"Done"}
+{"doc":"devices/xio_fc/README.md#done-queue-and-consumer-index","grade":"named-only","row":80092,"section":"Done queue and consumer index","state":"To do"}
 {"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80093,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":80094,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":80097,"section":"Composition","state":"To do"}
@@ -18916,7 +18916,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82914,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82915,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82916,"section":"What this page covers, and what it does not","state":"To do"}
-{"doc":"devices/scan/README.md#call-chain-established","grade":"understood","row":82917,"section":"Call chain (established)","state":"Done"}
+{"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82917,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
 {"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82918,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82919,"section":"What this page covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82920,"section":"What this page covers, and what it does not","state":"To do"}
@@ -18943,8 +18943,8 @@
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":83016,"section":"What this page covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83017,"section":"The command record","state":"To do"}
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":83018,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"named-only","row":83019,"section":"Objects (established, every routine read)","state":"To do"}
-{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"named-only","row":83020,"section":"Objects (established, every routine read)","state":"To do"}
+{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"named-only","row":83019,"section":"Objects (software expectation, every routine read)","state":"To do"}
+{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"named-only","row":83020,"section":"Objects (software expectation, every routine read)","state":"To do"}
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":83021,"section":"What this census covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83022,"section":"The command record","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":83023,"section":"What this page covers, and what it does not","state":"To do"}
@@ -18952,7 +18952,7 @@
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83025,"section":"The command record","state":"To do"}
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83026,"section":"The command record","state":"To do"}
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":83027,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established","grade":"located","row":83028,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (established)","state":"Partial"}
+{"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation","grade":"located","row":83028,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (software expectation)","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":83071,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":83080,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83081,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -19028,7 +19028,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83392,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83393,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83394,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/scan/README.md#call-chain-established","grade":"located","row":83395,"section":"Call chain (established)","state":"Partial"}
+{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83395,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83396,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83397,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83398,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -19183,7 +19183,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":83707,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":83708,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":83709,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":83719,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":83719,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83723,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83728,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83730,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -19987,7 +19987,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"named-only","row":85613,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"named-only","row":85615,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":85625,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/l1/README.md#baud-rate-and-programming-sequence-established","grade":"understood","row":85626,"section":"Baud rate and programming sequence (established)","state":"Done"}
+{"doc":"devices/l1/README.md#baud-rate-and-programming-sequence-software-expectation","grade":"understood","row":85626,"section":"Baud rate and programming sequence (software expectation)","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85627,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85628,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85629,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
@@ -20003,7 +20003,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85639,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85640,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85641,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
-{"doc":"devices/l1/README.md#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full","grade":"understood","row":85642,"section":"Packet framing (established, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)","state":"Done"}
+{"doc":"devices/l1/README.md#packet-framing-software-expectation-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full","grade":"understood","row":85642,"section":"Packet framing (software expectation, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85643,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85644,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85645,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
@@ -20012,7 +20012,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85648,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85649,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85650,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
-{"doc":"devices/l1/README.md#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full","grade":"understood","row":85651,"section":"Packet framing (established, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)","state":"Done"}
+{"doc":"devices/l1/README.md#packet-framing-software-expectation-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full","grade":"understood","row":85651,"section":"Packet framing (software expectation, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85652,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"understood","row":85653,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85654,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
@@ -20314,7 +20314,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88419,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88421,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":88428,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":88429,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":88429,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":88430,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88435,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88436,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -20744,9 +20744,9 @@
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90400,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90401,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":90402,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":90403,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90403,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/pic/README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00","grade":"named-only","row":90404,"section":"PROM set-up of a PIC in `main_three` (`0xffab0c00`)","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":90405,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":90405,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90406,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90407,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"devices/ioc4/README.md#control-gpio-and-the-unnamed-0x24","grade":"named-only","row":90408,"section":"Control, GPIO and the unnamed `0x24`","state":"To do"}
@@ -20754,7 +20754,7 @@
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90410,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90411,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90412,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":90413,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90413,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90414,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90415,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"devices/bridge/README.md#widget-block-the-registers-every-xio-widget-carries-offsets-0x0-to-0x70","grade":"named-only","row":90416,"section":"Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)","state":"To do"}
@@ -20785,14 +20785,14 @@
 {"doc":"devices/pic/facts-outside-census.md#what-the-6530-kernel-does-with-these-registers-before-writing-them-established-as-code","grade":"named-only","row":90441,"section":"What the 6.5.30 kernel does with these registers before writing them (established as code)","state":"To do"}
 {"doc":"","grade":"named-only","row":90442,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90443,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":90444,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":90444,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90445,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90446,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90447,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90448,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":90449,"section":"Access sequences","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":90450,"section":"Established sequences","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":90451,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":90450,"section":"Software expectation sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":90451,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":90452,"section":"Access sequences","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90453,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":90454,"section":"Access sequences","state":"To do"}
@@ -20810,10 +20810,10 @@
 {"doc":"devices/bridge/README.md#register-inventory","grade":"named-only","row":90466,"section":"Register inventory","state":"To do"}
 {"doc":"","grade":"named-only","row":90467,"section":"","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":90468,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":90469,"section":"Registers whose use is established by reading the code","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":90470,"section":"Established sequences","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90469,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":90470,"section":"Software expectation sequences","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":90471,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
-{"doc":"devices/bridge/README.md#established-sequences","grade":"named-only","row":90472,"section":"Established sequences","state":"To do"}
+{"doc":"devices/bridge/README.md#software-expectation-sequences","grade":"named-only","row":90472,"section":"Software expectation sequences","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90473,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90474,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90475,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -20826,7 +20826,7 @@
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90482,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":90483,"section":"Against the public drivers","state":"To do"}
 {"doc":"devices/pic/README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00","grade":"named-only","row":90484,"section":"PROM set-up of a PIC in `main_three` (`0xffab0c00`)","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":90485,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90485,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":90486,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90487,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":90488,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -20837,8 +20837,8 @@
 {"doc":"","grade":"named-only","row":90493,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":90494,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":90495,"section":"","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":90496,"section":"Registers whose use is established by reading the code","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-established-by-reading-the-code","grade":"named-only","row":90497,"section":"Registers whose use is established by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90496,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90497,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":90498,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":90499,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":90500,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -21680,7 +21680,7 @@
 {"doc":"platforms/ip32/prom-assets.md#background-gradient","grade":"named-only","row":104980,"section":"Background gradient","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":104981,"section":"Glyph and font format","state":"To do"}
 {"doc":"platforms/ip27/prom-change-node-id.md#the-mappings-that-make-the-window-safe-established","grade":"named-only","row":105040,"section":"The mappings that make the window safe (established)","state":"To do"}
-{"doc":"devices/pic/README.md#reset-expectations","grade":"understood","row":105800,"section":"Reset expectations","state":"Done"}
+{"doc":"devices/pic/README.md#reset-expectations","grade":"named-only","row":105800,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":106311,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":106319,"section":"Boot menu and monitor commands","state":"To do"}
 {"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":106320,"section":"Monitor commands (established)","state":"To do"}
@@ -21816,7 +21816,7 @@
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":106955,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":106956,"section":"Secondary cache sizing (established)","state":"To do"}
 {"doc":"devices/crime/README.md#against-the-published-specification","grade":"named-only","row":106966,"section":"Against the published specification","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":106968,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":106968,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"","grade":"named-only","row":106972,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106973,"section":"","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":106980,"section":"1. The mode word and HEART","state":"To do"}

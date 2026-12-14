@@ -54,7 +54,7 @@ offset in the public Linux `struct tiocp`, except `+0x80000`:
 Agreement by offset between a software accessor and a driver's header is two software readings meeting; it is
 **inferred** for every row, never a hardware measurement, and fills no field.
 
-### Two places where the shared code says the TIOCP differs from PIC (both established)
+### Two places where the shared code says the TIOCP differs from PIC (both software expectation)
 
 - **Register `+0x48` (link-layer control on the other chips) does not exist.** `pcireg_llp_cfg_get` (`pcibr.o`
   `0x10bb4`, read in full) branches on the record's chip type or the raw part number. A record of type 3 reaches the
@@ -69,7 +69,7 @@ Agreement by offset between a software accessor and a driver's header is two sof
   `+0x80000` are therefore not accesses a TIOCP ever makes: they are the scanner crediting the panic-guarded read to the
   TIOCP variant. Treat that census row as a scanner artifact. The Linux structure has no `+0x80000` register either; it
   has internal translation RAM only, in two copies (`+0x10000` with automatic parity, `+0x14000` with manual parity).
-  The `+0x14000` copy is in no IRIX accessor: **unknown** on the IRIX side, **established** as a public driver's
+  The `+0x14000` copy is in no IRIX accessor: **unknown** on the IRIX side, **software expectation** as a public driver's
   structure.
 
 ### Facts the shipped code does not hold but the public driver states (all driver naming, none measured)

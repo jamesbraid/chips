@@ -28,7 +28,7 @@ The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first ca
 | `0xbfc00bd8` (the one-halfword memory-bank setter) | `memcfg` read-modify-write | after the stores above |
 | `0xbfc00f1c`, `0xbfc00f2c` | `gio_burst` store 1, `gio_delay` store 242 | |
 
-070-8086-002 starts with a `parity_clear` store and a flush read and has no `0x1faa0000` probe. **Established [binary]** for the sequence.
+070-8086-002 starts with a `parity_clear` store and a flush read and has no `0x1faa0000` probe. **Software expectation [binary]** for the sequence.
 
 So, on the continuing path, the first PIC1 register store is `parity_clear` at `0xbfc00250`, and the only reads that precede the first store to the same register are value-discarded loads of `cpuctrl` (and `sysid`, which is read-only). No path reads a writable PIC1 register and uses what it got before writing it.
 
@@ -44,7 +44,7 @@ So, on the continuing path, the first PIC1 register store is `parity_clear` at `
 ## What the first writes imply
 
 - **`cpuctrl`.** The first full-word store sets `slave` and `mpr` and clears the other 14 bits, among them `gfx_reset_n` (bit 15, active low), so the first store asserts the graphics reset. The PROM's start-up
-  code never sets bit 15; the graphics scans do. The PROM therefore makes no assumption about the previous state of any `cpuctrl` bit. **Established [binary]**; it gives no reset value.
+  code never sets bit 15; the graphics scans do. The PROM therefore makes no assumption about the previous state of any `cpuctrl` bit. **Software expectation [binary]**; it gives no reset value.
 - **The flush read.** The PROM follows its PIC1 stores with a `cpuctrl` load, and on the zero path the first such load (`0xbfc00258`) comes before any store to `cpuctrl`. It must complete without a bus error from reset. **Inferred**: no document
   states it; a read that raised a bus error would enter the exception vector at that instruction.
 - **`sysid` and `mode`.** Read-only registers that report the board's straps. Their values are board constants, not reset defaults. The schematic's sheet 8 is not held in the Library (searched by number and title),
@@ -73,7 +73,7 @@ away. Rev C addresses unless named; Rev D repeats the order at shifted addresses
 | `vme_rmw` | none in the PROM; the kernel's byte read-modify-write helpers read it | a read with a side effect, after the PROM | not applicable |
 | `gdma_bufadr` to `gdma_nextdesc` | none anywhere | never accessed | unknown |
 
-**Result.** No register has an established reset value, and none has an inferred one: the PROM never depends on a value before its first write. The registers the PROM writes (or clears) before any
+**Result.** No register has an software expectation reset value, and none has an inferred one: the PROM never depends on a value before its first write. The registers the PROM writes (or clears) before any
 value-using read are `cpuctrl`, `memcfg0`, `memcfg1`, `parity_error` and the two address registers, `dabr`, `gio_burst` and `gio_delay`: a guest running the PROM never sees their reset values. The ones it can see are the
 read-only `mode` and `sysid` (board constants) and the group never written by held PROM or kernel code (`gio_slot0`, `gio_slot1`, `refresh_timer`, `tw_*`), which the PROM and kernel never read either. A model may start every
 register at zero; that is an **approximation**, and no held software distinguishes it from any other start value except in three places, each a **software expectation**:

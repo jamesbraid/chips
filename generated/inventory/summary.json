@@ -55112,7 +55112,7 @@
       "rows": 367,
       "shared_address": 0,
       "table": "functions in IP35/usr/cpu/sysgen/IP35boot/kernel.o",
-      "templated": 236,
+      "templated": 237,
       "to_do": 82,
       "understood_distinct": 30,
       "understood_with_open": 2
@@ -67237,27 +67237,27 @@
     },
     {
       "address_unknown": 0,
-      "done": 1,
+      "done": 0,
       "grades": {
         "located": 0,
-        "named-only": 1,
+        "named-only": 2,
         "no-software-dependency": 0,
-        "understood": 1,
+        "understood": 0,
         "undocumented": 1268
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "0.1",
+      "pct_done": "0.0",
       "pct_mentioned": "0.2",
-      "pct_partial_or_done": "0.1",
+      "pct_partial_or_done": "0.0",
       "reused": 0,
       "rows": 1270,
       "shared_address": 0,
       "table": "functions in firmware/ip35prom.img(ip35prom)",
       "templated": 0,
-      "to_do": 1269,
-      "understood_distinct": 1,
+      "to_do": 1270,
+      "understood_distinct": 0,
       "understood_with_open": 0
     },
     {
@@ -67318,25 +67318,25 @@
   "schema": 1,
   "tables": [
     {
-      "done": 627,
+      "done": 623,
       "grades": {
         "located": 5,
-        "named-only": 206,
+        "named-only": 210,
         "no-software-dependency": 0,
-        "understood": 627,
+        "understood": 623,
         "undocumented": 2522
       },
       "out_of_scope": 0,
       "partial": 5,
-      "pct_done": "18.7",
+      "pct_done": "18.5",
       "pct_mentioned": "24.9",
-      "pct_partial_or_done": "18.8",
+      "pct_partial_or_done": "18.7",
       "reused": 0,
       "rows": 3360,
       "table": "binaries",
       "templated": 4,
-      "to_do": 2728,
-      "understood_distinct": 626,
+      "to_do": 2732,
+      "understood_distinct": 622,
       "understood_with_open": 0
     },
     {
@@ -67345,13 +67345,13 @@
       "audited_real_pct": "85.0",
       "audited_sample": 20,
       "copies": 15953,
-      "copies_done": 1219,
-      "done": 946,
+      "copies_done": 1218,
+      "done": 945,
       "grades": {
         "located": 2805,
-        "named-only": 1680,
+        "named-only": 1681,
         "no-software-dependency": 0,
-        "understood": 946,
+        "understood": 945,
         "undocumented": 9066
       },
       "multi_unit": 0,
@@ -67365,18 +67365,18 @@
       "rows": 14497,
       "shared_address": 18,
       "table": "functions",
-      "templated": 3661,
-      "to_do": 10746,
-      "understood_distinct": 936,
+      "templated": 3662,
+      "to_do": 10747,
+      "understood_distinct": 935,
       "understood_with_open": 187
     },
     {
-      "done": 664,
+      "done": 663,
       "grades": {
         "located": 1861,
-        "named-only": 138,
+        "named-only": 139,
         "no-software-dependency": 0,
-        "understood": 664,
+        "understood": 663,
         "undocumented": 8969
       },
       "out_of_scope": 21681,
@@ -67388,8 +67388,8 @@
       "rows": 11632,
       "table": "functions (distinct names)",
       "templated": 1820,
-      "to_do": 9107,
-      "understood_distinct": 659,
+      "to_do": 9108,
+      "understood_distinct": 658,
       "understood_with_open": 154
     },
     {

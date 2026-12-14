@@ -33,15 +33,15 @@ contract.
   objects; their protocol is read, their use is not known.
 - Which router registers a selector names is **unknown**. The reset and idle values of the scan chain are unknown.
 
-## Call chain (established)
+## Call chain (software expectation)
 
 | step | routine | what it does | Grade |
 |---|---|---|---|
-| 1 | `router_acquire_port_info` (`kernel.o` `0x27bc`) | per router port, calls `read_rr_reg` twice with the node halfword at record +4, the halfword at record +504, and selector `2*port - 1` then `2*port - 2` (port is one-based, so `2*(port-1) + 1` and `2*(port-1)`). The first result (two doublewords) lands in the port record at offsets 0 and 8; the second goes to a stack buffer and only its first doubleword is kept, stored at port record +16. A zero return takes the error exit. | established |
-| 2 | `read_rr_reg` (`read_reg.o` `0x0`, 364 bytes) | the read-one-register command, below | established |
-| 3 | `simp_process_scancmd` (`smpl_jtagio.o` `0x478`) | validates, bit-reverses, hands the command to the packet layer and checks the reply | established |
-| 4 | `scancmd_to_irtr` (`smpl_jtagio.o` `0x8b4`) | wraps the command in an iRouter packet, sends it to the L1 and waits for the reply | established |
-| 5 | `IRouterWritePacket`, `IRouterReadPacket` (`irouter.o` `0x14`, `0x190`) | frame the packet into 127-byte sends and reassemble the reply | established |
+| 1 | `router_acquire_port_info` (`kernel.o` `0x27bc`) | per router port, calls `read_rr_reg` twice with the node halfword at record +4, the halfword at record +504, and selector `2*port - 1` then `2*port - 2` (port is one-based, so `2*(port-1) + 1` and `2*(port-1)`). The first result (two doublewords) lands in the port record at offsets 0 and 8; the second goes to a stack buffer and only its first doubleword is kept, stored at port record +16. A zero return takes the error exit. | software expectation |
+| 2 | `read_rr_reg` (`read_reg.o` `0x0`, 364 bytes) | the read-one-register command, below | software expectation |
+| 3 | `simp_process_scancmd` (`smpl_jtagio.o` `0x478`) | validates, bit-reverses, hands the command to the packet layer and checks the reply | software expectation |
+| 4 | `scancmd_to_irtr` (`smpl_jtagio.o` `0x8b4`) | wraps the command in an iRouter packet, sends it to the L1 and waits for the reply | software expectation |
+| 5 | `IRouterWritePacket`, `IRouterReadPacket` (`irouter.o` `0x14`, `0x190`) | frame the packet into 127-byte sends and reassemble the reply | software expectation |
 
 ## The command record
 
@@ -53,14 +53,14 @@ call it with 0 bits, so they clear only the 16-byte header and leave the payload
 share it; the kernel's one caller does not hold its own lock across the two reads either (it takes a spinlock only after
 both). `simp_jtag_close` frees the record; nothing in the held objects calls it.
 
-**Grade of the table.** Established, and checked against the routines' constants in this pass: the operation byte of word 0 (`0x88` in `read_rr_reg`, `0x83` in the scan-instruction and scan-data wrappers, `0x84` in the select wrapper, `0x80` in reset). The word 2 bit assignments are established from the stores as the cells say; what each bit means on the wire is inferred.
+**Grade of the table.** Software expectation, and checked against the routines' constants in this pass: the operation byte of word 0 (`0x88` in `read_rr_reg`, `0x83` in the scan-instruction and scan-data wrappers, `0x84` in the select wrapper, `0x80` in reset). The word 2 bit assignments are software expectation from the stores as the cells say; what each bit means on the wire is inferred.
 
-| header word | content (established from the stores) | Grade |
+| header word | content (software expectation from the stores) | Grade |
 |---|---|---|
-| word 0 | top byte is the operation: `0x88` read one router register (`read_rr_reg`), `0x80` reset (`simp_jtag_reset`), `0x83` scan an instruction or data register (`simp_jtag_scan_ir`, `simp_jtag_scan_dr`), `0x84` select (`simp_jtag_sel_sic`). The low 24 bits are cleared by the init. The reply is read back from this word: bits 15:8 of the reply's first word are a status byte (below). | established |
-| word 2 | bit 31: set by `scan_dr`, cleared by `scan_ir`, and set from the low bit of the second argument by `reset`. Bit 29 is cleared when the global `l3_bigend` is non-zero and set otherwise (below). Bit 27: the low bit of the global `psi`. Bits 15:8: the low byte of the global `state`. Bits 7:0: 1 for `scan_ir` and `scan_dr`, 0 otherwise (`read_rr_reg` clears them explicitly). | established |
-| word 3 | the number of bits in the payload: 197 for `read_rr_reg`, 192 for `sel_sic`, the caller's count for IR and DR scans. | established |
-| words 4 up | payload, `ceil(bits/32)` words. `sel_sic` stores six words: its second, third and fourth arguments, the fifth (a 64-bit value) split high word then low word, and the sixth; they fill its 192 bits exactly. Its seventh argument is the error buffer. | established |
+| word 0 | top byte is the operation: `0x88` read one router register (`read_rr_reg`), `0x80` reset (`simp_jtag_reset`), `0x83` scan an instruction or data register (`simp_jtag_scan_ir`, `simp_jtag_scan_dr`), `0x84` select (`simp_jtag_sel_sic`). The low 24 bits are cleared by the init. The reply is read back from this word: bits 15:8 of the reply's first word are a status byte (below). | software expectation |
+| word 2 | bit 31: set by `scan_dr`, cleared by `scan_ir`, and set from the low bit of the second argument by `reset`. Bit 29 is cleared when the global `l3_bigend` is non-zero and set otherwise (below). Bit 27: the low bit of the global `psi`. Bits 15:8: the low byte of the global `state`. Bits 7:0: 1 for `scan_ir` and `scan_dr`, 0 otherwise (`read_rr_reg` clears them explicitly). | software expectation |
+| word 3 | the number of bits in the payload: 197 for `read_rr_reg`, 192 for `sel_sic`, the caller's count for IR and DR scans. | software expectation |
+| words 4 up | payload, `ceil(bits/32)` words. `sel_sic` stores six words: its second, third and fourth arguments, the fifth (a 64-bit value) split high word then low word, and the sixth; they fill its 192 bits exactly. Its seventh argument is the error buffer. | software expectation |
 
 Globals (`smpl_jtagio.o` `.sdata`, read from the object): `max_sc_len` starts 0, `l3_bigend` starts 1, `psi` starts 0, the
 record pointer starts 0. `simp_jtag_open` stores its first argument in `max_sc_len` and 1 in `l3_bigend`. `psi` is never
@@ -69,7 +69,7 @@ successful IR or DR scan and 16 by any of `reset`, `scan_ir`, `scan_dr`, `sel_si
 `read_rr_reg` leave it alone on success. Its low byte is copied into word 2 bits 15:8 of the next IR or DR scan. What 0, 1 and
 16 stand for is unknown.
 
-## Reading one register: `read_rr_reg` (established)
+## Reading one register: `read_rr_reg` (software expectation)
 
 Arguments: a0 the node halfword (the router's node number as the kernel records it), a1 a packed brick position, a2 the
 selector, a3 a pointer for two doublewords, a4 a buffer for an error message.
@@ -90,7 +90,7 @@ So the 197-bit shift-out is read back as 128 bits starting 68 bits in; the 68 le
 the selector chooses inside the router (a multiplexer position is the only hint, from the routine name `extract_mux_data`) is
 unknown.
 
-### Packed position to address (established arithmetic, inferred reading)
+### Packed position to address (software expectation arithmetic, inferred reading)
 
 The routine uses the low 12 bits of `a1`. It passes the low 6 bits unchanged and re-encodes bits 11:6. Let `n = (a1 >> 6) & 0x3f` and
 `h = bit 5 of n` (bit 11 of `a1`). If `h` is 1 the tens digit is bits 4:2 of `n` and the units digit bits 1:0; if `h` is 0 the
@@ -102,10 +102,10 @@ The destination address is a **local-brick-style L1 address**: type 0 in bits 31
 in bits 17:12 and a task in bits 4:0, which is the public `l1.h` layout (agreement; the header gives type 0 as the L1 and tasks
 1 to 6). So the packed position is a bay in its low 6 bits and a rack number, held as a two-field decimal-style code, in bits
 11:6; the +1 makes the rack one-based. Inferred: the role (rack and bay) comes from the match with the public layout, the
-arithmetic is established. The task value `0xf` is **not** in the public header (it names tasks 1 to 6 only); the L1
+arithmetic is software expectation. The task value `0xf` is **not** in the public header (it names tasks 1 to 6 only); the L1
 firmware answers it (next section).
 
-### The L1 end of the scan command: task 15 (established, firmware 1.44.0)
+### The L1 end of the scan command: task 15 (software expectation, firmware 1.44.0)
 
 The L1 firmware image shipped with IRIX 6.5.30 (version 1.44.0, build stamp 20060717182038, ColdFire code loaded at
 `0xffe00000`) registers a local endpoint for **task 15 (`0xf`)** at `0xffe71842`, in the routine that also creates a queue
@@ -125,11 +125,11 @@ of local tasks (the table `packet_deliver` indexes for tasks 1 to 24); the other
 - Replies through `response_send` with one argument of type 1, a pointer to the same block and the same length, so the reply
   payload is the request block modified in place. Failure to send logs "Error sending Scan packet response".
 
-That grades the role of task 15 as **established**: it is a scan service, named so by its own queue and task strings and by the
+That grades the role of task 15 as **software expectation**: it is a scan service, named so by its own queue and task strings and by the
 message text that calls the function set boundary scan. The data format beyond the bit 31 flag and the header swap, what
 `0xffe7296c` shifts and into which chain, and how the kernel's 197-bit command maps to it are **unknown**. Settling test: read the routine at `0xffe7296c` and its callers in the L1 firmware image with `hostfacts.py --flat` and follow the 197-bit buffer from the caller to the shift loop; the chain's own wiring is not in software, so the mapping to physical chains stays unknown beyond that.
 
-## Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (established)
+## Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (software expectation)
 
 - A command whose bit count (word 3) is not below `max_sc_len` is refused with the message "Packet length exceeds maximum
   allowed by library." and a zero return.
@@ -155,19 +155,19 @@ message text that calls the function set boundary scan. The data format beyond t
   Any nonzero status byte is success; its other values are unused here. On success the payload words are copied to the output buffer
   unchanged, and the return is 1.
 
-## iRouter framing (established from the writer and reader)
+## iRouter framing (software expectation from the writer and reader)
 
 `IRouterWritePacket` sends a packet as a sequence of `sc_send` calls, each at most **127 bytes**: a 9-byte header and up to
 118 data bytes (it copies `min(remaining, 118)` per send). The header, as the receiver reads it, is:
 
 | offset | content | Grade |
 |---|---|---|
-| 0 to 3 | zero as sent | established |
-| 4 | `0x30` | established |
-| 5 | frame type: 1 first frame of a head packet (bit 7 of the node byte at +37 set), 2 first frame of any other packet, 3 each further frame of the same packet | established |
-| 6 | for type 1 the low 7 bits of the byte at +37 of the packet node (`IRouterMakePacket` fills it with a descending number and sets bit 7 on the head); zero otherwise | established |
-| 7, 8 | the data length of the whole packet, big-endian (as sent in every first-of-packet frame; a continuation frame carries zero here) | established |
-| 9 on | data | established |
+| 0 to 3 | zero as sent | software expectation |
+| 4 | `0x30` | software expectation |
+| 5 | frame type: 1 first frame of a head packet (bit 7 of the node byte at +37 set), 2 first frame of any other packet, 3 each further frame of the same packet | software expectation |
+| 6 | for type 1 the low 7 bits of the byte at +37 of the packet node (`IRouterMakePacket` fills it with a descending number and sets bit 7 on the head); zero otherwise | software expectation |
+| 7, 8 | the data length of the whole packet, big-endian (as sent in every first-of-packet frame; a continuation frame carries zero here) | software expectation |
+| 9 on | data | software expectation |
 
 The receiver, `IRouterReadPacket`, calls `sc_recv_intr` with the constant 4,000,000 (`0x3d0900`) as its time-out argument (unit
 unknown) and reads the 16 bits at offsets 4 and 5 as `0x3001`, `0x3002` or `0x3003`. For 1 and 2 it takes the length and, for 1, the
@@ -177,17 +177,17 @@ frame longer than the bytes outstanding, a type other than these three and a fai
 allocates 1056-byte nodes (a 32-byte header and room for the 1024-byte payload) and records the tag at +50, the descriptor count at +48
 and the destination address word at +40 (inferred from the stores; the routine is not decoded to the last field).
 
-## Objects (established, every routine read)
+## Objects (software expectation, every routine read)
 
-- `IP35/usr/cpu/sysgen/IP35boot/jtagio.a(read_reg.o)` (established): the read-one-register command. `read_rr_reg` (364 bytes)
+- `IP35/usr/cpu/sysgen/IP35boot/jtagio.a(read_reg.o)` (software expectation): the read-one-register command. `read_rr_reg` (364 bytes)
   builds a 197-bit scan command with operation byte `0x88` and sends it through `simp_process_scancmd`; `extract_mux_data` (208 bytes) then keeps 128 bits of the reply starting at bit 68 as two doublewords. Both routines are described above.
-- `IP35/usr/cpu/sysgen/IP35boot/jtagio.a(scancmd.o)` (established): the allocator for the command record. `scancmd_create` and
+- `IP35/usr/cpu/sysgen/IP35boot/jtagio.a(scancmd.o)` (software expectation): the allocator for the command record. `scancmd_create` and
   `scancmd_init` size it as `ceil(bits/32) + 4` words, `scancmd_destroy` returns at once for a null pointer and otherwise calls `kmem_free` with the size argument 4, not the length `scancmd_create` allocated; the free on `scancmd_create`'s own failure path also passes 4, and `scancmd_dump` is an empty routine that returns at once.
-- `IP35/usr/cpu/sysgen/IP35boot/jtagio.a(smpl_jtagio.o)` (established): the command layer. `simp_jtag_open`, `_close`, `_reset`,
+- `IP35/usr/cpu/sysgen/IP35boot/jtagio.a(smpl_jtagio.o)` (software expectation): the command layer. `simp_jtag_open`, `_close`, `_reset`,
   `_scan_ir`, `_scan_dr` and `_sel_sic` fill the header words listed above, `simp_process_scancmd` bit-reverses the data and
   checks the reply status byte, and `scancmd_to_irtr` wraps the record in an iRouter packet to the local L1 and checks the tag
   `0xabcd` on the reply. It holds the globals `max_sc_len`, `l3_bigend`, `psi`, `state` and the record pointer, and six message strings.
-- `IP35/usr/cpu/sysgen/IP35boot/irouter.o` (established): the iRouter packet layer. `IRouterWritePacket` cuts a packet into
+- `IP35/usr/cpu/sysgen/IP35boot/irouter.o` (software expectation): the iRouter packet layer. `IRouterWritePacket` cuts a packet into
   sends of at most 127 bytes with a 9-byte header, `IRouterReadPacket` reassembles them from `sc_recv_intr`, and
   `IRouterMakePacket`, `IRouterMakeBlankPacket`, `add_frame`, `get_frame_base`, `IRouterFreePacket` and `IRouterExtract` manage the
   1056-byte packet nodes that carry them (`IRouterInitID` stores an identifier at +4 and zeroes +0 and +6 of its record).
@@ -222,19 +222,19 @@ state codes, the work done at L1 `0xffe7296c`, and the L2 controller.
 
 | Section | Answer |
 |---|---|
-| register map | [The command record](#the-command-record) and [reading one register](#reading-one-register-read_rr_reg-established): the tunnel has no register offsets, only selectors, opcodes and framing constants |
+| register map | [The command record](#the-command-record) and [reading one register](#reading-one-register-read_rr_reg-software-expectation): the tunnel has no register offsets, only selectors, opcodes and framing constants |
 | reset values | Not applicable: the page covers a message protocol, not a chip with registers; the router registers it reads are on [the router page](../router/README.md) |
-| bring-up sequence | [Call chain](#call-chain-established) and [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
-| interrupts | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader): the receive call and its time-out; no interrupt line is involved on the host side |
-| DMA and descriptor formats | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (frame header, packet count, 1056-byte nodes) and [the command record](#the-command-record) |
-| byte order | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (header byte order flag and the bit reversal of payload words) and [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (big-endian length) |
-| error behaviour | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (the error messages and when a zero status byte is an error) |
-| timing and ordering | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (receive time-out argument 4,000,000, unit unknown, and frame ordering rules) |
-| revision differences | [The L1 end of the scan command, firmware 1.44.0](#the-l1-end-of-the-scan-command-task-15-established-firmware-1440); other L1 firmware and IRIX builds were not read, which is Unknown and would be settled by reading those images with the same method |
-| software expectations | [Call chain](#call-chain-established) and [objects](#objects-established-every-routine-read) |
+| bring-up sequence | [Call chain](#call-chain-software-expectation) and [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) |
+| interrupts | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader): the receive call and its time-out; no interrupt line is involved on the host side |
+| DMA and descriptor formats | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (frame header, packet count, 1056-byte nodes) and [the command record](#the-command-record) |
+| byte order | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (header byte order flag and the bit reversal of payload words) and [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (big-endian length) |
+| error behaviour | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (the error messages and when a zero status byte is an error) |
+| timing and ordering | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (receive time-out argument 4,000,000, unit unknown, and frame ordering rules) |
+| revision differences | [The L1 end of the scan command, firmware 1.44.0](#the-l1-end-of-the-scan-command-task-15-software-expectation-firmware-1440); other L1 firmware and IRIX builds were not read, which is Unknown and would be settled by reading those images with the same method |
+| software expectations | [Call chain](#call-chain-software-expectation) and [objects](#objects-software-expectation-every-routine-read) |
 | pixel formats and arithmetic | Not applicable: the tunnel carries scan-chain bits of a router and no pixel data |
-| algorithms | [Packed position to address](#packed-position-to-address-established-arithmetic-inferred-reading) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
-| errata and driver workarounds | The one caution recorded (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established); the objects read in full and the Linux headers name no other erratum. |
-| board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (the L1 shares the scan chain with an RJ45 probe connector) and the L1 link in [the L1 page](../l1/README.md) |
+| algorithms | [Packed position to address](#packed-position-to-address-software-expectation-arithmetic-inferred-reading) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) |
+| errata and driver workarounds | The one caution recorded (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation); the objects read in full and the Linux headers name no other erratum. |
+| board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (the L1 shares the scan chain with an RJ45 probe connector) and the L1 link in [the L1 page](../l1/README.md) |
 
 Checklist: complete

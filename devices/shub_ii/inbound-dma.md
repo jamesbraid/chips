@@ -19,10 +19,10 @@ What happens when a PCI or PCI-X device behind a PIC reads or writes main memory
 | Step | Where | What | Grade |
 |---|---|---|---|
 | 1 | PCI device | issues a memory read or write at a PCI address | |
-| 2 | PIC | classifies the address: `0` to `0x3fffffff` local, `0x40000000` to `0x7fffffff` translated through the 1024-entry table, `0x80000000` to `0xffffffff` direct window, above 4 GiB 64-bit direct | established (Linux SN2 constants; Bridge 4.0 section 4.3.1, same split) |
-| 3 | PIC | forms a Crosstalk request: destination widget, 48-bit address, attribute bits (barrier, coherent, prefetch or precise read, byte enables, size) | established for the inputs; the packet itself inferred (below) |
-| 4 | Crosstalk link and Crossbow (widget 0) | carries it to the SHub's widget | established that a crossbar is in the path ([crossbow](../crosstalk/README.md)) |
-| 5 | SHub II | checks the inbound widget and device masks, allocates a request buffer (CRB), turns the Crosstalk address into a node memory access | the masks and CRB layout established as definitions; the address decode inferred |
+| 2 | PIC | classifies the address: `0` to `0x3fffffff` local, `0x40000000` to `0x7fffffff` translated through the 1024-entry table, `0x80000000` to `0xffffffff` direct window, above 4 GiB 64-bit direct | software expectation (Linux SN2 constants; Bridge 4.0 section 4.3.1, same split) |
+| 3 | PIC | forms a Crosstalk request: destination widget, 48-bit address, attribute bits (barrier, coherent, prefetch or precise read, byte enables, size) | software expectation for the inputs; the packet itself inferred (below) |
+| 4 | Crosstalk link and Crossbow (widget 0) | carries it to the SHub's widget | software expectation that a crossbar is in the path ([crossbow](../crosstalk/README.md)) |
+| 5 | SHub II | checks the inbound widget and device masks, allocates a request buffer (CRB), turns the Crosstalk address into a node memory access | the masks and CRB layout software expectation as definitions; the address decode inferred |
 | 6 | SHub memory side | performs the read or write, with coherence against processor caches | unknown in detail (no SHub specification) |
 | 7 | back | a read returns a response packet with the same transaction number; a write has no response | inferred from Bridge 4.0 Table 53 |
 
@@ -34,9 +34,9 @@ The kernel's DMA view of a physical address (`PHYS_TO_DMA`, [address map](../../
 
 | Bits | Content | Grade |
 |---|---|---|
-| 47 | clear for memory. Set for the register window: the interrupt address the kernel builds is `nasid << 36 \| 1 << 47 \| offset of the II interrupt register` | bit 47 construction established (2.4 kernel, [interrupt page](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1)); "register space" meaning inferred; what a DMA with bit 47 set does is unknown |
-| 46:36 | NASID (11 bits). Node bit 0 of the NASID sits where bit 36 of a processor address would be, so the NASID's low two bits take the place of the address-space bits | established as the macro; the PROM computes the same: the PIC attach helper `0xffb6bd50` takes the NASID from the window pointer (bits 48:38), shifts the field down two places and uses that as the base |
-| 35:0 | byte offset within the node's memory (64 GiB) | established as the macro |
+| 47 | clear for memory. Set for the register window: the interrupt address the kernel builds is `nasid << 36 \| 1 << 47 \| offset of the II interrupt register` | bit 47 construction software expectation (2.4 kernel, [interrupt page](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1)); "register space" meaning inferred; what a DMA with bit 47 set does is unknown |
+| 46:36 | NASID (11 bits). Node bit 0 of the NASID sits where bit 36 of a processor address would be, so the NASID's low two bits take the place of the address-space bits | software expectation as the macro; the PROM computes the same: the PIC attach helper `0xffb6bd50` takes the NASID from the window pointer (bits 48:38), shifts the field down two places and uses that as the base |
+| 35:0 | byte offset within the node's memory (64 GiB) | software expectation as the macro |
 
 Not read: what the II does with the two NASID bits that overlap the address-space selector. The processor side selects cached memory with AS = 3 ([address map](../../platforms/sn2/address-map.md#anatomy-of-a-node-address)); an inbound DMA has no AS field of its own, so the II must choose the memory space itself. It is inferred to be ordinary (cache-coherent) memory, since DMA to AS 0 would reach registers. **Unknown**; a SHub 1 specification or an II trace would settle it.
 
@@ -44,41 +44,41 @@ Not read: what the II does with the two NASID bits that overlap the address-spac
 
 | Window | PCI address | How the Crosstalk address is formed | Attribute source | Grade |
 |---|---|---|---|---|
-| Local | `0` to `0x3fffffff` | no mapping (PIC's own space) | none | established (constants); Bridge 4.0 Figure 4 |
-| Translated (ATE) | `0x40000000` to `0x7fffffff` | entry index = (address minus `0x40000000`) >> I/O page shift; Crosstalk address = entry page address (bits 47:12) plus the offset inside the page; target = entry bits 11:8 | entry bits 4:0; PCI address bit 29 selects swap | established (Linux SN2; Bridge 4.0 section 4.3.4) |
-| Direct, 32-bit | `0x80000000` to `0xffffffff` (2 GiB) | `(dir_off << 31) + (address & 0x7fffffff)`; target = dir_w_id | Device(n) register bits; one direct-map register shared by all devices | established for the form (Bridge 4.0 Table 45 and section 4.3.3; Linux `pcibr_dmatrans_direct32`); the formula for the PIC inferred from the PROM's use of it (below) |
-| Direct, 64-bit | above 4 GiB | the low 48 PCI address bits are the Crosstalk address unchanged | bits 63:54 of the address itself | established (Linux `pcibr_dmatrans_direct64`; XBridge 0.5 Tables 87, 88 and 90, Bridge 4.0 Tables 46, 47 and 49) |
+| Local | `0` to `0x3fffffff` | no mapping (PIC's own space) | none | software expectation (constants); Bridge 4.0 Figure 4 |
+| Translated (ATE) | `0x40000000` to `0x7fffffff` | entry index = (address minus `0x40000000`) >> I/O page shift; Crosstalk address = entry page address (bits 47:12) plus the offset inside the page; target = entry bits 11:8 | entry bits 4:0; PCI address bit 29 selects swap | software expectation (Linux SN2; Bridge 4.0 section 4.3.4) |
+| Direct, 32-bit | `0x80000000` to `0xffffffff` (2 GiB) | `(dir_off << 31) + (address & 0x7fffffff)`; target = dir_w_id | Device(n) register bits; one direct-map register shared by all devices | software expectation for the form (Bridge 4.0 Table 45 and section 4.3.3; Linux `pcibr_dmatrans_direct32`); the formula for the PIC inferred from the PROM's use of it (below) |
+| Direct, 64-bit | above 4 GiB | the low 48 PCI address bits are the Crosstalk address unchanged | bits 63:54 of the address itself | software expectation (Linux `pcibr_dmatrans_direct64`; XBridge 0.5 Tables 87, 88 and 90, Bridge 4.0 Tables 46, 47 and 49) |
 
 ### Direct-map register (`+0x80`)
 
 Fields: `dir_w_id` bits 23:20, `dir_add512` bit 17, `dir_off` bits 16:0 ([PIC registers](../pic/registers-extra.md), `DIR_MAP_REG`). `dir_off` counts 2 GiB units of Crosstalk address (bit 0 is address bit 31). Bit 17 adds 512 MiB and applies only when `dir_off` is 0 (Bridge 4.0 section 4.3.3; a MIPS kseg convenience).
 
-What the SHub 1 PROM programs, from the attach helper `0xffb6bd50` and the setters it calls (`0xffab7af0` for the offset, `0xffab7850` for the widget, `0xffab7e50` and `0xffab8110` for bit 17; the setters first identify the chip from the identification word, part `0xd102` or `0xd112`, manufacturer `0x24`): **established**.
+What the SHub 1 PROM programs, from the attach helper `0xffb6bd50` and the setters it calls (`0xffab7af0` for the offset, `0xffab7850` for the widget, `0xffab7e50` and `0xffab8110` for bit 17; the setters first identify the chip from the identification word, part `0xd102` or `0xd112`, manufacturer `0x24`): **software expectation**.
 
 | Quantity | Value | Where from |
 |---|---|---|
-| Target node | the PIC's own node (bus record `+0x102`, the NASID of the PIC's window pointer, stored by `pic_attach2`) when the record halfword at `+0x104` equals `0x700` (that halfword is filled by `0xffac0420(nasid)`; what `0x700` denotes is unknown); otherwise the lowest even NASID that has an entry in the node table and whose memory size is nonzero. The size routine `0xffa788b0(n)` reads one MMR at `nasid << 38 \| 0x8000000900010010` and sums four bank fields | established for the code; role of `0x700` unknown |
-| Base `x` | `(nasid << 38 & 0x1ffc000000000) >> 2`, that is `nasid << 36` | established |
-| `dir_off` | `x >> 31`, that is `nasid << 5` | established |
-| `dir_w_id` | the byte at node-record `+0x60`, also copied to `+0x100` | established that it is that byte; that it is the SHub's own widget number is inferred: the earlier `main_three` PIC set-up writes the II widget-control `wid` field (bits 3:0, 8 to 15 on this machine) there, `0xffab0d7c` to `0xffab0d9c` |
-| `dir_add512` | set only when `x == 0x20000000`, which no `nasid << 36` equals, so it is cleared | established |
+| Target node | the PIC's own node (bus record `+0x102`, the NASID of the PIC's window pointer, stored by `pic_attach2`) when the record halfword at `+0x104` equals `0x700` (that halfword is filled by `0xffac0420(nasid)`; what `0x700` denotes is unknown); otherwise the lowest even NASID that has an entry in the node table and whose memory size is nonzero. The size routine `0xffa788b0(n)` reads one MMR at `nasid << 38 \| 0x8000000900010010` and sums four bank fields | software expectation for the code; role of `0x700` unknown |
+| Base `x` | `(nasid << 38 & 0x1ffc000000000) >> 2`, that is `nasid << 36` | software expectation |
+| `dir_off` | `x >> 31`, that is `nasid << 5` | software expectation |
+| `dir_w_id` | the byte at node-record `+0x60`, also copied to `+0x100` | software expectation that it is that byte; that it is the SHub's own widget number is inferred: the earlier `main_three` PIC set-up writes the II widget-control `wid` field (bits 3:0, 8 to 15 on this machine) there, `0xffab0d7c` to `0xffab0d9c` |
+| `dir_add512` | set only when `x == 0x20000000`, which no `nasid << 36` equals, so it is cleared | software expectation |
 | Recorded for the kernel | `x & ~0x7fffffff` at record `+0x58`; the kernel's `pbi_dir_xbase` is inferred to be this word | the field name inferred; Linux reads the value from a PROM-built record |
 
 So a 32-bit direct DMA reaches the first 2 GiB of the node offset space of the chosen node. Memory above that offset needs the translated window or 64-bit addressing. The PIC attach also zeroes the direct-map register first (`0xffab0d6c`, earlier stage).
 
 ### Translation entries
 
-Table: `p_int_ate_ram`, 1024 doublewords at PIC `+0x10000`. There is no external entry RAM on the PIC (the Bridge's `+0x80000` array has no PIC counterpart; Bridge 4.0 section 4.3.4 has 128 internal entries and up to 64K external). The PROM stores the count `0x400` in the node record at the start of the attach and later writes zero to every entry, so all start invalid (`0xffb6e5ac`, established).
+Table: `p_int_ate_ram`, 1024 doublewords at PIC `+0x10000`. There is no external entry RAM on the PIC (the Bridge's `+0x80000` array has no PIC counterpart; Bridge 4.0 section 4.3.4 has 128 internal entries and up to 64K external). The PROM stores the count `0x400` in the node record at the start of the attach and later writes zero to every entry, so all start invalid (`0xffb6e5ac`, software expectation).
 
 | Bits | Name | Meaning | Grade |
 |---|---|---|---|
-| 0 | `V` | valid | established (Linux `PCI32_ATE_V`) |
-| 1 | `CO` | coherent (PIC only; the same bit is "PIO" on the TIOCP) | established as a declaration; effect unknown |
-| 2 | `MSI` | message-signalled interrupt write | established as a declaration |
-| 3 | `PREF` | prefetch (reads) | established |
-| 4 | `BAR` | barrier (set in the Crosstalk command word) | established |
-| 11:8 | target widget | the hub's Crosstalk widget id (`pbi_hub_xid`) | established |
-| 47:12 | address | page address in the Crosstalk view above; the kernel stores the address with its flags in the low bits and increments it by one I/O page per entry | established |
+| 0 | `V` | valid | software expectation (Linux `PCI32_ATE_V`) |
+| 1 | `CO` | coherent (PIC only; the same bit is "PIO" on the TIOCP) | software expectation as a declaration; effect unknown |
+| 2 | `MSI` | message-signalled interrupt write | software expectation as a declaration |
+| 3 | `PREF` | prefetch (reads) | software expectation |
+| 4 | `BAR` | barrier (set in the Crosstalk command word) | software expectation |
+| 11:8 | target widget | the hub's Crosstalk widget id (`pbi_hub_xid`) | software expectation |
+| 47:12 | address | page address in the Crosstalk view above; the kernel stores the address with its flags in the low bits and increments it by one I/O page per entry | software expectation |
 
 The Bridge's entry has a precise bit at position 2 and a coherent bit at 1 (Bridge 4.0 Table 52). The PIC header names bit 2 as MSI and defines no precise bit, so a PIC cannot request a precise read through a translated mapping (inferred from the absence; a sibling chip is not evidence).
 
@@ -98,11 +98,11 @@ The top 16 bits of a 64-bit direct address carry attributes. The Altix header's 
 | 55 | `SWAP` | swap | remote map field (55:48) | defined; the kernel never sets it |
 | 54 | `VIRTUAL1` | unused | part of remote map | defined; never set |
 
-Established as declarations. In 64-bit mode only coherent and GBR come from the Device register on the XBridge, and swap comes from address bit 55 (XBridge 0.5 Table 90); on the Bridge swap is a Device bit (Bridge 4.0 Table 49). The PIC header declares bit 55 as `SWAP`, so the XBridge reading is the likelier one for the PIC (inferred). What the SHub does when the coherent bit is clear is unknown.
+Software expectation as declarations. In 64-bit mode only coherent and GBR come from the Device register on the XBridge, and swap comes from address bit 55 (XBridge 0.5 Table 90); on the Bridge swap is a Device bit (Bridge 4.0 Table 49). The PIC header declares bit 55 as `SWAP`, so the XBridge reading is the likelier one for the PIC (inferred). What the SHub does when the coherent bit is clear is unknown.
 
 ### Which window Linux SN2 uses
 
-`pcibr_dma_map` (`pcibr_dma.c`): a device mask below `0x7fffffff` gets no mapping (returns 0). A full 64-bit mask (`~0`) gets 64-bit direct with `PREF` (streaming) or `BAR` (consistent). Anything between gets, for a streaming mapping, 32-bit direct if the PIC is in conventional PCI mode and the address lies in the 2 GiB starting at the PROM's base; otherwise a run of translation entries with `PREF` (streaming) or `BAR` (consistent), never in PCI-X mode (the PIC cannot page-map 32-bit addresses there, and the direct window is refused too, so such a device gets no mapping). A consistent (descriptor) mapping never uses the 32-bit direct window: a full 64-bit coherent mask gets 64-bit direct with `BAR`, anything else always gets translation entries with `BAR` (`pcibr_dma_map_consistent`). The translated window is therefore required by any 32-bit-mask device. Established.
+`pcibr_dma_map` (`pcibr_dma.c`): a device mask below `0x7fffffff` gets no mapping (returns 0). A full 64-bit mask (`~0`) gets 64-bit direct with `PREF` (streaming) or `BAR` (consistent). Anything between gets, for a streaming mapping, 32-bit direct if the PIC is in conventional PCI mode and the address lies in the 2 GiB starting at the PROM's base; otherwise a run of translation entries with `PREF` (streaming) or `BAR` (consistent), never in PCI-X mode (the PIC cannot page-map 32-bit addresses there, and the direct window is refused too, so such a device gets no mapping). A consistent (descriptor) mapping never uses the 32-bit direct window: a full 64-bit coherent mask gets 64-bit direct with `BAR`, anything else always gets translation entries with `BAR` (`pcibr_dma_map_consistent`). The translated window is therefore required by any 32-bit-mask device. Software expectation.
 
 For the Altix 350's two main DMA masters: the IOC4's ATA engine uses 32-bit PCI addresses (the IDE layer's default mask; the driver sets none, inferred from `sgiioc4.c`), so on a PCI-mode bus it takes the direct window for a streaming buffer whose node offset is under 2 GiB and translation entries otherwise; its descriptor memory always takes translation entries. The QLogic ISP 12160 on the IO9 card sets a 64-bit mask when the host supports one; whether the card's bus is in PCI or PCI-X mode on a running machine is not in the sources read. **Unknown.**
 
@@ -112,12 +112,12 @@ All establishing reads are the attach routine `pic_attach2` (`0xffb6d9c0`), the 
 
 | What | Value | Site | Grade |
 |---|---|---|---|
-| Direct map | as above | `0xffb6bd50` | established |
-| Translation entries | 1024 written 0 | `0xffb6e5ac` | established |
-| Control | bit 21 cleared (4 KiB pages), bit 31 set, bit 29 set unless revision 1, bit 30 cleared for revisions 1 to 3, bit 9 cleared, bits 62:61 and 42:40 cleared, bits 55:48 rewritten | `0xffb6d9c0`, `0xffab0d2c` | established; the PIC page has the full table |
-| Device(n) | bit 27 cleared, bit 25 set (bits 27 and 25 cleared for revision 1), **bit 18 (prefetch) set**, bit 13 (`dev_swap`) cleared, bit 12 set except for slot 3, bits 11:0 from the slot's direct-mapped window; **bits 19 (`swap_direct`), 17 (precise), 16 (coherent), 15 (barrier) and 14 (GBR) are kept as read** | `0xffb37e70` | established for the operations; the values left in 19 to 14 are whatever the chip held |
-| Response buffers | `0x88889999` to `+0x280` and `+0x288` | `0xffab0dcc`, `0xffab0dec` | established |
-| Link credits | PIC control bits 15:12 and the crossbar's link entry, from a table keyed by widget part | `0xffab0130`, table `0xffbe10e0`; [II page](README.md#x-widget-0-and-link-window-accesses-not-ii-registers) | established |
+| Direct map | as above | `0xffb6bd50` | software expectation |
+| Translation entries | 1024 written 0 | `0xffb6e5ac` | software expectation |
+| Control | bit 21 cleared (4 KiB pages), bit 31 set, bit 29 set unless revision 1, bit 30 cleared for revisions 1 to 3, bit 9 cleared, bits 62:61 and 42:40 cleared, bits 55:48 rewritten | `0xffb6d9c0`, `0xffab0d2c` | software expectation; the PIC page has the full table |
+| Device(n) | bit 27 cleared, bit 25 set (bits 27 and 25 cleared for revision 1), **bit 18 (prefetch) set**, bit 13 (`dev_swap`) cleared, bit 12 set except for slot 3, bits 11:0 from the slot's direct-mapped window; **bits 19 (`swap_direct`), 17 (precise), 16 (coherent), 15 (barrier) and 14 (GBR) are kept as read** | `0xffb37e70` | software expectation for the operations; the values left in 19 to 14 are whatever the chip held |
+| Response buffers | `0x88889999` to `+0x280` and `+0x288` | `0xffab0dcc`, `0xffab0dec` | software expectation |
+| Link credits | PIC control bits 15:12 and the crossbar's link entry, from a table keyed by widget part | `0xffab0130`, table `0xffbe10e0`; [II page](README.md#x-widget-0-and-link-window-accesses-not-ii-registers) | software expectation |
 
 The PROM maps nothing in the translated window and sets no 64-bit attributes; those are the kernel's. It does not write the swap, precise, coherent or barrier Device bits, so the values the kernel finds in `pbi_devreg` are the reset values (unknown) or whatever an earlier stage left.
 
@@ -192,12 +192,12 @@ The II is the SHub's Crosstalk port ([overview](README.md)). The header defines 
 | Mechanism | What it does | Grade |
 |---|---|---|
 | Posted writes | a PCI write completes on the bus when the PIC accepts it; the data may still be in the PIC's write buffers (gather or write request buffer) or in the II. Nothing tells the device the data has reached memory | inferred from the Bridge's write buffering (Bridge 4.0 section 5.3.2) |
-| Flush by interrupt (Linux `sn_dma_flush`) | after a non-relaxed programmed-I/O read from a PIC device (`__sn_inb`, `readl` and friends call it after `mf.a`) the kernel stores 1 to a per-device force address, then spins until the word the interrupt was aimed at reads `0x10f`. The interrupt reaches the II as a write to `SH_II_INT0` or `INT1` (address `nasid << 36 \| 1 << 47 \| register`), data inferred `0x100 \| vector`. Because it follows the device's DMA writes through the same PIC and the same link, its arrival means those writes have been accepted ahead of it. Addresses of the flush word and the force register come from the PROM. The relaxed accessors skip the flush | established for the kernel sequence and the constant (Linux SN2 `pcibr_dma.c`, `io.h`); the ordering argument inferred (the Bridge flushes a device's gathered writes and buffered reads when one of its interrupt pins fires: Bridge 4.0 section 5.3.2; whether a forced interrupt does the same is unknown) |
-| Target flush register (`+0x50`) | a read returns zero only after earlier requests to the PIC from the host have completed. It orders processor-to-PIC traffic (ATE writes), not DMA | established for the kernel use (`ate_write`); Bridge 4.0 section 3.2.11 |
-| Device write-request-buffer flush (`+0x240 + 8n`) | a read forces that device's buffered writes out. The kernel reads it only for the TIOCP, with the note that on the PIC it does not prove the data has entered the coherence domain | established as a comment |
-| Barrier bit | orders a packet after earlier ones from the same source; set from the ATE `BAR` bit or the 64-bit address attribute; the kernel sets it for consistent mappings | established that it exists and who sets it; the wire guarantee unknown ([packets.md](../crosstalk/packets.md#44-ordering-barriers-and-flush)) |
+| Flush by interrupt (Linux `sn_dma_flush`) | after a non-relaxed programmed-I/O read from a PIC device (`__sn_inb`, `readl` and friends call it after `mf.a`) the kernel stores 1 to a per-device force address, then spins until the word the interrupt was aimed at reads `0x10f`. The interrupt reaches the II as a write to `SH_II_INT0` or `INT1` (address `nasid << 36 \| 1 << 47 \| register`), data inferred `0x100 \| vector`. Because it follows the device's DMA writes through the same PIC and the same link, its arrival means those writes have been accepted ahead of it. Addresses of the flush word and the force register come from the PROM. The relaxed accessors skip the flush | software expectation for the kernel sequence and the constant (Linux SN2 `pcibr_dma.c`, `io.h`); the ordering argument inferred (the Bridge flushes a device's gathered writes and buffered reads when one of its interrupt pins fires: Bridge 4.0 section 5.3.2; whether a forced interrupt does the same is unknown) |
+| Target flush register (`+0x50`) | a read returns zero only after earlier requests to the PIC from the host have completed. It orders processor-to-PIC traffic (ATE writes), not DMA | software expectation for the kernel use (`ate_write`); Bridge 4.0 section 3.2.11 |
+| Device write-request-buffer flush (`+0x240 + 8n`) | a read forces that device's buffered writes out. The kernel reads it only for the TIOCP, with the note that on the PIC it does not prove the data has entered the coherence domain | software expectation as a comment |
+| Barrier bit | orders a packet after earlier ones from the same source; set from the ATE `BAR` bit or the 64-bit address attribute; the kernel sets it for consistent mappings | software expectation that it exists and who sets it; the wire guarantee unknown ([packets.md](../crosstalk/packets.md#44-ordering-barriers-and-flush)) |
 | Responses first | a Bridge sends responses ahead of its own requests | Bridge 4.0 section 7.4 |
-| Read results | a read response arrives later than posted DMA writes only if no flush intervenes; "In rare cases, the read response may beat the DMA" (kernel comment) | established as the vendor's own description |
+| Read results | a read response arrives later than posted DMA writes only if no flush intervenes; "In rare cases, the read response may beat the DMA" (kernel comment) | software expectation as the vendor's own description |
 
 Interrupt delivery order against DMA: an interrupt is a write packet from the same widget, so it cannot be seen before the packets queued ahead of it on one link in order. The model must therefore keep a device's DMA writes and its interrupt writes in one FIFO to the II. The hardware guarantee across the II to memory is unknown; the kernel does not rely on the data being visible in caches after an ordinary interrupt without the flush above.
 

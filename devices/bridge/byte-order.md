@@ -14,11 +14,11 @@ used here as hardware evidence.
 | Control | Bit | Reset | What it swaps | Grade |
 |---|---|---|---|---|
 | Control (`0x20`) `MEM_SWAP` | 22 | 0 | processor accesses above widget space into PCI memory or GIO space, outside any device window | established (Bridge spec rev 4.0, Control register table) |
-| Control `IO_SWAP` | 23 | 0 | processor accesses above widget space into PCI I/O space | established (same) |
-| Device(x) `DEV_SWAP` | 13 | 0 | processor accesses through that device's window (the 1 or 2 MiB window at widget offset `0x200000` and up) | established (Device register table) |
-| Device(x) `SWAP_PMU` | 20 | 0 | DMA through the page-mapped window `0x4000_0000` to `0x7fff_ffff` | established |
-| Device(x) `SWAP_DIRECT` | 19 | 0 | DMA through the 32-bit direct window `0x8000_0000` to `0xffff_ffff`, and through every 64-bit direct address | established |
-| Device(x) `DEV_SIZE` | 22 | 0 | not a swap: 0 means the device window is 32-bit, 1 means 64-bit; chooses the data-phase width the swap tables use for window accesses | established |
+| Control `IO_SWAP` | 23 | 0 | processor accesses above widget space into PCI I/O space | software expectation (same) |
+| Device(x) `DEV_SWAP` | 13 | 0 | processor accesses through that device's window (the 1 or 2 MiB window at widget offset `0x200000` and up) | software expectation (Device register table) |
+| Device(x) `SWAP_PMU` | 20 | 0 | DMA through the page-mapped window `0x4000_0000` to `0x7fff_ffff` | software expectation |
+| Device(x) `SWAP_DIRECT` | 19 | 0 | DMA through the 32-bit direct window `0x8000_0000` to `0xffff_ffff`, and through every 64-bit direct address | software expectation |
+| Device(x) `DEV_SIZE` | 22 | 0 | not a swap: 0 means the device window is 32-bit, 1 means 64-bit; chooses the data-phase width the swap tables use for window accesses | software expectation |
 
 - The swap is per device and per window class. It is not per buffer, per transfer or per address range inside a window.
   A driver that wants descriptors and data treated differently must arrange the difference in software. The IRIX
@@ -53,7 +53,7 @@ direct windows.
 | 77 to 80 | big-endian | PCI-64 | clear | lane-preserving at 64 bits: byte `k` appears at PCI byte `7 - k` (`k` XOR 7). The 64-bit value keeps its numeric value on the 64-bit bus, which exchanges the positions of the two 32-bit words relative to table 76. |
 | 81 to 96 | little-endian | both | both | the same four-by-four set for a little-endian host |
 
-Established for what the tables say (read from page images; the transcription of the text layer is unreliable for
+Software expectation for what the tables say (read from page images; the transcription of the text layer is unreliable for
 digits). Consequences:
 
 - Swap clear is not "no change": it is the lane-preserving mode that keeps the numeric value of 16-, 32- and 64-bit
@@ -100,18 +100,18 @@ The direction is the opposite of every printed table, so the DMA placement is in
 | IP27 PROM diagnostic (`bridge_sanity`) | expects Device(0) to read `0x18001000` and Device(1) `0x18001002` at reset, and Device(i) `0x18001002 + i` for i = 2 to 7: bits 28 and 27 (error-lock enable and page-check disable) and bit 12 (memory-or-I/O select, 1) set, bits 11:0 the default window offsets, every swap bit clear | software expectation (IRIX 6.5.7 diagnostic source) |
 | IP27 PROM device set-up | writes only bit 12 and bits 11:0 of Device(x) (a masked field write); it never sets a swap bit. The SCSI driver in the same PROM reverses descriptor and data words in software before and after the DMA instead | software expectation (IRIX 6.5.7 PROM libraries; the 6.5.30 PROM binary was not re-read for this page) |
 | IP30 (Octane) PROM | the generic bridge set-up writes Device with the coherent bit, error-lock enable, the memory-or-I/O select and the window offset, no swap bit; the PROM's ISP driver then sets direct-window swap (bit 19) for its slot, because its byte-stream compile flag is defined for IP30, and the IP30 power-on SCSI test does the same. So on an Octane the ISP slot is left with bit 19 set and bit 20 clear | software expectation (6.5.7 sources) |
-| IRIX kernel, per mapping | `PCIIO_BYTE_STREAM` (0x1000) in a DMA mapping's flags sets both Device bit 20 and bit 19; `PCIIO_WORD_VALUES` (0x2000) clears both; a mapping with neither leaves the previous value. Attach reads the PROM's Device(x) and keeps its swap bits. A device that has two live mappings that need different swap values is refused or the conflicting stream is forced to the other value. The endian-set call sets or clears the same two bits for the slot as a whole (set when the device's and host's endianness differ) | established (IRIX 6.5.7 PCI bridge driver, Device-register update routine and endian-set routine) |
-| IRIX, programmed I/O | `DEV_SWAP` (bit 13) is set only when a device-window mapping asks for byte-stream data; the control register's memory and I/O swap bits are for the 32-bit and 64-bit memory-window mappings (6.5.30 driver, see [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md)) | established |
-| IRIX, direct window form | the driver flag `PCIIO_DMA_A64` chooses a 64-bit direct address, otherwise the 32-bit direct window or a translation entry is used; the choice does not depend on the address | established (IRIX 6.5.7 PCI bridge driver, DMA translate routine) |
+| IRIX kernel, per mapping | `PCIIO_BYTE_STREAM` (0x1000) in a DMA mapping's flags sets both Device bit 20 and bit 19; `PCIIO_WORD_VALUES` (0x2000) clears both; a mapping with neither leaves the previous value. Attach reads the PROM's Device(x) and keeps its swap bits. A device that has two live mappings that need different swap values is refused or the conflicting stream is forced to the other value. The endian-set call sets or clears the same two bits for the slot as a whole (set when the device's and host's endianness differ) | software expectation (IRIX 6.5.7 PCI bridge driver, Device-register update routine and endian-set routine) |
+| IRIX, programmed I/O | `DEV_SWAP` (bit 13) is set only when a device-window mapping asks for byte-stream data; the control register's memory and I/O swap bits are for the 32-bit and 64-bit memory-window mappings (6.5.30 driver, see [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md)) | software expectation |
+| IRIX, direct window form | the driver flag `PCIIO_DMA_A64` chooses a 64-bit direct address, otherwise the 32-bit direct window or a translation entry is used; the choice does not depend on the address | software expectation (IRIX 6.5.7 PCI bridge driver, DMA translate routine) |
 | IRIX, ISP | data and rings both byte-stream, 64-bit direct addresses, so Device bits 20 and 19 end up set; descriptors reversed in software | software expectation (IRIX 6.5.7 ISP driver) |
-| IRIX, `tg` (bcm570x) and `xg` | the PIC page and [bcm5701](../bcm5701/README.md) record the flags: command and 64-bit flags only for `tg`, neither byte-stream nor word-values, so the swap bits keep their earlier value (clear after the PROM); the chip's own word-swap configuration does the rest | established for the flags, inferred for the reason it works |
-| OpenBSD (`xbridge.c`) | during bus set-up, before any PCI child driver attaches, sets Device bits 20 and 19 for every occupied slot except IOC3, IOC4 and RAD1, which are cleared; clears Control bits 23 and 22 | established (OpenBSD `xbridge.c` revision 1.104, a public driver file: the resource set-up routine runs inside `xbridge_setup`, which the attach routine calls before it attaches the PCI bus) |
-| Linux (`pci-xtalk-bridge.c`) | sets the direct-window swap for every slot at probe, then clears it for IOC3 in a PCI fixup | established |
+| IRIX, `tg` (bcm570x) and `xg` | the PIC page and [bcm5701](../bcm5701/README.md) record the flags: command and 64-bit flags only for `tg`, neither byte-stream nor word-values, so the swap bits keep their earlier value (clear after the PROM); the chip's own word-swap configuration does the rest | software expectation for the flags, inferred for the reason it works |
+| OpenBSD (`xbridge.c`) | during bus set-up, before any PCI child driver attaches, sets Device bits 20 and 19 for every occupied slot except IOC3, IOC4 and RAD1, which are cleared; clears Control bits 23 and 22 | software expectation (OpenBSD `xbridge.c` revision 1.104, a public driver file: the resource set-up routine runs inside `xbridge_setup`, which the attach routine calls before it attaches the PCI bus) |
+| Linux (`pci-xtalk-bridge.c`) | sets the direct-window swap for every slot at probe, then clears it for IOC3 in a PCI fixup | software expectation |
 
 Consequences for the questions that keep coming up:
 
 - ISP slot on an IP27 (Origin 200, Origin 2000 BaseIO): the PROM leaves bits 20, 19 and 13 clear (software
-  expectation), IRIX sets 20 and 19 when its ISP driver maps DMA (established from the driver flags). Which write
+  expectation), IRIX sets 20 and 19 when its ISP driver maps DMA (software expectation from the driver flags). Which write
   happens before the first SCSI DMA is therefore: PROM-time DMA with swap clear, kernel-time DMA with swap set.
   OpenBSD sets both bits for the ISP slot at bus set-up, so it is valid before the first ring use.
 - What the swap bit does for the ISP is cause the permutation. It is not merely a correlated register value: with the bit

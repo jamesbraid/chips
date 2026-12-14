@@ -57,7 +57,7 @@ record, `dsll32` by 1). The scan lists the offsets from that base. Every access 
 - `per_hub_init` (see [../bedrock/README.md](../bedrock/README.md)) stores 15 at `0x9000000030000000` plus `8 * slice + 192`;
   that block sits above the UART registers and is not touched by `l1.o`.
 
-## Baud rate and programming sequence (established)
+## Baud rate and programming sequence (software expectation)
 
 - `get_L1_baud` (`l1.o` `0x0`, 8 bytes) returns the constant 57600 (`dli 0xe100`). `uart_init` (`0xa8`, 716 bytes, read in
   full) takes the baud as its second argument and divides the constant 12,000,000 (`0xb71b00`) by the baud shifted left 4,
@@ -74,7 +74,7 @@ record, `dsll32` by 1). The scan lists the offsets from that base. Every access 
 A router brick has no node-local window to the L1, so `rtr_uart_putc` (`0x634`), `rtr_uart_getc` (`0x784`) and
 `rtr_uart_init` (`0x818`) use `vector_read_node` and `vector_write_node` with the register numbers below. The numbers are
 the router's second JBUS bank (the public router header names `RR_JBUS1(_D)` at `0x240 + 8 * D`) and follow the same
-16550 indexing. The register numbers and access are established from the call arguments; the roles in the table's last column are
+16550 indexing. The register numbers and access are software expectation from the call arguments; the roles in the table's last column are
 inferred from that indexing and from `uart_init`, which the routine mirrors. `rtr_uart_init` (`0x818`, read at its call sites) follows the
 order of `uart_init` with one difference: the interrupt-enable index receives 0 where the node-local routine writes 1.
 
@@ -87,7 +87,7 @@ order of `uart_init` with one difference: the interrupt-enable index receives 0 
 | `0x260` | 4 | w | 0x22 |
 | `0x268` | 5 | r | line status; `rtr_uart_putc` tests bit 5, `rtr_uart_init` bit 6 |
 
-## Packet framing (established, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)
+## Packet framing (software expectation, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)
 
 - A frame starts and ends with the byte 0x7e (126). Inside the frame a byte equal to 0x7e or 0x7d (125) is sent as 0x7d
   followed by the byte xor 0x20. The first byte after the opening flag is the caller's type byte (a3 of `brl1_send`); up to
@@ -176,16 +176,16 @@ interrupt registers, and the L2 addressing.
 |---|---|
 | register map | [Node-local UART](#node-local-uart-ip35-l1o), [router-side UART](#router-side-uart-ip35-rtr_uart_-in-l1o) and [registers](registers.md#registers) |
 | reset values | Unknown: no code reads a register before writing it, so no reset value is established (see [what this census covers](#what-this-census-covers-and-what-it-does-not)); would be settled by identifying the UART part on the L1 board and reading its datasheet (the 16550 roles are inferred, the part is not identified) or a read of an unwritten register on a brick (needs the owner's approval) |
-| bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
+| bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-software-expectation) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
 | interrupts | [Node-local UART](#node-local-uart-ip35-l1o) (interrupt identity, `+0x800090` clear and `+0x800098` pending) and [the SN2 host path](host-link.md#the-sn2-host-path) |
-| DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART has no DMA, the packets are byte-wise |
-| byte order | [Message body](host-link.md#message-body) (big-endian integers) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART registers are 64-bit accesses of the low byte, see [node-local UART](#node-local-uart-ip35-l1o) |
-| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-established) and [`uart_getc` return values](#baud-rate-and-programming-sequence-established) |
-| timing and ordering | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) (write order, `uart_delay` between writes, 100000-unit deadline) |
-| revision differences | [Firmware images and releases](firmware-images.md#releases), [text commands by release](text-commands.md#releases) and [Fuel brick-type reply](fuel-l1-brick-type.md#1-the-reply-to-request-0x0003-established-1440-and-1481) |
+| DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-software-expectation); the UART has no DMA, the packets are byte-wise |
+| byte order | [Message body](host-link.md#message-body) (big-endian integers) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-software-expectation); the UART registers are 64-bit accesses of the low byte, see [node-local UART](#node-local-uart-ip35-l1o) |
+| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-software-expectation) and [`uart_getc` return values](#baud-rate-and-programming-sequence-software-expectation) |
+| timing and ordering | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-software-expectation) (write order, `uart_delay` between writes, 100000-unit deadline) |
+| revision differences | [Firmware images and releases](firmware-images.md#releases), [text commands by release](text-commands.md#releases) and [Fuel brick-type reply](fuel-l1-brick-type.md#1-the-reply-to-request-0x0003-software-expectation-1440-and-1481) |
 | software expectations | [What a model of the link needs](host-link.md#what-a-model-of-the-link-needs) and [request codes sent to the brick controller](#request-codes-sent-to-the-brick-controller-ip35-l1_commando) |
 | pixel formats and arithmetic | Not applicable: a system-controller UART and message protocol with no pixel data |
-| algorithms | [Packet framing and the CRC-16](#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
+| algorithms | [Packet framing and the CRC-16](#packet-framing-software-expectation-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
 | errata and driver workarounds | Unknown: no read source names an erratum or a workaround for the UART or the protocol; would be settled by an SGI L1 firmware release-note document (none held: a Library search 2026-12-13 for L1 release notes found only a forum thread on the Origin 300 update procedure) |
 | board wiring | [Console and L1-to-L2 connectors of the IP53 family](console-connectors.md) and [where the UART is](host-link.md#where-the-uart-is) |
 

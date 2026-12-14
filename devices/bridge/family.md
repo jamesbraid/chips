@@ -101,10 +101,10 @@ and [generated/c/pic.h](../../generated/c/pic.h).
 IRIX serves all three with one set of register accessor routines. A caller passes either a pointer into the 64-bit
 uncached window (the routine reads the identification word and chooses by part and manufacturer) or the driver's
 per-chip record, which holds a chip-type value that separates Bridge, Xbridge, PIC and a fourth part (identification
-`0xe000`/`0xe010`) that is outside this page. established, from the IP27 `unix` and the IP35 PIC attach code, which records the
+`0xe000`/`0xe010`) that is outside this page. software expectation, from the IP27 `unix` and the IP35 PIC attach code, which records the
 PIC type after it accepts `0xd102`/`0xd112`.
 
-What the attach routines record about each chip (established, from the IP27 `unix` and the IP35 PIC attach code):
+What the attach routines record about each chip (software expectation, from the IP27 `unix` and the IP35 PIC attach code):
 
 | | Bridge | Xbridge | PIC |
 |---|---|---|---|
@@ -114,7 +114,7 @@ What the attach routines record about each chip (established, from the IP27 `uni
 | register access | one 32-bit word at slot +4 | same | 64-bit at the slot address |
 
 IRIX registers its Bridge-family driver for both `0xd002` (manufacturer 36) and `0xc002` (manufacturer 54); the PIC
-driver registers for `0xd102` with manufacturer 36 only (established, driver initialisation in the IP27 and IP35 objects).
+driver registers for `0xd102` with manufacturer 36 only (software expectation, driver initialisation in the IP27 and IP35 objects).
 Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second.
 
 ## Bridge
@@ -294,28 +294,28 @@ All three chips deliver a device interrupt as a posted Crosstalk write to a prog
 
 1. IRIX picks a Hub interrupt-modify target address, writing it to the chip: the target widget goes in the destination
    register (`0x30` bits 19:16 on Bridge/Xbridge; `0x38` bits 51:48 on PIC) and address bits 47:32 / 31:0 below it
-   (established, IRIX interrupt-target setup code). On an IP27 machine the address is the target node (`nasid << 38`) plus
+   (software expectation, IRIX interrupt-target setup code). On an IP27 machine the address is the target node (`nasid << 38`) plus
    the Hub's processor-interface interrupt-modify register at `0x0180_0090`, and the interrupt vector is the bit number
    (inferred: from the IRIX allocation code and the project Bridge datasheet, not re-derived). The widget is the *master Hub* of the Bridge, one fixed
-   Hub per Bridge, chosen at attach (established).
+   Hub per Bridge, chosen at attach (software expectation).
 2. Per pin n (0 to 7): the vector goes in bits 7:0 of `0x130`+8n and, on Bridge/Xbridge, address bits 47:38 in bits
-   17:8 (established; Linux and OpenBSD agree). On PIC the vector is in bits 55:48 and the full address is
-   in the register (established; OpenBSD).
+   17:8 (software expectation; Linux and OpenBSD agree). On PIC the vector is in bits 55:48 and the full address is
+   in the register (software expectation; OpenBSD).
 3. Enable the pin in `0x108` (interrupt enable), set the pin's mode bit in `0x118` (so the chip sends an interrupt
    clear packet when the pin falls, which saves a software clear; Linux and OpenBSD both comment this) and write the
-   device number for the pin into `0x120` in 3-bit fields (established, IRIX interrupt allocation code). Read the target flush register `0x50`
-   to push the posted writes (established).
+   device number for the pin into `0x120` in 3-bit fields (software expectation, IRIX interrupt allocation code). Read the target flush register `0x50`
+   to push the posted writes (software expectation).
 4. When the pin goes active the chip sends a write whose data carries the vector, with a set operation, and on the falling
    edge a clear operation if the mode bit is set. The two-packet set/clear encoding is inferred: the IRIX code programs the
    registers; the packet payload layout is from the Xbridge specification (set packet: bit 8 plus the low eight bits of
    the host-error field for the chip's own errors).
 5. The chip's own errors use the destination registers plus the host-error field at `0x128` (vector in its low byte)
-   instead of a per-pin address (established, IRIX interrupt-target setup code). Error interrupt status is `0x100` bits 31:8 on Bridge and
+   instead of a per-pin address (software expectation, IRIX interrupt-target setup code). Error interrupt status is `0x100` bits 31:8 on Bridge and
    Xbridge, bits 45:8 on PIC; the low eight bits are the pin inputs. Clear: Bridge/Xbridge write `0x7f` groups to `0x110`
-   at attach (established), PIC writes the status it read back (established).
-6. `0x180`+8n (force always) and `0x1c0`+8n (force with pin) force an interrupt from software: Xbridge and PIC only (established);
+   at attach (software expectation), PIC writes the status it read back (software expectation).
+6. `0x180`+8n (force always) and `0x1c0`+8n (force with pin) force an interrupt from software: Xbridge and PIC only (software expectation);
    IRIX uses them for the PIC programmed-I/O flush.
-7. Octane exception (established, OpenBSD): interrupt pin 6 on the Octane Bridge is the power-switch signal and is wired to a HEART
+7. Octane exception (software expectation, OpenBSD): interrupt pin 6 on the Octane Bridge is the power-switch signal and is wired to a HEART
    interrupt register bit; the Bridge does not deliver it as a Crosstalk packet, but its enable bit must stay set.
 
 On Octane the target is HEART (widget 8) rather than a Hub; the register encodings are unchanged (OpenBSD `xbridge.c`
@@ -323,7 +323,7 @@ writes `IP30_HEART_WIDGET << 48` into the destination).
 
 ## DMA windows
 
-All three chips present the same three PCI-visible DMA views (established: Linux `bridge.h` `BRIDGE_DMA_*`, OpenBSD
+All three chips present the same three PCI-visible DMA views (software expectation: Linux `bridge.h` `BRIDGE_DMA_*`, OpenBSD
 `xbridgereg.h`, Linux IP35 `pcibr_provider.h`):
 
 | PCI address | view | how it reaches Crosstalk |
@@ -333,14 +333,14 @@ All three chips present the same three PCI-visible DMA views (established: Linux
 | 64-bit PCI address | **64-bit direct** | the address itself carries the target widget (bits 63:60), and attribute bits: prefetch 59, precise 58, virtual channel 57, barrier 56 (`BAR`), swap 55, second virtual channel 54 (Linux IP35 `pcibr_provider.h`; Linux MIPS sets `masterwid << 60 | bit 56`); the low 48 bits are the crosstalk address |
 
 - IRIX sets the direct map to the master Hub's widget and the node of memory it is asked about; add-512-MB is cleared
-  unless the translated address is exactly `0x2000_0000` (established, IRIX direct-map setup code). A PROM variant on the IP27 sets
-  widget from a slot-code table and offset zero (established).
+  unless the translated address is exactly `0x2000_0000` (software expectation, IRIX direct-map setup code). A PROM variant on the IP27 sets
+  widget from a slot-code table and offset zero (software expectation).
 - Page-mapped target widget comes from the entry's bits 11:8; what value IRIX writes there was not read: unknown.
 - Byte swap: Bridge selects swapping per device in the device register (DMA direct and DMA mapped bits), Xbridge and PIC
   encode it in the PCI address (bit 29 for translated; bit 55 for 64-bit) and Xbridge also in the entry. Which DMA
   address bit means swap, and the default state of the swap controls, are unknown for the chip reset state (no shipped code
   reads a reset value).
-- The Bridge Linux driver clears the I/O and memory swap bits in control at probe; IRIX does not touch them (established).
+- The Bridge Linux driver clears the I/O and memory swap bits in control at probe; IRIX does not touch them (software expectation).
   Reset values of those bits are unknown. Settling test: an early-boot read of the Bridge control register before any software write, from a PROM monitor on a halted boot (hardware, not assumed); no held code reads one before writing.
 - DMA reaches memory through Crosstalk without translation by Crossbow (inferred, project xbow datasheet statement; the Hub
   translates widget-relative addresses).

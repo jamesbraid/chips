@@ -4,7 +4,7 @@ How IP35-family L1 firmware carries a long IRouter message over the node link as
 
 Evidence. The L1 side is a re-read of the first ("Base 1MB") image in patch SG0007149 `l1.bin` (version 1.48.1, sha256 prefix `536bfa4c6d02`, 16,027,376 bytes; image list in [firmware-images.md](firmware-images.md)). Addresses are image addresses; file offset = address - `0xffdfff98` for that image. The code is 68k/ColdFire, decoded with Capstone's M68K 040 mode; the divide forms were checked by hand. The host side is `IP35boot/irouter.o` from IRIX 6.5.30 (`IRouterWritePacket`, `IRouterReadPacket`, `IRouterMakePacket`, `IRouterExtract`), read with the MIPS objdump. No device was run. Grades follow [AGENTS.md](../../AGENTS.md).
 
-## Where the chunks sit (established)
+## Where the chunks sit (software expectation)
 
 The packet below is what the framing layer delivers after the channel byte. All multi-byte fields are big-endian. Offsets exclude the channel byte; the firmware's own buffer includes it, so its offsets are one higher.
 
@@ -19,7 +19,7 @@ The packet below is what the framing layer delivers after the channel byte. All 
 - The L1 compares the command word at `0xffe356a4` to `0xffe356c2` (add `-0x3001`, then three zero tests) before its ordinary dispatch and calls the chunk routine at `0xffe3519c` for those three values only.
 - The sender in the IRIX kernel builds the same layout: `IRouterWritePacket` (`irouter.o` `0x14`, 0x17c bytes) clears a 128-byte buffer and hands `sc_send` the address one byte into it, so the command word `0x30` then 1, 2 or 3 lands at offsets 4 and 5 of the data, the count at 6, the length at 7 and 8, and the copied bytes from 9. It sends at most 118 bytes of data per chunk (`slti 119` at `0xbc`). The first chunk of the first fragment is `0x3001` with the fragment count; every later fragment starts with `0x3002` and count 0; a fragment longer than 118 bytes continues in `0x3003` chunks. `IRouterReadPacket` (`irouter.o` `0x190`) reads the same layout: command at buffer bytes 4 and 5, count at 6, length at 7 and 8, data from 9.
 
-## Reassembly state and errors (established)
+## Reassembly state and errors (software expectation)
 
 - State is kept per transport and per channel. The record for transport `t` is `0x584` bytes at `[0x30004f5c] + t * 0x584` (`0xffe351b0` to `0xffe351c2`); the per-channel entries start at +`0x2f8` and are 20 bytes each, indexed by the low five bits of the channel byte (`0xffe351c4` to `0xffe351ca`). Two transports can therefore carry the same channel byte without interfering.
 - `0x3001` allocates a chain of fragment buffers (`0x410` bytes each, `0xffe352f4`) and records the fragment count. `0x3002` takes the next buffer once the current fragment is full. `0x3003` appends. The message is complete when the current fragment has no bytes left and no fragments remain; it then goes to the ordinary IRouter dispatcher (`0xffe35606` onward).

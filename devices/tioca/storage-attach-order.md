@@ -8,8 +8,8 @@ Question. In what order do the PROM and Linux attach a storage controller behind
 
 ## Answer in short
 
-- **No shipped configuration puts storage behind a TIOCA** (established as to what the guides and logs show). A TIOCA is the AGP bridge: its slots are AGP-5 and AGP-6 for the graphics boards ([Prism deskside](../../platforms/sn2/prism-deskside.md), [graphics attachment](../../platforms/sn2/prism.md#graphics-attachment)), and the 2019 public boot log shows one VGA device, two functions, behind it. Storage on a Prism sits behind a PIC (base compute module, IOC4 and a SATA controller on domain 0001 in the 2019 log) or, if the deskside's PCI-X buses are TIOCP, behind a TIOCP.
-- **The PROM treats the two bridge types with different attach routines but a shared slot pipeline for the PIC and TIOCP, and a separate single-device path for the TIOCA** (established, section 1). A storage controller put behind a TIOCA would be probed as one multi-function device, with no per-slot Device register, no read-response-buffer allocation and two interrupt lines (A and B) instead of eight.
+- **No shipped configuration puts storage behind a TIOCA** (software expectation as to what the guides and logs show). A TIOCA is the AGP bridge: its slots are AGP-5 and AGP-6 for the graphics boards ([Prism deskside](../../platforms/sn2/prism-deskside.md), [graphics attachment](../../platforms/sn2/prism.md#graphics-attachment)), and the 2019 public boot log shows one VGA device, two functions, behind it. Storage on a Prism sits behind a PIC (base compute module, IOC4 and a SATA controller on domain 0001 in the 2019 log) or, if the deskside's PCI-X buses are TIOCP, behind a TIOCP.
+- **The PROM treats the two bridge types with different attach routines but a shared slot pipeline for the PIC and TIOCP, and a separate single-device path for the TIOCA** (software expectation, section 1). A storage controller put behind a TIOCA would be probed as one multi-function device, with no per-slot Device register, no read-response-buffer allocation and two interrupt lines (A and B) instead of eight.
 - **Linux attaches both through one table of providers** (`sn_pci_provider[]`, section 2): the PIC and TIOCP use the `pcibr` provider, the TIOCA its own. For a storage controller the differences are DMA addressing (no 32-bit direct window on a TIOCA; 32-bit devices go through the GART) and interrupt support (no force or retarget hook on a TIOCA).
 
 ## 1. The PROM, in order
@@ -30,7 +30,7 @@ The PIC's `pic_attach2` (`0xffb6d9c0`) runs the same pipeline: interrupt-device 
 
 ### TIOCA (registry entry `0x24/0xe020`, `tioca_attach` `0xffb60ea0`; only for L1 slot letters `l`, `^`, `b`)
 
-In order (established; register values on [the TIO page, 15.3](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read) and [section 4](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header)):
+In order (established; register values on [the TIO page, 15.3](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read) and [section 4](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header)):
 
 1. **Probe**, `ca_discover` (`0xffaf23f0`) through `tioca_probe` (`0xffaf20e0`): 2-byte configuration reads of function 0 through the corelet window (`window | 0x101_0000 | func << 8 | reg`), after `W 0xb0 := 0` and `W 0x58 := 1`, then `R 0x50` bit 0. A KLSTRUCT_TIOCA record of revision below 2 is not probed (the PROM prints "Ignoring probe of rev 1 CA bus due to PV 908609").
 2. **Attach**, `tioca_attach`: interrupt-status aliases, error registers, TIO `0x9007_1a00`, the internal arrays, then `control1` and `control2` read-modify-writes.

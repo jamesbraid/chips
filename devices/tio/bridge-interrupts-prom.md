@@ -38,7 +38,7 @@ For one SHub 2 with processors the result is node 0 and the present slice with t
 
 **Free** (`0xff59b3a0`) releases the TIO interrupt slot below and subtracts 1 from the slice counter. **Redirect** (`0xff59b560`) allocates a slot for the new target first and releases the old one afterwards; if no slot is free it prints `tio_intr_redirect: Unable to redirect to nasid %d, slice %d due to lack of resources` and returns 1.
 
-## The address: one slot of the TIO's own interrupt block (established)
+## The address: one slot of the TIO's own interrupt block (software expectation)
 
 `0xff59a3c0(target_nasid, target_slice, tio_nasid, release)` ("tio_intr_reg_manage") manages **eight interrupt slots in the TIO's local block**, slot n = 0 to 7 (constants in the listing: `movl 0xffffffff90001080`, `0xffffffff90001800`, `0xffffffff90001000`, `0x4000000000`; accesses 8 bytes through the TIO's global window like the other TIO registers):
 
@@ -71,14 +71,14 @@ Per device interrupt pin (bridge line n = 0 to 7), after the hub allocation abov
 3. RMW `cp_int_enable` (`+0x108`): set bit n.
 4. R `+0x50` (flush read, `pcibr_tflush_get`).
 
-A pin that shares an irq first copies the target NASID and slice from another record on the same irq, so all sharers go to one slot. The bridge's own error interrupt is vector `0x33`, allocated the same way at bus late-initialisation (`pcibr_error_intr_init`, [attach page](../tiocp/prom-attach.md#the-error-path-in-1054-established)); it stores the address in `cp_intr_lower` (`+0x38`) and in all eight `cp_int_addr[n]`. The TIOCA and TIOCE sets of stores were not read; the three tables share the hub allocator.
+A pin that shares an irq first copies the target NASID and slice from another record on the same irq, so all sharers go to one slot. The bridge's own error interrupt is vector `0x33`, allocated the same way at bus late-initialisation (`pcibr_error_intr_init`, [attach page](../tiocp/prom-attach.md#the-error-path-in-1054-software-expectation)); it stores the address in `cp_intr_lower` (`+0x38`) and in all eight `cp_int_addr[n]`. The TIOCA and TIOCE sets of stores were not read; the three tables share the hub allocator.
 
 ## What the TIO itself is given (established)
 
 At the late I/O set-up the TIO provider's `+0x20` (`0xff593e20`) runs two routines:
 
 - **`tio_intr_init` (`0xff59a030`):** pick a target (`0xff5b15d0`, node then slice as above; none prints `tio_intr_init: unable to target any nasid`); W `0x9000_0300` := target NASID (14 bits); W `0x9000_0980` := `((pid & 0xffff) << 4) | 0x0e90_0000_0000_0000` (vector `0xe9` in bits 59:52, pid in 19:4). The TIO page records the same first register from the early init.
-- **`tio_eint_init` (`0xff594480`):** allocate vector `0x36` (the TIO's own error interrupt, `SGI_TIO_ERROR`) through `tio_intr_alloc` (so it also occupies a slot), first with the target `0xff5b1fd0` leaves (see [the attach page](../tiocp/prom-attach.md#the-error-path-in-1054-established)) and, if that fails, with any target; W `0x9001_0008` := `0x0090_0000`; W `0x9000_0480` := `((pid) << 4) | 0x0360_0000_0000_0000` with the pid of the allocated target; W `0x9000_0500` := 1. (The TIO page's early init writes `0x9000_0500` := `0xd` and the same two registers before the allocation; the later value wins.)
+- **`tio_eint_init` (`0xff594480`):** allocate vector `0x36` (the TIO's own error interrupt, `SGI_TIO_ERROR`) through `tio_intr_alloc` (so it also occupies a slot), first with the target `0xff5b1fd0` leaves (see [the attach page](../tiocp/prom-attach.md#the-error-path-in-1054-software-expectation)) and, if that fails, with any target; W `0x9001_0008` := `0x0090_0000`; W `0x9000_0480` := `((pid) << 4) | 0x0360_0000_0000_0000` with the pid of the allocated target; W `0x9000_0500` := 1. (The TIO page's early init writes `0x9000_0500` := `0xd` and the same two registers before the allocation; the later value wins.)
 
 ## What a model must do
 

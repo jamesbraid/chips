@@ -66,8 +66,8 @@
 | [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
 | [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql`; the controller on the Origin 300... |
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. |
-| [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | This page records what the held Intel manuals say about the optional 16-byte atomic instructions and the CPUID bit... |
-| [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
+| [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | Also known as / searched as: Itanium 2, McKinley, Madison, Madison 9M, Montecito (not covered), IA-64 CPU of the... |
+| [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, MSC (Altix... |
 | [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Mode: no-spec. |
 | [l3/](l3/README.md) | L3 system controller (a console host, not a controller) | Mode: no-spec. |
 | [lh28f800su/](lh28f800su/README.md) | LH28F800SU: x16 flash command set, status and pins | Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107 (May 1996), printed... |
@@ -87,7 +87,7 @@
 | [mace_uart/](mace_uart/README.md) | mace_uart | One external serial port of the MACE chip, a 16550-compatible UART. |
 | [mace_video_in/](mace_video_in/README.md) | mace_video_in | MACE video input channel registers (two channels, 1 and 2, one register set each). |
 | [mace_video_out/](mace_video_out/README.md) | mace_video_out | MACE video output channel registers and the chip-level hardware configuration word (`VHW_CFG`, with the revision code). |
-| [mbcs/](mbcs/README.md) | MBCS (RASC Core Services) | Mode: no-spec. |
+| [mbcs/](mbcs/README.md) | MBCS (RASC Core Services) | Also known as / searched as: MBCS, MOATB Core Services, RASC Core Services, SGI FPGA Core Services, RASC FPGA... |
 | [mc/](mc/README.md) | MC memory controller (Indigo R4000, Indy, Indigo2) | Mode: spec-backed. |
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |
 | [mscsi/](mscsi/README.md) | MSCSI: the four-channel SCSI XIO board | The MSCSI is an XIO board for the Origin 2000 and Onyx2, and for the GIGAchannel of the Origin 200. |
@@ -97,8 +97,8 @@
 | [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | PCI vendor `0x1045`, device `0xc861`. |
 | [pci-shoebox/](pci-shoebox/README.md) | PCI shoebox: the Origin 2000 PCI carrier assembly | The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. |
 | [pci-shoehorn/](pci-shoehorn/README.md) | PCI shoehorn (the single-slot XIO-to-PCI adapter, 030-1275) | The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. |
-| [pic/](pic/README.md) | PIC | Mode: no-spec (see references/documents/specs.md: no specification is held). |
-| [pic1/](pic1/README.md) | PIC1: the R3000 Indigo's processor interface controller | PIC1 is the one chip that sits between the R3000, the main-memory banks and the GIO32 bus on the first-generation... |
+| [pic/](pic/README.md) | PIC | Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a... |
+| [pic1/](pic1/README.md) | PIC1: the R3000 Indigo's processor interface controller | Also known as: the R3000 Indigo PIC, IP12 processor interface controller, HP-1 board U76, Personal IRIS 4D/30 and... |
 | [piix4/](piix4/README.md) | Intel 82371AB PIIX4 as wired in the Visual Workstation 320 and 540 (functions 0 to 3) | Mode: spec-backed. |
 | [r10000_cache/](r10000_cache/README.md) | R10000 family caches: Index Load and Store Data, the secondary doubleword order and the primary instruction cache word | This page records what the CACHE index operations store and return for the R10000 family's primary instruction cache... |
 | [r10000_config/](r10000_config/README.md) | R10000 family CP0 Config register and the reset mode bits | This page covers CP0 register 16 (Config) of the R10000 family and the mode bits that a power-on or cold reset loads... |
@@ -126,31 +126,31 @@
 | [router_sn1/](router_sn1/registers.md) | SN1 network router: port block, local routing table and remote reset mask (public header positions) | Addresses are port-relative: a port's block starts at the base the header computes from the link number L (1 to 8)... |
 | [saa7111/](saa7111/README.md) | Philips SAA7111A video decoder (analogue video input of the SGI Visual Workstation 320 and 540) | The analogue video input of the Visual Workstation is an I2C-controlled video decoder. |
 | [saa7121/](saa7121/README.md) | Philips SAA7121-class digital video encoder (analogue video output of the SGI Visual Workstation 320 and 540) | The analogue video output is an I2C-controlled digital video encoder. |
-| [scan/](scan/README.md) | Router scan-chain tunnel through the L1 (IP35) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
+| [scan/](scan/README.md) | Router scan-chain tunnel through the L1 (IP35) | Also known as / searched as: scan-chain tunnel, router scan, JTAG tunnel through the L1, `read_rr_reg`, `simp_jtag`... |
 | [scsi-disks/](scsi-disks/README.md) | SGI-branded SCSI disk drives: write-cache default (IBM, Seagate, Quantum OEM parts in Octane, Origin 300, Fuel, O2) | Question answered here: what write-cache setting (the write-cache-enable bit, WCE, in SCSI mode page `0x08`) did the... |
 | [seeq_8003/](seeq_8003/README.md) | SEEQ 8003 and 80C03 Ethernet controller | Also searched as: Seeq 8003, 80C03, EDLC, SGI EDLC, IRIX `ec` / `if_ec2` driver, `sgiseeq`, HPC1 and HPC3 Ethernet. |
 | [shub/](shub/README.md) | SHub (SN2 node controller), SHub 1 and SHub 2 | SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that... |
-| [shub_ii/](shub_ii/README.md) | SHub 1 I/O interface (II) | The II is the part of SHub 1 that talks to Crosstalk: the unit that processor loads and stores to widgets leave... |
+| [shub_ii/](shub_ii/README.md) | SHub 1 I/O interface (II) | Also known as / searched as: SHub 1 II, SHub II, SN2 Crosstalk interface, XIO interface of the Altix node chip... |
 | [sii680/](sii680/README.md) | Silicon Image SiI680 (PCI0680) ATA/133 controller (Altix 330 DVD-ROM), under pata_sil680 and the old siimage driver | The SiI680 is Silicon Image's PCI to ATA/133 bridge, the Altix 330's DVD-ROM controller. |
 | [synergy/](synergy/README.md) | Synergy (Itanium processor-bus ASIC, SN1 IA-64 node) | Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent)... |
 | [tigon/](tigon/README.md) | Tigon Ethernet controller: PCI width and the IRIX eg driver contract | The Tigon and Tigon II are Alteon Networks Gigabit Ethernet controllers, sold as the AceNIC and fitted to SGI's IRIS... |
-| [tio/](tio/README.md) | TIO | Mode: no-spec. |
+| [tio/](tio/README.md) | TIO | Also known as / searched as: TIO, Altix I/O ASIC, Prism TIO, TIO node, ionode, SN2 I/O node, `tio.h`, `TIO_`... |
 | [tioca/](tioca/README.md) | TIOCA | Mode: no-spec. |
-| [tioce/](tioce/README.md) | TIOCE | Mode: no-spec. |
-| [tiocp/](tiocp/README.md) | TIOCP | Mode: no-spec (see references/documents/specs.md). |
-| [tiocx/](tiocx/README.md) | TIOCX | Mode: no-spec. |
+| [tioce/](tioce/README.md) | TIOCE | Also known as / searched as: TIOCE, TIO CE, TIO PCI Express bridge, CE bridge, `tioce.h`, `tioce_provider.c`, part... |
+| [tiocp/](tiocp/README.md) | TIOCP | Also known as / searched as: TIOCP, TIO-CP, TIO PCI-X bridge, `tiocp.h`, `struct tiocp`, `TIO_CP_` register names... |
+| [tiocx/](tiocx/README.md) | TIOCX | Also known as / searched as: TIOCX, CX port, corelet extension port, TIO FPGA port, RASC FPGA bus, SSP port... |
 | [tl16pir552/](tl16pir552/README.md) | TI TL16PIR552 parallel port (Fuel and Origin 200) | The TL16PIR552 is a dual UART and IEEE 1284 parallel-port controller with ECP and EPP support, with a 16-byte... |
-| [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | The SGI Tensor Processing Unit (TPU) is a signal and image processing coprocessor on a Crosstalk I/O (XIO) option... |
+| [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
 | [tvo/](tvo/README.md) | TVO option board (HD GVO) of the InfiniteReality DG5-2: overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
 | [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD72010x, `ohci-pci`, `ehci-pci`. |
-| [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Per-generation hub MMR map: part number 0x88a5. |
-| [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Per-generation hub MMR map: part numbers 0x8eb8 and 0x1111. |
-| [uv3/](uv3/README.md) | UV3 (UV 300 generation) hub registers | Per-generation hub MMR map: part numbers 0x9578 and 0x4321. |
-| [uv4/](uv4/README.md) | UV4 (UV 400 generation, including UV4A) hub registers | Per-generation hub MMR map: part number 0x99a1. |
-| [uv5/](uv5/README.md) | UV5 (UV 500 generation) hub registers | Per-generation hub MMR map: part number 0xa171. |
-| [uv_bau/](uv_bau/README.md) | UV broadcast assist unit (BAU) | The BAU sends one message to many hubs at once and tracks acknowledgements. |
-| [uv_gru/](uv_gru/README.md) | UV global reference unit (GRU) | The GRU is a per-hub engine that lets a user program issue loads, stores, block copies, message-queue operations and... |
+| [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Also known as / searched as: UV1, UV 1000, UV1000, IP93 blade, hub part 0x88a5, `uv_mmrs.h` UV1 section. |
+| [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Also known as / searched as: UV2, UV 2000, UV 3000 (UV2 generation), hub part 0x8eb8 or 0x1111, `uv_mmrs.h` UV2 section. |
+| [uv3/](uv3/README.md) | UV3 (UV 300 generation) hub registers | Also known as / searched as: UV3, UV 300, UV300, hub part 0x9578 or 0x4321, `uv_mmrs.h` UV3 section. |
+| [uv4/](uv4/README.md) | UV4 (UV 400 generation, including UV4A) hub registers | Also known as / searched as: UV4, UV 400, UV400, UV4A, hub part 0x99a1, `uv_mmrs.h` UV4 section. |
+| [uv5/](uv5/README.md) | UV5 (UV 500 generation) hub registers | Also known as / searched as: UV5, UV 500, UV500, hub part 0xa171, RH10 address map, `uv_mmrs.h` UV5 section. |
+| [uv_bau/](uv_bau/README.md) | UV broadcast assist unit (BAU) | Also known as / searched as: UV BAU, broadcast assist unit, TLB shootdown assist, `tlb_uv.c`, `uv_bau.h`, `lb_bau_*`... |
+| [uv_gru/](uv_gru/README.md) | UV global reference unit (GRU) | Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control... |
 | [vice/](vice/README.md) | VICE | Mode: spec-backed (see references/documents/specs.md). |
 | [vsc7174/](vsc7174/README.md) | Vitesse VSC 7174 four-port SATA controller | Mode: no-spec. |
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |

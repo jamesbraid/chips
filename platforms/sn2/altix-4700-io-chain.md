@@ -188,14 +188,14 @@ The routine is `0xff588620` to `0xff58d8b0` (21,136 bytes, a 41-register frame);
 - It fills window sizes in the bus object (stores of `0x1000`, `0xffffff`, `0xc0000`, `0xfffff`, `0x100000` at object offsets 176 to 248: PROM memory, not
   registers), then calls the record constructor for the host bridge and the per-port virtual bridges.
 - Register accesses go through accessor sequences that take a spin lock at object `+288` and reproduce the revision A workaround of the
-  [TIOCE page](../../devices/tioce/README.md#register-access-workaround-established-provider-revision-a-only), taken only when the word at object `+48` is 1
+  [TIOCE page](../../devices/tioce/README.md#register-access-workaround-software-expectation-provider-revision-a-only), taken only when the word at object `+48` is 1
   (`TIOCE_REV_A`; for example `0xff585fc6`, `0xff5868a6`). The PROM's cutoff constant is `0x44fff` with an unsigned compare that skips the workaround above it,
   the same set as the kernel's `< 0x45000`: for an offset up to `0x44fff`,
   a dummy read of `0xc0` (offset `0` or `0x80`), `0x28` (offset `0x148` or `0x200`) or `0x158` (any other) before it, and of `0x38` (after offset `0x100`)
   and `0xb050` (after any) following it. The PROM therefore expects the same registers to be readable, and the same erratum, as the kernel (software expectation).
 - The register-by-register list (which offsets the attach writes, in which order, with which values) was **not** read; that is the open part of this
   question. Route: follow the ops table slots at `0xff585e50`, `0xff5afdc0` to `0xff5b10f0` and the accessors from `0xff589d50`, and compare each store with
-  the kernel's order on the [TIOCE page](../../devices/tioce/README.md#interrupts-established).
+  the kernel's order on the [TIOCE page](../../devices/tioce/README.md#interrupts-software-expectation).
 
 ## Summary of grades
 

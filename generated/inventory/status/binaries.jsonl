@@ -173,10 +173,10 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":410,"section":"IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":411,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":412,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"understood","row":413,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":413,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"understood","row":414,"section":"Chip host-register map (primary window, BAR 0)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":415,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"understood","row":416,"section":"Posting: producer index and command doorbell","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":416,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":417,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":418,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":419,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
@@ -754,10 +754,10 @@
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2755,"section":"IOC4","state":"To do"}
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2756,"section":"IOC4","state":"To do"}
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2757,"section":"IOC4","state":"To do"}
-{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2781,"section":"Objects (established, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2786,"section":"Objects (established, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2787,"section":"Objects (established, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2788,"section":"Objects (established, every routine read)","state":"Done"}
+{"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":2781,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
+{"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":2786,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/scan/README.md#router-scan-chain-tunnel-through-the-l1-ip35","grade":"named-only","row":2787,"section":"Router scan-chain tunnel through the L1 (IP35)","state":"To do"}
+{"doc":"devices/scan/README.md#router-scan-chain-tunnel-through-the-l1-ip35","grade":"named-only","row":2788,"section":"Router scan-chain tunnel through the L1 (IP35)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2793,"section":"IP35 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2794,"section":"How the tree is filled","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-ksync_metered.a-sema.o.md#readings-ip35usrcpusysgenip35bootksync_meteredasemao","grade":"named-only","row":2808,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ksync_metered.a(sema.o)`","state":"To do"}

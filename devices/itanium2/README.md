@@ -12,17 +12,17 @@ Also searched as: Itanium 2, McKinley, Madison, CPUID[4], `ao` bit, `ld16`, `st1
 - Intel, *Itanium 2 Processor Reference Manual for Software Development and Optimization*, 251110-003, Table 12-3 (printed page 192).
 - Searched without a hit: the processor specification updates 251141-063 and the SDM specification updates 248699-008 and -013.
 
-## What is established
+## What is software expectation
 
-- CPUID register 4 is a set of general capability bits: `lb` at bit 0 (`brl` implemented), `sd` at bit 1 (spontaneous deferral), `ao` at bit 2 ("processor implements 16-byte atomic operations"), `ru` at bit 3 (resource utilization counter, AR 45), and in the architectural layout `cz` at bit 32 (the `clz` instruction). Established (SDM volume 1, Figure 3-12, Table 3-8).
-- The 16-byte forms of `ld` (`ld16`), `st` (`st16`) and `cmpxchg` (`cmp8xchg16`) raise an Illegal Operation fault on a processor model that does not implement them. The instruction pseudocode tests `instruction_implemented(LD16)`, `(ST16)` and `(CMP8XCHG16)`, and the text for each says CPUID register 4 indicates the presence of the feature. So all three are gated by the one `ao` bit: when the bit is clear the instructions fault, and when it is set an aligned access is performed as one atomic 16-byte operation and an unaligned one raises Unaligned Data Reference. Established (SDM volume 3).
-- Independently of `ao`, a `ld16` to a page that is neither cacheable write-back nor a NaT page may raise Unsupported Data Reference on models that do not support it. Established.
+- CPUID register 4 is a set of general capability bits: `lb` at bit 0 (`brl` implemented), `sd` at bit 1 (spontaneous deferral), `ao` at bit 2 ("processor implements 16-byte atomic operations"), `ru` at bit 3 (resource utilization counter, AR 45), and in the architectural layout `cz` at bit 32 (the `clz` instruction). Software expectation (SDM volume 1, Figure 3-12, Table 3-8).
+- The 16-byte forms of `ld` (`ld16`), `st` (`st16`) and `cmpxchg` (`cmp8xchg16`) raise an Illegal Operation fault on a processor model that does not implement them. The instruction pseudocode tests `instruction_implemented(LD16)`, `(ST16)` and `(CMP8XCHG16)`, and the text for each says CPUID register 4 indicates the presence of the feature. So all three are gated by the one `ao` bit: when the bit is clear the instructions fault, and when it is set an aligned access is performed as one atomic 16-byte operation and an unaligned one raises Unaligned Data Reference. Software expectation (SDM volume 3).
+- Independently of `ao`, a `ld16` to a page that is neither cacheable write-back nor a NaT page may raise Unsupported Data Reference on models that do not support it. Software expectation.
 - The Itanium 2 reference manual's own Table 12-3 lists only `lb`, `sd` and `ao` for the Itanium 2 CPUID register 4 and gives no per-model value: it says what each bit means, not whether a given model sets it. Established for the table; the value is not stated.
 
 ## Translation register insert and purge (settled from the architecture text)
 
 - Before inserting a TR entry software must ensure no overlapping translation exists in any TR, including the one being written; otherwise a Machine Check abort may be raised or the processor may behave in an undefined way. TR entries may also be removed by hardware or software errors, with notification by Machine Check abort. Established (SDM revision 2.3, volume 2, section 4.1.1.2).
-- Table 4-1 of the same chapter gives the cases. Inserting a TR that overlaps an existing TR of the same kind (instruction over instruction, data over data): the insert may purge the old entry and a Machine Check must be raised. Inserting an instruction entry over a data TR (or the reverse): the insert must purge, the old TR is not purged, and no Machine Check is raised. `ptc.l` and `ptc.g` that overlap a TR may purge it and must raise a Machine Check; `ptr` is the instruction that purges TRs. The table is established; that the notation `[ID]` means the same kind and `[DI]` the opposite kind is inferred, and the footnotes that qualify the cells were not all read.
+- Table 4-1 of the same chapter gives the cases. Inserting a TR that overlaps an existing TR of the same kind (instruction over instruction, data over data): the insert may purge the old entry and a Machine Check must be raised. Inserting an instruction entry over a data TR (or the reverse): the insert must purge, the old TR is not purged, and no Machine Check is raised. `ptc.l` and `ptc.g` that overlap a TR may purge it and must raise a Machine Check; `ptr` is the instruction that purges TRs. The table is software expectation; that the notation `[ID]` means the same kind and `[DI]` the opposite kind is inferred, and the footnotes that qualify the cells were not all read.
 - So a guest that purges a slot with `ptr.d` and then inserts into it is legal. The same sequence faults (Machine Check abort, not a fault interruption) only when an overlapping translation, for example one pinned by firmware, is still present at the time of the insert. Whether a given model's `ptr.d`, `itr.d` or protection-key handling follows the table is a property of the model, not of the architecture.
 
 ## Architecture facts for the rest of the checklist
@@ -34,7 +34,7 @@ From held Intel documents; all **established** as published architecture or proc
 - **Interrupts (SDM volume 2 section 5.8, pp. 2:114 and 2:127).** The processor queues and masks interrupts and sends and receives inter-processor interrupt messages through an 8-byte store to the 2 MiB processor interrupt block, by default at `0xFEE0_0000` and relocatable by a PAL call; external interrupt controllers are platform-defined. SN2 sends its interprocessor interrupts through the SHub `ipi_int` register instead ([SHub interrupts](../shub/README.md#interrupts-and-ipis)).
 - **Memory ordering.** Loads and stores need not complete in program order; release (`st.rel`) and acquire (`ld.acq`) semantics and memory fences order them (SDM volume 1 section 4.4.7, p. 1:73; SGI's driver guide 007-4763-001, printed pp. 11 to 14, restates the rules for Altix).
 - **Model identification (Itanium 2 reference manual Tables 12-1 and 12-2, p. 192).** CPUID register 3 carries family `0x1f` for Itanium 2 with model 0, 1 or 2 for up to 3, 6 or 9 MB of L3; revision is not tabulated. Which of these fields a given McKinley or Madison reports is not stated in the manual.
-- **Errata.** Intel's specification update 251141-063 holds 233 numbered errata with a per-stepping status table (Summary Table of Changes, from p. 9). This repository does not restate them; the SN2 workarounds the kernel and firmware actually apply are on the [SHub](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches) and [TIOCE](../tioce/README.md#register-access-workaround-established-provider-revision-a-only) pages.
+- **Errata.** Intel's specification update 251141-063 holds 233 numbered errata with a per-stepping status table (Summary Table of Changes, from p. 9). This repository does not restate them; the SN2 workarounds the kernel and firmware actually apply are on the [SHub](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches) and [TIOCE](../tioce/README.md#register-access-workaround-software-expectation-provider-revision-a-only) pages.
 
 ## Unknown, and what would settle it
 
@@ -45,7 +45,7 @@ From held Intel documents; all **established** as published architecture or proc
 
 | Section | Answer |
 |---|---|
-| register map | [CPUID register 4 and the 16-byte atomics](#what-is-established); the architectural register files are in SDM volume 1 chapter 3 (245317) |
+| register map | [CPUID register 4 and the 16-byte atomics](#what-is-software-expectation); the architectural register files are in SDM volume 1 chapter 3 (245317) |
 | reset values | [State handed to firmware after reset](#architecture-facts-for-the-rest-of-the-checklist) (architectural); the model-specific CPUID 4 value is Unknown, see [unknown, and what would settle it](#unknown-and-what-would-settle-it) |
 | bring-up sequence | [Processor reset and PAL_A](../../platforms/sn2/boot-path.md#1-processor-reset-and-pal_a) and [state handed to firmware after reset](#architecture-facts-for-the-rest-of-the-checklist) |
 | interrupts | [Architecture facts: interrupts](#architecture-facts-for-the-rest-of-the-checklist) |
@@ -54,7 +54,7 @@ From held Intel documents; all **established** as published architecture or proc
 | error behaviour | [Translation register insert and purge](#translation-register-insert-and-purge-settled-from-the-architecture-text) (machine check abort on an overlapping insert) |
 | timing and ordering | [Architecture facts: memory ordering](#architecture-facts-for-the-rest-of-the-checklist) |
 | revision differences | [Architecture facts: model identification](#architecture-facts-for-the-rest-of-the-checklist) and [unknown, and what would settle it](#unknown-and-what-would-settle-it) |
-| software expectations | [What is established](#what-is-established) (`ao` gates `ld16`, `st16` and `cmp8xchg16`) and [the PAL and SAL pages](../../software/firmware/snprom/README.md) |
+| software expectations | [What is established](#what-is-software-expectation) (`ao` gates `ld16`, `st16` and `cmp8xchg16`) and [the PAL and SAL pages](../../software/firmware/snprom/README.md) |
 | pixel formats and arithmetic | Not applicable: a general-purpose processor; its floating-point and multimedia arithmetic is architecture-defined in SDM volume 3 and not device-specific |
 | algorithms | Not applicable: no device-specific hash, filter or checksum; instruction semantics are the architecture's (SDM volume 3) |
 | errata and driver workarounds | [Errata](#architecture-facts-for-the-rest-of-the-checklist) (Intel specification update 251141-063) |

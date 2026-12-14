@@ -20,7 +20,7 @@ measurements. Registers: [registers.md](registers.md) (262 register entries, 20 
 - **It sits on a TIO widget (established).** The FPGA-port driver reads widget 3's identification word and treats part `0xce00` as a TIOCE to be left alone
   ([TIOCX](../tiocx/README.md)). The provider shares the PCI bridge error interrupt, vector `0x33`, with the PIC and TIOCP.
 
-## DMA modes (established, provider)
+## DMA modes (software expectation, provider)
 
 Five flavours; the first two need no translation entry. Bus addresses are PCI Express addresses.
 
@@ -36,13 +36,13 @@ Entry format (both entry tables): bit 63 valid, bit 62 message-signalled interru
 upstream page map register; the provider sets 256 KiB, the largest it uses. A bug-compatible detail to question: the M40S window as written cannot hold the entries of
 port 2 ([question](../../questions/altix-io-sn2-cross-check.md#tioce-m40s-window)).
 
-## Register access workaround (established, provider; revision A only)
+## Register access workaround (software expectation, provider; revision A only)
 
 Erratum PV944642: on revision A, the kernel brackets every access to a register below `0x45000` with dummy reads. Before the access it reads one register chosen by the offset
 (offset `0x0` or `0x80`: register `0xc0`; `0x148` or `0x200`: `0x28`; anything else: `0x158`). After it, when the offset is `0x100` it reads `0x38`, and for every offset
 below the limit it reads `0xb050`. The header says "reads instead of writes" is acceptable per the hardware group. Software that follows the workaround must find those registers readable.
 
-## Interrupts (established)
+## Interrupts (software expectation)
 
 Fifteen destination registers `adm_int_dest` indexed by source bit. Sources: bit 0 CE error, 1 and 2 link IP errors, 3 PCIe error, 4 and 5 hot-plug per port, 6 to 9 port 1
 INTA to INTD, 10 to 13 port 2 INTA to INTD, 14 to 17 message slots, 22 and 23 power-management events. To retarget a line interrupt the provider sets the mask bit, writes
@@ -50,7 +50,7 @@ the destination (vector in bits 63:56, destination coretalk address below), clea
 always). Revision A hardware cannot do that (erratum PV945826): the provider reads the interrupt status and, if the source is set, writes the interrupt data (`1 << 8` plus the kernel vector)
 straight to the destination address with an ordinary store.
 
-## Field layouts (established unless noted)
+## Field layouts (software expectation unless noted)
 
 Bit layouts the header defines are fields of their registers, each graded. Registers with fields: interrupt status and mask (one bit per source, listed above), error summary and mask (62 sources, bits 0 to 61), force interrupt, upstream engine control (write-merge enables and timer, parity and malform disables), page map (enables and a 3-bit page-size code, 0 = 4 KiB through 4 = 256 KiB), the two pipe select and mask registers (three 19-bit selectors at bits 0, 20 and 40, each a traffic class, bus, device and function match), the two PCIe control registers (names follow the slot-capability abbreviations of the public PCIe specification, **inferred**), downstream engine configuration and request status, and the first gearbox configuration register. The status alias, error alias, second pipe registers' sub-selectors and the barrier-flush selectors (4-bit spacing only) are **inferred**. Interrupt destination: the vector at bit 56 and up is inferred; the width of the address part is **unknown**. Whether a set error-mask bit enables or masks a source is **unknown**. The header gives bit layouts for no other register.
 
@@ -102,19 +102,19 @@ Independent review by a reviewer who did not write the field work. Revision: chi
 
 | Section | Answer |
 |---|---|
-| register map | [Registers](registers.md#registers) and [field layouts](#field-layouts-established-unless-noted) |
+| register map | [Registers](registers.md#registers) and [field layouts](#field-layouts-software-expectation-unless-noted) |
 | reset values | Unknown: the header and provider state none; would be settled by the vendor's CE Programmer's Reference Overview named in the header (not held, Library search 2026-12-13) or a read of an unwritten register on real hardware (needs the owner's approval) |
 | bring-up sequence | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) |
-| interrupts | [Interrupts](#interrupts-established) and the forced-interrupt workaround in the same section |
-| DMA and descriptor formats | [DMA modes](#dma-modes-established-provider) (D64, D32, M32, M40, M40S and the entry format) |
+| interrupts | [Interrupts](#interrupts-software-expectation) and the forced-interrupt workaround in the same section |
+| DMA and descriptor formats | [DMA modes](#dma-modes-software-expectation-provider) (D64, D32, M32, M40, M40S and the entry format) |
 | byte order | Unknown: neither the register header nor the provider names a byte-swap control for this bridge (grep of tioce.h and tioce_provider.c, linux-5.3); would be settled by the CE Programmer's Reference (not held) or a PCIe device driver run on a real TIOCE |
-| error behaviour | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) and the 62 error-summary bits in [field layouts](#field-layouts-established-unless-noted) |
-| timing and ordering | [Register access workaround](#register-access-workaround-established-provider-revision-a-only) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
-| revision differences | [Register access workaround, revision A only](#register-access-workaround-established-provider-revision-a-only) and the revision A interrupt force in [interrupts](#interrupts-established) |
-| software expectations | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) and [DMA modes](#dma-modes-established-provider) |
+| error behaviour | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) and the 62 error-summary bits in [field layouts](#field-layouts-software-expectation-unless-noted) |
+| timing and ordering | [Register access workaround](#register-access-workaround-software-expectation-provider-revision-a-only) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [Register access workaround, revision A only](#register-access-workaround-software-expectation-provider-revision-a-only) and the revision A interrupt force in [interrupts](#interrupts-software-expectation) |
+| software expectations | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) and [DMA modes](#dma-modes-software-expectation-provider) |
 | pixel formats and arithmetic | Not applicable: a PCI Express bridge moves bytes and has no pixel interpretation |
-| algorithms | [DMA mode selection and entry pools](#dma-modes-established-provider) |
-| errata and driver workarounds | [Register access workaround PV944642](#register-access-workaround-established-provider-revision-a-only) and [forced interrupt PV945826](#interrupts-established) |
-| board wiring | [Interrupts](#interrupts-established) (INTA to INTD per port) and [which Altix carries a TIOCE](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product); slot wiring is Unknown: no held source maps slots to ports; would be settled by a board schematic or a PCIe-bearing Altix klconfig capture |
+| algorithms | [DMA mode selection and entry pools](#dma-modes-software-expectation-provider) |
+| errata and driver workarounds | [Register access workaround PV944642](#register-access-workaround-software-expectation-provider-revision-a-only) and [forced interrupt PV945826](#interrupts-software-expectation) |
+| board wiring | [Interrupts](#interrupts-software-expectation) (INTA to INTD per port) and [which Altix carries a TIOCE](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product); slot wiring is Unknown: no held source maps slots to ports; would be settled by a board schematic or a PCIe-bearing Altix klconfig capture |
 
 Checklist: complete

@@ -32,19 +32,19 @@ No Ghidra export was made for this page.
 
 | Platform | Window | Register spacing | Grade |
 |---|---|---|---|
-| Origin 3000 (IRIX, MIPS) | node-local special space at offset `0x80` from `0x9000000030000000` plus the node number shifted left 33; the router brick's second UART is reached by vector packets instead | 8 bytes, 64-bit loads and stores of the low byte | established (IRIX `l1.o`, [README.md](README.md)) |
+| Origin 3000 (IRIX, MIPS) | node-local special space at offset `0x80` from `0x9000000030000000` plus the node number shifted left 33; the router brick's second UART is reached by vector packets instead | 8 bytes, 64-bit loads and stores of the low byte | software expectation (IRIX `l1.o`, [README.md](README.md)) |
 | SN1 on IA-64 (Linux) | the node's remote special space plus `0x80` (`HSPEC_UART_0`); a router's UART through the router's second JBUS bank (`RR_JBUS1`), by vector read and write | 8 bytes (`reg << 3`) | established for the code. Whether the IA-64 port's early console alias is real hardware or a simulator model is open: [questions/sn1-ia64-bedrock-uart-location.md](../../questions/sn1-ia64-bedrock-uart-location.md) |
-| SN2, SHub 1 (the generation the SAL 5.04 PROM image in the boot-sequence page serves; which Altix models carry it is not settled) | the SHub junk bus, local offset `0x7_fed4_0000`, global form `0xf_fed4_0000` with the NASID at bit 38 and above, so the UART follows the four LED registers (`0x7_fed0_0000` to `0x7_fed3_0000`, 64 KiB apart) | 8 bytes, index 0 to 7 | established for the PROM's accesses ([boot sequence](../../software/firmware/snprom/boot-sequence.md#l1-controller-dependency)); the register meanings are the 16550 ones, inferred from the same indexing as the Bedrock block |
+| SN2, SHub 1 (the generation the SAL 5.04 PROM image in the boot-sequence page serves; which Altix models carry it is not settled) | the SHub junk bus, local offset `0x7_fed4_0000`, global form `0xf_fed4_0000` with the NASID at bit 38 and above, so the UART follows the four LED registers (`0x7_fed0_0000` to `0x7_fed3_0000`, 64 KiB apart) | 8 bytes, index 0 to 7 | software expectation for the PROM's accesses ([boot sequence](../../software/firmware/snprom/boot-sequence.md#l1-controller-dependency)); the register meanings are the 16550 ones, inferred from the same indexing as the Bedrock block |
 | SN2, SHub 2 (the Altix 4700 compute blades are SHub 2.x per 007-3938-005 p.50) | not read | not read | unknown. The SHub 2 LED registers sit at `0xf000_0000` (`SH2_REAL_JUNK_BUS_LED0`), so a junk-bus UART is likely nearby, but no source places it. No SHub 2 PROM is held |
 
 Interrupt line: on SHub the pending junk-bus UART interrupt is bit 20 of the event-occurred register (`uart_int`,
 [devices/shub](../shub/README.md); Linux v5.3 `shub_mmr.h`), and the vector the Linux kernel reserves for it is `0xe9`
-(`SGI_UART_VECTOR`, `intr.h`), shared by the console and the controller subchannels. Established. On Bedrock the IRIX
+(`SGI_UART_VECTOR`, `intr.h`), shared by the console and the controller subchannels. Software expectation. On Bedrock the IRIX
 object tests bit 4 of the local-block word at `+0x800098` ([README.md](README.md)); Linux v2.5.0 `l1.c` has no interrupt
 handler for it of its own (receive is polled from `brl1_receive`), so the Bedrock line stays as the README grades it.
 
 **SN2 Linux never touches this UART.** The kernel calls the PROM (`SN_SAL_CONSOLE_*`, `SN_SAL_IROUTER_OP`), and the PROM
-owns the wire. Established, `sn_sal.h`, `snsc.c`, `sn_console.c`; the calls are listed in sysco
+owns the wire. Software expectation, `sn_sal.h`, `snsc.c`, `sn_console.c`; the calls are listed in sysco
 `software/firmware/l1/sn2-controller-host-protocol.md`. A machine model that runs the real PROM needs the UART; one
 that supplies its own SAL needs only the call layer described at the end of this page.
 
@@ -91,7 +91,7 @@ lock). Established for the code; the lock is software convention over ordinary r
 
 ## Framing
 
-Established at both ends of the link: Linux v2.5.0 `brl1_send` and `brl1_receive`, IRIX `brl1_send` (`l1.o` `0xf0c`) and
+Software expectation at both ends of the link: Linux v2.5.0 `brl1_send` and `brl1_receive`, IRIX `brl1_send` (`l1.o` `0xf0c`) and
 `crc16_calc` (`0xc4c`), the ARM and ColdFire L1 writers and the SN1 and SN2 PROM writers (sysco
 `node-link-sn1-vs-sn2.md`, which compares them byte by byte).
 
@@ -116,7 +116,7 @@ Established at both ends of the link: Linux v2.5.0 `brl1_send` and `brl1_receive
 
 Error codes returned by `brl1_receive`: valid 0, queue full -1, bad CRC -2, protocol -3, no message -4, link error -5
 (UART parity or framing error in LSR), busy -6. Queue full stops reading the UART, which is the only backpressure
-the link has. Established.
+the link has. Software expectation.
 
 ## The type and subchannel byte
 
@@ -148,7 +148,7 @@ bytes (`BRL1_QSIZE`); each of the 32 subchannels has an input queue pointer, and
 
 ## Message body
 
-Request, response and event bodies carry big-endian integers and typed arguments. Established from Linux v2.5.0
+Request, response and event bodies carry big-endian integers and typed arguments. Software expectation from Linux v2.5.0
 `sc_construct_msg` and `sc_interpret_resp`; the same layout is read in the shipped SN1 and SN2 PROMs and L1s
 (sysco `node-link-sn1-vs-sn2.md` items 3 and 4).
 
@@ -164,7 +164,7 @@ Request, response and event bodies carry big-endian integers and typed arguments
 When a request has no arguments Linux's builder returns after the request code and writes no count byte. The shipped
 SN2 PROM's builder (`sysctl_cmd_construct_req`, `0xffa81f40` in the SAL 5.04 SAL_B, read in Ghidra for this review) also
 omits the count byte when its argument-word parameter is zero: it writes the four-byte target, the two-byte code, and the
-count byte and arguments only inside the nonzero case, so a no-argument request is 6 bytes there too (established; this
+count byte and arguments only inside the nonzero case, so a no-argument request is 6 bytes there too (software expectation; this
 corrects the earlier statement that it read a count unconditionally). On the receive side the sysco ColdFire parser reads the count byte only when the frame is at least 8
 bytes, so a seven-byte frame with no count byte parses as no arguments there (`node-link-sn1-vs-sn2.md`, ColdFire
 `request_frame_parse`); the ARM L1 answers -100 at entry when its argument count field is zero (`sn2-prom-link-1.62.1.md`),
@@ -181,7 +181,7 @@ every controller is **unknown**; see [../../questions/l1-l2-l3-host-protocol.md]
 | 4:0 | task | 0 invalid, 1 iRouter, 2 system management port, 3 command interpreter (ASCII text commands), 4 environment monitor, 5 Bedrock (the node link), 6 general requests |
 
 `L1_ADDR_LOCAL` is type 0 with both fields all ones, `0x0ffff000`; the local I/O brick is `0x4ffff000`. Both are the
-targets the IRIX kernel and the SN1 and SN2 PROMs open. Established (Linux v2.5.0 `l1.h`; IRIX targets resolved in the
+targets the IRIX kernel and the SN1 and SN2 PROMs open. Software expectation (Linux v2.5.0 `l1.h`; IRIX targets resolved in the
 [README.md](README.md) request table). The L1 firmware's own task registry has more tasks than the header names
 (sysco: tasks 14, 18, 20, 21, 23, 24 on the ARM L1); those are not in this table.
 
@@ -207,7 +207,7 @@ task 6) where every other request uses `0x0ffff006`. Type 5 is not in the Linux 
 There is no echoed address or request code. The sender recovers the matching request from the subchannel. Status
 codes named in the Linux header: 0 OK, -1 iRouter error, -100 argument count mismatch, -101 bad request code, -104
 requested data not available, -105 argument out of range, -107 requested data invalid. The shipped firmware adds
-more (-102, -106 and -108 are read in sysco; their text is in the sysco request notes). Established for the named ones.
+more (-102, -106 and -108 are read in sysco; their text is in the sysco request notes). Software expectation for the named ones.
 
 ### Request codes
 
@@ -222,10 +222,10 @@ IRIX meaning disagree for that code; the README keeps the conflict open.
 
 On SN2 the kernel parses a pushed event as: source address (4 bytes), event code (4 bytes), argument count 2, an integer
 argument (the ESP code), then an ASCII argument (the text); class, severity and component are the bit fields of the
-code. Established, `snsc_event.c` and `snsc.h` at Linux v5.3. The layout differs from a request body: the code is four
+code. Software expectation, `snsc_event.c` and `snsc.h` at Linux v5.3. The layout differs from a request body: the code is four
 bytes where a request has two, so the count sits at offset 8, not 6. The same layout is read by the Bedrock-side Linux
 v2.5.0 `sc_event` (source word, four-byte code, one count byte, then arguments, dispatched on the source word's task field,
-compiled only under `LINUX_KERNEL_THREADS`), so the event layout is one format across both generations, established. How
+compiled only under `LINUX_KERNEL_THREADS`), so the event layout is one format across both generations, software expectation. How
 the event relates to the request body on the wire (the source address replacing the target, the code widened) is
 **unknown**: the SN2 kernel sees the bytes after the PROM has handled them. The class values are power `0x1000`, fan `0x2000`, temperature `0x3000`, environment `0x4000`,
 test fault `0x5000`, test warning `0x6000`, power-down notify `0x8000`; sysco
@@ -236,7 +236,7 @@ test fault `0x5000`, test warning `0x6000`, power-down notify `0x8000`; sysco
 Messages that do not fit one frame use request codes `0x3001` (start), `0x3002` (next segment) and `0x3003`
 (continuation). The ColdFire layout (segment count in byte 7 of the framed packet, data length in bytes 8 and 9, error
 codes -1623 to -1626) is read in full in sysco `chunked-request-frames.md`; the ARM L1 uses the same codes with a layout
-not read. Linux v2.5.0 `l1.c` has no chunking. Established for the ColdFire side only.
+not read. Linux v2.5.0 `l1.c` has no chunking. Software expectation for the ColdFire side only.
 
 ## The SN2 host path
 
@@ -260,7 +260,7 @@ From the node side: a 16550-style register file at the window above, with LSR bi
 only), divisor latch, FCR and an interrupt on receive data; the framing above; a responder for the requests the
 firmware sends at start-up. The first ten requests the SN2 PROM sends before memory initialisation, with their
 expected replies, are tabulated in [software/firmware/snprom/boot-sequence.md](../../software/firmware/snprom/boot-sequence.md).
-Whether a running PROM needs the model to answer within a deadline is established there for the transaction path.
+Whether a running PROM needs the model to answer within a deadline is software expectation there for the transaction path.
 
 ## Cross-links to the controller side (sysco repository)
 

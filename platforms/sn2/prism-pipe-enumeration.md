@@ -39,7 +39,7 @@ The table was read in full (19 rows); the rows for `^` and `b` carry `2 1 3 ...`
 
 ## 2. The two functions
 
-`tioca_pci_init` (`0xffb7a680`) takes function 0 first. A vendor ID of `0xffff` ends the scan with nothing found; 0 prints "bogus vendor id" and dumps the TIOCA's registers. Functions 1 to 7 are probed only when function 0's header type has bit 7 set, otherwise one pass is made ([TIO PROM access](../../devices/tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header) records this; the header-type bit 7 test was seen at `0xffb7a8d6` to `0xffb7a8e0`, the loop branch was not re-read). Each function that answers gets its own device record, BAR set and command register write. After function 0's vendor and device IDs are read by `ca_discover`, the PROM stores them in a type-53 VGA klconfig record ([klconfig](klconfig.md)).
+`tioca_pci_init` (`0xffb7a680`) takes function 0 first. A vendor ID of `0xffff` ends the scan with nothing found; 0 prints "bogus vendor id" and dumps the TIOCA's registers. Functions 1 to 7 are probed only when function 0's header type has bit 7 set, otherwise one pass is made ([TIO PROM access](../../devices/tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header) records this; the header-type bit 7 test was seen at `0xffb7a8d6` to `0xffb7a8e0`, the loop branch was not re-read). Each function that answers gets its own device record, BAR set and command register write. After function 0's vendor and device IDs are read by `ca_discover`, the PROM stores them in a type-53 VGA klconfig record ([klconfig](klconfig.md)).
 
 **Consumers and what each requires of function 0:**
 

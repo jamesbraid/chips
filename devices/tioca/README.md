@@ -17,7 +17,7 @@ Names this page answers to: Prism AGP bridge, `ca_int_dest` (the registers are `
 
 ## What the code says it is
 
-- **An AGP and PCI host bridge on a TIO widget (established).** It has an AGP side (graphics write buffer, AGP DMA read and
+- **An AGP and PCI host bridge on a TIO widget (software expectation).** It has an AGP side (graphics write buffer, AGP DMA read and
   write buffers, fast-write support) and a 32/64-bit PCI side with PCI interrupts INTA and INTB, with a "CRM" coretalk
   request module, a GART address translator and per-direction byte-swap controls (`control1`: system big-endian, AGP DMA, PCI DMA, PIO I/O,
   PIO memory and graphics-write swap). Coretalk is the TIO-side bus. Names in the header are taken from the vendor's "TIO AEGIS Programmers'
@@ -32,7 +32,7 @@ Names this page answers to: Prism AGP bridge, `ca_int_dest` (the registers are `
   is marked with that erratum number and a question mark, so tying the bit to it is a guess, and it disables GART prefetch citing a fifth erratum, PV930029,
   unconditionally.
 
-## Bus address map (established, `tioca.h`)
+## Bus address map (software expectation, `tioca.h`)
 
 | window | meaning |
 |---|---|
@@ -48,7 +48,7 @@ PIO windows (offsets in the TIOCA's widget space, constants `PIO_*`): internal r
 buffers (diagnostics), PCI type 0 and type 1 configuration windows of 16 MiB, PCI I/O, and two PCI memory windows (one at a programmable
 PCI offset held in control 1 bits 31:24, one fixed to PCI 0 to `0xbfffffff`).
 
-## GART (established, the provider)
+## GART (software expectation, the provider)
 
 - Aperture register: 10-bit field of size encoding (all ones for 4 MiB, one fewer low bit per doubling, zero for 4 GiB), a page size
   bit (set for 16 KiB), enable bits for AGP and PCI, and the bus base in place. The provider uses a 2 GiB aperture based at `0x80000000`.
@@ -62,7 +62,7 @@ PCI offset held in control 1 bits 31:24, one fixed to PCI 0 to `0xbfffffff`).
 
 The Prism's SHub 1 PROM touches the TIOCA in four places: a function probe during the TIO's late initialisation, the attach (error and status words cleared, `control1` and `control2`
 trimmed, the internal arrays initialised), the error-interrupt set-up, and the PCI function probing with BAR sizing. The order and values are in
-[the SHub 1 PROM page](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header) and
+[the SHub 1 PROM page](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header) and
 [section 15.3](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read). The EFI core has no TIOCA register code; it reaches the bus through SAL calls and
 configuration cycles. The PROM writes `0x38`, `0x40`, `0x48`, `0x70`, `0x88` to `0xb8` and the arrays at `0x2_0000` and `0x3_0000`, which the kernel never touches; it does not write `0x28`, `0x30`, `0xe0`, `0xe8` or `0x200`.
 The PROM's initialisation code (a route listed under Questions) has now been read. It reads `0x08` and `0x10` before writing them but only to keep the bits it does not change, and tests nothing in them, so it gives no reset value.
@@ -131,16 +131,16 @@ Independent review on 2026-11-15 by a reviewer who did not write this page. Revi
 |---|---|
 | register map | [Registers](registers.md#registers) (35 registers, 305 fields) |
 | reset values | Unknown: no source states a reset value and the PROM sets registers before the kernel reads them; would be settled by the vendor's TIO AEGIS Programmers' Reference (not held, Library search 2026-12-13) or a read of an unwritten register on real hardware (needs the owner's approval) |
-| bring-up sequence | [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header), [Linux register sequence](gart-and-agp.md#2-register-sequence-in-order) and [storage attach order](storage-attach-order.md#answer-in-short) |
+| bring-up sequence | [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header), [Linux register sequence](gart-and-agp.md#2-register-sequence-in-order) and [storage attach order](storage-attach-order.md#answer-in-short) |
 | interrupts | [Quick answers](#quick-answers) (INTA and INTB delivery, error vector 0x35) and [what the PROM programs for INTA](../../platforms/sn2/prism-t2-kernel.md#33-what-the-prom-programs-when-it-allocates-the-cards-inta) |
-| DMA and descriptor formats | [Bus address map](#bus-address-map-established-tiocah) and [GART](#gart-established-the-provider) |
-| byte order | [What the code says it is](#what-the-code-says-it-is): `control1` has separate swap bits for AGP DMA, PCI DMA, PIO I/O, PIO memory and graphics write; which are set by firmware is in the [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header) |
-| error behaviour | [GART fetch error handling](#gart-established-the-provider) and the error interrupt in [what the code says it is](#what-the-code-says-it-is); byte lanes and write ordering on the PCI memory window are unknown, see [PIO windows](pio-windows.md#3-what-the-tioca-does-with-these-cycles) |
+| DMA and descriptor formats | [Bus address map](#bus-address-map-software-expectation-tiocah) and [GART](#gart-software-expectation-the-provider) |
+| byte order | [What the code says it is](#what-the-code-says-it-is): `control1` has separate swap bits for AGP DMA, PCI DMA, PIO I/O, PIO memory and graphics write; which are set by firmware is in the [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header) |
+| error behaviour | [GART fetch error handling](#gart-software-expectation-the-provider) and the error interrupt in [what the code says it is](#what-the-code-says-it-is); byte lanes and write ordering on the PCI memory window are unknown, see [PIO windows](pio-windows.md#3-what-the-tioca-does-with-these-cycles) |
 | timing and ordering | [PIO windows, what the bridge does with the cycles](pio-windows.md#3-what-the-tioca-does-with-these-cycles) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
 | revision differences | [The four erratum masks and the revision-A GART flush](#what-the-code-says-it-is) |
 | software expectations | [What Radeon with AGPMODE=8 needs](gart-and-agp.md#4-what-radeon-with-agpmode8-needs-from-the-host-bridge), [PIO windows](pio-windows.md#4-what-radeon-and-vgacon-touch) and [storage attach order, Linux](storage-attach-order.md#2-linux-in-order-software-expectation) |
 | pixel formats and arithmetic | Not applicable: the bridge moves AGP and PCI cycles as bytes and does not interpret pixels |
-| algorithms | [GART aperture and entry format](#gart-established-the-provider) and [the bus address split](#bus-address-map-established-tiocah) |
+| algorithms | [GART aperture and entry format](#gart-software-expectation-the-provider) and [the bus address split](#bus-address-map-software-expectation-tiocah) |
 | errata and driver workarounds | [Four erratum masks and PV930029 prefetch disable](#what-the-code-says-it-is) |
 | board wiring | [Prism quick answers](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca) |
 
