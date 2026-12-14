@@ -60,6 +60,7 @@ No R14000 or R16000 manual is held, so each item below is inferred for those two
 
 - Compare behind Count and the sampling of the match: a Count/Compare write test on a part.
 - LWR result per part: the LWR register test above.
+- Provenance and scope of the OLPERI diagnostic's reference simulation, that is, which parts it was validated against. Unknown; it would be settled by OLPERI documentation or release notes naming those parts, or a log of OLPERI passing on named hardware.
 - Hit CACHE with an odd address: a CACHE test on a part.
 - Dirty cached line plus uncached access: a store-then-uncached-load test on a part.
 
