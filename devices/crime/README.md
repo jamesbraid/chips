@@ -2,6 +2,8 @@
 
 The CRIME register map (registers, fields, resets) is kept in the crime repository, `devices/crime` there. This directory holds the census of the IRIX 6.5.30 IP32 binaries and the notes read from them, as evidence only; this repository no longer has a CRIME unit or header.
 
+Also known as: the O2 memory controller, CPU interface and interrupt controller; Petty Crime (ID 0xA revision 0); CRIME 1.1, 1.3, 1.4 and 1.5, the IP32 (O2) system controller.
+
 Mode: **spec-backed** (see [references/documents/specs.md](../../references/documents/specs.md): CRIME 1.5 Specification, revision 0.3; its CPU
 interface and memory controller register map is transcribed in
 `references/documents/specs/crime-1.5-specification-rev0.3.registers.md`). O2 (IP32) memory controller, CPU interface,
@@ -353,10 +355,28 @@ numbers are printed pages of the CRIME 1.5 Specification, revision 0.3.
 
 ## Reset expectations
 
-Unknown for every register in this repository's own evidence (CRIME is canonical in another repository, which owns the per-register reset table). Route: the held CRIME specification (rev 0.3) prints a Reset Value column in every register table of its register chapter; the canonical repository's datasheet should take those values with the page citation, and this page then points there. No scanned routine reads a register before writing it except `0x8` (`mlreset` and the PROM
-read-modify-write it). The specification gives defaults (JUICE field 001, endianness bit reading 1, everything else 0, ECC
-off); the code agrees only in intent: the PROM stores 0 to `0x200`, `0x18`, `0x20`, `0x28` and `0x50`, and `mlreset` stores 0
-to `0x18`, `0x10`, `0x30`, `0x48` and `0x250`.
+Source for the values: CRIME 1.5 Specification, revision 0.3 (6/2/97), the Reset Value column of each register table:
+Table 5-8 (ID-Revision) and Table 5-9 (CPU Interface Control), printed pages 5-26 and 5-27; Tables 5-11 to 5-13
+(interrupt enable, software and hardware interrupt), printed pages 5-29 and 5-30; Tables 5-14 and 5-15 (watchdog and
+timer), printed pages 5-30 and 5-31; Tables 6-13 to 6-20 (memory control, bank control, refresh, memory error
+status, address, ECC syndrome and check bits, replacement), printed pages 6-30 to 6-35, and Tables 5-16 and 5-17 (CPU error
+address and status), printed page 5-32. Established as a published draft's statement of the reset state, not as
+a measurement of a part. The per-register table with the same values is in
+[the crime repository's registers page](https://github.com/jamesbraid/crime/blob/main/devices/crime/registers.md).
+
+- ID-Revision: ID value 0xB and revision 1 (so 0xb1) for CRIME 1.5; the note on the same page gives 0xa0 and 0xa1 for Petty
+  Crime and CRIME 1.1, the values the shipped code compares against.
+- CPU interface control: all bits 0 except the JUICE field, bits 7:5, which reset to 001 (so `0x20`); bit 8 (endianness) is
+  read-only with reset "NA", set by the processor's mode stream, and bits 4:0 are reserved and read as zero.
+- Interrupt enable, software interrupt, hardware interrupt, watchdog and timer: all fields 0. Memory control (`0x200`): both
+  defined bits 0, so ECC checking is off after reset. Memory error status and its source fields, memory error address, ECC syndrome and check bits, CPU error address and CPU/VICE error status bits 2:0: all 0 (address bits 8:3 of the error status print `XX`). ECC replacement (`0x270`): 0.
+- Bank control registers: bank `n` resets to `n` in bits 4:0 (bank 0 to 0 through bank 7 to 7) and 0 in bit 8 (16 Mbit parts).
+- Unknown: the refresh counter's reset (Table 6-15 prints only "count value"), the error-status address bits 8:3 (`XX`), and
+  the reset of `0x50`, `0x58` and `0x4048`, which the tables read do not give. Would be settled by a later revision of the
+  specification or a read on a part before the PROM runs, which needs the owner's approval; no shipped software depends on them.
+- Software expectation: no scanned routine reads a register before writing it except `0x8` (`mlreset` and the PROM
+  read-modify-write it), so the code neither confirms nor contradicts the table. It agrees in intent: the PROM stores 0 to
+  `0x200`, `0x18`, `0x20`, `0x28` and `0x50`, and `mlreset` stores 0 to `0x18`, `0x10`, `0x30`, `0x48` and `0x250`.
 
 ## Write-error questions
 
@@ -400,6 +420,81 @@ not known.
 7. **Second errors and clears.** Inferred: status bits are sticky until software stores 0 (the kernel and both public
    drivers rely on it; none checks the result). Unknown: whether a store of 1 does anything, and what a new error between
    the read and the clear does.
+
+## Byte order
+
+- Established (CRIME 1.5 Specification, Table 5-9, printed page 5-27): control bit 8 reports the system's endianness (1 is
+  big-endian), is read-only and has no reset value. The processor takes its byte order from its mode stream, which CRIME
+  clocks out of a serial ROM on the CPU module at reset; the full account, with the R5000 variants and what firmware can
+  and cannot change, is in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/crime/README.md#where-the-cpu-modules-mode-bits-and-byte-order-come-from).
+- Software expectation: every IRIX access to the block is a doubleword, and the 32-bit reads of the identification
+  word and bank controls take the low word at `+4`, which is the big-endian low half ([Addresses and widths](#addresses-and-widths-established)).
+  The shipped O2 kernels run big-endian only.
+- Unknown: whether a CRIME 1.5 honours a 32-bit access to a register (the specification says doubleword only); see
+  [Against the published specification](#against-the-published-specification). Little-endian processor operation is
+  covered in the crime repository's memory page, section "CPU access widths and a little-endian processor".
+
+## DMA, banks and descriptors
+
+- Established (Specification Table 6-14, printed page 6-32): the memory controller serves eight banks. A bank is selected
+  when bits 4:0 of its control register match request address bits 29:25 (16 Mbit parts) or bits 4:2 match bits 29:27
+  (64 Mbit parts, bit 8 set). The PROM's sizing loop and the monitor's `cpu_get_memsize` read the same fields
+  ([Access sequences](#access-sequences-established)); the page's inferred reading is that a bank is 32 MB or 128 MB.
+- Established (Table 6-16, printed pages 6-32 and 6-33): five masters reach memory through CRIME, and the memory error
+  status names which one failed: CPU (bit 18), VICE (17), GBE (16), the rendering engine (15, with a source id in 14:8) and MACE
+  (7, with a source id in 6:0). The IRIX decode agrees ([Memory error status](#memory-error-status-0x250-address-0x258-ecc-registers)).
+- The descriptor and translation formats each master uses are not CRIME's own: the rendering engine's tile translation tables
+  are in [TLB pages](#tlb-pages) and the memory transfer engine in [Memory transfer engine registers](#memory-transfer-engine-registers),
+  with the layout of a table entry in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#cpu-address-windows-and-aliases-pass-6);
+  MACE's per-channel descriptor blocks are on [the MACE video page](../mace_video_out/mace-video.md#dma-and-descriptor-formats)
+  and the MACE audio and Ethernet pages; the VICE descriptors are on [the VICE page](../vice/README.md).
+- Unknown: the arbitration order among the masters and the burst size each gets. The specification chapters read do not
+  give them, and no shipped code configures them. Would be settled by the specification's arbiter chapter if a later revision prints one.
+
+## Timing and ordering
+
+- Established (Specification Tables 5-14 and 5-15, printed pages 5-30 and 5-31): the timer counts at about 66.7 MHz (the public Linux driver uses a 15 ns tick). The
+  watchdog counter advances once per 64 timer cycles; it raises a flag at 0.5 s and, on CRIME 1.5, a cold reset at 1.0 s with
+  no other action at 0.5 s. The watchdog is enabled only by control bit 9, which no scanned image sets.
+- Software expectation (IRIX `flushbus`, the probes and the monitor's write-buffer drain): a read of `0x8` or `0x200` after
+  stores is used as a barrier, so IRIX assumes a read from CRIME completes after the stores ahead of it. The probe order is in
+  [Probe sequence](#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed).
+- Unknown: how many cycles a store takes to reach a register, and whether the interrupt registers update in the same cycle as
+  the event. Would be settled by a hardware measurement, which needs the owner's approval; no shipped software depends on it.
+
+## Revision differences
+
+- Established (Specification page 5-26, notes to Table 5-8): Petty Crime is ID 0xA revision 0, CRIME 1.1 is ID 0xA revision 1,
+  and CRIME 1.5 is ID 0xB revision 1. The kernel's classification of 1.1, 1.3 and 1.4 by the upper identification word is in
+  [What identifies the chip](#what-identifies-the-chip-established).
+- Established (Tables 5-9 and 5-14 notes, printed pages 5-26 to 5-31): CRIME 1.5 drops the soft reset (control bit 10), the
+  SysADC check controls (bits 13:12) and the warm reset; its watchdog goes to cold reset after one second. The specification
+  (printed page 5-25) puts the 1.5 CPU error status at `0x4048`, where 1.1 has `0x48` ([Against the published specification](#against-the-published-specification)).
+- Unknown: the 1.2, 1.3 and 1.4 differences beyond what the identification word tells, and whether a 1.5 aliases `0x48`.
+  Would be settled by the CRIME 1.1 specification, which is not held, or a read on a part.
+
+## Algorithms
+
+- Established (Specification Table 6-20, printed page 6-35, and the public IRIX 6.5.7m header): the memory controller
+  generates and checks ECC over the memory words; memory control bit 1 makes it write the low byte of `0x270` as the check
+  bits of the next store instead of computed ones ([Against the published specification](#against-the-published-specification)).
+  The code and the syndrome decode are in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#ecc-coding-read-suppression-and-error-latching).
+- Established (Table 5-9, printed page 5-27): the JUICE field, control bits 7:5, ignores coherent loads above a memory limit
+  that rises in 4 MB steps from 8 MB (001) to 32 MB (111); 000 ignores all coherent loads. The IRIX header disagrees on which bits these are
+  ([Against the public drivers](#against-the-public-drivers-reported-after-the-reading-above)).
+- Established (Table 5-14 note, printed page 5-31): the watchdog interval is 2^19 timer ticks of 64 cycles.
+
+## Board wiring
+
+- Established (Specification Table 5-5, printed pages 5-18 to 5-20): the sources reach the processor as listed in
+  [Interrupt registers](#interrupt-registers-0x10-to-0x28), with the 16 MACE inputs in bits 15:0, GBE in 19:16, memory error at 21,
+  CPU interface error at 20, the rendering engine at 22 to 27 and VICE at 31. MACE-routed sources, including the three video
+  channels, are listed in [the MACE video page](../mace_video_out/mace-video.md#windows-and-interrupts).
+- Established (CRIME 1.5 specification, chapter 8): on an R10000 module CRIME clocks the 64-bit mode word out of a serial ROM
+  on the module (`MODE_CLK` out, `MODE_DIN` in). The R5000-family variants, the pin that carries byte order and the unknowns
+  are in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/crime/README.md#where-the-cpu-modules-mode-bits-and-byte-order-come-from).
+- Unknown: the R5000 and RM7000 modules' `BigEndian` and mode-stream wiring. Would be settled by the CPU module schematic or a
+  decoded photograph; see [the open entry](../../questions/README.md).
 
 ## Rendering engine registers (pixel pipeline, first group)
 
@@ -1130,3 +1225,26 @@ See [questions/README.md](../../questions/README.md): the identification upper w
 CRIME 1.5, the write-error questions above, the unreached registers (refresh counter, replacement select, JUICE field,
 watchdog), the PROM's indexed sizing loops (the census records only the bases) and the diagnostic's stripped CRIME
 routines (the census names them by address only).
+
+## Behaviour checklist
+
+The deep behaviour of the registers, the rendering engine and the memory controller is in the [crime repository](https://github.com/jamesbraid/crime), which owns the register map; this page holds the IRIX 6.5.30 evidence and what the specification says of the controller.
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](#register-inventory) |
+| reset values | [Reset expectations](#reset-expectations) |
+| bring-up sequence | [Access sequences](#access-sequences-established) |
+| interrupts | [Interrupt registers](#interrupt-registers-0x10-to-0x28) |
+| DMA and descriptor formats | [DMA, banks and descriptors](#dma-banks-and-descriptors) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error registers](#error-registers-established-decode) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Against the public drivers](#against-the-public-drivers-reported-after-the-reading-above) |
+| pixel formats and arithmetic | [Rendering engine registers](#rendering-engine-registers-pixel-pipeline-first-group) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Against the published specification](#against-the-published-specification) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
