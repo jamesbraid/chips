@@ -242,18 +242,18 @@ All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12
 | Section | Answer |
 |---|---|
 | register map | [Register file](registers.md#registers) |
-| reset values | Unknown: no register's reset value is stated or relied on ([details](#reset-values)); would be settled by the gate array's documentation or a hardware read before any write |
+| reset values | Unknown: no register's reset value is stated or relied on; would be settled by the gate array's documentation or a hardware read before any write ([details](#reset-values)) |
 | bring-up sequence | [What the PROM does with it](#what-the-prom-does-with-it) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptors](#dma-and-descriptors) |
 | byte order | [Byte order](#byte-order) |
-| error behaviour | Unknown: no program reads an error or validity status and the interrupt block has no error source ([details](#error-behaviour)); would be settled by the gate array's documentation or a hardware test with the digital input unplugged |
+| error behaviour | Unknown: no program reads an error or validity status and the interrupt block has no error source; would be settled by the gate array's documentation or a hardware test with the digital input unplugged ([details](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision values seen on boards (2026-11-27)](#revision-values-seen-on-boards-2026-11-27) |
 | software expectations (IRIX, PROM, Linux) | [What the production microcode adds](#what-the-production-microcode-adds) |
 | pixel formats and arithmetic | [The sample path (SSI) and converters](#the-sample-path-ssi-and-converters) |
-| algorithms | Unknown: whether the gate array computes AES framing items such as parity and the channel-status CRC ([details](#algorithms)); would be settled by the gate array's documentation |
-| errata and driver workarounds | Unknown: no HAL1 erratum is held ([details](#errata-and-driver-workarounds)); would be settled by the part's documentation or an SGI service note |
+| algorithms | Unknown: whether the gate array computes AES framing items such as parity and the channel-status CRC; would be settled by the gate array's documentation ([details](#algorithms)) |
+| errata and driver workarounds | Unknown: no HAL1 erratum is held; would be settled by the part's documentation or an SGI service note ([details](#errata-and-driver-workarounds)) |
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete

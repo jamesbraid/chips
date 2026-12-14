@@ -232,7 +232,7 @@ All **established** from the specification's own list (HPC3 spec pp. 10, 37, 59)
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | [Reset values](#reset-values); Unknown there: the endian, PBUS and pointer registers, which a hardware read before any write would settle |
+| reset values | Unknown: the specification (pp. 37-54) gives no reset value for `en_real_time`, `des_endian`, the PBUS timing and control registers, the DMA pointers or the EEPROM bits; would be settled by a hardware read before any write, which needs the owner's approval ([stated values and details](#reset-values)) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptors](#dma-and-descriptors) |

@@ -323,7 +323,7 @@ module is owned).
 | Section | Answer |
 |---|---|
 | register map | [Register file](registers.md#registers) and [HPC3 registers it uses](registers-extra.md#registers) |
-| reset values | Unknown: no source gives any register's reset value ([details](#reset-values)); would be settled by the HAL2 specification or a hardware read before any write |
+| reset values | Unknown: no source gives any register's reset value; would be settled by the HAL2 specification or a hardware read before any write ([details](#reset-values)) |
 | bring-up sequence | [Indirect registers](#indirect-registers) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [HPC3 PBUS configuration](#hpc3-pbus-configuration) |
