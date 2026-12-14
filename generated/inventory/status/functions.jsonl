@@ -1638,7 +1638,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3295,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":3298,"section":"Interrupt line","state":"To do"}
 {"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":3300,"section":"General information block","state":"To do"}
-{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":3302,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#the-irix-eg-driver-contract","grade":"named-only","row":3302,"section":"The IRIX eg driver contract","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3304,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":3307,"section":"Firmware-up","state":"To do"}
 {"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":3310,"section":"Receive buffers and jumbo frames","state":"To do"}
@@ -4886,7 +4886,7 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":17206,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":17208,"section":"Interrupt line","state":"To do"}
 {"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":17210,"section":"General information block","state":"To do"}
-{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":17212,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#the-irix-eg-driver-contract","grade":"named-only","row":17212,"section":"The IRIX eg driver contract","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17214,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":17217,"section":"Firmware-up","state":"To do"}
 {"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":17220,"section":"Receive buffers and jumbo frames","state":"To do"}
@@ -8964,7 +8964,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34995,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":34998,"section":"Interrupt line","state":"To do"}
 {"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":35000,"section":"General information block","state":"To do"}
-{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":35002,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#the-irix-eg-driver-contract","grade":"named-only","row":35002,"section":"The IRIX eg driver contract","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35004,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":35007,"section":"Firmware-up","state":"To do"}
 {"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":35010,"section":"Receive buffers and jumbo frames","state":"To do"}
@@ -11946,7 +11946,7 @@
 {"doc":"devices/ioc3/readings/IP30-if_ef.o.md#readings-ip30usrcpusysgenip30bootif_efo","grade":"located","row":48804,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":48806,"section":"Interrupt line","state":"To do"}
 {"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":48808,"section":"General information block","state":"To do"}
-{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":48810,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#the-irix-eg-driver-contract","grade":"named-only","row":48810,"section":"The IRIX eg driver contract","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48812,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":48815,"section":"Firmware-up","state":"To do"}
 {"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":48818,"section":"Receive buffers and jumbo frames","state":"To do"}
@@ -18520,7 +18520,7 @@
 {"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"located","row":81858,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":81860,"section":"Interrupt line","state":"To do"}
 {"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":81862,"section":"General information block","state":"To do"}
-{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":81864,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#the-irix-eg-driver-contract","grade":"named-only","row":81864,"section":"The IRIX eg driver contract","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81866,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":81869,"section":"Firmware-up","state":"To do"}
 {"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":81872,"section":"Receive buffers and jumbo frames","state":"To do"}
