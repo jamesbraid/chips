@@ -2,7 +2,7 @@
 
 MACE two-wire bus interface: the configuration and reset register, its alias, the control and status register and the data register. Offsets are from the block base (constant BASE).
 
-Source: published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181).
+Source: published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 carry the example source of the bus engine, described in [Engine behaviour](#engine-behaviour-from-the-specifications-example-source)).
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
@@ -20,7 +20,7 @@ Established (page 149): to transmit, software reads control bit 0 (not idle); if
 
 Software expectation (IRIX video driver and PROM, read in full): the driver first writes configuration bit 0 to reset the interface, waits, then writes bit 1 for 400 kHz or 0 for 100 kHz. A register write is control `0x5` and the chip address, wait for transfer done and acknowledge, the register number, control `0x1` and the data byte. A register read is a write of the address and register number, the address again with the read bit, control `0x3`, wait, read the data register, control `0x0`. It polls transfer status up to 200 times between bytes. The PROM does the same in its video timing set-up ([PROM page](../../platforms/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested)).
 
-Unknown: how to issue a repeated START; the specification's procedure releases the bus between transfers and gives no combined write then read. Would be settled by a real O2 bus trace of the IRIX register read, or the MACE hardware description.
+Established (pages 151 to 156, the example source): the engine has no repeated START. After an acknowledged byte with the hold bit set it waits for the next byte and sends it with no new START, and any other end of a byte goes to STOP, so a write followed by a read is two separate transactions. The configuration-register extensions (fast mode, pin overrides) are not in that source, so whether the revision 2 silicon can issue one is unknown; would be settled by a real O2 bus trace of the IRIX register read.
 
 ## Byte order
 
@@ -34,15 +34,28 @@ Established (page 150): control bit 5 reads 1 when no acknowledge was received f
 
 Software expectation (IRIX driver): after each byte it waits for bit 4 to clear, then bit 5 to read 0, up to 200 polls, and returns a distinct code on poll timeout and on a bus error; before a transfer it checks bit 7.
 
-Unknown: which condition sets bit 7 (arbitration loss, a stuck line or a protocol error) and when bits 5 and 7 clear; would be settled by the MACE hardware description or a bus test with a deliberately stuck data line. The specification gives no cause or lifetime.
+Established (pages 151 to 156, the example source; see [Engine behaviour](#engine-behaviour-from-the-specifications-example-source)): bit 7 is set when, while the engine is sending a bit, the data line read back differs from the bit it drives; it stays set until force idle (control bit 0 written 0) or reset clears it. Bit 5 is the acknowledge slot's data-line level, so 1 means no acknowledge. It is set to 1 on every state-clock while force idle is active (which includes the first after a reset), and loaded from the data line at each acknowledge slot. A stuck line that does not make the read-back differ is not detected. That the final silicon behaves as the example source is inferred: it is the VINO-identical core without the fast-mode and override logic.
 
-Unknown: the data register text says a write starts a write cycle "if bit 1 of the control register is 1" but the control table says bit 1 set means read. The write case is the only disagreement. This page follows the control table (0 write, 1 read); it would be settled by a hardware write with bit 1 set.
+Unknown: the data register text says a write starts a write cycle "if bit 1 of the control register is 1" but the control table says bit 1 set means read. The write case is the only disagreement. This page follows the control table (0 write, 1 read). The example source latches every data write as a byte to send whatever the direction bit says; with the direction set to read it sends all ones, so a write with bit 1 set does not start a different cycle (established as the source's behaviour, inferred for the silicon).
 
 ## Timing and ordering
 
 Established (pages 149 and 151): standard mode is 100 kHz and fast mode 400 kHz, selected by configuration bit 1; the 400 microsecond idle wait above; the interface is two 8-bit registers (page 149). The VINO Design Specification (099-8937-001 version 2.0, printed page 13), whose interface this block is stated to match, has a data access trigger one single-byte transfer with no queue and completion found by polling; that carries over to MACE by the page-149 statement (inferred). The MACE text gives no clock-by-clock phase for status changes. Control bit 2 held at 1 keeps the bus for the next byte; 0 on the final byte releases it. Writing 0 to bit 0 forces idle and writing 1 has no effect.
 
-Unknown: how many bus clocks after a data write bit 4 rises, and whether it always rises before software's first poll; would be settled by a bus trace. IRIX's wait only waits while the bit is already high.
+Established (example source): bit 4 rises from the data write strobe itself, so it is already high when software's first poll follows the write, and falls when the byte and its acknowledge phase finish, or, for a read, when the received byte is ready. IRIX's wait only waits while the bit is already high.
+
+## Engine behaviour from the specification's example source
+
+Established as the content of the specification (pages 151 to 156, July 16 1996, the example source of the bus engine); inferred where it is applied to the revision 2 silicon, because the source has no configuration register, pin override or fast-mode logic ("speed" is only named in a port comment). It is the engine shared with the Indy VINO controller.
+
+- **Clock.** A counter divides the input clock by 128 to make the state clock, and each bit takes four states, so the bit rate is the state clock divided by four. At a 33.3 MHz input that is about 65 kHz, close to the 64 kHz the VINO specification gives (the input frequency was not checked). Unknown: how fast mode (configuration bit 1) changes this; the source has no such logic.
+- **Byte sequencing.** A byte read starts when the direction bit is set to read, not when data is read. A read of the data register then returns the byte already fetched and starts the next read cycle while the direction stays read, which matches the data register's "a read initiates a new read cycle". A data write is latched whatever the direction; with the direction set to read the bits sent are all ones.
+- **START and STOP.** START is generated only from idle with both lines high and a byte waiting. The engine waits for the clock line to be high before each bit, so a slave holding the clock low delays it (clock stretching is honoured).
+- **Acknowledge.** The master never drives the data line low in the acknowledge slot, so after a received byte it sees the line high and ends in STOP; a read is one byte per transaction. After a sent byte, a slave acknowledge with the hold bit set keeps the bus and waits for the next byte; no acknowledge, or the hold bit clear, sends STOP, so a NACK ends the transaction even with the hold bit set.
+- **Force idle and reset.** Reset or writing 0 to control bit 0 sets force idle at once, releases both lines and returns the engine to idle without generating a STOP. Force idle clears on a state clock once the byte sequencer and bit machine are both idle. Reset clears the received byte, and the acknowledge status reads 0 only until the first state clock, when force idle sets it to 1.
+- **Bus error.** After a read-back mismatch the machine stays in the error state until force idle or reset.
+- **Data read value.** The received-byte register takes the data line level at the sampling point of every bit, including bits the engine itself sent, so a data read after a write returns what was seen on the bus.
+- **Status bits.** Control bit 0 is 1 whenever the bit machine is not idle. Bit 4 is 0 only when a read byte is ready and not yet read, or when a write byte has been taken and none is pending; otherwise 1. That the example source's outputs are the Table 77 bits is inferred from their meanings.
 
 ## Revision differences
 
@@ -50,7 +63,7 @@ Established (page 151): the configuration register's four writable bits (reset, 
 
 ## Software expectations
 
-IRIX video and audio drivers and the PROM use control and data as above; the audio driver reaches the same bus ([video page](../mace_video_out/mace-video.md#two-wire-bus-interface)). The standalone register test and its pass criteria are in [the same section](../mace_video_out/mace-video.md#the-register-test-in-the-standalone-diagnostics). Linux has no driver for this block; the Linux SGI I2C code drives the Indy VINO controller.
+Software expectation (IRIX 6.5.7 source, the Indy VINO video diagnostic, which drives the same two-register interface): reading a register of the VINO camera controller is force bus idle, control `0x5` (hold, write direction, not idle), the chip address (`0x56`, or `0xae` for the other camera type) and a wait for transfer done and acknowledge, the register number (`0x0e` is the version register) and the same wait, control `0x0` and force idle, control `0x5`, the chip address with bit 0 set, control `0x3` and a wait for transfer done, then one data read and control `0x0`; the diagnostic expects `0x10` from the version register. NetBSD's `macereg.h` (lines 75 to 85) names the two-wire aperture and OpenBSD's `macebus.h` (lines 30 to 121) declares the block's placement; neither defines a second controller or an endpoint (software expectation). IRIX video and audio drivers and the PROM use control and data as above; the audio driver reaches the same bus ([video page](../mace_video_out/mace-video.md#two-wire-bus-interface)). The standalone register test and its pass criteria are in [the same section](../mace_video_out/mace-video.md#the-register-test-in-the-standalone-diagnostics). Linux has no driver for this block; the Linux SGI I2C code drives the Indy VINO controller.
 
 ## Errata and driver workarounds
 
