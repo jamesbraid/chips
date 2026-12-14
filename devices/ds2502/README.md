@@ -1,5 +1,7 @@
 # DS2502 one-wire identity part
 
+Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part", "the Origin NIC" on IP35 boards that report family `0x09`.
+
 The Maxim DS2502 is a 1-Wire add-only memory: a factory-lasered 64-bit ROM (family code, unique serial number and CRC),
 1024 bits of EPROM in four 32-byte pages, and 64 bits of status memory. Public O2 software reads the O2's Ethernet
 address from a firmware variable, and two sources tie a one-wire identity part to the O2's I/O ASIC. Which part a
@@ -10,7 +12,7 @@ in [the PROM environment page](../../platforms/ip32/prom-firmware-env.md#ds2502-
 page holds what those units do not.
 
 Each fact carries one label. **Established** means the manufacturer datasheet or the MACE specification states it, as
-the source records it. **Inferred** means arithmetic on an established fact, or a public driver's reading of how
+the source records it; what a driver or the IRIX source does is a **software expectation**. **Inferred** means arithmetic on an established fact, or a public driver's reading of how
 software uses the part. **Unknown** means the sources do not settle it.
 
 ## Sources
@@ -113,8 +115,15 @@ Write Status are datasheet-only.
 
 ## Open items
 
-The questions the datasheet and the public drivers leave open, such as the page CRC-16 rule, the use of status bytes 5 and 6 and the
-bits 7:4 of status byte 0, are in [the DS2502 question page](../../questions/ds2502.md).
+- Unknown: the page CRC-16 rule. The datasheet says a 16-bit CRC would typically be stored with each page and cites Application Note 114 (page 10), which is not held. The public Linux
+  driver's CRC-16 (polynomial x^16 + x^15 + x^2 + 1, residue `0xb001`) is in its DS2505 read path only; would be settled by Application Note 114, or a read of a part whose pages carry one.
+- Unknown: status bytes 5 and 6 and the high nibble of status byte 0. Figure 5 calls them reserved for future expansion and reserved for TMEX, with no encoding or hardware effect; would be
+  settled by the TMEX documentation, or a dump of a programmed part.
+- Unknown: whether Write Status on bytes 5 and 6 behaves like the other programmable bytes. The datasheet says the first seven status bytes read as ones before programming and the eighth is
+  factory-programmed; would be settled by a part measurement (hardware residue, needs agreement first).
+- Unknown: address folding outside Write Memory. The datasheet says an address above `0x7f` loses its nine top bits and the echoed CRC then disagrees, under Write Memory only (page 11); it
+  does not say the read commands fold the same way or what an out-of-range Read Status or Write Status address does; would be settled by a part measurement (hardware residue, needs agreement first).
+- Unknown: the second family code. The Linux driver adds family `0x89` as a DS2502 variant that no held datasheet names; would be settled by a Maxim note on the variant, or a read of a part that reports it.
 
 ## O2 fit and Ethernet address (open)
 
@@ -127,7 +136,7 @@ bits 7:4 of status byte 0, are in [the DS2502 question page](../../questions/ds2
 - **Where the riser part sits: unknown.** NetBSD's comment says that on some machines the DS2502 that holds the
   serial and MAC is on the PCI riser board, and that without that board the firmware has no good address. The comment
   is a driver author's report without a board revision or a read-out. Labelled **inferred** as a software expectation.
-- **Software reads the firmware variable (established for the code, inferred for the hardware).** The Linux IP32 setup
+- **Software reads the firmware variable (software expectation for the code, inferred for the hardware).** The Linux IP32 setup
   and NetBSD's MACE driver both take the address from the firmware `eaddr` variable. Neither driver shows which
   device the firmware reads that variable from. Labelled **unknown** for the device.
 - **Family code and serial.** The family code identifies a DS2502, not a particular board or O2. No serial number or
@@ -135,9 +144,75 @@ bits 7:4 of status byte 0, are in [the DS2502 question page](../../questions/ds2
 - **MACE NIC line reset state.** Table 54 gives bit 2 a reset value of 0, which holds the NIC interface low after
   reset (**established**). Whether the O2 firmware relies on that state is not in the sources read here.
 
+## Reset values
+
+**Established** (datasheet pages 3, 5 and 12): the ROM (family `0x09`, serial, CRC) is factory-lasered and cannot change; a virgin part reads all ones in data memory; the first seven status
+bytes read as ones until programmed and the eighth is factory `0x00`. The part takes its power from the line (page 2) and a reset pulse ends any command in progress (pages 14 to 17). EPROM operation is valid at 2.5 V and data reads only at 2.8 V or higher, and a reset low pulse must follow a recovery time above the minimum pull-up voltage
+(electrical characteristics notes 13 and 14, page 22). The MACE NIC drive bit resets to 0, holding the line low ("O2 fit and Ethernet address (open)"). The contents of a part fitted to a
+physical O2 are unknown (same section).
+
+## Bit and byte order
+
+**Established** (pages 3, 10 and 18): every field goes out least significant bit first; addresses are two bytes, low byte first; the ROM is family code, then the six serial bytes least significant
+byte first, then the CRC; the CRC-8 is sent least significant bit first. There is no multi-byte data value in the memory. **Software expectation:** the O2 PROM's CRC routine uses the shift-right
+form `0x8c` of the same polynomial ("CRC rules").
+
+## Error behaviour
+
+**Established** (pages 10 to 13): the part does not act on a CRC mismatch ("CRC rules"); Write Memory and Write Status return the written byte for the master's verify, and a program pulse changes
+bits only from one to zero, so a failed or repeated program leaves the AND of old and new; after the last address or CRC the part sends ones until a reset; a mismatched Match ROM leaves the part
+silent until the next reset; an address above `0x7f` folds in Write Memory (open item above).
+
+## Revision differences
+
+The family: DS2502 (1 Kb, family `0x09`), DS2505 (16 Kb, family `0x0B`, 704 status bits; Linux reads it with an extended opcode `0xa5`) and DS2506 (64 Kb, family `0x0F`), the last two from their held
+datasheets (first page of each); the Linux driver also names a DS2501, not covered here. Within the DS2502 datasheet the revision history (page 24) records: 12/09 changed the reset low-time
+maximum tRSTL to 960 microseconds, added VEPR and notes 13 and 14 (the 071107 revision had added a matching note to figure 10); 12/11 moved VPUP into the table. The Linux driver adds family `0x89` as a second DS2502 variant ("Linux cross-check", open item above); IP35
+IRIX also reads family `0x09` where the Octane reads only `0x0B` ([board NIC note](../../questions/v12-nic.md)).
+
+## Errata and driver workarounds
+
+The datasheet lists no errata. Driver behaviour, as **software expectation**: the IRIX reader reads the DS2505 status region only up to `0x13f`; Linux never programs and checks a CRC-16 only for the DS2505;
+the O2 PROM's bit timing exceeds the datasheet in places. On the emulator model (virtual time, not hardware) the stock PROM's write-one low intervals were 15.6 to 21.9 microseconds and later
+read-slot lows 14.8 to 16.1 microseconds (datasheet: under 15 for both), against write-zero lows of 97 to 98 microseconds; a run with different instruction timing showed an 8.1 microsecond
+read low, so the widths follow emulated CPU speed. A responder driven by that PROM must tolerate wider lows than the datasheet allows. Unknown: the pulse widths of a real O2 PROM; would be
+settled by a logic-analyser capture of an O2 NIC line, which no held source provides.
+
+## Board wiring
+
+O2: one drive bit and one sample bit at `0x1f310008` (the MACE NIC control register, table 54, printed page 124), which also carries the other Flash-ROM control bits; where the part sits (riser board or
+module) is open ("O2 fit and Ethernet address (open)"). Octane and Origin: the host reads it through a 32-bit control register on the Bridge NIC pin at offset `0xb0`
+([Bridge page](../bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0)); the IRIX readers of the one-wire code per platform are under [`readings/`](readings/).
+The part has two pins (data and ground, page 1) and no interrupt or DMA line.
+
 ## What the IRIX one-wire reader reads
 
 The IRIX manufacturing-page reader (6.5.7, `nic_read_mfg`) sends Read Status (`0xaa`) with address bytes `0x00`,
 `0x01` (address `0x0100`) and reads 64 status bytes as eight groups of eight bytes and two CRC bytes. It never reads status
-above `0x13f`; the DS2505's implemented status region is `0x100` to `0x13f`. Established (IRIX source). The Bridge NIC pin
+above `0x13f`; the DS2505's implemented status region is `0x100` to `0x13f`. Software expectation (IRIX source). The Bridge NIC pin
 that carries it is in [the Bridge page](../bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0).
+
+**Model observation, not hardware.** On the project's emulator, the stock IRIX 6.5.30 O2 PROM and kernel took the Ethernet address, interface address and host identifier from data bytes 0 to 5
+of the responder, reversed, in nine boots; the adapter's own address differed from the chip's in six of them, and the MACE station register always held the chip's address. This is what the software expects of a fitted
+part; it does not identify the part on a physical O2 or its contents.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Memory map](#memory-map-established) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Protocol](#protocol-established) |
+| interrupts | Not applicable: the part has only a data pin and a ground pin (datasheet page 1); presence and read data are line levels, not an interrupt |
+| DMA and descriptor formats | Not applicable: a two-pin serial memory with no bus master or request pin (datasheet page 1) |
+| byte order | [Bit and byte order](#bit-and-byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Protocol](#protocol-established) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What the IRIX one-wire reader reads](#what-the-irix-one-wire-reader-reads) |
+| pixel formats and arithmetic | Not applicable: the part stores identity and calibration bytes, not pixels |
+| algorithms | [CRC rules](#crc-rules) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
