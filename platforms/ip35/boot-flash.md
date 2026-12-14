@@ -48,7 +48,7 @@ boundaries agree with two selections; the patent does not say which part sits at
 | The memory directory unit supports byte writes to the flash PROM only. | established | US 6,751,698 B1, the write-width passage |
 | The junk-bus passage lists the flash PROM among devices that take 64-bit reads and 16-bit writes. This conflicts with the byte-write statement. The two are not reconciled in the patent. | unknown (the conflict) | US 6,751,698 B1, the junk-bus passage |
 | The flash and the junk bus cannot be reached during the memory directory unit's built-in self test. | established | US 6,751,698 B1, the self-test passage |
-| No compressed byte-write interface is described in the patent. | unknown | the patent gives no statement |
+| The patent's write passage does not call the eight-to-one write mapping a compression, and gives no mechanism for it; whether the stride is a compression of the write address space in hardware is not stated. | established (absence in the patent text, read in the retained OCR); the mechanism is unknown | US 6,751,698 B1, the flash PROM passage under Memory System |
 
 ## What the stock PROM's use of the two selections shows
 
@@ -56,7 +56,7 @@ Software expectation, from the stock 6.210 PROM and its trace on the model (2026
 
 - The 16 MiB logical total, two selections and the write stride close on two 8 MiB parts if one array byte costs four HSPEC bytes of write address: a store at the second selection's 32 MiB base then reaches flash byte 8 MiB. The stock PROM's command writer stores a doubleword at `base + (word address << 3)` with word addresses counting 16-bit words, which is eight HSPEC bytes per word and so four per array byte (inferred arithmetic). The patent says eight HSPEC addresses per flash "byte" without saying whether its flash address counts bytes or words, so the two statements differ by a factor of two in unit (unknown which the patent means; the equal two-part split and the 16 MiB total are the only split this arithmetic supports, and no source states either part's capacity).
 - The firmware issues the CFI reset and query commands at the second selection while it is still executing code from the first. A flash whose two selections shared one CFI state would turn the executing selection's bytes into query data and trap before the PROM could return it to array mode. Leaving the second selection unmapped fails much earlier, because the PROM also reads that selection. With independent command state per selection (or with the second selection's commands refused), the PROM reached `Starting PROM Boot process`. So the two selections hold independent command state (software expectation, observed on the model).
-- Whether the patent describes a compressed byte-write interface: this page's tables above find none stated (unknown); a reading that the eight-to-one write stride is a compression of the write address space (four to one per array byte, as above) is consistent with the PROM's code but is not stated by the patent. The patent's flash-PROM passage and the programming manual it cites would settle it.
+- Whether the eight-to-one write stride is a compression of the write address space (four to one per array byte, as above) is **inferred**: it is consistent with the PROM's code, and the patent does not state it (the patent's write passage names only the stride and byte writes). The factor of four is therefore not established; the SN1 programming manual the patent cites for address mappings would settle it.
 
 ## Unknown
 
