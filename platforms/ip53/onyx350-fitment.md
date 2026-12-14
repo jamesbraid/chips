@@ -53,6 +53,10 @@ The guide says one base module connects directly to an InfiniteReality pipe thro
 
 The two captures show different graphics on the same module barcodes, so they are alternatives; no capture shows both boards at once. That a base module's Crosstown2 port is widget 10 in a stock single-module system is **inferred only** from the IR4 capture and from the Origin 3000 pattern in [graphics-topology.md](../bricks/graphics-topology.md) (a pipe listed under the I/O brick's `xtalk/<n>`, with the cable adding no widget). The V12 at widget 12 matches the Tezro placement in [tezro-widgets.md](../ip35/tezro-widgets.md).
 
+## An Onyx 350 graphics module in a public POD session
+
+A public notes page (retained in the Library; page SHA-256 `a839d88fdd9703e8d5ed03c290282d144c9339302cddbfc7d1912a0e04e77f44`) includes a POD session on the author's Onyx 350 graphics module `001c01`, which the page labels "O350 with V12". Its L1 `env` listing has an ODY fan zone and an ODYSSEY temperature sensor. IP35 PROM 6.210 prints `SN12 Graphics Blade.`, which the PROM's class mapping gives only for L1 type `0x38` (class 2; [the class table](../ip35/ip35-prom-l1-brick-class.md)). After a reset the same module prints `NVRAM checksum is incorrect: reinitializing.`, finds Odyssey board 0 and prints `Installing Graphics Console...`, the `console=g` path of the PROM's environment reset ([prom-environment.md](../ip35/prom-environment.md)). Observed for that capture; that the L1 answers `0x38` is **inferred** from the banner (the reply byte is not in the capture), and a revision-identified capture of the request-3 reply or of the L1 `brick` command would settle the byte and its label.
+
 ## Unknown, and what would settle it
 
 | Item | Route |
