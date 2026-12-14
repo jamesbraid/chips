@@ -107,6 +107,10 @@ facts are software expectations from their public source.
 - Linux reads and writes these registers for its interrupt chip and for the audio ring base only (software
   expectation).
 
+- The stock IP32 PROM reaches the miscellaneous control register with four-byte accesses at physical `0x1f310008` and `0x1f31000c` (the two halves of the 64-bit register on the big-endian bus), then a read-modify-write that keeps the first word and clears bits 4 and 5 (the LEDs) in the second; the sequence repeats after a callback and the immediate sequence does not sample the identity bit 3 (software expectation, PROM disassembly). Public Linux (64-bit kernel build, an eight-byte stride for the field), OpenBSD and NetBSD use eight-byte reads and writes of this register (software expectation). None measures what MACE does with a four-byte access: whether it accepts it, the byte-strobe placement, or which half a word lands in is **unknown**; a four-byte read at `0x1f310008` and `0x1f31000c` on a part, compared with the eight-byte read, would settle it.
+- The register's reset value is 0x20 (only green LED disable set); bit 2 resets low (identity line held low) and bit 3 (sampled line) reads low at reset (established, printed pages 122 and 124). The calendar-clock module, not the Number-In-a-Can line, holds the system serial number and Ethernet address per printed page 121; the cited pages do not name the fitted identity part or its contents. The one-wire part's timing and content are on [the DS2502 page](../ds2502/README.md).
+
+
 ## Errata and driver workarounds
 
 - None in the specification for this block ([mace] 167 lists host-bridge bugs only).

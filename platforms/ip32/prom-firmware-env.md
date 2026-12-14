@@ -148,6 +148,7 @@ read-modify-write that keeps the other bits. Delays use the CRIME timer (`0x8100
 - **Get address** (`0x81005674`): reset, read ROM (6), read memory (6 bytes at address 0); the six address bytes are the memory
   bytes in reverse order. Failures print `ds2502_get_eaddr: ds2502_read_rom failed!` or `ds2502_get_eaddr: ds2502_read_ram failed!`
   (a failed reset prints its own message) and the address is `ff:ff:ff:ff:ff:ff`.
+- The stock PROM's Ethernet-open path fetches the address again and requires its first byte to be `0x08` before it sets the MAC up; a failed identity read returns six `0xff` bytes (software acceptance rule, PROM disassembly; not evidence of what a fitted O2 holds). It uses the memory bytes, not the ROM serial, as the address and does not read the status bytes. The older IRIX 6.5.7 standalone source reads in the same order.
 - **Text** (`0x81002d68`): `xx:xx:xx:xx:xx:xx` in lower-case hex into an 18-byte buffer. The terminator is not written; the
   buffer's last byte is zero from its initial value.
 

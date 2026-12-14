@@ -76,7 +76,7 @@ pages 47 to 50), which is established:
 | `0xc0000000` and up | reserved |
 
 How a ring base in the reserved low gigabyte would be decoded is unknown. The
-ring address formula gives no translation for it.
+ring address formula gives no translation for it. The formula forms `Address[31:0]` from the base bits, ring ID and pointer with no implicit address prefix and no separate RAM-offset flag ([mace] 128), and CRIME marks the lower gigabyte reserved for internal and Super I/O DMA (PDF page 50), so adding a native prefix to a low base is not a hardware fact; whether an earlier chip, the board wiring or another path translates it is **unknown**. A transaction in the reserved low window would settle it if captured on a part.
 
 ## Channel control
 

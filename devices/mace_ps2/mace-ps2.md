@@ -39,6 +39,9 @@ Sources:
   The specification does not give a full clock period. The clock frequency and
   bit timing are unknown.
 
+- The four registers are defined on 64-bit aligned boundaries and are read or written with 64-bit programmed I/O. Every bit the specification does not define reads as zero (established, [mace] 140, table 70). What a narrower access does is unknown (see Unknown).
+
+
 ## Receive, transmit and flow control
 
 - The port does not start another inbound stream until the receive buffer has
@@ -70,6 +73,9 @@ Sources:
   interrupt enables clear.
 - Masking a peripheral source does not clear the device condition behind it
   (inferred from [mace] 147, which clears the timer condition separately; the specification does not state it).
+
+- Whether the two poll bits (10 and 12) also feed the slot 5 request is not stated. The specification lists all four bits in the slot 5 group, but its interrupt-handler example says the polled versions exist so that the hard clock handler can service the keyboard and mouse without taking their interrupts ([mace] 133 to 134, section 5.7.1), which reads as the poll bits not raising a request on their own. Rating: inferred from that example; **unknown** in the table text. A read of the CRIME slot 5 source with only a poll bit set (both port interrupt enables clear, a byte waiting) would settle it.
+
 
 ## Software expectations
 
