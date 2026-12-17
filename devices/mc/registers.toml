@@ -78,7 +78,7 @@ reset_grade = "established"
 reset_from = "MC Chip Specification, section 5.3 (reset column)"
 grade = "established"
 from = "MC Chip Specification, section 5.3; shipped code"
-doc = "Watchdog timer. A read returns the 20-bit counter, which counts refresh bursts and so wraps in about 67 seconds at the 62 microsecond refresh interval; any write clears it. When CPUCTRL0 enables the watchdog, a wrap resets the machine. The shipped code names the read and the write DOGC and DOGR."
+doc = "Watchdog timer. A read returns the 20-bit counter, which counts refresh bursts and so wraps in about 67 seconds at a 64 microsecond refresh interval (2^20 bursts; 65 seconds at 62 microseconds); any write clears it. When CPUCTRL0 bit 8 enables the watchdog, a wrap resets the machine as if power were cycled. The shipped code names the read and the write DOGC and DOGR."
 
 [registers.dogc.fields]
 count = { bits = [19, 0], grade = "established", doc = "Watchdog counter." }

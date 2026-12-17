@@ -1,7 +1,7 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3b408061a3d742625865f62feb4bff9ac599d7951fda594be70158aaf68c6e28
+// input sha256 481ec030aeca2a9c99be84c00644a50df50dfa1e7feb7cbc64e930579e6982e0
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -307,7 +307,7 @@ pub mod cpuctrl1 {
         }
     }
 }
-/// Watchdog timer. A read returns the 20-bit counter, which counts refresh bursts and so wraps in about 67 seconds at the 62 microsecond refresh interval (established)
+/// Watchdog timer. A read returns the 20-bit counter, which counts refresh bursts and so wraps in about 67 seconds at a 64 microsecond refresh interval ( (established)
 pub mod dogc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14;
