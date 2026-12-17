@@ -1609,7 +1609,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3212,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3213,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3217,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3220,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":3220,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3221,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3222,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":3223,"section":"Identity","state":"To do"}
@@ -3402,7 +3402,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12655,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12656,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":12659,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12660,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/ice1724/README.md#output-gain-table","grade":"named-only","row":12660,"section":"Output gain table","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12661,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12665,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12669,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -4960,7 +4960,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17441,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17442,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17446,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17449,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":17449,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17450,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17451,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":17452,"section":"Identity","state":"To do"}
@@ -5378,7 +5378,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18295,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18296,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":18299,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/ice1724/README.md#output-gain-table","grade":"named-only","row":18300,"section":"Output gain table","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18309,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -7295,6 +7295,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26348,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":26374,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26377,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":26386,"section":"Identity and the register window","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":26392,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26394,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26398,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -8959,7 +8960,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34912,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34913,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34917,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34920,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":34920,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34921,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34922,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":34923,"section":"Identity","state":"To do"}
@@ -10619,6 +10620,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44156,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44158,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/crime/README.md#serial-and-edid-routines-crime_i2co-crime_inito","grade":"understood","row":44170,"section":"Serial and EDID routines (`crime_i2c.o`, `crime_init.o`)","state":"Done"}
+{"doc":"devices/dm5/guest-software.md#what-the-loader-reads-software-expectation-vpro-x-module-and-kernel-driver-read-as-listings","grade":"named-only","row":44180,"section":"What the loader reads (software expectation, VPro X module and kernel driver, read as listings)","state":"To do"}
 {"doc":"references/sgi-codenames-sources.md#chip-or-asic","grade":"named-only","row":44218,"section":"Chip or ASIC","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44227,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44244,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -10736,7 +10738,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44570,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44571,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":44574,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44575,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/ice1724/README.md#output-gain-table","grade":"named-only","row":44575,"section":"Output gain table","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44576,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44580,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44584,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -12047,7 +12049,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49039,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49040,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49044,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49047,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":49047,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49048,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49049,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":49050,"section":"Identity","state":"To do"}
@@ -12397,7 +12399,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49792,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49793,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":49796,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49797,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/ice1724/README.md#output-gain-table","grade":"named-only","row":49797,"section":"Output gain table","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49798,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49802,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49806,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -13728,6 +13730,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56452,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":56478,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56481,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":56490,"section":"Identity and the register window","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":56496,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56499,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56503,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -15841,7 +15844,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65886,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":65890,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65891,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/ice1724/README.md#output-gain-table","grade":"named-only","row":65891,"section":"Output gain table","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65892,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65896,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65900,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -17101,6 +17104,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72740,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":72766,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72769,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":72778,"section":"Identity and the register window","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":72784,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72786,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72790,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
@@ -18202,8 +18206,11 @@
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79953,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79958,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79959,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79971,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79972,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/ice1724/README.md#multitrack-registers-bar1-mt","grade":"named-only","row":79975,"section":"Multitrack registers (BAR1, \"MT\")","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":79977,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79978,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79982,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79988,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79989,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
@@ -18643,7 +18650,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82093,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82094,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82098,"section":"What the IRIX driver needs from the PHY","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82101,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":82101,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82102,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82103,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#identity","grade":"named-only","row":82104,"section":"Identity","state":"To do"}
@@ -18683,6 +18690,7 @@
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82186,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82219,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82221,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":82266,"section":"Interrupts","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82288,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82289,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82308,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
@@ -19129,7 +19137,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83184,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":83188,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83189,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/ice1724/README.md#output-gain-table","grade":"named-only","row":83189,"section":"Output gain table","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83190,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83198,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -21164,6 +21172,7 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91135,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"platforms/ip30/prom-scsi-scan.md#ip30-prom-and-irix-kernel-which-scsi-target-ids-are-probed-at-boot-and-the-empty-bus-diagnostic","grade":"named-only","row":91161,"section":"IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91164,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#identity-and-the-register-window","grade":"named-only","row":91173,"section":"Identity and the register window","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":91180,"section":"Microcode carried in the CPU PROMs","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91182,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91186,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
