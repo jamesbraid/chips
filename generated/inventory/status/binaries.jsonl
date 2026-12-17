@@ -570,7 +570,7 @@
 {"doc":"devices/crime/README.md#tile-bookkeeping-crimeacrime_dbo","grade":"named-only","row":1909,"section":"Tile bookkeeping (`crime.a(crime_db.o)`)","state":"To do"}
 {"doc":"devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group","grade":"named-only","row":1910,"section":"Rendering engine registers (pixel pipeline, first group)","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1931,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/ecplp/README.md#bring-up-sequence","grade":"named-only","row":1955,"section":"Bring-up sequence","state":"To do"}
+{"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":1955,"section":"Where the registers are","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1968,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1976,"section":"How the tree is filled","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":2008,"section":"MACE","state":"To do"}

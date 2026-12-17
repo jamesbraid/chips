@@ -67064,24 +67064,24 @@
       "address_unknown": 0,
       "done": 1,
       "grades": {
-        "located": 1,
+        "located": 2,
         "named-only": 1,
         "no-software-dependency": 0,
         "understood": 1,
-        "undocumented": 714
+        "undocumented": 713
       },
       "multi_unit": 0,
       "out_of_scope": 0,
-      "partial": 1,
+      "partial": 2,
       "pct_done": "0.1",
-      "pct_mentioned": "0.4",
-      "pct_partial_or_done": "0.3",
+      "pct_mentioned": "0.6",
+      "pct_partial_or_done": "0.4",
       "reused": 0,
       "rows": 717,
       "shared_address": 0,
       "table": "functions in firmware/ip12prom.070-8086-002.bin()",
       "templated": 0,
-      "to_do": 715,
+      "to_do": 714,
       "understood_distinct": 1,
       "understood_with_open": 0
     },
@@ -67348,15 +67348,15 @@
       "copies_done": 1221,
       "done": 948,
       "grades": {
-        "located": 2803,
+        "located": 2804,
         "named-only": 1681,
         "no-software-dependency": 0,
         "understood": 948,
-        "undocumented": 9065
+        "undocumented": 9064
       },
       "multi_unit": 0,
       "out_of_scope": 91457,
-      "partial": 2803,
+      "partial": 2804,
       "pct_done": "6.5",
       "pct_done_copies": "7.7",
       "pct_mentioned": "37.5",
@@ -67366,21 +67366,21 @@
       "shared_address": 18,
       "table": "functions",
       "templated": 3659,
-      "to_do": 10746,
+      "to_do": 10745,
       "understood_distinct": 938,
       "understood_with_open": 187
     },
     {
       "done": 666,
       "grades": {
-        "located": 1859,
+        "located": 1860,
         "named-only": 139,
         "no-software-dependency": 0,
         "understood": 666,
-        "undocumented": 8968
+        "undocumented": 8967
       },
       "out_of_scope": 21681,
-      "partial": 1859,
+      "partial": 1860,
       "pct_done": "5.7",
       "pct_mentioned": "22.9",
       "pct_partial_or_done": "21.7",
@@ -67388,22 +67388,22 @@
       "rows": 11632,
       "table": "functions (distinct names)",
       "templated": 1818,
-      "to_do": 9107,
+      "to_do": 9106,
       "understood_distinct": 661,
       "understood_with_open": 154
     },
     {
-      "done": 87,
+      "done": 86,
       "grades": {
-        "located": 0,
+        "located": 1,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 87,
+        "understood": 86,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 0,
-      "pct_done": "100.0",
+      "partial": 1,
+      "pct_done": "98.9",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 0,
@@ -67411,7 +67411,7 @@
       "table": "mmio",
       "templated": 0,
       "to_do": 0,
-      "understood_distinct": 85,
+      "understood_distinct": 84,
       "understood_with_open": 2,
       "unresolved_sites": 23
     },
