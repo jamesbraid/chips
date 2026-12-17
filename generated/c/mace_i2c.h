@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f0218df77e6cc4e6833b3077b971708dfceab1f4e4adedef8240d601ed0fbbe1 */
+/* input sha256 3b0a5de56c66b907b033f332096149efe6ab0ff7c4098390af5f550e21080df6 */
 /* O2 MACE two-wire (I2C) bus interface */
 #ifndef MACE_I2C_GEN_H
 #define MACE_I2C_GEN_H
@@ -20,7 +20,8 @@
  * a bus reset.
  */
 /* config: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 149 to 151 and 181) */
+ * (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of
+ * the bus engine) */
 #define MACE_I2C_CONFIG_OFFSET                       0x0u /* established */
 #define MACE_I2C_CONFIG_CLOCK_IN_SHIFT               5 /* established */
 #define MACE_I2C_CONFIG_CLOCK_IN_MASK                0x1ull
@@ -44,10 +45,13 @@
 /*
  * Labelled reserved in the register table, with the note that it aliases the
  * configuration register above. Bits 5:0 only (established, printed page 150,
- * table 76). This section records no access to it.
+ * table 76). The table gives no access type; rw here follows the alias note
+ * (inferred), and no write behaviour is specified. This section records no
+ * access to it.
  */
 /* config_alias: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 149 to 151 and 181) */
+ * (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of
+ * the bus engine) */
 #define MACE_I2C_CONFIG_ALIAS_OFFSET                 0x8u /* established */
 
 /*
@@ -56,7 +60,7 @@
  * compatibility with the VINO interface (established, printed page 150, table
  * 77). Every bit resets to zero. The shipped IRIX video driver's transfer
  * routines poll the status bits; it writes 1, 3 and 5 as commands, whose
- * meanings the kernel reading infers.
+ * meanings the reading of the IRIX kernel's video driver infers.
  */
 /* control: rw64, reset 0x0; census: 13 sites, 4 routines */
 #define MACE_I2C_CONTROL_OFFSET                      0x10u /* established */

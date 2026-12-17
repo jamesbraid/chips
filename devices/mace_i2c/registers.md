@@ -1,14 +1,14 @@
 <!-- generated from devices/mace_i2c/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f0218df77e6cc4e6833b3077b971708dfceab1f4e4adedef8240d601ed0fbbe1 -->
+<!-- input sha256 3b0a5de56c66b907b033f332096149efe6ab0ff7c4098390af5f550e21080df6 -->
 
 # O2 MACE two-wire (I2C) bus interface
 
 MACE two-wire bus interface: the configuration and reset register, its alias, the control and status register and the data register. Offsets are from the block base (constant BASE).
 
 Unit `mace_i2c`, macro prefix `MACE_I2C`.
-Default source: published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181).
+Default source: published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -16,8 +16,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `config` | 0x0 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) |
-| `config_alias` | 0x8 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) |
+| `config` | 0x0 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) |
+| `config_alias` | 0x8 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) |
 | `control` | 0x10 | rw | 64 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 77) | established | census: 13 sites, 4 routines |
 | `data` | 0x18 | rw | 64 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 78) | established | census: 5 sites, 1 routines |
 
@@ -27,20 +27,20 @@ Bus configuration and reset, bits 5:0 (established, printed pages 150 and 151, t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `clock_in` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | Read-only. The current level of the clock line. Reset not fixed (printed page 151). |
-| 4 | `data_in` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | Read-only. The current level of the data line. Reset not fixed (printed page 151). |
-| 3 | `clock_pin_override` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | One pulls the external clock line low; zero has no effect (printed page 151). |
-| 2 | `data_pin_override` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | One pulls the external data line low; zero has no effect (printed page 151). |
-| 1 | `fast_mode` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | One selects the 400 kHz data rate; zero selects the default 100 kHz (printed page 151). |
-| 0 | `reset` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | One resets the interface's internal state machines; zero releases the reset (printed page 151). |
+| 5 | `clock_in` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | Read-only. The current level of the clock line. Reset not fixed (printed page 151). |
+| 4 | `data_in` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | Read-only. The current level of the data line. Reset not fixed (printed page 151). |
+| 3 | `clock_pin_override` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | One pulls the external clock line low; zero has no effect (printed page 151). |
+| 2 | `data_pin_override` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | One pulls the external data line low; zero has no effect (printed page 151). |
+| 1 | `fast_mode` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | One selects the 400 kHz data rate; zero selects the default 100 kHz (printed page 151). |
+| 0 | `reset` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | One resets the interface's internal state machines; zero releases the reset (printed page 151). |
 
 ### Register `config_alias`
 
-Labelled reserved in the register table, with the note that it aliases the configuration register above. Bits 5:0 only (established, printed page 150, table 76). This section records no access to it.
+Labelled reserved in the register table, with the note that it aliases the configuration register above. Bits 5:0 only (established, printed page 150, table 76). The table gives no access type; rw here follows the alias note (inferred), and no write behaviour is specified. This section records no access to it.
 
 ### Register `control`
 
-Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 are read-only status; bits 3 and 6 are reserved read-only, kept for compatibility with the VINO interface (established, printed page 150, table 77). Every bit resets to zero. The shipped IRIX video driver's transfer routines poll the status bits; it writes 1, 3 and 5 as commands, whose meanings the kernel reading infers.
+Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 are read-only status; bits 3 and 6 are reserved read-only, kept for compatibility with the VINO interface (established, printed page 150, table 77). Every bit resets to zero. The shipped IRIX video driver's transfer routines poll the status bits; it writes 1, 3 and 5 as commands, whose meanings the reading of the IRIX kernel's video driver infers.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -63,4 +63,4 @@ Bus data, bits 7:0, reset to zero (established, printed page 150, table 78). The
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BASE` | 0x1f330000 | established | published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181) | physical base of the two-wire interface block, sub-block 011 of the peripheral controller (printed page 181, table 92) |
+| `BASE` | 0x1f330000 | established | published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine) | physical base of the two-wire interface block, sub-block 011 of the peripheral controller (printed page 181, table 92) |

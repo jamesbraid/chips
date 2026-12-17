@@ -5,7 +5,7 @@ name_source = "ours"
 name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
 title = "O2 MACE two-wire (I2C) bus interface"
 doc = "MACE two-wire bus interface: the configuration and reset register, its alias, the control and status register and the data register. Offsets are from the block base (constant BASE)."
-from = "published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181)"
+from = "published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine)"
 public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
 
 [registers.config]
@@ -32,7 +32,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = """
-Labelled reserved in the register table, with the note that it aliases the configuration register above. Bits 5:0 only (established, printed page 150, table 76). This section records no access to it."""
+Labelled reserved in the register table, with the note that it aliases the configuration register above. Bits 5:0 only (established, printed page 150, table 76). The table gives no access type; rw here follows the alias note (inferred), and no write behaviour is specified. This section records no access to it."""
 
 [registers.control]
 offset = 0x10
@@ -45,8 +45,8 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_i2c control; MACE I/O ASIC Specification, chip revision 2.0, table 76 (Control & Status)"
 from = "census: 13 sites, 4 routines"
 doc = """
-Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 are read-only status; bits 3 and 6 are reserved read-only, kept for compatibility with the VINO interface (established, printed page 150, table 77). Every bit resets to zero. The shipped IRIX video driver's transfer routines poll the status bits; it writes 1, 3 and 5 as commands, whose meanings the kernel reading infers."""
-notes = "The kernel reading named bit 0 not_idle (bus not idle, also set by the force-idle command, which stores its argument with the bit cleared) where this register names it force_idle, and tested bit 7 (bus_error) only on the force-idle path. Read against this layout, the values 1, 3 and 5 set force_idle alone, force_idle with direction, and force_idle with hold. This layout's names are kept."
+Control and status, bits 7:0. Bits 0, 1 and 2 are read/write; bits 4, 5 and 7 are read-only status; bits 3 and 6 are reserved read-only, kept for compatibility with the VINO interface (established, printed page 150, table 77). Every bit resets to zero. The shipped IRIX video driver's transfer routines poll the status bits; it writes 1, 3 and 5 as commands, whose meanings the reading of the IRIX kernel's video driver infers."""
+notes = "The reading of the IRIX kernel's video driver named bit 0 not_idle (bus not idle, also set by the force-idle command, which stores its argument with the bit cleared) where this register names it force_idle, and tested bit 7 (bus_error) only on the force-idle path. Read against this layout, the values 1, 3 and 5 set force_idle alone, force_idle with direction, and force_idle with hold. This layout's names are kept."
 
 [registers.control.fields]
 force_idle = { bits = [0, 0], grade = "established", doc = "Written zero, forces the bus idle. Written one, has no effect. Read one means not idle, read zero means idle (printed page 150)." }
