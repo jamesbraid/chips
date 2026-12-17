@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 206f2a4d4e9526e8546976b24ac34172cc50205fb420f4f2b48f4bf73a0655cf */
+/* input sha256 4b586bfe0a466f95fd7bb9403438583178fa5dd816c9c893ebb7ddb67dcf371c */
 /* XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register
  * contract */
 #ifndef XIO_FC_GEN_H
@@ -61,8 +61,20 @@
 #define XIO_FC_PRLI_ACC_TYPE                         0x4u /* inferred */
 #define XIO_FC_REG_BANK_SELECT                       0x2cu /* established */
 #define XIO_FC_REG_CLOCK_STATUS                      0x63u /* established */
+/* software expectation */
+#define XIO_FC_REG_DONE_QUEUE_POSITION               0x6cu
 #define XIO_FC_REG_HOST_CONTROL                      0x22u /* established */
 #define XIO_FC_REG_LINK_CONTROL                      0xe1u /* established */
+/* software expectation */
+#define XIO_FC_REG_NEW_TCB_CONSUMER                  0x6au
+/* software expectation */
+#define XIO_FC_REG_SEEPROM_ADDR                      0x6au
+/* software expectation */
+#define XIO_FC_REG_SEEPROM_CMD                       0x6bu
+/* software expectation */
+#define XIO_FC_REG_SEEPROM_DATA_HIGH                 0x69u
+/* software expectation */
+#define XIO_FC_REG_SEEPROM_DATA_LOW                  0x68u
 #define XIO_FC_REG_SEQ_CONTROL                       0x0u /* established */
 #define XIO_FC_REG_SERDES_STATUS                     0xebu /* established */
 #define XIO_FC_RESID_SEGMENT_RESIDUAL                0x8u /* established */
@@ -75,8 +87,20 @@
 #define XIO_FC_RESP_RESPONSE_LEN                     0x14u /* established */
 #define XIO_FC_RESP_SCSI_STATUS                      0xbu /* established */
 #define XIO_FC_RESP_SENSE_LEN                        0x10u /* established */
+/* software expectation */
+#define XIO_FC_SEEPROM_ADDR_WRITE_ENABLE             0xc0u
+/* software expectation */
+#define XIO_FC_SEEPROM_CMD_BUSY                      0x1u
+/* software expectation */
+#define XIO_FC_SEEPROM_CMD_ENABLE_DISABLE            0x41u
+/* software expectation */
+#define XIO_FC_SEEPROM_CMD_READ                      0x61u
+/* software expectation */
+#define XIO_FC_SEEPROM_CMD_WRITE                     0x51u
 #define XIO_FC_SEEPROM_WORD2_CURRENT_SENSING         0x180u /* established */
 #define XIO_FC_SEEPROM_WORD2_VOLTAGE_SENSING         0x100u /* established */
+/* software expectation */
+#define XIO_FC_SEEPROM_WORD_MAX                      0x3fu
 #define XIO_FC_SEQ_CTRL_RAM_LOAD                     0x1u /* established */
 #define XIO_FC_SEQ_CTRL_RESET_PC                     0x2u /* established */
 #define XIO_FC_SEQ_CTRL_RUN                          0x40u /* established */

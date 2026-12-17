@@ -2,7 +2,7 @@
 <!-- generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 206f2a4d4e9526e8546976b24ac34172cc50205fb420f4f2b48f4bf73a0655cf -->
+<!-- input sha256 4b586bfe0a466f95fd7bb9403438583178fa5dd816c9c893ebb7ddb67dcf371c -->
 <genxml unit="xio_fc" prefix="XIO_FC" title="XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract">
   <constant name="BANK_CODE_STEP" value="0x11" grade="established"/>
   <constant name="CFG_LIP_REQUEST" value="0x4b" grade="established"/>
@@ -54,8 +54,14 @@
   <constant name="PRLI_ACC_TYPE" value="0x4" grade="inferred"/>
   <constant name="REG_BANK_SELECT" value="0x2c" grade="established"/>
   <constant name="REG_CLOCK_STATUS" value="0x63" grade="established"/>
+  <constant name="REG_DONE_QUEUE_POSITION" value="0x6c" grade="software expectation"/>
   <constant name="REG_HOST_CONTROL" value="0x22" grade="established"/>
   <constant name="REG_LINK_CONTROL" value="0xe1" grade="established"/>
+  <constant name="REG_NEW_TCB_CONSUMER" value="0x6a" grade="software expectation"/>
+  <constant name="REG_SEEPROM_ADDR" value="0x6a" grade="software expectation"/>
+  <constant name="REG_SEEPROM_CMD" value="0x6b" grade="software expectation"/>
+  <constant name="REG_SEEPROM_DATA_HIGH" value="0x69" grade="software expectation"/>
+  <constant name="REG_SEEPROM_DATA_LOW" value="0x68" grade="software expectation"/>
   <constant name="REG_SEQ_CONTROL" value="0x0" grade="established"/>
   <constant name="REG_SERDES_STATUS" value="0xeb" grade="established"/>
   <constant name="RESID_SEGMENT_RESIDUAL" value="0x8" grade="established"/>
@@ -68,8 +74,14 @@
   <constant name="RESP_RESPONSE_LEN" value="0x14" grade="established"/>
   <constant name="RESP_SCSI_STATUS" value="0xb" grade="established"/>
   <constant name="RESP_SENSE_LEN" value="0x10" grade="established"/>
+  <constant name="SEEPROM_ADDR_WRITE_ENABLE" value="0xc0" grade="software expectation"/>
+  <constant name="SEEPROM_CMD_BUSY" value="0x1" grade="software expectation"/>
+  <constant name="SEEPROM_CMD_ENABLE_DISABLE" value="0x41" grade="software expectation"/>
+  <constant name="SEEPROM_CMD_READ" value="0x61" grade="software expectation"/>
+  <constant name="SEEPROM_CMD_WRITE" value="0x51" grade="software expectation"/>
   <constant name="SEEPROM_WORD2_CURRENT_SENSING" value="0x180" grade="established"/>
   <constant name="SEEPROM_WORD2_VOLTAGE_SENSING" value="0x100" grade="established"/>
+  <constant name="SEEPROM_WORD_MAX" value="0x3f" grade="software expectation"/>
   <constant name="SEQ_CTRL_RAM_LOAD" value="0x1" grade="established"/>
   <constant name="SEQ_CTRL_RESET_PC" value="0x2" grade="established"/>
   <constant name="SEQ_CTRL_RUN" value="0x40" grade="established"/>

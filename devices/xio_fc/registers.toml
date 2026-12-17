@@ -52,6 +52,18 @@ PRLI_ACC_PAYLOAD_LENGTH = { value = 0x2, grade = "inferred", doc = "2 bytes" }
 PRLI_ACC_RESPONDER_ASSOC = { value = 0xc, grade = "inferred", doc = "4 bytes" }
 PRLI_ACC_SERVICE_BYTE = { value = 0x13, grade = "established", doc = "byte; the driver requires 0x12 (target-function bit 0x10 plus 0x02), otherwise rejects the target; the bit meanings are [I]" }
 PRLI_ACC_TYPE = { value = 0x4, grade = "inferred", doc = "byte; 0x08 for the SCSI protocol" }
+REG_NEW_TCB_CONSUMER = { value = 0x6a, grade = "software expectation", doc = "16-bit, bank 4: the chip's new-TCB consumer index. The driver only stores 0 here at initialisation and after a LIP; that the chip advances it is inferred. The same offset is the SEEPROM address cell in bank 0 (REG_SEEPROM_ADDR)" }
+REG_DONE_QUEUE_POSITION = { value = 0x6c, grade = "software expectation", doc = "16-bit, bank 4: the done-queue position register, stored 0 in the same places as REG_NEW_TCB_CONSUMER" }
+REG_SEEPROM_ADDR = { value = 0x6a, grade = "software expectation", doc = "byte, bank 0: SEEPROM word address; 0 to 0x3f accepted by the write routines. For a write-enable the driver stores 0xc0 here, for a write-disable 0" }
+REG_SEEPROM_CMD = { value = 0x6b, grade = "software expectation", doc = "byte, bank 0: SEEPROM opcode plus start bit, polled until bit 0x01 clears" }
+REG_SEEPROM_DATA_LOW = { value = 0x68, grade = "software expectation", doc = "byte, bank 0: SEEPROM data, low byte (read data, or write data)" }
+REG_SEEPROM_DATA_HIGH = { value = 0x69, grade = "software expectation", doc = "byte, bank 0: SEEPROM data, high byte" }
+SEEPROM_CMD_BUSY = { value = 0x1, grade = "software expectation", doc = "start bit written with the opcode, and the busy bit polled until clear; busy drops early after a write, so the driver waits a further delay" }
+SEEPROM_CMD_READ = { value = 0x61, grade = "software expectation", doc = "opcode written to REG_SEEPROM_CMD for a word read" }
+SEEPROM_CMD_WRITE = { value = 0x51, grade = "software expectation", doc = "opcode written to REG_SEEPROM_CMD for a word write; that it is the write cycle is inferred from the shape" }
+SEEPROM_CMD_ENABLE_DISABLE = { value = 0x41, grade = "software expectation", doc = "opcode written for write-enable and for write-disable; the choice is carried by the address cell (0xc0 enable, 0 disable)" }
+SEEPROM_ADDR_WRITE_ENABLE = { value = 0xc0, grade = "software expectation", doc = "stored to REG_SEEPROM_ADDR before SEEPROM_CMD_ENABLE_DISABLE to enable writes" }
+SEEPROM_WORD_MAX = { value = 0x3f, grade = "software expectation", doc = "highest word number the write routines accept, so the driver treats the part as 64 sixteen-bit words; the real part's size is unknown" }
 REG_BANK_SELECT = { value = 0x2c, grade = "established", doc = "byte; register-bank select, not a reset" }
 REG_CLOCK_STATUS = { value = 0x63, grade = "established", doc = "byte, read under bank 4 (CLK_GEN_CTL in the IRIX source): the link-speed routine masks with 0xfc, ORs in 0x02 and requires 0xbe, 0x2e, 0xfe or 0x6e, so the top six bits must be 0xbc, 0x2c, 0xfc or 0x6c and the low two are ignored; otherwise configuration collection fails with error -2" }
 REG_HOST_CONTROL = { value = 0x22, grade = "established", doc = "byte; host control" }

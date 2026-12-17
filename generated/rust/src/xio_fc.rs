@@ -1,7 +1,7 @@
 // @generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 206f2a4d4e9526e8546976b24ac34172cc50205fb420f4f2b48f4bf73a0655cf
+// input sha256 4b586bfe0a466f95fd7bb9403438583178fa5dd816c9c893ebb7ddb67dcf371c
 // XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -57,8 +57,14 @@ pub const PRLI_ACC_SERVICE_BYTE: u32 = 0x13; // established
 pub const PRLI_ACC_TYPE: u32 = 0x4; // inferred
 pub const REG_BANK_SELECT: u32 = 0x2c; // established
 pub const REG_CLOCK_STATUS: u32 = 0x63; // established
+pub const REG_DONE_QUEUE_POSITION: u32 = 0x6c; // software expectation
 pub const REG_HOST_CONTROL: u32 = 0x22; // established
 pub const REG_LINK_CONTROL: u32 = 0xe1; // established
+pub const REG_NEW_TCB_CONSUMER: u32 = 0x6a; // software expectation
+pub const REG_SEEPROM_ADDR: u32 = 0x6a; // software expectation
+pub const REG_SEEPROM_CMD: u32 = 0x6b; // software expectation
+pub const REG_SEEPROM_DATA_HIGH: u32 = 0x69; // software expectation
+pub const REG_SEEPROM_DATA_LOW: u32 = 0x68; // software expectation
 pub const REG_SEQ_CONTROL: u32 = 0x0; // established
 pub const REG_SERDES_STATUS: u32 = 0xeb; // established
 pub const RESID_SEGMENT_RESIDUAL: u32 = 0x8; // established
@@ -71,8 +77,14 @@ pub const RESP_RESIDUAL_INFO: u32 = 0x80; // established
 pub const RESP_RESPONSE_LEN: u32 = 0x14; // established
 pub const RESP_SCSI_STATUS: u32 = 0xb; // established
 pub const RESP_SENSE_LEN: u32 = 0x10; // established
+pub const SEEPROM_ADDR_WRITE_ENABLE: u32 = 0xc0; // software expectation
+pub const SEEPROM_CMD_BUSY: u32 = 0x1; // software expectation
+pub const SEEPROM_CMD_ENABLE_DISABLE: u32 = 0x41; // software expectation
+pub const SEEPROM_CMD_READ: u32 = 0x61; // software expectation
+pub const SEEPROM_CMD_WRITE: u32 = 0x51; // software expectation
 pub const SEEPROM_WORD2_CURRENT_SENSING: u32 = 0x180; // established
 pub const SEEPROM_WORD2_VOLTAGE_SENSING: u32 = 0x100; // established
+pub const SEEPROM_WORD_MAX: u32 = 0x3f; // software expectation
 pub const SEQ_CTRL_RAM_LOAD: u32 = 0x1; // established
 pub const SEQ_CTRL_RESET_PC: u32 = 0x2; // established
 pub const SEQ_CTRL_RUN: u32 = 0x40; // established
