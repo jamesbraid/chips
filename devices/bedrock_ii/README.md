@@ -87,7 +87,14 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   bit; registering one sets it.
 - Inbound requests from a widget pass only when the widget's inbound bit and the requesting device's bit are both
   set. The header defines a device as an individual DMA master hosted by a widget. A request that carries no device
-  number has no source for that bit. How a request's transaction number maps onto the eight device bits is unknown.
+  number has no source for that bit. The header says its device fields assume a transaction number of 0 to 7, the Bridge-centric
+  case. The inbound device mask (`+0x400120`) is eight bytes, one per widget 8 to F with widget 8 in the low byte (established, header layout).
+  IRIX 6.5.30's `hub_widgetdev_enable` (kernel `0x38c8c`) sets bit `(widget - 8) * 8 + device` of that word, taking the device number from its
+  caller, which is the PCI device number as the PCI layer passes it (the callers were not traced; software expectation). The Bridge
+  puts that same device number in the low three bits of a write's transaction number (0x10 plus device for PCI writes, 0x18 plus device for interrupt
+  writes, next item), so the II most likely selects the bit with transaction number bits 2:0 for those requests (inferred). What the II
+  does with a read request, whose transaction number is a response buffer number, or with a non-Bridge widget is unknown; a Bedrock specification or a
+  device-to-bit capture on an Origin 300 would settle it.
 - The Bridge specification (revision 4.0, page 88) sets read transaction numbers to the read response buffer number
   (0 to 15), PCI writes to 0x10 plus the device number and interrupt writes to 0x18 plus the device number. The
   II's use of those numbers is not described in any public source.
@@ -96,6 +103,16 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   disassembly, software expectation). See the credit rules in
   [Crosstalk host ends, credits](../crosstalk/host-ends.md#46-credits) and the per-link credit in
   [Crosstalk packets, packet buffers](../crosstalk/packets.md#6-credits-and-flow-control).
+- Widget control bit 17 (direct connect): PROM 6.210 stores nothing to widget control. A direct-address search for `+0x400020`
+  in its three forms finds three reads and no store (see [the host port page](../../platforms/ip35/prom-host-xio-port.md)), and a
+  constant-tracking scan of the whole decoded image found none; an address built at run time from a node number is not covered by either
+  search. The register's table reset is `0x4011`, bit 17 clear. IRIX 6.5.30 only reads
+  the bit, to choose credit 3 (set, Bridge assumed) or 1 (clear, Crossbow assumed) for widget 0 ([graphics attach](../../platforms/ip35/graphics-widget-attach.md)).
+  Software expectation; no read shows the bit set.
+- A PIO to the node's own crossbar port: the PROM's port scan (`0x1fc4bdec` calling `0x1fc4f3ec`) accepts a port by flags in the
+  crossbar's per-port register words (`+0x114` and `+0x13c` from the crossbar base, plus 64 bytes per port) and has no case for the hub's own
+  port number, which the PROM reads from widget control bits 3:0. Those words say which links are alive, not what a processor store addressed to the
+  hub's own widget number does, so the question stays unknown (software expectation for the scan, unknown for the hardware).
 - What a refused inbound request produces (an error response, a discard, or an interrupt) is unknown.
 - Device error mask: the header says its bits are set by writing one. IRIX clears a device by writing back the old
   value with that device's bit cleared. Under write-one-to-set that write clears nothing. Which behaviour the hardware has is unknown. A read of the mask after the same write on an
@@ -134,7 +151,8 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 The generic crosstalk widget status puts its pending count in bits 4:0 and a receive count in 31:24. The II's
 status puts pending in bits 3:0 and has no receive count. The generic control register has its credits in 15:12,
 and the II's in 15:13. Which layout a crosstalk read of widget 1, offset 0x8 or 0x20, returns is unknown. No
-consumer reads either through crosstalk.
+consumer reads either through crosstalk. A read of those two offsets from a second node's crosstalk window on a multi-node
+system, or the II specification, would settle it.
 
 ## DMA routing
 
@@ -312,8 +330,8 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
 | Whether busy is visible after a start, and engine throughput | A busy read after a start and a timed transfer on an Origin 300 |
 | Whether the device error mask clears by write-one-to-set or by write-back | A read of the mask after the same write on an Origin 300 |
 | Reset values of the misc error mask and the device error mask | A read of both after PROM hand-off on an Origin 300 |
-| Direct-connect (widget control bit 17): whether any PROM sets it | A trace of the held PROM's writes to widget control, or a read after hand-off |
-| Whether a PIO aimed at the Bedrock's own crossbar port reaches the Bedrock | The PROM's crossbar record port flags, or an Origin 300 console log showing which port OpenBSD attached at the hub |
+| Direct-connect (widget control bit 17): whether anything sets it | PROM 6.210 has no store to widget control (below), so only a run-time-built address, a path not decoded or the module controller could; a read of the register after PROM hand-off on an Origin 300 would settle it |
+| Whether a PIO aimed at the Bedrock's own crossbar port reaches the Bedrock | An Origin 300 console log showing which port OpenBSD attached at the hub, or the II specification; the PROM's port records do not say (below) |
 | Link status field values, and bit 14 | A link-status print with the brick off, or the II specification's status-field text |
 | The response to a refused inbound request | A capture of a refused DMA on hardware, or the II specification |
 | Poison bit behaviour | The vendor's own diagnostic output, or the II specification |
