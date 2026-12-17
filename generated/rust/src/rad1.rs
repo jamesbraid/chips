@@ -1,7 +1,7 @@
 // @generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 df9a1861659d2ffa3b494e42c7bc1094d82e1b113e15f339488b9378a68b96bc
+// input sha256 7c2b8f04c331c56726dec54ba4189de6bcdc39e76de2c62246da3ed57bf20f7e
 // SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -539,7 +539,7 @@ pub mod analog_in_ctrl {
         }
     }
 }
-/// ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the reading above leaves the earlier value unknown, but a second rea (established)
+/// ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x2000000 (established)
 pub mod adat_out_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x50;
@@ -669,7 +669,7 @@ pub mod status_ctrl {
         }
     }
 }
-/// Output control shadow. Bring-up value 0x1500; halt ORs bit 8. A vendor PROM writes 0x480. Write-and-shadow: the drivers never read it back. (inferred)
+/// Output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mo (inferred)
 pub mod output_misc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x70;

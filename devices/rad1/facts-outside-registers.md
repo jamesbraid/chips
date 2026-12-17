@@ -554,7 +554,10 @@ board-13 points the driver shows:
 - The tick period is set only in that reset routine. It is either 960 ns
   (`UST_TICK_NS_FIXED`) or `((register >> 4) & 0x3ff) * 10 + 10` from the Bedrock
   register; a field of 79 gives 800 ns. **Software expectation** for both values. The
-  condition that picks one is **unknown**.
+  condition is the one that picks the `6`/`2` writes: the flag set or the brick type 55, 56, 57, 69 or 81 gives
+  960 ns, and any other type reads the Bedrock register and gives the computed tick (IP35 `rad_reset_ust`,
+  `0x1148` to `0x1250`, read in this pass; software expectation). What a Fuel or Tezro holds at `0x604200` stays
+  **unknown**.
 - The position read path depends on the same flag and brick type. If the flag is
   set or the brick type is 55, 56, 69 or 81, the driver reads the 32-bit position
   register directly at `BAR0 + index*4 - 0x40`. Otherwise it uses the status-slot
@@ -971,19 +974,17 @@ Rev 4.17 tune is in [the PROM boot tune](../../platforms/ip30/prom-boot-tune.md)
   the `4` then `0` writes for boards 7 and 13 are in `rad_reset_ust` (`0x10ac`). The board 12
   reset routine writes nothing to `0x40` because the board test skips it. The register file's
   `ust_control` attribution to `rad_enable_ust` for the `4`-then-`0` pair was wrong and is corrected
-  there. The IP35 reading above was taken from an earlier record and was not re-read.
-- **The `0x50` start value on board 13.** The register file says the driver leaves
-  an unknown earlier value. The second reading of the IP27 and IP35 objects finds
-  `0x20000000` written. Whether the IP30 object differs or the two readings disagree
-  on the same routine has not been settled.
-- **Halt on board 13.** The second reading of the IP27 object finds no write to
-  `0x70` or `0x88` at halt on board 13. The IP35 reading is inferred to match. The
-  halt writes in the register file are not qualified by board, so they conflict
-  for board 13.
+  there. The IP35 object was then re-read: `rad_enable_ust` (`0x10ec`) and `rad_disable_ust` (`0x1120`) skip modes 7 and 13 exactly as the IP30 ones do, and `rad_reset_ust` (`0x1148`) writes 6 then 2 for modes 7 and 13 on a recognised platform and 4 then 0 otherwise (software expectation).
+- **The `0x50` start value on board 13.** The IP30 object's `rad_start_subsys` (`.text` `0x950` to `0x9c0`)
+  loads `0x20000000` into a register for `0x58`, then picks `0x60000000` with a conditional move only when the board
+  mode is not 13, so on board 13 the same register, `0x20000000`, is stored to `0x50`. The IP27 and IP35 readings agree.
+  **Software expectation** (all three objects).
+- **Halt on board 13.** The IP30 `rad_halt` (`.text` `0x4ed4`) compares the board mode with 13 before the `0x70` store
+  and skips it, and writes `0x88` (2 then 0) only for mode 12. So board 13 gets neither write, in agreement with the IP27
+  reading; the register file's halt notes now say which modes write. **Software expectation.**
 - Which part numbers report board 13.
 - The Status half of config `0x04` on any board-13 card.
-- The condition that chooses the 960 ns or the computed tick period, and what
-  `0x604200` holds on a Fuel or Tezro.
+- What `0x604200` holds on a Fuel or Tezro (the condition that chooses the 960 ns or computed tick is now read; see the UST section).
 - Bit 14 of the Bedrock register, and the meaning of the bits written to `0x40`.
 - Byte order, data-phase width and dual-address cycles on the card's DMA side.
 - The PCI class code, subsystem IDs and interrupt pin of the card.

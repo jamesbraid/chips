@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 df9a1861659d2ffa3b494e42c7bc1094d82e1b113e15f339488b9378a68b96bc -->
+<!-- input sha256 7c2b8f04c331c56726dec54ba4189de6bcdc39e76de2c62246da3ed57bf20f7e -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -248,7 +248,7 @@ Analog input channel control. Start value is 0x03000000 on board mode 12 and 0x0
 
 ### Register `adat_out_ctrl`
 
-ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the reading above leaves the earlier value unknown, but a second reading of the shipped drivers finds 0x20000000 written there (see devices/rad1/facts-outside-registers.md, Not settled). The shadow word is written whole; the driver clears the enable at subsystem start.
+ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (software expectation, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -287,7 +287,7 @@ Starts and stops the status ring. One shot is 0x40001, continuous is the interva
 
 ### Register `output_misc`
 
-Output control shadow. Bring-up value 0x1500; halt ORs bit 8. A vendor PROM writes 0x480. Write-and-shadow: the drivers never read it back.
+Output control shadow. Bring-up value 0x1500; halt ORs bit 8 on board modes 7 and 12 and writes nothing here on mode 13 (the halt routine tests the mode before the store). A vendor PROM writes 0x480. Write-and-shadow: the drivers never read it back.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -330,7 +330,7 @@ Written 0 at start on board modes 7 and 13; skipped on mode 12. Purpose unknown.
 
 ### Register `gpio_relay`
 
-General-purpose output 1. On the Octane board a vendor PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then 0. On the MediaIO card the mux routine writes 2 then 3 after its 16 shifted bits, which latches the word into the clock-selection logic (the latch strobe; effect inferred). It has no effect on any DMA channel as far as the sources show. On the PCI audio board (mode 13) a second reading of the shipped drivers finds 0 written here at start, which the reading above does not cover.
+General-purpose output 1. On the Octane board a vendor PROM treats it as the analog-output relay: 3 releases the mute and 2 applies it; halt writes 2 then 0 on board mode 12 only (not on 7 or 13). On the MediaIO card the mux routine writes 2 then 3 after its 16 shifted bits, which latches the word into the clock-selection logic (the latch strobe; effect inferred). It has no effect on any DMA channel as far as the sources show. On the PCI audio board (mode 13) a second reading of the shipped drivers finds 0 written here at start, which the reading above does not cover.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
