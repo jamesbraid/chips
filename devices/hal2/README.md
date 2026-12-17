@@ -89,8 +89,7 @@ the AES window is 8-bit on bits 15:8; the volume window is 8-bit on bits 7:0; th
 
 The control word of a channel, as the kernel driver builds it (`hal2_start_dma`, software expectation): `fifo_end` `<< 24`, `fifo_beg` `<< 16`, `highwater << 8`, then real-time, `ch_act_ld`
 and `ch_act` (`0x70`), the receive bit for input, flush clear, and the little-endian bit clear. Its FIFO table, indexed by PBUS channel, is `beg` 1, 9, 21, 29, `end` 8, 16,
-28, 32 and highwater 16, 16, 16, 8 halfwords for channels 0 to 3 (the codec output uses channel 0, the codec input channel 1, the AES transmitter channel 3; channel 2
-is inferred to be the AES receiver). The specification's own suggestion is four-sample FIFOs of `{4, 8, 8, 12}` rows with the highwater at two samples, and Linux
+28, 32 and highwater 16, 16, 16, 8 halfwords for channels 0 to 3 (the codec output uses channel 0, the codec input channel 1, the AES transmitter channel 3; the driver creates a fourth device, "Digital In", on channel 2 and writes 2 into the AES receiver's DMA control, so channel 2 is the AES receiver; software expectation). The specification's own suggestion is four-sample FIFOs of `{4, 8, 8, 12}` rows with the highwater at two samples, and Linux
 and NetBSD use a four-sample FIFO per direction; no source says the sizes matter for correctness.
 
 ## Clocks and sample rates
@@ -128,8 +127,8 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   once the last byte of the buffer is in the FIFO, or at the last byte on the device if `eox` is also set). That interrupt is local-1 status bit 4 (mask `0x10`) of the INT2 or INT3.
 - **Clearing.** Reading the channel's control register returns the interrupt flag in bit 0 and **clears it** (specification section 3.4: "cleared after read"; the Linux and NetBSD
   handlers do exactly that). **Established** (HPC3 specification section 3.4 for the clear on read). Reading `intstat` has no effect. The chip's `intstat` cannot be read whole: bits 4:0 at one offset and bits 9:5 at the other (specification
-  bug note, handled the same way by the IRIX interrupt dispatcher `hpcdma_intr`). There is no source for what level the line has between the read and the next descriptor, so a
-  model should drop it on the read and raise it again at the next `xie`.
+  bug note, handled the same way by the IRIX interrupt dispatcher `hpcdma_intr`). There is no source for what level the line has between the read and the next descriptor. Dropping it on the read and raising it again
+  at the next `xie` is this page's own assumption (**approximation**, no hardware evidence); a test that reads twice after one `xie` would discriminate it.
 - **The shipped driver takes none.** `a2_dd.o` imports no interrupt-registration routine and `hal2_init_descriptor` clears `xie` in every descriptor it builds (software expectation). It keeps a pointer
   to each channel's buffer-pointer and descriptor-pointer pair and its update routine reads the first (**inferred**: the driver's framework, `kdsp`, was not read), so progress is polled. Linux and NetBSD use the interrupt, with `xie` on every 1 KiB block (Linux) or every block (NetBSD) and a shared handler that tests the channel's control word.
 - **The chip's own interrupt.** None is known: HAL2 has no interrupt-enable or status register in any source.
@@ -176,8 +175,10 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
   graceful stop for a receive channel: HPC3 stops taking data from the device, writes the bytes still in the channel's FIFO to
   memory through the descriptor chain (continuing to following descriptors if the current buffer fills and `eox` is clear), and
   then deactivates the channel; descriptor interrupts still fire. Linux's `hal2_stop_adc` writes only `ch_act_ld` with
-  `ch_act` clear, which is the abort form, so nothing is flushed on Linux's stop. What the IRIX driver's `hal2_stop_dma` does with the
-  flush bit is not recorded on this page.
+  `ch_act` clear, which is the abort form, so nothing is flushed on Linux's stop. The IRIX driver's `hal2_stop_dma` never touches the channel control register, so it
+  neither clears `ch_act` nor sets `flush` (software expectation, whole routine read). It clears the device's running flag, shortens the byte count of the current descriptor
+  to the position reached and points that descriptor's next-pointer at one of two spare end-of-chain descriptors that `hal2_init` built over a 16-byte buffer, then zeroes the
+  ring buffer. Whether the channel then goes idle by itself on the end-of-chain descriptor is **inferred**; no source shows the control register afterwards.
 - **When the buffer pointer moves (unknown for PBUS).** The specification gives the GIO64 trigger rule (a receive channel
   asks for the bus when the FIFO holds at least `highwater` bytes, or when the space left in the current buffer is below the
   FIFO's byte count) and says the Ethernet receive count is written back only after a packet's last byte is in memory. It does
@@ -202,8 +203,9 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
 
 - The reset value of every register, and the state of `dma_end`, `dma_drv` and the generators before any software runs.
 - Which `cfgdma` word the chip needs (see above); what `ds_16` does to HAL2's data path.
-- The converter parts of the Indy and Indigo2 modules (named only for the Audio/Serial Option module, above), the AES chips' register bits, the synth block (`synth` and `synth_c` are untouched by every shipped binary read here) and the unix timer.
-- The channel assignment of the AES receiver (inferred channel 2) and whether the audio module on the Indigo2 differs from the Indy's beyond the revision.
+- The converter parts of the Indy and Indigo2 modules (named only for the Audio/Serial Option module, above), the AES chips' register bits other than the receiver status bits below, the synth block's function and the unix timer. The synth's registers are named a DOC (a wavetable part) in the header, the kernel driver never touches them, and the only
+  software that does is a standalone test that writes 0 to 7 to `synth_c` and reads each back, so it is a 3-bit read-write field (software expectation); no source says what the synth plays or whether any board has the part fitted.
+- Whether the audio module on the Indigo2 differs from the Indy's beyond the revision.
 - The byte order for a little-endian CPU (above).
 - Which jack input select 1 is (the manual below makes it the line input, by elimination), the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
   "Recording, stopping and the volume ranges"). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
@@ -254,7 +256,10 @@ module is owned).
   driver. If the AES receiver probe does not read back what it wrote (`0xab` and `1`), the driver prints that the receiver is not responding
   and fails. Bit 15 of `rev` set means no audio module and the driver and PROM stop.
 - **Unknown**: what HAL2 does on an underrun or overrun (silence, repeat or noise), whether any status bit records it (no register in any source does),
-  and the AES receiver's lock and error bits (`aesrx_sr` is not decoded by any software read). Settled by the HAL2 specification or a play test
+  and what the AES receiver's other status bits mean. The low byte of `aesrx_sr` word 2 is read by a field diagnostic as flags (software expectation): bit 4 weak or noisy
+  signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, with any of bits 4:0 set counted as a failure. Bits 2:1 of word 1 are two flags that show which
+  part of the 24-byte channel-status block is current (a stand-alone audio diagnostic polls them every millisecond). The kernel driver never reads either word. Whether the bits are
+  sticky or live is unknown; the diagnostic reads twice 5 ms apart and then 10000 times, and requires all reads to match. Settled by the HAL2 specification or a play test
   that starves a channel, on hardware.
 
 ## Timing and ordering
@@ -308,7 +313,7 @@ module is owned).
 ## Board wiring
 
 - **Software expectation** ([Where it sits](#where-it-sits)): HAL2 is on PBUS PIO windows 0 to 3 of the first HPC3 (`0x1fbd8000` plus `0x400` each) and uses PBUS DMA
-  channels 0 to 3: codec output on 0, codec input on 1, the AES transmitter on 3 and, inferred, the AES receiver on 2. Its interrupt is the shared
+  channels 0 to 3: codec output on 0, codec input on 1, the AES transmitter on 3 and the AES receiver on 2 (the driver's device table and its write of 2 to the receiver's DMA control). Its interrupt is the shared
   HPC3 DMA line, local 1 bit 4 of INT2 or INT3.
 - **Established** (manual, below, for the Audio/Serial Option module; **inferred** for the Indy and Indigo2): the relay pin (`relay_c`, written 1 by
   every driver) is the four-channel-mode switching relay, which in four-channel mode routes codec B's output to the headphone jack at line level and
