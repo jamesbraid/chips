@@ -6,7 +6,7 @@ Mode: **spec-backed** for the part (AKM datasheet MS0100-E-01, 2001/7, 18 pages;
 
 - **Unknown, and no software dependency.** The DM8's line and microphone input converter. The IRIX driver has no register path
   for an input converter: the only converter writes go to the two DAC chips (see [../ice1724/README.md](../ice1724/README.md)),
-  and the driver reports a fixed input gain range of zero. The AK5380 is named for the board only by secondary reviews of the
+  and the driver reports a fixed input gain range of zero (inferred: the IRIX 6.5.30 `mad_dd.o` of the IP35 build names objects in its debug information: `mad_line_in_gain_range`, `mad_line_out_gain_range`, `mad_revo_out_gain_range` and `mad_zero_gain_range`, and `mad_set_analog_in_if_params`, `0x1db8`, reaches only the AC'97 gain writer, never a converter write; which object the input interface uses was not decoded, these have no symbol-table address). The AK5380 is named for the board only by secondary reviews of the
   Revolution 7.1 (guru3d, iXBT Labs, xbitlabs), not by an SGI document or a shipped file, and nothing ties the DM8 to that
   exact board except the DAC and controller match. Treat the part number as a lead.
 - Route that would settle it: a DM8 board photograph or the DM8 service parts list; a public AKM datasheet for the register-less
@@ -54,7 +54,7 @@ None: no shipped software reads or writes this part, and the IRIX driver reports
 
 ## Audio data and arithmetic
 
-Established (datasheet pp. 6 and 15). The sampling rate is 4 kHz to 96 kHz (p. 1); the master clock is 256, 384, 512 or 768 fs up to 48 kHz and 256 or 384 fs up to 96 kHz, so a controller running one 128 fs clock at 176.4 or 192 kHz gives this part no valid capture data (inferred for the DM8). The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the controller's capture path then shifts samples right by 8 (see the ICE1724 page).
+Established (datasheet pp. 6 and 15). The sampling rate is 4 kHz to 96 kHz (p. 1); the master clock is 256, 384, 512 or 768 fs up to 48 kHz and 256 or 384 fs up to 96 kHz, so a controller running one 128 fs clock at 176.4 or 192 kHz gives this part no valid capture data (inferred for the DM8: the IRIX driver sets the 128x master-clock bit for every rate of 120 kHz and above in `mad_set_rate`, `0x2268`, and snaps requests above 136200 Hz to 176400 or 192000, so the controller would run capture at those rates too; the driver was not seen to refuse them for capture, and no source states what the part outputs outside its rated clocks). The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the controller's capture path then shifts samples right by 8 (see the ICE1724 page).
 
 ## Errata and driver workarounds
 
@@ -62,7 +62,7 @@ No erratum is published in the datasheet held, and there is no driver, hence no 
 
 ## Board wiring
 
-Unknown: how the DM8 wires DIF, TTL, PDN and the line and microphone inputs, and whether the part is fitted; would be settled by a board photograph or the DM8 service parts list. The controller is expected to take its data on the capture data pin ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet)); the input range check there is inferred.
+Unknown: how the DM8 wires DIF, TTL, PDN and the line and microphone inputs, and whether the part is fitted; would be settled by a board photograph, the DM8 service parts list or a schematic. The controller is expected to take its data on the capture data pin ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet)); the input range check there is inferred.
 
 ## Behaviour checklist
 
