@@ -15,11 +15,11 @@ The NEC page numbers and field positions were re-read against the manual: Figure
 
 ## Fields on the R10000
 
-- **BPOp, bits 1:0.** The branch-table operation. Read-write. Established (NEC manual, pp. 235-236).
+- **BPOp, bits 1:0.** The branch-table operation. Established as a field (NEC manual, pp. 235-236); whether it is writable is in [Access conflict](#access-conflict-in-the-manual).
 - **BPIdx, bits 11:3.** The branch-table index, given as virtual address bits 11:3. Established (NEC manual, pp. 235-236).
-- **BPState, bits 15:14.** The branch state, read and written through the table operation. Established (NEC manual, pp. 235-236).
+- **BPState, bits 15:14.** The branch state, read and written through the table operation. Established as a field (NEC manual, pp. 235-236); see [Access conflict](#access-conflict-in-the-manual).
 - **BPMode, bits 17:16.** The branch mode. Read-write, reset to 00. Established (NEC manual, pp. 235-236).
-- **DBRC, bit 22.** Set disables the branch return cache. Established (NEC manual, pp. 235-236). The Linux header names it `R10K_DIAG_D_BRC`.
+- **DBRC, bit 22.** Set disables the branch return cache. Established as a field (NEC manual, pp. 235-236); whether software can set it is unknown (see [Access conflict](#access-conflict-in-the-manual)). The Linux header names it `R10K_DIAG_D_BRC`.
 - **Other fields.** The manual describes further fields that report branch-stack, branch-return-cache and ITLB-miss state. Reserved bits read zero and must be written as zero. Established (NEC manual, pp. 235-236).
 - **Scope.** The manual calls the register local and says it is subject to change without notice. Established (NEC manual, p. 235).
 
@@ -29,17 +29,27 @@ The NEC page numbers and field positions were re-read against the manual: Figure
 - **Global history, bits 26:23.** Bit 26 selects all eight history bits. When bit 26 is clear, bits 25:23 give the count. Established (NEC manual, pp. 235-237). The Linux header names bit 26 `R10K_DIAG_E_GHIST`.
 - **Branch target address cache, bit 27.** Set disables it. Established (NEC manual, pp. 235-237). The Linux header names it `R10K_DIAG_D_BTAC`.
 
+## Access conflict in the manual
+
+The R10000 manual's errata paragraph for the register says all fields are read-only and every write is ignored, then calls BPMode read-write (version 2.0, printed pp. 261-262). The same section's read sequence writes the index and operation with `mtc0` and says BPState holds the state for a table write, and NEC Table 11-18 marks only BPMode read-write. Reading these together:
+
+- **BPMode** read-write. Established (both manuals).
+- **BPOp, BPIdx, BPState** writable, because the manual's own access sequence needs it. Inferred; the errata sentence contradicts it. Unknown on silicon. A write-and-readback test on a part would settle it.
+- **DBRC** and, on the R12000, **bits 27:23**: the errata sentence would make DBRC read-only. IRIX and Linux write bits 27:23 (software expectation; see above), which suggests they are writable. A write-and-readback test settles all of these.
+- **Status fields** (ITLBM, BSIdx, BRCV, BRCW, BRCH, MP): read-only. Established by the R10000 errata sentence; NEC Table 11-18 says so explicitly only for ITLBM.
+
 ## R14000 and R16000
 
 No cited manual describes the Diagnostic register on the R14000 or R16000. What is known comes from the Linux driver and from an assumption.
 
 - **Driver use (inferred).** Linux ORs bit 26 (`R10K_DIAG_E_GHIST`) into the register at init on the R12000 and, in the shared branch for implementation `0x0f`, on the R14000 and R16000 alike (cpu-probe.c, lines 1225 to 1251). Implementation `0x0f` with a revision major above 2 is the R16000 (see [devices/r10000_identity/README.md](../r10000_identity/README.md)). This is a software expectation. It shows the driver's intent, not that the part honours the bit.
 - **IRIX 6.5.30 writes the R12000 control bits on implementation `0x0f` too (software expectation for the code, from disassembly; inferred for the part).** In the IP35 kernel's `os.a` member `subr.o`, the handler `_debug_sanity` runs when the branch-diagnostic tunable (`r12k_bdiag`) changes. It masks the new value to `0x0f830000` (bits 27:23 and 17:16; `lui 0xf83` at `0xc54`), then for every enabled processor whose PRId implementation is `0x0e` or `0x0f` (`beq` at `0xca4` and `bne` at `0xd0c`, after the `li` at `0xca0` and `0xd08`) it reads Diagnostic (`read_branch_diag`, call at `0xd14`), keeps the bits outside the mask (`0xf07cffff`, `0xd1c` to `0xd28`), ORs in the new value and writes the result back (`write_branch_diag`, call at `0xd30`). The accessors are one `mfc0` and one `mtc0` of CP0 register 22 (`kernel.o` `0x23270` and `0x2327c`). So IRIX treats an R14000 and an R16000 as having the R12000's bits 27:23 (BTAC disable and history control) and BPMode 17:16. That is a software expectation, not proof the part keeps them. Four more `kernel.o` routines (`branch_prediction_off`, `_on`, `_taken`, `_fwd_not_taken`, `0x23288` to `0x232ec`) set only BPMode (values 1, 0, 2, 3 in bits 17:16) and leave the other bits alone; nothing in the object calls them. The tunable's shipped value is 0 in the IP27 and IP30 linked kernels (`r12k_bdiag` at `0xc0000000014cadf8` and `0xa8000000204a7460`, read from the data section); the IP35 default is not in the held objects. The IRIX 6.5.7 source defines the tunable once, for every platform, with default 0 and an upper bound of `0x0f800000` (bits 27:23), so the shipped IP35 value is zero unless a system file overrides it (software expectation, source; the IP35 data section was not read). No path in the held IP35 objects reads back a written value and compares it.
-- **Layout assumption (inferred).** Assuming the R16000 keeps the R12000 layout, its writable control fields would be BPOp 1:0, BPIdx 13:3, BPState 15:14, BPMode 17:16, DBRC 22, global history 26:23 and branch target address cache disable 27. The only support is that Linux sets bit 26 with the R12000 name on implementation `0x0e` and `0x0f`. Linux defines bit 27 (`R10K_DIAG_D_BTAC`) but never writes it, so the driver says nothing about bit 27 or the other fields on the later parts. The writability of DBRC is inferred from its description as a disable control.
+- **Layout assumption (inferred).** Assuming the R16000 keeps the R12000 layout, its writable control fields would be BPOp 1:0, BPIdx 13:3, BPState 15:14, BPMode 17:16, DBRC 22, global history 26:23 and branch target address cache disable 27. The only support is that Linux sets bit 26 with the R12000 name on implementation `0x0e` and `0x0f`. Linux defines bit 27 (`R10K_DIAG_D_BTAC`) but never writes it, so the driver says nothing about bit 27 or the other fields on the later parts. No software seen writes DBRC (IRIX masks bit 22 out), so its writability under that layout is unknown, not inferred.
 - **Not established.** Whether the R14000 keeps the R12000 layout is not settled by any cited source either.
 
 ## Unknown, and what would settle it
 
+- **Writable bits on every part.** Which of BPOp, BPIdx, BPState, DBRC and the R12000 bits 27:23 a write changes, given the manual's contradictory text ([Access conflict](#access-conflict-in-the-manual)). Settled by a write-and-readback test on an R10000 and an R12000 part.
 - **R16000 writable bits.** Which bits software can change, and which read back as stored. Settled by the R16000 processor manual, or by a write-and-readback test on an R16000 part that compares only the bits the R12000 layout names.
 - **R16000 branch-table index width.** Whether the index is 11 bits (13:3, as on the R12000) or narrower. Settled by the R16000 manual, or by the same readback test, which exposes the index width.
 - **R16000 reset value.** A read taken after firmware has written the register is not a reset value. Settled only by a read taken at reset, before any firmware write, on an R16000 part. Public sources give no reset value for this register on the R14000 or R16000.
@@ -71,6 +81,7 @@ The register is 64 bits wide (bits 63:52 and 47:32 reserved zero) and is read an
 | 15:14 | BPState | new 2-bit state after a branch is verified, and the state moved by a table read or write |
 | 13:12 | reserved | R12000: the top two bits of BPIdx |
 | 11:3 | BPIdx | table index, VA[11:3] of the branch (R12000: VA[13:3] in 13:3) |
+| 2 | reserved | zero |
 | 1:0 | BPOp | table operation |
 
 Reserved bits read zero and must be written zero.
@@ -78,7 +89,8 @@ Reserved bits read zero and must be written zero.
 ## Branch prediction behaviour
 
 - **BPMode.** 00 is a 2-bit counter scheme, 01 predicts every conditional branch not taken, 10 predicts every one taken, 11 predicts forward branches not taken and backward branches taken. The default is 00 at reset. Established (NEC manual p. 236).
-- **BPOp.** 00 reads the table into BPState, 01 writes BPState to the entry, 10 initialises the BPT line to all zeroes (strongly not taken) and 11 to all ones (strongly taken). For the line operations the top six bits of BPIdx give the line and the low three bits are ignored. Established (p. 236).
+- **BPOp.** 00 reads the table into BPState, 01 writes BPState to the entry, 10 initialises the BPT line to all zeroes (strongly not taken) and 11 to all ones (strongly taken). For the line operations the top six bits of the nine-bit BPIdx give the line on the R10000 and the top eight bits of the eleven-bit field on the R12000; the low three bits are ignored. Established (p. 236); that a line is therefore eight entries is derived from the field widths.
+- **Table size.** The branch prediction table has 512 two-bit entries on the R10000 (NEC manual, Appendix A.12, p. 342) and 2,048 on the R12000 (Appendix B.9, p. 351). Established; the nine- and eleven-bit index fields match these sizes.
 - **R12000 global history.** Bit 26 set uses all eight bits of the global-history register; clear, bits 25:23 give how many bits are used, and all four bits zero disables it. The history records taken or not taken for recent branches and is XOR-ed with the branch PC to index the table. Bit 27 set disables the BTAC, which supplies the target of fixed-address branches and jumps to cut the fetch penalty. Established (p. 237).
 
 ## Reset, access order and the table-read delay

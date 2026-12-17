@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fa80db430a99d901768519e86606dce97b11e93633c0704d3fda1090d19d0567 */
+/* input sha256 831e333703eee898cca34e297b4c40c4e9db3a9b04a56dd23babd7d042c2045e */
 /* R10000 family CP0 Diagnostic register (branch diagnostic): field positions */
 #ifndef R10KDIAG_GEN_H
 #define R10KDIAG_GEN_H

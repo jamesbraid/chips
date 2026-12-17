@@ -11,7 +11,7 @@ public_from = [
 ]
 
 [constants]
-BPOP_MASK = { value = 0x3, grade = "established", from = "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236", doc = "Mask for the two-bit branch-table operation field, bits 1:0 of the Diagnostic register (BPOp). Read-write." }
+BPOP_MASK = { value = 0x3, grade = "established", from = "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236", doc = "Mask for the two-bit branch-table operation field, bits 1:0 of the Diagnostic register (BPOp). Whether it is writable is unresolved in the manual; see the Access conflict section of devices/r10000_diagnostic/README.md." }
 
 BPIDX_R10K_MASK = { value = 0xff8, grade = "established", from = "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236", doc = "Mask for the R10000 branch-table index, bits 11:3 of the Diagnostic register (BPIdx). The manual gives the index as the virtual address bits 11:3." }
 BPIDX_R12K_MASK = { value = 0x3ff8, grade = "established", from = "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-237", doc = "Mask for the R12000 branch-table index, bits 13:3 of the Diagnostic register (BPIdx), widened from the R10000 field." }
