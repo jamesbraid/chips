@@ -39,10 +39,16 @@ and `0xbfc009d8` in `IP30prom.bin`, 6.5.30), not census-visible: that routine bu
 the scanner finds a PROM window only through an identification-register probe. The census rerun of 2026-11-10 (765
 site records) has no row at either offset, so `generated/c/heart.h` has none and `generated/c/heart_extra.h` carries them.
 
-Census result over four images (kernel 276 sites, PROM 303, diagnostic 106, monitor 80; 765 site records): 39
-census rows, 41 registers once the two indexed families (flow-control address and count, units 0 and 1) are
-expanded. The diagnostic's register-test table names 11 more that no held code touches. 52 registers in all, in 53
-table rows (COUNT has a second row for its low word).
+Census result over four images (kernel 276 sites, PROM 303, diagnostic 106, monitor 80; 765 site records): 41 census
+rows (`census.tsv`) at 39 distinct offsets, since MEMCFG0 and IMR0 each appear once for fixed-offset accesses and once for
+indexed ones, and 41 registers once flow-control unit 1 (FC1_ADDR, FC1_COUNT, reached only through the indexed rows) is added.
+`registers.toml` defines 39 of them and `registers-extra.toml` adds SDRAM_MODE, MEM_REF and MLAN_CTL, 42 in all. Ten more
+registers are in the table with no register in either file: FC1_ADDR and FC1_COUNT (census-visible only through the
+indexed rows), the diagnostic-only FC0_TIMER, FC1_TIMER, MLAN_CLK_DIV, COMPARE, WID_CONTROL, WID_LLP and WID_TARG_FLUSH (no held
+code touches them), and WID_STAT (a capture only). That makes 52 registers in all, in 53 table rows (COUNT has a second row
+for its low word). The generated access column comes from the census alone: IMR0 to IMR2 show write-only there because their reads are the indexed
+read-modify-write sites, and WID_ERR_MASK shows write-only because the register-test table is walked by a run-time
+index; the table below is the access to rely on.
 Grades by the first grade in each row: 30 software expectation (some also carry an inferred role), 14 inferred, 8 unknown (the diagnostic-only FC0_TIMER, FC1_TIMER,
 MLAN_CLK_DIV, COMPARE, WID_CONTROL, WID_LLP and WID_TARG_FLUSH, plus TRIGGER, whose role is not read) and 1 observed (WID_STAT).
 
@@ -95,16 +101,16 @@ CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by no held file an
 | `0x60000` | SYNC | 8 | r | software expectation (access), inferred (role) | Read six times, all in the `dobuserr_common` memory-scrub path, each one in a step of the scrub: after the store of 1 to CAUSE (at 0xa800000020025090), after the uncached read of the failing location and the CAUSE read-back (at 0xa8000000200250a4), after the MEM_ARB store (at 0xa8000000200250cc), after the rewrite loop (at 0xa8000000200250f0), after the cache flush and before the MEM_ARB restore (at 0xa800000020025114) and after that restore (at 0xa800000020025128). None of the six loaded values is used by the instructions that follow. Inferred: an ordering read that forces the preceding stores out; nothing here shows it orders between processors. |
 | `0x100000` | WID_ID | 8, 4 | r | software expectation | Widget identification word, in the low word at widget offset 4: bits 31:28 revision (`heart_rev`), bits 27:12 part number and bits 11:1 manufacturer number (`heart_startup`, same layout for every widget it probes). |
 | `0x100008` | WID_STAT | 8 | - | read after firmware init **observed** on one machine; reset value and bit meanings unknown | A 64-bit read of the widget block's `+0x8` slot (`0x9000000018000008`, PROM monitor `dump -d -x`) on an Octane2 with HEART revision F returned `0x0000000000000060`: bits 6 and 5 set, the diagnostic's bits 4:0 clear. An owner capture taken after firmware initialisation, so it rules values out but is not a reset value, and says nothing about an Octane's HEART revision. Listed by the diagnostic (mask 0xffff001f); no held code touches it. The public OpenBSD common widget header (`widget.h`, same commit) names offset 0x08 `WIDGET_STATUS` for every widget and gives no HEART meaning; the Linux tree does not define it. Name inferred, contents unknown. End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
-| `0x100010` | WID_ERR_UPPER | 4 | r | inferred | Failing-request address, upper part: the kernel reads the low word (offset 0x14), the PROM the word at 0x10; low 16 bits joined with WID_ERR_LOWER form a 48-bit address in `dobuserr_common`. |
-| `0x100018` | WID_ERR_LOWER | 4 | r | inferred | Failing-request address, lower 32 bits (kernel reads offset 0x1c). |
+| `0x100010` | WID_ERR_UPPER | 4 | r | inferred | Failing-request address, upper part (filled for widget error types 26 and 23:20, the command-word path; software expectation from the IRIX 6.5.7 handler, which reads it only for those five types; what silicon latches for other types is unknown): the kernel reads the low word (offset 0x14), the PROM the word at 0x10; low 16 bits joined with WID_ERR_LOWER form a 48-bit address in `dobuserr_common`. |
+| `0x100018` | WID_ERR_LOWER | 4 | r | inferred | Failing-request address, lower 32 bits (kernel reads offset 0x1c); filled for the same five error types as WID_ERR_UPPER. |
 | `0x100020` | WID_CONTROL | 8 | - | unknown | Listed by the diagnostic (mask 0xffffffff); no held code touches it. The public OpenBSD common widget header names offset 0x20 `WIDGET_CONTROL`; no HEART meaning is given. By the common widget register block it would be the widget's control word (inferred for HEART, a sibling hypothesis only); that block's Control register has a system-endianness bit 9 (`WIDGET_SYS_END` in the Crosstalk widget header, `SYS_END` in the Bridge specification, section 3.2.5, table 11, p. 22), and whether HEART's copy does anything is unknown. An Octane2 PROM-monitor 32-bit read of the low word (`0x18000024`) after firmware init returned `0x4218`: bits 14, 9, 4 and 3, so the low nibble is 8, HEART's widget number, and the common block's system-endianness bit 9 reads set (observed; whether the chip resets it set or the PROM wrote it is unknown). End state: unknown, no software dependency in anything held; settling tests: a PROM-monitor read right after reset on an Octane, and a write that clears bit 9 followed by a widget-register read, to see whether the byte order of the access changes (hardware, not assumed here). |
 | `0x100028` | WID_REQ_TIMEOUT | 4 | rw | inferred | Request timeout: `heart_startup` stores the word 40000 (`0x9c40`) when the halfword `kdebug` is zero and 128 (`0x80`) otherwise, before it registers any widget; `giobr_attach` stores 0x80. Unit unknown. |
-| `0x100040` | WID_ERR_CMDWORD | 8, 4 | rw | inferred | Command word of the failing request. Cleared before every probed access; the kernel reads it as a word at offset 0x44 and takes a read/write flag from bit 7, a command code from bits 7:0 and a source widget from bits 27:24. |
+| `0x100040` | WID_ERR_CMDWORD | 8, 4 | rw | inferred | Command word of the failing request. Reads return the latch; a store clears it (software expectation: `badaddr` stores zero and the error handler stores ones, neither writes a value that is kept). Cleared before every probed access; the kernel reads it as a word at offset 0x44 and takes a read/write flag from bit 7, a command code from bits 7:0 and a source widget from bits 27:24. |
 | `0x100048` | WID_LLP | 8 | - | unknown | Listed by the diagnostic (mask 0x3ffffff); no held code touches it. The public OpenBSD common widget header names offset 0x48 `WIDGET_LLP_CFG`; no HEART meaning is given. By the common widget register block it would be the widget's link-layer control (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100050` | WID_TARG_FLUSH | 8 | - | unknown | Listed by the diagnostic (mask 0xffffffff); no held code touches it. The public OpenBSD common widget header names offset 0x50 `WIDGET_TFLUSH`; no HEART meaning is given. By the common widget register block it would be the widget's target flush (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100060` | WID_ERR_TYPE | 8, 4 | rw | software expectation | Widget error type bits; names and positions from the monitor decode table (see the widget error section). Written back with the value just read after each probe. |
-| `0x100068` | WID_ERR_MASK | 8 | w | inferred | `heart_mlreset` stores 0x3ff62c07. Role inferred from the name: error types whose bit is set are enabled. |
-| `0x100070` | WID_PIO_ERR_UPPER | 8, 4 | r | software expectation | Failed PIO latch: bits 7:0 address bits 39:32, bits 23:22 processor number, bit 15 a read-or-write flag (sense inferred). |
+| `0x100068` | WID_ERR_MASK | 8 | rw | inferred | `heart_mlreset` stores 0x3ff62c07 (the only census-visible sites, both stores, which is why the generated table says write-only). Read-back is a software expectation: the diagnostic's register test writes six patterns and compares the read-back for this register. Role inferred from the name: error types whose bit is set are enabled. |
+| `0x100070` | WID_PIO_ERR_UPPER | 8, 4 | r | software expectation | Failed PIO latch: bits 7:0 address bits 39:32, bits 23:22 processor number, bit 15 the write flag: set for a store (software expectation: the IRIX 6.5.7 handler takes bits 18:8 as the system command, tests bit 7 of it and reports a write when it is set; bits 21:20 are an uncached-attribute field it does not use). |
 | `0x100078` | WID_PIO_ERR_LOWER | 8, 4 | r | software expectation | Failed PIO latch: address bits 31:0. |
 | `0x100090` | WID_PIO_RTO_ADDR | 8, 4 | r | software expectation | PIO read timeout latch: bits 19:18 processor number, bits 15:12 widget port, bits 11:0 address bits 23:12. |
 
@@ -164,7 +170,7 @@ The monitor's decode table for WID_ERR_TYPE (at `0x48100`) names: bit 0 PIO_WCR_
 PIO_WR_TIMEOUT, 3 PIO_RD_TIMEOUT, 12 LLP_TX_RETRY, 13 LLP_TX_RETRY_TIMEOUT, 14 LLP_RCV_SQUASH_DATA, 15
 LLP_RCV_CB_ERR, 16 LLP_RCV_SN_ERR, 17 LLP_RCV_LNK_RST, 18 LLP_RCV_WARM_RST, 20 IOR_INT_VEC_WARN, 21 IOR_INT_VEC_ERR,
 22 IOR_CMD_WARN, 23 IOR_CMD_ERR, 24 IORWRB_OFLOW_ERR, 25 IO_UNEXPECTED_RESP_ERR, 26 IO_BAD_FORMAT, 27 IO_NONHEAD, 28
-XBAR_CREDIT_UNDER, 29 XBAR_CREDIT_OVER. The expansion of "WCR" is not read.
+XBAR_CREDIT_UNDER, 29 XBAR_CREDIT_OVER. WCR is "widget configuration register": the IRIX 6.5.7 error handler describes bit 0 as a processor access to the widget configuration registers that went wrong, for example a store to a read-only register, a wrong data size, bad alignment or reserved space (software expectation).
 
 ## Interrupt vectors (established names, from the monitor table at `0x48858`)
 
@@ -217,7 +223,7 @@ Established for the algorithm; nothing here is a measurement of HEART.
   bits 40, 41 or 42.
 - **Interrupt dispatch** (`heart_intr`, `0xa80000002003fe98`, read in full). Reads IMSR (`+0x10038`), ANDs it with
   the mask passed as the second argument and returns when the result is zero. Otherwise it hands the result to
-  `ffintr64` (not read; the name suggests the number of the highest set bit) and dispatches that vector.
+  `ffintr64`, which returns the number (0 to 63) of the highest set bit (software expectation: its source in the IRIX 6.5.7 kernel is a branch-free binary search from the top bit down, and the caller treats a vector above 58 as a bus error or HEART exception), and dispatches that vector. The highest pending vector is therefore served first, so the error vectors outrank every device vector.
   Vectors below 59 use the 64-byte `heart_ivec` entry: the handler pointer at `+0` and its argument at `+8`,
   called with `jalr` at `0xa80000002003ff98`. When the word at entry `+24` has bit `0x1000` set, the routine
   instead takes the semaphore at entry `+32`: `valusema`, then `vsema` when the value is below 28673, `cvsema`
@@ -715,12 +721,12 @@ Octane2, the capture in the table above). A word read at slot + 4 is what the ke
 | `+0x20` | WID_CONTROL | no access (not read or written) | bits 31:0 |
 | `+0x28` | WID_REQ_TIMEOUT | read/write | bits 19:0 |
 | `+0x30`, `+0x38` | interrupt destination (upper, lower) in other widgets | no HEART register (the header comments them out) | none |
-| `+0x40` | WID_ERR_CMDWORD | read-only; a write clears it | bits 31:0 |
+| `+0x40` | WID_ERR_CMDWORD | listed read-only (never pattern-written); the same code stores zero to it to clear the latch | bits 31:0 |
 | `+0x48` | WID_LLP | read-only (a write may give a data bus error) | bits 25:0 |
 | `+0x50` | WID_TARG_FLUSH | no access: only other widgets can read it | bits 31:0 |
 | `+0x58` | not in the header | untested | none; read value and valid widths unknown |
 | `+0x60` | WID_ERR_TYPE | write ones to clear | `0x3ff7fc0f` |
-| `+0x68` | WID_ERR_MASK | read/write | bits 31:0 |
+| `+0x68` | WID_ERR_MASK | read/write (pattern-tested) | bits 31:0 |
 | `+0x70`, `+0x78` | WID_PIO_ERR_UPPER, LOWER | read-only | `0xfff7ffff`, bits 31:0 |
 | `+0x80` | interrupt packet target (`HEART_XTALK_ISR`) | the address widgets write interrupt vectors to | |
 | `+0x88` | not in the header | untested | none; read value and valid widths unknown |
@@ -916,8 +922,8 @@ entry ends with the route that would settle it. Collected in [questions/README.m
 - **WIDGET_ERR (bit 16) and the widget error type.** Established: bit 16 is set when HEART's widget block holds an
   error; the type is in WID_ERR_TYPE: bit 2 `PIO_WR_TIMEOUT`, bit 3 `PIO_RD_TIMEOUT`, bit 1 `PIO_XTLK_ACC_ERR`, bit
   0 `PIO_WCR_ACC_ERR` (names and positions from the monitor table, decode paths from the kernel). A failed or
-  timed-out processor store latches WID_PIO_ERR_UPPER/LOWER (address 39:0, processor 23:22 of UPPER, bit 15 a flag
-  whose sense is not read); a read timeout latches WID_PIO_RTO_ADDR (processor, widget port, address 23:12).
+  timed-out processor store latches WID_PIO_ERR_UPPER/LOWER (address 39:0, processor 23:22 of UPPER, bit 15 the write flag,
+  set for a store: software expectation); a read timeout latches WID_PIO_RTO_ADDR (processor, widget port, address 23:12).
   WID_REQ_TIMEOUT is set to 40000 by the kernel. The kernel write probe expects the result, for a store to an
   unanswered widget address, by the end of one flush read pair. WID_ERR_MASK is written `0x3ff62c07`: bits 2:0 on,
   bit 3 off (read timeouts are reported through the bus error exception instead, inferred). The kernel stores the value back and the
@@ -1028,7 +1034,7 @@ kernel's handler reads `+0x60` (error type), `+0x44` (common error command), `+0
 only when the matching type or cause validity bits are set. A read to an empty Crossbow port ends in a PIO read time-out (established, *Octane_ide Reference Guide* 108-0217-002 p. 55 transcript: widget 13, `0x900000001d00002c`, widget error type
 `0x8`, captured address with processor number, widget 13, offset 0; ISR `0x8004000000000000`, mask `0x8000000000000000`, cause `0x10000`, CPU Cause bit 14). A write is inferred to fail the same way, by timeout, with type bit 2 ("write request time-out"
 at kernel `0xa8000000203ac8d8`, decode table `0xa800000020423678`, tested at `0xa800000020026014`), type bit 1 "PIO XIO access error" and bit 0 "PIO widget configuration register access error"; the read time-out is type bit 3 (tested at
-`0xa800000020024874`). The failing address latches in `+0x70` (address bits 39:32 in 7:0, processor number in 23:22, read-or-write flag in bit 15 with its sense inferred) and `+0x78` (address bits 31:0), loaded at `0xa800000020024100` and
+`0xa800000020024874`). The failing address latches in `+0x70` (address bits 39:32 in 7:0, processor number in 23:22, write flag in bit 15, set for a store: software expectation from the IRIX 6.5.7 handler) and `+0x78` (address bits 31:0), loaded at `0xa800000020024100` and
 `0xa80000002002410c`; for a read time-out it is in `+0x90` (processor in 19:18, widget port in 15:12, address bits 23:12 in 11:0; the sample `0xd000` is widget 13, offset 0). The kernel's guarded-store probe (`0xa80000002001c494` to `0xa80000002001c5dc`)
 with interrupts off reads `+0x60`, stores a doubleword zero at `+0x40` (`sd $zero, 0x40(...)` at `0xa80000002001c4b0`, kseg1 alias of physical `0x18000000`), reads `+0x0`, writes the old `+0x60` back, reads and writes back cause (`0x10040`), reads
 the processor ID as a flush, stores zero of the probed width and flushes with processor-ID and widget-ID reads and a `sync` twice, reads uncached physical address 0 as a barrier, and reports failure if CPU Cause bit 14 is pending or HEART cause bit 16
