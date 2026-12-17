@@ -624,11 +624,11 @@ in a can" found no vendor board-level document naming it. Unknown; would be sett
 
 ## Left out
 
-The following were checked against the source material and not imported. They rest on sources the
-reference rules do not allow here: vendor kernel and PROM source text, a published manual whose copy
-was not available to check at this step, and behaviour that is not evidence from hardware. At the
-time of that import no firmware disassembly was held; the IP27 PROM 6.156 now is, and the items
-below that it bears on say what has since been read.
+The following were not imported from the reviewed datasheet at its first import: they rest on vendor kernel and PROM
+source text that was not allowed then, a published manual whose copy was not available to check, or behaviour that is
+not evidence from hardware. The public IRIX source tree is an allowed basis now (read, written in our own words, rated
+software expectation), and the IP27 PROM 6.156 disassembly is held; the items below say where each has since been written
+up, and the rest stay unwritten.
 
 - The bank population of the Origin 200 board, its DIMM pairs and the mandatory bank 0.
 - The premium-directory probe at boot and the firmware's writes to the memory configuration: now written from the
@@ -640,5 +640,5 @@ below that it bears on say what has since been read.
 - The boot flash address decode and its uncached and cached views. The access rules are under "Boot flash access".
 - The PIMM record behind the one-wire bus. The parts on the bus are DS2505 and DS1982 style identity memories (family
   codes `0x0b` and `0x09`, IRIX source), read as described above.
-- The junk-bus UART behaviour.
+- The junk-bus UART behaviour: now written from the IRIX source under "Firmware evidence" (Junk UART at `0x2200c0`).
 - The error-clear and read-to-clear semantics of the error aliases beyond what the census shows.
