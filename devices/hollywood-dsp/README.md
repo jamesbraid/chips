@@ -44,8 +44,8 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
   ([addresses](../../platforms/ip20/audio.md#what-hdspo-does-53)); the Diagnostics 5.2 `ide.IP20` image drives the DMA registers `+0x180` to `+0x190`
   ([addresses](../../platforms/ip20/audio.md#hpc1-dsp-registers-what-the-diagnostics-add)); the shipped microcode `hdsp.lod` programs the DSP-side mirror
   ([addresses](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)). Those are software expectations: what the programs need, not a measurement.
-- Published SGI owner and hardware guides: the document library was unreachable when this page was written (connection refused on all
-  three search backends), so no guide was read. Open question 7.
+- Published SGI owner and hardware guides: searched again in the Library on 2026-12-17. No HPC1 or HPC1.5 specification and no Indigo hardware guide is held.
+  The Indigo workstation owner's guide (007-9065-050) and the HPC3 specification were read for the DSP and the folded mode and say nothing about either. Open question 7.
 
 ## Which machines carry it
 
@@ -125,8 +125,8 @@ converters. Only the DSP-side addresses are new information; they rest on one so
 ## Interrupts
 
 - The DSP block's three sources are merged by the HPC and arrive at INT2 as the "DSP interrupt" bit `0x10` of local-I/O status register 1
-  (mask bit the same); the IP20 header gives it local vector slot 12. **Inferred.** Which CPU interrupt line register 1 feeds follows
-  from the IP20 interrupt wiring, not covered here.
+  (mask bit the same); the IP20 header gives it local vector slot 12. **Inferred.** Register 1 feeds CPU cause bit 11 (IP3); the
+  routing and the register's other bits are on [the IP20 interrupt page](../../platforms/ip20/interrupts.md#local-1-status-0x1fb801cb-mask-0x1fb801cf).
 - The driver's private header defines the mask bits the driver programs: end of DMA, DSP wrote transmit, DSP read receive.
   **Inferred.**
 
@@ -232,7 +232,7 @@ Software expectation (5.3 and 6.5 driver objects, [short answers](#short-answers
 
 ## Algorithms
 
-The microcode image `hdsp.lod` is held (IRIX 5.3 and 6.5 `dmedia_eoe` packages) and decoded in the registers and ring protocol it uses, its start-up, scheduler and timer: see [the microcode page](../../platforms/ip20/audio-microcode.md), [the ring page](../../platforms/ip20/audio-rings.md) and [the DSP56001 page](../../platforms/ip20/audio-dsp56001.md). The sample-path arithmetic (mixing, sample-rate conversion, gain law) is covered there only as far as those pages decode it; whatever they do not decode is **unknown**, and would be settled by finishing the disassembly against the DSP56000 family manual (`dsp56000-dsp56001-users-manual-1990.pdf`, held in the Library).
+The microcode image `hdsp.lod` is held (IRIX 5.3 and 6.5 `dmedia_eoe` packages) and decoded in the registers and ring protocol it uses, its start-up, scheduler and timer: see [the microcode page](../../platforms/ip20/audio-microcode.md), [the ring page](../../platforms/ip20/audio-rings.md) and [the DSP56001 page](../../platforms/ip20/audio-dsp56001.md). The sample-path arithmetic is covered there only as far as those pages decode it. What they give: the input gain steps of 1.5 dB (index 0 to 44), and the output volume as a linear 8-bit value with 128 as the nominal (the microcode page, Converters and gain). The mapping from a client's decibel gain to that value is built by the kernel at attach time and was not extracted. Mixing and sample-rate conversion in the microcode are not decoded; **unknown**, and settled by finishing the disassembly against the DSP56000 family manual (`dsp56000-dsp56001-users-manual-1990.pdf`, held in the Library).
 
 ## Errata and driver workarounds
 
@@ -252,7 +252,7 @@ Recorded in [open-questions.md](../../questions/README.md) as "Hollywood DSP aud
   DSP-side addresses, SRAM chips, DSP part and clock, V50 remark. Third-party; used only to report agreement and for the facts marked
   single-source.
 - Read since: the IP20 and IP12 audio pages of this repository, which hold the driver, loader, microcode and diagnostics reads.
-- Not read: the HPC1 and HPC1.5 specifications, the Indigo owner and hardware guides (library unreachable), Linux and NetBSD trees
+- Not held: the HPC1 and HPC1.5 specifications and an Indigo hardware guide (see Evidence and its limits; the Indigo owner's guide 007-9065-050 holds no DSP text). Not read: Linux and NetBSD trees
   (neither supports the Indigo's audio; the checkouts were not initialised, so this is from general knowledge and **unverified**).
 
 ## Behaviour checklist
