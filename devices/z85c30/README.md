@@ -1,7 +1,7 @@
 # Z85C30 serial communications controller
 
 The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each with its own baud
-rate generator). The Indigo uses three of them behind the HPC1; this page is the chip, [the IP20 serial page](../../platforms/ip20/serial.md)
+rate generator). The Indigo has HPC1 windows for three of them (the R3000 board's PROM touches the third; the R4000 board is inferred to fit two, see Board wiring); this page is the chip, [the IP20 serial page](../../platforms/ip20/serial.md)
 is how the Indigo wires and drives them. The register map, bit fields and grades are in [`registers.toml`](registers.toml); the generated
 reference is `registers.md`. Names askers use: Z85C30, Z8530, 85C30, ESCC, SCC, "duart" or `zduart` (the IRIX driver and diagnostic
 name), `zs` (the NetBSD name), the Indigo, Indy and Indigo2 serial controller, the console, keyboard and mouse UART.
@@ -165,7 +165,7 @@ in the order the PROM and IRIX exercise them:
 | Check | What the guest sees (source) |
 |---|---|
 | Pointer clears after each second access | write 5 then a value, then a third write lands in register 0 (programming text, page 32) |
-| WR9 `0xc0` (hardware reset) then `0x08` (master enable) | both channels return to reset state; no interrupt output until bit 3 is set (IRIX start-up; PROM writes `0xc0` only) |
+| WR9 `0xc0` (hardware reset) then `0x08` (master enable), or `0xc8` in one write | both channels return to reset state; no interrupt output until bit 3 is set (IRIX 6.5-base `du_init` writes `0xc8` once per chip pair and has a separate `0x08` store; PROM writes `0xc0` only) |
 | WR9 `0xc0`, WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12 `0x0a`, WR13 `0`, WR14 `1` | the Indigo PROM's console bring-up (`0xbfc023e0`, [IP20 serial page](../../platforms/ip20/serial.md#console-bring-up-in-the-prom-established); the 0 is write register 13's, the PROM never writes 0 to WR14); afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
 | WR12 time constant 10 | about 9562 baud with a 3.672 MHz generator source and x16 clock |
 | WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection, **inferred** path) |
@@ -208,9 +208,7 @@ no multi-byte register and no swap rule inside the part; the lane choice is the 
 ## Bring-up sequence
 
 The PROM's console bring-up and the IRIX driver's sequence are in the Indy and Indigo2 section and the table above; both are software expectations. The public
-IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair, where the shipped object read
-earlier on this page is described as writing `0xc0` and then `0x08`; the two are not reconciled here. Unknown: which form the shipped 6.5.22 object's
-start-up routine uses; would be settled by a re-read of `zduart.o` at that routine.
+IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair. The IRIX 6.5-base IP22 and IP20 `zduart.o` objects (the 6.5.22 object is not held in this checkout, so that it matches is inferred) contain both forms in their start-up routine `du_init`: a WR9 store of `0xc8` (pointer 9, then the value, with 1 to 2 microsecond delays) once per chip pair, and a separate pointer-9, `0x08` store gated by a flag and by the port index being 0 or 1. So the driver's own sequence is the one-write `0xc8` plus the gated `0x08`; an earlier description on this page of `0xc0` then `0x08` is superseded. Software expectation (disassembly). Unknown: the flag that gates the `0x08` store.
 
 ## Interrupts
 
@@ -221,7 +219,7 @@ start-up routine uses; would be settled by a re-read of `zduart.o` at that routi
   pick whether status is placed in it (page 21). The software acknowledge (WR9 bit 5, then a read of RR2, page 20) is a CMOS feature; it and a hardware INTACK
   cycle both need a Reset Highest IUS command afterwards (page 20). Established.
 - Board side: INT2 local 0 bit 5 on the Indigo and mappable interrupt 0 bit 5 of INT3 on the Indy and Indigo2 (see Board wiring). The public IRIX 6.5.5
-  The IRIX 6.5.5 source for the serial driver is interrupt driven and sets only interrupt-enable bits in WR1 (software expectation).
+  source for the serial driver is interrupt driven and sets only interrupt-enable bits in WR1 (software expectation).
 
 ## DMA and descriptor formats
 
@@ -260,13 +258,13 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 
 ## Board wiring
 
-- Indigo: three chips behind HPC1 windows at `+0xd00`, `+0xd10` and `+0xd20`, all serial interrupts ORed to INT2 local 0 bit 5; Indy and Indigo2: one chip at
+- Indigo: HPC1 windows for three chips at `+0xd00`, `+0xd10` and `+0xd20` (the R3000 board's PROM reads and writes the third; shipped code on the R4000 board never does, so two chips is the inference there), all serial interrupts ORed to INT2 local 0 bit 5; Indy and Indigo2: one chip at
   `0x1fbd9830` on the IOC behind HPC3 with its interrupt on INT3 mappable 0 bit 5 ([IP20 serial page](../../platforms/ip20/serial.md), [INT2 page](../int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24)).
   The keyboard is channel A and the mouse channel B of the first Indigo chip.
 - Unknown: which board net feeds the RTxC pin and the PCLK pin, and the polarity of WR14 bit 1 from the Zilog text itself; would be settled by the Zilog user
   manual (not held) or the Indigo schematic. Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
   ports from a routine that always returns 1, so it is inferred absent; would be settled by a hardware read or by the R3000 board's use of it.
-- Unknown: which of ports 2 and 3 is the connector labelled 1; would be settled by the Owner's Guide wiring text (007-9065-050).
+- The IRIS Indigo Owner's Guide (007-9065-050, printed p. 83) says the serial connectors on the back are labelled 1 and 2 and warns against using the keyboard connector for serial devices; it gives no mapping from those labels to the chip's channels or to the software's port numbers. Unknown: which of ports 2 and 3 is the connector labelled 1; would be settled by a loopback test on a board or the Indigo schematic.
 
 ## Algorithms
 
