@@ -398,9 +398,11 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
   event select encodings, the status 1 flag letters, and whether the error stack size macro (`4096 << (size - 1)`) matches the hardware's encoding.
 - The pattern that the protection override register takes.
 - Whether the Bedrock raises bank 1 bit 58 for a real-time clock drop-out as well as for a performance counter overflow, and
-  whether the real-time compare line is wired to level 4 as IRIX uses it (inferred) or to level 5 as one header comment says.
-- The pending bit or bits that carry the graphics flow-control interrupt, the length of time write-ready is withheld, and
-  the clock the interrupt counter counts.
+  whether the real-time compare line is wired to level 4 as IRIX uses it (inferred) or to level 5 as one header comment says. A read of the processor's Cause
+  register at a real-time compare match on a node controller would settle it (Cause bit 12 for level 4, bit 13 for level 5), or a Bedrock specification.
+- The hardware condition that raises the graphics flow-control interrupt, the length of time write-ready is withheld, and
+  the clock the interrupt counter counts. The pending bit itself is bank 0 bit 1 (A) or 2 (B), the header's graphics interrupts, to which the IRIX
+  connect routine attaches its high-water handler (software expectation, flow control section above); that the hardware sets exactly that bit when the counter reaches the compare is the part not held.
 - What a store of a value other than one to an NMI register does.
 - How the shipped kernels use the performance registers and the error stack beyond the bus-error step table above:
   no consumer of the performance registers was found (the crash-dump read only), and the error stack's consumers have not been
