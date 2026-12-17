@@ -19,7 +19,7 @@ Short answers; the evidence is on the linked pages. Labels as above.
 |---|---|
 | Are the DSP56001 interrupt-priority fields right: SSI at bits 13:12, SCI at 15:14, so `0xb009` is IRQA and IRQB level 0, SCI level 1, SSI level 2? Is the manual held? | Yes. Bits 2:0 IRQA, 5:3 IRQB, 11:10 host port, 13:12 SSI, 15:14 SCI; each two-bit field is 00 off, 01 level 0, 10 level 1, 11 level 2, so `0xb009` is IRQA and IRQB at level 0, SCI level 1, SSI level 2. **Established** from the DSP56000/56001 User's Manual (1990, section 8.2.2.1), which is held and cited, and from the published diagnostics' constants. [IP20 DSP56001 page](../../platforms/ip20/audio-dsp56001.md) |
 | What do folded DMA packing, `$ffea`, the `$ffed` burst value, misc bits 1 and 2 and HAL1 interrupt-enable bit 4 do? | **Unknown** for all five; no shipped or published software depends on them. Folded mode is selected by nothing (header text only: a pair of 24-bit words per 32-bit word); `$ffea` = `$61` or `$3e1` marks the end-of-DMA and handshake sources edge sensing (bits 8 and 9 unknown); `$ffed` = `$4100` is a workaround value for an HPC1 bug that reads back what was written; misc bits 1 and 2 force and set the polarity of IRQA per the header (never set by any program); interrupt-enable bit 4 is never set. A model should store the bits and refuse or log use. Settled by the HPC1 specification or the bug record. [Microcode page, folded DMA section](../../platforms/ip20/audio-microcode.md) |
-| Does the microcode's start-up poll need real AES block timing (4 ms, 192 frames), and what are the true clock rates? | No. The start-up uses the internal 48 kHz transmit clock and only needs each of two events (transmit block, transmit non-audio) to appear at some time after register 8 is cleared with `$1f`; any cadence works, and the event must be raisable again afterwards. The 192-frame block length is not stated for HAL1 (**unknown**). The two oscillators on the IP12 board are 22.5792 MHz and 24.576 MHz (sheet readings). [Microcode page, start-up poll](../../platforms/ip20/audio-microcode.md) |
+| Does the microcode's start-up poll need real AES block timing (4 ms, 192 frames), and what are the true clock rates? | No. The start-up uses the internal 48 kHz transmit clock and only needs each of two events (transmit block, transmit non-audio) to appear at some time after register 8 is cleared with `$1f`; any cadence works, and the event must be raisable again afterwards. The 192-frame block length is not stated for HAL1 (**unknown**: the AES3 channel-status block is 192 frames, which makes a 4 ms block at 48 kHz, **inferred** as the part's block, but no program times it; a scope capture of the transmit-block event against the sample clock, or the gate array's documentation, would settle it). The two oscillators on the IP12 board are 22.5792 MHz and 24.576 MHz (sheet readings). [Microcode page, start-up poll](../../platforms/ip20/audio-microcode.md) |
 | Does the PROM chime table assume 44.1 kHz, or fall back to the 44.1 kHz crystal when `tx_ctl` selects AES receive with no digital input? | The table is a 48 kHz table (each increment is `f * 256 / 48000`; at 44.1 kHz the notes are 146.7 cents flat). The PROM writes `tx_ctl = 0x8d`: go, clock source 3 (AES receiver), no scale, no divide, plus bit 7; the 44.1 kHz crystal would be `0x85`. What clock source 3 gives with nothing on the AES input is **unknown**; a model should use 48 kHz as an **approximation**. Settled by a recording of a real Indigo power-on chime (1.745 s long at 48 kHz). [Microcode page, clocks and timing](../../platforms/ip20/audio-microcode.md) |
 | Which board carries audio on IP12, and where is the revision read? | The IP12 CPU board itself (DSP56001, three 32K x 8 RAMs, Actel A1020 gate array, drawn on schematic sheets 29 to 36); no option board. The revision is not an HPC1 register: the PROM runs the DSP program, which reads gate-array register 5 and publishes it in DSP SRAM word 1 (`0x1fbe0004`); bit 7 set means no audio, otherwise the low byte is the revision. HPC1 `+0x5f` is in the peripheral-bus self-test. [IP12 audio page](../../platforms/ip12/audio.md) |
 | Is the IP12 Rev C PROM's DSP program the IP20 PROM's? | Yes: the 396 program words and 80 table pairs (2224 bytes, sha256 `8f969d80...`) are the same in the IP12 Rev C and Rev D PROMs and the IP20 4.0.5D and 4.0.5G PROMs. The 4D/35 PROM's table differs by six words (no write to register 6). [IP12 audio page](../../platforms/ip12/audio.md) |
@@ -57,6 +57,19 @@ A cycle is a store (or load) of port B's data register `x:$ffe4`, with the pins'
 is `0x7fff` for a write cycle (all outputs) and `0x7f00` for a read cycle (low byte input), restored to `0x7fff` after the read.
 The register file and its observed values are in [registers.md](registers.md). Reads are used for exactly three things:
 the revision key (index 5, **[PROM]**), the interrupt status (index 8, **[source]**) and received non-audio data (index 3, **[source]**).
+
+**Register 3, received non-audio data** (software expectation, diagnostic and microcode): an 8-bit read-only byte with no valid bit read. The diagnostic reads it once after each receive non-audio interrupt, thirteen interrupts in a row, and stores each byte; the microcode reads it four times per block from its handler. Byte order within a block, and what the register returns with no digital input, are **unknown** (a model that returns 0 and logs the read is an **approximation**; a read after each non-audio interrupt that returns the same byte twice would discriminate).
+
+**Bits of the other writable registers** (all **[PROM]** or **[source]** values, meaning **inferred**; the full list is [registers.md](registers.md)):
+
+| Index | Name | Bits seen |
+|---|---|---|
+| 2 | `aes_ctl` | bit 4 set in every "unreset and go" value (`0x17`, `0x1f`, `0x5f`), clear in "unreset, no go" (`0x07`); bit 2 set in every value the programs call unreset (`0x07`, `0x17`, `0x1f`, `0x5f`) and clear in the two called reset (`0x00`, `0x01`); bits 3 and 6 appear only in diagnostic test variants. The microcode writes 6 then 7 |
+| 6 | `sim` | written `0x00` once by the PROM program, whose comment calls it a simulation register; nothing else is ever written |
+| 9 | `adc_ctl` | bit 0 enables the A/D converter; bits 6:1 are the rate field (same layout as register 10's) |
+| 12 | `nonaudio_type` | bits 1:0 select the transmit non-audio data type (0 channel status, 1 user, 2 general), bit 6 pulses the sample-address clock reset |
+
+What a bit does inside the part beyond those names is **unknown**; an emulator without a DSP core may store all four registers and give them no effect.
 
 ## The sample path (SSI) and converters
 
@@ -179,9 +192,11 @@ before any write (needs the owner's approval; no Indigo is owned).
   production microcode installs the IRQB vector (software expectation for the wiring in the programs; [microcode page](../../platforms/ip20/audio-microcode.md#interrupts-vectors-and-priorities)).
 - Five sources: receive block (bit 0, used by the diagnostic only), receive non-audio (bit 1), transmit block (bit 2), transmit non-audio (bit 3)
   and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Both
-  registers read as active low: a pending source reads 0, writing ones clears, writing 0 forces the interrupt, and the enable value is the
+  registers read as active low: a pending source reads 0, writing ones clears, and the enable value is the
   complement of the bit (**inferred**: the microcode and the diagnostic agree; no part document says it).
-- The soft interrupt is never raised by any shipped program, and enable bit 4 is never set.
+- **The soft source reaches IRQB with register 7 bit 4 clear** (software expectation, the audio diagnostic only): its soft-interrupt test stores enable `0x0f` (bits 3:0 masked, bit 4 clear), clears with `0x1f`, forces with a status write of `0x00`, waits for an IRQB interrupt and fails unless status bit 4 reads 0 in the handler. So the IRQB output covers all five sources, not only bits 3:0.
+- **A status write of 0 is used only to force the soft source.** Whether it also forces bits 3:0 is **unknown**: in that test they are masked, so it cannot show. Settled by the gate array's documentation, or by a DSP program that forces with a source enabled and reads status.
+- The soft interrupt is never raised by any shipped binary (the diagnostic raises it), and enable bit 4 is never set.
 - The host never sees this interrupt. The DSP program handles it and tells the host through the ring protocol and the HPC1 handshake
   ([ring page](../../platforms/ip20/audio-rings.md)).
 
@@ -227,7 +242,7 @@ service note.
 All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)):
 
 - Port B bits 7:0 are the data byte, 11:8 the register index, 13 the read strobe and 14 the write strobe (the same wiring as on IP20, **inferred** for
-  IP20 from the identical programs); bit 12 is wired as a fifth register-address line on the R3000 board, and whether the part decodes it is unknown.
+  IP20 from the identical programs); bit 12 is wired as a fifth register-address line on the R3000 board, and whether the part decodes it is unknown (settled by the gate array's documentation or by the programmed Actel part's address inputs; neither is held). A model that decodes it as address bit 4 (mask `0x1f`) is an **approximation**: no program sets bit 12, so a test that stores a word with bit 12 set and reads register 5 back through index 21 would tell the two apart.
 - All six SSI pins go only to the gate array, which supplies the bit clock and the frame syncs; the DSP runs at 20 MHz from a 40 MHz oscillator
   divided by two; the two sample-clock oscillators on the R3000 board are 22.5792 MHz and 24.576 MHz.
 - The R3000 board's converters: AD7118 input attenuators (1.5 dB per step) and CS5336 ADC in; YM3434 filter and AD1864 DAC out; YM3436 and YM3437
