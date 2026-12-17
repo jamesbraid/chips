@@ -22029,7 +22029,7 @@
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":107060,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":107075,"section":"7. The VBOB link (DM2)","state":"To do"}
 {"doc":"platforms/ip30/dual-processor.md#g13-reset-scope-of-mode-bits-22-and-23","grade":"named-only","row":107096,"section":"G13. Reset scope of MODE bits 22 and 23","state":"To do"}
-{"doc":"generated/c/cobalt.h:147","grade":"named-only","row":107098,"section":"","state":"To do"}
+{"doc":"generated/c/cobalt.h:162","grade":"named-only","row":107098,"section":"","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107099,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107100,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107101,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
