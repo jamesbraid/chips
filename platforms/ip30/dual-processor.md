@@ -57,7 +57,7 @@ Source tags used in the tables and text:
 
 | Gap | Answer | Grade | Source |
 |---|---|---|---|
-| G1 | STATUS bits 7:4 are a per-processor "present" bit: set for each processor HEART found at reset, and not cleared by setting the matching disable bit. Bit 15 is not read or defined anywhere held. HEART revision 4 is rev D; software tells F (6) apart only in memory sizing (G1, revision paragraph), and no held code reads a STATUS bit that differs. | status 7:4: software expectation, inferred for the hardware; bit 15 and rev F: unknown | PROM@0xbfc00880, PROM@0xbfc15f58, K@0xa800000020012528, SRC, OTR p.2-16/2-17 |
+| G1 | STATUS bits 7:4 are a per-processor "present" bit: set for each processor HEART found at reset, and not cleared by setting the matching disable bit. Bit 15 is not read or defined by any held software; one Octane2 capture (revision F) shows it set. HEART revision 4 is rev D; software tells F (6) apart only in memory sizing (G1, revision paragraph), and no held code reads a STATUS bit that differs. | status 7:4: software expectation, inferred for the hardware; bit 15: observed set on one revision F capture, meaning and revision D value unknown; rev F differences: unknown | PROM@0xbfc00880, PROM@0xbfc15f58, K@0xa800000020012528, SRC, OTR p.2-16/2-17 |
 | G2 | MODE 63:60 are per-processor disable bits. Power-on value inferred 0 (all processors running). A set bit stops that processor taking part (the PROM sets it to stop a polling slave loading the bus, and the kernel sets it on a processor that failed to start); clearing it lets the processor run again where it stopped, with its state kept. The PROM sets all other installed processors' bits at its first instruction block, clears each in turn to start it, sets it again on a timeout, and clears all four before handing over to the main firmware. | writes and order: established; hold-in-reset vs stalling: inferred (stalling); reset value: inferred | PROM@0xbfc00918, PROM@0xbfc15ed8, PROM@0xbfc15f7c, PROM@0xbfc160e8, PROM@0xbfc306d0, PROM@0xbfc32fdc |
 | G3 | Both processors leave reset together and run the PROM from the reset vector. The lowest-numbered present processor is master; the other polls ISR for its own IPI bit. Master relaunches the slave twice, waiting 1 s for the cache-diagnostic start flag in the second. Slave parks in a loop polling its MPCONF launch word. CPU 1 never answering: the first wake has no timeout and hangs the master; the second times out after 1 s and disables CPU 1. | established (what the PROM does); that processor 1 runs at reset: inferred | PROM@0xbfc00878-0xbfc00930, PROM@0xbfc15e80-0xbfc16120, PROM@0xbfc30650-0xbfc306e8, PROM@0xbfc32fb0-0xbfc330a8, SRC |
 | G4 | `bootmaster` (one ASCII digit) overrides the default master after the diagnostics if that processor is present and passed; CPU 1 can be master and the PROM then moves the error-interrupt enable. NVRAM CPU-disable mask (magic `0xB210`, bits 3:0) makes the master set the others' disable bits. | established | PROM@0xbfc15c04, PROM@0xbfc15cf0, SRC |
@@ -107,8 +107,11 @@ the meaning; inferred for how HEART gets them)
 control credit out, per unit), 11 (`DIR_CNNCT`), 10 (`TRITON`), 9 (`R4K`) and 8 (`BIG_ENDIAN`); Linux names the same.
 A scan of every doubleword load of STATUS in the PROM and the kernel for a mask that includes bit 15 found none
 (masks seen: PROM `0xf0`, `0x800`; kernel `0xf`, `0x10`, `0x400`, `0x200`, `0x2000`, `0x3fff`, `0xff`, `0x107`, and
-single low bits). The diagnostic program's register test masks bits 15:8 out. Unknown. A model can return 0 for it: no
-program distinguishes. What would settle it: a HEART specification, or a capture of STATUS from a dual machine.
+single low bits). The diagnostic program's register test masks bits 15:8 out. The one STATUS read held, from an Octane2 with HEART revision F
+and one processor, returned `0x8118` after firmware start-up (observed, one board; [the HEART page](../../devices/heart/README.md)): bit 15 set,
+bit 8 set, bit 4 set, widget 8. So bit 15 is set on a revision F part at that point. Whether it is set on a revision D part, whether it is
+a power-on value or set by firmware, and what it means are unknown: no held software tests it, so a model that returns it set for revision F
+and clear for D is a guess for D. What would settle it: a HEART specification, or STATUS captures from a revision D and a dual machine.
 
 **Revision 4 against revision F.** The IRIX header defines revisions A to D as field values 1 to 4
 (`HEART_REV_A` to `HEART_REV_D`); the PROM prints the letter as `'A' + rev - 1` in its `system` command, so field value
@@ -119,7 +122,7 @@ memory sizing: before revision 6 HEART cannot use four-bank 64 Mbit DIMMs (the P
 the column and row address signals CA9 and RA13 are tied together in the maximum bank configuration, so the PROM halves a size it
 finds aliased. Earlier thresholds are revision 2 (memory-map expectations) and 3 (interrupt level allocation, work-arounds).
 Whether STATUS differs between D and F is **unknown**: no held program reads a bit that would differ, and the Octane2 capture of
-the widget status read after firmware set-up is revision F only. Settled by reading STATUS (`0x80`) and the widget identification
+the widget status read after firmware set-up (`0x8118`, bit 15 set) is revision F only. Settled by reading STATUS (`0x80`) and the widget identification
 word on a revision D and a revision F machine, single and dual. The Origami datasheet notes that the owner's captures are all revision 4 (D); the page
 [devices/heart](../../devices/heart/README.md) already records that nothing transfers across revisions.
 
