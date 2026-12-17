@@ -32,6 +32,8 @@ followed; PROM images have no symbols and are split into pseudo-functions after 
 built at run time is found only through an identification-register probe.
 Seeds, field-rule and variant syntax: see `configs/bridge.json` (worked example) and `configs/bedrock.json`
 (literal-pool windows).
+A register the census sees in one direction only (a read-back through a run-time index) takes its access from `register_access`,
+keyed by census offset: `{"0x10000": {"access": "rw", "from": "source note"}}` (`configs/heart.json`).
 Drivers that keep the window pointer in a per-device record (`configs/ioc3.json`, `configs/ioc4.json`): seed the record
 as a base at an offset above every register, add a `field_rules` entry for each pointer field the attach routine stores,
 and set `record_skip_above` to that offset so the record's own fields are not reported as registers. A `seeds.returns`

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ae368d15e21d51d42b2115a87fdc90eb6aebf0433a74724323058784d2a713ad */
+/* input sha256 7c0d79a61ae355e56c7d7a280641740a2d8e3bad84314f3106e2a8a8e49bbec5 */
 /* HEART (Octane system controller) */
 #ifndef HEART_GEN_H
 #define HEART_GEN_H
@@ -58,13 +58,19 @@
 /* piu_err: r64, reset unknown; census: 9 sites, 7 routines */
 #define HEART_PIU_ERR                                0x0000a8 /* established */
 
-/* imr0: w64, reset unknown; census: 3 sites, 3 routines */
+/* imr0: rw64, reset unknown; census: 3 sites, 3 routines; access rw: read back
+ * by the indexed read-modify-write sites the census does not follow;
+ * devices/heart/README.md register table */
 #define HEART_IMR0                                   0x010000 /* established */
 
-/* imr1: w64, reset unknown; census: 3 sites, 3 routines */
+/* imr1: rw64, reset unknown; census: 3 sites, 3 routines; access rw: read back
+ * by the indexed read-modify-write sites the census does not follow;
+ * devices/heart/README.md register table */
 #define HEART_IMR1                                   0x010008 /* established */
 
-/* imr2: w64, reset unknown; census: 3 sites, 3 routines */
+/* imr2: rw64, reset unknown; census: 3 sites, 3 routines; access rw: read back
+ * by the indexed read-modify-write sites the census does not follow;
+ * devices/heart/README.md register table */
 #define HEART_IMR2                                   0x010010 /* established */
 
 /* imr3: rw64, reset unknown; census: 9 sites, 5 routines */
@@ -115,7 +121,9 @@
 /* wid_err_type: rw64, reset unknown; census: 20 sites, 11 routines */
 #define HEART_WID_ERR_TYPE                           0x100060 /* established */
 
-/* wid_err_mask: w64, reset unknown; census: 2 sites, 1 routines */
+/* wid_err_mask: rw64, reset unknown; census: 2 sites, 1 routines; access rw:
+ * the diagnostic's register test writes patterns and compares the read-back
+ * through a run-time table index; devices/heart/README.md register table */
 #define HEART_WID_ERR_MASK                           0x100068 /* established */
 
 /* wid_pio_err_upper: r64, reset unknown; census: 3 sites, 3 routines */

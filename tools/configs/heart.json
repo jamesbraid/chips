@@ -205,5 +205,23 @@
   "0x100078": "WID_PIO_ERR_LOWER",
   "0x100090": "WID_PIO_RTO_ADDR"
  },
- "note_names": "names are the shipped IP30 diagnostic's own HEART_* register strings where it prints one; SET_ISR, CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by none of the held files and take the public Linux driver's names (inferred)"
+ "note_names": "names are the shipped IP30 diagnostic's own HEART_* register strings where it prints one; SET_ISR, CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by none of the held files and take the public Linux driver's names (inferred)",
+ "register_access": {
+  "0x10000": {
+   "access": "rw",
+   "from": "read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table"
+  },
+  "0x10008": {
+   "access": "rw",
+   "from": "read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table"
+  },
+  "0x10010": {
+   "access": "rw",
+   "from": "read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table"
+  },
+  "0x100068": {
+   "access": "rw",
+   "from": "the diagnostic's register test writes patterns and compares the read-back through a run-time table index; devices/heart/README.md register table"
+  }
+ }
 }

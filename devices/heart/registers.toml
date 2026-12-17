@@ -129,24 +129,24 @@ from = "census: 9 sites, 7 routines"
 # ---- interrupt registers: mask per processor, status, cause
 [registers.imr0]
 offset = 0x10000
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 3 sites, 3 routines"
+from = "census: 3 sites, 3 routines; access rw: read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table"
 
 [registers.imr1]
 offset = 0x10008
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 3 sites, 3 routines"
+from = "census: 3 sites, 3 routines; access rw: read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table"
 
 [registers.imr2]
 offset = 0x10010
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 3 sites, 3 routines"
+from = "census: 3 sites, 3 routines; access rw: read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table"
 
 [registers.imr3]
 offset = 0x10018
@@ -264,10 +264,10 @@ from = "census: 20 sites, 11 routines"
 
 [registers.wid_err_mask]
 offset = 0x100068
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 2 sites, 1 routines"
+from = "census: 2 sites, 1 routines; access rw: the diagnostic's register test writes patterns and compares the read-back through a run-time table index; devices/heart/README.md register table"
 
 [registers.wid_pio_err_upper]
 offset = 0x100070

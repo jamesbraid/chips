@@ -46,9 +46,9 @@ indexed ones, and 41 registers once flow-control unit 1 (FC1_ADDR, FC1_COUNT, re
 registers are in the table with no register in either file: FC1_ADDR and FC1_COUNT (census-visible only through the
 indexed rows), the diagnostic-only FC0_TIMER, FC1_TIMER, MLAN_CLK_DIV, COMPARE, WID_CONTROL, WID_LLP and WID_TARG_FLUSH (no held
 code touches them), and WID_STAT (a capture only). That makes 52 registers in all, in 53 table rows (COUNT has a second row
-for its low word). The generated access column comes from the census alone: IMR0 to IMR2 show write-only there because their reads are the indexed
-read-modify-write sites, and WID_ERR_MASK shows write-only because the register-test table is walked by a run-time
-index; the table below is the access to rely on.
+for its low word). The generated access column comes from the census, with `register_access` in `tools/configs/heart.json` correcting IMR0 to IMR2
+(their reads are the indexed read-modify-write sites) and WID_ERR_MASK (the register-test table is walked by a run-time
+index) to read/write; the table below is the access to rely on.
 Grades by the first grade in each row: 30 software expectation (some also carry an inferred role), 14 inferred, 8 unknown (the diagnostic-only FC0_TIMER, FC1_TIMER,
 MLAN_CLK_DIV, COMPARE, WID_CONTROL, WID_LLP and WID_TARG_FLUSH, plus TRIGGER, whose role is not read) and 1 observed (WID_STAT).
 
@@ -109,7 +109,7 @@ CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by no held file an
 | `0x100048` | WID_LLP | 8 | - | unknown | Listed by the diagnostic (mask 0x3ffffff); no held code touches it. The public OpenBSD common widget header names offset 0x48 `WIDGET_LLP_CFG`; no HEART meaning is given. By the common widget register block it would be the widget's link-layer control (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100050` | WID_TARG_FLUSH | 8 | - | unknown | Listed by the diagnostic (mask 0xffffffff); no held code touches it. The public OpenBSD common widget header names offset 0x50 `WIDGET_TFLUSH`; no HEART meaning is given. By the common widget register block it would be the widget's target flush (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100060` | WID_ERR_TYPE | 8, 4 | rw | software expectation | Widget error type bits; names and positions from the monitor decode table (see the widget error section). Written back with the value just read after each probe. |
-| `0x100068` | WID_ERR_MASK | 8 | rw | inferred | `heart_mlreset` stores 0x3ff62c07 (the only census-visible sites, both stores, which is why the generated table says write-only). Read-back is a software expectation: the diagnostic's register test writes six patterns and compares the read-back for this register. Role inferred from the name: error types whose bit is set are enabled. |
+| `0x100068` | WID_ERR_MASK | 8 | rw | inferred | `heart_mlreset` stores 0x3ff62c07 (the only census-visible sites, both stores; the generated access is set by the config, not the census). Read-back is a software expectation: the diagnostic's register test writes six patterns and compares the read-back for this register. Role inferred from the name: error types whose bit is set are enabled. |
 | `0x100070` | WID_PIO_ERR_UPPER | 8, 4 | r | software expectation | Failed PIO latch: bits 7:0 address bits 39:32, bits 23:22 processor number, bit 15 the write flag: set for a store (software expectation: the IRIX 6.5.7 handler takes bits 18:8 as the system command, tests bit 7 of it and reports a write when it is set; bits 21:20 are an uncached-attribute field it does not use). |
 | `0x100078` | WID_PIO_ERR_LOWER | 8, 4 | r | software expectation | Failed PIO latch: address bits 31:0. |
 | `0x100090` | WID_PIO_RTO_ADDR | 8, 4 | r | software expectation | PIO read timeout latch: bits 19:18 processor number, bits 15:12 widget port, bits 11:0 address bits 23:12. |

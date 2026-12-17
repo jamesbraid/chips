@@ -1,7 +1,7 @@
 <!-- generated from devices/heart/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ae368d15e21d51d42b2115a87fdc90eb6aebf0433a74724323058784d2a713ad -->
+<!-- input sha256 7c0d79a61ae355e56c7d7a280641740a2d8e3bad84314f3106e2a8a8e49bbec5 -->
 
 # HEART (Octane system controller)
 
@@ -32,9 +32,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `mem_err` | 0x98 | r | 64 |  |  | unknown | established | census: 14 sites, 12 routines |
 | `bad_mem` | 0xa0 | r | 64 |  |  | unknown | established | census: 12 sites, 10 routines |
 | `piu_err` | 0xa8 | r | 64 |  |  | unknown | established | census: 9 sites, 7 routines |
-| `imr0` | 0x10000 | w | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
-| `imr1` | 0x10008 | w | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
-| `imr2` | 0x10010 | w | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
+| `imr0` | 0x10000 | rw | 64 |  |  | unknown | established | census: 3 sites, 3 routines; access rw: read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table |
+| `imr1` | 0x10008 | rw | 64 |  |  | unknown | established | census: 3 sites, 3 routines; access rw: read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table |
+| `imr2` | 0x10010 | rw | 64 |  |  | unknown | established | census: 3 sites, 3 routines; access rw: read back by the indexed read-modify-write sites the census does not follow; devices/heart/README.md register table |
 | `imr3` | 0x10018 | rw | 64 |  |  | unknown | established | census: 9 sites, 5 routines |
 | `set_isr` | 0x10020 | w | 64 |  |  | unknown | established | census: 7 sites, 6 routines |
 | `clr_isr` | 0x10028 | w | 64 |  |  | unknown | established | census: 21 sites, 20 routines |
@@ -51,7 +51,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `wid_req_timeout` | 0x100028 | rw | 32 |  |  | unknown | established | census: 4 sites, 2 routines |
 | `wid_err_cmdword` | 0x100040 | rw | 64 |  |  | unknown | established | census: 12 sites, 11 routines |
 | `wid_err_type` | 0x100060 | rw | 64 |  |  | unknown | established | census: 20 sites, 11 routines |
-| `wid_err_mask` | 0x100068 | w | 64 |  |  | unknown | established | census: 2 sites, 1 routines |
+| `wid_err_mask` | 0x100068 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines; access rw: the diagnostic's register test writes patterns and compares the read-back through a run-time table index; devices/heart/README.md register table |
 | `wid_pio_err_upper` | 0x100070 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `wid_pio_err_lower` | 0x100078 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `wid_pio_rto_addr` | 0x100090 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
