@@ -6,7 +6,7 @@ counterpart of the serial pair on the [BaseIO](../baseio/README.md), with no Eth
 This page holds the rest. Names askers use: dual-serial PCI card, dual RS-232 PCI card, serial I/O card (UFC), PCI SIO UFC
 (`PCI_SIO_UFC`), part `030-1657` (and `030-1664`), "the two-port serial card with an IOC3".
 
-Status: draft, imported from published sources, then re-checked in a verification pass. In the IP27 `ioc3.o`,
+Status: complete (checklist below); imported from published sources, then re-checked in a verification pass; open facts are marked unknown with the route that settles each. In the IP27 `ioc3.o`,
 `pci_ioc3_sio_vmc` calls `ioc3_subdev_enables` with `0x30`, `ioc3_init` registers it through `nic_vmc_add` for the strings
 `030-1657-` and `030-1664-`, and `ioc3_intb_needed` returns true only when the enable word has a bit in `0xfa`. OpenBSD's
 `ioc.c` entry (lines 235 to 240) matches. The PROM routines at `0x1fc3f410`, `0x1fc41e5c`, `0x1fc374bc`, `0x1fc27bdc`,
