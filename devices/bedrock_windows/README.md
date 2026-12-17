@@ -9,15 +9,24 @@ storage, so every behaviour is the processor interface's. The generated referenc
 Also called: the Bedrock graphics window, `gfx_window`, PI graphics registers as an array.
 
 The graphics registers are flow-control credits and counters for the graphics pipe that a processor drives; reset values,
-write behaviour and the interrupt are in [Bedrock PI, graphics credits](../bedrock_pi/README.md#graphics-credits) and the
-reset values in [registers.md](registers.md#register-gfx_window).
+write behaviour and the interrupt are in [Bedrock PI, graphics credits](../bedrock_pi/README.md#graphics-credits). The window
+itself carries no per-entry reset (its reset column is unknown); the entries' values are in [Bedrock PI](../bedrock_pi/registers.md#registers),
+which takes them from the IP35 PROM 6.210 register table (software expectation, state the PROM leaves rather than a measured chip reset):
+
+| Entry (slot A at `0x300`, slot B at `0x328`) | Reset |
+|---|---|
+| page (`+0x0`) | 0 |
+| credit counter (`+0x8`) | `0x40` |
+| bias (`+0x10`) | `0x24` |
+| interrupt counter (`+0x18`) | 0 |
+| interrupt comparator (`+0x20`) | `0x10000` |
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers) |
-| reset values | The entries have different reset values, so the window has none; each is in [Bedrock PI](../bedrock_pi/registers.md#registers) |
+| reset values | The entries have different reset values, so the window has none; they are listed above and in [Bedrock PI](../bedrock_pi/registers.md#registers) |
 | bring-up sequence | [Bedrock PI bring-up](../bedrock_pi/README.md#bring-up-and-software-expectations) |
 | interrupts | [Bedrock PI graphics credits](../bedrock_pi/README.md#graphics-credits) |
 | DMA and descriptor formats | Not applicable: a view of PI registers, which hold no descriptors ([Bedrock PI](../bedrock_pi/README.md#behaviour-checklist)) |
