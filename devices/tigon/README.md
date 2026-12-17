@@ -430,13 +430,10 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 - **Established.** The fiber and copper boards each have a 32/64-bit, 33/66 MHz PCI interface (007-3819-004, printed pp. 1,
   2, 4 and 27; PDF pp. 19, 20, 22 and 45).
-- **Established.** The board's specification table lists PCI data and address as 32 and 64 bits and a 132 MB/s PCI data
-  burst rate (007-3819-004, same pages). These are capabilities of the board. They do not give the width used in a given
-  slot. **Inferred** (arithmetic): 132 MB/s is the 32-bit, 33 MHz figure (33 MHz x 4 bytes), so it is a board
-  specification and not a measure of the physical bus width in a slot; a 66 MHz, 64-bit board has a higher peak.
-- **Established.** The same table gives a 132 MB/s PCI data burst rate, with a 66 MHz maximum clock
-  and 64-bit capability (007-3819-004 pp. 1, 2, 4, 27). The rate is a board specification. It is not
-  a measure of the bus width.
+- **Established.** The board's specification table lists PCI data and address as 32 and 64 bits, a 66 MHz maximum clock and a
+  132 MB/s PCI data burst rate (007-3819-004 pp. 1, 2, 4, 27). These are capabilities of the board, not the width used in a given
+  slot. **Inferred** (arithmetic): 132 MB/s is the 32-bit, 33 MHz figure (33 MHz x 4 bytes), so the guide's burst rate matches the
+  32-bit, 33 MHz case and does not describe the 64-bit, 66 MHz peak, which would be higher. Which case the guide's figure was meant for is unknown.
 - **Established.** The guide lists Origin 300 among the systems the board supports
   (007-3819-004 pp. 1, 2, 4, 27).
 
@@ -539,7 +536,8 @@ Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, 
 - The firmware reports problems through the event ring: event 7 is an error and the driver's mode word asks for fatal-error and warning reports ([Byte order and swap](#byte-order-and-swap) gives the mode word). Software expectation.
 - A ROM that cannot load its firmware from EEPROM or flash leaves CPU A State bit 4 (ROM Fail) set, which the driver reads one second after reset ([Firmware-up](#firmware-up)).
 - Watchdog: a processor that does not write its Watchdog Clear register within about one to one and a half seconds, with the timer at the suggested one microsecond tick, resets both processors and nothing else (Alteon p. 31). Established.
-- Unknown: the layout of the firmware's error event payload. The Host/NIC software interface definition is not held; it would settle this.
+- **Command dispatch and the invalid-command error (release 12.4.3 image).** The command handler subtracts 1 from the command's opcode (bits 31:24 of the command word) and indexes a 19-entry jump table, so opcodes 1 to 19 are valid indexes. Opcodes 2, 3, 7, 13 and 16 and every opcode above 19 or equal to 0 go to a common invalid-command path. Opcodes 1, 4, 5, 6, 8 to 12, 14, 15 and 17 to 19 have handlers. Read in detail: 1 (host state, codes 1 and 2), 4 (starts a 512-byte transfer of statistics), 5 (reset jumbo ring, posts event 9), 17 (refresh statistics, a 1 KiB transfer to the host); the others are matched to the public header by opcode number only. Also: 6 is a 16-bit value taken from the low bits of the command word, refused above `0xfffb` or when a flag word has bit 7 or 8 set. The numbering for the opcodes the public Linux header names matches. Opcodes 6, 18 and 19 have no name in the public header and were not decoded further. Public opcodes that this image answers with the invalid-command path: 2 (frame-filter control), 3 (set receive producer index), 13 (clear profile) and 16 (set receive jumbo producer index). The invalid-command path logs the word and posts one event word `0x07001000` ORed with the failing opcode: event type 7, event code 1 (the public header's invalid-command code) in bits 23:12 and the opcode in the low bits; the second event word is copied from a stack slot this path never stores to, so its contents are not defined by the code. Software expectation (disassembly of the compiled-in image array in the 6.5.7 `egconfig` sources; the shipped 6.5.30 image is not extracted and is inferred to match).
+- Unknown: the error event's second word and the other error codes (unimplemented command, bad configuration) the firmware raises elsewhere. A fault provoked on a real board, or the Host/NIC software interface definition, would settle this.
 
 ## Statistics block
 
@@ -628,6 +626,7 @@ checked against NetBSD trunk) and the IRIX utility; software expectation, not a 
   statistics word 100 and `nicMacRxTruncNoResources` at word 115, with RFC 1213 `ifInDiscards` at word 19 for a frame dropped
   with nothing wrong with it; `nicJumboSpillOver` at word 108 is named for something happening to a jumbo frame that will not
   fit. A counter name is not a contract, and none is defined anywhere public.
+- **Software expectation** (disassembly of the 12.4.3 receive code). The receive path picks a ring from the frame length. A frame longer than the largest frame the card accepts is counted and dropped (a trace name `rxFrm2Lg` marks the path). A frame longer than a firmware-global threshold (the standard ring's maximum length, per the public header above) goes to the jumbo ring when a jumbo-ring enable flag is set, and a second flag chooses between two jumbo-ring layouts (256 entries; the variant with the second flag also checks a per-descriptor length field); with no jumbo ring enabled it stays on the standard ring. A frame at or below a second threshold goes to the mini ring when the mini-ring enable flag is set. Otherwise the standard ring (512 entries) takes it. An empty ring logs `rxNoStBd`, `rxNoMiBd` or `rxNoJmBd` for the chosen ring. Which ring-control-block fields feed the two thresholds was not traced.
 - **Unknown.** What the real firmware does with a frame that has no buffer on its ring: discard at once, hold it for a bounded
   refill, truncate, or spill, and which counter it moves. The card's receive behaviour is its downloaded firmware's, not a
   register contract a driver reads back. Settled by the Alteon host-interface specification (not held) or a measurement on a
@@ -686,19 +685,19 @@ Checklist: complete
 |---|---|
 | When after reset bit 20 shows the host-selected width | A manual revision that defines the point, or a capture with a stated reset sequence |
 | Which Origin 300 slots supply the 64-bit host indication | A board wiring document, or a physical transaction capture |
-| What the descriptor word swap bit swaps exactly | The Host/NIC software interface definition, or a firmware trace |
+| What the descriptor word swap bit swaps exactly | The Host/NIC software interface definition, or a trace in the held 12.4.3 image of where the firmware tests the descriptor flag word (not traced) |
 | Swap bits in the slot's Device register when the eg driver maps | A PROM listing of the Device setup, or a register read after the PROM has run |
-| How the firmware routes a received frame to the standard or jumbo ring | Firmware documentation or a capture of a mixed-size receive |
+| Which ring-control-block fields set the standard and mini routing thresholds | The ring-control-block read in the 12.4.3 image (the routing itself is under [Receive rings with nothing posted](#receive-rings-with-nothing-posted)), or a capture of a mixed-size receive |
 | The EEPROM contents of the SGI board | A capture of its serial EEPROM |
 | Which Tigon revision the board's card is (the model presents revision 6; IRIX is built for 5; the shipped firmware image is labelled Tigon II) | A read of Miscellaneous Host Control bits 31 to 28 and the PCI revision byte on a real board |
 | Word placement of a 64-bit data phase with the DMA word swap off, and the board's data-phase width in an Origin 300 slot | A PCI trace of one DMA with distinct words on a real board, or a firmware reference for the mode word |
 | Which word of an eight-byte mailbox latches the event (the manual contradicts itself; the page's reading is inferred from Linux) | A PCI-level write of each word on a real board, watching the processor's event bit, or the Host/NIC interface definition |
 | Whether link-up is posted without a driver request and when it lands against firmware-up (the model posts it after the driver's negotiation request) | Host-memory capture of the event ring from reset on a real board with the link already up |
-| Layout of the firmware error event (event 7) payload | The Host/NIC definition, or provoking a fault on a real board and reading the event |
+| The error event's second word and the other error codes (invalid command is decoded under [Error behaviour](#error-behaviour)) | The Host/NIC definition, or provoking a fault on a real board and reading the event |
 | What the firmware does with a frame whose ring has no buffer, and which counter moves | Read the counter block while a driver stops replenishing one ring on a real board |
 | How often the firmware refreshes the head of the statistics block, and whether it writes the interface type, description, last-change, high-speed and promiscuous fields | Sample the host block at fixed intervals against known traffic on a real board |
 | Reset values of Miscellaneous Local Control, the general communication block and the mailboxes; the on-card SRAM size | A register and SRAM dump taken straight after a hard reset on a real board, before the driver loads firmware |
-| The SGI firmware's command and event opcode set against the public set | Extract the image from `egconfig` (or the 6.5.7 source's image tables) and compare its dispatch tables with the public command and event lists |
+| The shipped 6.5.30 firmware's opcode set (the 12.4.3 image's command set is in [Error behaviour](#error-behaviour)); the event opcodes it posts | Extract the image from the shipped `egconfig` and compare, or decode the image's event-posting sites |
 | Whether the board's SRAM is synchronous and whether the firmware avoids the three Tigon II errata | The SRAM part number on the board, or the firmware's DMA setup in the extracted image |
 
 These items are also listed in [open-questions.md](../../questions/README.md).
