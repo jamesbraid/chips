@@ -13,8 +13,8 @@ clock, the interrupt controller and the DSP firmware interface. This page record
 
 ## Short answers
 
-- **Receive descriptor, what the chip writes back.** On a completed frame the HPC clears word 0 bit 31 (the "receive owned" flag the
-  driver set when it armed the descriptor) and replaces bits 12:0 with the count of buffer bytes left unused; the next frame
+- **Receive descriptor, what the chip writes back.** The IRIX driver expects the HPC, on a completed frame, to clear word 0 bit 31 (the "receive owned" flag the
+  driver set when it armed the descriptor) and to replace bits 12:0 with the count of buffer bytes left unused; which bit the HPC itself clears is unknown (descriptor format section); the next frame
   uses the next descriptor, whose count the driver has already re-armed, so the chip never reloads a count itself. The driver's frame
   length is the armed count minus the remaining count minus 3. Bit 31 of word 1 is end of chain (the IRIX header's `r_eor` on receive, `eox` on transmit and SCSI). Detail:
   [receive descriptor lifecycle](../../platforms/ip20/ethernet.md#receive-descriptor-lifecycle). The owner test is on bit 31 for IRIX and on bit 30 for NetBSD (next bullets). **Software expectation**
@@ -36,7 +36,7 @@ clock, the interrupt controller and the DSP firmware interface. This page record
   **Software expectation** for IRIX.
 - **Serial controller registers (IP20, IP12).** Z85C30 chips at `+0xd00`, `+0xd10`, `+0xd20`: channel B control at byte `+3`, B data
   `+7`, A control `+0xb`, A data `+0xf` of each block, one byte per 32-bit word in the least significant lane. Interrupts of all
-  of them are OR-ed into INT2 local 0 bit 5. The baud-rate generator input is 3.672 MHz on the RTxC pin, not PCLK. See
+  of them are OR-ed into INT2 local source 5 (bit 5 of the first local status register). The baud-rate generator input is 3.672 MHz (software expectation, from the time-constant formula); which chip pin carries it, and whether PCLK is the same clock, is unknown (see the serial section). See
   [serial windows](#serial-windows-keyboard-and-mouse-clock) and the [Z85C30 page](../z85c30/README.md). **Software expectation.**
 - **DSP side of the DMA registers (`+0x180` to `+0x1b4`).** Count in 32-bit DSP words (16 bits wide), memory address 28 bits
   of byte address split over `+0x184` (15:0) and `+0x188` (27:16), start word in the DSP's SRAM view at `+0x18c`, `1` or `3` at
@@ -112,7 +112,8 @@ names lanes in field bits. **Software expectation** (header, both orders; kernel
 | `+0x180` to `+0x1b4` | DSP interface | inferred (header only) |
 | `+0x1bc` | auxiliary byte: console LED, serial EEPROM | software expectation |
 | `+0x1c0` to `+0x1ff` | interrupt controller and 8254 timer window | software expectation; the registers belong to the interrupt controller |
-| `+0xd00` to `+0xd3f` | four serial blocks of 16 bytes | software expectation |
+| `+0xd00` to `+0xd2f` | three Z85C30 serial blocks of 16 bytes | software expectation |
+| `+0xd30` to `+0xd3f` | fourth 16-byte block: the two headphone gain converters at `+0xd30` and `+0xd34` | software expectation |
 | `+0xe00` to `+0xe7f` | real-time clock, one byte register per word | software expectation |
 | `+0x50000` | board revision word (physical `0x1fbd0000`) | software expectation that it is read; that the HPC itself decodes it is unknown |
 | `+0x60000` to `+0x7ffff` | DSP SRAM, 24-bit words in 32-bit slots, 128 KB | software expectation (header, PROM load routine) |
@@ -577,7 +578,7 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 - **Which HPC revision each Indigo carries.** Two public boot logs (an R4000 and an R3000 Indigo) print HPC1, not HPC1.5; the header says the endian register's bits 7:6 hold 1 on the 1.5. Both PROMs and the 4.0.5G image make identical `+0xc0` accesses (a bit-0 test with a zero store, and a guarded zero byte store at `+0xc3`), so they add nothing. Settled by a read of `+0xc0` on each board.
 - **Reach of the buffer address.** Descriptors carry 28 address bits (header bitfields `cbp:28`, `nbp:28`), and both drivers mask physical addresses to the 29 low bits before use. The Indigo's memory starts at `0x08000000`, so a 28-bit field reaches physical `0x0fffffff` and no further: only the first 128 MiB of memory is addressable, which fits the SCSI driver building its bounce maps when more than 128 MiB is installed. **Inferred** from the field width and that threshold; whether the chip drops, wraps or extends the top bit is unknown. Settled by an HPC1 specification, or a DMA test above 128 MiB.
 - **Ethernet registers nothing writes.** `+0x08`, `+0x0c`, `+0x14`, `+0x18`, `+0x1c`, `+0x28`, `+0x44`, `+0x4c`, `+0x58`, `+0x5c`: the driver dump labels fix the names; meanings and side effects are unknown. The PROM stores `0x5a` to the byte at `+0x5b` and reads `+0x5f` during its power-on check. Settled by an HPC1 specification.
-- **The units of the strobe timing fields** in the control register (above). Named by the header and the public driver. Settled by an HPC1 specification or a scope measurement. (`+0xbc` is the FIFO data word the stop routine reads; its reset value and whether any other access has an effect are in the reset-values item.)
+- **The units of the strobe timing fields** in the control register (above). Named by the header and the public driver. Settled by an HPC1 specification or a scope measurement. (`+0xbc` is the FIFO data word the stop routine reads; its reset value and whether any other access has an effect are unknown, see the Reset values item below.)
 - **DSP interface.** Folded mode (`+0x190` bit 2), the fields of the burst register `+0x1b4` (the DSP programs store `0x4100`), the rate of the counter `+0x194`, the meaning of interrupt-configuration bits 7 to 9 and whether a pre-1.5 part has the handshake pair. The other fields are settled by the DSP programs ([table](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)). Settled by an HPC1 specification, or a hardware read of the counter against a known clock.
 - **Reset values.** None of the HPC1 registers has a known reset value: no PROM or kernel path reads one before writing it. Settled by a read of a never-written register on a board.
 - **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) settles the instruction set, the ready rule and the 8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (**inferred** yes, since PRWRITE and PRDS are self-timed programming cycles), or how the board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it. Settled by a board photograph for the part and the PE strap, or a read of an unwritten part's protect register.

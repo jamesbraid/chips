@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f -->
+<!-- input sha256 52ce5102e483afcd857d734cca59c31dfa48941bec252c01927b30eea176e89e -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="shipped code">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped driver object, the shipped header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -131,8 +131,8 @@
   <struct name="PAR_FIFO" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0xb8" access="r" space="hpc1" reset="unknown">
     <doc>Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO; the stop routine drains that many bytes by hand when the count is under four.</doc>
   </struct>
-  <struct name="PAR_DMACFG" size="4" grade="unknown" from="NetBSD register header" register="yes" offset="0xbc" access="rw" space="hpc1" reset="unknown">
-    <doc>Parallel DMA configuration, named by the NetBSD header only. No shipped object touches it.</doc>
+  <struct name="PAR_DMACFG" size="4" grade="inferred" from="NetBSD register header; IRIX parallel-port driver stop routine" register="yes" offset="0xbc" access="rw" space="hpc1" reset="unknown">
+    <doc>Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (software expectation); what else it holds, and its reset value, are unknown.</doc>
   </struct>
   <struct name="ENDIAN" size="4" grade="established" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0xc0" access="rw" space="hpc1" reset="unknown">
     <doc>DMA byte order of each channel and the controller revision. A set bit makes that channel's DMA words and descriptors little-endian; clear leaves them big-endian. Only the low byte is used.</doc>

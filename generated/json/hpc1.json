@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f",
+ "input_sha256": "52ce5102e483afcd857d734cca59c31dfa48941bec252c01927b30eea176e89e",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -704,8 +704,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "NetBSD register header"
+   "grade": "inferred",
+   "from": "NetBSD register header; IRIX parallel-port driver stop routine"
   },
   {
    "unit": "hpc1",

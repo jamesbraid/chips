@@ -379,9 +379,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "unknown"
-from = "NetBSD register header"
-doc = "Parallel DMA configuration, named by the NetBSD header only. No shipped object touches it."
+grade = "inferred"
+from = "NetBSD register header; IRIX parallel-port driver stop routine"
+doc = "Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (software expectation); what else it holds, and its reset value, are unknown."
 
 [registers.par_status]
 offset = 0x134

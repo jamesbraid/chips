@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f -->
+<!-- input sha256 52ce5102e483afcd857d734cca59c31dfa48941bec252c01927b30eea176e89e -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -54,7 +54,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `par_next_desc` | 0xb0 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `par_ctrl` | 0xb4 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `par_fifo` | 0xb8 | r | 32 |  | hpc1 | unknown | inferred | shipped code; NetBSD register header |
-| `par_dmacfg` | 0xbc | rw | 32 |  | hpc1 | unknown | unknown | NetBSD register header |
+| `par_dmacfg` | 0xbc | rw | 32 |  | hpc1 | unknown | inferred | NetBSD register header; IRIX parallel-port driver stop routine |
 | `endian` | 0xc0 | rw | 32 |  | hpc1 | unknown | established | shipped code; NetBSD register header; Indigo PROM |
 | `seeq` | 0x100 | rw | 32 | 8 | hpc1 | unknown | established | shipped code; NetBSD register header |
 | `wd33c93_address` | 0x120 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
@@ -249,7 +249,7 @@ Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO
 
 ### Register `par_dmacfg`
 
-Parallel DMA configuration, named by the NetBSD header only. No shipped object touches it.
+Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (software expectation); what else it holds, and its reset value, are unknown.
 
 ### Register `endian`
 

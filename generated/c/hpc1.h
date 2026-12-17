@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d69f673bb36990a7245a78161c5413bae7d3b18b31d00c44c3f6c3f47e1e884f */
+/* input sha256 52ce5102e483afcd857d734cca59c31dfa48941bec252c01927b30eea176e89e */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -352,11 +352,14 @@
 #define HPC1_PAR_FIFO_OFFSET                         0xb8u /* inferred */
 
 /*
- * Parallel DMA configuration, named by the NetBSD header only. No shipped
- * object touches it.
+ * Named parallel DMA configuration by the NetBSD header. The IRIX stop routine
+ * reads this word as the FIFO data word to copy out the last one to three bytes
+ * of a port-to-memory transfer (software expectation); what else it holds, and
+ * its reset value, are unknown.
  */
-/* par_dmacfg: rw32, space hpc1, reset unknown; NetBSD register header */
-#define HPC1_PAR_DMACFG_OFFSET                       0xbcu /* unknown */
+/* par_dmacfg: rw32, space hpc1, reset unknown; NetBSD register header; IRIX
+ * parallel-port driver stop routine */
+#define HPC1_PAR_DMACFG_OFFSET                       0xbcu /* inferred */
 
 /*
  * DMA byte order of each channel and the controller revision. A set bit makes
