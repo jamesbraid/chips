@@ -45,7 +45,12 @@ No cited manual describes the Diagnostic register on the R14000 or R16000. What 
 - **R16000 reset value.** A read taken after firmware has written the register is not a reset value. Settled only by a read taken at reset, before any firmware write, on an R16000 part. Public sources give no reset value for this register on the R14000 or R16000.
 - **R14000 layout.** Whether the R14000 keeps the R12000 layout. Settled by an R14000 processor manual.
 
-Shipped kernel and PROM code also write this register. Those observations are not on this page until the chip census in this repository reads them.
+## What shipped code writes
+
+Every access to CP0 register 22 in the held images was found by scanning all executable sections for `mfc0`, `mtc0`, `dmfc0` and `dmtc0` of register 22. Software expectation for all of it (disassembly, not a hardware measurement).
+
+- **IRIX 6.5.30 IP27 and IP30 kernels.** One read routine, one write routine and four setters that change BPMode only (bits 17:16 read, cleared and set to 1, 0, 2 or 3 for `branch_prediction_off`, `_on`, `_taken` and `_fwd_not_taken`). The only writer of other bits is the `r12k_bdiag` handler described above, which touches the bits in `0x0f830000` and keeps the rest. In the IP27 kernel the machine-level reset routine (`mlreset`) calls one of the four setters according to a kernel variable (`r10k_bpmode`, zero in the shipped image, which selects `_on`, BPMode 0; values 1, 2 and 3 select `_fwd_not_taken`, `_off` and `_taken`) on a path guarded by a flag that was not traced. Earlier in the same routine it clears performance counters 2 and 3 when the processor implementation is `0x0e` or `0x0f`. Nothing in the IP30 kernel calls the four setters. No path writes BPOp, BPIdx, BPState or DBRC, and no other bit of the register is written.
+- **PROMs.** The IP27 and IP35 PROMs each hold one 64-bit move to and from register 22 as an entry in a table of per-register accessors (one entry for every CP0 register number), not a use specific to this register; no caller passing 22 was traced. The IP30, IP32 and I/O-board PROMs contain no access to register 22.
 
 ## Field map
 
