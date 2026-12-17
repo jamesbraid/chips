@@ -1,7 +1,7 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5 -->
+<!-- input sha256 7af4a9779463700043d26a09b47ecb051fa725e459c85a1dd663f0a5ef952090 -->
 
 # PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 
@@ -86,7 +86,7 @@ Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no F
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 8:6 | `rev` | established |  |  | Chip revision, extracted as (word >> 6) & 7 by the PROM, the GR2 and LG1 drivers and the diagnostic; the header names the three bits. NetBSD prints a letter, 64 plus the field. |
-| 5 | `vme_rmw` | established |  |  | Asserted during a VME read-modify-write (header, bit 5). NetBSD gives bit 4 for this. No held code reads the bit, so neither position is tested by software; the header is the shipped definition and is taken over the public driver. |
+| 5 | `vme_rmw` | inferred |  |  | Asserted during a VME read-modify-write (header, bit 5). NetBSD gives bit 4 for this. No held code reads the bit, so neither position is tested by software; the header is the shipped definition and is taken over the public driver. |
 | 3 | `gdma_done` | established |  |  | Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown. |
 | 2 | `gdma_err` | established |  |  | Error in graphics DMA (header). No held software reads it; software polls bit 3 only. |
 | 0 | `fp_pin` | established |  |  | The R3010 FPPRES- pin level, so set means no FPU. The header comment says 'FP coprocessor present', which the code contradicts: the IRIX 5.3 kernel's fp_find (address 0x39c0 in the kernel object) reads the FPU implementation register only when the bit is clear and records no FPU when it is set, and the field diagnostic (0x800abd20, 0x800b3ee4) enables coprocessor 1 in Status only when the bit is clear. Software expectation from two shipped programs; the active-low pin name on schematic sheet 8 agrees. Not measured on a board. |

@@ -2,7 +2,7 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5 -->
+<!-- input sha256 7af4a9779463700043d26a09b47ecb051fa725e459c85a1dd663f0a5ef952090 -->
 <genxml unit="pic1" prefix="PIC1" title="PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)">
   <doc>The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family: it sits between the R3000, the three or four main-memory banks and the GIO32 bus, and replaces the MC of the R4000 Indigo. Offsets are byte offsets from physical 0x1fa00000 and name the word a big-endian CPU addresses; every register is a 32-bit word. Established means the shipped IRIX 5.3 header for the board names the item and its bits, and shipped code (the IRIX 5.3 kernel objects and field diagnostic for the board, or the 4.0.1 Rev C PROM) agrees or the code alone shows it in a whole function; inferred means a reasoned reading or a name that only the public NetBSD driver supplies; unknown means nothing held settles it. Names follow the public NetBSD sgimips driver where it has one, else are written here. Nothing was measured on a board. The prose is in devices/pic1/README.md.</doc>
   <struct name="CPUCTRL" size="4" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -42,7 +42,7 @@
   <struct name="SYSID" size="4" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
     <doc>Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no FPU); bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start.</doc>
     <field name="rev" start="6" size="3" type="uint" grade="established"/>
-    <field name="vme_rmw" start="5" size="1" type="uint" grade="established"/>
+    <field name="vme_rmw" start="5" size="1" type="uint" grade="inferred"/>
     <field name="gdma_done" start="3" size="1" type="uint" grade="established"/>
     <field name="gdma_err" start="2" size="1" type="uint" grade="established"/>
     <field name="fp_pin" start="0" size="1" type="uint" grade="established"/>

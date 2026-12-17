@@ -1,7 +1,7 @@
 // @generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5
+// input sha256 7af4a9779463700043d26a09b47ecb051fa725e459c85a1dd663f0a5ef952090
 // PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -251,7 +251,7 @@ pub mod sysid {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod vme_rmw { // bits 5:5, established
+    pub mod vme_rmw { // bits 5:5, inferred
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

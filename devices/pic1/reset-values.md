@@ -17,7 +17,7 @@ The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first ca
 |---|---|---|
 | `0xbfc00214`, `0xbfc00218` | word store `0x0f`, then byte load, at physical `0x1faa0000` (`dabr`, offset `0xa0000`) | the byte must read 0 to continue; otherwise the code stores `0x200` to `cpuctrl` in a loop (a reset request) |
 | `0xbfc00234`, `0xbfc0023c` (error path only) | `cpuctrl` load, then store `0x200`, looping at `0xbfc00244` | taken only when the byte at `0x1faa0000` reads non-zero |
-| `0xbfc00250` | `parity_clear` store of 0: the first PIC1 register store on the continuing path | no |
+| `0xbfc00250` | `parity_clear` store of 0: the first `parity_clear` store, and the second PIC1 register store (after the `dabr` probe at `0xbfc00214`) | no |
 | `0xbfc00258` | `cpuctrl` load | **no**: the loaded register is never used; the load flushes the `parity_clear` write. It is the first `cpuctrl` access on the zero path only; on the nonzero path it is the load at `0xbfc00234` |
 | `0xbfc00264` | `cpuctrl` store `0x0c00` (the whole word: `slave` and `mpr` set, everything else clear) | |
 | `0xbfc0026c`, `0xbfc0027c` | `cpuctrl` loads | no, flushes |
@@ -30,7 +30,7 @@ The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first ca
 
 070-8086-002 starts with a `parity_clear` store and a flush read and has no `0x1faa0000` probe. **Software expectation [binary]** for the sequence.
 
-So, on the continuing path, the first PIC1 register store is `parity_clear` at `0xbfc00250`, and the only reads that precede the first store to the same register are value-discarded loads of `cpuctrl` (and `sysid`, which is read-only). No path reads a writable PIC1 register and uses what it got before writing it.
+So, on the continuing path, the first PIC1 register store is the `dabr` probe at `0xbfc00214` and the first `parity_clear` store is at `0xbfc00250`, and the only reads that precede the first store to the same register are value-discarded loads of `cpuctrl` (and `sysid`, which is read-only). No path reads a writable PIC1 register and uses what it got before writing it.
 
 ## Everything else
 
@@ -62,7 +62,7 @@ away. Rev C addresses unless named; Rev D repeats the order at shifted addresses
 | `mode` | one read, `0xbfc15a20`, for the start-up banner | read-only strap, no write exists | unknown (a board constant, not a reset default) |
 | `sysid` | read `0xbfc002a4` (070-8086-002: `0xbfc00250`) | read-only, no write exists | unknown (board constant; the PROM branches on `rev` being nonzero, 1 or 2) |
 | `memcfg0`, `memcfg1` | stores `0x0f000f10` and `0x0f200f30` (`0xbfc00740`, `0xbfc0075c`) | **written first**; every read is later | unknown, never seen |
-| `parity_clear` | store of 0 at `0xbfc00250`, the first PIC1 store | write-only | not applicable |
+| `parity_clear` | store of 0 at `0xbfc00250`, the first `parity_clear` store (the `dabr` probe at `0xbfc00214` precedes it) | write-only | not applicable |
 | `parity_error`, `parity_addr_cpu`, `parity_addr_dma` | first read at `0xbfc02654`, `0xbfc026b4`, `0xbfc026d4` | **cleared first** by the `parity_clear` stores above; the kernel reads them only after an error | unknown, never seen |
 | `dabr` | word store `0xf` at `0xbfc00214`, then byte load at `0xbfc00218` (absent from 070-8086-002: its first access is the store at `0xbfc06ea4`) | **written first**; the byte read returns what was stored | unknown, never seen |
 | `gdma_start` | store of 0 at `0xbfc06e90` | write-only | not applicable |

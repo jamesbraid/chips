@@ -50,32 +50,33 @@ PIC1 is one gate-array part, U76, with these groups of pins. This is the only so
   the graphics board for its DMA.
 - VME: the Personal IRIS's VME interface (`VME.AS`, `DS0`, `DS1`, `WRITE`, `BG3IN`, ... and outputs such as `/VME.DTACKOUT`, `/VME.BERROUT`), pulled up or left open on the Indigo, which has no VME. The
   VME-only parts of the register map (the SYSRESET, arbiter and read-modify-write items, `parity_error.vme`) belong to the 4D/3x use.
+- Which board pins feed the `mode` straps and the `sysid` revision and strap bits is unknown: the schematic's printed pin list for U76 (sheets 3 and 8, not held in this checkout) is the route, and a probe of the pins on a board would settle it.
 - Not PIC1: sheet 6 ("DBC" in the table of contents, "Cache Parity Debugger" on the sheet) is two DBG2 parts marked "not stuffed". There is no separate data buffer controller on this board.
   Sheet 7 is a set of FCT373 latches, the "read buffer" between the GIO data bus and the CPU, enabled by `CPU.LATCHEN` from PIC1 and `CPU.XEN-` from the CPU.
 
 ## Register map
 
-Physical `0x1fa00000` plus the offset; every register is a 32-bit word. The accesses found in shipped code are words, except a byte store of zero to the first lane of `parity_clear` (`+0x210`, in `dobuserre` at `0x3600` and `wd93dma_flush` at `0x45e0` of `kernel.o`), the PROM's byte read of `dabr` and the byte read of `vme_rmw`. Whether the chip decodes the lane (clearing only that byte) or any store to the word clears the three latched error registers is **unknown**; the kernel relies on the byte store clearing them (software expectation), and a model that merges the narrow store into the word or treats any width as a clear gives the same result for a store of zero. [registers.toml](registers.toml) carries the fields. Header column: the register is in the shipped header (`IP12.h`) with the name given.
+Physical `0x1fa00000` plus the offset; every register is a 32-bit word. Where the text below writes `+0x200`, `+0x204`, `+0x208` or `+0x210` (kernel, NetBSD and header style) the base is `0x1fa10000`, so these are table offsets `0x10200`, `0x10204`, `0x10208` and `0x10210`. The accesses found in shipped code are words, except a byte store of zero to the first lane of `parity_clear` (`+0x210`, in `dobuserre` at `0x3600` and `wd93dma_flush` at `0x45e0` of `kernel.o`), the PROM's byte read of `dabr` and the byte read of `vme_rmw`. Whether the chip decodes the lane (clearing only that byte) or any store to the word clears the three latched error registers is **unknown**; the kernel relies on the byte store clearing them (software expectation), and a model that merges the narrow store into the word or treats any width as a clear gives the same result for a store of zero. [registers.toml](registers.toml) carries the fields. Header column: the register is in the shipped header (`IP12.h`) with the name given.
 
 | Offset | Name | Access | What | Grade |
 |---|---|---|---|---|
-| `0x00000` | `cpuctrl` | rw | board control: refresh, endianness, refill, graphics DMA interrupt and sync, VME bits, parity enable and write-bad-parity, watchdog, graphics reset | software expectation (all sixteen bits named by the header; PROM, kernel and diagnostic use most) |
-| `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive | software expectation, read-only |
-| `0x00008` | `sysid` | r | FPPRES- pin (set means no FPU), graphics DMA error and done, VME read-modify-write, chip revision | software expectation (bit 0 sense from kernel and diagnostic; bit 5 from the header alone) |
-| `0x10000`, `0x10004` | `memcfg0`, `memcfg1` | rw | four 16-bit bank descriptors | software expectation |
+| `0x00000` | `cpuctrl` | rw | board control: refresh, endianness, refill, graphics DMA interrupt and sync, VME bits, parity enable and write-bad-parity, watchdog, graphics reset | established (software expectation: all sixteen bits named by the header; PROM, kernel and diagnostic use most) |
+| `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive | established (software expectation, read-only) |
+| `0x00008` | `sysid` | r | FPPRES- pin (set means no FPU), graphics DMA error and done, VME read-modify-write, chip revision | established (software expectation: bit 0 sense from kernel and diagnostic; bit 5 from the header alone) |
+| `0x10000`, `0x10004` | `memcfg0`, `memcfg1` | rw | four 16-bit bank descriptors | established (software expectation) |
 | `0x10100` | `refresh_timer` | w | write-only refresh timer | inferred (header: write-only; unused by held code) |
-| `0x10200` | `parity_error` | r | who and which byte lane | software expectation |
+| `0x10200` | `parity_error` | r | who and which byte lane | established (software expectation) |
 | `0x10204`, `0x10208` | `parity_addr_cpu`, `parity_addr_dma` | r | latched addresses | inferred (unit disputed) |
-| `0x10210` | `parity_clear` | w | clears the three above | software expectation |
-| `0x20000`, `0x20004` | `gio_slot0`, `gio_slot1` | rw | slave-only (bit 0), long-burst (bit 1) | software expectation |
-| `0x20008`, `0x2000c` | `gio_burst`, `gio_delay` | rw | burst and bus-grant periods, 150 ns units | software expectation |
-| `0x70000`, `0x80000`-`0x8000c` | `tw_trig`, `tw_status`, `tw_start`, `tw_mask`, `tw_subs` | w, r, r, rw, rw | the header's "three-way transfer" | names software expectation, behaviour unknown |
-| `0x90000` | `vme_rmw` | r (byte) | next read and write become one locked cycle | software expectation |
-| `0xa0000` | `dabr` | rw | physical address of the first DMA descriptor | software expectation |
+| `0x10210` | `parity_clear` | w | clears the three above | established (software expectation) |
+| `0x20000`, `0x20004` | `gio_slot0`, `gio_slot1` | rw | slave-only (bit 0), long-burst (bit 1) | established (software expectation) |
+| `0x20008`, `0x2000c` | `gio_burst`, `gio_delay` | rw | burst and bus-grant periods, 150 ns units | established (software expectation) |
+| `0x70000`, `0x80000`-`0x8000c` | `tw_trig`, `tw_status`, `tw_start`, `tw_mask`, `tw_subs` | w, r, r, rw, rw | the header's "three-way transfer" | inferred (names from the header; behaviour unknown) |
+| `0x90000` | `vme_rmw` | r (byte) | next read and write become one locked cycle | established (software expectation) |
+| `0xa0000` | `dabr` | rw | physical address of the first DMA descriptor | established (software expectation) |
 | `0xa0004`-`0xa0014` | `gdma_bufadr`, `gdma_buflen`, `gdma_dest`, `gdma_stride`, `gdma_nextdesc` | r | the descriptor as the chip holds it | inferred (read-only per header; no held code reads them) |
-| `0xa0100` | `gdma_start` | w | start the DMA | software expectation |
+| `0xa0100` | `gdma_start` | w | start the DMA | established (software expectation) |
 
-The Grade column rates what the shipped header and code expect (software expectation). `registers.toml` and `registers.md` grade the same registers established under the repository's three-label scheme, where a shipped binary read in full is established; the evidence is the same, and the registers marked inferred here are inferred there too.
+The Grade column is the `registers.toml` grade, followed by the evidence class in the six-rating scheme. "Established" here means a name from the shipped header agreeing with shipped code read in full, which in the six-rating scheme is a software expectation: nothing was measured on a board. Inferred rows are inferred in both places. Bit 5 of `sysid` (`vme_rmw`) rests on the header alone, and NetBSD puts it at bit 4, so `registers.toml` grades that bit inferred.
 
 `cpuctrl` bits the table does not spell out, as software uses them (software expectation, read in the objects named): bit 4 (`gdma_intr`) is set, with bit 0, only by the field diagnostic's graphics DMA test; bit 5 (`gdma_sync`) is set or cleared by the PROM and cleared at the end of `lg1_init`; bit 6 (`fast_refresh`) is set by the PROM for `sysid.rev` 2 and by `lg1_init` for `rev` 2 or later when fewer than two LG1 boards are present (cleared when there are two or more); bit 13 (`wpr`) is set only by the diagnostic's parity test in the code read. The diagnostic readings are from the 2026-11-28 pass; its image is not re-read since.
 
@@ -134,7 +135,7 @@ loop and in the diagnostic's four-bank pictures, but no socket answers its selec
 - Two paths reach the CPU. A synchronous bus error exception (the R3000's bus-error vector, driven by `/CPU.BUSERROR`) enters the kernel's trap handler through `VEC_dbe` and `VEC_ibe`; `dobuserr` and
   `idle_err` call `dobuserre`, but the call from the trap handler itself was not traced. An asynchronous report (a DMA or write error) is `CPU.PIC.INT`, which INT2 takes on its `CPUIR5` input (schematic sheet 21) and
   the kernel's interrupt dispatch table binds to Cause bit 15 and `buserror_intr` (table at `.data+0x70`, [binary]); that INT2 passes `CPUIR5` straight to the CPU's interrupt 5 is **inferred** from the names.
-- The kernel's `badaddr`, `wbadaddr` and their `_val` forms clear `parity_clear`, flush with a dummy read of `cpuctrl`, run an access twice under a no-fault flag, each followed by a dummy read of `cpuctrl`, and then test Cause bit 15 (the INT5 line); a set bit sends the probe to its failure path (`badaddr 0x8778`, `badaddr_val 0x8844`, both read in full). So a read of an absent GIO address must raise INT5 as well as, or instead of, a bus error exception. NetBSD says the board
+- The kernel's `badaddr`, `wbadaddr` and their `_val` forms clear `parity_clear`, flush with a dummy read of `cpuctrl`, run an access twice under a no-fault flag, each followed by a dummy read of `cpuctrl`, and then test Cause bit 15 (the INT5 line); a set bit sends the probe to its failure path (`badaddr` at `0x876c`, `badaddr_val` at `0x8838`, symbol table of the kernel object, both read in full). So a read of an absent GIO address must raise INT5 as well as, or instead of, a bus error exception. NetBSD says the board
   does not reliably report bad addresses: about 1.8 per cent of probes of an absent address returned good, never the other way, so it repeats each probe 100 times. [public, observed by NetBSD's author]
 - NetBSD's `pic_bus_reset` stores zero to `+0x200` (`parity_error`, read-only in the header), although its own header defines the clear register at `+0x210` and nothing else uses that name; the header, the IRIX kernel, the PROM and the diagnostic all clear through `+0x210`, so the NetBSD store is most likely a slip (inferred; not tested on a board).
 - A kernel routine waits for INT5: it writes zero to `parity_clear` and to an HPC1 register byte (`0x1fb800c3`, the endian byte), then polls Cause bit 15 for up to 100 rounds (`0x2794`, used by `set_endianness`). It
@@ -220,7 +221,7 @@ The header defines a local interrupt for "graphics DMA done" (INT2 local 0 bit 4
 - `mode`: a word read returns without a bus error; a write leaves the value unchanged (header: read-only).
 - `sysid`: a word read returns the same value twice, with `rev` (8:6) non-zero for a model that wants the PROM to set refresh; bit 0 clear if the model has an R3010 (set makes IRIX record no FPU); bit 3 clear at rest and set after `gdma_start`.
 - `memcfg0`/`memcfg1`: store `0x0f000f10` and `0x0f200f30` and read them back unchanged; then smaller sizes with bases by the placement rule; a half of `0x3f` reads as no memory. What an access to an unmapped
-  physical address returns is **unknown**, but the PROM's probe relies on a read-back mismatch and no bus error, so a bank window with no memory must return something other than the written pattern.
+  physical address returns is **unknown**, but the PROM's probe relies on a read-back mismatch and no bus error, so a bank window with no memory must return something other than the written pattern (inferred from that probe; the value itself would be settled by reading an empty bank window on a board, since the sheet 8 bank-select pins do not show what the data bus floats to).
 - `parity_error`, addresses and `parity_clear`: after a write with `cpuctrl.wpr` and a read with `mpr`, the fields set; a write of zero to `parity_clear` clears them.
 - `gio_slot0`/`gio_slot1` store only bits 1:0; `gio_burst` and `gio_delay` store a byte (`0xa5` reads back `0xa5`); the `tw_mask` and `tw_subs` words read back what was written.
 - Absent GIO address (for example `0x1f400000` with no board): a word read raises INT5 (Cause bit 15, with Status zero so it is only polled) and a write raises it after a following read of kseg1 RAM; a store of zero to `parity_clear` clears it; a read of an unpopulated bank window returns something other than a pattern just written, with no exception.

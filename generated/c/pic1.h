@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5 */
+/* input sha256 7af4a9779463700043d26a09b47ecb051fa725e459c85a1dd663f0a5ef952090 */
 /* PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x) */
 #ifndef PIC1_GEN_H
 #define PIC1_GEN_H
@@ -114,7 +114,7 @@
 #define PIC1_SYSID_REV_SHIFT                         6 /* established */
 #define PIC1_SYSID_REV_MASK                          0x7u
 #define PIC1_SYSID_REV_INPLACE (PIC1_SYSID_REV_MASK << PIC1_SYSID_REV_SHIFT)
-#define PIC1_SYSID_VME_RMW_SHIFT                     5 /* established */
+#define PIC1_SYSID_VME_RMW_SHIFT                     5 /* inferred */
 #define PIC1_SYSID_VME_RMW_MASK                      0x1u
 #define PIC1_SYSID_VME_RMW_INPLACE (PIC1_SYSID_VME_RMW_MASK << PIC1_SYSID_VME_RMW_SHIFT)
 #define PIC1_SYSID_GDMA_DONE_SHIFT                   3 /* established */
