@@ -33,8 +33,11 @@ offset).
 
 Every handle starts on a 256-byte boundary and uses the first 64 bytes. Within a user segment control block *n* is at
 256 times *n* (128 blocks, 0 to 0x8000). The data segment starts at 0x20000 (128 KiB into the segment), is 32 KiB
-long and ends at 0x28000, in 64-byte cache lines. The user mapping of one segment is 256 KiB, so the bytes between
-the control blocks and the data segment are not used by the driver (software expectation, `gru.h`, `gruhandles.h`).
+long and ends at 0x28000, in 64-byte cache lines. The user mapping of one segment is 256 KiB and starts at the base of
+its 4 MiB slot: the driver maps the physical address chiplet base plus 4 MiB times the context number, 256 KiB long, so
+it covers slot offsets 0 to 0x3ffff and the other 3.75 MiB of the slot is never mapped. The bytes between the control
+blocks and the data segment, and those above it, are not used by the driver. What the hardware decodes in the unmapped
+part of a slot is **unknown** (software expectation, `gru.h`, `gruhandles.h`, `grumain.c`).
 Chiplet address is the base plus 128 MiB times (2 times pnode plus chiplet number).
 
 **TLB fault map.** Each map is a 256-byte slot of which the first 64 bytes are used: two 64-bit words of fault bits
@@ -79,10 +82,36 @@ Exception causes in the extended control block are bit masks (listed in the CBE 
 only when every set cause is in the retry group: execution hardware error, TLB hardware error, requester-side request
 timeout, non-fatal response (requester or home side), response data error (requester or home side) (software expectation, `gru_instructions.h`).
 
+## Message queue
+
+The queue is ordinary memory at a global address; the message-queue opcode (8) is the only hardware-visible part.
+Everything here is software expectation from the kernel services in `grukservices.c` and `gru_instructions.h`.
+
+- **Head word.** The first 64-bit word of the queue holds two 32-bit fields, head in the low half and limit in the high
+  half, both counted in 64-byte lines from the start of the queue. The kernel creates a queue of *n* lines (its 2-line
+  header included) with head 2 and limit *n*/2 + 1, so a send uses the first half of the queue. When a send reports the
+  limit reached, software moves the head word to the other half (head *n*/2 + 1, limit *n*, or back) with a compare and
+  swap on this word, guarded by two software flags. The driver reads the old head and limit back from the control block's
+  atomic result value, so the unit returns the head word it fetched (inferred from the driver's use).
+- **Send.** The control block carries the queue address in its first address field and the line count (1 or 2) in its
+  element count; the source is the data segment. The unit advances the head by the line count and stores the lines at
+  the old head (inferred from how the driver recovers: it rewrites the lines at the old head by hand after a failed
+  put). A result other than idle gives a message-queue substatus in the control block (`isubstatus` in
+  [registers.md](registers.md)): 1 buffer overflowed (retry), 2 limit reached (the half is full), 3 page overflow (the
+  driver treats it as a bug), 4 atomic update refused (retry), 5 put refused. After substatus 5 the driver stores the
+  message itself and then sends a one-line no-op message, because the interrupt that hardware raises after a normal send
+  is not delivered in that case (the driver's comment).
+- **Message layout (software, not hardware).** Byte 0 of each message is a present flag (0 empty, 1 full, 2 no-op), byte 1
+  the flag for the second line of a two-line message, byte 2 the line count. The sender sets the flags and the receiver
+  clears them. Software sends at most two lines. The head word is the only field the hardware is known to read or write.
+- **Not settled.** Whether the unit raises the receive interrupt for every message or only some, the order of the head
+  update and the line stores, and what a failed put leaves behind. The driver comment says one line of a two-line message
+  may already be written, and the driver clears both present flags before retrying.
+
 ## Unknown
 
 Everything about how the engine behaves beyond what the driver does: TLB size and replacement, ordering rules between
-blocks, the message queue wire format beyond the head word (head and limit, 32 bits each), and reset state of every
+blocks, the message queue points listed under "Not settled" above, and reset state of every
 handle. A UV hub reference would settle them; so would a trace of a UV system (needs the owner's approval). See
 [questions/uv-open.md](../../questions/uv-open.md).
 
