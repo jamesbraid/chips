@@ -206,7 +206,7 @@ Late init calls `0xff4cc2d0` (the TIO bring-up, "tio_init"; same logic as the SH
   (see [bridge interrupts](bridge-interrupts-prom.md)).
 - Linux's own TIO-side expectations are on [the TIO page](README.md#interrupts-software-expectation-unless-marked). The kernel's error handler makes one
   SAL call and panics on a non-zero result, so a model that returns success from `SN_SAL_HUB_ERROR_INTERRUPT` (`0x02000060`) is enough
-  for Linux; the PROM-side handler for it was not read.
+  for Linux; the PROM-side handler for it is read in [what the SHub 2 firmware decodes](README.md#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-software-expectation).
 
 ## What Linux needs for the Prism AGP aperture through a TIOCA (established as code, from the kernel pages)
 
