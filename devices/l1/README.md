@@ -41,18 +41,18 @@ record, `dsll32` by 1). The scan lists the offsets from that base. Every access 
 (`ld`/`sd` with `andi 0xff` after a read), at an 8-byte stride; the bytes behave like a 16550 register file indexed 0 to 5
 (inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip).
 
-Grade letters in the tables of this page: **E** is established, meaning the offset or code, access width and use are read in the cited routine; **I** is inferred, meaning a role taken from a routine name, from the 16550 hypothesis or from a sibling; "E for the access, I for the role" splits the two. **Agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "E for the code, header names the role" in the request table means the code is read from the call and the role is the header's.
+Grades in the tables of this page use the page's six ratings spelled out: **established** means the offset or code, access width and use are read in the cited routine; **inferred** means a role taken from a routine name, from the 16550 hypothesis or from a sibling; "established for the access, inferred for the role" splits the two. **Public-header agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "Established for the code, the header names the role" in the request table means the code is read from the call and the role is the header's.
 
 | offset | 16550 role (inferred) | access | what the code does | grade |
 |---|---|---|---|---|
-| `+0x80` | data, divisor latch low | rw | `uart_putc` (`0x24`, 40 bytes) stores one byte from the port record's output buffer; `uart_getc` (`0x4c`, 92 bytes) returns the low byte; `uart_init` writes the divisor low byte here while `+0x98` bit 7 is set. | E |
-| `+0x88` | interrupt enable, divisor latch high | rw | `uart_init` writes the divisor high byte, later the constant 1; `uart_intr_enable` (`0x374`) ors in its second argument; `uart_intr_disable` (`0x4d4`) ands with its second argument. Both clear bit 7 of `+0x98` first. | E |
-| `+0x90` | FIFO control (write), interrupt identity (read) | rw | `uart_init` writes 1 then 7; `brl1_intr_poll` and `brl1_intrd` read it and test mask 0x6, then bit 2 (calls `brl1_receive`) and bit 1 (calls `brl1_send_cont`). | E for the access, I for the 16550 encoding |
-| `+0x98` | line control | rw | `uart_init` writes 0x80, later 3. | E |
-| `+0xa0` | modem control | w | `uart_init` writes 0x22 once. | E |
-| `+0xa8` | line status | r | `uart_getc` masks 0xd and 0x1 and 0xc; `brl1_send_chars` and `brl1_send_console_packet` test bit 5; `uart_init` tests bit 6 before reprogramming, with a timeout. | E |
-| `+0x800090` (local block) | pending-interrupt modify (`PI_INT_PEND_MOD` in the Hub source): clear level | w | `brl1_intr_poll` (`0x1de4`) writes 4 | E for the access; I for the role on Bedrock (the Hub source clears a pending bit by writing its level without bit 8, and sets it with bit 8; Bedrock is a sibling) |
-| `+0x800098` (local block) | `PI_INT_PEND0`: pending interrupts | r | `brl1_intr_poll` tests bit 4 (mask 0x10) before servicing; `brl1_intrd` unblocks interrupt bit 4 on exit. | E for the access and the register name (IP35 PROM register table); E for bit 4 as the UART interrupt in the Hub source, I on Bedrock |
+| `+0x80` | data, divisor latch low | rw | `uart_putc` (`0x24`, 40 bytes) stores one byte from the port record's output buffer; `uart_getc` (`0x4c`, 92 bytes) returns the low byte; `uart_init` writes the divisor low byte here while `+0x98` bit 7 is set. | established |
+| `+0x88` | interrupt enable, divisor latch high | rw | `uart_init` writes the divisor high byte, later the constant 1; `uart_intr_enable` (`0x374`) ors in its second argument; `uart_intr_disable` (`0x4d4`) ands with its second argument. Both clear bit 7 of `+0x98` first. | established |
+| `+0x90` | FIFO control (write), interrupt identity (read) | rw | `uart_init` writes 1 then 7; `brl1_intr_poll` and `brl1_intrd` read it and test mask 0x6, then bit 2 (calls `brl1_receive`) and bit 1 (calls `brl1_send_cont`). | established for the access, inferred for the 16550 encoding |
+| `+0x98` | line control | rw | `uart_init` writes 0x80, later 3. | established |
+| `+0xa0` | modem control | w | `uart_init` writes 0x22 once. | established |
+| `+0xa8` | line status | r | `uart_getc` masks 0xd and 0x1 and 0xc; `brl1_send_chars` and `brl1_send_console_packet` test bit 5; `uart_init` tests bit 6 before reprogramming, with a timeout. | established |
+| `+0x800090` (local block) | pending-interrupt modify (`PI_INT_PEND_MOD` in the Hub source): clear level | w | `brl1_intr_poll` (`0x1de4`) writes 4 | established for the access; inferred for the role on Bedrock (the Hub source clears a pending bit by writing its level without bit 8, and sets it with bit 8; Bedrock is a sibling) |
+| `+0x800098` (local block) | `PI_INT_PEND0`: pending interrupts | r | `brl1_intr_poll` tests bit 4 (mask 0x10) before servicing; `brl1_intrd` unblocks interrupt bit 4 on exit. | established for the access and the register name (IP35 PROM register table); established for bit 4 as the UART interrupt in the Hub source, inferred on Bedrock |
 
 - Other offsets the same routines touch are Bedrock registers, not controller registers: the real-time counter `+0x30100`
   and the clock period `+0x604200` (bits 13:4) are read by `uart_init`, `rtr_uart_putc` and `rtr_uart_init` to build a timeout. They are described in [../bedrock/README.md](../bedrock/README.md).
@@ -128,27 +128,27 @@ task 6 general requests (agreement).
 
 | request | caller (`l1_command.o`) | header name | grade |
 |---|---|---|---|
-| `0x0` | `sc_command_interp` | `L1_REQ_EXEC_CMD` (interpret an ASCII command) | E for the code, header names the role |
-| `0x1` | `elsc_debug_get` | `L1_REQ_RDBG` (read debug switches) | E / agreement |
-| `0x3` | `_elsc_rack_bay_type_get`, `elsc_cbrick_type_get`, `iobrick_rack_bay_type_get`, `peer_iobrick_type_get` | `L1_REQ_RRBT` | E / agreement |
-| `0x5` | `sc_version`, `iobrick_sc_version` | `L1_REQ_FW_REV` | E / agreement |
-| `0x8` | `iobrick_get_sys_snum` | `L1_REQ_SYS_SERIAL` | E / agreement |
-| `0x9` | `elsc_partition_get`, `peer_iobrick_partition_get` | `L1_REQ_PARTITION_GET` | E / agreement |
+| `0x0` | `sc_command_interp` | `L1_REQ_EXEC_CMD` (interpret an ASCII command) | established for the code, the header names the role |
+| `0x1` | `elsc_debug_get` | `L1_REQ_RDBG` (read debug switches) | established, public-header agreement |
+| `0x3` | `_elsc_rack_bay_type_get`, `elsc_cbrick_type_get`, `iobrick_rack_bay_type_get`, `peer_iobrick_type_get` | `L1_REQ_RRBT` | established, public-header agreement |
+| `0x5` | `sc_version`, `iobrick_sc_version` | `L1_REQ_FW_REV` | established, public-header agreement |
+| `0x8` | `iobrick_get_sys_snum` | `L1_REQ_SYS_SERIAL` | established, public-header agreement |
+| `0x9` | `elsc_partition_get`, `peer_iobrick_partition_get` | `L1_REQ_PARTITION_GET` | established, public-header agreement |
 | `0xb` | sent by the stock IP35 PROM 6.210 only (two routines, entries `0x1fc57398` and `0x1fc5e878`), not by the kernel | none | partition-record flag: a two-bit non-volatile field whose nonzero answer makes the PROM fetch a record from the L2 and then send `0x1006`; the answer is `0` on a one-chassis machine (software expectation, PROM listing; that it is the PROM side of the `partdb` and `partmgr` path is inferred, see [partitioning](../../platforms/ip35/partitioning.md)) |
-| `0xa` | `sc_portspeed_get`, `peer_iobrick_portspeed_get` | `L1_REQ_PORTSPEED` | E / agreement |
-| `0xc` | `iobrick_attached_bricks` | none | E; role from the routine name (I) |
-| `0xe` | `elsc_slab_get` | none | E; role from the routine name (I) |
-| `0x1002` | `elsc_cons_subch` | `L1_REQ_CONS_SUBCH` | E / agreement |
-| `0x1003` | `elsc_cons_node` | `L1_REQ_CONS_NODE` | E / agreement |
-| `0x1004`, `0x1005` | `elsc_display_line` (line number plus 4100) | `L1_REQ_DISP1`, `L1_REQ_DISP2` | E / agreement |
-| `0x1006` | `elsc_partition_set`, `peer_iobrick_partition_set` | `L1_REQ_PARTITION_SET` | E / agreement |
-| `0x1009` | `elsc_led_set` | none (the header has `0x1007` for the event subchannel) | E; role I |
-| `0x100a` | `elsc_evt_unreg` | none | E; role from the name (I) |
-| `0x100c` | `sc_set_system_state` | none | E; role from the name (I) |
-| `0x2001` | `elsc_system_reset` | header: `0x2001` is `L1_REQ_PCI_UP`, `0x2000` is `L1_REQ_RESET` | E that this routine sends `0x2001`; role from the routine name (I) and from the L1 firmware, which serves `0x2001` as the reset (software expectation); the header's numbering matches no firmware held, see below |
-| `0x2005` | `elsc_pwr_off` | none | E; role from the name (I) |
-| `0x2006` | `elsc_pwr_cycle` | none | E; role from the name (I) |
-| `0x2007`, `0x2008` | `elsc_ody_expander_get`, `elsc_ody_expander_set` | none | E; role from the names (I) |
+| `0xa` | `sc_portspeed_get`, `peer_iobrick_portspeed_get` | `L1_REQ_PORTSPEED` | established, public-header agreement |
+| `0xc` | `iobrick_attached_bricks` | none | established; role inferred from the name |
+| `0xe` | `elsc_slab_get` | none | established; role inferred from the name |
+| `0x1002` | `elsc_cons_subch` | `L1_REQ_CONS_SUBCH` | established, public-header agreement |
+| `0x1003` | `elsc_cons_node` | `L1_REQ_CONS_NODE` | established, public-header agreement |
+| `0x1004`, `0x1005` | `elsc_display_line` (line number plus 4100) | `L1_REQ_DISP1`, `L1_REQ_DISP2` | established, public-header agreement |
+| `0x1006` | `elsc_partition_set`, `peer_iobrick_partition_set` | `L1_REQ_PARTITION_SET` | established, public-header agreement |
+| `0x1009` | `elsc_led_set` | none (the header has `0x1007` for the event subchannel) | established; role inferred |
+| `0x100a` | `elsc_evt_unreg` | none | established; role inferred from the name |
+| `0x100c` | `sc_set_system_state` | none | established; role inferred from the name |
+| `0x2001` | `elsc_system_reset` | header: `0x2001` is `L1_REQ_PCI_UP`, `0x2000` is `L1_REQ_RESET` | established that this routine sends `0x2001`; role inferred from the name and from the L1 firmware, which serves `0x2001` as the reset (software expectation); the header's numbering matches no firmware held, see below |
+| `0x2005` | `elsc_pwr_off` | none | established; role inferred from the name |
+| `0x2006` | `elsc_pwr_cycle` | none | established; role inferred from the name |
+| `0x2007`, `0x2008` | `elsc_ody_expander_get`, `elsc_ody_expander_set` | none | established; role inferred from the name |
 
 Conflict: the IP35 kernel sends `0x2001` for a system reset, and the L1 firmware 1.44.0 of IRIX 6.5.30
 serves `0x2001` as the system reset in every package (0, 1, 2, 3 and 5) and lists no handler for `0x2000`; so does the
