@@ -29,8 +29,12 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   I/O interface echoes the manufacturer and revision fields.
 - No raw reading of this word from an Origin 350 is in the published captures. The captures print decoded text only. A
   Tezro PROM 6.210 line reads `ASIC BEDROCK Rev 2`, which matches the field value 2. An Origin 350 OpenBSD boot reads
-  `Bedrock revision 3`, which is not one of the values 1 and 2 this page lists. Which field that number comes from is
-  **unknown**. The reset value `0x23012049` is from the PROM table, not a read from an Origin 350.
+  `Bedrock revision 3`, which is not one of the values 1 and 2 this page lists. It does not come from this register:
+  OpenBSD's crossbow attach (`sys/arch/sgi/xbow/xbow.c` at the pinned commit) reads the identification word of widget 0 of the node, looks the
+  product up by manufacturer and part (part `0xc110` is named "Bedrock" in its device list) and prints bits 31:28 of that same word as the
+  revision. That word is the I/O interface's widget identification ([bedrock_ii](../bedrock_ii/README.md)), so revision 3 is that
+  register's field (established for the code path; that widget 0 is the interface's own identification on an Origin 350 is inferred).
+  Why that field reads 3 while the Tezro PROM line reads 2 for this register is **unknown**. The reset value `0x23012049` is from the PROM table, not a read from an Origin 350.
 
 ## Access permissions and soft reset
 
@@ -92,12 +96,12 @@ specification is held, so what these writes mean for silicon is not independent 
   bit 10.
 - The SN1 configuration header gives the counter a default frequency of 1,250 kHz. That is a software default for the
   kernel, not a measurement, and the block's registers do not state the frequency that results.
-- Neither real-time clock register has a power-on value in the header, so both reset values are unknown.
+- Neither real-time clock register has a power-on value in the header. The PROM's register table gives `0x100000640` for the local control and 0 for the filter control (software expectation, a firmware table and not a hardware read); the silicon value is unknown.
 
 ## Scratch registers and locks
 
 - Scratch 0 is reset to zero (the header says so). Scratch 1 and 2 are not reset, and the header does not name the
-  reset it means. Scratch 3 and 4 are one-bit registers with no reset value stated.
+  reset it means. Scratch 3 and 4 are one-bit registers with no reset value stated. The PROM's register table lists 0 for all five and for the write-if-zero and read-set-if-zero aliases (software expectation, not a hardware read).
 - Each scratch register has a write-if-zero alias: a write is accepted only while the current value is zero. Scratch 0
   to 2 have these aliases.
 - Scratch 3 and 4 have read-set-if-zero aliases. A read returns the old value and sets the bit when it was zero, so one
@@ -136,6 +140,7 @@ significant bit first.
 - The header gives no time unit for the timing fields and no completion latency. The bus transaction is not
   described, so the timing, the command set and the identity content are unknown.
 - The public Linux SN1 tree does not use this register outside its header.
+- Reset `0x31e300002` from the PROM's register table (software expectation, not a hardware read).
 
 ## What survives a reset
 
@@ -257,7 +262,7 @@ Rating: inferred, from the same disassembly; the store sequence itself is on
 ## Scratch words as the PROM uses them
 
 - Scratch 1 bits 11:0 hold the node number, `0xfff` meaning unassigned: `scratch1 |= 0x4000000fff` at `0x1fc60c24`, and the
-  master writes its own number at `0x1fc5ccd0`. Bit 17 is set at the end of discovery (`0x1fc5f3cc`). Bit 13 is set and
+  master writes its own number at `0x1fc5ccd0`. The same store sets bit 38 (`0x4000000000`), whose meaning is unknown: nothing read here tests it, and a search of the PROM for loads of scratch 1 that test bit 38, or a Bedrock specification, would settle it. Bit 17 is set at the end of discovery (`0x1fc5f3cc`). Bit 13 is set and
   cleared by `0x1fc5ea08`. Software expectation.
 - The PROM writes flag words at power-on: `0x0000080690349000` (Origin 300), `0x6000081690349000` (Origin 350) and
   `0x6000081690341000` (Tezro), seen in verbose PROM traces; the storing instruction was not recorded and the bit meanings
@@ -305,9 +310,9 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   stubs; `sn1/ip27config.h` line 50 gives 1250 kHz.
 - Observed (public posts), unexplained: the PROM `hinv -v` output in Nekonomicon thread 16724335 and OpenBSD list message
   marc-139223952727384 (nasid 0 and 1) mark BASEIO "(nasid 0)" on both Bedrocks.
-- Resolved by source and date: the widget identification manufacturer. A public widget table gives `0x036` (OpenBSD xbowdevs
-  lines 21 and 80; Linux `xwidget.h` lines 96 and 109). The PROM-table resets `0x23012049` and `0x1c110049` give `0x24` in bits
-  11:1, as does the IRIX 6.5.7 source's Hub register description. The OpenBSD line predates any Bedrock hardware and no
+- Manufacturer in the widget identification, settled for the PROM-table value only: A public widget table gives `0x036` (OpenBSD xbowdevs
+  lines 21 and 80; Linux `xwidget.h` lines 96 and 109). The PROM table's resets for the revision register here (`0x23012049`, part `0x3012`, the Bedrock) and for the I/O interface's widget
+  identification (`0x1c110049`, part `0xc110`, a different unit) both give `0x24` in bits 11:1, as does the IRIX 6.5.7 source's Hub register description. The OpenBSD line predates any Bedrock hardware and no
   hardware read backs `0x036`; the reasoning is under
   [the manufacturer code](../bedrock_ii/README.md#manufacturer-code-0x24-or-0x036). Software expectation for `0x24`; the word
   a real Bedrock returns is unknown.
