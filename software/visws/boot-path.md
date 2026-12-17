@@ -352,7 +352,9 @@ not read in full).**
    (`0xfc000000`, `0xfd000000`), the Cobalt processor, interrupt and memory blocks (`0xc2000000`, `0xc4000000`,
    `0xc6000000`), the retrace register (`0xca000000`) and the display back end (`0xd0000000`, 0x81 pages), the local APIC
    (`0xfee00000`), the flash (`0xfff80000`, 0x80 pages), and several small windows at `0xfe000000`, `0xff000000`,
-   `0xff004000`, `0xff018000` and `0xff01c000` that this repository does not describe (unknown).
+   `0xff004000`, `0xff018000` and `0xff01c000`. The word at `0xff01c004` is the build stamp that selects the Lithium generation, and on
+   generation 5 the `0xff018000` window receives a 256-dword table copy ([Lithium audio page](../../devices/lithium/README.md#what-the-chip-is) and
+   [older releases](#older-releases-and-reset)); what the table and the other two windows are for is unknown.
 4. **Lithium set-up.** One routine writes `0xffffffff` to `+0x48` and `0x81f` to `+0x58` of both bridge windows, then does
    a read-modify-write on the five dwords `+0x60` to `+0x70` (mask `0xfffffbc1`, then bits set from a board-revision-
    and variable-dependent value), and finally reads the Lithium A identification dword and prints an error unless it
@@ -483,7 +485,7 @@ coherent DMA is on when the result exceeds 2, compared unsigned (`cmp $3; jae` a
 | `0xf8000000`, `0xf9000000`, `0xfa000000`, `0xfb000000` | 16 MiB each | mapped; purpose not traced |
 | `0xd0000000` | 0x81 pages | display back end |
 | `0xc2000000`, `0xc4000000`, `0xc6000000`, `0xca000000` | 1 page each | Cobalt CPU block, interrupt controller, memory controller, retrace register |
-| `0xff004000` (3 pages), `0xff018000` (4), `0xff01c000` (1), `0xfe000000` (1) | | Lithium-side blocks, not described elsewhere; the word at `0xff01c004` selects the Lithium generation |
+| `0xff004000` (3 pages), `0xff018000` (4), `0xff01c000` (1), `0xfe000000` (1) | | Lithium-side blocks: `0xff01c004` holds the stamp that selects the Lithium generation, and `0xff018000` takes a 256-dword table copy on generation 5 (see the window list above); their purpose is unknown |
 | `0xff000000` | 2 pages | Lithium audio register block (the page at `+0x1000` is the engine's host control); from 1.0004 (not 1.0002) the entry routine stores `0x4100` at `+0x1000` when the Lithium generation is 5 ([above](#older-releases-and-reset)) |
 | `0x00fff000` | 1 page | physical address just under 16 MiB (ordinary RAM range, not part of the audio engine's pages `0xff001000`, `0xff00f000`, `0xff010000`), mapped from 1.0004; its first dword is read by `1.0006@0xf17f40` and, in 1.1005, returned by `0x1113e28` to the idle loop that drains devices before the handoff (`0x1113e3b`) and passed to `0x11197aa`; role unknown |
 
