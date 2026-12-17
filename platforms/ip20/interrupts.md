@@ -55,7 +55,7 @@ interrupt, VME status bit 0 the live level; the latch sets with the bit's 0-to-1
 - **Bus error** drives Cause bit 14. Established as the dispatch binding; the source is the MC (inferred).
 - **FPU** exceptions are internal to the R4000 and use no INT2 line.
 - **Front panel and power**: INT2 has no power-button input on the Indigo (the Indy's INT3 has a power interrupt on local 1 bit 1). The R4000 board's
-  power control is bit 4 of the port register at `0x1fb801df` (unknown polarity); the console LED is bit 0 of the HPC1 aux register at `0x1fb801bf`.
+  power control is bit 4 of the port register at `0x1fb801df` (unknown polarity); the console LED is bit 0 of the HPC1 aux register at `0x1fb801bf`. How the IP22 power switch is wired is not compared on this page: unknown.
 - **Error status** at `0x1fb801e7`: no shipped software touches it.
 
 ## Order of service in IRIX (established)
