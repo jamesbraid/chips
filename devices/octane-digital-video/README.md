@@ -17,7 +17,7 @@ section 7.
 
 | Question | Answer |
 |---|---|
-| What do the setup-word bits other than 4:0, 23:16 and 44:32 mean (bit 47 included)? | Bit 47 is dynamic-round mode (0 repeat, 1 free; capture only, playback carries it and ignores it), bit 46 round type (0 simple, 1 dynamic), bit 5 output blank colour space (0 yuva, 1 rgba), bit 14 input round, bit 15 output expand, bit 6 field dominance (inferred), bit 45 packed-24-bit variant (inferred), bits 11, 48 and 49 are set by the format code with unknown meaning, and bits 7 to 10, 12, 13, 16 to 22 outside the `mgv` byte and 50 to 63 have no reader or writer in the software (unknown). The channel-setup field names the standalone VGI1 diagnostic uses (gio format, video-out blank, trigger select and polarity, input round, output expand, round type, free-round, burst length, input and output trace, field mask and mask length, direction, field-inverse polarity, video source) agree with this list, but the diagnostic gives no bit positions. Table in section 20.4 |
+| What do the setup-word bits other than 4:0, 23:16 and 44:32 mean (bit 47 included)? | Bit 47 is dynamic-round mode (0 repeat, 1 free; capture only, playback carries it and ignores it), bit 46 round type (0 simple, 1 dynamic), bit 5 output blank colour space (0 yuva, 1 rgba), bit 14 input round, bit 15 output expand, bit 6 field dominance (inferred), bit 45 packed-24-bit variant (inferred), bit 13 marks the second channel of a paired set-up (19.1), bit 7 is set when bit 6 is clear (the two-valued dominance control, inferred), bits 10, 11, 48 and 49 are set by the format code with unknown meaning, and bits 8, 9, 12, 16 to 22 outside the `mgv` byte and 50 to 63 have no writer in `srv.a` or the 6.5.30 n32 `mgv.so` and are read only by the board (unknown; 20.4). The observed playback word does carry bit 12. The channel-setup field names the standalone VGI1 diagnostic uses (gio format, video-out blank, trigger select and polarity, input round, output expand, round type, free-round, burst length, input and output trace, field mask and mask length, direction, field-inverse polarity, video source) agree with this list, but the diagnostic gives no bit positions. Table in section 20.4 |
 | Does VL event 11 fire, given the event mask clears bits 11 to 13? | Yes. Events are numbered from 2 and the mask is an include mask: mask bit n selects reason n + 2. Smoke's mask `0xffffc7ff` clears reasons 13, 14 and 15 (the three vertical-retrace events) and keeps reason 11, `VLTransferComplete`, which `mgv` posts once per finished buffer. Section 20.5 |
 | Where must the next capture request's first vertical land relative to the previous end-of-DMA? | On the very next field after the previous request's last vertical is allowed, but never together with the previous end-of-DMA: end-of-DMA must arrive as its own interrupt (status read) first, otherwise the driver sees a vertical while a request is in flight and aborts it. Sequence for a frame request: `0x21` at field n, `0x01` at n+1, end-of-DMA before n+2, next `0x21` at n+2. Section 22.1 |
 | Does the driver queue two capture requests ahead? | Yes, at most two in flight: the one running and the next one, whose address and descriptor registers are written when the board reports the descriptor boundary (status bit 1). The end-of-DMA handler never programs the next request. Section 22.2 |
@@ -36,6 +36,7 @@ section 7.
 | H1 | Public Usenet posts, by message-id: `aud1v6$slq$1@news.lucky.net` (an Octane with the option: `videod -verbose` and `hinv -m -c video` output), `a43mev$8cn@netaxs.com` (board identifies itself as GALILEO15, part 030-0931-003 rev C), `WXvo9.1574$%25S.104377537@newssvr14.news.prodigy.com` (`/dev/mgv` missing), `35EADABF.ACB68815@cs.unc.edu` (the `MAKEDEV` stanzas), `32B054B6.2847@shoreline-studios.com` (what "mgv" stands for in SGI's own vocabulary), `6seppt$1t9q5@fido.engr.sgi.com` (Onyx2 video is DIVO) | product names, hinv captures, device node wiring |
 | D1 | Discreet Smoke 5.0, Flame 7.6 (`7.6OCT`) and Flint 8.3.4 for IRIX 6.5 IP30, read from installed guest disks (product binary `smoke_IRIX_6.5_ip30`, `flame_IRIX_6.5_ip30`, `flint_IRIX_6.5_ip30`; the shipped `init.cfg`). Licence and key files not read | the DL video layer (section 9) |
 | G1 | The IMPACT graphics workspace (jamesb/gr4): `devices/mgras/registers.md`, `board-identity.md`, `readings/mgras.a-mgras_mco.o.md` | the HQ4 window as the graphics driver sees it (8.3) |
+| T1 | Model-run traces of Smoke 5.0 on IRIX 6.5.13f against the QEMU Galileo model, 2026-11-18 to 20: `vgi1-dma/`, `csc-trace/`, `bgr24-and-stall/` and the DCB trace summary, kept in the Origami evidence store under `evidence/octane-digital-video-20261118/` (README and SHA256SUMS there), **not in this repository**. They record what the guest wrote to a model, so they show software behaviour; they are never evidence of what the board does. Every hardware fact on this page rests on code (E, I) or the cited documents, and each trace-derived value is named in the text | what the guest writes at set-up and per request; request rate in the model |
 | C1 | This repository: [bridge](../bridge/README.md), [crosstalk](../crosstalk/README.md), [dm2](../dm2/README.md) | Bridge identification and mode bit, widget conventions, sibling video board |
 
 Disassembly in this pass is `mips64-linux-gnuabi64-objdump` and `nm` over the extracted objects through the retools
@@ -80,9 +81,11 @@ All of this is `srv_main.o`, read in full (`_gameraProbeVideo`, `_srvProbeVideo`
 | Low memory | After init, if installed memory is above 1.5 GiB (`0x18000` pages, 16 KiB), the driver reserves `srv_number_of_pools * srv_poolsize` bytes of low memory with `srv_grab_lomem`; failure prints `Can't load srv driver:not enough low memory` and returns 12. The board's DMA reaches only low memory | E |
 
 `_srv_reset`: set DCB control (below); write 1 to Galileo direct register 3, delay 300, **read** direct register 2 (the plain board revision byte, stored);
-read the TMI revision (indirect register 147); read the CSC revision (CSC direct register 3); a TMI revision below 4 or
-a CSC revision below 4 disables a workaround and, past the limits, logs and bails; then Galileo indirect register 38
-is written 0, delayed 300, then written `0x80`. Read in full; E. What registers 2, 3 and 38 are is **U**.
+read the TMI revision (indirect register 147, stored at record +48); read the CSC revision (CSC direct register 3, plus 1,
+stored at +64). Only the board revision byte gates anything: a low nibble below 4 clears the I2C workaround flag
+(`srv_iic_war`). The TMI and CSC values are stored and never tested here, and nothing in the routine fails or bails; with the
+`showconfig` tunable set it prints a line about the revision. Then Galileo indirect register 38 is written 0, delayed 300,
+then written `0x80`. Read in full; E. What registers 2, 3 and 38 are is **U**.
 
 ### 2.2 The two register paths
 
@@ -118,10 +121,10 @@ meaning of any single register is U except where the driver's own names give it 
 **Path B: the GIO window through the Bridge (E for existence, size and slot, U for the map).** The VGI1 register file is
 a 4 MiB window in GIO slot 0 (second one 2 MiB in slot 1). The driver's own debug tables name the global registers
 `gioid`, `sysmode`, `chipid` and the per-channel registers `setup`, `intenab`, `hparam`, `vparam`, `trig`, `status`,
-`stride`, `debug`, `dataaddr`, `descaddr`; two channels per chip ("VGI1 Channel 1/2 registers"). The offsets those names
-sit at are **not** recovered: `srv_dma_getreg` and `srv_dma_setreg` read and write a software shadow of the registers,
-so the `srv_vgi1_*_regs` tables are ioctl register numbers, not window offsets. The hardware stores are in
-`srv_dma_setup`, `srv_dma_req`, `srv_dma_h_params` and `srv_gio_dma_init` and are not yet read. **U.**
+`stride`, `debug`, `dataaddr`, `descaddr`; two channels per chip ("VGI1 Channel 1/2 registers"). `srv_dma_getreg` and `srv_dma_setreg` read and write a software shadow of the registers,
+so the `srv_vgi1_*_regs` tables are ioctl register numbers, not window offsets. The offsets come from the hardware stores in
+`srv_dma_setup`, `srv_dma_req`, `srv_dma_h_params` and `srv_gio_dma_init`, decoded in sections 11 and 14: GIO_ID at `+0x00`,
+SYSMODE at `+0x10`, CHIP_ID at `+0x20`, channel registers at `+0x1000` and `+0x2000`. E for the offsets, I for what each field means.
 
 ### 2.3 Why the graphics board matters
 
@@ -139,10 +142,12 @@ boundary the video driver uses. Whether the flex cables are the DCB itself or a 
 and connects two handlers: `srv_dma_interrupt` on line 4 (VGI1 DMA and, from inside it, the TMI interrupt
 `srv_tmi_interrupt`) and `srv_cc1_interrupt` on line 6 (CC1: field and frame events, trigger, auto-wipe). Line 7 is
 allocated and not connected there. `giobr_intr_alloc` / `giobr_setgioint` program the Bridge's GIO interrupt routing.
-E for the allocations and handler names, U for which source raises which line and the status registers read in the
-handlers (`srv_llvgi1_interrupt.o`, `srv_interrupt.o` not yet read). The driver also arms a periodic timeout every
-`gal15itimeout` ticks (default 25) that checks for a missed interrupt and force-resets the chip (`srv_force_reset`);
-`srv_check_for_missing_interrupt` defaults to 1. E.
+E for the allocations and handler names. The line 4 handler's status register and bits are decoded in section 14.3
+(`srv_llvgi1_interrupt.o` and `srv_llvgi1_interface.o`, read in full) and the CC1 handler's reads in 18.2; U for which signal on
+the board raises each line. The driver also arms a periodic timeout every `gal15itimeout` ticks (default 25; the tunable's own
+comment calls it the number of ticks between timer calls) that checks for a missed interrupt and force-resets the chip
+(`srv_force_reset`); `srv_check_for_missing_interrupt` defaults to 1. With the IRIX clock at 100 ticks a second (I; the tick
+rate was not read from the IP30 kernel) the period is 250 ms. E for the timer and its default.
 
 ### 2.5 DMA
 
@@ -214,10 +219,10 @@ The Discreet DL layer is read in section 9.
 
 | Unknown | Size | Route |
 |---|---|---|
-| VGI1 register offsets, widths, reset, and descriptor entry layout | the whole DMA contract; needed only to run video | read `srv_dma_setup`, `srv_dma_req`, `srv_dma_h_params`, `srv_gio_dma_init`, `srv_vgi1_dma.o` (disassembly); medium |
+| VGI1 reset values and the meaning of the setup-word and status fields | the whole DMA contract; needed only to run video. Offsets, widths and the descriptor entry layout are decoded (sections 11, 14, 19.2, 19.3) | the reset values need a read-only capture of the board after power-on; the field meanings need a capturing board or the VGI1 chip documentation; neither is held |
 | What the HQ4 DCB window is, and the HQ4 revision byte the video driver reads | needed to answer the probe | the HQ4 graphics datasheet; read `mgras` init and `_srv_init_dcbctrl` callers; small |
 | Meaning of GAL direct 2 and 3, indirect 38, 147 and the other init values | needed for a faithful reset | the init routines are small; list every constant and map to the ioctl names; small |
-| Which interrupt line is raised by what; status registers in the handlers | needed for events | read `srv_llvgi1_interrupt.o`, `srv_interrupt.o`; medium |
+| Which signal on the board raises each interrupt line | needed for events. The status registers and bits the handlers read are decoded (sections 14.3, 16.1, 18.2) | a board capture or schematic; not held |
 | What `0x6d67....` ioctl numbers are, and their argument structs | needed for any control beyond count and info | extract `vl_mgv.h`; match to `mgv.so` call sites; small |
 | What `/dev/graphics` info `mgv.so` needs | needed for enumeration on real IRIX | read `mgv.so` `mgvQueryXdevSource` and the `vs:` strings' routine; small |
 | What the Discreet layer calls | scope of the target | locate the named Flame, Flint and Smoke installers (section 4), then read their video library imports against `libvl` and `/dev/mgv`; small once held |
@@ -324,7 +329,7 @@ All register facts E unless marked. A model that answers every other access with
 | Widget status word at offset `0xc` | bit 5 **clear** (GIO mode) **required**: with it set `giobr_attach` returns -1 and the PCI path would take the widget instead | E |
 | Window of 16 MiB | `xtalk_piotrans_addr` of 0x1000000 at offset 0 | E |
 | Slot probe | 32-bit reads at window offsets `0x200004`, `0x600004`, `0x700004`, `0x800004` through `badaddr_val`: a bus error means no board in that slot. Slot 0 returns a word whose low 7 bits are `0x11` **required** (it is the low word of the 64-bit GIO_ID register at slot offset 0, section 11); slots 1 to 3 must fault or return 0 | E (offsets, mask), I (the value is the product ID: the driver's key `0x11000000` and stored board product ID 17) |
-| Slot windows | slot 0 4 MiB at `0x200000` (VGI1 registers, mapped by `srv_attach`), slot 1 2 MiB at `0x600000` (second VGI1, mapped only if `srv_ignore_2vgi1` is 0), slot 2 1 MiB at `0x700000`, slot 3 4 MiB at `0x800000`. The sizes of slots 0 and 1 are confirmed by `srv_attach`; the table's slot 2 window overlaps slot 1, as read | E |
+| Slot windows | slot 0 4 MiB at `0x200000` (VGI1 registers, mapped by `srv_attach`), slot 1 2 MiB at `0x600000` (second VGI1, mapped only if `srv_ignore_2vgi1` is 0), slot 2 1 MiB at `0x700000`, slot 3 4 MiB at `0x800000`. `srv_attach` asks the bridge for `0x400000` bytes at offset 0 of slot 0 and `0x200000` bytes at offset 0 of slot 1, and never maps slot 2 or 3, so those two sizes are what the driver uses. As the table is read, slot 1's 2 MiB (`0x600000` to `0x7fffff`) overlaps slot 2's window at `0x700000`; the driver never touches slot 2, so the overlap does not affect it. Whether the Bridge's slot table really overlaps, or the slot 2 offset was misread, was not re-read from `giobr.o` here (the base-kernel object is not in the overlay set used for this check) | E (driver requests), U (table overlap; settled by re-reading the slot table in `giobr.o`) |
 | Bridge register file | `do_giobr_hw_init` and `do_giobr_bridge_config` read and write the usual Bridge widget registers (control, interrupt, request-buffer, ATE) and size the SSRAM by writing and reading back a 64-bit pattern at the Bridge's SSRAM window (offset `0x80000`); behave as a Bridge | E (access), U (which registers differ in GIO mode) |
 | NIC | `nic_bridge_vertex_info` reads the board's one-wire part: supplies `GALILEO15 Board: part 030-0931-003 rev C` to `hinv -m` | E (call), I (the strings are from captures) |
 | GIO interrupts | lines 4, 6, 7 allocated; 5 for a second VGI1. The model need not raise any of them for open | E |
@@ -472,10 +477,15 @@ the module's own strings; the others are the handler names.
 | `19` | `srvReadClut` | `1b` | `srvGetDVoutCtl` ("MGV_GETDOUT_CTL") |
 | `1a` | `srvSetCtrl` -> `_srvDVoutCtl` | | |
 
-`srvSetCtrl` commands dispatch through a 29-entry jump table in `srvDoCtrlChange` (indexed by number minus `0x6d670007`; every other entry is the default). They copy in a 112-byte structure, then either apply it at once through
+`srvSetCtrl` commands dispatch through a 29-entry jump table in `srvDoCtrlChange` (indexed by number minus `0x6d670007`; every other entry is the default). They copy in a 112-byte structure (72 bytes of control data, then a 40-byte trigger block), then either apply it at once through
 `srvDoCtrlChange` or enqueue it as a triggered control that a CC1 or VGI1 interrupt applies at a named field
-(`mgvMSCTriggeredCtrlWakeup`, `mgvGPITriggeredCtrlWakeup`, `mgvInLineTriggeredCtrlWakeup`). Which path the first screen-to-video
-set-up takes was not decided; the model should deliver the CC1 interrupt either way (10.7). I.
+(`mgvMSCTriggeredCtrlWakeup`, `mgvGPITriggeredCtrlWakeup`, `mgvInLineTriggeredCtrlWakeup`). The choice is made in `srvSetCtrl` and is
+immediate unless the trigger block's first word (offset 72) is 1 and either the block carries a non-zero trigger value (offset 76)
+or earlier controls are already queued; the CLUT-load command (`0x18`) and any command that `mgvIsDblBuffered` accepts are always immediate.
+The block comes from a process-wide default in `mgv.so` that `mgvSetCtrlTriggerInfo` fills and `mgvGetCtrlTriggerInfo` hands out, and is
+all zero until something sets it. The first screen-to-video set-up (10.2) only calls `vlSetControl` and `vlSetupPaths`, so its
+controls apply at once. E for the decision, I that nothing sets a trigger on that path. The model should still deliver the CC1
+interrupt (10.7), because later triggered controls wait for it.
 
 ### 10.4 Register writes in order, per block
 
@@ -592,7 +602,7 @@ Disassembled and compared function by function (call names, immediates, string r
 ### 10.11 What is still unknown
 
 - The actual register values for each product's configuration (they are VL parameters); the `srvEffectWrite`, `srvKeyerWrite`,
-  `srvYUVColor` and `srvLoadClut` handlers; whether `srvSetCtrl` applies at once or by trigger during the first path.
+  `srvYUVColor` and `srvLoadClut` handlers; the register values of any `srvSetCtrl` case that a trigger delays (the first path applies at once, 10.3).
 - The meaning of GAL indirect 17, 22 to 24 and CC indirect 54 to 56 beyond the roles their routine names give.
 - Behaviour of `mgv.so`'s stand-alone load (10.8) and of 6.5.30m overlays on a 6.5.21f kernel (10.1).
 - Settle by: a trace of an unmodified run once a model answers the 10.6 overrides; the `vl_mgv.h` header for parameter
@@ -741,8 +751,8 @@ Pass 7b, from `srv_llvgi1_interface.o`, `srv_llvgi1_interrupt.o`, `srv_llvgi1_li
 | Operation | Accesses to a channel | Grade |
 |---|---|---|
 | **Initial abort** (`srv_gio_dma_init`, once per channel, both channels attempted) | write `0x10` to intenab (`+0x1010`, `+0x2010`); trigger abort: write `2` then `0` to trig (`+0x1200`, `+0x2200`); read status (`+0x1300`, `+0x2300`), clear bit 4, write it back | E |
-| **Set-up for playback** (`srv_dma_setup`) | write setup (`+0x000`); write stride (`+0x040`); write status (`+0x300`) with the interrupt-mask value (`0x2f0b`, or `0x211` for channel types 2 and 4); write intenab (`+0x010`) with that value ORed with `0x10` | E |
-| **Transfer start** (`srv_dma_req` queues the request, `srv_dma_start_dma` issues it) | write dataaddr (`+0x210`), then descaddr (`+0x220`); then `srv_dma_enable_trig` writes trig = 1 when the transfer is triggered rather than free-running. The descriptor is a page of 8-byte entries in guest memory (16 KiB pages, one entry per page with the page's GIO address and flag bits; the exact bit layout is not decoded, U) that the chip reads by DMA | E (order), U (descriptor bits) |
+| **Set-up for playback** (`srv_dma_setup`) | write setup (`+0x000`); write stride (`+0x040`); write status (`+0x300`) with the interrupt-mask value (`0x2f0b` when request flag bit 0 is set, playback; `0x211` when it is clear, capture; 19.1); write intenab (`+0x010`) with that value ORed with `0x10` | E |
+| **Transfer start** (`srv_dma_req` queues the request, `srv_dma_start_dma` issues it) | write dataaddr (`+0x210`), then descaddr (`+0x220`); then `srv_dma_enable_trig` writes trig = 1 when the transfer is triggered rather than free-running. The descriptor is a page of 8-byte entries in guest memory (16 KiB pages, one entry per page; layout in 19.3: low 20 bits the GIO page address shifted right by the page shift, `0xf` in bits 35:32 of the last entry) that the chip reads by DMA | E (order, layout) |
 | **Next descriptor** (`srv_dma_next_dma`) | the same two writes, dataaddr then descaddr, for the next request of the same channel | E |
 | **Abort** (`srv_dma_abort_chan`) | trig abort pair, intenab = `0x10`, status read-modify-write clearing bit 4 | E |
 | **Poll** | nothing is polled in a loop on the channel registers; every status read is inside the interrupt handler | E |
@@ -755,8 +765,8 @@ Pass 7b, from `srv_llvgi1_interface.o`, `srv_llvgi1_interrupt.o`, `srv_llvgi1_li
 | Handler | reads status of **both** channels, masks to 14 bits, ignores bit 5 for logging, passes each channel's status to `srv_dma_drb_intrs`, then writes each status value back (clear) | E |
 | Status bits | bit 0: field or frame pulse, updates the UST/MSC timestamp pair (`srv_dma_do_mscust`) and runs timed controls; bit 1: descriptor consumed, driver starts the next request (`srv_dma_next_dma`); bit 3: request complete, the driver moves the request block to the completion queue and calls the per-block callback (`srv_dma_drb_to_compqueue`); bit 4: trigger event, handed to the TMI handler when the board is in TMI mode; **bits 15:8: error**, the driver disables the trigger and calls `srv_dma_post_errors` (callbacks to `mgv.so` as a transfer error event); bit 2: routed to rate handling (`_srv_vgi1_sw_rate`, `_srv_vgi1_init_rate`), role not decoded | E (routing), I (names) |
 | What a transfer needs to complete | a status of bit 3 (and bit 0 each field for the clock), then the line-4 interrupt; `intenab` bit set for what is raised. No further register read is required: completion is the interrupt plus the written-back status | E |
-| Missed-interrupt timer | with a transfer active the 25-tick timer (section 2.4) force-resets the chip if no interrupt arrives for about 2 seconds, so a model that completes nothing resets the board | E |
-| Not decoded | the descriptor entry bit layout; the `dataaddr` units; the `setup` field layout; `hparam`/`vparam` fields; what bits 2 and 5 mean | U |
+| Missed-interrupt timer | with a transfer active, each call of the 25-tick timer (section 2.4) compares a 64-bit word at offset 352 of the VGI1 state with the copy it saved at offset 360 on the previous call, once an active-request word (offset 496) is non-zero; if the word did not move it logs and force-resets the chip. So one silent timer period (250 ms at 100 ticks a second) is enough, and a model that completes nothing resets the board. Offset 352 falls on channel 1's UST word (channel records start at state +24 and are 480 bytes apart; the setup routine initialises the MSC, UST and next-MSC words to "none"), which the vertical-interrupt path rewrites each field; only that channel is watched | E (compare and reset), I (which word, and the 250 ms tick) |
+| Not decoded | the `dataaddr` units; the setup-word bits listed unknown in 20.4; what status bits 2 and 5 mean. The descriptor entry layout is in 19.3 and `hparam`, `vparam` and stride in 19.2 | U |
 
 ## 15. Exercising the transfer path from Smoke 5.0
 
@@ -775,7 +785,13 @@ Pass 8. Reading of the Smoke 5.0 `smoke_IRIX_6.5_ip30` product binary (call grap
 
 ## 16. Why srv aborts after each request, and the CSC control failure
 
-Pass 9, from `srv_llvgi1_interrupt.o` (`srv_dma_interrupt`, `srv_dma_drb_intrs`, `srv_interrupt_check`, `srv_interrupt_check_loop`, `srv_dma_do_mscust`, `srv_dma_next_dma`), `srv_clut.o`, `srv_hq4_dma.o`, and `mgv.so`/Smoke 5.0 for the CSC control (6.5.30 build; read by disassembly). The evidence trace (`vgi1-dma/`, 20261118) was read: it shows set-up and then only status polls (`0x1`, then `0x0`) with no `bit 5`, no `bit 3`, and none of the field-count bits below, so it does not itself show the failure; the cause below is from the driver code. Grades: E read in full, I reasoned, U unknown.
+Pass 9, from `srv_llvgi1_interrupt.o` (`srv_dma_interrupt`, `srv_dma_drb_intrs`, `srv_interrupt_check`, `srv_interrupt_check_loop`, `srv_dma_do_mscust`, `srv_dma_next_dma`), `srv_clut.o`, `srv_hq4_dma.o`, and `mgv.so`/Smoke 5.0 for the CSC control (6.5.30 build; read by disassembly). The model-run trace T1 (`vgi1-dma/`) was read: it shows set-up and then only status polls (`0x1`, then `0x0`) with no `bit 5`, no `bit 3`, and none of the field-count bits below, so it does not itself show the failure; the cause below is from the driver code. Grades: E read in full, I reasoned, U unknown.
+
+Values taken from the T1 traces (Sources), so the sections below can be read without them:
+
+- Playback set-up per channel, as the guest wrote it: setup `0x9fff0080184c` (channel 2 `0x9fff0080384c`), stride `0xb40`, status `0x2f0b`, intenab `0x2f1b`, hparam `0x05a00110`, vparam `0x00f3001100f30011`. First request descaddr `0x10000810e4000`, the next `0x810e8000`; only channel 1 is ever queued.
+- CSC set-up (section 17): every `0x6d670007` ioctl returned success, including the ones after a rejected `csc_in_packing` = 32; `csc_out_packing` = 5 was accepted. Over about five minutes the graphics register at `0x20000` was read 41,436 times and always returned `0x13` (bit 12 clear), with 108 DMA kicks.
+- Request rate (sections 17.5, 18.4): at twice the field period 147 requests in 10 s. At the default period the first Output Clip ran 213 requests, then the driver queued no more; the status field counter stepped by 2 or more 28 times in the run, 3 before the stall.
 
 ### 16.1 Status register fields the driver consumes (beyond the low bits of section 14)
 
@@ -831,7 +847,7 @@ That sequence, repeated per request, is the observed "abort and requeue". E.
 | End | a separate interrupt with status `0x08` (end of DMA) before the following vertical | E |
 | Request retired | `srv_dma_drb_intrs` counts end-of-DMA events in the request (`+40`); the request completes when that count equals its required count (`+112`; 0 means "complete at first end-of-DMA") and, in count mode (channel state bit `0x80`), moves to the completion queue and calls the buffer callback | E (flow), I (field meanings) |
 | Field counter | bits 47:33 advance by one per field and parity (bit 32) alternates; the MSC step treats a jump of 2 or more as a missed field and does a trig abort with synthetic status `0x4000` (also an error path) | E |
-| Watchdog | about 2 s without an interrupt during a transfer force-resets the chip (section 2.4) | E |
+| Watchdog | one timer period (25 ticks, 250 ms at 100 ticks a second) with the counter of 14.3 unmoved during a transfer force-resets the chip (section 2.4). A separate 200-tick test in the same routine re-asserts GAL indirect 240 and 241 and does not touch DMA | E (code), I (counter, tick rate) |
 | Readbacks | status (both channels) every interrupt; GAL indirect 25 bit 0 on the trigger-mode path; the debug register only after an error | E |
 
 ### 16.5 What ends a Process after about 1300 requests
@@ -850,7 +866,7 @@ Not determined. No comparison against a count of that size exists in the VGI1 dr
 
 ## 17. The CSC `vlSetControl` failure, traced end to end
 
-Pass 10. Inputs: a guest trace from the model run (`evidence/octane-digital-video-20261118/csc-trace/`, Smoke 5.0 on IRIX 6.5.13f, `videod` request log plus the kernel ioctl and HQ4 counts); Smoke 5.0 `smoke_IRIX_6.5_ip30`, the guest's `videod` (6.5.13f disk), and `mgv.so`, `impact.so`, `srv.a` read by disassembly. Addresses below are for the 6.5.30 `mgv.so` (576100 bytes); I compared the value tables with the original-6.5 overlay's `mgv.so` (494048 bytes, the "Octane Impact Video" set) and the value lists are identical, so the conclusions hold for the 6.5.13 overlay set that the trace used (not itself available to me; U for any difference there). Grades: E read in code or data, I reasoned, U unknown.
+Pass 10. Inputs: a guest trace from the model run (T1 `csc-trace/`, Smoke 5.0 on IRIX 6.5.13f, `videod` request log plus the kernel ioctl and HQ4 counts); Smoke 5.0 `smoke_IRIX_6.5_ip30`, the guest's `videod` (6.5.13f disk), and `mgv.so`, `impact.so`, `srv.a` read by disassembly. Addresses below are for the 6.5.30 `mgv.so` (576100 bytes); I compared the value tables with the original-6.5 overlay's `mgv.so` (494048 bytes, the "Octane Impact Video" set) and the value lists are identical, so the conclusions hold for the 6.5.13 overlay set that the trace used (not itself available to me; U for any difference there). Grades: E read in code or data, I reasoned, U unknown.
 
 ### 17.1 What Smoke sends, and why it is the same on real hardware
 
@@ -870,9 +886,7 @@ Pass 10. Inputs: a guest trace from the model run (`evidence/octane-digital-vide
 3. The handler does not stop on that result. It keeps the replaced value, stores it, runs its resource helpers, calls `ioctl(0x6d670007)` (this is the ioctl in the trace right before the reply), and finally returns the normaliser's 25 unless a helper failed (then 17 or 2). `videod` turns the non-zero return into the 160-byte error reply; `libvl` makes `vlSetControl` return -1, and Smoke prints its message. E.
 4. The CSC node's `csc_in_packing` and `csc_out_packing` list has **11 items** (records at 0x441f20 in 36-byte steps, list at 0x441b48): `rgba_8` 1, `yuv422_8` 5, `yuva4444_8` 19, `yuva4444_10` 21, `abgr_8` 22, `auyv4444_8` 23, `yuva4224_10` 26, `yuv422_10` 27, `auyv4444_10` 28, `rgba_10` 29, `abgr_10` 30. **32 (`bgr_8_p`) is not in it.** The range list (0x441ab8) is `rgb_full` 2, `yuv_full` 5, `yuv_ccir` 8, `rgb_rp175` 13. E.
 5. Consequence: the replaced value is the first item, **`rgba_8` (1)**: the CSC input packing ends up programmed as 4-byte RGBA, while the framestore is 3-byte BGR. Playback of 24-bit frames still goes to the ioctl and the hardware; the colour order and byte count the CSC assumes differ from the memory. E (replacement), I (effect on pixels).
-6. `mgv.so` also contains a 15-item packing list (at 0x441cd8; first 11 equal to the CSC list, then `a2_bgr_10` 24, `bgr_8_p` 32, `a2_uyv_10` 25, `uyv_8_p` 33) and shorter ones, and `_mgvFindPackingAndCsc` (0x42b7e0, jump table 0x43e2c0) accepts 32 as an RGB-class packing. I could not find which node owns the 15-item list (no data pointer to it), so whether the **memory node's** control 7 accepts 32 on real hardware is **U**; if the node uses a list without 32 the same replacement happens there. A guest `vlinfo` control dump of that node settles it.
-
-Real hardware: the value lists are static tables in `mgv.so` (`MGVMakeControlAttribs`, 0x40e700, does no hardware query), the normaliser is in `videod`, and Smoke's choice is independent of the board, so the same request is rejected the same way on real hardware. I (the identical `mgv.so` and `videod` are the only inputs). Smoke treats the failure as non-fatal. E (no abort in code), I (that this is why it runs on a real Octane).
+6. `mgv.so` also contains a 15-item packing list (at 0x441cd8; first 11 equal to the CSC list, then `a2_bgr_10` 24, `bgr_8_p` 32, `a2_uyv_10` 25, `uyv_8_p` 33), and `_mgvFindPackingAndCsc` (0x42b7e0, jump table 0x43e2c0) accepts 32 as an RGB-class packing. The file's own debug section names the lists: `CscRangeList` (0x441ab8), `CscPackingList_mgv` (0x441b48, the 11-item list the CSC node's two packing controls point at) and `CscPackingList_srv` (0x441cd8, the 15-item one). No word in the loadable data points at `CscPackingList_srv`, so no node's control table offers it; it is a table the code consults, and the CSC node's own list stays the 11-item one. The packing lists that the memory nodes' control tables point into (three pointers, each into an item of the 11-item lists at 0x4458e8 and 0x445ae0) contain no 32 either; the only list with `bgr_8_p` among the node lists, a 9-item one at 0x445db0, has no data pointer. So by the tables a request for packing 32 on the memory node is replaced like the CSC one (consistent with the trace, where node 1 control 7 = 32 also drew an error reply). E for the table contents and pointers, I for the node assignment of the lists.Real hardware: the value lists are static tables in `mgv.so` (`MGVMakeControlAttribs`, 0x40e700, does no hardware query), the normaliser is in `videod`, and Smoke's choice is independent of the board, so the same request is rejected the same way on real hardware. I (the identical `mgv.so` and `videod` are the only inputs). Smoke treats the failure as non-fatal. E (no abort in code), I (that this is why it runs on a real Octane).
 
 ### 17.3 Every way the ioctl path can fail, and what the driver does
 
@@ -933,7 +947,7 @@ I did not find any TMI or GAL read that gates pixel data on this path: TMI indir
 
 ## 18. Event poll, MSC/UST and the preroll stall
 
-Pass 11. Inputs: the model traces (`evidence/octane-digital-video-20261118/bgr24-and-stall/`, `csc-trace/`); `srv.a` (original-6.5 overlay build, 479044 bytes; the guest's 6.5.13 build was not available, U for differences), `mgv.so` of the same overlay, `videod` and `libvl` from the Smoke 5.0 guest disk, and the Smoke 5.0 binary, all by disassembly. Grades: E read in code, I reasoned, U unknown. **The exact test Smoke applies before it leaves preroll was not recovered** (18.3); what is established is below, with the checks that settle the rest.
+Pass 11. Inputs: the model traces (T1 `bgr24-and-stall/`, `csc-trace/`); `srv.a` (original-6.5 overlay build, 479044 bytes; the guest's 6.5.13 build was not available, U for differences), `mgv.so` of the same overlay, `videod` and `libvl` from the Smoke 5.0 guest disk, and the Smoke 5.0 binary, all by disassembly. Grades: E read in code, I reasoned, U unknown. **The exact test Smoke applies before it leaves preroll was not recovered** (18.3); what is established is below, with the checks that settle the rest.
 
 ### 18.1 The two ioctls
 
@@ -973,9 +987,9 @@ The line counter at end-of-DMA only is **not** a problem for the UST maths: it i
 
 So the preroll does not test a field-counter value or an MSC target that the model could fail to reach. It consumes event 11 ticks and frees ring buffers. Since the events come to Smoke via `mgv.so` from 18.1 (types 10 and 11 by the CC1 path, 12 to 15 by VGI1), a stuck preroll with only vertical events seen is consistent with: ticks arriving but the ring never freeing a slot, or the frame callback never returning the value the sync loop waits for. Both need a runtime look.
 
-### 18.4 Is the 25 requests per second at 2.4 fields each a cause?
+### 18.4 Is a late request rate a cause?
 
-A frame request needs two fields (16.2), so at 59.94 fields/s 29.97 requests/s are needed. 25/s means the driver is late: each late request lets a field pass with no data, the field counter then steps by 2 (the missed-field path: abort and requeue, 16.3), and `mgv` queues black for the empty slot. A guest that falls behind by about 17 percent therefore produces exactly the stuck-in-black behaviour, independent of the counters. I (mechanism), U (that the queueing of black is `mgv`'s underrun fill). Checks that settle it: count `srv_dma_post_errors`-type events (types 32 and 33) in the poll results; log the field-counter step per request (2 or more is the late case); log the 0x14 returns (types and counts) to see whether the type 11 events keep arriving while no request is queued.
+A frame request needs two fields (16.2), so at 59.94 fields/s 29.97 requests/s are needed. A figure of 25 requests a second (about 2.4 fields each) was reported from a model run; no retained trace gives that number, so it is not evidence here (U). The retained traces show a smaller rate: 147 requests in 10 s (14.7 a second, two fields each) at twice the field period, and, at the default period, 28 field-counter jumps of 2 or more in one run (3 of them before the driver stopped queueing at request 213; row T1 in Sources). Taking a rate below 29.97 a second as given, the driver is late: each late request lets a field pass with no data, the field counter then steps by 2 (the missed-field path: abort and requeue, 16.3), and `mgv` queues black for the empty slot. A guest that falls behind by even a few percent therefore produces the stuck-in-black behaviour, independent of the counters. I (mechanism), U (that the queueing of black is `mgv`'s underrun fill). Checks that settle it: count `srv_dma_post_errors`-type events (types 32 and 33) in the poll results; log the field-counter step per request (2 or more is the late case); log the 0x14 returns (types and counts) to see whether the type 11 events keep arriving while no request is queued.
 
 ### 18.5 The CSC table DMA
 
@@ -1002,7 +1016,7 @@ Pass 12. Inputs: `srv.a`, `mgv.so`, `impact.so` of the original-6.5 "Octane Impa
 | Other `mgv` use of bit 0 | when set, `mgv` allocates a 44-byte per-channel completion block with a semaphore after the ioctl; a capture request has none | E |
 | Flags bits 1 and 2 | set: channel state `|= 0x40` and `|= 0x10000`; meaning not decoded | E (effect), U (meaning) |
 
-So for capture, completion is **not** signalled by the descriptor-boundary (bit 1) or end-of-DMA (bit 3) interrupts being enabled; the interrupt comes from the vertical (bit 0) and the driver reads the status, which still carries the other bits (section 16.1). Whether the hardware latches bits 1 and 3 into status with their interrupts disabled is not shown by the code. U; the safe model raises line 4 on the vertical with the same status bits as playback.
+So for capture, completion is **not** signalled by the descriptor-boundary (bit 1) or end-of-DMA (bit 3) interrupts being enabled; the interrupt comes from the vertical (bit 0) and the driver reads the status, which still carries the other bits (section 16.1). Whether the hardware latches bits 1 and 3 into status with their interrupts disabled is not shown by the code. U; a read-only capture of the status register on a real board during a capture (22.2) would settle it. The safe model raises line 4 on the vertical with the same status bits as playback.
 
 ### 19.2 The request fields
 
@@ -1027,7 +1041,7 @@ Register encodings:
 | hparam (`+0x20`) | bits 10:0 = start converted to clocks; bits 26:16 = width converted to clocks (`srv_dma_pixels2clocks`). Trace: `0x05a00110` = start 272, width 1440 clocks for a 720-pixel line (2 clocks per pixel) | E (code), E (trace match) |
 | vparam (`+0x30`) | four 9-bit fields at bits 8:0, 24:16, 40:32, 56:48 = field 0 first line, field 0 lines, field 1 first line, field 1 lines. Trace: `0x00f30011_00f30011` = first line 17, 243 lines, twice | E (code), E (trace match) |
 | stride (`+0x40`) | the 16-bit value; `mgv` computes it as width x `mgvvgi1PixelDepth(format)` | E |
-| setup (`+0x00`) | bits 4:0 are the pixel-format code that `srv_dma_pixeldepth` turns into bytes per pixel; bit 45 is its second argument; `mgv` also writes bits 23:16 (`0x80` when setup bit 6 is set, else `0x20`) and clears bit 13 for the first channel. Trace `0x9fff0080184c` decomposes into the driver's `0xfff` and bit 44, `mgv`'s `0x80` in 23:16, and `0x184c` in the low half. **The meaning of each remaining bit, and bit 47, is not decoded** | E (which code writes which bits), U (meaning) |
+| setup (`+0x00`) | bits 4:0 are the pixel-format code that `srv_dma_pixeldepth` turns into bytes per pixel; bit 45 is its second argument; `mgv` also writes bits 23:16 (`0x80` when setup bit 6 is set, else `0x20`) and clears bit 13 for the first channel. Trace `0x9fff0080184c` decomposes into the driver's `0xfff` and bit 44, `mgv`'s `0x80` in 23:16, and `0x184c` in the low half. The setup-word bits `mgv` exposes as VL controls, including bit 47, are decoded in 20.4; the meaning of the other bits is not | E (which code writes which bits), U (meaning of the undecoded bits) |
 
 The playback trace and this decode agree field for field, so the open fields of section 14 close for hparam, vparam and stride. They remain open for the setup word.
 
@@ -1128,7 +1142,21 @@ So the horizontal edge is `5 x coarse + fine` (`srv_win_lr` divides the request 
 | 11 | set by the format function in one packing case | | | E (set), U (meaning) |
 | 48, 49 | set by the format function when a node size field is above 256 (bit 48) or above 512 (bit 49) | | | E (set), U (meaning) |
 
-So in the playback trace word `0x9fff0080184c`, **bit 47 is `vgi_dynroundmode` = free**, a capture-side control that the playback word nevertheless carries (the word's default has it set; playback ignores it). I (that the playback word's value is default, not a choice). The remaining low bits `0x4c` (code 12, bit 6) and bits 11 and 12 follow the format and field dominance; bit 12 I could not trace to a writer, so it may come from a default word. Each control also exposes `vgi_errorrestart` (`0x4d47004c`) and `bufferquantum` (`0x4d47004d`) outside the word; the word's remaining bits (7 to 10, 13, 16 to 22 other than the `mgv` byte, 50 to 63) have no reader or writer I found. U.
+So in the playback trace word `0x9fff0080184c`, **bit 47 is `vgi_dynroundmode` = free**, a capture-side control that the playback word nevertheless carries (the word's default has it set; playback ignores it). I (that the playback word's value is default, not a choice). The remaining low bits `0x4c` (code 12, bit 6) and bit 11 follow the format and field dominance; bit 12 has no store that sets it in the 6.5.30 n32 `mgv.so` or in `srv.a` (searched every store that builds the word and every immediate with that bit), yet the observed word carries it. Each control also exposes `vgi_errorrestart` (`0x4d47004c`) and `bufferquantum` (`0x4d47004d`) outside the word.
+
+Searched in `srv.a` and the n32 `mgv.so` (6.5.30; the 32-bit-ABI `mgv.so` was not searched). Software reads only bits 4:0 (pixel code), 6 (sets the `0x80` channel flag) and 45 (packed-24 variant, read in `srvVgi1DMA` and in `srv_dma_h_params`); every other bit reaches the board unread. Software writes:
+
+| Bits | Writer | Grade |
+|---|---|---|
+| 4:0, 45, 11, 10, 48, 49 | the format routine (`mgvvgi1PixelDepth` range): code from the packing, bit 45 as above, bits 10 and 11 in two packing cases, bit 48 when the node size field exceeds 256, bit 49 in one further size case | E (writes), U (meaning of 10, 11, 48, 49) |
+| 5, 14, 15, 46, 47 | the output-blank, input-round, output-expand, round-type and free-round controls | E |
+| 6 and 7 | exactly one is set, chosen by a two-valued control (bit 6 set clears 7; the other value sets 7 and clears 6); the trace has bit 6 set | E (writes), I (that it is field dominance) |
+| 13 | cleared for the first channel of a request, set for the second channel of a paired set-up | E |
+| 23:16 | `0xa0` in one mode, else a byte returned by a helper chosen by bit 6 (`0x80` in the trace) | E (flow), U (what the helper computes) |
+| 43:32, 44 | `srv_dma_setup` (`0xfff`, 1) | E |
+| none found | 8, 9, 12, 16 to 22 other than the byte above, 50 to 63 | E (absence in the two objects), U (meaning) |
+
+The route that settles bits with no writer and no meaning is the VGI1 chip documentation or a capture of the board's reaction to each bit. Request flag bits 1 and 2 (19.1): `srv_dma_setup` turns them into channel state `0x40` and `0x10000`. Both state bits are read later: `0x10000` by `srv_dma_start_dma`, together with a request-block flag, in a branch before it translates the descriptor address through the GIO DMA map; `0x40` is tested, together with `0x800000`, in the request-completion handler `srv_dma_drb_intrs`. What the flags mean to the board is U; neither branch was decoded further.
 
 ### 20.5 VL event numbering: the tension is a numbering offset, not a mask polarity
 
@@ -1151,7 +1179,7 @@ The screen-drain node has nine controls (control table at the node's list, names
 
 | VL control | Request field | Flag | Applied by `srv_win_ops` as | Default | Grade |
 |---|---|---|---|---|---|
-| `showgfx` | +44 := 0 when the value is non-zero, 1 when it is 0 | 0x400 | writes the **enable bit** with the value of +44 (21.2) | the state starts with +60 = 7100 (0x1bbc): bits 0x4, 0x8, 0x10, 0x20, 0x100, 0x200, 0x400, 0x800, 0x1000 set, so every field is written at first set-up; `showgfx` starts 0 (video shown) | E |
+| `showgfx` | +44 := 0 when the value is non-zero, 1 when it is 0 | 0x400 | writes the **enable bit** with the value of +44 (21.2) | the state starts with +60 = 7100 (0x1bbc, the decimal constant in `mgv.so`): bits 0x4, 0x8, 0x10, 0x20, 0x80, 0x100, 0x200, 0x800, 0x1000 set, so the four edges, zoom or decimation, both offsets, the offset-enable and freeze are written at first set-up; 0x400 (enable) is clear until `showgfx` changes; `showgfx` starts 0 (video shown) | E |
 | `deinterlace` | +56 := value | 0x2000 | writes the **deinterlace bit** (21.2) | 0 | E |
 | `freeze` | +52 := (value != 0) | 0x1000 | writes the **freeze bit** | 0 | E |
 | `origin`, `size`, `window` | left, right, top, bottom (+12, +16, +20, +24), clamped to 1280 x 1024 | 0x4, 0x8, 0x10, 0x20 (0x28 or 0x14 together) | the edge registers of section 20.2 | from the board's input size | E |
@@ -1163,7 +1191,7 @@ After a `zoom` change the callback recomputes the rectangle (new size = source s
 
 ### 21.2 The per-window bits (A / B / C)
 
-All are AB-block single-bit ids written through `srv_singlebit` (index and data at direct 4 and 3 for AB, section 8.4). A and B are laid out alike; C lacks some slots.
+All are AB-block single-bit ids written through `srv_singlebit` (AB address high byte at direct 4, low byte at direct 3, data at direct 1 or 2, section 2.2). A and B are laid out alike; C lacks some slots.
 
 | Record offset | A / B / C id | Location | Name (from the code that writes it) | Set from | Grade |
 |---|---|---|---|---|---|
@@ -1189,7 +1217,7 @@ The word at request +32 holds the nibbles of a VL fraction N/D: low nibble = N -
 |---|---|---|---|
 | 0x00 | 1:1; deinterlace bit forced to 1; both fields cleared | zoom field := 0 (AB 5/21/37 bits 5:3), decimation register := 0 | E |
 | 0x01 to 0x06 (low nibble) | zoom by N = nibble + 1, **2x to 7x** | zoom field := nibble; decimation register := 0 | E |
-| 0x10 to 0x70 (next nibble) | decimation by D = nibble + 1, **1/2 to 1/8** | zoom field := 0; decimation register := nibble (AB 7 for A; 0x17 for B; the table lists 0x17 for C as well, which looks like a copy slip) | E |
+| 0x10 to 0x70 (next nibble) | decimation by D = nibble + 1, **1/2 to 1/8** | zoom field := 0; decimation register := nibble (AB 7 for A; 0x17 for B; the window table lists 0x17 for C as well, so a decimation on window C writes B's register: C's own would sit at 0x27, which `srv_abint` refuses because its index limit is 38; whether the hardware has a C decimation register is U) | E (table, limit), U (hardware) |
 | both nibbles non-zero | rejected with "Cannot set both zoom and decimation" (EINVAL); a nibble outside 1 to 6 (zoom) or 1 to 7 (decimation) gives "Invalid zoom factor" or "Invalid decimation factor" | | E |
 
 The scale factors follow from `mgvsdValueChangedCallback`: the control getter returns (low nibble + 1) as the numerator and (next nibble + 1) as the denominator, and the zoom setter stores N - 1 and D - 1. Whether the hardware field value n means a factor of n + 1 is the driver's convention; the code never states the hardware factor, so the factor itself is I. **The edges do not change in `srv`**: left, right, top and bottom stay screen rectangle edges, and `mgv` has already scaled the rectangle (source size x N / D) before they are written.
@@ -1200,13 +1228,15 @@ These hold the request's +28 value, a **9-bit vertical offset in video lines**: 
 
 `offset = y_offset(+40) + K x (1 + 1/Z) - C x (R / F)`, truncated to an integer
 
-with Z = N from the zoom word (the low nibble + 1; a value of 0 or less is refused with a message), C = (top + bottom) / 2 of the window in screen lines, F a floating-point value held in the input record (+208), and (K, R) = (131.25, 15.734) for the NTSC-family standards (record value 0 or 2) or (156.25, 15.625) for the PAL-family ones (1 or 3). R matches the line rate in kHz of each family. The result moves the picture start so that a zoomed window stays centred on the same source lines. I for the meaning (vertical start line of the displayed source, in lines), E for the formula and constants; the exact origin of the line count is U, and F is not decoded.
+with Z = N from the zoom word (the low nibble + 1; a value of 0 or less is refused with a message), C = (top + bottom) / 2 of the window in screen lines, F a single-precision value held in the input record (+208), and (K, R) = (131.25, 15.734) for the NTSC-family standards (record value 0 or 2) or (156.25, 15.625) for the PAL-family ones (1 or 3). R matches the line rate in kHz of each family. The result moves the picture start so that a zoomed window stays centred on the same source lines. I for the meaning (vertical start line of the displayed source, in lines), E for the formula and constants.
+
+F is set when the controls change, from the one-byte refresh code the graphics driver reports (the byte at +42 of the board info in 8.2): code 50 gives 53.25, code 60 gives 63.9, code 72 gives 76.68, and any other code gives 63.9 (E, from the constants and branches in `mgv.so`; the record's +208 is the only place it is stored). Each value is the code times 1.065 (50, 60 and 72 give 53.25, 63.9 and 76.68), which is the line rate in kHz of a 1065-line frame at that refresh rate. So I read F as the graphics raster's line frequency and C x (R / F) as the window centre converted from graphics lines to video lines. K is a quarter of the video frame's line count (525 / 4 and 625 / 4). The origin of both line counts is their first line (screen line 0 is the top of the raster, since the clamps start at 0; the video count starts at the frame's first line, I) and no sign flip is applied. I for the meaning of F and the origins, E for the values.
 
 So a model that positions the preview needs: the six edges (section 20), the enable bit, the zoom or decimation fraction (21.3), the signed x and y offsets (the AB pairs of 21.5) and this vertical start offset.
 
 ### 21.5 The offset registers (`origin` and `offset` controls)
 
-The x offset (+36, flag 0x100) is written as a high part (`value >> 8`) and a low byte into the AB pair (high, low) = (0, 1) for A, (0x10, 0x11) for B and (0x20, 0x21) for C. The y offset (+40, flag 0x200) goes to (2, 3) for A, (0x12, 0x13) for B and (0x22, 0x23) for C. For A the bit table gives AB 2 eight bits and AB 3 three bits, the reverse of the code's order (high part to AB 2); B uses the widths the other way. I treat A's y pair as swapped in the table and take AB 3 as the three-bit high part; U. Offsets are signed: x down to -512 and y down to -256 (clamps in the `offset` setter); the sign convention in the registers is not shown. E for the registers, U for the encoding.
+The x offset (+36, flag 0x100) is written as a high part (`value >> 8`) and a low byte into the AB pair (high, low) = (0, 1) for A, (0x10, 0x11) for B and (0x20, 0x21) for C. The y offset (+40, flag 0x200) goes to (2, 3) for A, (0x12, 0x13) for B and (0x22, 0x23) for C. The code stores the arithmetic shift `value >> 8` in the first register of each pair and the low byte in the second, so the offset is split as high part then low byte for every window. The bit table agrees for the x pairs and for A's y pair in ids 126 to 129 (and 141 to 144, 156 to 159 for B and C): the high register carries a 2-bit field (mask 0x03) and the low register 8 bits, which makes the offset a 10-bit field. A second group of ids (169 to 171) names AB 2 as eight bits and AB 3 as three bits; those do not match any window code path, and the window code follows the first group. Offsets are signed: x clamps at -512 and y at -256 (the `offset` setter), and the shift is arithmetic, so a negative offset gives a negative high part. That the 10 bits are two's complement is I (the -512 clamp is exactly the 10-bit signed minimum). E for the registers and the split, I for the sign encoding.
 
 ## 22. Capture cadence: end-of-DMA against the next start, requests in flight, and what Smoke counts as dropped
 
@@ -1227,7 +1257,7 @@ No. The state machine, re-read instruction by instruction (counter C at channel 
 | F = 1 | end-of-DMA alone | F = 0, C = C - 1; remaining bits processed with F = 0 | E |
 | F = 1 | anything else (bit 1 or bit 5 without EOD) | error | E |
 
-So for a two-vertical (frame) request: `0x21` (C = 1), `0x01` (F = 1), then a **separate** end-of-DMA interrupt (F = 0, C = 0), and only then the next request's `0x21`. The next request's first vertical can fall on **the very next field** after the second vertical, as long as the end-of-DMA has been delivered, as its own interrupt and with its status read, before that vertical. If end-of-DMA and the vertical are pending together (one status read of `0x29`/`0x09`) the driver sees a vertical with F = 1 and aborts the request. Hence the cadence is **two fields per frame request**: verticals at fields n and n+1, end-of-DMA between field n+1's vertical and field n+2's vertical, next request's `0x21` at field n+2. A model that raises end-of-DMA at (or just after) the field n+2 boundary, or that waits one field after end-of-DMA before it will start the next request, produces three fields per request. For a one-field request (capture modes 1 to 3) F never becomes 1: `0x21` then a separate end-of-DMA per field, and the next `0x21` on the following field. E for the rules, I for how much margin the guest interrupt latency needs (not measured).
+So for a two-vertical (frame) request: `0x21` (C = 1), `0x01` (F = 1), then a **separate** end-of-DMA interrupt (F = 0, C = 0), and only then the next request's `0x21`. The next request's first vertical can fall on **the very next field** after the second vertical, as long as the end-of-DMA has been delivered, as its own interrupt and with its status read, before that vertical. If end-of-DMA and the vertical are pending together (one status read of `0x29`/`0x09`) the driver sees a vertical with F = 1 and aborts the request. Hence the cadence is **two fields per frame request**: verticals at fields n and n+1, end-of-DMA between field n+1's vertical and field n+2's vertical, next request's `0x21` at field n+2. A model that raises end-of-DMA at (or just after) the field n+2 boundary, or that waits one field after end-of-DMA before it will start the next request, produces three fields per request. For a one-field request (capture modes 1 to 3) F never becomes 1: `0x21` then a separate end-of-DMA per field, and the next `0x21` on the following field. E for the rules, I for how much margin the guest interrupt latency needs: it is not measured. The model's choice of half a field between the second vertical and end-of-DMA is an approximation, not a hardware figure. What would settle the real margin is a timestamped capture on an Octane with the option of the end-of-DMA interrupt against the field's vertical (or the VGI1 chip documentation); neither is held.
 
 ### 22.2 How many requests are in flight, and what the driver writes
 
@@ -1238,11 +1268,11 @@ So for a two-vertical (frame) request: `0x21` (C = 1), `0x01` (F = 1), then a **
 | Programming a request | `srv_dma_next_dma` -> `srv_dma_next_drb` (advance the current pointer) -> `srv_dma_start_dma`, which writes **two 64-bit registers of the channel**: `dataaddr` (`+0x1210` or `+0x2210`; the offset into the first page, plus the per-buffer value at request +0x6c or +0x68) and `descaddr` (`+0x1220` or `+0x2220`; the descriptor page's DMA address in bits 39:0, with bit 48 set when the request is not in count mode). It writes **no `trig`**; `trig` is touched only for triggered requests and on aborts | E |
 | When the next request is programmed | in the handler for status **bit 1** (descriptor boundary: `srv_dma_next_dma` at the `status & 2` test, before the EOD test) and in the first-vertical flag path above. The **end-of-DMA handler does not call it**: it counts the end, completes the request and moves the list head (+152) to the next one | E |
 | Depth | at most **two in flight**: the request running in hardware and the next one, whose `dataaddr`/`descaddr` are written when the board reports the running request's descriptor consumed (bit 1, normally together with the start vertical: `0x23`) and which the board then chains into at the next request boundary with no driver action | E (writes), I (chaining; the hardware side is not read) |
-| Capture caveat | for capture `srv_dma_setup` enables only bits 0, 4 and 9 (`0x211`, section 19.1), so bit 1 and bit 3 raise no interrupt of their own. The handler still tests them in every status it reads. A model should therefore latch bit 1 into the status read at the start vertical and bit 3 into a separate end interrupt (or at least a separate status read before the next vertical); what the board really does is U | E (enable mask), U (hardware) |
+| Capture caveat | for capture `srv_dma_setup` enables only bits 0, 4 and 9 (`0x211`, section 19.1), so bit 1 and bit 3 raise no interrupt of their own. The handler still tests them in every status it reads. A model should therefore latch bit 1 into the status read at the start vertical and bit 3 into a separate end interrupt (or at least a separate status read before the next vertical); what the board really does is U. It would be settled by a read-only capture of the channel status register on a real board during a capture, with only the vertical interrupt enabled, which shows whether bits 1 and 3 appear; none is held | E (enable mask), U (hardware) |
 
 ### 22.2b VideoOctane capture wait and the tenth-iteration stop check
 
-**Unknown: whether the VideoOctane capture path (Smoke 5.0 on the Octane with Galileo, not DIVO) calls the same wait routine, uses its own wait with the same 1.1-period timeout and first-miss abort, and which stop-check callback runs every tenth iteration at `0x10f2f580`.** Only the DIVO wait routine, `DivoVideoCaptureSubSystemWait` (section 22.3), has been read. The address `0x10f2f580` lies just after that routine's last timeout site (`0x10f2f57c`), which is why it looks like part of it; the callback there was not identified. It would be settled by disassembling the Smoke 5.0 product binary from the install disk around `0x10f2f580` and from the `VideoOctane` capture entry points to their wait, which this pass did not do.
+**Unknown: whether the VideoOctane capture path (Smoke 5.0 on the Octane with Galileo, not DIVO) calls the same wait routine, uses its own wait with the same 1.1-period timeout and first-miss abort, and which stop-check callback runs every tenth iteration at `0x10f2f580`.** Only the DIVO wait routine, `DivoVideoCaptureSubSystemWait` (section 22.3), has been read. The address `0x10f2f580` lies just after that routine's last timeout site (`0x10f2f57c`), which is why it looks like part of it; the callback there was not identified. It would be settled by disassembling the Smoke 5.0 product binary from the install disk around `0x10f2f580` and from the `VideoOctane` capture entry points to their wait. The Smoke 5.0 binary exists only inside installed guest disk images and no extracted copy was available (the extracted Smoke 4 builds have different addresses), so this stays U.
 
 ### 22.3 What Smoke counts as a dropped frame
 
@@ -1277,7 +1307,7 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 | Section | Answer |
 |---|---|
 | register map | [srv-register-map.md](srv-register-map.md#2-bit-table-every-entry) and [the VGI1 channel register map](#141-channel-register-map) |
-| reset values | Unknown: no shipped software reads a board register before writing it, see [what is still unknown](#1011-what-is-still-unknown); would be settled by a read-only capture of the board's status words after power-on, or the microcode load listing |
+| reset values | Unknown: no shipped software reads a configuration register before writing it (the early reads are the probe byte, the three revision bytes of `_srv_reset` and the two VGI1 identification registers), see [what is still unknown](#1011-what-is-still-unknown) and [FPGA and microcode loading](#26-fpga-and-microcode-loading) (no load path exists); would be settled by a read-only capture of the board's status words after power-on, taken before any driver writes, on an Octane with the option (not held) |
 | bring-up sequence | [probe and attach order](#21-probe-and-attach-order), [attach-time writes in order](srv-register-map.md#3-attach-time-writes-in-order) and [register writes in order, per block](#104-register-writes-in-order-per-block) |
 | interrupts | [interrupts](#24-interrupts) and [interrupt and completion](#143-interrupt-and-completion) |
 | DMA and descriptor formats | [DMA](#25-dma), [descriptors and cache handling](#193-descriptors-and-cache-handling) and [the CSC table DMA](#185-the-csc-table-dma) |

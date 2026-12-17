@@ -8,8 +8,8 @@ access rule are in README section 2.2.
 
 ## 1. The single-bit accessor
 
-Almost every control write goes through one routine, `srv_singlebit(board, bit id, value, write flag)`. A 390-entry
-table of `{bit id, register, mask, shift}` records picks a block by the id range, then does a read-modify-write of
+Almost every control write goes through one routine, `srv_singlebit(board, bit id, value, write flag)`. A table of
+`{bit id, register, mask, shift}` records, indexed by id (390 slots; slot 0 is unused and the routine accepts ids 1 to 389), picks a block by the id range, then does a read-modify-write of
 one register of that block: read, replace `(value & mask) << shift`'s field, write back (byte accesses, section 2.2).
 A read returns `(register >> shift) & mask`. Ranges of ids and the block each selects:
 
