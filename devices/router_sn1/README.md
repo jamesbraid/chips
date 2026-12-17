@@ -176,13 +176,14 @@ No real PROM console capture of a router with a down link is held. A 2021 forum 
 
 | Unknown | What would settle it |
 |---|---|
+| Which base-module-only port (1, 6, 7 or 8) an installer occupies first in an Origin 300 NUMAlink-module rack with fewer than eight base modules. The rack's U-position table and the rule that the global master is the lowest base module (007-4498-002) do not state an installation order | A published installation procedure, or a posted PROM or L1 log from a partially populated rack naming its occupied ports |
 | Reset value, access width and write behavior of every register above | A register document for the fitted router revision, or a dump from a real router before partition setup |
 | Link code of an uncabled port and of a port that failed reset | A status read from a real router with an unplugged cable |
 | Counter reset value, whether the error word counts while idle, the alias's clear effect | `rstat` output from a real router, or the router specification |
 | Whether a `+0x88` read clears every field or only the counts; whether `+0x8` has a read side effect | `rstat` run twice on a real router with an injected error between |
-| Which fault code `0xce` selects in the fault-text table, and which routine saves the words the error dump prints | Tracing the fault reporter and the saver |
-| The kernel's condition for "Failed Router Link Summary"; whether a user tool prints the histogram ratios | Tracing the kernel's probe and the user-level statistics tool |
-| Whether the `rstat` table entry reaches the routine at `0x1fc16b64` | Decoding the table's index scheme |
+| Which fault code `0xce` selects in the fault-text table, and which routine saves the words the error dump prints | Tracing the fault reporter and the saver in the linked IP35 kernel image (only the relocatable kernel object is held now, and its string references do not resolve by address) |
+| The kernel's condition for "Failed Router Link Summary"; whether a user tool prints the histogram ratios | Tracing the kernel's probe in the linked IP35 kernel image (not held now) and finding the user-level statistics tool in an installed IRIX tree |
+| Whether the `rstat` table entry reaches the routine at `0x1fc16b64` | Decoding the table's index scheme from the PROM's command-table entries (the entry at `0x13f798` is the starting point) |
 | Whether table values above 7 occur | Partly answered from the PROM side: the PROM's table fill stores (exit port - entry port) mod 8, so it writes only 0 to 7, with `0xf` as the unset marker, and it selects the table by comparing destination >> 7 with the router's own number >> 7 (local table when equal or when force-local is set, else global entry destination >> 7); see [what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-software-expectation). What the router silicon does with a value above 7 or how it indexes is still unknown; a real router table dump would settle it. |
 | What the PROM prints for a down router link on real hardware | A PROM console capture with an unplugged cable |
 
