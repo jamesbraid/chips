@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6a9b39abb11b3b99b791300a4de226fd477602f6718575488b04e14313a7ffdf",
+ "input_sha256": "021e568c104a9997a871e052a887e1d132d5510744be3cf244635ebb929b3485",
  "schema": "defs-flat/1",
  "source": "devices/r5000_cp0/registers.toml",
  "profile": "public",
@@ -12,7 +12,8 @@
    "name": "R5KCFG_BE_MASK",
    "value": 32768,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -20,7 +21,8 @@
    "name": "R5KCFG_CACHE_32K_CODE",
    "value": 3,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -28,7 +30,8 @@
    "name": "R5KCFG_DB_MASK",
    "value": 16,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -36,7 +39,8 @@
    "name": "R5KCFG_DC_MASK",
    "value": 448,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -44,7 +48,8 @@
    "name": "R5KCFG_DC_SHIFT",
    "value": 6,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -52,7 +57,8 @@
    "name": "R5KCFG_EB_MASK",
    "value": 8192,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -60,7 +66,8 @@
    "name": "R5KCFG_EC_DIVISOR_BASE",
    "value": 2,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -68,7 +75,8 @@
    "name": "R5KCFG_EC_MASK",
    "value": 1879048192,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -76,7 +84,8 @@
    "name": "R5KCFG_EC_SHIFT",
    "value": 28,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -84,7 +93,8 @@
    "name": "R5KCFG_EM_MASK",
    "value": 16384,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -92,7 +102,8 @@
    "name": "R5KCFG_EP_MASK",
    "value": 251658240,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -100,7 +111,8 @@
    "name": "R5KCFG_EP_SHIFT",
    "value": 24,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -108,7 +120,8 @@
    "name": "R5KCFG_EW_MASK",
    "value": 786432,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -116,7 +129,8 @@
    "name": "R5KCFG_EW_SHIFT",
    "value": 18,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -124,7 +138,8 @@
    "name": "R5KCFG_FIXED_ONE_MASK",
    "value": 65536,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -132,7 +147,8 @@
    "name": "R5KCFG_IB_MASK",
    "value": 32,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -140,7 +156,8 @@
    "name": "R5KCFG_IC_MASK",
    "value": 3584,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -148,7 +165,8 @@
    "name": "R5KCFG_IC_SHIFT",
    "value": 9,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -156,7 +174,8 @@
    "name": "R5KCFG_K0_MASK",
    "value": 7,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -164,7 +183,8 @@
    "name": "R5KCFG_K0_SHIFT",
    "value": 0,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -172,7 +192,8 @@
    "name": "R5KCFG_SB_MASK",
    "value": 12582912,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -180,7 +201,8 @@
    "name": "R5KCFG_SB_SHIFT",
    "value": 22,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -188,7 +210,8 @@
    "name": "R5KCFG_SC_BIT",
    "value": 17,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) and mode word (pages 296-297)"
   },
   {
    "unit": "r5000_cp0",
@@ -196,7 +219,8 @@
    "name": "R5KCFG_SC_MASK",
    "value": 131072,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -204,7 +228,8 @@
    "name": "R5KCFG_SE_MASK",
    "value": 4096,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131)"
   },
   {
    "unit": "r5000_cp0",
@@ -212,7 +237,8 @@
    "name": "R5KCFG_SS_MASK",
    "value": 3145728,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) and mode word (pages 296-297)"
   },
   {
    "unit": "r5000_cp0",
@@ -220,7 +246,8 @@
    "name": "R5KCFG_SS_SHIFT",
    "value": 20,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) and mode word (pages 296-297)"
   },
   {
    "unit": "r5000_cp0",
@@ -228,7 +255,8 @@
    "name": "R5KFCR_CAUSE_MASK",
    "value": 258048,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -236,7 +264,8 @@
    "name": "R5KFCR_CAUSE_SHIFT",
    "value": 12,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -244,7 +273,8 @@
    "name": "R5KFCR_CC0_MASK",
    "value": 8388608,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -252,7 +282,8 @@
    "name": "R5KFCR_CC_HI_MASK",
    "value": 4261412864,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -260,7 +291,8 @@
    "name": "R5KFCR_CC_HI_SHIFT",
    "value": 25,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -268,7 +300,8 @@
    "name": "R5KFCR_ENABLE_MASK",
    "value": 3968,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -276,7 +309,8 @@
    "name": "R5KFCR_ENABLE_SHIFT",
    "value": 7,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -284,7 +318,8 @@
    "name": "R5KFCR_FLAG_MASK",
    "value": 124,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -292,7 +327,8 @@
    "name": "R5KFCR_FLAG_SHIFT",
    "value": 2,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -300,7 +336,8 @@
    "name": "R5KFCR_FS_MASK",
    "value": 16777216,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -308,7 +345,8 @@
    "name": "R5KFCR_RM_MASK",
    "value": 3,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -316,7 +354,8 @@
    "name": "R5KFCR_RSVD_MASK",
    "value": 8126464,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5)"
   },
   {
    "unit": "r5000_cp0",
@@ -324,7 +363,8 @@
    "name": "R5KLL_MASK",
    "value": 4294967295,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, LLAddr register (page 132, Figure 6-17)"
   },
   {
    "unit": "r5000_cp0",
@@ -332,7 +372,8 @@
    "name": "R5KLL_SHIFT",
    "value": 4,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, LLAddr register (page 132, Figure 6-17)"
   },
   {
    "unit": "r5000_cp0",
@@ -340,7 +381,8 @@
    "name": "R5KPM_FIELD_MASK",
    "value": 33546240,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -348,7 +390,8 @@
    "name": "R5KPM_FIELD_SHIFT",
    "value": 13,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -356,7 +399,8 @@
    "name": "R5KPM_PAGE_16K",
    "value": 24576,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -364,7 +408,8 @@
    "name": "R5KPM_PAGE_16M",
    "value": 33546240,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -372,7 +417,8 @@
    "name": "R5KPM_PAGE_1M",
    "value": 2088960,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -380,7 +426,8 @@
    "name": "R5KPM_PAGE_256K",
    "value": 516096,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -388,7 +435,8 @@
    "name": "R5KPM_PAGE_4K",
    "value": 0,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -396,7 +444,8 @@
    "name": "R5KPM_PAGE_4M",
    "value": 8380416,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -404,7 +453,8 @@
    "name": "R5KPM_PAGE_64K",
    "value": 122880,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, PageMask register (page 126, Table 6-9)"
   },
   {
    "unit": "r5000_cp0",
@@ -412,7 +462,8 @@
    "name": "R5KST_BEV_MASK",
    "value": 4194304,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -420,7 +471,8 @@
    "name": "R5KST_CE_MASK",
    "value": 131072,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -428,7 +480,8 @@
    "name": "R5KST_CU_MASK",
    "value": 1879048192,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -436,7 +489,8 @@
    "name": "R5KST_DE_MASK",
    "value": 65536,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -444,7 +498,8 @@
    "name": "R5KST_ERL_MASK",
    "value": 4,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -452,7 +507,8 @@
    "name": "R5KST_EXL_MASK",
    "value": 2,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -460,7 +516,8 @@
    "name": "R5KST_FR_MASK",
    "value": 67108864,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -468,7 +525,8 @@
    "name": "R5KST_IE_MASK",
    "value": 1,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -476,7 +534,8 @@
    "name": "R5KST_IMPLEMENTED_MASK",
    "value": 4132700159,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146, Tables 7-3 and 7-4)"
   },
   {
    "unit": "r5000_cp0",
@@ -484,7 +543,8 @@
    "name": "R5KST_IM_MASK",
    "value": 65280,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -492,7 +552,8 @@
    "name": "R5KST_IM_SHIFT",
    "value": 8,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -500,7 +561,8 @@
    "name": "R5KST_KSU_MASK",
    "value": 24,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -508,7 +570,8 @@
    "name": "R5KST_KSU_SHIFT",
    "value": 3,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -516,7 +579,8 @@
    "name": "R5KST_KX_MASK",
    "value": 128,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -524,7 +588,8 @@
    "name": "R5KST_RE_MASK",
    "value": 33554432,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -532,7 +597,8 @@
    "name": "R5KST_SR_MASK",
    "value": 1048576,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -540,7 +606,8 @@
    "name": "R5KST_SX_MASK",
    "value": 64,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -548,7 +615,8 @@
    "name": "R5KST_UX_MASK",
    "value": 32,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   },
   {
    "unit": "r5000_cp0",
@@ -556,7 +624,8 @@
    "name": "R5KST_XX_MASK",
    "value": 2147483648,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Status register (pages 143-146)"
   }
  ]
 }

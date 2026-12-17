@@ -1,7 +1,7 @@
 """generated from devices/r5000_cp0/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6a9b39abb11b3b99b791300a4de226fd477602f6718575488b04e14313a7ffdf
+input sha256 021e568c104a9997a871e052a887e1d132d5510744be3cf244635ebb929b3485
 MIPS R5000 CP0 Config, Status, PageMask and LLAddr field positions, and FCR31 flags"""
 
 UNIT = 'r5000_cp0'

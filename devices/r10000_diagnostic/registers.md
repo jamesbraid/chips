@@ -1,7 +1,7 @@
 <!-- generated from devices/r10000_diagnostic/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0b0f25a2b675896813c0894063e8613acf1dde6c79dccf70c809b9261b304235 -->
+<!-- input sha256 fa80db430a99d901768519e86606dce97b11e93633c0704d3fda1090d19d0567 -->
 
 # R10000 family CP0 Diagnostic register (branch diagnostic): field positions
 
@@ -15,13 +15,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BPIDX_R10K_MASK` | 0xff8 | established |  | Mask for the R10000 branch-table index, bits 11:3 of the Diagnostic register (BPIdx). The manual gives the index as the virtual address bits 11:3. |
+| `BPIDX_R10K_MASK` | 0xff8 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236 | Mask for the R10000 branch-table index, bits 11:3 of the Diagnostic register (BPIdx). The manual gives the index as the virtual address bits 11:3. |
 | `BPIDX_R12K_MASK` | 0x3ff8 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-237 | Mask for the R12000 branch-table index, bits 13:3 of the Diagnostic register (BPIdx), widened from the R10000 field. |
-| `BPMODE_MASK` | 0x30000 | established |  | Mask for the two-bit branch mode field, bits 17:16 of the Diagnostic register (BPMode). Read-write, reset to 00. |
-| `BPOP_MASK` | 0x3 | established |  | Mask for the two-bit branch-table operation field, bits 1:0 of the Diagnostic register (BPOp). Read-write. |
-| `BPSTATE_MASK` | 0xc000 | established |  | Mask for the two-bit branch state field, bits 15:14 of the Diagnostic register (BPState). Read and written through the branch-table operation. |
-| `DBRC_BIT` | 0x16 | established |  | Bit 22 of the Diagnostic register, DBRC: set disables the branch return cache. |
-| `DBRC_MASK` | 0x400000 | established |  | Mask for bit 22, the branch return cache disable. |
+| `BPMODE_MASK` | 0x30000 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236 | Mask for the two-bit branch mode field, bits 17:16 of the Diagnostic register (BPMode). Read-write, reset to 00. |
+| `BPOP_MASK` | 0x3 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236 | Mask for the two-bit branch-table operation field, bits 1:0 of the Diagnostic register (BPOp). Read-write. |
+| `BPSTATE_MASK` | 0xc000 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236 | Mask for the two-bit branch state field, bits 15:14 of the Diagnostic register (BPState). Read and written through the branch-table operation. |
+| `DBRC_BIT` | 0x16 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236 | Bit 22 of the Diagnostic register, DBRC: set disables the branch return cache. |
+| `DBRC_MASK` | 0x400000 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236 | Mask for bit 22, the branch return cache disable. |
 | `R12K_BTAC_DIS_BIT` | 0x1b | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-237 | R12000 only: bit 27 of the Diagnostic register disables the branch target address cache. The Linux header names it R10K_DIAG_D_BTAC. |
 | `R12K_BTAC_DIS_MASK` | 0x8000000 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-237 | Mask for bit 27, the R12000 branch target address cache disable. |
 | `R12K_GHIST_ALL_BIT` | 0x1a | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-237 | R12000 only: bit 26 of the Diagnostic register selects all eight global-history bits. The Linux header names it R10K_DIAG_E_GHIST. |

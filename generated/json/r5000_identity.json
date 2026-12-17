@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b661e19ac0f2503a69143c90953d6db07d8de73bedb16a679748668e0b9f29c6",
+ "input_sha256": "a5d38446caf37c5236bd4db29d6d341ce52b983867e5ab51ad28531f5509dde5",
  "schema": "defs-flat/1",
  "source": "devices/r5000_identity/registers.toml",
  "profile": "public",
@@ -12,7 +12,8 @@
    "name": "COLD_RANDOM",
    "value": 47,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, reset description (pages 161-163)"
   },
   {
    "unit": "r5000_identity",
@@ -20,7 +21,8 @@
    "name": "COLD_WIRED",
    "value": 0,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, reset description (pages 161-163)"
   },
   {
    "unit": "r5000_identity",
@@ -37,7 +39,8 @@
    "name": "IMP_VR5000",
    "value": 35,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, CP0 PRId description"
   },
   {
    "unit": "r5000_identity",
@@ -45,7 +48,8 @@
    "name": "PHYS_ADDR_BITS",
    "value": 36,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, address space description"
   },
   {
    "unit": "r5000_identity",
@@ -53,7 +57,8 @@
    "name": "PRID_IMP_MASK",
    "value": 65280,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, CP0 PRId description"
   },
   {
    "unit": "r5000_identity",
@@ -61,7 +66,8 @@
    "name": "PRID_IMP_SHIFT",
    "value": 8,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, CP0 PRId description"
   },
   {
    "unit": "r5000_identity",
@@ -78,7 +84,8 @@
    "name": "PRID_REV_MASK",
    "value": 255,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, CP0 PRId description"
   },
   {
    "unit": "r5000_identity",
@@ -118,7 +125,8 @@
    "name": "RESET_VECTOR",
    "value": 18446744072631615488,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, reset description (pages 161-163)"
   },
   {
    "unit": "r5000_identity",
@@ -126,7 +134,8 @@
    "name": "SECONDARY_LINE_BYTES",
    "value": 32,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config SB field"
   },
   {
    "unit": "r5000_identity",
@@ -134,7 +143,8 @@
    "name": "SECONDARY_WAYS",
    "value": 1,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, secondary cache description"
   },
   {
    "unit": "r5000_identity",
@@ -158,7 +168,8 @@
    "name": "USER_ADDR_BITS",
    "value": 40,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, address space description"
   },
   {
    "unit": "r5000_identity",
@@ -166,7 +177,8 @@
    "name": "WARM_STATUS_SET",
    "value": 5242884,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, reset description (pages 162-163)"
   }
  ]
 }

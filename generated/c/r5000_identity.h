@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b661e19ac0f2503a69143c90953d6db07d8de73bedb16a679748668e0b9f29c6 */
+/* input sha256 a5d38446caf37c5236bd4db29d6d341ce52b983867e5ab51ad28531f5509dde5 */
 /* MIPS R5000 family processor identity, reset entries, cache geometry and TLB
  * size */
 #ifndef R5K_GEN_H

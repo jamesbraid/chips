@@ -5,6 +5,7 @@ doc = "Constants for the CP0 register 22 Diagnostic register of the MIPS R10000 
 from = "NEC VR10000 Series 64-/32-bit Microprocessor User's Manual, U10278EJ4V0UM00, fourth edition"
 public_from = [
   "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-237",
+  "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236",
   "Linux arch/mips/include/asm/mipsregs.h, commit db2ddb87143519e20a95aa36c60b36107b736a58",
   "Linux arch/mips/kernel/cpu-probe.c, commit db2ddb87143519e20a95aa36c60b36107b736a58",
 ]

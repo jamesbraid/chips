@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "0b0f25a2b675896813c0894063e8613acf1dde6c79dccf70c809b9261b304235",
+ "input_sha256": "fa80db430a99d901768519e86606dce97b11e93633c0704d3fda1090d19d0567",
  "schema": "defs-flat/1",
  "source": "devices/r10000_diagnostic/registers.toml",
  "profile": "public",
@@ -12,7 +12,8 @@
    "name": "BPIDX_R10K_MASK",
    "value": 4088,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236"
   },
   {
    "unit": "r10000_diagnostic",
@@ -29,7 +30,8 @@
    "name": "BPMODE_MASK",
    "value": 196608,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236"
   },
   {
    "unit": "r10000_diagnostic",
@@ -37,7 +39,8 @@
    "name": "BPOP_MASK",
    "value": 3,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236"
   },
   {
    "unit": "r10000_diagnostic",
@@ -45,7 +48,8 @@
    "name": "BPSTATE_MASK",
    "value": 49152,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236"
   },
   {
    "unit": "r10000_diagnostic",
@@ -53,7 +57,8 @@
    "name": "DBRC_BIT",
    "value": 22,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236"
   },
   {
    "unit": "r10000_diagnostic",
@@ -61,7 +66,8 @@
    "name": "DBRC_MASK",
    "value": 4194304,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, fourth edition, printed pages 235-236"
   },
   {
    "unit": "r10000_diagnostic",
