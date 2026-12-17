@@ -41,6 +41,8 @@ record, `dsll32` by 1). The scan lists the offsets from that base. Every access 
 (`ld`/`sd` with `andi 0xff` after a read), at an 8-byte stride; the bytes behave like a 16550 register file indexed 0 to 5
 (inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip).
 
+Grade letters in the tables of this page: **E** is established, meaning the offset or code, access width and use are read in the cited routine; **I** is inferred, meaning a role taken from a routine name, from the 16550 hypothesis or from a sibling; "E for the access, I for the role" splits the two. **Agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "E for the code, header names the role" in the request table means the code is read from the call and the role is the header's.
+
 | offset | 16550 role (inferred) | access | what the code does | grade |
 |---|---|---|---|---|
 | `+0x80` | data, divisor latch low | rw | `uart_putc` (`0x24`, 40 bytes) stores one byte from the port record's output buffer; `uart_getc` (`0x4c`, 92 bytes) returns the low byte; `uart_init` writes the divisor low byte here while `+0x98` bit 7 is set. | E |
@@ -49,8 +51,8 @@ record, `dsll32` by 1). The scan lists the offsets from that base. Every access 
 | `+0x98` | line control | rw | `uart_init` writes 0x80, later 3. | E |
 | `+0xa0` | modem control | w | `uart_init` writes 0x22 once. | E |
 | `+0xa8` | line status | r | `uart_getc` masks 0xd and 0x1 and 0xc; `brl1_send_chars` and `brl1_send_console_packet` test bit 5; `uart_init` tests bit 6 before reprogramming, with a timeout. | E |
-| `+0x800090` (local block) | interrupt clear | w | `brl1_intr_poll` (`0x1de4`) writes 4 | E for the access, I for the role |
-| `+0x800098` (local block) | interrupt pending | r | `brl1_intr_poll` tests bit 4 (mask 0x10) before servicing; `brl1_intrd` unblocks interrupt bit 4 on exit. | E for the access, I for the role |
+| `+0x800090` (local block) | pending-interrupt modify (`PI_INT_PEND_MOD` in the Hub source): clear level | w | `brl1_intr_poll` (`0x1de4`) writes 4 | E for the access; I for the role on Bedrock (the Hub source clears a pending bit by writing its level without bit 8, and sets it with bit 8; Bedrock is a sibling) |
+| `+0x800098` (local block) | `PI_INT_PEND0`: pending interrupts | r | `brl1_intr_poll` tests bit 4 (mask 0x10) before servicing; `brl1_intrd` unblocks interrupt bit 4 on exit. | E for the access and the register name (IP35 PROM register table); E for bit 4 as the UART interrupt in the Hub source, I on Bedrock |
 
 - Other offsets the same routines touch are Bedrock registers, not controller registers: the real-time counter `+0x30100`
   and the clock period `+0x604200` (bits 13:4) are read by `uart_init`, `rtr_uart_putc` and `rtr_uart_init` to build a timeout. They are described in [../bedrock/README.md](../bedrock/README.md).
@@ -106,8 +108,13 @@ order of `uart_init` with one difference: the interrupt-enable index receives 0 
 
 `brl1_connect_intr` (`0x2070`) records the CPU in the halfword at +52 of the port record, calls `intr_connect_level`
 with level 4 and the interrupt routine, prints a diagnostic on failure and in either case calls `uart_intr_enable` with 1.
-`brl1_intrd` ends by calling `intr_unblock_bit` with that CPU and 4. Level 4 and bit 4 of `+0x800098` agree; that they are
-the same line is inferred.
+`brl1_intrd` ends by calling `intr_unblock_bit` with that CPU and 4. Level 4 is bit 4 of the pending register at
+`+0x800098`: the IRIX Hub source numbers pending-register bit 0 as interrupt level 0 and hardwires bit 4 as the UART
+interrupt (established for the Hub, IRIX source; the register offsets 0x90 and 0x98 match the Bedrock register table in the
+IP35 PROM, [bedrock registers](../bedrock/registers.md), so that Bedrock has the same hardwired bit is inferred). The two
+registers are the node-indexed alias (`+0x1800000` plus the register offset,
+[bedrock views of one register](../bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents))
+of the pending-modify register (0x90) and `PI_INT_PEND0` (0x98); this page keeps the low 24 bits.
 
 ## Request codes sent to the brick controller (IP35, `l1_command.o`)
 
@@ -138,17 +145,32 @@ task 6 general requests (agreement).
 | `0x1009` | `elsc_led_set` | none (the header has `0x1007` for the event subchannel) | E; role I |
 | `0x100a` | `elsc_evt_unreg` | none | E; role from the name (I) |
 | `0x100c` | `sc_set_system_state` | none | E; role from the name (I) |
-| `0x2001` | `elsc_system_reset` | header: `0x2001` is `L1_REQ_PCI_UP`, `0x2000` is `L1_REQ_RESET` | E that this routine sends `0x2001`; role I from the routine name; the header's meaning is for another firmware generation (I), so the conflict is not settled here, see below |
+| `0x2001` | `elsc_system_reset` | header: `0x2001` is `L1_REQ_PCI_UP`, `0x2000` is `L1_REQ_RESET` | E that this routine sends `0x2001`; role from the routine name (I) and from the L1 firmware, which serves `0x2001` as the reset (software expectation); the header's numbering matches no firmware held, see below |
 | `0x2005` | `elsc_pwr_off` | none | E; role from the name (I) |
 | `0x2006` | `elsc_pwr_cycle` | none | E; role from the name (I) |
 | `0x2007`, `0x2008` | `elsc_ody_expander_get`, `elsc_ody_expander_set` | none | E; role from the names (I) |
 
-Conflict: the shipped IP35 code uses `0x2001` for a system reset; the public header, which comes from the later
-Altix-class tree, gives `0x2001` to PCI power-up and `0x2000` to reset. The request numbering changed between the two
-firmware generations (inferred), so the header cannot serve as the request map for IP35 bricks. Not in the header and
-not in the census: the PCI power requests of the IP35 I/O brick (`iobrick_pci_pwr`, `iobrick_pci_slot_pwr`,
-`iobrick_pci_bus_pwr`, `iobrick_pci_slot_rst`, `iobrick_pci_bus_rst` and the `peer_` forms): their request codes
-come from a table the pass cannot follow and are an open question.
+Conflict: the IP35 kernel sends `0x2001` for a system reset, and the L1 firmware 1.44.0 of IRIX 6.5.30
+serves `0x2001` as the system reset in every package (0, 1, 2, 3 and 5) and lists no handler for `0x2000`; so does the
+package 3 image of the Internal Support Tools 3.24 disc (software expectation, sysco `software/firmware/l1/request-codes.tsv`,
+handler `0xffe1335a` in the Origin 300 package). The public header, which comes from the later Altix-class tree, gives
+`0x2000` to a full reset, `0x2001` to PCI power-up, `0x2002` to PCI power-down and `0x2003` to PCI reset. Every one is the
+shipped number minus one (the shipped L1 serves `0x2002` to `0x2004` as PCI operations A to C, and the kernel's PCI verbs
+below follow the same order: up, down, reset). The header's numbering matches no firmware held, so the shipped code, not the header,
+is the request map for IP35 bricks; which firmware generation uses the header's numbers is unknown and an L1 image or a
+request capture from that generation would settle it.
+
+The I/O-brick PCI power and reset routines (`iobrick_pci_pwr`, `iobrick_pci_slot_pwr`, `iobrick_pci_bus_pwr`,
+`iobrick_pci_slot_rst`, `iobrick_pci_bus_rst` and the `peer_` forms) send no numeric request of their own. Each formats an
+ASCII command and passes it to `sc_command_interp` (task 3, request `0x0`): `pci <bus> <slot> <verb>` for a slot, or
+`pci <bus> <verb>` for a whole bus when the slot argument is -1. The routine takes the verb from its request-code argument,
+which only selects a string: `0x2002` gives `u` (power up), `0x2003` gives `d` (power down) and `0x2004` gives `rst`
+(reset) (established: `iobrick_pci_pwr` `0x2874` and `peer_iobrick_pci_pwr` `0x2fa4` read in full, the three format and verb
+strings at `.rodata` `0x4a0`, `0x4b0`, `0x4c0`, `0x4c4` and `0x4c6`). The slot and bus power wrappers pass the caller's
+selector (`0x2002` or `0x2003`) through; the reset wrappers pass `0x2004`. The L1 1.44.0 command table has the matching rows (`pci <number> u|d|rst`
+and `pci <number> <number> u|d|rst`), which is the other end of the same exchange (software expectation, sysco
+`software/firmware/l1/command-table.tsv`). The numbers `0x2002` to `0x2004` are the numeric requests the same L1 serves for
+PCI operations A to C, which the kernel does not send.
 
 ## IP27 ELSC: command packets over the I2C master (`elsc.o`)
 
@@ -168,8 +190,7 @@ come from a table the pass cannot follow and are an open question.
 
 ## Open
 
-See [../../docs/open-questions.md](../../questions/README.md): the PCI power request codes, the meaning of the local-block
-interrupt registers, and the L2 addressing.
+The host-protocol questions (L2 routing, console baud, no-argument requests) are in [questions/l1-l2-l3-host-protocol.md](../../questions/l1-l2-l3-host-protocol.md); the full list is [questions/README.md](../../questions/README.md). Open from this page: which firmware generation uses the public header's request numbering (an L1 image or a request capture of that generation would settle it), the reset values and the UART part (see the behaviour checklist), and the L2 addressing ([../l2/README.md](../l2/README.md)).
 
 ## Behaviour checklist
 
