@@ -17,9 +17,9 @@ The DM5 loader in the X module reads the combination block at byte offsets `0x14
 (input rectangle origin), `0x1488`, `0x14a4` to `0x14b8` (six timing words), `0x14bc`, `0x14c0`, `0x14c8` and `0x300`. The
 Odyssey board record words are at `+0x1d0` (loader enable) and `+704` (the word that is 4 for "DM5 attached" or a channel number).
 
-Whether a DM5 ever sees the kernel's clock-part prelude (writes to the option card's clock part registers 0 and 5 before a
-control message) is open: the notes say it runs "before a control message" and also that it is skipped when the board record word
-is 4, the value also used for "DM5 attached". Unknown; would be settled by reading the kernel's option-port message routine.
+The kernel's clock-part prelude (a read of the option card's clock part register 5, then writes of register 0 as 16 and of register 5 with bit 5 cleared, before a
+control message to the chip) runs when the board record word at `+704` is not 4 and is skipped when it is 4, the value the attach-time probe stores for "DM5 attached"; in the skipped case the routine takes a second pair of locks instead
+(software expectation: the VPro repository's DM5 page (`devices/display/dm5-option.md` in the odsy repository), which reads `odsy_i2c_cmd` at `0x2914` in full). So for a DM5 found by the attach-time probe the prelude is not run, and for a word of 1 or 3 (a channel of a dual-channel card) it is. The earlier notes that said both were describing the same test.
 
 ## 2. What a guest needs
 

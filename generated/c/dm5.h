@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d28ac1e9db7ac0db145a890b4a7414d9d83a0c332f49419eead3e84c17666b63 */
+/* input sha256 75b1e717e1ba7064a87ed380830182c30ad3e73867cf6a4bbd126a5e7db27727 */
 /* DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command
  * set of its control chip, reached over the VPro option port's two-wire bus */
 #ifndef DM5_GEN_H
@@ -68,8 +68,10 @@
 #define DM5_REG_A0_OFFSET                            0xa0u
 
 /*
- * One byte: 176 or 128 for high definition (176 when a combination block word
- * is 1), 8 or 11 for standard definition.
+ * One byte, sent fourth of the ten requests: 176 for high definition when the
+ * combination block word the X module tests (named on the VPro repository DM5
+ * page) is 1, otherwise 128; for standard definition 8 when that word is 1,
+ * otherwise 11.
  */
 /* reg_a1: w8, space denali_cmd, reset unknown; shipped VPro X module and kernel
  * driver, read as listings */

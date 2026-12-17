@@ -2,7 +2,7 @@
 
 Status: **first pass, not independently reviewed.** This unit is the board-level account of the DMediaPro DM5, the option that turns the
 two DVI outputs of a VPro Dual Channel Display (DCD) board into serial digital video. The byte-level path from the X module to the
-video chip is in the VPro repository's DM5 page; this unit says what the DM5 is, where it sits, what a model must offer and what is not
+video chip is in the VPro repository's DM5 page (`devices/display/dm5-option.md` in the odsy repository, <https://github.com/jamesbraid/odsy>); this unit says what the DM5 is, where it sits, what a model must offer and what is not
 known. No hardware was used.
 
 Also known as: DM5, DMediaPro DM5, the VPro DCD video-out option, "DM5 attached" in `gfxinfo`; its control chip is called Denali in the VPro driver.
@@ -36,7 +36,7 @@ No reset value of any DM5 register is known.
 | [guest-software.md](guest-software.md) | the software chain and how Discreet selects the DM5 preview |
 | [registers.toml](registers.toml), [registers.md](registers.md) | the control chip's command set as registers of a byte-addressed space; the generated C header is `generated/c/dm5.h` |
 | [questions.md](questions.md) | every open item with the smallest test |
-| the VPro repository's DM5 page | the request block, the kernel's message framing, the ten requests the loader sends, byte by byte |
+| the VPro repository's DM5 page (`devices/display/dm5-option.md` in the odsy repository, <https://github.com/jamesbraid/odsy>) | the request block, the kernel's message framing, the ten requests the loader sends, byte by byte |
 
 ## Sources
 
@@ -46,7 +46,7 @@ No reset value of any DM5 register is known.
 | V | SGI *Video BreakOut Box User's Guide*, 007-4243-003 (the cover title; earlier revisions -001 and -002 are titled "Owner's Guide"), printed pp. xi, 8, 9 (read) | the box, its DVI option, genlock |
 | F | SGI *Flashing the VBOB for Use with HD GVO (DG5-2/TVO)*, 007-4636-001, p. 1 (read) | the box firmware difference between DM5 and HD GVO |
 | X | the VPro X module (`odyssey.so`), kernel driver (`odyssey.a`, member `odsy_ddc.o`), and the tools `dmconf` and `gfxinfo` of the IRIX 6.5.30 install | the message framing, the ten loader requests, the strings |
-| P | the VPro repository's notes on the published sources, for the DCD hosts | which hosts take the DCD |
+| P | the VPro repository's notes on the published sources (`references/documents/published-sources.md` in the odsy repository), for the DCD hosts | which hosts take the DCD |
 | S | Discreet application notes on the hardware map | Discreet's use (carried; inferred here) |
 
 No IRIX source was read.
@@ -73,11 +73,11 @@ No IRIX source was read.
 | Genlock | a BNC from the DCD's genlock "T" connector to the box's "Timing Out", terminated; external genlock to the box's HD or SD genlock BNCs | established (G pp. 5-7) |
 | DMA, interrupts | none | software expectation (no code path) |
 | Firmware or FPGA load | none from the host: the box carries its firmware, flashed by the box's own tools; the host sends configuration messages only | established (F); software expectation |
-| Presence | the kernel's probe of the control chip fills a board-record word (4 means "DM5 attached"; a dual channel number otherwise); the X module sends the format requests only when the option card is present | software expectation |
+| Presence | the kernel's probe of the control chip fills a board-record word: 4 for the probe without the channel flag ("DM5 attached"), and 2 x channel + 1 for the probe of one channel of a dual-channel card, so 1 for channel 0 and 3 for channel 1. `gfxinfo` prints "DM5 attached" for 4 and otherwise "DM5 attached to Dual Channel N" with N the word shifted right one and masked to one bit, so 0 for channel 0 and 1 for channel 1; it prints nothing for 0. The X module sends the format requests only when the option card is present | software expectation (`odsy_ProbeDenali` in the kernel driver; `gfxinfo` at `0x1000e184`) |
 - The sources agree that 0x77 is the 7-bit slave address and 0xee and 0xef are the bus bytes (write and read). The VPro driver forms the
   whole bus byte itself: the Denali probe hands the transfer-start routine 238 (0xee) for a write and 239 (0xef) for a read, and that routine
   stores the low eight bits of its argument unchanged into the controller's data word. The clock-part helpers do the opposite: they hold the 7-bit
-  address 31 (0x1f), shift it left one and add one for a read before calling the same start routine. So the controller adds no direction bit;
+  address 0x1f (31, which the driver's own code calls the address byte), shift it left one and add one for a read before calling the same start routine, so the bus bytes are 0x3e and 0x3f. So the controller adds no direction bit;
   the driver does, in both paths. **Software expectation** (IRIX 6.5.30 IP30 `odyssey.a`, members `odsy_denali.o`, `odsy_ddc.o` and `odsy_i2c.o`, read in full for these routines). What the chip does with a byte is
   the chip's, unknown.
 - **The presence probe, re-read.** `odsy_ProbeDenali` (`odsy_denali.o`) takes a flag and probes channel 0, and with the flag set and a board-record halfword equal to 3 (a dual-channel option card) channel 1 as well.
@@ -88,6 +88,8 @@ No IRIX source was read.
   **Software expectation** (read in full). What the 10 means inside the chip is unknown.
 - **The option card identity read, re-read.** At attach `odsyInitDBE` (`odsy_init.o`) reads register 0 of the two-wire device at address 31 (0x1f) and keeps the low nibble; when it is 3 it stores 3 into the board-record halfword
   that the probe tests and reads register 7 as well. **Software expectation** (read in full for this path). The probe's clock-part accesses use the same address on the same port, so one device is **inferred**; the sources do not say what registers 0 and 7 hold beyond the nibble.
+
+**The ten loader requests, in order** (software expectation; payloads and the standard-definition differences are in [registers.md](registers.md) and the VPro repository's DM5 page above): command byte 0xa4 with the pair (1, 7); 0xa4 with (3, 10); 0xa2 with 16 payload bytes; 0xa1 with one byte; 0xa0 with (3, 1); 0xa9 with the four-byte input origin; 0x9d with one byte; 0xa0 with (2, 1); 0x99 with the format selector; 0x98 with the 14-byte format block. The blank request 0x9b is not one of the ten (it comes from the screen control), and 0xa0 and 0xa4 each appear twice with different payloads. The pairs above are the high-definition ones.
 
 ## Byte order of payload words
 

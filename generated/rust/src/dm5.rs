@@ -1,7 +1,7 @@
 // @generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d28ac1e9db7ac0db145a890b4a7414d9d83a0c332f49419eead3e84c17666b63
+// input sha256 75b1e717e1ba7064a87ed380830182c30ad3e73867cf6a4bbd126a5e7db27727
 // DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -37,7 +37,7 @@ pub mod reg_a0 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa0;
 }
-/// One byte: 176 or 128 for high definition (176 when a combination block word is 1), 8 or 11 for standard definition. (software expectation)
+/// One byte, sent fourth of the ten requests: 176 for high definition when the combination block word the X module tests (named on the VPro repository DM (software expectation)
 pub mod reg_a1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa1;

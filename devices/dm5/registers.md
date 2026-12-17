@@ -1,11 +1,11 @@
 <!-- generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d28ac1e9db7ac0db145a890b4a7414d9d83a0c332f49419eead3e84c17666b63 -->
+<!-- input sha256 75b1e717e1ba7064a87ed380830182c30ad3e73867cf6a4bbd126a5e7db27727 -->
 
 # DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus
 
-The DM5 has no PIO window, DMA or interrupt. The only host access is a message to one two-wire slave (7-bit address 0x77: 0xee to write, 0xef to read) on the VPro Dual Channel Display option port. Each message is: a length byte equal to the payload byte count plus 2, a zero byte, one command byte, then the payload bytes. This unit lists the command bytes the shipped VPro X module sends, as registers of the address space denali_cmd (offset = command byte, one entry per command, width 8; the payload length is in the doc); each entry is write-only and its doc gives the payload layout. It also lists the option card's clock part registers the kernel touches before a message. The same command bytes and framing are used by the InfiniteReality firmware for the HD GVO breakout box (see the TVO unit); the meaning of each command inside the box is unknown. Every item is a software expectation read from the shipped X module and kernel driver. No reset value is known. No hardware was read.
+The DM5 has no PIO window, DMA or interrupt. The only host access is a message to one two-wire slave (7-bit address 0x77: 0xee to write, 0xef to read) on the VPro Dual Channel Display option port. Each message is: a length byte equal to the payload byte count plus 2, a zero byte, one command byte, then the payload bytes. This unit lists the command bytes the shipped VPro X module sends, as registers of the address space denali_cmd (offset = command byte, one entry per command, width 8; the payload length is in the doc); each denali_cmd entry is write-only and its doc gives the payload layout. It also lists the option card's clock part registers the kernel touches before a message. The same command bytes and framing are used by the InfiniteReality firmware for the HD GVO breakout box (see the TVO unit, devices/tvo/README.md in this repository); the meaning of each command inside the box is unknown. Every item is a software expectation read from the shipped X module and kernel driver. No reset value is known. No hardware was read.
 
 Unit `dm5`, macro prefix `DM5`.
 Default source: shipped VPro X module and kernel driver, read as listings.
@@ -17,7 +17,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Space | Offset unit | Description |
 |---|---|---|
 | denali_cmd | byte | Command bytes of the control chip. The offset is the command byte of the message; the payload length is given in each entry's doc. |
-| option_clock | byte | Registers of the option card's clock part, a two-wire device at address byte 31, reached through the same option port. |
+| option_clock | byte | Registers of the option card's clock part, a two-wire device at 7-bit address 0x1f (31; bus bytes 0x3e write and 0x3f read), reached through the same option port. Entries here are read-write as marked, unlike the write-only denali_cmd entries. |
 
 ## Registers
 
@@ -62,7 +62,7 @@ Payload 2 bytes. Two bytes: an index and a value. The loader sends the index 3 a
 
 ### Register `reg_a1`
 
-One byte: 176 or 128 for high definition (176 when a combination block word is 1), 8 or 11 for standard definition.
+One byte, sent fourth of the ten requests: 176 for high definition when the combination block word the X module tests (named on the VPro repository DM5 page) is 1, otherwise 128; for standard definition 8 when that word is 1, otherwise 11.
 
 ### Register `reg_a2`
 
@@ -88,7 +88,7 @@ Clock part register 5: the kernel reads it and writes it back with bit 5 cleared
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CLOCK_ADDR_BYTE` | 0x1f | software expectation | shipped VPro X module and kernel driver, read as listings | Address byte of the option card's clock part. |
+| `CLOCK_ADDR_BYTE` | 0x1f | software expectation | shipped VPro X module and kernel driver, read as listings | Seven-bit two-wire address (0x1f) of the option card's clock part. The driver holds it as 31, shifts it left one and adds one for a read, so the bus bytes are 0x3e and 0x3f. |
 | `IOCTL_I2C_CMD` | 0x6f640021 | software expectation | shipped VPro X module and kernel driver, read as listings | Request number 0x6f640021 of the driver's two-wire command interface; request command 16 writes the control chip and 15 reads it. |
 | `MSG_OVERHEAD` | 0x2 | software expectation | shipped VPro X module and kernel driver, read as listings | A message's first byte is the payload byte count plus this; the second byte is 0. |
 | `PORT` | 0x1 | software expectation | shipped VPro X module and kernel driver, read as listings | Two-wire port number in the request block: the option port, port 1. Port 0 is the main (monitor) port. |
