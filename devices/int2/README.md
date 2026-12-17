@@ -17,7 +17,7 @@ Labels follow [AGENTS.md](../../AGENTS.md), with one addition: **software expect
   routines), `sduart.a` (`zduart.o`), `gr2.a`, `lg1.a`, `io.a` (`vdma.o`), `wd93.o`, `hpcplp.o`, `if_ec2.o`. Addresses below are
   `.text` offsets in the object as linked for relocation; they are stable for that object.
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A IP20, Aug 19 1992 (sha256 `e6e1f1ed...ba97f82f`), addresses in the `0xbfc00000` window.
-  The 4.0.5G image (070-8116-005) was not disassembled for this page.
+  The 4.0.5G image (070-8116-005, sha256 `ae35c097...`) is held: its INT2 init, delay routine and Express test, cited below at 4.0.5G addresses, were read in it, and a scan of every constant-address access to the INT2 window in it found nothing else. The 4.0.5D image is not on the host for this pass, so no address-by-address comparison of the two was made.
 - **Shipped header** `usr/include/sys/IP20.h` (revision 1.50) for names, addresses and bit masks.
 - **NetBSD sgimips** `sys/arch/sgimips/dev/int2reg.h` and `int.c` (the offsets, the Indy-generation names, and the claim of a 1 MHz
   master clock); **Linux** `arch/mips/include/asm/sgi/ioc.h` (`struct sgint_regs`, the 8254 control word, the INT3 layout).
@@ -37,12 +37,12 @@ access. The PROM's one exception is that it writes the first 8254 counter at `+0
 | `0x07` | local 0 mask | rw | enable per source |
 | `0x0b` | local 1 status | r | raw level of eight sources |
 | `0x0f` | local 1 mask | rw | enable per source |
-| `0x13` | VME status | r | VME request levels; bit 0 is also the graphics slot's vertical-blanking status, high during blanking ([below](#vertical-blanking-status-in-vme-status-bit-0-software expectation-as-software-behaviour)) |
+| `0x13` | VME status | r | VME request levels; bit 0 is also the graphics slot's vertical-blanking status, high during blanking ([below](#vertical-blanking-status-in-vme-status-bit-0-software-expectation)) |
 | `0x17` | VME 0 mask | rw | which VME levels reach local 0 bit 7 |
 | `0x1b` | VME 1 mask | rw | which VME levels reach local 1 bit 3 |
 | `0x1f` | port config | rw | five bits: serial port select, retrace latch, power |
 | `0x23` | timer acknowledge | w | write-1 strobe per timer interrupt |
-| `0x27` | error status | unknown | NetBSD's Indy-generation name; unused on the Indigo |
+| `0x27` | error status | unknown | NetBSD's Indy-generation name. No constant-address access to it in the 4.0.5G PROM or the 6.5 IP20 `kernel.o` (scans of every `lui`/`ori` pair on the `0xbfb8` base; indirect accesses not enumerated), and no Indigo header names it: unused (**inferred**) |
 | `0x33`,`0x37`,`0x3b`,`0x3f` | 8254 counters 0 to 2 and control | rw / w | the timer block |
 
 ## Status and mask behaviour
@@ -68,13 +68,13 @@ register read-only and nothing else writes it, so what the hardware does with th
 bit 4. Whether a status read has side effects is also unknown; the shipped code reads status without ill effect repeatedly
 (the PROM polls local 0 bit 5 for serial input).
 
-**Mask registers are plain 8-bit latches (software expectation).** All bits read back what was written. A qtest should write and read `0xaa`
+**Mask registers are read/write bytes (software expectation); that all eight bits are plain latches is inferred.** `setlclvector` sets and clears single mask bits with a read-modify-write (`|=` and `&= ~`), so IRIX expects a read to return what was written; no code or measurement shows an unimplemented or forced bit. A qtest can write and read `0xaa`
 and `0x55` to each. Power-on value: inferred zero; IRIX zeroes all of them in `mlreset` (`0x2258..0x22fc`) and the PROM's
 INT2 initialiser at `0xbfc008f8` also zeroes all four before anything enables a source, so nothing depends on a reset value.
 
 **The MC's interrupt enable.** On the R4000 boards INT2's six outputs go to the MC, which writes them to the CPU only while `cpuctrl0` `int_en` is set ([MC short answers](../mc/README.md#short-answers-indigo-indy-and-indigo2)). The enable gates delivery, not INT2's registers: status keeps showing masked sources either way (**inferred**, as above).
 
-**Output lines.** Local 0 asserts its CPU interrupt while any bit of `status & mask` (local 0) is set; local 1 likewise. The outputs
+**Output lines.** Local 0 asserts its CPU interrupt while any bit of `status & mask` (local 0) is set, or while the latched FIFO-full condition of bit 0 is unmasked (its status bit reads 0, above); local 1 asserts while any bit of `status & mask` (local 1) is set. The outputs
 follow the sources: the CPU line falls when the device drops its request (inferred: every driver acknowledges in its own device, the PROM's
 polled-serial loop sees the bit fall without touching INT2, and the one shipped write to a local status register, which clears bit 4 in the Entry
 board's setup, is followed by an acknowledge in the MC; its own effect is unknown). The IRIX dispatchers take one
@@ -102,6 +102,8 @@ status, and the source of the signal is not in INT2 (inferred: the MC reports th
 IP12 (R3000 board), **software expectation** from the IRIX 5.3 IP12 kernel's dispatch table (`kernel.o .data+0x70`): software interrupts on Cause bits 8 and 9, INT0 (bit 10) the R3010 FPU (`fp_intr`), INT1 local 0, INT2 local 1,
 INT3 8254 counter 0 (`clock`), INT4 counter 1 (`ackkgclock`) and INT5 (bit 15) the PIC1's error line (`buserror_intr`). NetBSD's `int.c` agrees. The R4000 FPU raises its exception internally, so IP20 has no FPU line. The wiring behind
 these (the FPU's `FPINT` and PIC1's `CPU.PIC.INT` are INT2 inputs) is on [the IP12 platform page](../../platforms/ip12/README.md#interrupts). The FPU line is a pure pass-through as far as software goes: the kernel never reads or writes an INT2 register for it, `fp_intr` is reached only from Cause bit 10, and INT2 has no status or mask bit for it (the FPU line reaches CPU INT0 through a PAL beside INT2, which the schematic shows; the PAL's equation is inferred, see that page). The dispatch table is at `.data+0x60` with the first record at `+0x70`.
+
+**Local 1 bit 4, the DSP interrupt.** The HP1 audio DSP's interrupt enters INT2 as local 1 bit 4 (header `LIO_DSP`, vector 12 `VECTOR_DSP`), raised by the HPC1's DSP interrupt block ([`+0x1a0` and `+0x1a4`](../hpc1/README.md#dsp-audio-interface)), on both Indigo boards (**software expectation**).
 
 **Local 1 bit 1, the case interlock (IP12) or GR1 mode (IP20).** The PROM sets `cpuctrl` bit 8 (GR2 GIO mode) when this bit reads 0, so a clear bit means GR2 mode and a set bit means GR1 mode or, on the Indigo, the case-interlock switch open; no other IRIX 5.3 code tests it (software expectation for the PROM's use, [IP12 page](../../platforms/ip12/README.md#interrupts)). Unknown: which board pin or line produces the bit (no INT2 input on the HP-1 schematic carries a case switch or GR1-mode signal, only an option-resistor bank on the INT2 data lines looks strap-like), its level on a shipped Indigo and whether INT2 inverts it; it would be settled by a parts list or a read of the bit on a real R3000 Indigo.
 
@@ -159,8 +161,8 @@ while lines are being scanned out.** Three independent software uses agree:
 
 How long it stays high: the blanking interval of the frame. The only numbers in the tree are a diagnostic's: it treats lines 1059 onwards, and lines up to
 about 29, as safe for XMAP5 writes (`[source]` the XMAP5 test: `HI_FRNTPORCH_START` 1059, `HI_BCKPORCH_END` 34 less a margin of 5) with a 1024-line active
-picture. The frame's total line count is in no document held and the timing images are not decoded, so a total of about 1065 is assumed here; with it, blanking is
-roughly 40 lines, a few percent of the frame, under a millisecond at 60 Hz (inferred, and only as good as that assumed total). Nothing reads the bit for its
+picture. The frame's total line count is in no document held and the Express timing tables (the binary files under `usr/gfx/ucode/GR2/vof/` on the 6.5 media) are not decoded, so a total of about 1065 is assumed here, the line count of the standard 1280 by 1024 at 60 Hz format (1066); that this board used that format is not shown. With it, blanking is
+roughly 40 lines, a few percent of the frame, under a millisecond at 60 Hz (inferred, and only as good as that assumed total). Decoding the VC1 timing table for the format the board runs would settle the total. Nothing reads the bit for its
 duration or its edges beyond the uses above.
 
 The Entry (LG1) does not use it: no load of `0x1fb801d3` appears in the IRIX 5.3 `lg1.a` or `kernel.o` (the same search finds the Express handler), and in
@@ -175,9 +177,8 @@ is safe.
 
 ## 8254 timer block (software expectation)
 
-**The 8254 is used, by both the IRIX kernel and the PROM, so the acquisition note that its use on the Indigo was unconfirmed is
-settled: it is a standard Intel 8254 behind INT2, with its counter 0 and counter 1 outputs wired to CPU interrupt lines and counter 2
-as a divider.** NetBSD uses it for the clock on IP12 but not IP20 (it reads the R4000 CP0 count instead), which is why the NetBSD page
+**The 8254 is used by both the IRIX kernel and the PROM: it is a standard Intel 8254 behind INT2, with its counter 0 and counter 1
+outputs wired to CPU interrupt lines and counter 2 as a divider** (software expectation; no 8254 data sheet is held). NetBSD uses it for the clock on IP12 but not IP20 (it reads the R4000 CP0 count instead), which is why the NetBSD page
 lists IP20 and IP22 without 8254 use; the shipped kernel for IP20 does use it.
 
 Kernel clock set-up (`startrtclock`, `kernel.o 0x7544`, in `spl7`): control `0x34` (counter 0, LSB then MSB, mode 2), counter 0 loaded
@@ -185,7 +186,7 @@ with `50`; control `0xb4` (counter 2, same mode), counter 2 loaded with `200`. `
 and acknowledges both timers. The fast clock (`startkgclock` at `0x7714`, `slowkgclock` at `0x7914`) loads counter 1 with `5000 / fasthz`
 under control `0x74` and stops it with count zero. The PROM's delay routine at `0xbfc2ca70` programs counter 2 with control `0xb4` and count
 `10000` (`0x2710`) and reads it after a latch command (`0x80`); it returns the ticks that elapsed during a fixed 512-iteration loop, so it calibrates a delay loop (the count of 10000 is a window, not evidence of the input rate); the PROM's INT2 init
-(`0xbfc00940`) writes `0x02`, `0x42`, `0x42` to `+0x30` and `0x03` to the acknowledge register at `+0x23`.
+(4.0.5D `0xbfc00940`) writes `0x02`, `0x42`, `0x42` to `+0x30` and `0x03` to the acknowledge register at `+0x23`; the 4.0.5G init (`0xbfc00938` to `0xbfc0095c`) writes the same three bytes to `+0x3f` and the same `3` to `+0x23`.
 
 **The R3000-board PROM's use (read 2026-11-27, [IP12 page](../../platforms/ip12/README.md#prom-delay-calibration-and-the-divisor-at-0x3809d4)).** The R3000-board PROM has the same measurement: it times a 1026-instruction ROM loop against counter 2 (control `0xb4`, count `0x2710`, latch `0x80`, two data reads low then high, then control `0xb8`; Rev C `0xbfc2c558`) and turns the elapsed count `v` into the delay constant it keeps at physical `0x3809d4`, `2 * floor(6600 * v / 68608)`. A `v` of 10 or less makes that constant zero and the PROM's next microsecond delay divides by it and traps. The three bytes to `+0x30` are in Rev C at `0xbfc005e8`, `0xbfc005f0` and `0xbfc005f8` (INT2 init `0xbfc0059c`) and in Rev D and 070-8086-002; the PROM never programs counters 0 or 1. A model needs counter 2 to count down from 10000 in step with guest instructions, and to latch on `0x80` and return the count low byte first; a count read above 10000 makes the PROM repeat the measurement forever.
 
@@ -209,7 +210,7 @@ the same byte offsets (`+3`, `+7`, `+0xb`, `+0xf`) as the Indigo, then a VME sta
 an error status ("reserved on INT2") and the 8254 at `+0x33` onward. The source bits differ: on those parts local 0 is FIFO full, SCSI 0, SCSI 1,
 Ethernet, graphics DMA, parallel port, second HPC, and an LIO2 line; local 1 is ISDN, power, ISDN, LIO3, HPC3, AC fail, video and GIO2. The two
 tables differ at bits 1, 2, 5 and 6 of local 0 and at bits 0, 1, 2 and 4 of local 1. Local 0 bit 0 (FIFO), 3 (Ethernet) and 4 (graphics DMA) and local 1 bits 5, 6 and 7
-(AC fail, video, GIO 2) carry the same names, and local 0 bit 7 and local 1 bit 3 are the mappable-interrupt groups on both (NetBSD `int.c`), so the Indigo still cannot reuse an Indy table. Neither the Indy's mappable interrupts nor the power-button
+(AC fail, video, GIO 2) carry the same names, and local 0 bit 7 (the LIO2 line) and local 1 bit 3 (LIO3) are the outputs of the two mappable-interrupt groups on both (IRIX header, NetBSD `int.c`), so the Indigo still cannot reuse an Indy table. Neither the Indy's mappable interrupts nor the power-button
 interrupt exist on the Indigo; the Indigo's `0x13` to `0x1f` are the VME block and the port register.
 
 ### Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)
@@ -235,7 +236,7 @@ On the Indigo2 the three GIO interrupt lines are shared across the graphics slot
 
 **Bring-up order (software expectation, PROM start-up code and 4.0.5D image).** The PROM zeroes the four mask registers, writes the port register with both serial-mode bits and the power bit set (`0x16`), writes the 8254 control words that put counters 0 and 1 in mode 1 (hardware-retriggerable one-shot, so no interrupt is generated), and strobes timer acknowledge with `3`. Nothing enables a source before the kernel does. The kernel's `mlreset` zeroes the same masks again and registers the AC-fail vector; drivers then enable their source with `setlclvector`. **Reset values:** all unknown; neither the PROM nor the kernel reads an INT2 register before writing it, apart from reading status for polling.
 
-**The PROM's 8254 control writes.** In the PROM source, the three control writes are `0x02` (counter 0, mode 1), `0x42` (counter 1, mode 1), and `0x42` again: the third store reuses the counter 1 word instead of the counter 2 word that is prepared in the line above, so counter 2 is never programmed there. The 4.0.5D image performs these three byte stores at `+0x30` of the block (lane 0 of counter 0), not at the control byte; the 4.0.5G image stores them at the control byte (`+0x3f`). Whether the part ignores the low address bits, and so whether the 4.0.5D stores did anything, is unknown (see [Open](#open)).
+**The PROM's 8254 control writes.** The PROM source builds these as counter select plus mode 1 (a comment says it disables the timer) but leaves the read/write field at 00, so the bytes are `0x02` (counter 0), `0x42` (counter 1) and `0x42` again: the third store reuses the counter 1 word instead of the counter 2 word that is prepared in the line above, so counter 2 is never programmed there. On a standard 8254 a control byte with bits 5:4 clear is a counter latch command, not a mode set (the kernel's `stopclocks` writes `0x32`, `0x72`, `0xb2`, which are mode sets), so on the part these three bytes only latch counters 0 and 1 and do not stop anything (**inferred** from the standard part; no data sheet is held). A model should treat them as latches and may ignore them for an unprogrammed counter. The 4.0.5D image performs these three byte stores at `+0x30` of the block (lane 0 of counter 0), not at the control byte; the 4.0.5G image stores them at the control byte (`+0x3f`). Whether the part ignores the low address bits, and so whether the 4.0.5D stores reach the control register at all, is unknown (see [Open](#open)).
 
 **Errors.** INT2 has no error output of its own on the Indigo: the error status register at `+0x27` is the Indy generation's and nothing reads it here, and the bus-error line (Cause bit 14) comes from the MC, not from an INT2 register. An unregistered source prints "stray local N interrupt". A source with `status AND mask` zero on local 0 is taken as the FIFO-full condition, which INT2 latches but does not show in status ([status and mask behaviour](#status-and-mask-behaviour)). The MC's error registers and the extended-I/O status flag that reports them are described in [how shipped drivers use the error registers](../mc/README.md#how-shipped-drivers-use-the-error-registers).
 
@@ -258,9 +259,7 @@ Confirmed by re-reading the code: the 8254 lane (`+3`, `+7`, `+0xb`, `+0xf`), th
 the PROM timing routine, the CPU line map (dispatch-table relocations name `clock`, `ackkgclock`, `buserror_intr`), the three GIO lines, the port bits
 and the PROM's three `+0x30` writes. Corrected: the Indy-generation comparison (local 1 bits 5, 6, 7 and the mapped groups match, not "nearly every bit"),
 the count/compare handler address, the PROM timing routine's purpose (a delay-loop calibration, which does not discriminate the input rate), and the grade
-of the unmasked-status reading (inferred). The 4.0.5G image (070-8116-005) was not found: the Library holds only the 4.0.5D image by part number
-(plus an unrelated parts list entry), so no 4.0.5D/4.0.5G comparison of the INT2 code was possible; the existing 4.0.5G notes in
-[prom-software.md](../../platforms/ip20/prom-software.md) do not cover INT2. Not checked: the shipped header's wording (restricted tree not opened), IP12.
+of the unmasked-status reading (inferred). That review had only the 4.0.5D image; the 4.0.5G image is now held and its INT2 accesses are read (Sources). Not checked: the shipped header's wording (restricted tree not opened), IP12.
 
 ## Open
 
@@ -271,7 +270,7 @@ All **unknown** after the held sources, each with what would settle it.
 - **What the 4.0.5D stores to `+0x30` do.** Settled by an 8254 data sheet (none held in the Library) for the address decode, plus the board schematic for how INT2 forms the part's address lines.
 - **The 8254 master clock.** 1 MHz is inferred from kernel and PROM constants and the public drivers' statements; no document states the crystal or divider. Settled by the board schematic or an oscillator photograph.
 - **Edge or level latch of the timer interrupts, and a read of the acknowledge register.** Settled by the 8254 data sheet and the INT2 gate-array logic (schematic).
-- **4.0.5G compared with 4.0.5D for INT2.** The control-byte difference above is known; the delay routine and any other INT2 access were not diffed. Settled by a full comparison of the two images' INT2 accesses.
+- **4.0.5G compared with 4.0.5D for INT2.** The control-byte lane difference above is known, and the 4.0.5G init, delay routine and Express test match the 4.0.5D descriptions; a full address-by-address comparison was not made because the 4.0.5D image is not on the host. Settled by scanning both images' INT2 accesses side by side.
 - **VME status bits 1 to 7 and local 0 bit 7 behaviour.** No IP20 code reads `0x13` for VME. Settled by an IP20 board with a VME option, or the V30/35 guide.
 - **What a write to local 0 status does, and how bit 0 latches.** Whether the write clears a latched bit, and whether other bits have hidden latches. Settled by the schematic or an INT2 data sheet.
 - **Which pin produces local 1 bit 1** (case interlock or GR1 mode) and its level on a shipped Indigo. Settled by the board schematic.
