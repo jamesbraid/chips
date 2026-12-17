@@ -21142,7 +21142,7 @@
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90640,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90641,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90642,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0","grade":"located","row":90643,"section":"SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)","state":"Partial"}
+{"doc":"devices/pic/README.md#what-identifies-a-pic-software-expectation-pic_attach2-in-pico-read-in-full","grade":"understood","row":90643,"section":"What identifies a PIC (software expectation, `pic_attach2` in `pic.o`, read in full)","state":"Done"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90644,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90645,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90646,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
