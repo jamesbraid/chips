@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b7eeb9656494539f23ae2f26c186f948fb3671cb51c1904b36e7e344b988ae8a -->
+<!-- input sha256 fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e -->
 
 # O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA
 
@@ -69,6 +69,10 @@ Level sources summed into CRIME interrupt groups. Bits 16, 22 and 28 are read/wr
 | 22 | `serial_a_tx_pair` | established |  | census: 9 sites, 7 routines | Read/write. A transmit pair with its interrupt bit set has been processed (printed page 125). The write behaviour is not given; see devices/mace_serial_dma/mace-serial-dma.md. |
 | 21 | `serial_a_tx_threshold` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 transmit ring meets its interrupt threshold (printed page 125). |
 | 20 | `serial_a` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 16550 core is requesting an interrupt (printed page 125). Follows the UART, so it clears when the UART cause is cleared (inferred). Part of the group that reaches CRIME bit 4; see devices/mace/README.md. |
+| 19 | `parallel_dma_error` | established |  | census: 9 sites, 7 routines | Read-only. A memory error occurred during a parallel DMA transaction; DMA has stopped, fatal error (printed page 125). |
+| 18 | `parallel_dma_b_done` | established |  | census: 9 sites, 7 routines | Read-only. Parallel DMA context B has been completely processed and is requesting service (printed page 125). |
+| 17 | `parallel_dma_a_done` | established |  | census: 9 sites, 7 routines | Read-only. Parallel DMA context A has been completely processed and is requesting service (printed page 125). |
+| 16 | `parallel_irq` | established |  | census: 9 sites, 7 routines | Read/write. The ECP1284 core in the external Super I/O chip has requested an interrupt, an edge-triggered pulse (printed page 125). |
 | 15 | `timer_compare2` | established |  | census: 9 sites, 7 routines |  |
 | 14 | `timer_compare1` | established |  | census: 9 sites, 7 routines |  |
 | 13 | `timer_compare0` | established |  | census: 9 sites, 7 routines |  |

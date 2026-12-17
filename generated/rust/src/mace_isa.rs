@@ -1,7 +1,7 @@
 // @generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b7eeb9656494539f23ae2f26c186f948fb3671cb51c1904b36e7e344b988ae8a
+// input sha256 fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e
 // O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -243,6 +243,46 @@ pub mod int_status {
     }
     pub mod serial_a { // bits 20:20, established
         pub const SHIFT: u32 = 20;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod parallel_dma_error { // bits 19:19, established
+        pub const SHIFT: u32 = 19;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod parallel_dma_b_done { // bits 18:18, established
+        pub const SHIFT: u32 = 18;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod parallel_dma_a_done { // bits 17:17, established
+        pub const SHIFT: u32 = 17;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod parallel_irq { // bits 16:16, established
+        pub const SHIFT: u32 = 16;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK

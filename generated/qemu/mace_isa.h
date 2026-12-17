@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b7eeb9656494539f23ae2f26c186f948fb3671cb51c1904b36e7e344b988ae8a */
+/* input sha256 fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e */
 /* O2 MACE ISA control block: ring base, miscellaneous control, interrupt status
  * and mask, DP-RAM and parallel DMA */
 /* Names are MACE_ISA_*; name source: ours (A register carries name_source
@@ -52,6 +52,10 @@ FIELD(MACE_ISA_INT_STATUS, SERIAL_A_TX_ERROR, 23, 1) /* established */
 FIELD(MACE_ISA_INT_STATUS, SERIAL_A_TX_PAIR, 22, 1) /* established */
 FIELD(MACE_ISA_INT_STATUS, SERIAL_A_TX_THRESHOLD, 21, 1) /* established */
 FIELD(MACE_ISA_INT_STATUS, SERIAL_A, 20, 1) /* established */
+FIELD(MACE_ISA_INT_STATUS, PARALLEL_DMA_ERROR, 19, 1) /* established */
+FIELD(MACE_ISA_INT_STATUS, PARALLEL_DMA_B_DONE, 18, 1) /* established */
+FIELD(MACE_ISA_INT_STATUS, PARALLEL_DMA_A_DONE, 17, 1) /* established */
+FIELD(MACE_ISA_INT_STATUS, PARALLEL_IRQ, 16, 1) /* established */
 FIELD(MACE_ISA_INT_STATUS, TIMER_COMPARE2, 15, 1) /* established */
 FIELD(MACE_ISA_INT_STATUS, TIMER_COMPARE1, 14, 1) /* established */
 FIELD(MACE_ISA_INT_STATUS, TIMER_COMPARE0, 13, 1) /* established */

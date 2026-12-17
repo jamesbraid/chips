@@ -65,6 +65,10 @@ rtc = { bits = [8, 8], grade = "established" }
 timer_compare0 = { bits = [13, 13], grade = "established" }
 timer_compare1 = { bits = [14, 14], grade = "established" }
 timer_compare2 = { bits = [15, 15], grade = "established" }
+parallel_irq = { bits = [16, 16], grade = "established", doc = "Read/write. The ECP1284 core in the external Super I/O chip has requested an interrupt, an edge-triggered pulse (printed page 125)." }
+parallel_dma_a_done = { bits = [17, 17], grade = "established", doc = "Read-only. Parallel DMA context A has been completely processed and is requesting service (printed page 125)." }
+parallel_dma_b_done = { bits = [18, 18], grade = "established", doc = "Read-only. Parallel DMA context B has been completely processed and is requesting service (printed page 125)." }
+parallel_dma_error = { bits = [19, 19], grade = "established", doc = "Read-only. A memory error occurred during a parallel DMA transaction; DMA has stopped, fatal error (printed page 125)." }
 serial_a = { bits = [20, 20], grade = "established", doc = "Read-only. The port 1 16550 core is requesting an interrupt (printed page 125). Follows the UART, so it clears when the UART cause is cleared (inferred). Part of the group that reaches CRIME bit 4; see devices/mace/README.md." }
 serial_b = { bits = [26, 26], grade = "established", doc = "Read-only. The port 2 16550 core is requesting an interrupt (printed page 125). Follows the UART, so it clears when the UART cause is cleared (inferred). Part of the group that reaches CRIME bit 4; see devices/mace/README.md." }
 serial_a_tx_threshold = { bits = [21, 21], grade = "established", doc = "Read-only. The port 1 transmit ring meets its interrupt threshold (printed page 125)." }

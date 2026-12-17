@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b7eeb9656494539f23ae2f26c186f948fb3671cb51c1904b36e7e344b988ae8a",
+ "input_sha256": "fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e",
  "schema": "defs-flat/1",
  "source": "devices/mace_isa/registers.toml",
  "profile": "public",
@@ -252,6 +252,42 @@
    "name": "int_status.serial_a",
    "hi": 20,
    "lo": 20,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.parallel_dma_error",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.parallel_dma_b_done",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.parallel_dma_a_done",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.parallel_irq",
+   "hi": 16,
+   "lo": 16,
    "grade": "established",
    "from": "census: 9 sites, 7 routines"
   },
