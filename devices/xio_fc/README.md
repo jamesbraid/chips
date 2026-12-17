@@ -4,7 +4,8 @@ Also known as: XT-FC-2P (030-0927-00x, Origin 2000, Origin 200 and Onyx2), X9-FC
 XIO slot), SGI XIO Fibre Channel board, Adaptec AIC-1160 / AHA-F950 core, IRIX `fcadp` driver, `xt_fc_2p` product.
 
 Also searched as: `xt_fc_2p_O`, chip marking AIC-11606 (internal name "Emerald"), PCI `0x9004:0x1160`, "Fibre Channel
-AIC-1160" in `hinv`, the `adpfc` code the `fcadp` driver is built from, unit `xio_fc`.
+AIC-1160" in `hinv`, the `adpfc` code the `fcadp` driver is built from, unit `xio_fc`. Both internal names have a shipped basis:
+"Emerald" is in the symbol `sh_setup_emerald_software` of the unstripped `fcadp` objects (6.5.30), and `adpfc` is the directory component of the build paths those objects carry (the source's own file names are not used here).
 
 Status: **research draft, not independently reviewed.** This sheet records what
 reverse engineering of the shipped IRIX driver (disassembly of the `fcadp` objects),
