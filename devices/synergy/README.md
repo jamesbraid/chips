@@ -1,7 +1,11 @@
 # Synergy (Itanium processor-bus ASIC, SN1 IA-64 node)
 
 Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent), the
-Itanium bus bridge; the SN1 IA-64 node's front-side-bus controller with the 64 MB L4 (bridge cache). Its Linux register prefix is `SYN`.
+Itanium bus bridge; the SN1 IA-64 node's front-side-bus controller with a 64 MB L4 (bridge cache). Its Linux register prefix is `SYN`.
+
+The L4 size is a software expectation with one source: the kernel's cache flush routine models 64 MB in 8 ways of 512-byte
+blocks, and the SN1 simulator configuration names a 64 MB 8-way cache. Whether silicon matched is unknown; a Synergy
+specification would settle it.
 
 Mode: **no-spec**. No Synergy specification is held. Register facts are from SGI's own Linux platform code for the SN1 IA-64
 node; the chip's structure comes from SGI patents that describe the bridge logic (cited where used). Offsets and access sequences are `established` as software expectations and meanings are graded where each is
@@ -14,7 +18,8 @@ stated. The chip's role, placement and the platform around it are in
 - One Synergy per Itanium front-side bus, two per node, each between one Bedrock processor interface and two Itanium slots.
 - Reached at physical `0xe0000000000` plus the offset by a processor on its bus (one 64-bit store), and from any node through
   the Bedrock's hub special space at the remote register window plus `0x04000000` or `0x05000000` (a write is four 64-bit
-  stores at offset times four, the value shifted right by 48, 32, 16 and 0, so likely 16 bits each; a read is one load at the plain offset).
+  stores at offset times four, the value shifted right by 48, 32, 16 and 0; the chip is inferred to take the low 16 bits of each, see
+  [Timing and ordering](#timing-and-ordering); a read is one load at the plain offset).
 - Registers the software touches: eight interrupt vector masks (A and B per 64 vectors), `FSB_CONFIG` (`0x450`), a cache-way
   disable mask for its L4 (`0xae0`), two registers polled as a PIO write barrier (`0x330`, `0x338`), and eight performance
   registers.
@@ -70,10 +75,18 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
   memory fence (`mf.a`); a local write is one 64-bit store then `mf.a`. Software expectation (Linux
   2.4.18 and v2.5.0 `synergy.h`), described at
   [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use).
+- How the four remote stores combine: they go to consecutive 8-byte addresses from offset times four, in the order value shifted
+  right by 48, 32, 16 and 0, each passed unmasked (software expectation, same source). The shifts put each 16-bit slice of the
+  value, bits 63:48 first and bits 15:0 last, in the low 16 bits of its store, so the chip is inferred to latch the low 16 bits
+  of each store as one quarter of the register. The reasoning: the Bedrock junk bus takes 16-bit writes, and the stock
+  Origin 3000 PROM's flash command writer appears to send one 16-bit word per 64-bit store at an 8-byte stride (inferred,
+  [boot-flash](../../platforms/ip35/boot-flash.md)). That Synergy decodes its window the same way, and does not merge or
+  ignore a store, is unknown; a Synergy specification, an SN1 IA-64 PROM image, or a read-back after a remote write on
+  hardware would settle it.
 - PIO write barrier: after a read of the Bedrock revision register, the kernel polls `0x330` (Synergy 0) or `0x338`
   (Synergy 1) until it is nonzero, sleeping 5 microseconds per pass. Which register serves which Synergy is stated in the
   kernel code; the comment says it waits for the write status to clear, so the polarity is unsettled (see the platform
-  page).
+  page). A Synergy specification, or a hardware read of the two registers around a write known to be outstanding, would settle it.
 - The patent says uncached writes to the system are acknowledged on completion, accelerated (write-combining) uncached
   writes at once, and all uncached operations to the network leave in FIFO order; invalidates and interventions arrive in
   FIFO order. Rating: inferred for Synergy (as above).
