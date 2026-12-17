@@ -28,15 +28,15 @@ do not settle it, with the route that would. No fact here was measured on a boar
 
 ## Clock and calendar (established, with a gap)
 
-- The clock occupies the top eight bytes of the chip (page 1, page 3). The defs entry records those
+- The clock occupies the top eight bytes of the chip (page 1, page 3). The register unit records those
   positions only. Table 2 (page 6) gives the order: `0x7ff8` century with the read bit `R` in bit 6 and
   the write bit `W` in bit 7, `0x7ff9` seconds with the oscillator stop bit `OSC` in bit 7, `0x7ffa` minutes,
   `0x7ffb` hours, `0x7ffc` day, `0x7ffd` date, `0x7ffe` month, `0x7fff` year. The values are BCD in 24-hour form
   (page 3).
 - The day register, at `0x7ffc`, carries a battery voltage-level flag in bit 7, `BF`, and a frequency test
   bit `FT` in bit 6 (Table 2, page 6).
-- The valid date range and leap-year rule are in the calendar section of the specification. They are
-  not transcribed here.
+- The date range is two year digits plus the century byte (`0x7ff8` bits 5:0, 00 to 39), with month-length and
+  leap-year correction stated valid to 2100 (page 1; see "Calendar arithmetic").
 
 ## Retention and reset (established)
 
@@ -66,7 +66,8 @@ These are open, and must not be filled from the DS1744 specification alone, or f
 - Unknown: whether all fifteen address inputs connect directly to the byte bus, and the decode and aliases the board applies inside the 32 KiB span; would be settled by an IO9 schematic or
   continuity evidence for the address lines from select 0 on a labelled board, or a published byte-bus trace.
 - Unknown: the contents of fresh physical SRAM and calendar at power-up; would be settled by a measured read after an agreed read-only plan on a revision-specific board.
-- Unknown: whether the byte-bus bridge accepts halfword or word accesses to the part (IRIX, the PROM and OpenBSD use bytes only); would be settled by the IOC4 byte-bus description or a bus trace.
+- Unknown: whether the byte-bus bridge accepts halfword or word accesses to the part. IRIX, the PROM and OpenBSD use bytes only, and [the IOC4 byte-bus page](../ioc4/bytebus-clock.md#byte-lanes) holds no description of the bridge
+  that says either way (the IOC4 specification is not held); would be settled by that description or a bus trace.
 
 ## Reset values
 
@@ -105,6 +106,9 @@ tops ("Sibling parts"). Which package is on an IO9 is unknown.
 
 **Established:** BCD year 00 to 99 with a century byte 00 to 39 and automatic month-length and leap-year correction valid to 2100 (pages 1 and 3). The part counts two year digits, so the year base
 is software's: IRIX 6.5.30 and OpenBSD use 1968 on the IP35 byte bus, the PROM monitor 1970 ([year base](../ioc4/bytebus-clock.md#year-base)).
+**Inferred** (arithmetic): the part adds a leap day whenever the two-digit year divides by 4 and software leaves the century byte alone, so only a base divisible by 4 keeps the part's leap years on the real ones.
+1968 is, and 1970 is not, so 1968 is the base that suits the part, and a clock set by IRIX reads two years late in the PROM monitor.
+A model of the IO9 should count from 1968 for an OS and expect the PROM to read it as 1970; neither number is a property of the chip.
 
 ## Errata and driver workarounds
 
