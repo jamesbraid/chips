@@ -8,7 +8,7 @@ Shipped IRIX headers and scripts are named as provenance only; nothing is copied
 Manuals are cited by SGI document number and printed page. Public forum captures are cited by
 title or URL.
 
-Sources not used: the IRIX source tree was not opened for this page. Every IRIX fact below comes
+The public IRIX source tree was read only for the Crossbow control-bit names. Every other IRIX fact below comes
 from the shipped 6.5.30 and 6.5 base media, their headers and their binaries. The public Linux and
 OpenBSD trees were searched for `crosstown`, `ktown` and `xtown` (Linux `arch/mips`, OpenBSD
 `sys/arch/sgi`) and have no hit. They do carry the widget and board-type scaffolding used below
@@ -21,7 +21,7 @@ OpenBSD trees were searched for `crosstown`, `ktown` and `xtown` (Linux `arch/mi
 | XIO | SGI's name for the I/O link. Crosstalk is very probably the same protocol under its other SGI name. | inferred. XIO is defined in 007-3439-002 p53 and 007-4311-002 p8; Crosstalk in 007-4311-002 p4. No cited page equates them: 007-3439-002 p28 labels the Hub's 8- and 16-bit I/O port rows "Crosstalk", and 007-4311-002 p9 calls Crosstalk an I/O system "compatible with some XIO boards". Public Linux calls the same thing xtalk | 007-3439-002 pp28, 53; 007-4311-002 pp4, 8, 9 |
 | Crosstown | The XIO protocol carried outside an enclosure: STL levels converted to differential 3.45 V PECL and run over a cable of up to 3 m. Also the name of the board that does it. | established | 007-3439-002 pp53, 73, 93 |
 | Crosstown Converter board | A host-side XIO-slot board: an XC chip plus external cable connectors. | established | 007-3439-002 p93 |
-| XC (Crosstown Converter) chip | An ASIC that converts STL to PECL and back. | established (existence and function); register interface unknown. Settling test: none held; no census here covers an XC chip, and the manual pages cited describe the board, not registers. Test that would settle it: a converter-specific register access in the Xbow link bring-up of a PROM or kernel, found by the link census with the converter's widget or port; none is recorded, so the end state today is unknown, no software dependency | 007-3439-002 p92 |
+| XC (Crosstown Converter) chip | An ASIC that converts STL to PECL and back. | established (existence and function, first generation: 007-3439-002 p92). Whether the Xtown2 converter is an XC part or the Xbridge's own port logic is unresolved (inferred at best): 007-4311-002 p4 names XC chips on the single-ended side, 007-4240-002 p248 calls the Xbridge the "crosstown ASIC"; see the glossary section. Register interface unknown. Settling test: none held; no census here covers an XC chip, and the manual pages cited describe the board, not registers. Test that would settle it: a converter-specific register access in the Xbow link bring-up of a PROM or kernel, found by the link census with the converter's widget or port; none is recorded, so the end state today is unknown, no software dependency | 007-3439-002 p92 |
 | XTOWN | Short name, in the Onyx2 rack guide, for the compute-module XIO board that carries a pipe's cable out. | established | 007-3457-005 pp5, 14, 48 |
 | KTOWN | The board in the graphics module that receives the cable and feeds the pipe boards. Origin2000/Onyx2 generation. NIC name `KTOWN`, part 030-1067. | established | 007-3457-005 pp14, 48; irsaudit; captures |
 | Ktown2 | The same role for the Origin 3000 / Onyx 3000 / Onyx 350 generation. One per G-brick, two connectors, one per pipe. NIC name `KTOWN2`, part 030-1593. | established | 007-4264-001 pp8, 17, 20; 007-4264-002 pp10, 39; irsaudit |
@@ -85,7 +85,7 @@ needed because the pipe boards sit in a midplane enclosure of their own, but no 
 | Property | Value | Grade and source |
 |---|---|---|
 | Signalling | differential; carries the Crosstalk protocol | established, 007-4311-002 p8 |
-| Cable | a NUMAlink 3 style cable. The Origin 300 guide says the Crosstown2 connection "is made with a NUMAlink 3 cable"; the Onyx 3000 guides draw Xtown2 and NUMAlink as separate cable kinds in the same figures. | established as printed; whether the cables are interchangeable is unknown. Settling test: compare the cable part numbers and connector drawings for NUMAlink 3 and Xtown2 in the Onyx 3000 and Origin 300 cabling chapters (007-4311-002, 007-4240-002); one part number for both settles it as interchangeable, distinct numbers with different connectors as not |
+| Cable | a NUMAlink 3 style cable. The Origin 300 guide says the Crosstown2 connection "is made with a NUMAlink 3 cable"; the Onyx 3000 guides draw Xtown2 and NUMAlink as separate cable kinds in the same figures. | established as printed. Interchangeable: **inferred**. 007-4311-002 p39 says a G-brick pipe connects to an I- or X-brick Xtown2 channel "via a NUMAlink cable", and 007-4365-002 p8 says "a NUMAlink 3 cable"; 007-4264-001 p20 and the figure labels of 007-4311-002 p43 call the same connection an Xtown2 cable, and the figures draw the two as separate cable kinds. A text search of 007-4311-002, 007-4240-002, 007-4264-001, 007-4264-002 and 007-4365-002 finds no cable part number, so the part-number comparison cannot be made from them; a cable parts list or a one-wire cable record would settle it |
 | Speed | 800 MB/s or 1.2 GB/s each direction. Ports "support two speeds, 800 MB/sec and 1200 MB/sec, which can be selected with software" | established, 007-4240-002 p135 |
 | Speed readout | the L1 `ioport` command reports an I/O port at 400 MHz or 600 MHz; the C-brick (Bedrock) port falls back to 400 MHz when no I/O is attached | established, 007-4240-002 p248. 400 MHz and 600 MHz against 800 MB/s and 1200 MB/s is the inferred pairing (two bytes per clock) |
 | Extra signals | the system-control figures label Xtown2 as carrying RS-422 signals: the L1 controllers of the C-brick and the I-, P- or X-brick talk over the same cable | established, 007-4240-002 p71, pp83-84; 007-4311-002 p43 |
@@ -195,7 +195,7 @@ transcription and nothing in it is graded above inferred without a second source
   goes to its own slot, `0x788` bytes into the first argument; a `GE` match goes to a slot at `0x490`;
   every other record is skipped. The two slots hold the same field layout.
 - **Inferred:** the first argument is the pipe's board state, so the Ktown record is kept next to the geometry-board record.
-  Nothing in `kona.a` reads the Ktown slot back by that displacement. **Unknown:** what, if anything, consumes
+  Nothing in `kona.a` reads the Ktown slot back by that displacement, other than one save-and-restore around the board-structure ioctl (see the unknowns table). **Unknown:** what, if anything, consumes
   it; `gfxinit` (which `gfxinfo` is a link to, 6.5.30 `usr/gfx`) carries a bare `KT` string at `0x27d18`, in a run of pipe board labels (`RM0`..`RM3`, `TM0`..`TM3`, `BP`, `DG`, `DGOPT`).
   **Software expectation** that the label exists; **inferred** that `gfxinfo -v` prints it for the Ktown record (the print path was not disassembled).
 - **Established** (`hinv`, `configmon`, `icrash`, 6.5.30): the `KTOWN` string is in `configmon`
@@ -238,13 +238,15 @@ part number against a list of nine-character prefixes. A match sets a board type
 | 030-0956- | `0x27` | Linux `KLTYPE_VME` | software expectation |
 | 030-0880- | no type returned | sets bit 7 of a flag byte through the caller's pointer; the use of the flag was not traced | software expectation |
 
+030-1250 and 030-1252 are two prefixes for one board type: both reach the same assignment (`0x26`), so the PROM does not tell the cabinet's bridge board (030-1250) from its XIO interface board (030-1252); the roles in the part table come from the captures and the shipped header, not from the PROM.
+
 The type values and names are the public Linux board types (`asm/sn/klconfig.h`: `KLTYPE_BASEIO` is
 `0x21`, `KLTYPE_HAROLD` is `0x26`, `KLCLASS_IO` is `0x20`). The 030-1264 row is the Crosstown fact:
 **software expectation** that the PROM folds the Origin 200's Crosstown board into the base I/O board type, not a
 separate one, and that in the captures its record (`XBOX_EXT`) arrives on the same hardware-graph
 vertex as the `IP29` motherboard record (both under `io1/MotherBoard`). **Inferred:** that the
 Crosstown board's identity memory shares the motherboard Bridge's one-wire chain.
-**Unknown:** why the PROM treats it as base I/O; the identity of type `0x2a`.
+The routine has a compare of its own for 030-1264 that assigns `0x21`, the same assignment as seven other base I/O prefixes, so `0x21` is the PROM's explicit choice for this board and not a fall-through default (IP27 PROM 6.156, compares at `0x1fc418c0` onward). A null or empty identity text also yields `0x21` (`0x1fc41568`, `0x1fc41748`), and text that matches no prefix yields 0; those are separate paths. **Unknown:** why SGI chose base I/O for the Crosstown board; the identity of type `0x2a`.
 
 ### Names in IRIX's board tables
 
@@ -287,13 +289,13 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
 |---|---|---|
 | Is the host-side XTOWN board electrically transparent, or does it present a widget or an identity memory? | Decides whether anything on the host side has state to describe. | `hinv -vm` and the PROM `hinv -v` of an Onyx2 rack with an XTOWN in a slot, first with the cable attached to a pipe and then with no cable. A board line for the XTOWN, or the Crossbow port reporting a live link with no cable, means it is not transparent. Only existing captures are used; the captures read here show no XTOWN line. |
 | Is the first-generation link retimed or only level-shifted at each end? | Decides whether the converters add latency or state. The glossary says the XC chip converts "STL protocol to PECL", which suggests more than levels. | A published XC datasheet or SGI patent, or a measured uncached read round trip through an XTOWN and KTOWN pair against a pipe in a slot of the same Crossbow. |
-| Link width and speed in the first generation (8 or 16 bit; clock) | Fixes what the pipe's LLP size bit should report. | Read the XG status word's LLP-size bit on a running Onyx2 pipe (`irsaudit` prints "8-bit" or "16-bit"), or a captured `irsaudit` LLP report. The manual says only that ports are programmable. |
+| Link width and speed in the first generation (8 or 16 bit; clock) | Fixes what the pipe's LLP size bit should report. | Read the XG status word's LLP-size bit on a running Onyx2 pipe (`irsaudit` prints "8-bit" or "16-bit"), or a captured `irsaudit` LLP report. No captured report is held and `irsaudit` is not among the files read for this page, so its code was not read. What is known: the Crossbow negotiates the port width to the narrower end (see [Crosstalk](../crosstalk/README.md)), and the public IRIX source has a force-8-bit control bit that appears only in a register-name table. No source or manual read gives the width or clock of a first-generation cable link, so it stays **unknown**. |
 | Does the XC chip have a control or status register? | If yes it is a device with state; if no, the converters are passive. | Compare a Crossbow port and widget register dump of a rack slot holding an XTOWN with the cable attached, against a slot holding an ordinary XIO board; a register that differs is XC state. Without hardware, a PROM or kernel store aimed at an XTOWN slot's address space that no listed widget owns. None was looked for in the code; only strings were searched. |
 | What the P-brick and X-brick host interface card does to the Xtown2 link, and whether the brick-side converter is an XC chip or the Xbridge itself | Whether a second-generation converter has state of its own. 007-4311-002 names XC chips; 007-4240-002 p248 calls the Xbridge the "crosstown ASIC". | An X-brick or P-brick `hinv -vm` listing with the host interface card shown as a board, or an L1 `version`/`ioport` capture that names it. |
-| How the 800 MB/s or 1.2 GB/s speed is selected | Which register or L1 setting changes the Xtown2 rate. | The L1 `ioport <speed>` command (007-4240-002 p248) writes it. A trace of the L1 firmware's handler (not read here) or the XBridge port speed bits after the command. |
+| How the 800 MB/s or 1.2 GB/s speed is selected | Which register or L1 setting changes the Xtown2 rate. | The L1 `ioport <speed>` command (007-4240-002 p248) writes it. Routes tried: the held IP35 PROM image has no string for the setting, and no C-brick or I-brick L1 firmware image is held (the other firmware image held, `mmscfw.bin`, carries no `ioport` text). A trace of an L1 firmware image's handler, or the Xbridge port speed bits after the command, would settle it. |
 | Part numbers of the host-side XTOWN boards | Needed to name them. | A shipped binary, manual or a captured one-wire record. The part list gives 030-0846-001 and 030-1280-001 as Origin 2000 XIO-to-Xtown adapters. Neither is a fact until a second source names it. |
 | Whether `KTOWN` and `KTOWN2` differ in anything software sees | Does a generation check exist anywhere. | Only the name and part prefix are checked, in `irsaudit` and the five-character compare. A binary that compares six characters would be the counterexample; none found. |
-| What consumes the stored Ktown record | Whether any user program depends on it. | Search `gfxinit`, `gfxinfo` and the kernel for loads from the Ktown slot offset. `kona.a` has none at the displacement. |
+| What consumes the stored Ktown record | Whether any user program depends on it. | Search `gfxinit`, `gfxinfo` and the kernel for loads from the Ktown slot offset. In the IP27 6.5.30 kernel image the pipe driver code (`kona_*`, the `KONAprivate` ioctl routine and `nic_xg_vertex_info`) touches the slot (displacement `0x788`) at one place only: the ioctl that copies in a replacement board structure of 1912 bytes saves the 76-byte Ktown slot and the 76-byte geometry-board slot to the stack first and writes them back afterwards, so the user-supplied copy cannot overwrite the stored records (**software expectation**, disassembly; the purpose is inferred). No load of the slot's fields exists in that range. `gfxinit` and `gfxinfo` are not among the files read, so a user-level consumer is not ruled out; the IP35 kernel image is not held. |
 | Whether a direct Origin 200 to pipe link works | Topology of the unsupported Origin 200 graphics build. | A capture of an Origin 200 with a single module and a pipe cabled from the Crosstown board. The only report (one forum post) says the base I/O feed passes through the cabinet's Crossbow, so it does not work. |
 | What the letters K and X stand for | Naming only. | A document that expands them. None read does. |
 
@@ -313,26 +315,6 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
 - The `ktown` row of the [naming audit](../../references/interconnect-naming.md) table still reads "inferred / unknown" and
   predates that page's own correction note. Published manuals (007-3439-002 p73, 007-3457-005 pp14, 48) and
   shipped binaries (`irsaudit`, `kona.a`, `configmon`, `icrash`) name it, so it is an SGI term.
-
-## Corrections (2026-11-10)
-
-A checker re-read the page against the primary sources. Six reports, of which six were confirmed (the second
-and fifth partly in what they implied, noted below), and one unchecked item was partly confirmed:
-
-- `hinv` does not carry the `KTOWN` string; only `configmon`, `icrash` and the `kona` archive do. Fixed in the
-  software section. `hinv` prints whatever name the board record holds.
-- The 030-1067 prefix is in the 6.5.30 `irsaudit` only. The 6.5 base program has no part string. The part table
-  now says so, which also removes the contradiction with the `irsaudit` bullet.
-- XIO equals Crosstalk was graded established on pages that do not say so. Regraded inferred, with the pages
-  that define each name and the Hub bandwidth table that labels the port "Crosstalk".
-- 030-1250 was called the cabinet's PCI backplane. The shipped header groups it as the cabinet's bridge board
-  beside the midplane (030-1251) and the Xtown board (030-1252). Role corrected; the PROM type result is unchanged.
-- 007-4240-002 p248 calls the brick-side Xbridge the "crosstown ASIC". Added to the XC discussion and the
-  unknowns table; the XC-versus-Xbridge identity of the Xtown2 converter stays unresolved.
-- The Onyx 3000 I-brick speed is 1200 MB/s in 007-4264-001 p2 and 800 MB/s in 007-4264-002 p8. The "agree per
-  product" wording was wrong; both figures are now stated and listed under disagreements.
-- Unchecked item: the `gfxinfo` `KT` claim. `gfxinfo` is a link to `gfxinit`, which holds a `KT` label among
-  pipe board labels. The label is established; that it is printed from the Ktown record is inferred.
 
 ## Related pages
 
