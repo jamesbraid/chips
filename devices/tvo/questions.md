@@ -6,7 +6,7 @@ owner's agreement first, and none is proposed because the first four have a docu
 | # | Unknown | Smallest test | Route class |
 |---|---|---|---|
 | 1 | What the breakout box does with each command byte (0x98, 0x99, 0x9a, 0x9b, 0xa0, 0xa2, 0xa3, 0xa4), and the meaning of the zero or one byte after the length | the box's operating firmware, not in any held package (`vbob` ships only boot and flash images); or a bus capture | missing source |
-| 2 | How the board configures itself with no logic download, and its clock programming | a netlist, board photograph or configuration-device dump of part 030-1511 | missing source |
+| 2 | How the board configures itself with no logic download, and its clock programming | a netlist, board photograph or configuration-device dump of part 030-1511; for the clock words, the video-output chip's PLL register description, or a trace of the diagnostic's option clock routine against a model | missing source |
 | 3 | Whether a TVO fits an Onyx2 IR2 pipe | an Onyx2 or DG5-2 hardware guide table of option boards, or a capture with option type 3 on an IR2 pipe | missing document |
 | 4 | Which Onyx 3000 pipe of the published two-pipe capture carries the option | the full `hinv -vm` of that post (the held lines omit the option record) | missing capture |
 | 5 | The meaning of data format codes 3 to 9. The values the format loader writes to the pixel mux low bits are recorded in [registers.md](registers.md); what they select is inferred | the X module's data-format request caller and the format table it reads | software now |
