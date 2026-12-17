@@ -42,8 +42,38 @@ to manage that position.
 | `0x2b` | LOCATE | Position to a logical object counted from beginning of tape; Linux issues it (as `SEEK_10`) for `mt seek` and NetBSD for its locate ioctls. |
 | `0x34` | READ POSITION | Current logical position; Linux and NetBSD use it, OpenBSD does not. |
 
-Rating for the table: software expectation (the three drivers), read in each driver's tree. None of the opcodes is tied to IRIX by this
-page; which ones IRIX's tools issue is unknown (see the Origin 200 page).
+Rating for the table: software expectation (the three drivers), read in each driver's tree.
+
+### Which opcodes IRIX issues
+
+IRIX's `mt` does not build commands; it makes tape ioctls and the kernel tape driver issues every command. Read in the IRIX 6.5.7 tape driver
+(its opcode list and each command builder); the 6.5.30 kernel binary was not compared. **established** for 6.5.7, **software expectation** for the guest.
+
+| Opcode | IRIX issues it | When |
+|---|---|---|
+| `0x00` TEST UNIT READY | yes | Readiness checks on open and before motion. |
+| `0x01` REWIND | yes | Rewind ioctl and close on a rewind device. |
+| `0x03` REQUEST SENSE | not by the tape driver | The SCSI host-adapter layer fetches sense; the tape driver reads the returned sense. |
+| `0x05` READ BLOCK LIMITS | yes | On each open; an error is ignored. |
+| `0x08` / `0x0a` READ(6) / WRITE(6) | yes | Fixed or variable per the device minor number. |
+| `0x0c` SEEK BLOCK | yes, SCSI-1 drives only | Seek ioctl when the drive's INQUIRY version is below 2 and the table entry has no fast-seek flag. |
+| `0x10` WRITE FILEMARKS | yes | Weof ioctl, and one at close after writing. |
+| `0x11` SPACE | yes | Records, filemarks, setmarks, and end of data, forward and back. |
+| `0x12` INQUIRY | by the SCSI layer | Drive identification; the tape driver keeps the result. |
+| `0x15` MODE SELECT | yes | On open (errors ignored), after load, and for block size, density, compression, audio and similar ioctls; PF bit set when the INQUIRY version is above 1; always a block descriptor of 8 bytes with buffered mode set. |
+| `0x19` ERASE | yes | `mt erase`. |
+| `0x1a` MODE SENSE | yes | On open, before the mode select, and on each state check; page 0 plus vendor and compression pages for drives whose table entry needs them. |
+| `0x1b` LOAD/UNLOAD | yes | Load, unload, offline and retension (bit 1). |
+| `0x1e` PREVENT/ALLOW MEDIUM REMOVAL | yes, only when the table entry has the prevent flag | Prevent on an exclusive open, allow on close. The ARCHIVE Python DDS-1 and DDS-2 entries carry the flag; the generic entry for an unrecognised drive does not, so IRIX never issues it to one. |
+| `0x2b` LOCATE | yes, SCSI-2 and later | Seek and partition ioctls. |
+| `0x34` READ POSITION | yes, SCSI-2 and later | Block-number queries for status and seek. |
+| `0x4d` LOG SENSE | yes | A diagnostic ioctl only. |
+| `0x02` REQUEST BLOCK ADDRESS | yes, SCSI-1 drives only | The block-number query where READ POSITION is not used. |
+| `0x0e` vendor locate | yes, one vendor's drives only | Not a DAT. |
+| RESERVE, RELEASE, LOG SELECT | no | None of the three is built by the tape driver. |
+
+READ POSITION and LOCATE depend on the version byte of INQUIRY, so a target that reports a SCSI-1 version is addressed with the older seek command instead. **established**
+(6.5.7 source).
 
 ## Mount sequence (OpenBSD `st_mount_tape`)
 
@@ -89,9 +119,26 @@ drivers diverge (reading of the drivers; only OpenBSD re-checked here):
   OVERFLOW. The three forms a target can report are early warning with the data written (NO SENSE plus the flag), a write that could not
   complete (VOLUME OVERFLOW plus the flag), and a read or space past the end (MEDIUM ERROR plus the flag).
 
-What IRIX accepts for each condition is **unknown**; a capture of its tools against a drive, or against any target that reports each form,
-would settle it.
+### What IRIX accepts
 
+Read in the IRIX 6.5.7 tape driver's sense interpreter; the 6.5.30 kernel binary was not compared. **established** for 6.5.7.
+IRIX keys on the sense key first, then on the filemark, end-of-medium and incorrect-length flags and the residue; a check condition is an error only
+when the residue cannot be handed back as a short transfer.
+
+| Condition | Target reports | IRIX does |
+|---|---|---|
+| Filemark | NO SENSE plus the filemark flag, residue valid | Remembers it was at a filemark and returns the residue as a short count (zero bytes for a read that hit it); not an error. |
+| End of data on a read or forward space | BLANK CHECK, no filemark flag (the additional sense code is not tested in this path) | Remembers end of data. A read with a residue smaller than the request returns short; a residue equal to or above the request is an out-of-space error. No residue is not an error, and the error comes on the next command. A space-to-end-of-data that ends here is a success. |
+| Beginning of medium spacing backwards | BLANK CHECK on a backward command | Treated as beginning of tape; the direction, not ASCQ `0x04`, decides. |
+| Early warning | NO SENSE plus the end-of-medium flag | Remembers early warning, not physical end. A write with a residue below the request length returns short; a residue equal to the request is an out-of-space error; no residue means the write took and the error is deferred. For a read the residue may equal the request. |
+| End of medium on a write that could not complete | VOLUME OVERFLOW plus the end-of-medium flag | Remembers early warning. A write residue up to the request length is returned as a short write; no residue with a deferred report is an out-of-space error. For ordinary drive types (the older QIC, 8 mm and similar) it also marks physical end of medium; for DAT it is early warning only. |
+| MEDIUM ERROR with end-of-medium and ASC/ASCQ `0x00`/`0x02` | | Accepted as end of medium only for a listed set of DLT, STK, NTP and similar drives; for any other type, including DDS, it is an unrecoverable media error and an I/O error. |
+| Incorrect length, valid residue | NO SENSE plus the ILI flag | Negative residue (record longer than the request) is an error, `ENOMEM`; positive residue is a short read. |
+| NO SENSE with none of the flags | | Reports "check condition with unknown cause" and carries on. |
+
+A target for a DDS drive should therefore use NO SENSE plus the filemark, end-of-medium or ILI flag and BLANK CHECK (ASC/ASCQ `0x00`/`0x05`, as the other drivers expect) for end of data,
+with a valid information field. It must not use MEDIUM ERROR for the physical end of tape. What the shipped IRIX does differently on a real
+Origin 200 drive is unknown only to the extent the drive's table entry is the generic one: an unrecognised drive takes the same sense paths.
 ## Behaviour checklist
 
 | Section | Answer |
@@ -102,10 +149,10 @@ would settle it.
 | interrupts | Not applicable: a SCSI target signals completion on the bus, and the interrupt belongs to the host adapter |
 | DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page |
 | byte order | Not applicable: the command fields are bytes and big-endian multi-byte counts as the SCSI standards print them |
-| error behaviour | [Boundary conditions and sense](#boundary-conditions-and-sense) |
+| error behaviour | [Boundary conditions and sense](#boundary-conditions-and-sense); IRIX's handling is in [What IRIX accepts](#what-irix-accepts) |
 | timing and ordering | [Mount sequence](#mount-sequence-openbsd-st_mount_tape) |
 | revision differences | Unknown: the DDS generation of the Origin 200 drive, see [the drive identity page](../../platforms/ip27/scsi-tape-identity.md); would be settled by the drive's own manual or an INQUIRY capture of it |
-| software expectations | [Identity a guest keys on](#identity-a-guest-keys-on) and [Commands](#commands) |
+| software expectations | [Identity a guest keys on](#identity-a-guest-keys-on), [Commands](#commands) and [Which opcodes IRIX issues](#which-opcodes-irix-issues) |
 | pixel formats and arithmetic | Not applicable: a tape drive carries no pixel data |
 | algorithms | [Fixed versus variable records](#fixed-versus-variable-records) |
 | errata and driver workarounds | [Boundary conditions and sense](#boundary-conditions-and-sense): the three drivers differ on beginning and end of medium |
