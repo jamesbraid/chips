@@ -40,14 +40,15 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - Port parameters hold the maximum burst (9:0), null timeout (15:10), maximum retry (25:16), data-available select
   (27:26), first-error and squash-error enables (29 and 30) and one virtual-channel error enable per channel (34:31).
   The header names a reset-defaults value for them, `0x7a3ff1bf0` as the header's macro builds it. The header gives no
-  source for it, so it is inferred as a header claim and not a hardware reset value.
+  source for it, so it is inferred as a header claim. The PROM 6.210 register table lists the same word (see
+  [Reset values](#reset-values)); that is a software expectation, and neither is a hardware reset read.
 - Channel age holds a request injection age (7:0) and a reply injection age (15:8). The header's comment says a higher
   reply age gives replies priority over requests when the network is saturated. That is inferred from the comment.
 
 ## Errors and the network interrupt
 
 - Port errors holds eight-bit sequence-number, check-bit and retry counts (7:0, 15:8, 23:16), four-bit tail-timeout
-  and FIFO-overflow counts (27:24, 31:28), four-bit external and internal short, long and bad-header counts (35:32 to
+  and FIFO-overflow counts (27:24, 31:28), four-bit external short, long and bad-header counts and internal short and long counts (35:32 to
   51:48), and a link-reset-in bit at 52. The header's comment says the eight-bit counters do not wrap and that bits 52
   to 24 assert the network interface interrupt. The interrupt statement is inferred from the comment. The header does
   not say which processor-interface pending bit, if any, receives it.
@@ -80,6 +81,8 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 The headers state no reset value for any register, and no read of the port on hardware is recorded, so the hardware reset is unknown. The stock IP35 PROM 6.210 carries a register table with a reset value for each register and programs the port at bring-up (see [Bring-up](#bring-up-and-software-expectations)). `registers.toml` records the table's values as established in the retools sense (the source states them); as a prose rating they are a software expectation, and the PROM runs after the hardware's own reset. Settled by: a Bedrock specification, or a read
 of each register after PROM hand-off on an Origin 300 with the PROM-written ones excluded.
 One reset fact is stated: the port sideband register is not cleared on reset (the header, inferred from a comment).
+The PROM table nevertheless lists 0 for sideband, as it does for the other registers; that is the table's initial
+value, and the header's statement is the only source on whether a reset clears it.
 The QEMU model presents zero in every register after reset except the sideband word, which it keeps. That is an
 emulator choice made for a deterministic start, not a hardware value; it differs from the table's `0x100` for channel
 control and the header macro for port parameters, which the PROM rewrites at bring-up anyway.
@@ -272,7 +275,9 @@ against another copy, so treat them as inferred locators.
 ## What is unknown
 
 - Reset values of every register. The headers give none.
-- What writes to port errors and to port sideband do. Neither header comment says.
+- What writes to port errors and to port sideband do. Neither header comment says, although the PROM and the IRIX 6.5.30
+  kernel both write 0 to them (the unit lists both as read-only, from the header). Settled by: a write of a nonzero
+  value then a read on a node controller, or a Bedrock specification.
 - Whether the reset enable also gates a local reset.
 - Whether a read of port error clear clears the latched errors on the Bedrock (software expects it; see Errors).
 - The meaning of port status values 0, 2 and 3, and of status bit 0.

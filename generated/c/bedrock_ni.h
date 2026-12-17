@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 04d5ffad594b1763f0ae5bf21018846c021831d98979a127f60036b8abad3823 */
+/* input sha256 8ab9d01e49d64a2260efce22eb2d0d53a4e422737e9fe396b3611dc197d24445 */
 /* Bedrock network interface (NI) registers: field layouts, port error bits and
  * routing tables */
 #ifndef BEDROCK_NI_GEN_H
@@ -193,7 +193,8 @@
  * Latched link-port and problem-message errors. The header's comment says reads
  * do not change the register and bits 52 to 24 assert the network interface
  * interrupt (inferred from the comment). The header's comment says the
- * eight-bit counters do not wrap.
+ * eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0
+ * to it after reading the error clear register; what a write does is unknown.
  */
 /* port_errors: r64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */
@@ -283,9 +284,10 @@
 
 /*
  * Sideband data for the header registers and extra error data. The header says
- * this register is not cleared on reset. Its write effect is not stated, so the
- * access direction is taken from the header's description as data the port
- * provides.
+ * this register is not cleared on reset, although the PROM table lists 0 as its
+ * initial value. Its write effect is not stated; the PROM writes 0 to it at
+ * power-on, so a write is accepted. The access direction is taken from the
+ * header's description as data the port provides.
  */
 /* port_sideband: r64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */

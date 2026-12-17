@@ -1,7 +1,7 @@
 unit = "bedrock_ni"
 prefix = "BEDROCK_NI"
 title = "Bedrock network interface (NI) registers: field layouts, port error bits and routing tables"
-doc = "Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value, so every reset is unknown, except one software default the headers name without a source."
+doc = "Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); the headers name one more, the port parameters default, which is the same word."
 from = "Linux 2.5.40 SN1 register headers: names, offsets and field layouts"
 public_from = ["Linux 2.5.40", "shipped IRIX"]
 
@@ -9,7 +9,7 @@ public_from = ["Linux 2.5.40", "shipped IRIX"]
 offset_macro = "bare"
 
 [constants]
-PORT_PARMS_HEADER_DEFAULT = { value = 0x7a3ff1bf0, grade = "inferred", doc = "Value the header's reset-defaults macro builds for the port parameters: virtual-channel errors 0xf, first error enabled, maximum retry 0x3ff, null timeout 6, maximum burst 0x3f0. The header names it as the reset default and gives no source for it, so it is a header claim, not a hardware reset value." }
+PORT_PARMS_HEADER_DEFAULT = { value = 0x7a3ff1bf0, grade = "inferred", doc = "Value the header's reset-defaults macro builds for the port parameters: virtual-channel errors 0xf, first error enabled, maximum retry 0x3ff, null timeout 6, maximum burst 0x3f0. The header names it as the reset default and gives no source for it, so it is a header claim, not a hardware reset value. The stock PROM register table lists the same word as the port parameters reset." }
 
 [registers.port_status]
 offset = 0x680000
@@ -145,7 +145,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_ERRORS at image offset 0x160780 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap."
+doc = "Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown."
 
 [registers.port_errors.fields]
 sn_error_count = { bits = [7, 0], grade = "established", doc = "Sequence-number error count, eight bits." }
@@ -197,7 +197,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_SIDEBAND at image offset 0x1607c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Sideband data for the header registers and extra error data. The header says this register is not cleared on reset. Its write effect is not stated, so the access direction is taken from the header's description as data the port provides."
+doc = "Sideband data for the header registers and extra error data. The header says this register is not cleared on reset, although the PROM table lists 0 as its initial value. Its write effect is not stated; the PROM writes 0 to it at power-on, so a write is accepted. The access direction is taken from the header's description as data the port provides."
 
 [registers.port_sideband.fields]
 sideband = { bits = [7, 0], grade = "established" }

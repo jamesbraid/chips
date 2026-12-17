@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 04d5ffad594b1763f0ae5bf21018846c021831d98979a127f60036b8abad3823
+// input sha256 8ab9d01e49d64a2260efce22eb2d0d53a4e422737e9fe396b3611dc197d24445
 // Bedrock network interface (NI) registers: field layouts, port error bits and routing tables
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -643,7 +643,7 @@ pub mod port_header_b {
         }
     }
 }
-/// Sideband data for the header registers and extra error data. The header says this register is not cleared on reset. Its write effect is not stated, so (established)
+/// Sideband data for the header registers and extra error data. The header says this register is not cleared on reset, although the PROM table lists 0 as (established)
 pub mod port_sideband {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x680118;

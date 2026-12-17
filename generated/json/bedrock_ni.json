@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "04d5ffad594b1763f0ae5bf21018846c021831d98979a127f60036b8abad3823",
+ "input_sha256": "8ab9d01e49d64a2260efce22eb2d0d53a4e422737e9fe396b3611dc197d24445",
  "schema": "defs-flat/1",
  "source": "devices/bedrock_ni/registers.toml",
  "profile": "public",

@@ -1,11 +1,11 @@
 <!-- generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 04d5ffad594b1763f0ae5bf21018846c021831d98979a127f60036b8abad3823 -->
+<!-- input sha256 8ab9d01e49d64a2260efce22eb2d0d53a4e422737e9fe396b3611dc197d24445 -->
 
 # Bedrock network interface (NI) registers: field layouts, port error bits and routing tables
 
-Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value, so every reset is unknown, except one software default the headers name without a source.
+Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); the headers name one more, the port parameters default, which is the same word.
 
 Unit `bedrock_ni`, macro prefix `BEDROCK_NI`.
 Default source: Linux 2.5.40 SN1 register headers: names, offsets and field layouts.
@@ -126,7 +126,7 @@ Age at which request and reply packets enter the fabric. The header's comment sa
 
 ### Register `port_errors`
 
-Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap.
+Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ Second half of the header of an erroring packet, as the header's union lays it o
 
 ### Register `port_sideband`
 
-Sideband data for the header registers and extra error data. The header says this register is not cleared on reset. Its write effect is not stated, so the access direction is taken from the header's description as data the port provides.
+Sideband data for the header registers and extra error data. The header says this register is not cleared on reset, although the PROM table lists 0 as its initial value. Its write effect is not stated; the PROM writes 0 to it at power-on, so a write is accepted. The access direction is taken from the header's description as data the port provides.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -226,4 +226,4 @@ Next-hop table for the one-bit meta destination. The header names the table and 
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `PORT_PARMS_HEADER_DEFAULT` | 0x7a3ff1bf0 | inferred | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Value the header's reset-defaults macro builds for the port parameters: virtual-channel errors 0xf, first error enabled, maximum retry 0x3ff, null timeout 6, maximum burst 0x3f0. The header names it as the reset default and gives no source for it, so it is a header claim, not a hardware reset value. |
+| `PORT_PARMS_HEADER_DEFAULT` | 0x7a3ff1bf0 | inferred | Linux 2.5.40 SN1 register headers: names, offsets and field layouts | Value the header's reset-defaults macro builds for the port parameters: virtual-channel errors 0xf, first error enabled, maximum retry 0x3ff, null timeout 6, maximum burst 0x3f0. The header names it as the reset default and gives no source for it, so it is a header claim, not a hardware reset value. The stock PROM register table lists the same word as the port parameters reset. |
