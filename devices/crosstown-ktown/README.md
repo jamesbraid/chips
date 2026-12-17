@@ -312,9 +312,9 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
 - 007-4311-002 spells the second-generation channel Xtown2, 007-4240-002 and 007-4365-002 spell it
   Crosstown2, and 007-4264-001 uses Xtown2 for the cable and Ktown2 for the board. All are SGI usage for the
   same thing (007-4311-002 p8).
-- The `ktown` row of the [naming audit](../../references/interconnect-naming.md) table still reads "inferred / unknown" and
-  predates that page's own correction note. Published manuals (007-3439-002 p73, 007-3457-005 pp14, 48) and
-  shipped binaries (`irsaudit`, `kona.a`, `configmon`, `icrash`) name it, so it is an SGI term.
+- The [naming audit](../../references/interconnect-naming.md) table now rates `ktown` established as an SGI term.
+  Published manuals (007-3439-002 p73, 007-3457-005 pp14, 48) and shipped binaries (`irsaudit`, `kona.a`,
+  `configmon`, `icrash`) name it.
 
 ## Related pages
 
