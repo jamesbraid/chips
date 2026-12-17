@@ -1712,11 +1712,11 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "Intel 82371AB datasheet 290562-001 (April 1997) p.85"
-doc = "RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. The upper bank is reached only with RTCCFG bit 2 set."
+doc = "RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set."
 
 [registers.rtcei.fields]
 addr = { bits = [6, 0], grade = "established", doc = "Upper bank address." }
-nmi_dis = { bits = [7, 7], grade = "established", doc = "Aliased NMI enable, mirrors rtci bit 7 (specification update)." }
+nmi_dis = { bits = [7, 7], grade = "established", doc = "Aliased NMI enable, mirrors rtci bit 7 (specification update). Reads 1 after reset because port 0x70 bit 7 resets to 1 (inferred)." }
 
 [registers.rtced]
 space = "piix4_isa"

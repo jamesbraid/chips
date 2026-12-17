@@ -1,7 +1,7 @@
 """generated from devices/piix4/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 9419598440ab2c5e0a78081f4f4024eecd7686d44a9b3e8d221f0b1de5cd234d
+input sha256 2e3209ec74abb5dc4e337c6e20d58d8283eb1bb6ab3f5f57eb6ac2a968e799c1
 Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus) as wired in the Visual Workstation 320 and 540"""
 
 UNIT = 'piix4'

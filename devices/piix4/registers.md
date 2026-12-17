@@ -1,7 +1,7 @@
 <!-- generated from devices/piix4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9419598440ab2c5e0a78081f4f4024eecd7686d44a9b3e8d221f0b1de5cd234d -->
+<!-- input sha256 2e3209ec74abb5dc4e337c6e20d58d8283eb1bb6ab3f5f57eb6ac2a968e799c1 -->
 
 # Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus) as wired in the Visual Workstation 320 and 540
 
@@ -746,11 +746,11 @@ RTC data, lower 128-byte bank.
 
 ### Register `rtcei`
 
-RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. The upper bank is reached only with RTCCFG bit 2 set.
+RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `nmi_dis` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.85 | Aliased NMI enable, mirrors rtci bit 7 (specification update). |
+| 7 | `nmi_dis` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.85 | Aliased NMI enable, mirrors rtci bit 7 (specification update). Reads 1 after reset because port 0x70 bit 7 resets to 1 (inferred). |
 | 6:0 | `addr` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.85 | Upper bank address. |
 
 ### Register `rtced`
