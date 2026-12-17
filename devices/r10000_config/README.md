@@ -28,11 +28,30 @@ No R14000 or R16000 manual is held, so each item is inferred for those parts.
 | BE | 15 | MemEnd: 0 little-endian, 1 big-endian | from SysAD[15] |
 | SS | 18:16 | secondary-cache size: 0 is 512 KiB, then 1 MiB, 2, 4, 8, 16 MiB; 6 and 7 reserved | from SysAD[18:16] |
 | SC | 21:19 | SCClkDiv: 1 to 5 mean divide by 1, 1.5, 2, 2.5, 3; 0, 6, 7 reserved | from SysAD[21:19] |
-| (reserved) | 25:22 | read zero on the R10000 | 0 |
+| DSD | 24 | R12000 only: delay speculative dirty, read-only, settable only at boot; reserved and zero on the R10000; R14000 and R16000 unknown | from SysAD[24] |
+| (reserved) | 25, 23:22 | read zero | 0 |
 | DC | 28:26 | primary data cache size, hardwired 011 (32 KiB) | hardwired |
 | IC | 31:29 | primary instruction cache size, hardwired 011 (32 KiB) | hardwired |
 
-Established for the R10000 (R10000 manual pp. 164-166 and 256; the VR10000 manual's field table, printed p. 230, gives the same fields for the R10000 and R12000 columns). On the R12000, bit 24 is the DSD (delay speculative dirty) mode bit, read-only and settable only at boot. Mode-bit values the manual defines but Config does not hold (SysAD[28:25] SCClkTap, bit 30 ODrainSys, bit 31 cache test mode) are not visible in Config.
+Established for the R10000 (R10000 manual pp. 164-166 and 256; the VR10000 manual's field table, printed p. 230, gives the same fields for the R10000 and R12000 columns). The DSD row follows NEC UM4 (printed pp. 182 and 230, Table B-3 on p. 347). Mode-bit values the manual defines but Config does not hold (SysAD[28:25] SCClkTap, bit 30 ODrainSys, bit 31 cache test mode) are not visible in Config.
+
+## Clock-divisor codes
+
+Established (R10000 manual Table 8-1, p. 165; NEC UM4 Tables B-1, B-2 and C-1, pp. 346 and 357).
+
+| Code | R10000 EC (SysClkDiv) | R12000 EC | R12000A EC | R10000 SC (SCClkDiv) | R12000 SC |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | 1 | reserved | reserved | 1 | reserved |
+| 2 | 1.5 | reserved | reserved | 1.5 | 1.5 |
+| 3 | 2 | 2 | 2 | 2 | 2 |
+| 4 | 2.5 | 2.5 | 2.5 | 2.5 | 2.5 |
+| 5 | 3 | 3 | 3 | 3 | 3 |
+| 6 | 3.5 | 3.5 | 3.5 | reserved | reserved |
+| 7 | 4 | 4 | 4 | reserved | 4 (testing) |
+| 8 to 11 (0x8 to 0xb) | reserved | 4.5, 5, 5.5, 6 | 4.5, 5, 5.5, 6 | n/a | n/a |
+| 12 (0xc) | reserved | reserved | 7 | n/a | n/a |
+
+Code 0 is reserved in both fields and codes 13 to 15 in EC. Before the mode load EC defaults to divide by 1 and SC to divide by 3. R14000 and R16000: unknown, no manual held.
 
 ## Reset and the mode bits
 
@@ -71,7 +90,8 @@ MemEnd (bit 15) selects big-endian or little-endian for memory and device byte l
 | Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | software expectation for the image contents (shipped firmware); that the hardware replays it onto SysAD is inferred |
 | Origin 2000 195 MHz, 4 MiB | `0x1213a785` (bits 18:16 are 3), the encoding from IRIX 6.5.7 configuration data and the SGI service procedure | inferred (decoded from the IRIX data) |
 | Origin 300, Onyx 300, Fuel, Tezro (IP35) | the flash word, and the 500 and 600 MHz rows in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | inferred |
-| O2, Octane | board strap or module word | see the byte-order pages above; the O2 secondary block-size strap is unknown |
+| O2 | board strap or module word | see the byte-order pages above; the O2 secondary block-size strap is unknown |
+| Octane, Octane2 | module word, source unknown; the 4.17 PROM writes Config only to change K0 (and once the whole value 3), never to load a mode word | no measured mode word is held. A word an emulator machine description uses for the Octane2 (`0x001aa683`) is a compatibility choice, not a measurement, and is not evidence for the board. Unknown, settled by a raw Config read at reset before the PROM writes it, or a processor-module schematic ([Octane byte order](../../platforms/ip30/reset-byte-order.md)) |
 
 The IP27 flash holds the mode word inside an 80-byte configuration record laid over bytes `0x60` to `0xaf` (clocks, machine type, flash controller fields, firmware version). SGI's update procedure normally preserves the stored configuration and its reconfigure option sets CPU clock, Hub clock, machine type and cache capacity; all node boards in one Origin 2000 must match in speed (SGI diagnostic roadmap 108-0164-002, printed E-2, PDF page 106, and E-4, PDF page 108; E-3 holds only the jumper figures), and a node-to-node PROM copy needs equal clocks and equal secondary-cache capacities (IP27 PROM reference 108-0170-001, p. 4-34).
 
@@ -85,6 +105,7 @@ The IP27 flash holds the mode word inside an 80-byte configuration record laid o
 
 - Which Config bits software can write after reset (every part): a write-and-readback test on a part after a cold reset.
 - Whether the R14000 and R16000 keep the R12000 DSD bit: an R14000 or R16000 manual, or a boot-mode test.
+- Whether R12000 or R14000 errata change the Config fields or the SCClkTap text: an R12000 or R14000 errata sheet (none held).
 - How the hardware gets the IP27 or IP35 flash word onto SysAD at reset and whether a board strap can override it: a board schematic, or a bus capture at reset.
 
 ## Behaviour checklist
@@ -103,7 +124,7 @@ The IP27 flash holds the mode word inside an 80-byte configuration record laid o
 | software expectations | [Bring-up](#bring-up) |
 | pixel formats and arithmetic | Not applicable: Config holds no pixel or numeric data |
 | algorithms | Not applicable: Config computes nothing; it is a field register |
-| errata and driver workarounds | Unknown: the manual's only inline erratum near these fields revises the SCClkTap description (SysAD[28:25], not held in Config), and no driver workaround beyond the `0xb4` compare is recorded; would be settled by an R12000 or R14000 errata sheet (none held) |
+| errata and driver workarounds | Unknown: the manual's only inline erratum near these fields revises the SCClkTap description (SysAD[28:25], not held in Config), and no driver workaround beyond the `0xb4` compare is recorded; would be settled by an R12000 or R14000 errata sheet, which would show whether they change the Config fields or the SCClkTap text (none held: a Library search for both found only the R10000 errata and manual errata) |
 | board wiring | [Where the mode word comes from by board](#where-the-mode-word-comes-from-by-board) |
 
 Checklist: complete
