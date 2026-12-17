@@ -52,6 +52,12 @@ values above show what the part reports by default, which is consistent with
 model 2, revision 3, but do not show what an Octane board's part does. Transfer of
 any such address to the Octane2 is likewise unknown.
 
+IRIX does not depend on the address. The `if_ef` probe in the IP30 6.5.30 kernel (`IP30/unix`, sha256 `607a432f441d15f747d34d593a115c691bf87bcd16275114be894db31fae125b`; probe at
+`0xa8000000200bea94`, read in full) tries MII addresses 0 to 31 in turn, forms `(register 2 << 12) | (register 3 >> 4)` and keeps the first address whose value is
+`0x15f41`, `0x15f42`, `0x15f43`, `0x181441`, `0x20005c0` or `0x20005c1`. `0x15f42` is this part's identity (model 2) and `0x15f41` and `0x15f43` are its neighbours with
+the revision nibble dropped. So the kernel accepts the part wherever it answers and learns the address from the scan (software expectation: it shows what
+IRIX tolerates, not where the board straps the part).
+
 Three public linux-mips posts are reported to print this identity at MII address 1 (link up at 100 Mb/s on each):
 `20050709093403.GB1586@hattusa.textio` (2005-07-09, dual 195 MHz R10000 Octane, frontplane `030-0891-003`, HEART E, Bridge C, Linux
 2.6.12-ip30, half duplex), `42FB71D4.9040408@gentoo.org` (2005-08-11, an IP30 with no board revision given, full duplex) and
@@ -180,15 +186,31 @@ IP32 PROM names the same value `ICS1890-0` and the model-1 value `ICS1889-0` (so
 routine is described in `platforms/ip32/prom-firmware-arcs.md`). The IRIX IOC3 Ethernet driver's accept list
 for PHY identities is on the [IOC3 page](../ioc3/README.md).
 
+The IP30 6.5.30 kernel (see Address on the Octane for the file) also carries a table of per-identity register writes that
+the Ethernet driver applies after the probe. Each entry names an identity, an optional revision and unit, a register, a
+mask and a value, and the routine at `0xa8000000200bf3a0` read-modify-writes `(old & ~mask) | (value & mask)`. The ICS1890
+entry (identity `0x15f42`, also applied to `0x15f43`) sets bit 5 of register 18, the 10Base-T operations jabber-inhibit
+bit, for any revision (software expectation, table at `0xa800000020426840` read as data; which bit that is comes from this
+page's register map). The DP83840 entry sets bit 5 of register 23 in the same way. For this part the probe also takes link speed and duplex from register 17
+bits 15 and 14, the same QuickPoll bits the public NetBSD and OpenBSD drivers read. Neither public driver writes
+register 18 bit 5 or register 19 bit 10; they write register 19 as `0x0006` (OpenBSD) or `0x0001` (NetBSD), and the
+datasheet calls bits 2 and 1 reserved.
+
 ## Board wiring
 
 - The MII address is set by the LED pins at reset (register 16 bits 10 to 6) and is read-only afterwards
   (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions.
 - The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
-  (`devices/ioc3/boards.md`), including the three published Linux Octane captures that place this part at
-  address 1; those captures are carried there, not re-read here.
-- The PHY reset line on the Octane base I/O is not described in a held source; the IRIX IOC3 PHY-reset
-  sequence on the IOC3 page is the nearest expectation (inferred).
+  (`devices/ioc3/boards.md`) and carries the three published Linux Octane captures that report this part at
+  address 1. Those captures are not re-read here, so the address is unknown on this page (see Address on the Octane).
+- The PHY reset line is IOC3 GPIO pin 5 (software expectation). In the IP30 6.5.30 kernel (`IP30/unix`, sha256 above)
+  the `if_efattach` routine calls a short routine at `0xa8000000200bea24` that writes 0 to the pin 5 register (IOC3
+  offset `0x54`), writes `0x20` to the GPIO control register (offset `0x34`), waits 10 microseconds, writes 1 to pin 5 and
+  waits 500 microseconds (established for the sequence: read in full). The same sequence is in the IP35 build described on
+  the [IOC3 page](../ioc3/README.md), and its public Linux and OpenBSD headers name pin 5 the PHY reset. That the pin
+  drives this part's RESET input, and its polarity at the part, are inferred; the Octane schematic would settle them.
+  The part's reset needs only RESET low for two clock cycles, so the 10 microsecond pulse satisfies it
+  (established, datasheet printed p. 3), and 500 microseconds is a margin the datasheet does not require.
 
 ## Open questions
 
@@ -205,7 +227,9 @@ for PHY identities is on the [IOC3 page](../ioc3/README.md).
   bit only for the ICS1892. Register 18 bits 15 and 4 and the sense of register 16 bit 15 have no such matrix and stay open. Route: an
   ICS1892 or ICS1893 datasheet (none is held), or a part read.
 - **Register 19 bit 10 access.** The table says RW/0 while the text calls it a status bit that reflects the transmitted link
-  code word. The map treats it as a status field. Route: a part read.
+  code word. The map treats it as a status field. What software should assume: write zero to the bit (the RW/0 rule) and read
+  it only as the transmitted remote fault status; no public or IRIX driver written for this part writes or reads it, so
+  nothing depends on the other reading. Whether a write of one sticks stays unknown. Route: a part read.
 - **Reset of the pin-dependent registers.** Control bit 10 defaults to 1 only at PHY address 0; register 16 bits 10:6 follow the
   LED pins; register 19 bits 15:14 mirror the NOD/REP and HW/SW pins; register 17 bits 15:14 follow the pins and bit 3 has no
   default. The datasheet does not say which pins the Octane or the O2 strap. Route: a board description or a boot log that prints
