@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2905684ccdfdc339e7cd7ce868fbeb536a9a7a40f19b30cec9ae156c5885e8b6",
+ "input_sha256": "f502ee0735665b70e7b2c2b9e082be99efb3faab1546ca037c88ac91e4f0740c",
  "schema": "defs-flat/1",
  "source": "devices/tvo/registers.toml",
  "profile": "public",
@@ -17,7 +17,7 @@
    "stride": 1,
    "space": "dg_bus",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -26,7 +26,7 @@
    "name": "pixel_mux.bit6",
    "hi": 6,
    "lo": 6,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -35,7 +35,7 @@
    "name": "pixel_mux.mux",
    "hi": 5,
    "lo": 0,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -49,7 +49,7 @@
    "stride": 1,
    "space": "dg_bus",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -58,7 +58,7 @@
    "name": "option_mode.board_type",
    "hi": 12,
    "lo": 11,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -72,7 +72,7 @@
    "stride": 1,
    "space": "dg_bus",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -86,7 +86,7 @@
    "stride": 1,
    "space": "dg_bus",
    "reset": "unknown",
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -95,7 +95,7 @@
    "name": "BOARD_TYPE",
    "value": 3,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -104,7 +104,7 @@
    "name": "I2C_CTRL_ENABLE",
    "value": 193,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -113,7 +113,7 @@
    "name": "I2C_CTRL_RESET",
    "value": 128,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -122,7 +122,7 @@
    "name": "I2C_CTRL_START",
    "value": 197,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -131,7 +131,7 @@
    "name": "I2C_CTRL_STOP",
    "value": 195,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -140,7 +140,7 @@
    "name": "I2C_STATUS_BUSY",
    "value": 128,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -149,7 +149,7 @@
    "name": "I2C_STATUS_NOACK",
    "value": 8,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -158,7 +158,7 @@
    "name": "SLAVE_READ",
    "value": 239,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -167,7 +167,7 @@
    "name": "SLAVE_WRITE",
    "value": 238,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -176,7 +176,7 @@
    "name": "VOC_ID_0",
    "value": 94,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -185,7 +185,7 @@
    "name": "VOC_ID_1",
    "value": 95,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   },
   {
@@ -194,7 +194,7 @@
    "name": "VOC_ID_2",
    "value": 96,
    "count": 1,
-   "grade": "established",
+   "grade": "software expectation",
    "from": "display-generator firmware, read as a listing"
   }
  ]
