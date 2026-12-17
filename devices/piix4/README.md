@@ -4,7 +4,7 @@ Mode: **spec-backed**. The chip is Intel's PCI-to-ISA, IDE, USB, power managemen
 and specification update are held (see [documents](../../platforms/visws/documents.md)): *82371AB (PIIX4)* order number
 290562-001, April 1997 (preliminary, 284 pages), and *82371AB, 82371EB, 82371MB PIIX4 Specification Update* 297738-017,
 January 2002. Page numbers below are printed pages, which equal file pages. The update corrects the datasheet and wins
-where they differ. Registers: [registers.md](registers.md) (120 registers). Also called the PIIX4, the 82371AB, the southbridge, the ISA bridge or the "PIIX4 clock" (its RTC). Search names: F3 / function 3 INTPN and PIRQA#, RTC extended index (RTCEI) bit 7 and the NMI enable alias. The board is in
+where they differ. Registers: [registers.md](registers.md) (120 registers). The QEMU model's manual page is `docs/system/i386/sgi/piix4.rst` on the `sgi-origami` branch of the QEMU repository; it rates this chip's facts for the emulator and, on the points below, follows this page. Also called the PIIX4, the 82371AB, the southbridge, the ISA bridge or the "PIIX4 clock" (its RTC). Search names: F3 / function 3 INTPN and PIRQA#, RTC extended index (RTCEI) bit 7 and the NMI enable alias. The board is in
 [platforms/visws](../../platforms/visws/README.md).
 
 **Grades.** *Established*: a datasheet or update page states it (cited). What the shipped firmware or Windows NT HAL does, in a
@@ -85,7 +85,7 @@ code on [boot-and-detection](../../platforms/visws/boot-and-detection.md).
 - **Extended clock index bit 7 (`rtcei`).** The datasheet calls it reserved. Spec change 2 (p.13) makes it an aliased copy of
   the NMI enable bit of port 0x70 (NMIEN bit 7): the bit always reads the current NMI enable state, it is not separate storage
   (established, update p.13; the datasheet's
-  Table 5 calls the register read/write).
+  Table 5 calls the register read/write). The update's words are "must always reflect the state of the NMI Enable bit, NMIEN[7] in IO space 70h", so the bit follows port 0x70 bit 7 and has no reset value of its own. Port 0x70 bit 7 resets to 1, NMI disabled (datasheet p.84, established), so the alias reads 1 after reset (inferred from the alias). What a read of the index gives in bits 6:0 is not stated by either document (unknown; would be settled by a read of port 0x72 on a real chip). The QEMU manual page calls the bit reserved, which is the 1997 datasheet's wording and predates the update; the page is out of date there and should follow the update, while the model already implements the alias.
 - **The firmware writes the SMBus base.** The main module's function 3 attach, read in full, writes `f3_smbba` = 0x0fd0 and
   `f3_smbhstcfg` = 0x09 and runs one block transaction (see the table above). Neither HAL build touches them.
 - **XBCS clears two chip selects.** The firmware's 0xf4 write sets bits 7, 6 and 2 and the coprocessor and mouse functions
@@ -143,14 +143,14 @@ The 120 registers of the four PCI functions and the power management, SMBus, bus
 
 ## Reset values
 
-- Register defaults are the datasheet's, in `registers.md`; none was read from a board. Examples the board relies on: XBCS 0x0003 (p.57), port 0x92 0x00 (p.87), NMISC 0x00 (p.83), PIRQRC 0x80 (routing disabled, p.59), reset control 0x00 (p.88), SERIRQ control 0x10 (p.59). Where the 2002 update differs it wins (see the disagreements section above for INTPN, INTLN and GPOREG).
+- Register defaults are the datasheet's, in `registers.md`; none was read from a board. The NMI enable (port 0x70 bit 7) resets to 1, NMI disabled, and the extended index's bit 7 aliases it, so it reads 1 after reset (datasheet p.84 and update p.13; the alias reading is inferred); the other index bits are undefined at reset. Examples the board relies on: XBCS 0x0003 (p.57), port 0x92 0x00 (p.87), NMISC 0x00 (p.83), PIRQRC 0x80 (routing disabled, p.59), reset control 0x00 (p.88), SERIRQ control 0x10 (p.59). Where the 2002 update differs it wins (see the disagreements section above for INTPN, INTLN and GPOREG).
 - Reset types (p.88): a hard reset asserts CPURST, PCIRST# and RSTDRV and resets the core and suspend well logic; a soft reset asserts INIT only. Power good also starts a hard reset. Both are driven by writing the reset control register (port 0xcf9) with bit 2 rising, bit 1 choosing hard or soft; shipped software writes 0x06 for a hard reset (software expectation).
 - Software expectation: the boot block writes the registers it needs (the list above) and never reads a reset value first, so no software dependency on an unwritten default was found except XBCS before the first write (see Unknowns).
 
 ## Interrupts
 
 - Two cascaded 8259 controllers (ICW registers, pp.74 to 76) with edge or level selection per IRQ through the ELCR; the PIRQ[A:D]# inputs can each be routed to one of 11 IRQs through PIRQRC at 0x60 to 0x63, and the IRQ chosen must be level sensitive (p.59). The serial interrupt option (SERIRQ) is enabled through SERIRQC at 0x64 (p.59); the update says function 3's power management and SMBus interrupt is hardwired to IRQ9 (specification change 1, p.13). Established for the chip.
-- NMI sources are reported in NMISC (port 0x61): SERR# in bit 7, IOCHK# in bit 6, each enabled by its own bit 2 or 3 clear, with the NMI enable alias in port 0x70 bit 7 (p.83; update change 2, p.13).
+- NMI sources are reported in NMISC (port 0x61): SERR# in bit 7, IOCHK# in bit 6, each enabled by its own bit 2 or 3 clear, with the NMI enable alias in port 0x70 bit 7 (p.83; update change 2, p.13). Port 0x70 is write only; the alias in port 0x72 bit 7 is the only way to read the enable state, and a read of port 0x72 is a read of that bit plus undocumented index bits (see [the disagreements](#where-sources-disagree-or-say-more-than-the-datasheet)).
 - Board: the master 8259's output goes to Cobalt entry 12; IDE and USB do not use the 8259; the IDE bus master uses IRQ14 and 15 for its status bit (p.100). All in [Board wiring](#board-wiring); software expectation for the vector numbers.
 - The PROM initialises the 8259 pair edge-triggered with vector bases 0x08 and 0x70, the HAL with 0 and 8, all inputs masked (above).
 
@@ -165,7 +165,7 @@ The 120 registers of the four PCI functions and the power management, SMBus, bus
 
 - NMISC reports SERR# and IOCHK# NMI sources (p.83). Function 0 reports PCI master abort, target abort and SERR# in its status register (p.54 to 55). The IDE bus master sets its DMA error bit when it meets a target or master abort and the transfer stops (BMISX bit 1, p.100). Established for the chip.
 - Software expectation: none of the held software reads an error register; the HAL and firmware only clear status or acknowledge interrupts.
-- Unknown: how this board's Lithium bridge answers a PIIX4 master abort and whether any PIIX4 error reaches the processors as an NMI; would be settled by the Lithium specification and a trace of an induced bad access.
+- Unknown: how this board's Lithium bridge answers a PIIX4 master abort and whether any PIIX4 error reaches the processors as an NMI; would be settled by the Lithium specification and a trace of an induced bad access. The chip's side is fixed: NMISC bit 7 latches PCI SERR# and an NMI follows unless NMISC bit 2 is set or port 0x70 bit 7 is 1, which it is at reset (p.83 to 85). The HAL's clock index writes (for example 0x0a, [hal-hot-path](../../software/visws/hal-hot-path.md)) have bit 7 clear, so after its first clock access NMI is enabled and such an error could reach the processors (inferred from the shared port 0x70 bit; the HAL's own NMI handling was not read).
 
 ## Timing and ordering
 
