@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3541c39edc6058df0dcd73d7e112d2483e25cdf0d5a3cd46149152dd0c9fcd31 */
+/* input sha256 8df4c68b4da59e5355ac1c58e23c05e2fc85dca8973cc3b8397d66c5cb263633 */
 /* SHub 1 I/O interface (II): Crosstalk port, access protection, CRBs and block
  * transfer engines */
 #ifndef SHUB_II_GEN_H
@@ -94,13 +94,15 @@
 
 /*
  * Local access protection: one bit per region of nodes. A PIO read or write is
- * performed only if the requester's region bit is set; reset value permits
- * every node. The header says it is also reachable through an alias window for
- * the local processors. Header name IIO_ILAPR.
+ * performed only if the requester's region bit is set; the header's comment
+ * says the reset value allows access by all nodes, so the reset is recorded as
+ * all ones (inferred reading of that sentence). The header says it is also
+ * reachable through an alias window for the local processors. Header name
+ * IIO_ILAPR.
  */
-/* local_access_protection: rw64, reset unknown; Linux v5.3 SGI SN2 platform I/O
- * register header (GPL): names, offsets and field layouts; kernel use from the
- * same tree's SN2 BTE and hub error code */
+/* local_access_protection: rw64, reset 0xffffffffffffffff; Linux v5.3 SGI SN2
+ * platform I/O register header (GPL): names, offsets and field layouts; kernel
+ * use from the same tree's SN2 BTE and hub error code */
 #define SHUB_II_LOCAL_ACCESS_PROTECTION              0x400100 /* established */
 #define SHUB_II_LOCAL_ACCESS_PROTECTION_REGION_SHIFT 0 /* established */
 #define SHUB_II_LOCAL_ACCESS_PROTECTION_REGION_MASK  0xffffffffffffffffull

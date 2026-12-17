@@ -1,7 +1,7 @@
 // @generated from devices/shub_ii/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3541c39edc6058df0dcd73d7e112d2483e25cdf0d5a3cd46149152dd0c9fcd31
+// input sha256 8df4c68b4da59e5355ac1c58e23c05e2fc85dca8973cc3b8397d66c5cb263633
 // SHub 1 I/O interface (II): Crosstalk port, access protection, CRBs and block transfer engines
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -172,7 +172,7 @@ pub mod widget_control {
         }
     }
 }
-/// Local access protection: one bit per region of nodes. A PIO read or write is performed only if the requester's region bit is set; reset value permits  (established)
+/// Local access protection: one bit per region of nodes. A PIO read or write is performed only if the requester's region bit is set; the header's comment (established)
 pub mod local_access_protection {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400100;

@@ -16,7 +16,7 @@ tree has no SHub 1 header (its I/O interface header is the earlier Origin 2000 h
 confirm-against-IRIX step of the evidence order cannot be taken here. The SAL 5.04 PROM's own error-decoder name table
 independently lists all 166 header offsets (and one the header lacks, `0x400028`, which the PROM's table names `II_NOT_DONE`, with a single field `NOT_DONE_YET`; nothing else is known of its role, see [What the kernel actually uses](#what-the-kernel-actually-uses)), and the PROM's accesses agree with the header's field positions for the 60
 registers it touches (software expectation; [PROM II setup](#prom-ii-setup-on-the-main_three-path)). Role text paraphrases
-the header's comments and is **inferred**. Reset values are **unknown**: the header states none.
+the header's comments and is **inferred**. The header states reset behaviour in words for two things only: the local access protection register (ILAPR) resets to allow every node (all ones is our reading of that, **inferred**), and a CRB entry initialises only its valid, priority-count, timeout, timeout-valid and context-valid fields (no values given). Every other reset value is **unknown**.
 
 ## What the kernel actually uses
 
@@ -55,7 +55,7 @@ longest transfer is 65535 lines. Addresses are cache-line aligned.
 - **Sequence (software expectation, `bte_copy` in the SN2 BTE code).** Store the busy marker (every bit set except bit 21) in the notification word in memory, then write source,
   destination, notification address, length, and last the control word. The control write starts the engine. The kernel
   writes the length register with a plain length and no busy bit; the header says a legitimate write sets busy and clears
-  error. The kernel then waits until the notification word stops reading as the busy marker, so the notification word holds that marker, not zero, until the transfer completes. Completion is a write of the final status word to the notification address. The kernel decides busy from the
+  error. The kernel then waits until the notification word stops reading as the busy marker, so the notification word holds that marker, not zero, until the transfer completes. The kernel expects the engine to store a final status word at the notification address when the transfer ends (the kernel's expectation; what the hardware stores on success is unknown, see below). The kernel decides busy from the
   notification word it owns, and uses the status register only for "busy or error" when choosing an idle engine.
 - **Hazard from the header (inferred).** Reading the control register terminates the transfer in progress, and stopping
   one engine can disturb the other, so error recovery resets both.
@@ -184,6 +184,8 @@ Independent check of the section, with Ghidra (our IA-64 module) on `shub1snprom
 
 ## PROM II setup on the main_three path
 
+The set-up routine itself runs in `main`, not `main_three` (see the first bullet below); the heading keeps its older name so existing links stay valid. The discovery that follows it runs in `main_three`.
+
 What the SAL 5.04 PROM (snprom 10.54, `shub1snprom.bin`, SAL_B component, loaded at `0xffa00000`) does to the II between
 the start of I/O discovery and the "Loading EFI" message, and what the II must answer for it to get there. Read in
 Ghidra with the IA-64 processor module; the decompiler gave the structure, and every address, constant, loop bound and
@@ -237,7 +239,7 @@ offset with bit 32 set, the big-window form); for every II constant the small-wi
 `0xffa96980` uses the local form `0x8000_0080_01c1_0000` and `0x8000_0080_01c2_0000` (local MMR space `0x80_0000_0000` plus
 `0x180_0000` plus the offset; inferred to be the same register as the global form). One routine, the block transfer copy
 `0xffa952f0`, uses another local alias, `0x8000_0080_0141_0000` and `0x8000_0080_0142_0000` (local MMR space plus `0x100_0000`
-plus the offset); that this is the same register as the other forms is unknown. Every II register access goes through two helpers, `0xffa0e5a0` (64-bit load) and `0xffa0e640` (64-bit store); each
+plus the offset); that this is the same register as the other forms is unknown (a read of one II register through both forms on a machine, or the SHub address-decode description, would settle it; neither is held). Every II register access goes through two helpers, `0xffa0e5a0` (64-bit load) and `0xffa0e640` (64-bit store); each
 clears psr.i and psr.dt (`rsm 0x24000`; psr.ic is not touched) around a single access, then runs `mf.a` and a serialise, so all
 accesses are single, ordered, uncached 8-byte accesses (software expectation). Widget window accesses are 4-byte loads and stores
 (`ld4.acq`, `st4.rel`) at `0x8_0000_0000 + nasid << 38 + link * 0x100_0000 + offset` for link 0 to 15 (small window `link`),
@@ -284,7 +286,7 @@ where stated.
 
 | Row | Site | II registers and widget accesses | What a read must return | Grade |
 |---|---|---|---|---|
-| B1 | `0xffab3170`, only if the L1 module type byte is 111 | ILCSR: set bit 8 (`wrmrst`), then write back the value read after it | bit 8 may self-clear | software expectation; why 111 unknown |
+| B1 | `0xffab3170`, only if the L1 module type byte is 111 | ILCSR: set bit 8 (`wrmrst`), then write back the value read after it | bit 8 may self-clear | software expectation; why 111 unknown (the branch is a bare call with no message text, see Unknown below) |
 | B2 | `0xffab30e0` | IOWA (`0x400110`) and IIWA (`0x400118`) written `0xff01` | read back | software expectation; the bits are widget 0 and widgets 8 to F (header fields), that a one opens them is inferred |
 | B3 | `0xffab2e60` | ILCSR read; bit 13 (`llp_stat` bit 1, the header's `IIO_LLP_CSR_IS_UP`) is "I/O brick attached" in the PROM's own message | **bit 13 set**, else the routine returns 0 and I/O is skipped (flag 2) | software expectation |
 | B4 | `0xffab3020`, arg 0 | ILCSR: `d_avail_sel` (27:26) = 0 | | software expectation |
@@ -392,7 +394,7 @@ Unknown, each with what would settle it:
   a record for it at `0xffbfcde0` whose name was not decoded, and a SHub register specification would settle it.
 - Why module type 111 needs a warm reset. 111 is `0x6f`, the letter `o`, which Linux names `L1_BRICKTYPE_OPUS` (the
   [klconfig page](../../platforms/sn2/klconfig.md) maps it to the onboard I/O board). On that type the PROM pulses ILCSR warm reset before
-  anything else touches the II; why is not stated anywhere read. The SHub specification or the PROM's message text for that branch would settle it.
+  anything else touches the II; why is not stated anywhere read. The branch has no message text to read: `0xffaad720` compares bits 15:8 of the module-record field it fetches through `0xffa80430` (argument 45) with 111 and makes a bare call to `0xffab3170`, which prints nothing (listing read in full). The SHub specification, or documentation of the onboard I/O board's reset wiring, would settle it.
 - The failure signal of the protected read for an absent widget: see [What an empty window returns](#what-an-empty-window-returns).
 
 ## The II set-up by OS-called SAL procedures
@@ -565,7 +567,7 @@ base: the PROM's own register-address builder in `0xffa5c900` adds `0x180_0000` 
 `0x8000_0080_0000_0000`, which gives exactly this address. **Inferred** the same block as the global form (Linux has no local
 II form). The `0x0141` form lacks the 8 MiB and differs from `0x01c1` in bit 23; no source here says how the hardware decodes
 that bit, and the only path that uses `0x0141` (`0xffa952f0`) runs only when the credit read is below 8. **Unknown** whether
-`0x0141` reaches the same block.
+`0x0141` reaches the same block; a read of one II register (ILCSR, say) through both the `0x0141` and `0x01c1` forms on a running machine, or the SHub address-decode description (not held), would settle it.
 
 What a model must implement for the PROM:
 
@@ -665,7 +667,7 @@ on the riser ([base I/O page](../../platforms/sn2/altix-350-base-io.md)), and th
 only. The part the PROM expects at widget 0 is `0xd100`, which `xbow.h` glosses as "PIC": the Crossbow-compatible face a PIC
 presents at widget 0 (the same part the Origin 350 and Tezro PROMs accept, see [PXBOW](../xbow/README.md#pxbow-part-0xd100)).
 That the Altix 350's widget 0 is this face rather than an Xbridge (`0xd000`) is inferred, not read from hardware. Whether a
-PIC implements `+0xc0` and `+0xc8` is unknown (the only measurement is an Octane2 Crossbow reading the lock as 0).
+PIC implements `+0xc0` and `+0xc8` is not read from hardware, but the PROM's handshake loops forever unless widget 0 reads `+0xc0` back as written, and this PROM is the shipping one for the Altix 350 (the snprom README lists it), so the widget 0 of a working Altix 350 holds a 4-bit value there (inferred, since the PROM's use rests on it). What the lock does beyond storing the value, and `+0xc8`'s effect, are unknown; a PXBOW register description (not held), or a read of widget 0 `+0xc0` and `+0xc8` on an Altix 350 (needs the owner's approval), would settle them. The only measurement is an Octane2 Crossbow reading the lock as 0.
 
 Next large step: I/O discovery in `main_three`, `0xffab38b0` (gate: master processor and flag 2 clear), which prints "Discovering
 local I/O" and calls `0xffab15c0` (crossbow walk, rows C1 to C8). Between this handshake and it, `0xffaad720` returns and
@@ -692,7 +694,7 @@ register at `0x1_5000_0048 + n * 0x2000`; if bit 27 is set, clear it, write, re-
 otherwise read `0x1_5000_0000 + n * 0x2000`: low nibble `9` gives 1 (after a 4 by 128 read check outside simulation), anything
 else gives -1 and a printed message. Negative results add no bit. Polarity: bit n set means port n looks up (nibble 9); the
 caller sets bit 1 of the flag word when the mask is non-zero, so bit 1 means at least one NI port is up, and clear on a node with
-no responding NI. What nibble 9 names is unknown.
+no responding NI. What nibble 9 names is unknown. The PROM prints "no NI ports are up, ICC underflow WAR disabled" (string at image offset `0x1bc0a0`, `0xffbbc0a0`; the caller was not traced), which fits reading the mask as "ports that are up" (inferred). The PROM's field-name tables hold router (R4) names such as `PORTn_LINK_UP` but no name for this NI register's nibbles, so the SHub network-interface register description (not held), or a read of the register on a machine with a cabled and an uncabled port, would settle it.
 
 Grades: "Widget 0 is the PIC's PXBOW face" stays inferred. Not re-read: `0xffaaf8b0`'s lookup `0xffa0fa00` beyond being software only.
 
@@ -959,7 +961,7 @@ Independent review of the "PROM II setup" section above, the note added to [the 
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [what the kernel uses](#what-the-kernel-actually-uses) |
-| reset values | Unknown: the header states none and the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held: Library queries "SHub programmer's reference", "SHub I/O interface registers", "SN2 SHub ASIC specification" and "Altix 3000 SHub" on 2026-12-17 returned only architecture papers and project notes, no SHub register manual) or a read of the II registers before first write on real hardware (needs the owner's approval) |
+| reset values | Unknown, except that the header says ILAPR resets to allow every node and a CRB entry initialises only five named fields ([What the kernel uses](#what-the-kernel-actually-uses)); the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held: Library queries "SHub programmer's reference", "SHub I/O interface registers", "SN2 SHub ASIC specification" and "Altix 3000 SHub" on 2026-12-17 returned only architecture papers and project notes, no SHub register manual) or a read of the II registers before first write on real hardware (needs the owner's approval) |
 | bring-up sequence | [PROM II set-up](#prom-ii-setup-on-the-main_three-path) and [IO discovery](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0) |
 | interrupts | [Where a PIC interrupt lands](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1) and the II error interrupt in [CRBs and error capture](#crbs-and-error-capture) |
 | DMA and descriptor formats | [Inbound DMA](inbound-dma.md#the-path-in-one-table) and [BTE](#block-transfer-engines) |

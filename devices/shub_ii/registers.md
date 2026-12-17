@@ -1,11 +1,11 @@
 <!-- generated from devices/shub_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3541c39edc6058df0dcd73d7e112d2483e25cdf0d5a3cd46149152dd0c9fcd31 -->
+<!-- input sha256 8df4c68b4da59e5355ac1c58e23c05e2fc85dca8973cc3b8397d66c5cb263633 -->
 
 # SHub 1 I/O interface (II): Crosstalk port, access protection, CRBs and block transfer engines
 
-Offsets are node-relative, the same numbers the SGI Linux ia64 header uses: the II starts 4 MiB into the node's register space. Field positions are the header's bitfield unions read least-significant first, which agrees with the header's own shift and mask macros wherever it has both. The header is the vendor platform source, so offsets and field positions are established as definitions. Role text is a paraphrase of the header's comments and is inferred. Reset values are unknown unless a source states one, and none does. The kernel files read use few of these registers; the access note in each register says whether the kernel touches it.
+Offsets are node-relative, the same numbers the SGI Linux ia64 header uses: the II starts 4 MiB into the node's register space. Field positions are the header's bitfield unions read least-significant first, which agrees with the header's own shift and mask macros wherever it has both. The header is the vendor platform source, so offsets and field positions are established as definitions. Role text is a paraphrase of the header's comments and is inferred. Reset values are unknown unless a source states one; the header states one for ILAPR only (every node allowed), recorded on that register, and names the CRB fields that are initialised at reset without values. The kernel files read use few of these registers; the access note in each register says whether the kernel touches it.
 
 Unit `shub_ii`, macro prefix `SHUB_II`.
 Default source: Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code.
@@ -19,7 +19,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `widget_id` | 0x400000 | r | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
 | `widget_status` | 0x400008 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
 | `widget_control` | 0x400020 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
-| `local_access_protection` | 0x400100 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
+| `local_access_protection` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (inferred) | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
 | `local_access_override` | 0x400108 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
 | `outbound_widget_access` | 0x400110 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
 | `inbound_widget_access` | 0x400118 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code |
@@ -115,7 +115,7 @@ Widget control: Crosstalk flow control. Holds the widget id the II answers to, t
 
 ### Register `local_access_protection`
 
-Local access protection: one bit per region of nodes. A PIO read or write is performed only if the requester's region bit is set; reset value permits every node. The header says it is also reachable through an alias window for the local processors. Header name IIO_ILAPR.
+Local access protection: one bit per region of nodes. A PIO read or write is performed only if the requester's region bit is set; the header's comment says the reset value allows access by all nodes, so the reset is recorded as all ones (inferred reading of that sentence). The header says it is also reachable through an alias window for the local processors. Header name IIO_ILAPR.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

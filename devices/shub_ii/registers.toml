@@ -1,7 +1,7 @@
 unit = "shub_ii"
 prefix = "SHUB_II"
 title = "SHub 1 I/O interface (II): Crosstalk port, access protection, CRBs and block transfer engines"
-doc = "Offsets are node-relative, the same numbers the SGI Linux ia64 header uses: the II starts 4 MiB into the node's register space. Field positions are the header's bitfield unions read least-significant first, which agrees with the header's own shift and mask macros wherever it has both. The header is the vendor platform source, so offsets and field positions are established as definitions. Role text is a paraphrase of the header's comments and is inferred. Reset values are unknown unless a source states one, and none does. The kernel files read use few of these registers; the access note in each register says whether the kernel touches it."
+doc = "Offsets are node-relative, the same numbers the SGI Linux ia64 header uses: the II starts 4 MiB into the node's register space. Field positions are the header's bitfield unions read least-significant first, which agrees with the header's own shift and mask macros wherever it has both. The header is the vendor platform source, so offsets and field positions are established as definitions. Role text is a paraphrase of the header's comments and is inferred. Reset values are unknown unless a source states one; the header states one for ILAPR only (every node allowed), recorded on that register, and names the CRB fields that are initialised at reset without values. The kernel files read use few of these registers; the access note in each register says whether the kernel touches it."
 from = "Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code"
 public_from = ["Linux v5.3 SGI SN2 platform"]
 
@@ -93,7 +93,10 @@ offset = 0x400100
 access = "rw"
 width = 64
 grade = "established"
-doc = "Local access protection: one bit per region of nodes. A PIO read or write is performed only if the requester's region bit is set; reset value permits every node. The header says it is also reachable through an alias window for the local processors. Header name IIO_ILAPR."
+doc = "Local access protection: one bit per region of nodes. A PIO read or write is performed only if the requester's region bit is set; the header's comment says the reset value allows access by all nodes, so the reset is recorded as all ones (inferred reading of that sentence). The header says it is also reachable through an alias window for the local processors. Header name IIO_ILAPR."
+reset = 0xffffffffffffffff
+reset_grade = "inferred"
+reset_from = "Linux v5.3 SN2 I/O register header, comment on the local access protection register: the reset value allows access by all nodes"
 
 [registers.local_access_protection.fields]
 region = { bits = [63, 0], grade = "established" }
