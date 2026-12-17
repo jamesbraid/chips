@@ -10,10 +10,13 @@ chip-level context, the SHub 2 differences and how software tells the two apart 
 How a PIC bus master's DMA reaches node memory through the II (address translation, packets, inbound access control, completion) is on [inbound-dma.md](inbound-dma.md).
 
 **Mode: no-spec.** No SHub specification is held. The only source is SGI's own Linux platform header for the SN2
-family (`arch/ia64/include/asm/sn/shubio.h` in Linux v5.3, GPL) and the kernel code that includes it. Under this
-repository's evidence order that is the vendor's software source, so the offsets and field positions are
-**established** as definitions. Role text paraphrases the header's comments and is **inferred**. Reset values are
-**unknown**: the header states none.
+family (`arch/ia64/include/asm/sn/shubio.h` in Linux v5.3, GPL) and the kernel code that includes it. That is a public
+driver header from the vendor, so the offsets and field positions are **established** as definitions. The public IRIX
+tree has no SHub 1 header (its I/O interface header is the earlier Origin 2000 hub's, searched), so the
+confirm-against-IRIX step of the evidence order cannot be taken here. The SAL 5.04 PROM's own error-decoder name table
+independently lists all 166 header offsets (and one the header lacks, `0x400028`, whose role is unknown), and the PROM's accesses agree with the header's field positions for the 60
+registers it touches (software expectation; [PROM II setup](#prom-ii-setup-on-the-main_three-path)). Role text paraphrases
+the header's comments and is **inferred**. Reset values are **unknown**: the header states none.
 
 ## What the kernel actually uses
 
@@ -28,7 +31,10 @@ interrupt) touch fifteen of them (counting each CRB column once), and only on SH
 
 Everything else in the block is the II's configuration the PROM sets before the kernel runs: widget protection, the
 big-window translation table, link control, PIO request buffers and the like. A synthetic firmware that never
-programs them can leave them at zero for a kernel that never reads them; it must still decode every read in the block.
+programs them can leave them at zero for a kernel that never reads them. A read of any of the 166 defined registers
+must complete (software expectation: the PROM reads many of them before writing). What the hardware does for a read of an
+offset in the block that the header does not define (an error response, a machine check or zero) is unknown; no access
+listed on this page is to one, and a SHub specification or a read on real hardware would settle it.
 
 The kernel never uses the II on SHub 2. The same BTE and error code branches on the chip type and uses a different
 register block (see [the SHub 2 overlay](../shub/registers.shub2.md)).
@@ -64,8 +70,10 @@ longest transfer is 65535 lines. Addresses are cache-line aligned.
   and that code into the notification word the transfer's caller is waiting on. So the hardware does not report a
   failed transfer through the notification address; whether it writes it at all on failure is unknown.
 
-Unknown: how fast an engine moves data; whether busy is visible after the control write; what the interrupt address
-register (never used by the kernel) is for beyond the header's text.
+Unknown: how fast an engine moves data; whether busy is visible after the control write (the PROM's memory test sets busy
+in its own length write and polls for it to clear, so it expects the hardware to clear the bit at completion; no source says what the
+register reads between the control write and completion); what the interrupt address register (never used by the kernel) is for beyond the header's text.
+A SHub specification, or timed reads of the status register right after a control write on hardware, would settle them.
 
 ### Why a stalled copy ends in a read of `IIO_IMEM` (the 2.6.5 fetchop module)
 
@@ -75,15 +83,14 @@ BTE error handler reads it, sets bits 4 and 8 and writes it back with no test of
 the soft-reset bit in `IIO_IBCR` (SGI Linux 2.4 and v5.3 `bte_error` code, software expectation). The handler runs when a copy never
 completes: `bte_copy` polls the notification word for 40 s of cycle counter, then calls the error handler, which reaches that read.
 
-The SLES 9 SP3 ProPack guest (kernel 2.6.5-7.244-sn2, `vmlinuz-sn2` of the ProPack 4 SP3 installer disk, sha256 of the
-unpacked ELF `fa56fc37...`) hit it as the first access at `ip 0xa00000010008a290`. Disassembled (software expectation): that is
+An SLES 9 SP3 ProPack guest (kernel 2.6.5-7.244-sn2, `vmlinuz-sn2` of the ProPack 4 SP3 installer disk, sha256 of the
+unpacked ELF `fa56fc37688f1826512718b7e46aa29ad0ea69e4e29dd9fbeb78b8de713a1be2`) reaches it as the first II access of a stalled copy, at `ip 0xa00000010008a290`. Disassembled (software expectation): that is
 `shub1_bte_error_handler+0x670` (function at `0xa000000100089c20`), an `ld8.acq` of `0xc0000000004001e8`; the value is ORed
 with 256 and 16 and written back (bits 8 and 4), with no compare of the read. Call chain: `bte_error_handler`
 (`0xa00000010008af00`, call at +0x1fc, conditional on a flag byte it loads), called from `bte_copy`
 (`0xa000000100088d60`, +0xb6c) or `hub_eint_handler` (`0xa00000010008faa0`, +0x2ac). Loading `fetchop`
-alone reproduced it, and the emulator team reads the copy as the module zero-filling uncached pages with `BTE_ZERO_FILL` (their reading,
-not a disassembly fact; the 2.4 `fetchop.c` has no BTE call). The model had not written the completion word, so the 40 s wait expired. **What the module needs from `IIO_IMEM` is
-nothing on a copy that completes**: the fix is a completion write (a word that is not all ones, bit 16 clear) after the zero fill. If a copy does
+alone triggers it. The copy is probably the module zero-filling uncached pages with `BTE_ZERO_FILL` (inferred; the 2.4 `fetchop.c` has no BTE call, so this is not a disassembly fact). The wait expires when nothing stores the completion word. **What the module needs from `IIO_IMEM` is
+nothing on a copy that completes**: the engine must store a completion word (not all ones, bit 16 clear) at the notification address after the zero fill. If a copy does
 fail, the handler needs `IIO_IMEM` to read back and accept its write, which plain storage satisfies (inferred from the chain; the SHub 1 PROM touches the
 register only in its own BTE error clean-up).
 
@@ -207,8 +214,10 @@ Other pages: [boot-sequence](../../software/firmware/snprom/boot-sequence.md#2-i
   (documented in [node-bringup](../../software/firmware/snprom/node-bringup.md)), the BTE error clean-up `0xffa94d40` and
   code at `0xffb45080` to `0xffb745e0`; no direct call from `main_three` reaches that last block, only table dispatch,
   and the dispatch slots of the SHub table that reach II code are 91 and 93, both the routines above.)
-- **The only II error and interrupt set-up is in `0xffab1cc0`:** every error bit cleared, the incoming error packet headers
-  cleared, one wrapper error interrupt mask bit set, the CRB timeout prescaler set. No interrupt destination is programmed.
+- **On the boot path the only II error and interrupt set-up is in `0xffab1cc0`:** every error bit cleared, the incoming error
+  packet headers cleared, one wrapper error interrupt mask bit set, the CRB timeout prescaler set. No interrupt destination is
+  programmed. An OS-called SAL procedure programs the II again later, with a different set of values
+  ([below](#the-ii-set-up-by-os-called-sal-procedures)).
 - **The "single node interconnect skip" is not an II decision.** NUMAlink discovery is skipped in `main_two` by bit 11 of
   the debug-switch word (see [boot-sequence](../../software/firmware/snprom/boot-sequence.md#single-node-interconnect-the-skip)).
   The II-level counterpart in `main_three` is the crossbow walk's "XBow link %d:no NUMAlink, skipping", below.
@@ -364,8 +373,52 @@ equals the platform-simulation marker `0xaeeeeeee8badbeef` (software expectation
   with no cable, no other link reports `0xc120` and the case does not arise. Software expectation for the test; the NI call's
   identity inferred from the operation table slot.
 
-Unknown: the meaning of the xbow `+0x08` bits 9:6, `+0xc0`, `+0xc8` and the flag bits beyond the PROM's use; why module type 111
-needs a warm reset; what `0x1_1007_1080` is; the failure signal of the protected read for an absent widget.
+The xbow registers are on [the Crossbow page](../xbow/README.md) and its [family notes](../xbow/family.md#widget-0-the-switch-itself):
+`+0x08` bits 9:6 are the source link id of the requester (the XBridge specification's text, established there; the PROM copies it
+into its own widget number), `+0xc0` and `+0xc8` are the resource lock and its clear alias (names from the header, acquire and release
+inferred there; whether a PIC at widget 0 has them is unknown there). The flag-word bits beyond the PROM's use (`+0x118` and
+up) are PROM storage, not hardware.
+
+Unknown, each with what would settle it:
+- What `0x1_1007_1080` is. It is a SHub local-block register, not an II one, in the run of error-capture registers that starts at
+  `0x1_1007_1000` (`SH_FIRST_ERROR`) and holds the time-stamp registers at `0x1_1007_1180` and up. The PROM touches it twice and nowhere
+  else (a search of SAL_B for its address as an immediate): the boot set-up writes 0 (row A0), and an error-handling routine reached through a descriptor
+  table (`0xffb73050`, which reads the II widget status, CRB management and miscellaneous error mask) reads it and, if bit 63 is clear,
+  writes bit 63 plus the real-time clock at `0x1_101c_0000` shifted left 8. So firmware uses it as a first-II-error time-stamp slot
+  (inferred; software expectation for the accesses). What the hardware does with it is unknown; the PROM's SHub register-name table has
+  a record for it at `0xffbfcde0` whose name was not decoded, and a SHub register specification would settle it.
+- Why module type 111 needs a warm reset. 111 is `0x6f`, the letter `o`, which Linux names `L1_BRICKTYPE_OPUS` (the
+  [klconfig page](../../platforms/sn2/klconfig.md) maps it to the onboard I/O board). On that type the PROM pulses ILCSR warm reset before
+  anything else touches the II; why is not stated anywhere read. The SHub specification or the PROM's message text for that branch would settle it.
+- The failure signal of the protected read for an absent widget: see [What an empty window returns](#what-an-empty-window-returns).
+
+## The II set-up by OS-called SAL procedures
+
+The SAL procedure table (`0xffc26380` to `0xffc264e0`, entries of descriptor and function id) holds two procedures that reach a
+second II set-up routine, `0xffb714a0`, after boot: id `0x0200004a` (descriptor `0xffc4b6a0`, entry `0xffb20350`) and id
+`0x02000065` (descriptor `0xffc4b530`, entry `0xffb5fc90`); the ids are Linux's `SN_SAL_IOIF_INTERRUPT` and
+`SN_SAL_GET_PROM_FEATURE_SET`, but which of the ids reaches `0xffb714a0` for which arguments was not traced. Both go through `0xffb2d450`, which calls
+`0xffb45a10` only when its third argument is non-zero; `0xffb45a10` loops over a per-node table, skips the slots whose halfword reads -1, and calls `0xffb714a0` with the NASID of each other
+slot (loop bound and table layout read only for those two tests). The shared dispatcher of the other OEM ids
+(`0xffb1e660`, two of its cases) also reaches `0xffb2d450`. Read from the listing of `0xffb714a0` in full (software
+expectation); every access is an 8-byte one through `0xffa0e5a0` and `0xffa0e640`, at `0x8_0000_0000 + 0x180_0000 + offset | nasid << 38`.
+
+| Step | II register (offset) | Direction and value | Note |
+|---|---|---|---|
+| 1 | IWEIM (`0x400260`) | write `0xc000` (bits 15 and 14: `ioq_req_overflow`, `ioq_rep_overflow`) | a plain write, unlike the boot set-up's read-modify-write of bit 15 alone |
+| 2 | SHub ID (`0x1_1006_0580`, not II) | read, revision bits 31:28 | revision 3 or higher: the value in step 3 is `0xf0`; revision 2 or lower: `0xf1` |
+| 3 | CRB management (`0x4003a8`) | write `0xf0` (`c_cnt` = 15), plus `sp_msg` (bit 0) when the SHub revision is 2 or lower | meaning of the two fields is the header's; the revision test is inferred to separate early silicon |
+| 4 | ILCSR (`0x400128`) | read, bit 13 only | nothing is written back |
+| 5 | BTE common control (`0x400200`) | write 8 when ILCSR bit 13 was set (link up), else 4 | the `count` field, bits 3:0 |
+| 6 | CRB timeout prescaler (`0x4003c0`) | write `0xffffff` | the boot set-up writes `0x1fffff` |
+| 7 | CRB timeout (`0x4003b8`) | write `0xff` (`timeout`, bits 7:0, the field's maximum) | not written on the boot path |
+
+Two helpers reachable from `0xffb45a10` only read: `0xffb45080` (ILCSR read for bit 13, then a widget 0 id read through a
+protected helper, stored as manufacturer, part and revision) and `0xffb745e0` (WCR read, bits 3:0). No other II constant is built
+in the functions reachable by direct call from the two entries; calls through descriptors and tables were not followed, and
+`0xffb451e0` and `0xffb45770` (widget-side helpers of the same loop) were read only for their calls and constants. Reset values
+the routine relies on: none (every register is written, and the two reads are bit tests). A model must accept these writes
+in addition to the boot-path ones; none of them changes what the boot path reads back.
 
 ## The II and BTE set-up after the first BTE read (`0xffab22d0`)
 
@@ -574,7 +627,9 @@ The only PROM name for the link flag word below is the debug-print field `xbow_p
 Address forms. "II" is `0x8_0180_0000 + offset + (nasid << 38)` with bit 63 set, an 8-byte access through
 `0xffa0e5a0` / `0xffa0e640`. "W0" is widget 0's small window: `0x8_0000_0000 + (nasid << 38)` with bit 63 set; for an odd
 NASID bit 35 is left out (`0xffaaf8b0`, `0xffab14f0`, `0xffab3640` all test NASID bit 0). W0 accesses are 4-byte
-`ld4.acq` / `st4.rel`. Established.
+`ld4.acq` / `st4.rel`. The odd-NASID forms are read in the listings of `0xffab3640`, `0xffab14f0` and `0xffab0130` (the W0 status read, the
+link-window id read and the credit step); other odd-NASID paths were not analysed. An odd NASID is the TIO form and does not occur on a
+one-node Altix 350 (software expectation for the forms; inferred for the TIO reading).
 
 | # | Where | Space, offset, width | Dir | Value written / what it is compared with | Keeps the Altix 350 path | 2.4 name; PROM name | Grade |
 |---|---|---|---|---|---|---|---|
@@ -705,12 +760,13 @@ wrapper (`0xffb0f4b0`, leaf `0xffb5cf20`, resume point `0xffb5cf90`): before the
 loads. If the hardware answers with a machine check, the firmware's machine-check decision routine (`0xffa07230`) finds the address in that table and resumes the interrupted code
 with the original context (PAL_MC_RESUME, `new_context` 0), and the wrapper returns status 1 and data 0, which the caller maps to all-ones or zero. A widget-id read that returns 0
 ends the discovery of that port cleanly. The PROM reads no error or status register first, apart from testing the link-up flag in the link control/status register (bit 13) before it
-reads a link's window. **Established** (read in the PROM image); that the hardware raises a machine check rather than an error response or all-ones for an empty port is the open
-item below.
+reads a link's window. **Established** (read in the PROM image); that the hardware raises a machine check rather than an error response or all-ones for an empty port is unknown
+(see the last paragraph of this section for what would settle it).
 
 Nothing in this section reads a link that is absent: row 10 is reached only for a valid link (rows 7 and 8). The protected
 read helper `0xffaeb170` returns a status and the PROM treats a non-zero status as `~0`; what the hardware sends for a read to
-an unpopulated widget window (a time-out error response, a machine check, `0xffffffff`) is unknown. Because the walk reads
+an unpopulated widget window (a time-out error response, a machine check, `0xffffffff`) is unknown. It would be settled by a SHub
+specification, or by reading an empty port on real hardware with the machine-check path logged (needs the owner's approval). Because the walk reads
 only valid links, a model that gives block L `+0x38` bit 5 clear for every link except the hub's own link and the PIC's link never has
 the PROM read an absent window, except row 14's re-read of W0.
 
@@ -819,9 +875,11 @@ Independent re-read by a reviewer who wrote none of it, of commit e664785, in Gh
 
 ## Consistency with Bedrock
 
-109 of the 119 offsets recorded for Bedrock's I/O interface ([bedrock_ii](../bedrock_ii/registers.toml)) are
-also in this block; the ten that are not are the sixth doubleword of each CRB. SHub 1's interface is evidently the
-Bedrock one, enlarged (the header is derived from the Bedrock header: it still says "Hub" and "SN1" in places). That
+Compared by script, register by register, with [bedrock_ii](../bedrock_ii/registers.toml) (repeated registers expanded): outside the
+CRB entry tables, Bedrock has 75 register offsets and 72 of them are also defined here. The three that are not are Bedrock's
+spurious-message and debug registers (`0x400600` to `0x400610`); SHub 1 has its own at `0x400700` and up. The
+CRB entry tables differ in layout: Bedrock has four doublewords per entry at a stride of `0x20`, SHub 1 five at `0x30`. SHub 1's interface
+is evidently the Bedrock one, enlarged (the header is derived from the Bedrock header: it still says "Hub" and "SN1" in places). That
 is a hypothesis from a sibling chip and fills no field here; every entry rests on this header.
 
 ## Open questions
@@ -845,9 +903,9 @@ Independent review of this page and [registers.toml](registers.toml) at chips co
 1. "Clear the notification word in memory" is not what `bte_copy` does: it stores the busy marker (every bit set except bit 21), and waits until the word changes. The word holds that marker, not zero, until the transfer completes.
 2. The page's claim of 109 of 119 Bedrock offsets in common was not re-derived (it needs the Bedrock page); it is graded as a hypothesis and fills no field, so it does not affect clearance.
 
-**Cleared:** offsets, counts, strides and field positions of all 60 entries; the fifteen-register use count; the 0x1c00000 arithmetic; the BTE sequence apart from finding 1. **Not cleared:** role and "inferred" text (inferred by design), the Bedrock overlap figure, and any behaviour of the BTE or CRBs on real hardware.
+**Cleared:** offsets, counts, strides and field positions of all 60 entries; the fifteen-register use count; the 0x1c00000 arithmetic; the BTE sequence apart from finding 1. **Not cleared:** role and "inferred" text (inferred by design) and any behaviour of the BTE or CRBs on real hardware.
 
-Findings 1-8 addressed in the commit "docs: address the SN2 SHub review findings"; renewed review needed for the changed claims.
+Finding 1 (the notification word holds the busy marker until the transfer completes) was fixed in the BTE section and re-reviewed below. Finding 2 (the Bedrock overlap) is now a scripted count in [Consistency with Bedrock](#consistency-with-bedrock).
 
 ### Renewed review
 
@@ -857,7 +915,7 @@ Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote n
 
 **Findings.** None.
 
-**Cleared:** the BTE sequence wording. **Not cleared:** as in the first review (Bedrock overlap figure, real-hardware behaviour).
+**Cleared:** the BTE sequence wording. **Not cleared:** real-hardware behaviour.
 
 ## Review (PROM II setup)
 
@@ -884,21 +942,21 @@ Independent review of the "PROM II setup" section above, the note added to [the 
 **Changed or added requirements for a model.**
 - The flag word (local `0x81_5003_1550`, read through the node's small window at `0x1_5003_1550`) and the debug-switch word (local `0x81_5003_1560`, loaded from the L1 command 1 reply) are SHub registers outside the II. A model of the whole node needs both as plain storage; bits 11 and 14 of the debug word must read 0.
 - `main` runs the II setup only on the master processor and only while flag 2 is clear. A return of 0 also happens when the widget 0 part is not `0xd000` or `0xd100` (`0xffab34b0` warns and returns 0), so that case sets flag 2 as well; the page lists only the brick and read-failure causes.
-- The widget window form depends on bit 0 of the NASID: even uses `0x8000_0008_0000_0000 + (nasid << 38) + (link << 24)`, odd uses `0x8000_0000_0000_0000 + (nasid << 38) + (link << 28)`. The II registers always use the small-window form. Only even NASIDs were read through; the odd form is not analysed and the page's "no big window" statement holds for even NASIDs only.
+- The widget window form depends on bit 0 of the NASID: even uses `0x8000_0008_0000_0000 + (nasid << 38) + (link << 24)`, odd uses `0x8000_0000_0000_0000 + (nasid << 38) + (link << 28)`. The II registers always use the small-window form. The odd form is read in the listings of three routines (see the address forms); the page's "no big window" statement holds for even NASIDs, and the odd path is otherwise not analysed.
 - For a part `0xd100` crossbow link `0xf` is always valid and link `0xb` needs only the alive bit (`0xffaaf430`); the page states this in X3.
 
-**Not covered by the page's claims.** An OS-called SAL procedure (descriptors at `0xffc26390` and `0xffc26460`, reaching `0xffb714a0` through `0xffb45a10`) also programs the II: it writes IWEIM `0xc000` and touches ILCSR and more. It is not on the boot path, so "the only II error and interrupt setup" holds for the boot path only; its register list was not read.
+**Resolved.** The OS-called SAL procedures that also program the II (IWEIM `0xc000`, ILCSR read and more) are now listed in [the II set-up by OS-called SAL procedures](#the-ii-set-up-by-os-called-sal-procedures); the "only II error and interrupt setup" statement is bounded to the boot path.
 
 **Not checked.** The 25-access helper figure: B1 to B13 give 21 II accesses (26 with the module-111 reset in B1), plus 3 for IWC read inline in `0xffaad720`, which does not reproduce 25. Why part `0x4363` is SHub 1 (inferred from the image name and table order, not from a header). The odd-NASID path, the meaning of module type 111, the L1 side of the debug word, the contents of `0xffa91260`'s records beyond the absence of II constants, rows X5 to X8 beyond the credit table (checked) and the BTE zero-fill sequence of D (`0xffa73b00`, read only for its gates and the 8-credit exit). The static call search misses calls through descriptors, so the "no other II access" statements are for direct calls only. The section heading says `main_three`; the routine runs in `main`, and the heading is kept because other pages link to its anchor.
 
-**Cleared:** the sequence, addresses, values and polarity of `0xffab1cc0` and its helpers; the call chain and flag; the requirement list after the fixes above. **Not cleared:** the odd-NASID path, rows X5 to X8 meanings, and anything beyond the boot path.
+**Cleared:** the sequence, addresses, values and polarity of `0xffab1cc0` and its helpers; the call chain and flag; the requirement list after the fixes above. **Not cleared:** the odd-NASID path beyond the three routines named in the address forms, rows X5 to X8 meanings, and anything beyond the boot path (the OS-called procedures are read by the page author only).
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [what the kernel uses](#what-the-kernel-actually-uses) |
-| reset values | Unknown: the header states none and the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held, Library search 2026-12-13 found none) or a read of the II registers before first write on real hardware (needs the owner's approval) |
+| reset values | Unknown: the header states none and the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held: Library queries "SHub programmer's reference", "SHub I/O interface registers", "SN2 SHub ASIC specification" and "Altix 3000 SHub" on 2026-12-17 returned only architecture papers and project notes, no SHub register manual) or a read of the II registers before first write on real hardware (needs the owner's approval) |
 | bring-up sequence | [PROM II set-up](#prom-ii-setup-on-the-main_three-path) and [IO discovery](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0) |
 | interrupts | [Where a PIC interrupt lands](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1) and the II error interrupt in [CRBs and error capture](#crbs-and-error-capture) |
 | DMA and descriptor formats | [Inbound DMA](inbound-dma.md#the-path-in-one-table) and [BTE](#block-transfer-engines) |
