@@ -38,9 +38,9 @@ STATUS_RESET_AF = { value = 0x01, grade = "established", doc = "Reset command co
 STATUS_SELECT_DONE = { value = 0x11, grade = "established", doc = "Select command completed, now connected as initiator. The PROM's and driver's device probe expects it." }
 STATUS_SAT_DONE = { value = 0x16, grade = "established", doc = "Select-and-Transfer completed. The target status byte is then in the target LUN register." }
 STATUS_XFER_DONE = { value = 0x18, grade = "established", doc = "Transfer Info completed; the low three bits give the next bus phase (MCI)." }
-STATUS_MSGIN_PAUSED = { value = 0x20, grade = "inferred", doc = "Transfer Info paused with ACK asserted for a message-in byte." }
+STATUS_MSGIN_PAUSED = { value = 0x20, grade = "established", doc = "Transfer Info paused with ACK asserted for a message-in byte. Data sheet 6.2.19." }
 STATUS_SAVE_DP = { value = 0x21, grade = "established", doc = "Save data pointers message received during Select-and-Transfer; the handler saves the pointers and resumes with command phase 0x41." }
-STATUS_BAD_CMD = { value = 0x40, grade = "inferred", doc = "Invalid command." }
+STATUS_BAD_CMD = { value = 0x40, grade = "established", doc = "Invalid command. Data sheet 6.2.19." }
 STATUS_UNEXP_DISC = { value = 0x41, grade = "established", doc = "Unexpected disconnect (bus free). The handler issues Disconnect and releases the channel." }
 STATUS_SEL_TIMEOUT = { value = 0x42, grade = "established", doc = "Selection timed out. The handler retries or fails the command." }
 STATUS_PARITY = { value = 0x43, grade = "established", doc = "Parity error, ATN not asserted. The handler resumes with command phase 0x45." }

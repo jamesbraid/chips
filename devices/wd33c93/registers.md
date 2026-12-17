@@ -1,7 +1,7 @@
 <!-- generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5e0333b47a9a3f5fe94d4d19631f15848ed14d2c29c40af9ab4a91c281e3659d -->
+<!-- input sha256 ad69f740c8ebfd5807ccef455d11a1a29a8d8285ed72ff91c160dd425b4f74a4 -->
 
 # WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)
 
@@ -211,10 +211,10 @@ Address port. A byte written here selects the internal register the next data-po
 | `PHASE_MSG_OUT` | 0x6 | established |  | MCI field 110: message out. |
 | `PHASE_STATUS` | 0x3 | established |  | MCI field 011: status. |
 | `SOURCEID_ENABLE_RESEL` | 0x80 | established |  | Source ID register value that enables reselection, written when disconnect is enabled. |
-| `STATUS_BAD_CMD` | 0x40 | inferred |  | Invalid command. |
+| `STATUS_BAD_CMD` | 0x40 | established |  | Invalid command. Data sheet 6.2.19. |
 | `STATUS_BAD_STATUS` | 0x47 | established |  | Bad status byte during Select-and-Transfer. The handler resumes the transfer. |
 | `STATUS_DISCONNECT` | 0x85 | established |  | Disconnect with intermediate-disconnect interrupt enabled (control IDI). |
-| `STATUS_MSGIN_PAUSED` | 0x20 | inferred |  | Transfer Info paused with ACK asserted for a message-in byte. |
+| `STATUS_MSGIN_PAUSED` | 0x20 | established |  | Transfer Info paused with ACK asserted for a message-in byte. Data sheet 6.2.19. |
 | `STATUS_PARITY` | 0x43 | established |  | Parity error, ATN not asserted. The handler resumes with command phase 0x45. |
 | `STATUS_PARITY_ATN` | 0x44 | established |  | Parity error with ATN asserted. Same handler as 0x43. |
 | `STATUS_REQ_MSGIN` | 0x8f | established |  | Service required, REQ asserted with message-in phase. |

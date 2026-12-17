@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5e0333b47a9a3f5fe94d4d19631f15848ed14d2c29c40af9ab4a91c281e3659d */
+/* input sha256 ad69f740c8ebfd5807ccef455d11a1a29a8d8285ed72ff91c160dd425b4f74a4 */
 /* WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000
  * and R4000 boards) */
 #ifndef WD33C93_GEN_H
@@ -352,10 +352,10 @@
 #define WD33C93_PHASE_MSG_OUT                        0x6u /* established */
 #define WD33C93_PHASE_STATUS                         0x3u /* established */
 #define WD33C93_SOURCEID_ENABLE_RESEL                0x80u /* established */
-#define WD33C93_STATUS_BAD_CMD                       0x40u /* inferred */
+#define WD33C93_STATUS_BAD_CMD                       0x40u /* established */
 #define WD33C93_STATUS_BAD_STATUS                    0x47u /* established */
 #define WD33C93_STATUS_DISCONNECT                    0x85u /* established */
-#define WD33C93_STATUS_MSGIN_PAUSED                  0x20u /* inferred */
+#define WD33C93_STATUS_MSGIN_PAUSED                  0x20u /* established */
 #define WD33C93_STATUS_PARITY                        0x43u /* established */
 #define WD33C93_STATUS_PARITY_ATN                    0x44u /* established */
 #define WD33C93_STATUS_REQ_MSGIN                     0x8fu /* established */

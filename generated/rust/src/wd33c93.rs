@@ -1,7 +1,7 @@
 // @generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5e0333b47a9a3f5fe94d4d19631f15848ed14d2c29c40af9ab4a91c281e3659d
+// input sha256 ad69f740c8ebfd5807ccef455d11a1a29a8d8285ed72ff91c160dd425b4f74a4
 // WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -472,10 +472,10 @@ pub const PHASE_MSG_IN: u32 = 0x7; // established
 pub const PHASE_MSG_OUT: u32 = 0x6; // established
 pub const PHASE_STATUS: u32 = 0x3; // established
 pub const SOURCEID_ENABLE_RESEL: u32 = 0x80; // established
-pub const STATUS_BAD_CMD: u32 = 0x40; // inferred
+pub const STATUS_BAD_CMD: u32 = 0x40; // established
 pub const STATUS_BAD_STATUS: u32 = 0x47; // established
 pub const STATUS_DISCONNECT: u32 = 0x85; // established
-pub const STATUS_MSGIN_PAUSED: u32 = 0x20; // inferred
+pub const STATUS_MSGIN_PAUSED: u32 = 0x20; // established
 pub const STATUS_PARITY: u32 = 0x43; // established
 pub const STATUS_PARITY_ATN: u32 = 0x44; // established
 pub const STATUS_REQ_MSGIN: u32 = 0x8f; // established

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5e0333b47a9a3f5fe94d4d19631f15848ed14d2c29c40af9ab4a91c281e3659d",
+ "input_sha256": "ad69f740c8ebfd5807ccef455d11a1a29a8d8285ed72ff91c160dd425b4f74a4",
  "schema": "defs-flat/1",
  "source": "devices/wd33c93/registers.toml",
  "profile": "public",
@@ -793,7 +793,7 @@
    "name": "STATUS_BAD_CMD",
    "value": 64,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "wd33c93",
@@ -817,7 +817,7 @@
    "name": "STATUS_MSGIN_PAUSED",
    "value": 32,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "wd33c93",
