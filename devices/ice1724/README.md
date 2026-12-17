@@ -28,6 +28,7 @@ compared.
   and the AC'97 setup path at `0x3a4`..`0x3d8` runs instead. `1412:3630` is "M-Audio Revolution 7.1" in the public PCI ID
   list; the same value is `0x12143036` in the Linux driver's `revo.h` (the Linux constant holds the EEPROM byte order: Linux builds `0x12143036` as `swab16(vendor) << 16 | swab16(device)` from vendor `0x1412` and device `0x3630`, `ice1724.c` lines 2256-2273 at commit `db2ddb87143519e20a95aa36c60b36107b736a58`, and its EEPROM path reads EEPROM bytes 0 to 3 little-endian into the same value; which EEPROM bytes land in which half of config `0x2c` the datasheet does not say, and IRIX compares only the 16-bit value at config `0x2e` with `0x3630`, never the vendor half; software expectation). The
   IRIX driver never tests the sub-vendor word.
+- **Established** (datasheet p. 3-5, PCI2C). With no EEPROM the subsystem word at config `0x2c` keeps its default `0x17241412`: subsystem vendor `0x1412`, subsystem device `0x1724`. The register text says "same as vendor ID" for that case, which would give `0x1412` for both halves; the default-value line is taken (it equals vendor and device IDs of the part). **Software expectation:** the IRIX driver then fails its `0x3630` check and takes the AC'97 path ([AC'97 variant](#the-ac97-variant-inferred-to-be-unused-by-the-dm8)).
 - **Not established.** What the DM8's own EEPROM and config space read. No capture is held. See the questions in
   [questions/README.md](../../questions/README.md).
 
@@ -40,7 +41,7 @@ compared.
 - **Software expectation.** Every byte access in the driver is at `offset ^ 3` and every halfword access at `offset ^ 2`; words
   are at the offset. This is a big-endian CPU reading little-endian registers in the lane arrangement the IRIX PCI
   window gives; read the tables with the register offset, not the address.
-- **Software expectation.** There is no interrupt. The driver imports no interrupt allocation or connect call (the import list holds
+- **Software expectation.** The IRIX driver uses no interrupt (the chip has one, `INTA#`; see [Interrupts](#interrupts)). The driver imports no interrupt allocation or connect call (the import list holds
   only the PIO window, DMA address translation, PIO flush read and error registration calls). The DMA position is read from the
   device by `mad_update_dev` (`0x105c`).
 
@@ -93,13 +94,13 @@ copy. The meaning of bytes 0..3 (the subsystem IDs in the public driver) is **in
 | `0x02` | byte | bit 3 set for rates at or above 120000 Hz, cleared below (`0x22f4`..`0x2318`) | software expectation (code read); "128x master clock" role **inferred** from the public name |
 | `0x05` | byte | bit 7 set, 10 microsecond delay, cleared during a rate change (`0x2324`..`0x236c`) | software expectation (code read); role (a converter reset line) **inferred** |
 | `0x10` | word | start address of the playback buffer, mode 1 (`0xf80`..`0xf88`) | software expectation (code read); role inferred (public name `PLAYBACK_ADDR`) |
-| `0x14` | word | playback size, written with the frame count less one (`0xf90`..`0xf98`) | software expectation (code read); the count is dwords less one (see Unit, below; inferred for IRIX, whose size computation was not re-derived) |
-| `0x18` | byte | DMA control. The driver keeps a shadow byte (offset 5496 of the device record) and writes it here at start and stop: bit 0 for mode 1, bit 1 for mode 0, bit 7 for mode 3 | software expectation (code read); bit roles inferred from the public names `PDMA0`, `RDMA0`, `PDMA4` |
+| `0x14` | word | playback size, written with the dword count less one (`0xf90`..`0xf98`) | software expectation (code read, `mad_start_dma` read in full); the count is dwords less one (see Unit, below) |
+| `0x18` | byte | DMA control. The driver keeps a shadow byte (offset 5496 of the device record) and writes it here at start and stop: bit 0 for mode 1, bit 1 for mode 0, bit 7 for mode 3 | software expectation (code read); the datasheet names bit 0 interleaved/PDMA0 playback, bit 1 RDMA0 record, bit 7 S/PDIF out/PDMA4 (p. 4-20). The other engine bits, never written by IRIX: bit 2 RDMA1, bits 4, 5, 6 PDMA1, PDMA2, PDMA3 (valid only when MT19 frees them: 11b, above 01b, above 00b); bit 3 reads 0 |
 | `0x19` | byte | burst/active streams: written 0 when the analog output has 8 channels, 3 otherwise (`0xf68`..`0xf7c`, `0xfe8`..`0xfec`) | software expectation (code read); role inferred |
 | `0x20` | word | capture buffer address, mode 0 (`0xf2c`..`0xf34`) | software expectation (code read); role inferred (`CAPTURE_ADDR`) |
-| `0x24` | half | capture size, frame count less one | software expectation (code read); role inferred |
+| `0x24` | half | capture size, dword count less one (`0xf3c`..`0xf4c`) | software expectation (code read); role inferred |
 | `0x40` | word | S/PDIF output buffer address, mode 3 (`0xfac`..`0xfb4`) | software expectation (code read); role inferred (`PDMA4_ADDR`) |
-| `0x44` | half | S/PDIF output size | software expectation (code read); role inferred |
+| `0x44` | half | S/PDIF output size, dword count less one (`0xfbc`..`0xfcc`) | software expectation (code read); role inferred |
 
 Stream modes (`mad_start_dma`, `0xe48`, selects on the mode word at offset 704): 0 is the analog capture stream, 1 the analog
 output stream, 3 the digital output stream. Mode 2 does not appear. The shadow of `0x18` is written to the hardware in the common
@@ -178,7 +179,7 @@ the same as the public `revo.h`; the **bit-banging itself is software expectatio
   the pair the public driver programs on the 1412:3630 card with chip addresses 1 and 3. See [../ak4381](../ak4381/README.md)
   and [../ak4355](../ak4355/README.md). No code in the driver names either part.
 - The analog gain code maps a 0..255 level through the table `mad_revo_logtolin` (`0x1fa8`, 256 bytes in `.data`) into
-  those attenuation registers (`mad_set_i2s_analog_gain`, `0x1b84`). The table's contents were not decoded.
+  those attenuation registers (`mad_set_i2s_analog_gain`, `0x1b84`); the contents are under [Output gain table](#output-gain-table).
 - There is no code path that writes a converter for the analog input. The analog input gain range the driver reports is fixed.
   This agrees with the public pages' ADC (see [../ak5380](../ak5380/README.md)) being a no-control-interface part, and with the
   Usenet report that the input level cannot be changed on this card (hinv post above).
@@ -227,8 +228,8 @@ Page numbers below are the printed ones ("datasheet p."). The register layout, a
 `devices/ice1724/registers.toml`, which generates [devices/ice1724/registers.md](registers.md). This section holds the facts that do not fit a
 register table. Grades: established means the datasheet states it; inferred means a reading the text does not state, with the reason given.
 
-The VIA VT1720 datasheet (Envy24PT, rev. 1.0, 2004) is a sibling part. It is named below only where it is noted as a sibling statement
-and never applied to this chip.
+The VIA VT1720 datasheet (Envy24PT, rev. 1.0, 2004) is a sibling part. It is named below only where it is noted as a sibling statement.
+A sibling statement is never **established** for this chip; where the page leans on one it says so and rates it **inferred**.
 
 ### Package and bus
 
@@ -249,7 +250,15 @@ and never applied to this chip.
 - **Established.** D2 and D3hot power down the blocks selected by CCS1C. A write of D1 (`01`) is not supported; the response is not stated.
 - **Unknown.** What CCS00 bit 7 (soft reset) leaves untouched, and whether the strapped bits reset. The datasheet says nothing about it.
   The VT1720 sibling states that its soft reset keeps the PCI configuration registers, CCS00 and CCS04 to CCS07, rereads the EEPROM and
-  pulses `PRST#` (VT1720 datasheet p. 27). That is a different chip, so the statement is not applied here.
+  pulses `PRST#` (VT1720 datasheet p. 27). That is a different chip, so it stays unknown here; the sibling reading is a working guess
+  only (**inferred**). The bit's write-1-then-write-0 use matches the VT1720 text and the public Linux driver, but whether it self-clears is not stated for this chip. Would be settled by a later Envy24HT datasheet or a soft reset on a real part.
+
+### MPU-401 UART and power down (CCS0A to CCS0E, CCS1C)
+
+- **Established** (datasheet pp. 4-6, 4-7). The MIDI UART has a 32-byte FIFO in each direction. CCS0A and CCS0B are read-only counts of valid bytes in the transmit and receive FIFOs (bits 4:0; bits 7:5 reserved). CCS0C is the data register. CCS0D is the command and status register: the datasheet gives it no bit definitions, so the command set and status bits are unknown (the public Linux driver's reading is a software expectation only).
+- **Established.** CCS0E sets the interrupt watermarks. Bit 5 selects which one a write sets (1 receive high, 0 transmit low); bits 4:0 are the level, 0 to 31; both reset to 0. The sources are CCS02 bits 7 and 5 (see Interrupts).
+- **Established** (p. 4-9). CCS1C stops clocks: bit 7 XIN1 crystal oscillator, bit 5 XIN2, bit 4 I2C clock, bit 3 MIDI clock, bit 2 S/PDIF clock, bit 0 multi-channel I2S serial clock; bits 6 and 1 reserved. Reset is 0, everything running. What a register access does while its block's clock is stopped is not stated (unknown; a real part would settle it).
+- **Software expectation.** The IRIX driver's controller-register table above lists no access to any of these registers.
 
 ### Interrupts
 
@@ -265,10 +274,12 @@ and never applied to this chip.
 
 ### Clocks
 
-- **Established.** XIN1 takes 24.576 MHz (CCS04 bit 6 = 0) or 49.152 MHz (= 1). XIN2 takes 22.5792 MHz.
+- **Established.** XIN1 takes 24.576 MHz (CCS04 bits 7:6 = `00`) or 49.152 MHz (`01`); `1x` is reserved, so with bit 7 clear bit 6 is the select (p. 4-4). XIN2 takes 22.5792 MHz.
 - **Established as drawn (figures 4-3 and 4-4, pp. 4-15, 4-16).** The 256x master clock comes from XIN1 through a divider chain with ratios 1, 2, 3, 4, 6, 8, 10 and 12 when the rate code is below `1000` or above `1011`, from XIN2 (22.5792 MHz) through ratios 1, 2, 4 and 8 for the codes `1000` to `1011`, or from `SPMCLKIN` (pin 111; MT01 bit 4 set, p. 4-12) in slave mode. A further divide by two gives the 128x clock when MT02 bit 3 is set.
   `PBCLK` is 256x or 64x fs, `PSYNC` is fs and `PMCLK` is 256x or 128x fs. The figures were read as images, so the ratio lists are as drawn.
-- **Unknown.** Which divider each rate code picks, and whether a halving stage applies on XIN1 when CCS04 bit 6 is 1. The text does not tabulate it.
+- **Inferred** (arithmetic on the figure's ratio lists and the MT01 rate codes, p. 4-14; the figures do not print a code-to-ratio table). The 256x clock is the crystal divided by the one ratio that gives 256 x fs. XIN1 at 24.576 MHz: code 7 (96 kHz) divides by 1, 0 (48k) by 2, 1 (24k) by 4, 2 (12k) by 8, 4 (32k) by 3, 5 (16k) by 6, 3 (9.6k) by 10, 6 (8k) by 12. XIN2: code 11 (88.2k) by 1, 8 (44.1k) by 2, 9 (22.05k) by 4, 10 (11.025k) by 8. Code 14 (192 kHz) is 49.152 MHz by 1, or 24.576 MHz by 1 with the 128x output (MT02 bit 3), as the register text says. Code 15 (64 kHz) needs 49.152 MHz by 3: no ratio on the 24.576 MHz list gives it, and the figure as drawn does not show a path for it from 49.152 MHz either, so the 64 kHz path is unknown.
+- **Established as drawn** (figure 4-3, p. 4-15). With CCS04 bit 6 set, XIN1 passes through a divide-by-two stage before the ratio list, except for one rate-select condition the figure prints as `MT01[3:0] = 08h`. That code selects the XIN2 chain, so the label cannot be meant for XIN1; it is probably `0Eh`, the 192 kHz code (**inferred**, a figure typo). With bit 6 clear XIN1 goes to the ratio list directly.
+- **Unknown.** Codes 12 and 13 are not listed in the datasheet (the IRIX driver and Linux use 12 for 176.4 kHz); what they select is unknown. Would be settled by a later datasheet or a clock measurement on a real part.
 - **Established.** Every stream, record and S/PDIF output included, runs at one rate (p. 4-1).
 - **Established.** In slave mode the highest accepted master clock is 256x. AC'97 needs 512x.
 
@@ -287,10 +298,8 @@ and never applied to this chip.
 - **Unknown.** Whether the terminal count reloads after zero, and what its register reads back. The datasheet does not say.
 - **Unknown.** The record burst length. The playback stereo burst is eight cycles, and record is assumed to match (inferred).
 - **Unknown.** The converter output while a stream is stopped, and what stopping mid-buffer does to the address and the count.
-- **Unit (resolved).** The datasheet gives the playback count as dwords less one (p. 4-19). The IRIX driver zeroes `count << 2`
-  bytes and programs `count - 1` into the count register, so it uses the same unit. That the zeroed length is the buffer
-  length is **inferred** from the call's byte argument. Linux (`ice1724.c` v5.3, lines 773 to 779), OpenBSD (`envy.c`, line 2137) and FreeBSD
-  (`envy24ht.c`, lines 2082 to 2083) all write dwords less one. The IRIX `mad_start_dma` reading was not re-derived in the verification pass. A "frame count" reading is not needed.
+- **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**software expectation**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c` v5.3, lines 773 to 779), OpenBSD (`envy.c`, line 2137) and FreeBSD
+  (`envy24ht.c`, lines 2082 to 2083) all write dwords less one.
 - **Inferred.** The IRIX driver never writes a terminal-count register and polls the position instead. The notes show no such write.
 - **Established.** Start and stop are read-modify-write only; the datasheet insists (p. 4-20). Pause and resume are in MT1B (p. 4-21).
 - **Established.** Reading the RDMA0 pointer is only valid after at least two sample frames have elapsed (p. 4-22).
@@ -362,11 +371,11 @@ Each is something a reader must settle. The working reading is the one the rest 
 | MT1C is listed at 1C-1D but its field is 18:0. | Laid out over 1C to 1E, which holds 19 bits. |
 | MT04 to MT06 are "valid only in AC-link mode", yet both drivers use MT05 bit 7 in I2S mode. | Bit 7 works in I2S mode. The sibling datasheet says so; inferred here. |
 | The pin table names "ICE1712". | Copy error. |
-| CCS04 bits 7:6: the datasheet says `00` is 24.576 MHz; a comment in the public driver says 22.5792 MHz. | 24.576 MHz. |
+| CCS04 bits 7:6: the datasheet says `00` is 24.576 MHz; a comment in the public Linux driver says 22.5692 MHz (a typo for 22.5792, the XIN2 value). | 24.576 MHz. |
 | CCS13 bit 7 "default 1" against a printed reset of 00. | Follows the GPIO 3 strap: `80` on a board with an EEPROM. |
 | The S/PDIF transmitter presence bit is "CCS07 bit 0" in the pin table and "bit 6" in the register text. | Bit 6. |
 | The interrupt line register is headed with the capability pointer's name. | Offset 3Ch, as Table 3-1 shows. |
-| The "hardware configuration control" register at 0x60 has no description; the pin table cites bit 7 of PCI61. | Unknown; CCS05 bit 7 carries the same strap. |
+| Table 3-1 lists "hardware configuration control" at config offset 0x60 and no register section describes it; the pin table cites bit 7 of PCI61, the second byte of that dword. | Config byte 0x61 bit 7 reflects the GPIO 0 strap in reverse polarity (pin table, p. 2-4); CCS05 bit 7 carries the same strap. The other bytes of the dword are unknown. |
 
 ## Unassigned bytes: CCS 0x1b and MT 0x17 (writes from 32-bit stores)
 
@@ -404,7 +413,7 @@ count) registers? What the driver sends is software expectation; what the chip d
 
 ## Output gain table
 
-Software expectation (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above): `mad_revo_logtolin` is a 256-byte table in the `.data` section at offset `0x1fa8`. `mad_set_i2s_analog_gain` (`0x1b84`) indexes it with a level 0 to 255 and writes the byte to the attenuation registers. The contents, indexed by level (row is the high nibble):
+Software expectation (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above): `mad_revo_logtolin` is a 256-byte table in the `.data` section at offset `0x1fa8`. `mad_set_i2s_analog_gain` (`0x1b84`, read in full) takes the register value that the kernel's DSP gain helper returns for a requested gain, adds `0x9f` modulo 256, uses the sum as the index and writes the byte to chip 1's attenuation registers 3 and 4 (one per channel, at most two). Chip 2 does not use the table: its registers 4 to 9 (channels 3 to 8) get that sum, `(value + 0x9f) & 0xff`, directly. The helper's own gain-to-value mapping was not decoded. The contents, indexed by that sum (row is the high nibble; bytes checked against the object's `.data`):
 
 ```
 00: 00 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01
@@ -417,13 +426,12 @@ e0: 2b 2d 30 33 36 39 3c 40 44 48 4c 51 55 5a 60 66
 f0: 6c 72 79 80 87 8f 98 a1 aa b5 bf cb d7 e3 f1 ff
 ```
 
-Level 0 is silence and level 255 is `0xff`. Above about level 0xa0 the values rise geometrically, about 6 percent per step near the top. Inferred, from the converter datasheets: the AK4381's attenuation register is linear in amplitude (`20 log10(ATT / 255)`), so a table that grows exponentially with level turns a roughly logarithmic volume knob into that register. The AK4355's register is a 0.5 dB step count instead ([AK4355 page](../ak4355/README.md#audio-data-and-arithmetic)); whether the driver feeds this table's output to chip 2 unchanged is not decoded (`mad_set_rate` loads chip 2's attenuators from the shadow table, `0x23c0` to `0x24d0`), and is unknown. Would be settled by reading `mad_set_i2s_analog_gain` in full.
+Index 0 is silence and index 255 is `0xff`. Above about index 0xa0 the values rise geometrically, about 6 percent per step near the top. Inferred, from the converter datasheets: the AK4381's attenuation register is linear in amplitude (`20 log10(ATT / 255)`), so a table that grows exponentially with level turns a roughly logarithmic volume knob into that register. The AK4355's register is a 0.5 dB step count instead ([AK4355 page](../ak4355/README.md#audio-data-and-arithmetic)); the driver does not feed this table to chip 2, which gets the offset value as is (software expectation).
 
 ## Questions
 
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the
-read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits, the converter
-rate-code divider for each rate, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
+read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits, the clock path for rate codes 12, 13 and 15, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
 
 ## Register and DMA cross-check against public drivers
 
@@ -445,11 +453,11 @@ Everything the IRIX path touches is established against the vendor datasheet on 
 | MCLK 128x bit (MT02 bit 3) above 96 kHz | `ice1724.c:599-615`, `envy24ht.h:132` | `envy.c:1925-1930` | `envy24ht.c:1070-1077` |
 | Playback address MT10, count MT14, terminal count MT1C | `envy24ht.h:146-173` | `envyreg.h:131-133` | `envy24ht.h:122-124` |
 | Capture MT20/MT24/MT26 | `envy24ht.h:174-176` | `envyreg.h:139-141` | `envy24ht.h:130-132` |
-| DMA start/stop MT18: bit 0 playback, bit 1 capture (S/PDIF out bit 7 Linux only) | `envy24ht.h:148-155` | `envyreg.h:134-136` | `envy24ht.h:126-128` |
+| DMA start/stop MT18: bit 0 playback, bit 1 capture (S/PDIF out bit 7: Linux and IRIX mode 3, not defined by the OpenBSD header) | `envy24ht.h:148-155` | `envyreg.h:134-136` | `envy24ht.h:126-128` |
 | Count register reads the remaining dwords (position = size - remaining - 1) | `ice1724.c:844-860` | `envy.c:2044` | `envy24ht.c:1983` |
 | Active streams / burst MT19 = 4 minus stereo pairs | `ice1724.c:758-760` | `envyreg.h:137`, `envy.c:1499` | none |
 
-Conflicts among the three, resolved in favour of the vendor datasheet: Linux's comment on CCS04 bits 7:6 (`envy24ht.h:50-52`, 22.5692 or 16.9344 MHz) disagrees with the datasheet and FreeBSD (`envy24ht.h:60-63`, 24.576 or 49.152 MHz). Linux's `GPIO_DIRECTION` comment (`envy24ht.h:105-107`) and its use of offset `0x1E` as GPIO data (`:109`) differ in wording only. OpenBSD's I2C and GPIO rows match the datasheet layout.
+Conflicts among the three, resolved in favour of the vendor datasheet: Linux's comment on CCS04 bits 7:6 (`envy24ht.h:50-52`, 22.5692 or 16.9344 MHz, which are the Envy24 values) disagrees with the datasheet and FreeBSD (`envy24ht.h:60-63`, 24.576 or 49.152 MHz). Linux's `GPIO_DIRECTION` comment (`envy24ht.h:105-107`) and its use of offset `0x1E` as GPIO data (`:109`) differ in wording only. OpenBSD's I2C and GPIO rows match the datasheet layout.
 
 Related public-driver facts from the same old section, with their cites (not in the table because each is a single fact):
 
