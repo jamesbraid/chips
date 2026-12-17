@@ -27,7 +27,7 @@ the physical wiring stays **unknown**, as boards.md records.
 
 Each output is a level. The SuperIO output asserts while any bit is set in both the status register and the enable mask and
 drops when the intersection empties, so it follows every write to either register and every event that sets or clears a
-status bit (IRIX computes the same AND from reads of `0x1c` and `0x20`; software expectation).
+status bit (the shipped IRIX ANDs `0x1c` with its own shadow of the enabled bits; the source's other branch ANDs it with a read of `0x20`; software expectation).
 
 The two enable addresses are one mask behind two aliases: write-one-to-set at `0x20`, write-one-to-clear at `0x24`. IRIX proves
 the set address reads back the live mask. No source reads the clear address for its value, so what it returns is **unknown**;

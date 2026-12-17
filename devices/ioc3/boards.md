@@ -24,7 +24,7 @@ disassembly for the routines, prefixes and words; the header for the bit names, 
 | Dual-serial PCI card | 030-1657-, 030-1664- | the card's slot, `0x30` | ports A and B | the slot's line B rule below |
 | Origin 3000 I-brick base I/O | path contains `Ibrick/xtalk/15/pci/4` | path match, `0x91` | Ethernet, port A, real-time (bits 0, 4, 7) | not examined |
 | Origin 300 IO-8 | 030-1673- (Linux) | XBridge device 4 | no IRIX word read; Linux's fall-through enables Ethernet and PS/2 only | 0 |
-| Octane system board | 030-0887-, 030-1467- (Linux) | Bridge device 2 | no IRIX word read; Linux enables Ethernet, ports A and B, PS/2 and the lightbar | 4 |
+| Octane system board | 030-0887-, 030-1467- (Linux) | Bridge device 2, IRIX word `0x7f` | IRIX: all but the real-time bit (Ethernet, generic I/O, one-wire, PS/2, ports A and B, parallel), set by the platform startup code with no part-prefix match (IP30 kernel call, `li a2,127`); Linux enables Ethernet, ports A and B, PS/2 and the lightbar | 4 |
 
 Sources and ratings by column:
 
@@ -46,7 +46,7 @@ Sources and ratings by column:
   Bridge maps line A of slot n to input n and line B to input n xor 4 (`pcibr_intr_bits`, **established**, IRIX 6.5.7 source,
   and Linux's default `slot ^ 4`). Where a board's record declares a second slot the SuperIO interrupt uses that slot's input
   instead; that is how the inputs 3, 4 and 6 above arise.
-- **Input numbers.** Software expectation, agreeing across sources: Linux overrides the second line's input to 3 for the
+- **Input numbers.** IRIX 6.5.7 source sets them in the board callbacks (device 2 hosts slot 4 for the BaseIO, slot 3 for the Origin 200 board; devices 0 to 3 host slots 4 to 7 for MENET; the Octane system board's startup code hosts slot 4 for device 2, and the shipped IP30 kernel makes that call with those arguments), established as IRIX's expectation. Software expectation, agreeing across sources: Linux overrides the second line's input to 3 for the
   Origin 200 system board, 4 for BaseIO and BaseIO-G and the Octane system board, and 6 for the MediaIO; it leaves MENET and the
   base I/O boards of Origin 300 and later at the default `slot ^ 4`, which is 0 for device 4 (`pci-xtalk-bridge.c` at
   `db2ddb871435`). OpenBSD's choice for an on-board chip (the first empty slot after devices 0 to 2, so input 3 on the Origin
