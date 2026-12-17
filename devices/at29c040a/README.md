@@ -98,8 +98,9 @@ block base is arithmetic on a 512 KiB array (inferred).
 
 - Unknown: whether address bits A15 to A18 matter in a command cycle (the flow charts give A14 to A0 only, pp. 10 and 12); would be
   settled by a read of a physical part, or an Atmel statement not in revision 0333I.
-- Unknown: which addresses other than A0 low and high and the two lockout locations repeat the identity in software identification mode
-  (p. 12 note 2 sets A1 to A18 low for the identity reads only); would be settled by a read of a physical part.
+- Unknown: what a read in identification mode returns when any of A1 to A18 is high, other than the two lockout locations
+  (`0x00002` and `0x7fff2`). The datasheet fixes A1 to A18 low for the identity reads at `0x00000` and `0x00001` only (p. 12 note 2) and
+  does not say whether the identity repeats at other addresses; would be settled by a read of a physical part.
 
 ## How the shipped IRIX O2 kernel programs it (software expectation)
 
@@ -204,7 +205,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 
 - The datasheet revision held, `0333I-FLASH-05/02`, is the only one. Four speed grades (90, 120, 150, 200 ns), commercial and
   industrial ranges and three packages (PLCC, PDIP, TSOP) differ in access time, standby current and package only (pp. 6 and 13).
-  The photographed O2 parts are the 120 ns and 150 ns TSOP grades (p. 13). The datasheet gives one identity pair for all grades (p. 5).
+  The photographed O2 parts are the 120 ns and 150 ns TSOP grades: the markings on two published board photographs read `12TC` and `15TC`, and the ordering table (p. 13) gives those suffixes as the 120 ns and 150 ns TSOP parts (inferred from the photograph readings, see [prom-rom.md](../../platforms/ip32/prom-rom.md)). The datasheet gives one identity pair for all grades (p. 5).
 - The "not recommended for new designs" footnote on pp. 5, 6 and 13 marks the 200 ns grade only (`AT29C040A-20`, shaded in the
   operating-range table, the AC read table and the ordering table; read from the page images). The 90, 120 and 150 ns grades,
   including the photographed `-12TC` and `-15TC` parts, are not marked. (established)
