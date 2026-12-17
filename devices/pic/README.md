@@ -48,7 +48,7 @@ kernel's accessors (`device_set`, `device_get`, `device_bit_set`, `device_bit_cl
 a half, and nothing in the code distinguishes an outer PIC from a host-side one. The only 32-bit accesses are the PROM bridge diagnostic's, at
 the low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c` (offset 8n + 4), which compare each register's reset value. A
 model should therefore take 64-bit stores as the normal case and accept 32-bit accesses at the low word addresses; what the hardware does with a
-32-bit store at the upper word (`+0x200 + 8n`) is unknown. Established for the code; unknown for the hardware.
+32-bit store at the upper word (`+0x200 + 8n`) is unknown. Established for the code; unknown for the hardware. The header's erratum (PV854697: the chip does not take a write of only the low word) conflicts with the PROM's 32-bit stores on the PIC path of the diagnostic; settles it: a PIC specification, or a 32-bit store to the low word of one Device register on a chip followed by a 64-bit read.
 
 | register | widths | access | sites | accessors and callers (names from the binary) | field evidence | role (inferred from the names) |
 |---|---|---|---:|---|---|---|
@@ -314,7 +314,7 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   slice 0) or `SH_II_INT1` (`0x1_1000_0100`, other slices), with the NASID at bit 36 and bit 47 set, and stored it with the
   vector in bits 55:48 into the pin's per-pin address register (`shub_intr.c` `do_hub_intr_alloc`, `pcibr_intr.c`
   `pcibr_setpciint`; Linux/MIPS `linux-2.4` branch at `8ef7d46c94d5`). The data written is inferred to be `0x100 | vector`, which is
-  the `SEND` bit and `IDX` field of `SH_II_INT0`. Later kernels get the address from firmware instead. Detail and grades:
+  the `SEND` bit (bit 8) and `IDX` field (bits 7:0) of `SH_II_INT0`. No source read gives any other data form for a non-Bedrock target; in particular nothing supports `0x10000 | vector`. Later kernels get the address from firmware instead. Detail and grades:
   [SHub 1 interrupts](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1).
 - **Status is the pin level, not the packet** (software expectation: the header's own description,
   `include/asm-ia64/sn/pci/pic.h` lines 1298 to 1306). Status bits 7:0 hold the current state of the eight INT_N
@@ -328,6 +328,7 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   so the line never goes inactive between them. The comment calls both a deadlock. So the chip is **inferred** not to re-send on
   its own while the pin stays active: that rests on a code comment by the SN2 driver authors, not on a measurement, and for PIC revision 3
   specifically it is a further step.
+- **Force latency: unknown.** No source gives a delay between a force write and the packet leaving the chip, or says there is none. A bus capture with timestamps, or a PIC specification, would settle it.
 - **Software re-posts through the force registers** (software expectation for the semantics the header describes, `pic.h`
   lines 1603 to 1622): a write to force-always (`+0x180 + 8n`) sends a set packet as if the pin had transitioned,
   and sends one more if the pin is already active; a write to force-with-pin (`+0x1c0 + 8n`) does the same only
@@ -361,7 +362,7 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   packet the far end did not accept), and bits 22 to 29 describe requests to the PIC and responses to its reads.
   Nothing in `pcibr_error_intr_handler` or `pcibr_error_dump` handles an interrupt-write failure. The consumers' recovery assumes a
   lost packet leaves the status bit set and stays lost until software forces another. Whether the Bedrock can refuse
-  an inbound write to its pending-modify address, and what the PIC then logs, is open.
+  an inbound write to its pending-modify address, and what the PIC then logs, is open. Settles it: the PIC specification or the bus capture named in the enable-bit bullet below (a refused interrupt write, then the PIC's interrupt status and error registers read).
 - **Does the enable bit gate a forced packet?** **Unknown.** What bears on it: the public header says force-with-pin
   needs the pin active and is otherwise ignored, and says nothing about the enable register
   (`pic.h` lines 1603 to 1622). Every force in the shipped IP35 objects read happens with the pin's enable set:
@@ -605,7 +606,7 @@ this generation a field the header defines is **software expectation** as a soft
 - **The header contradicts itself on where the PCI-X error group sits.** Its offset list puts the PCI-X error address,
   attribute, data and read-request-timeout registers at 0xe0 to 0xf8. Its structure in `bridge.h`, SGI's v5.3 `struct pic`
   and the IRIX code (0x600 to 0x630, read in full above) all put the group at 0x600 and up, with a separate `pcix_timeout`
-  at 0x638 and 0xe0 to 0xf8 as padding. The census agrees with 0x600. The 0xe0 list reads as an earlier layout of the
+  at 0x638 and 0xe0 to 0xf8 as padding. The census agrees with 0x600: no site in the three images it covers (`pcibr.o`, `pic.o`, the IP35 PROM) touches `+0xe0` to `+0xf8` on a PIC, the 2.4 SN2 error code reaches the group only through the structure fields at 0x600, and the 0xe0 to 0xf8 macro names are defined in the header and used by nothing in the 2.4 SN2 tree (established for those trees and images; the SN2 SAL runtime reaches the chip through the same accessor family and was not searched for these offsets). The 0xe0 list reads as an earlier layout of the
   chip's documentation; which layout the silicon uses at 0xe0 to 0xf8 is **unknown**, and the read-request-timeout layout
   (`PCIX_TIMEOUT_REG`) is not attached to a slot for that reason. The attribute layout is attached to 0x608 by IRIX use
   of that slot (inferred for the other attribute slots by shared name).
@@ -613,8 +614,26 @@ this generation a field the header defines is **software expectation** as a soft
 **Reset values.** Only one register has a stated reset. The header's text for the interrupt enable register (0x108) says
 all bits are zero after reset. That is established as the header's statement and not a measurement; the generated
 register table stays `unknown` because the census unit is machine written and the TIOCP unit shares its configuration.
-Every other reset value is unknown. The PROM's write of zero to the enable register before the kernel runs is not a reset
+No source states any other reset value, so the generated tables keep them `unknown`. The PROM's write of zero to the enable register before the kernel runs is not a reset
 value (it proves nothing about the state before it).
+
+Three values are **inferred** from the sibling XBridge, because the PROM's register self-test expects them and the XBridge
+specification gives the same words as reset values (derivation in [Reset values bridge_sanity expects](facts-outside-census.md#reset-values-bridge_sanity-expects)).
+A sibling is a hypothesis here; these fill no register entry.
+
+| Register | Inferred reset value | Basis |
+|---|---|---|
+| Control (`+0x20`) | `0x0f00320f` (bits 27:24 = 0xf, 15:12 = 3, 9 set, 3:0 = 0xf; 5:4 is an input) | the PROM expects `0x0f003200` or `0x0f004200` in bits 31:8, but stores `0x0f003200` itself first, so this compare does not show a reset state |
+| Request timeout (`+0x28`) | `0xfffff` | the PROM expects 0xfffff in bits 19:0; no earlier PROM write found |
+| Device 0 to 3 (`+0x200` to `+0x218`) | `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` | the PROM expects these whole words (bits 28, 27, 12 set, bit 19 clear); the offset field 0, 2, 4, 5 has no source beyond the PROM's expectation |
+
+Settles it: a PIC specification, or a read of a PIC no firmware has touched.
+
+**Which bits of Control and Device(n) are writable: unknown.** The `rw` in the register table is the direction the code uses, not a write mask. No header or
+shipped code states that any bit of either register is read-only or ignores a write; the one input field is Control bits 5:4 (the bus speed), which software only reads. The bits software is known to write are
+Control 55:48 and 62:61 (cleared), 47:40 (cleared), 31:29 and 21 (set), 3:0 (widget number), 27:24 (reset pins), 22 and 9; and for Device(n) the bits
+named in [registers-extra.md](registers-extra.md) (`DEVICE_REG`). Both lists are what software wrote, not what sticks.
+Settles it: a PIC specification, or a write-ones and read-back on a chip.
 
 ## Revision differences (what the 2.4-era SGI driver sources say)
 
@@ -669,14 +688,13 @@ whether a riser carries a PIC of a different revision from the one on the Origin
 record is read through the system controller by the SN2 PROM (see the [cross-check question](../../questions/altix-io-sn2-cross-check.md)); its contents are
 unknown.
 
-One conflict to resolve elsewhere: the SN2 PROM page reads part 0xd112 as the TIOCP. The SGI header names 0xd112 as the
-PIC's second bus. IRIX `pic_attach2` accepts both 0xd102 and 0xd112 as PIC. The PROM reading is inferred and the header is
-the software expectation source, so the PROM page's label for 0xd112 should be checked (the TIOCP part is 0xe000 or 0xe010 by IRIX
-use only). See [the open question](../../questions/pic-field-and-revision-open.md).
+Part 0xd112 is the PIC's second bus, not the TIOCP. The SGI header names it that way, IRIX `pic_attach2` accepts both 0xd102 and 0xd112 as PIC,
+and the SN2 PROM's accessors classify 0xd102 and 0xd112 as type 2 (PIC) and 0xe000 and 0xe010 as type 3 (TIOCP) ([SN2 PROM boot sequence](../../software/firmware/snprom/boot-sequence.md), [TIOCP PROM attach](../tiocp/prom-attach.md)). The TIOCP part numbers are 0xe000 and 0xe010 by IRIX
+use only (inferred). The `bridge_sanity` part list in [facts-outside-census.md](facts-outside-census.md#what-bridge_sanity-compares-established-instructions-read-in-full) reads 0xd112 the same way.
 
 ## Reset expectations
 
-Unknown for every register: no routine reads a register before writing it in the attach sequence, apart from
+Unknown for every register except as stated under "Reset values" above (the interrupt enable is zero by the header; control, request timeout and Device 0 to 3 are **inferred** from the PROM's self-test and the sibling): no routine reads a register before writing it in the attach sequence, apart from
 read-modify-write of control and enable (so it expects whatever the hardware presents, and clears or sets
 listed bits). The attach itself writes: `+0x110` 0x7f, `+0x120` 0x6db6db, `+0x118` 0, the banks and entries zero.
 
@@ -1005,7 +1023,10 @@ Read in the Ghidra decompiles, with the accessor bodies and their callers checke
   [the SHub interface page](../shub_ii/README.md)). Two other places test the id: `0xffb45510` compares it with 10 at `0xffb45626` and skips
   its widget scan otherwise, so on a node whose `+0xe` is not -1 an id of 11 skips the scan; `0xffb73050` is the interface error handler and
   prints "Xtalk Link failed" for ids 10 and 11. The field is four bits wide and 12, 13 and 15 are the PICs, so none of them can be the
-  host id.
+  host id. On an IP35 host (Origin 350, Tezro) a public capture shows the Bedrock as crossbar port `0xa` and the PICs as `0xb` and `0xf`
+  ([Tezro widgets](../../platforms/ip35/tezro-widgets.md), established for that capture), so the same rule gives `0xa` there (inferred: the IP35 kernel's target is the host's own widget id; the IP35 `+0x38` write was not read). On
+  an Altix 350 the value is whatever the SHub's widget control register holds, which the crossbar sets; no capture or held document gives it, so `0xa` or `0xb` stays
+  **inferred**. Settles it: the SHub widget control register (bits 3:0) read on an Altix 350, or a PROM console trace of the link it picks as master.
 - **The address half.** Bits 47:0 of `+0x38` get what is inferred to be the error interrupt's address (`0xffb6cfec`, late error set-up
   below; the allocation is interrupt id `0x33` with no pin): target NASID `<< 36`,
   bit 47, and `SH_II_INT0` or `SH_II_INT1` (the allocator section of [SHub interrupts](../shub/interrupts.md)). The three PICs are widgets of
@@ -1195,9 +1216,8 @@ clear (the byte at address a on PCI byte lane a mod 4) and, with it set, a byte 
 swapping are not offered. What the PROM does (**established**, `0xffb31010`, `0xffab4760`, `0xffab44a0`): per slot it clears Device bit 13, and a device-window mapping is refused for a request
 carrying flag `0x1000` (byte stream). For the alias, a request with `0x1000` sets Control bit 22 and any other request clears it; the first alias mapping on a bus fixes the mode and a later
 request for the other mode fails. Control bits 31:30 and 29 are the parity enables for the translation RAM, the response and the request path (`PIC_CTRL_PAR_EN_*`, established as names), not a lane rule. The IOC4 and
-QLogic parts are driven with plain little-endian register accesses of their own size (EFI's 2-byte store of 5 at BAR + 8 is one). A model should
-serve 1-, 2- and 4-byte accesses at the alias with identity lanes while Control bit 22 is clear, reverse them inside the access width when it is set, and leave the device
-windows to Device bit 13 (the II adds no rule). Whether the PIC matches the sibling tables, and which flag the QLogic request carries, are **unknown**; the Bridge errata
+QLogic parts are driven with plain little-endian register accesses of their own size (EFI's 2-byte store of 5 at BAR + 8 is one). If the sibling tables hold, 1-, 2- and 4-byte accesses at the alias have identity lanes while Control bit 22 is clear and are reversed inside the access width when it is set, and the device
+windows follow Device bit 13 (the II adds no rule); that is a hypothesis, **inferred** at best. Whether the PIC matches the sibling tables, and which flag the QLogic request carries, are **unknown**; settles it: a PIC specification, or a 2-byte and a 4-byte store through the alias with Control bit 22 clear and set, read back byte by byte on the PCI side; the Bridge errata
 list says Bridge's own `mem_swap` and `io_swap` did not enable the swapper on that part.
 
 ### Review (PIC widget space, 2026-11-16)
@@ -1436,8 +1456,7 @@ file-level `from` now also names the v5.3 files its constants cite; the PV856155
 - Every register in the unit is `established` by name and offset but its access direction is a placeholder `rw`; the doc
   strings say so. A consumer reading `access` alone would be misled.
 - The ID word claim that low twelve bits are 0x049 rests on the SN2 PROM page, not rechecked here (inferred, as labelled).
-- The part 0xd112 labelling conflict (PROM page says TIOCP; header and IRIX say PIC bus 1) is correctly raised as open;
-  the PROM page itself was not edited.
+- The part 0xd112 labelling conflict was real at the time; the SN2 PROM pages now read 0xd112 as the second PIC head (see "Origin 3000 PIC against the Altix PIC").
 
 **Not checked.** The two SGI guide page citations for where the PIC sits (007-4566-001, 007-4660-001), the OpenBSD revision-3
 capture (taken from the existing IO9 question page, not the capture), the SN2 PROM readings, the mapping of the

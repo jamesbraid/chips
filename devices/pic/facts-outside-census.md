@@ -388,7 +388,7 @@ The register block runs only when bit `0x40` of the mode word in `a0` is clear (
 The two paths rejoin at `0x1fc4cbe8` (`0x1fc4d168`), so the later sequence runs either way. Of the callers, the boot-time widget walk
 (`0x1fc69ff8`, mode built from 0x10 and two single-bit inputs), the call at `0x1fc4f2f0` (mode 0) and the call at `0x1fc6832c`
 (mode 2, returns at once) never set 0x40; the diagnostic-command path's mode is Unknown (README, "What the PROM expects in the Device registers").
-The ID helper's result `s0` selects the branches: part `0xd002` (XBridge), `0xd102` (PIC) and `0xd112` (TIOCP) share the masked
+The ID helper's result `s0` selects the branches: part `0xd002` (XBridge), `0xd102` (PIC) and `0xd112` (the second PIC head) share the masked
 Control compare and the short PIC-style Device list is taken only for `0xd102` and `0xd112`; `0xc002` (Bridge) and the helper's -1
 take the exact compare and the long list. A mismatch never aborts the register block: each one adds 1 to the error count in
 `s7` and prints; at the end a nonzero count prints "%d errors occured" and the routine returns 51 (`0x1fc4cf18` to `0x1fc4cf78`).
