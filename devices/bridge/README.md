@@ -5,7 +5,7 @@ Mode: **spec-backed** (the census is compared with the address maps of the Bridg
 6.5.30 shipped files: the IP27 and IP30 kernels (`unix`, linked, with symbols), the IP35 driver objects `pcibr.o` and
 `xbridge.o`, the IP30 CPU PROM (`IP30prom.bin`), and the IP27, IP35 and I/O-board PROMs (scanned, no access resolved,
 see "What the census does not reach"). The public Linux drivers (`arch/mips/include/asm/pci/bridge.h` and
-`arch/mips/pci/pci-xtalk-bridge.c` in the Linux v5.3 tree, and the older IP27 and IP30 trees) and the OpenBSD
+`arch/mips/pci/pci-xtalk-bridge.c` in the Linux v5.3 and v6.1 trees, whose header constants do not differ (checked by diff; only structure fields changed), and the older IP27 and IP30 trees) and the OpenBSD
 `xbridgereg.h` and `xbridge.c` are compared afterwards (section "Against the public drivers") and never supply a fact. The tiocp (43), probe? (5) and pic-xbow-face (2) rows have no spec comparison: no TIOCP or PIC specification is held (specs.md lists both as not held), pic-xbow-face is the PIC's own crossbar identity, and a probe? row names no chip variant, so there is no map to compare it against.
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`,
 `census-windows.tsv`), config [`tools/configs/bridge.json`](../../tools/configs/bridge.json), headers
@@ -90,7 +90,7 @@ pointer (`0xc00000000007f0cc` in the IP27 `unix`). The interrupt address registe
 doubleword at `0x130` + 8n on PIC and TIOCP (`ld` at `0xc000000000084f10`). Software expectation for the instructions; which chip
 each path serves is the dispatch described above. In both layouts the register is one slot.
 
-Totals over the **41 rows** below (families count once each; a row graded for some fields and inferred for the rest counts under its first grade): **20 software expectation, 20 inferred, 1 established.** The established row is test pin control (`0x70`), whose layout is printed in the two specifications; no software uses it.
+Totals over the **41 rows** below (families count once each; a row graded for some fields and inferred for the rest counts under its first grade): **20 software expectation, 20 inferred, 1 established.** The established row is test pin control (`0x70`), whose layout is printed in the two specifications; no software uses it. [registers.toml](registers.toml) is generated from the census and its grade says only that a load or store in a shipped routine reaches that offset with that width (its own header says so); it is not a grade of the register's role, which is what the table here rates. The `0x70` row is not in registers.toml (no shipped routine touches it): it is in [registers-extra.toml](registers-extra.toml), graded established from the specification's text.
 
 ### Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)
 
@@ -180,6 +180,7 @@ Totals over the **41 rows** below (families count once each; a row graded for so
   The shipped text table that the IP35 `pcibr_error_dump` uses (IP27 `pcibr.o` carries the same first string, "08: GIO non-contiguous byte enable in crosstalk packet"; the rest of its table was not compared) names bit 20 "LLP Receiver check bit error", bit 28 "Framing error, response cmd data size does not match actual",
   bit 11 "PCI bus device select timeout" and bit 15 "PCI abort condition"; bits 34 and 38 are PCI-X names that no Bridge raises, so their clear is moot there (inferred; the revision-2 path
   is the only place that names them). So on a revision 2 Bridge the receiver check-bit error is armed (the message says so), and the two PCI abort bits and bit 28 are left disabled, as on revision 1 for bit 28.
+  **Why (public IRIX source for the same driver, own words; software expectation):** bit 28 is the bad-response-packet error. The driver clears it for every revision below C inside a compile-time workaround switch for Bridge error interrupts, and the source gives no hardware reason beyond the revision gate, so "an erratum of revisions A and B" is inferred, not stated. On a revision B (2) part it also enables the receiver check-bit error and disables the PCI PIO error pair (the PCI master time-out, bit 11, and the PCI abort, bit 15; bits 34 and 38 in the same AND are the upper-word counterparts that no Bridge raises), with a comment that the PIO error is not re-armed by the error handler and that the change guards against silent data corruption on revision B. Which board sets the revision word to 2 is not known: shipped software expects the Octane cage Bridge at revision 4 or later (octane-pci-module page), so the IP30 kernel's revision-2 path is never reached by a revision-4 part; this is software expectation, not a reading from an IP30.
   The same four bits (11, 15, 34, 38) are the programmed-I/O error bits that the PIC error handler adds to or drops from its dump mask (devices/pic/README.md, "Error interrupt service"). Why bit 28 is left off
   below revision 3 is not stated anywhere in the object: unknown (inferred only: an erratum workaround, from the revision gate). `xbridge_attach` returns -1 on two exit paths and 0 on the third. The returning instructions in each build's `xbridge.o` are: IP27 `0x15c` and `0x918` (-1), `0x85c` (0); IP30 `0x150` and `0x8d8` (-1), `0x820` (0); IP35 `0x19c` and `0xb14` (-1), `0xa3c` (0).
 - **External translation RAM probe (software expectation, `pcibr_init_ext_ate_ram` at `0xc00000000007566c`, read in full).** For
@@ -513,7 +514,7 @@ the direct window, and one that is cannot reach past it.
   (0xa800000020045968 in the same kernel; 0x2003dee8 in the miniroot kernel, where the sum is compared with `0x80000000` at 0x2003e068 to 0x2003e07c) has one extra test the IP27 build lacks: address
   plus size below `0x80000000` (0xa800000020045aec; 0x2003e068 to 0x2003e07c), so the A32 view reaches physical
   `0x20000000` to just under `0x80000000`, not the 2 GiB the window nominally spans. Software expectation for the code in the
-  6.5.22, 6.5.23 and 6.5.30 objects; why the IP30 build has the test is not known.
+  6.5.22, 6.5.23 and 6.5.30 objects; why the IP30 build has the test is not known. The 6.5.30 IP30 PROM's own write of this register was not searched (whether an older PROM sets add-512 is not stated here either); the route is to find the stores of a widget number shifted left 20 to Bridge `+0x80` in `IP30prom.bin`, and the kernel side above is read.
 - IP35: separate object. `pcibr_directmap_init` asks for the node's memory address as `nasid << 33` and `hub_dmatrans_addr` returns the physical address unchanged; the rest of `pcibr_dmatrans_addr` was not compared. See [the IP35 graphics widget DMA page](../../platforms/ip35/xio-graphics-dma.md).
 
 **Cross-checks (software expectations).** OpenBSD `sys/arch/sgi/xbow/xbridge.c` (`xbridge_pa_to_device`, direct-map setup)
