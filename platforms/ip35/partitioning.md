@@ -300,7 +300,7 @@ This section covers the stock PROM 6.210 path that runs after a nonzero
 request. It also records a second `0x1006` sender that does not wait for that
 answer. Addresses are PROM virtual addresses (file offset plus `0x1fc00000`,
 `$gp` `0x1fd6f740`). Every row is established from the PROM listing unless
-marked. The L2's side is read in the L2 page: the reply that fits these checks is the code-1 reply (partition number in the second descriptor, never -1); the PROM's request code is still not read.
+marked. The L2's side is read in the L2 page: the reply that fits these checks is the code-1 reply (partition number in the second descriptor, never -1); the PROM's request code is 1: both fetch senders pass 1 to the frame builder at `0x1fc53ae0`, which stores it as the halfword at frame +50 (software expectation from the PROM listing, see [the L2 page](../../devices/l2/README.md)).
 
 ### Request and answer to `0x000b`
 
@@ -317,7 +317,7 @@ marked. The L2's side is read in the L2 page: the reply that fits these checks i
 |---|---|
 | The fetch is a bulk request to controller type 1, task `0xa`, destination word `0x1ffff00a`. | established (the word is stored in the header at offset `0x28`); the type and task split follows the L1 page's addressing reading |
 | The request's body is a single descriptor entry with a zero type byte. The list walker skips zero types and accepts types 1, 2, 9 and 10 only. Any other nonzero type prints `IRouter Error: bad arg class:%d` and fails. On that reading the body carries no argument descriptors. | established as the walker's code; the body's contents are open. On the model the forwarded segment carries one integer descriptor (type byte 0), value 4, copied from the node's assembled request (observed on the model, below). A zero-type entry is what the walker skips, so the walker's reading does not explain that descriptor. Which reading holds on the PROM is not settled |
-| The L2 request code, if the router header carries one, was not traced in the send path. | observed on the model: the forwarded segment carries code 1 (see [the observed exchange](#observed-the-stock-prom-against-a-host-side-l2-stand-in)); not read from the PROM listing |
+| The request code the PROM sends | 1: the third argument both senders pass to the frame builder (software expectation, see the introduction above). The forwarded segment on the model carries code 1 too (observed on the model, see [the observed exchange](#observed-the-stock-prom-against-a-host-side-l2-stand-in)) |
 | If the sender returns `-6`, the send is retried up to 49 more times, each after a 500 argument delay. The delay's unit is not traced. | established (count and argument); unknown (unit) |
 
 ### Reply reader
