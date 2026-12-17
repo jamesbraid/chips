@@ -192,4 +192,5 @@ which fails `DriverEntry` (established).
   firmware for stores to `0xff005000`, not done).
 - Reset values of `+0x00`..`+0x1c`, and the real meaning of command values and status bits: no specification held.
 - Whether the REV INFO node's fourth child is `COBALT I/O` (creation order in the firmware), and whether any shipped machine has the analogue chips absent: a read of the `Configuration Data` value of `...\SGI REV INFO\MultifunctionAdapter\3` on a 320 and on a 540 would settle both.
+- Which jack feeds which analog input (`AI11` to `AI22`) and which channel takes the output: the input-select table in `sgival.dll` is not decoded here (see [saa7111](../../devices/saa7111/README.md)). Route: decode that table from the DLL, or trace the jacks to the chip's analog pins on a board.
 - The NT 4.0 2001 build's table contents (only string-level comparison done).
