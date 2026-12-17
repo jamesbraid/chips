@@ -5,7 +5,7 @@ Also known as: the Visual Workstation 320 and 540 memory controller, the Cobalt 
 Mode: **no-spec**. The memory controller of the Visual Workstation 320 and 540 system ASIC ([cobalt](../cobalt/README.md)).
 No Linux code touches it; the shipped NT HAL touches the ECC control and the error registers, and the PROM self-test and
 main module touch the rest. Registers: [registers.md](registers.md). Everything here is read from those binaries, so
-meanings are **inferred** from use unless a register is only a value the code compares; no specification is held. A fact read only from the shipped binaries is a **software expectation**, not a measurement of the chip.
+meanings are **inferred** from use unless a register is only a value the code compares; no specification is held. A fact read only from the shipped binaries is a **software expectation**, not a measurement of the chip. Bank offsets and codes are what the binaries use (software expectation); in [registers.md](registers.md) they are graded *inferred* because the register's meaning, not the offset, is taken from use.
 
 What the shipped code does, and where the full readings live:
 
@@ -66,11 +66,11 @@ Unknown: the ECC code itself, how the check bits are generated and how a syndrom
 
 ## Errata and driver workarounds
 
-No erratum is published. Software workarounds: the HAL skips the cache-operation registers on revisions `0xa0` and `0xa8`; the self-test's DIMM speed check always fails on those revisions because `+0x48` is bank register 0 there; the HAL's NMI handler always reads entry `0x1d` even where the Lite clock uses entry `0x1b` (see [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs)).
+No erratum is published. Software workarounds: the HAL skips the cache-operation registers (request `+0x40`, start address `+0x48`, busy `+0x50`, in the [CPU block](../cobalt/README.md#reset-values-extents-and-widths-what-the-shipped-code-settles), not this one) on revisions `0xa0` and `0xa8`; the self-test's DIMM speed check always fails on those revisions because `+0x48` is bank register 0 there; the HAL's NMI handler always reads entry `0x1d` even where the Lite clock uses entry `0x1b` (see [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs)).
 
 ## Board wiring
 
-Inferred from users' posts: 100 MHz SDRAM, 256 bits wide plus ECC, in banks of six non-standard DIMMs; the 320 had two banks (up to 1 GB), the 540 four (up to 2 GB), the first bank always populated ([Cobalt page](../cobalt/README.md#memory-controller-unit-cobalt_mc)). Unknown: bank decode and interleave beyond the bank registers' codes; would be settled by the Cobalt specification.
+Banks of six DIMMs, two on the 320 and four on the 540: published (Owner's Guides 007-3701-001 p. 24 and 007-3882-001 p. 28; [boards](../../platforms/visws/boards-320-540.md)). 100 MHz non-interleaved SDRAM, 256 bits wide (the ECC bits are extra: the HAL's ECC control is established, the width of the check field is not): a trade article of 15 February 1999 ([documents](../../platforms/visws/documents.md)). The 1 GB and 2 GB maxima and the first bank always populated: inferred from Usenet posts of 1999 ([sources](../../references/visws-sources.md#posts-and-documents); [Cobalt page](../cobalt/README.md#memory-controller-unit-cobalt_mc)). Unknown: bank decode and interleave beyond the bank registers' codes; would be settled by the Cobalt specification.
 
 ## Behaviour checklist
 
