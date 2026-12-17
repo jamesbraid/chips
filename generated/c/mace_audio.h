@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fd4fb731641d0818f9113349d8f9909f08b6bdc997b29626ae63661981e8d52f */
+/* input sha256 a7d3961bd2cd0942ddf30a301dbeb0b559e781c1b90414c7dfdd5059ec37731a */
 /* O2 MACE audio interface: codec command, stereo DMA ring control and pointers
  */
 #ifndef MACE_AUDIO_GEN_H

@@ -116,7 +116,7 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   the cause then fits an overflow of the internal FIFO behind the stalled
   ring (inferred). The FIFO depth, whether a late pair is dropped or
   overwritten, and whether the sample counter keeps counting past the stop
-  are not in any source held. No shipped code reads the cause: the IRIX
+  are not in any source held; a capture run past a full ring on a real O2, reading the error bit, pointers and counter, would settle them. No shipped code reads the cause: the IRIX
   driver `a3_dd.o` reads the status register only for the volume bit.
   Smallest test: start capture and never advance the read pointer; poll
   status bit 3, the depth register and the write pointer every few
@@ -437,7 +437,7 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 - The codec's sync inputs take the video-output horizontal sync and the
   video-input horizontal sync, plus one external source. Table 36 numbers them
   Sync[3] to Sync[1] and the diagram draws Sync[2:0]. Which pin is which is
-  unknown (established for the connections, unknown for the labels).
+  unknown (established for the connections, unknown for the labels). Would be settled by the AD1843 data sheet's SYNC pin list read against the table and diagram ([AD1843 page](../ad1843/README.md)), or by an O2 audio-board schematic.
 - Photographs cited by the source identify an AD1843JS on an analog option board
   (AV1, 030-0728-004, rev C) and a digital board (AV2, 030-1223, rev B). The
   photographs are not stored here. The link from these boards to the O2 board
