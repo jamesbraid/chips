@@ -16,12 +16,31 @@ Also called: Hub register windows, PRB and PRTE arrays, routing-table arrays, `M
 | `iio_ioprb`, `iio_prte` | [Hub I/O interface](../hub/io-interface.md) |
 | `ni_age`, `ni_meta_table`, `ni_local_table` | [Hub network interface](../hub_ni/README.md) |
 
+## Reset by array
+
+Software expectation: the IRIX 6.5.7 Hub register description table, whose compiled copy is in the IP27 PROM 6.156 image (rules and caveats:
+[Hub reset expectations](../hub/README.md#reset-expectations)). Each array takes the value of the registers the table lists at its offsets; the
+table gives a register that "see"s another the same fields. No value below is a read from a Hub.
+
+| Array | Table value per entry | Basis in the table |
+|---|---|---|
+| `pi_gfx_window` | 0 | every field of the five graphics registers reads 0 |
+| `md_perf_cnt` | unknown | the 20-bit count field has no reset value |
+| `md_ureg0`, `md_ureg1` | 0 | the 8-bit data field is flagged 0 in all 8 and 16 entries |
+| `iio_ioprb` | 1 | credits (7:0) reset 1, every other field 0, for entry 0 and entries 8 to 15 |
+| `iio_prte` | 0 | all eight entries, every field 0 |
+| `ni_age` | 0 | all eight registers, every field 0 |
+| `ni_meta_table`, `ni_local_table` | unknown | the exit-port field has no reset value |
+
+Unknown on hardware, for every row: the table is a vendor software description, not a measurement. A Hub specification, or a read of the
+unwritten registers on a node before the PROM runs, would settle it.
+
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers) |
-| reset values | [registers.md](registers.md#registers): `pi_gfx_window` is 0x0, the other arrays are unknown; the Hub's [reset expectations](../hub/README.md#reset-expectations) say where the rest come from |
+| reset values | [Reset by array](#reset-by-array): the vendor register table states a value for six of the nine arrays and none for three; no value is a hardware read |
 | bring-up sequence | [Hub bring-up](../hub/README.md#bring-up-and-software-expectations) |
 | interrupts | [Hub interrupts](../hub/README.md#interrupts-to-the-processor) |
 | DMA and descriptor formats | Not applicable: these are views of registers; the engines are in [bte.md](../hub/bte.md#dma-interrupts-and-byte-order) |

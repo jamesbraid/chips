@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 433dec6921b0152c218127b867a36172e0ae5ba71149fa793336f17dac3023f3 */
+/* input sha256 5ca2c64bd070f2e8be18738756e0e6370a9c3546ad4d41c46be9e7c6cc028183 */
 /* Hub register arrays whose extent is a fact of its own */
 #ifndef HUB_WIN_GEN_H
 #define HUB_WIN_GEN_H
@@ -44,8 +44,8 @@
  * is listed one by one where the census reaches it. The header gives no access
  * type, so rw is an assumption.
  */
-/* md_ureg0: rw64, reset unknown; Linux SN0 Hub memory/directory header:
- * MD_UREG0_0 to MD_UREG0_7 */
+/* md_ureg0: rw64, reset 0x0; Linux SN0 Hub memory/directory header: MD_UREG0_0
+ * to MD_UREG0_7 */
 #define HUB_WIN_MD_UREG0                             0x220000 /* inferred */
 #define HUB_WIN_MD_UREG0_COUNT                       8
 #define HUB_WIN_MD_UREG0_STRIDE                      8
@@ -60,7 +60,7 @@
  * read and write access for the entries it lists (0, 1 and 15) and the header
  * gives all sixteen the same description.
  */
-/* md_ureg1: rw64, reset unknown */
+/* md_ureg1: rw64, reset 0x0 */
 #define HUB_WIN_MD_UREG1                             0x220080 /* established */
 #define HUB_WIN_MD_UREG1_COUNT                       16
 #define HUB_WIN_MD_UREG1_STRIDE                      8
@@ -72,7 +72,7 @@
  * says the nak and overflow counters are status fields to be used only when
  * cleaning up after errors.
  */
-/* iio_ioprb: rw64, reset unknown; Linux SN0 Hub I/O header: IIO_IOPRB_0 to
+/* iio_ioprb: rw64, reset 0x1; Linux SN0 Hub I/O header: IIO_IOPRB_0 to
  * IIO_IOPRB_F, IIO_NUM_IPRBS; the iprb_t structure */
 #define HUB_WIN_IIO_IOPRB                            0x400198 /* inferred */
 #define HUB_WIN_IIO_IOPRB_COUNT                      9
@@ -103,8 +103,8 @@
  * The eight PIO read address table entries as one array. The header gives no
  * access type, so rw is an assumption.
  */
-/* iio_prte: rw64, reset unknown; Linux SN0 Hub I/O header: IIO_PRTE_0,
- * IIO_PRTE(x), IIO_NUM_PRTES; the iprte_a structure */
+/* iio_prte: rw64, reset 0x0; Linux SN0 Hub I/O header: IIO_PRTE_0, IIO_PRTE(x),
+ * IIO_NUM_PRTES; the iprte_a structure */
 #define HUB_WIN_IIO_PRTE                             0x400308 /* inferred */
 #define HUB_WIN_IIO_PRTE_COUNT                       8
 #define HUB_WIN_IIO_PRTE_STRIDE                      8
@@ -128,7 +128,7 @@
  * unit, where the field layout sits. The header gives no access type, so rw is
  * an assumption.
  */
-/* ni_age: rw64, reset unknown; Linux SN0 Hub network interface header:
+/* ni_age: rw64, reset 0x0; Linux SN0 Hub network interface header:
  * NI_AGE_CPU0_MEMORY to NI_AGE_IO_PIO (NI_AGE_REG_MIN, NI_AGE_REG_MAX) */
 #define HUB_WIN_NI_AGE                               0x600500 /* inferred */
 #define HUB_WIN_NI_AGE_COUNT                         8

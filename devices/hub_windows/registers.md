@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_windows/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 433dec6921b0152c218127b867a36172e0ae5ba71149fa793336f17dac3023f3 -->
+<!-- input sha256 5ca2c64bd070f2e8be18738756e0e6370a9c3546ad4d41c46be9e7c6cc028183 -->
 
 # Hub register arrays whose extent is a fact of its own
 
@@ -17,11 +17,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|---|---|---|
 | `pi_gfx_window` | 0x300 | rw | 64 | 10 |  | 0x0 (established) | established |  |
 | `md_perf_cnt` | 0x210010 | rw | 64 | 6 |  | unknown | inferred | Linux SN0 Hub memory/directory header: MD_PERF_CNT0 to MD_PERF_CNT5 |
-| `md_ureg0` | 0x220000 | rw | 64 | 8 |  | unknown | inferred | Linux SN0 Hub memory/directory header: MD_UREG0_0 to MD_UREG0_7 |
-| `md_ureg1` | 0x220080 | rw | 64 | 16 |  | unknown | established |  |
-| `iio_ioprb` | 0x400198 | rw | 64 | 9 |  | unknown | inferred | Linux SN0 Hub I/O header: IIO_IOPRB_0 to IIO_IOPRB_F, IIO_NUM_IPRBS; the iprb_t structure |
-| `iio_prte` | 0x400308 | rw | 64 | 8 |  | unknown | inferred | Linux SN0 Hub I/O header: IIO_PRTE_0, IIO_PRTE(x), IIO_NUM_PRTES; the iprte_a structure |
-| `ni_age` | 0x600500 | rw | 64 | 8 |  | unknown | inferred | Linux SN0 Hub network interface header: NI_AGE_CPU0_MEMORY to NI_AGE_IO_PIO (NI_AGE_REG_MIN, NI_AGE_REG_MAX) |
+| `md_ureg0` | 0x220000 | rw | 64 | 8 |  | 0x0 (established) | inferred | Linux SN0 Hub memory/directory header: MD_UREG0_0 to MD_UREG0_7 |
+| `md_ureg1` | 0x220080 | rw | 64 | 16 |  | 0x0 (established) | established |  |
+| `iio_ioprb` | 0x400198 | rw | 64 | 9 |  | 0x1 (established) | inferred | Linux SN0 Hub I/O header: IIO_IOPRB_0 to IIO_IOPRB_F, IIO_NUM_IPRBS; the iprb_t structure |
+| `iio_prte` | 0x400308 | rw | 64 | 8 |  | 0x0 (established) | inferred | Linux SN0 Hub I/O header: IIO_PRTE_0, IIO_PRTE(x), IIO_NUM_PRTES; the iprte_a structure |
+| `ni_age` | 0x600500 | rw | 64 | 8 |  | 0x0 (established) | inferred | Linux SN0 Hub network interface header: NI_AGE_CPU0_MEMORY to NI_AGE_IO_PIO (NI_AGE_REG_MIN, NI_AGE_REG_MAX) |
 | `ni_meta_table` | 0x638000 | rw | 64 | 32 |  | unknown | inferred | Linux SN0 Hub network interface header: NI_META_TABLE(x), NI_META_ENTRIES, NMT_EXIT_PORT_MASK |
 | `ni_local_table` | 0x638100 | rw | 64 | 16 |  | unknown | inferred | Linux SN0 Hub network interface header: NI_LOCAL_TABLE(x), NI_LOCAL_ENTRIES, NLT_EXIT_PORT_MASK |
 
