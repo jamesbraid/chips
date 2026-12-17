@@ -165,9 +165,9 @@ The R10000 picks refill or XTLB refill by the address region and the matching KX
 |---|---|---|
 | R10000 | as above | R10000 manual. Established. |
 | R12000, R12000A, NEC VR10000/VR12000 | same | NEC UM4 chapter 11 repeats the registers; Appendix B lists 20 itemised differences and none touches the TLB, EntryHi, EntryLo or FrameMask, and Appendix C (R12000A) lists only mode bits and the syndrome register (printed pp. 345 to 358). Inferred: a differences list that ends in "other miscellaneous changes" cannot prove absence. |
-| R14000, R16000 | not documented | No manual held. Linux gives both 64 entries, a software expectation. The R12000A masks (FrameMask `0x0000ffff`, 40-bit PFN, two UC bits) are the nearest documented values; applying them here is inferred. Unknown. |
+| R14000, R16000 | not documented | No manual held (the Library has none under either name, searched by title on 2026-12-17). Linux gives both 64 entries, a software expectation. The R12000A masks (FrameMask `0x0000ffff`, 40-bit PFN, two UC bits) are the nearest documented values; applying them here is inferred. Unknown. |
 
-The R10000 errata for revisions 2.3 to 2.5 list one TLB item: a glitch in the compare logic that invalidates the instruction-TLB entry of the JTLB slot just written even when it should survive. It affects only performance (an extra refill from the JTLB) and the cycle-exact timing of lock-stepped processors, not results. Present in revision 2.4 and earlier, fixed in 2.5. Software that wants determinism can flush the ITLB before writing the JTLB. Established (R10000 errata 4).
+Erratum 4 in the R10000 errata for revisions 2.3 to 2.5 is the one TLB item: a glitch in the compare logic that invalidates the instruction-TLB entry of the JTLB slot just written even when it should survive. It affects only performance (an extra refill from the JTLB) and the cycle-exact timing of lock-stepped processors, not results. Present in revision 2.4 and earlier, fixed in 2.5. Software that wants determinism can flush the ITLB before writing the JTLB. Established (R10000 errata 4).
 
 The R10000 manual errata for version 1.1 also adds that on a virtual coherency exception the hardware invalidates the primary-cache lines in every other cache segment that would alias, at six cycles on top of the refill. Established (UM v1.1 errata, the note to the Virtual Coherency Exception section, page 321 of that edition; the exception is on printed p. 345 of version 2.0).
 
@@ -177,13 +177,13 @@ See [What IRIX and the PROMs write](#what-irix-and-the-proms-write) for the Fram
 
 ## Errata and workarounds
 
-See [Revision differences](#revision-differences) for the instruction-TLB erratum and its software work-around, and the manual's own warning about stale PFN bits after a TLB write ([TLB writes](#tlb-writes-unused-frame-bits-are-cleared)). The R10000 errata through revision 2.5 list no other TLB item.
+See [Revision differences](#revision-differences) for the instruction-TLB erratum and its software work-around, and the manual's own warning about stale PFN bits after a TLB write ([TLB writes](#tlb-writes-unused-frame-bits-are-cleared)). Of the ten numbered items in the R10000 errata for revisions 2.3 to 2.5, erratum 4 above is the only one about the TLB.
 
 ## Unknown, and what would settle it
 
 - FrameMask bits 31:16 and the reset value on the R12000A, R14000 and R16000. A manual, or a write-then-read test after cold reset.
 - The EntryHi and EntryLo read back from a conflict-invalidated entry, whether its PageMask survives, and whether an already-invalid entry that overlaps a new one is dropped and sets TS. A TLBR (and a Status read) after a conflicting write on a part. The R10000 errata through revision 2.5 and the manual were searched and are silent.
-- The IP35 kernel's page-table entry layout (which bits its software flags use). Reading the IP35 kernel's entry-building routines.
+- The IP35 kernel's page-table entry layout (which bits its software flags use). The IRIX 6.5.7 source defines two layouts for the 64-bit entry on IP27-class boards: the standard one puts the software valid, dirty and reference-count flags at bits 32, 33 and 34, where the hardware reads bits 33:32 as frame bits, and pairs it with FrameMask `0xc000`; the extra-large build puts them at bits 34, 35 and 36, above the hardware frame field, and pairs it with FrameMask zero (software expectation, source). The IP35 binary writes zero, which fits the extra-large layout, but its flag positions were not read; settled by reading the IP35 kernel's entry-building routines.
 
 ## Behaviour checklist
 
