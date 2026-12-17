@@ -7,7 +7,8 @@ Each entry: question, routes tried, next route.
 
 [missing source] SGI's 2.4-era PIC header lists the PCI-X error address, attribute, data and read-request-timeout registers
 at 0xe0 to 0xf8, while its own structure, SGI's v5.3 `struct pic` and the IRIX code (0x600 to 0x630) place them at 0x600
-and up, with the timeout at 0x638. Routes tried: both headers, the IRIX census. Next: a PIC datasheet, or a read of 0xe0 to
+and up, with the timeout at 0x638. Routes tried: both headers, the IRIX census, which reaches no site at `+0xe0` to `+0xf8` on a PIC in the three images it covers (the 2.4 SN2 error
+code reaches the group through the fields at 0x600, and the 0xe0 macro names are used by nothing in that tree; the SN2 SAL runtime was not searched). Next: a PIC datasheet, or a read of 0xe0 to
 0xf8 on a running chip (needs the repository owner's approval; the registers are read-only error holders, but the PIC
 page's rules on physical reads apply).
 
@@ -26,13 +27,17 @@ bridge setup for the response-buffer constant 0xf000f and the 0x750 timeout, wit
 
 ## What the SN2 PROM page calls part 0xd112
 
-[software now] The SN2 PROM page reads the compare against 0xd112 as the TIOCP. SGI's header names 0xd112 as the PIC's second
-bus. The PROM page's label should be rechecked against the header (not edited here: the page is outside the PIC unit).
+Resolved. Part 0xd112 is the PIC's second bus, not the TIOCP: the SGI header names it so, IRIX `pic_attach2` accepts both 0xd102 and 0xd112
+as PIC, and the SN2 PROM's accessors classify them as type 2 (PIC) and 0xe000 and 0xe010 as type 3 (TIOCP)
+([PIC page](../devices/pic/README.md), [SN2 PROM boot sequence](../software/firmware/snprom/boot-sequence.md)). The remaining
+point, that the TIOCP numbers 0xe000 and 0xe010 rest on IRIX use alone, is inferred.
 
 ## Reset values
 
-[missing source] Only the interrupt enable register has a stated reset (zero, header comment). Everything else, including the
-control register, is unknown. A PIC datasheet would settle them.
+[missing source] Only the interrupt enable register has a stated reset (zero, header comment). The control, request-timeout and Device 0 to 3
+registers have values inferred from the PROM's self-test and the sibling XBridge specification, in
+[the PIC page](../devices/pic/README.md); a sibling is a hypothesis, so the generated tables keep every other reset unknown. Which bits of Control
+and Device(n) are writable is unknown. A PIC datasheet, or a read of a PIC no firmware has touched, would settle them.
 
 ## Control bit 21: the I/O page size or unknown
 
