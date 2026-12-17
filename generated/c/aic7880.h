@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c */
+/* input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070 */
 /* Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device
  * registers */
 #ifndef AIC7880_GEN_H
@@ -46,10 +46,10 @@
 #define AIC7880_SCSISEQ_SCSIRSTO_INPLACE (AIC7880_SCSISEQ_SCSIRSTO_MASK << AIC7880_SCSISEQ_SCSIRSTO_SHIFT)
 
 /*
- * SCSI transfer control 0. The book's table gives six writable bits (size 6/6):
- * DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register
- * file adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls
- * not used.
+ * SCSI transfer control 0. The book's table gives six writable bits: DFON,
+ * DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file
+ * adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls not
+ * used.
  */
 /* sxfrctl0: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58
  * (printed 4-5, 4-6, 3-4); sibling */
@@ -311,8 +311,7 @@
 #define AIC7880_SSTAT3_OFFCNT_INPLACE (AIC7880_SSTAT3_OFFCNT_MASK << AIC7880_SSTAT3_OFFCNT_SHIFT)
 
 /*
- * SCSI test control: forces test modes in the SCSI module. The table gives four
- * writable bits (size 4/4).
+ * SCSI test control: forces test modes in the SCSI module.
  */
 /* scsitest: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 90, 58 (printed
  * 4-21, 3-4); sibling */
@@ -332,7 +331,7 @@
 
 /*
  * SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert
- * SCSIINT on IRQA#. The table gives seven writable bits (size 7/7).
+ * SCSIINT on IRQA#.
  */
 /* simode0: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 91, 58 (printed
  * 4-22, 3-4); sibling */
@@ -484,9 +483,8 @@
 
 /*
  * Board control: reads and writes external board logic on the memory port, only
- * while SEECTL SEEMS is set and EXTARBACK# is asserted. The table gives eight
- * read bits and six write bits (size 8/6). BRDSTB and BRDCS drive their pins
- * inverted.
+ * while SEECTL SEEMS is set and EXTARBACK# is asserted. BRDSTB and BRDCS drive
+ * their pins inverted.
  */
 /* brdctl: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 163, 63, 69
  * (printed 4-94, 3-9, 3-15); sibling */
@@ -509,9 +507,8 @@
 
 /*
  * Serial EEPROM control on the memory port. The reset value depends on the
- * EXTARBACK# and EXTARBREQ# pins and is not a fixed value. The table gives
- * eight read bits and four write bits (size 8/4). SEERDY doubles as an 800 ns
- * timer after each write.
+ * EXTARBACK# and EXTARBREQ# pins and is not a fixed value. SEERDY doubles as an
+ * 800 ns timer after each write.
  */
 /* seectl: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF pp. 161, 162, 63
  * (printed 4-92, 4-93, 3-9); sibling */
@@ -545,7 +542,7 @@
  * SCSI block control: the diagnostic LED, auto flush and wide selection. Bits 7
  * and 6 reset to one and bit 5 to zero; SELWIDE follows the WIDEPS# input at
  * reset, so the reset value of the register depends on the board and is not
- * recorded here. The table gives four writable bits (size 4/4).
+ * recorded here.
  */
 /* sblkctl: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF pp. 96, 97, 59
  * (printed 4-27, 4-28, 3-5); sibling */
@@ -632,7 +629,7 @@
 #define AIC7880_SEQADDR0_OFFSET                      0x62u /* inferred */
 
 /*
- * Sequencer RAM address, high bit. The table gives one bit (size 1/1).
+ * Sequencer RAM address, high bit.
  */
 /* seqaddr1: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 99, 60 (printed
  * 4-30, 3-6); sibling */
@@ -675,7 +672,7 @@
 
 /*
  * Break address, high bit, and the breakpoint disable. Resets to 0x80:
- * breakpoints disabled. The table gives two bits (size 2/2).
+ * breakpoints disabled.
  */
 /* brkaddr1: rw8, reset 0x80; Adaptec AIC-7870 Data Book, PDF pp. 102, 60
  * (printed 4-33, 3-6); sibling */
@@ -728,7 +725,7 @@
  * Function 1: a write supplies a three-bit value in bits 6:4, and a read
  * returns that value decoded into one bit position of eight (value n sets bit
  * n). Lets sequencer code test or build a single bit in one instruction. The
- * table gives three bits (size 3/3) and no reset value (init xx).
+ * book gives no reset value (init xx).
  */
 /* function1: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF pp. 104, 60
  * (printed 4-35, 3-6); sibling */
@@ -780,10 +777,10 @@
 #define AIC7880_DSDEVID1_OFFSET                      0x83u /* inferred */
 
 /*
- * Device-space command. Bits 3:0 are a read-only view of the PCI configuration
- * COMMAND bits; bits 7:4 are read/write. The table gives eight read bits and
- * four write bits (size 8/4). The public Linux register file names the same
- * offset DSCOMMAND0.
+ * Device-space command. Bits 3:0 are read-only copies of four PCI COMMAND bits
+ * (bit 0 MASTEREN, bit 1 MWRICEN, bit 2 PERRESPEN, bit 3 SERRESPEN, that is
+ * COMMAND bits 2, 4, 6 and 8); bits 7:4 are read/write. The public Linux
+ * register file names the same offset DSCOMMAND0.
  */
 /* dscommand: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 133, 134, 61
  * (printed 4-64, 4-65, 3-7); sibling */
@@ -871,7 +868,7 @@
  * Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is
  * requested paused and chip reset is acknowledged. A write that changes PAUSE
  * is not complete until a read returns the written value. A write to HCNTRL
- * clears the SLP bits in SLEEPCTL. The table gives seven bits (size 7/7).
+ * clears the SLP bits in SLEEPCTL.
  */
 /* hcntrl: rw8, reset 0x5; Adaptec AIC-7870 Data Book, PDF pp. 137, 138, 61
  * (printed 4-68, 4-69, 3-7); sibling */
@@ -1001,8 +998,7 @@
  * host DMA, bit 2 selects the direction, bit 1 flushes the FIFO and bit 0
  * resets it, and bits 1 and 0 self-clear. The enable bits read back as the
  * hardware acknowledge: a cleared enable must read back clear before the
- * transfer is guaranteed stopped. Cleared by RST# and CHIPRST. The table gives
- * seven bits (size 7/7).
+ * transfer is guaranteed stopped. Cleared by RST# and CHIPRST.
  */
 /* dfcntrl: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 145, 146, 61
  * (printed 4-76, 4-77, 3-7); sibling */
@@ -1061,8 +1057,7 @@
 /*
  * Data FIFO write address: the write pointer, in 64-bit quad word units;
  * increments on the high byte of a quad word written through DFDAT or moved by
- * the data path. Bit 7 reads the cache threshold look-ahead status. The table
- * gives seven read and six write bits (size 7/6).
+ * the data path. Bit 7 reads the cache threshold look-ahead status.
  */
 /* dfwaddr: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 157, 63 (printed
  * 4-88, 3-9); sibling */
@@ -1119,7 +1114,7 @@
  * SCB byte counter. With SCBAUTO clear the window offset selects the byte and
  * the counter is unused. With SCBAUTO set the counter replaces the window
  * offset, advances once per completed byte access and wraps within the 32-byte
- * page. Reset is zero. The table gives six bits (size 6/6).
+ * page. Reset is zero.
  */
 /* scbcnt: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 153, 154, 63
  * (printed 4-84, 4-85, 3-9); sibling */
@@ -1264,8 +1259,9 @@
  * PCI command. A write of zero logically disconnects the chip from PCI
  * transactions other than configuration accesses. Bits 9, 7, 5 and 3 read zero:
  * the chip supports no fast back-to-back master cycles, wait control, VGA
- * snooping or special cycles. Every writable bit is inactive after RST#. Bits
- * 3:0 are mirrored read-only in DSCOMMAND.
+ * snooping or special cycles. Every writable bit is inactive after RST#.
+ * DSCOMMAND bits 0 to 3 are read-only copies of the writable bits MASTEREN,
+ * MWRICEN, PERRESPEN and SERRESPEN (COMMAND bits 2, 4, 6 and 8).
  */
 /* command: rw16, space aic7880_pci_config, reset 0x0; Adaptec AIC-7870 Data
  * Book, PDF pp. 109, 110, 62 (printed 4-40, 4-41, 3-8); sibling */

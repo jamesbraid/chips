@@ -2,7 +2,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c -->
+<!-- input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070 -->
 <genxml unit="aic7880" prefix="AIC7880" title="Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers" from="Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880)">
   <doc>The O2 onboard SCSI controller's complete register map: the PCI configuration registers, the SCSI, scratch RAM, sequencer, host, SCB and data FIFO device registers, and the sequencer instruction layout. Offsets, widths, access, reset values and fields come from the cited Adaptec AIC-7870 data book, applied to the AIC-7880 as its sibling, with the public Linux register file for what the book does not print. Every item is inferred until an AIC-7880 book or a measurement settles it; the PCI IDs are established as the identity of this part.</doc>
   <space name="aic7880_wr" unit="byte"/>
@@ -71,7 +71,7 @@
     <field name="scsirsto" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="SXFRCTL0" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling" register="yes" offset="0x1" access="rw" reset="0x0">
-    <doc>SCSI transfer control 0. The book's table gives six writable bits (size 6/6): DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls not used.</doc>
+    <doc>SCSI transfer control 0. The book's table gives six writable bits: DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls not used.</doc>
     <field name="dfon" start="7" size="1" type="uint" grade="inferred"/>
     <field name="dfpexp" start="6" size="1" type="uint" grade="inferred"/>
     <field name="fast20" start="5" size="1" type="uint" grade="established"/>
@@ -154,14 +154,14 @@
     <field name="offcnt" start="0" size="4" type="uint" grade="inferred"/>
   </struct>
   <struct name="SCSITEST" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 90, 58 (printed 4-21, 3-4); sibling" register="yes" offset="0xf" access="rw" reset="0x0">
-    <doc>SCSI test control: forces test modes in the SCSI module. The table gives four writable bits (size 4/4).</doc>
+    <doc>SCSI test control: forces test modes in the SCSI module.</doc>
     <field name="dataloop" start="4" size="1" type="uint" grade="inferred"/>
     <field name="rqakcnt" start="2" size="1" type="uint" grade="inferred"/>
     <field name="cntrtest" start="1" size="1" type="uint" grade="inferred"/>
     <field name="cmode" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="SIMODE0" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 91, 58 (printed 4-22, 3-4); sibling" register="yes" offset="0x10" access="rw" reset="0x0">
-    <doc>SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert SCSIINT on IRQA#. The table gives seven writable bits (size 7/7).</doc>
+    <doc>SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert SCSIINT on IRQA#.</doc>
     <field name="enseldo" start="6" size="1" type="uint" grade="inferred"/>
     <field name="enseldi" start="5" size="1" type="uint" grade="inferred"/>
     <field name="enselingo" start="4" size="1" type="uint" grade="inferred"/>
@@ -212,7 +212,7 @@
     <field name="slp0" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="BRDCTL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 163, 63, 69 (printed 4-94, 3-9, 3-15); sibling" register="yes" offset="0x1d" access="rw" reset="0x0">
-    <doc>Board control: reads and writes external board logic on the memory port, only while SEECTL SEEMS is set and EXTARBACK# is asserted. The table gives eight read bits and six write bits (size 8/6). BRDSTB and BRDCS drive their pins inverted.</doc>
+    <doc>Board control: reads and writes external board logic on the memory port, only while SEECTL SEEMS is set and EXTARBACK# is asserted. BRDSTB and BRDCS drive their pins inverted.</doc>
     <field name="brddat" start="5" size="3" type="uint" grade="inferred"/>
     <field name="brdstb" start="4" size="1" type="uint" grade="inferred"/>
     <field name="brdcs" start="3" size="1" type="uint" grade="inferred"/>
@@ -220,7 +220,7 @@
     <field name="brdctl" start="0" size="2" type="uint" grade="inferred"/>
   </struct>
   <struct name="SEECTL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 161, 162, 63 (printed 4-92, 4-93, 3-9); sibling" register="yes" offset="0x1e" access="rw" reset="unknown">
-    <doc>Serial EEPROM control on the memory port. The reset value depends on the EXTARBACK# and EXTARBREQ# pins and is not a fixed value. The table gives eight read bits and four write bits (size 8/4). SEERDY doubles as an 800 ns timer after each write.</doc>
+    <doc>Serial EEPROM control on the memory port. The reset value depends on the EXTARBACK# and EXTARBREQ# pins and is not a fixed value. SEERDY doubles as an 800 ns timer after each write.</doc>
     <field name="extarback" start="7" size="1" type="uint" grade="inferred"/>
     <field name="extarbreq" start="6" size="1" type="uint" grade="inferred"/>
     <field name="seems" start="5" size="1" type="uint" grade="inferred"/>
@@ -231,7 +231,7 @@
     <field name="seedi" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="SBLKCTL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 96, 97, 59 (printed 4-27, 4-28, 3-5); sibling" register="yes" offset="0x1f" access="rw" reset="unknown">
-    <doc>SCSI block control: the diagnostic LED, auto flush and wide selection. Bits 7 and 6 reset to one and bit 5 to zero; SELWIDE follows the WIDEPS# input at reset, so the reset value of the register depends on the board and is not recorded here. The table gives four writable bits (size 4/4).</doc>
+    <doc>SCSI block control: the diagnostic LED, auto flush and wide selection. Bits 7 and 6 reset to one and bit 5 to zero; SELWIDE follows the WIDEPS# input at reset, so the reset value of the register depends on the board and is not recorded here.</doc>
     <field name="diagleden" start="7" size="1" type="uint" grade="inferred"/>
     <field name="diagledon" start="6" size="1" type="uint" grade="inferred"/>
     <field name="autoflushdis" start="5" size="1" type="uint" grade="inferred"/>
@@ -259,7 +259,7 @@
     <doc>Sequencer RAM address, low byte: the address that executes on the next clock edge; also the load start address. Cleared by RST# and CHIPRST.</doc>
   </struct>
   <struct name="SEQADDR1" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 99, 60 (printed 4-30, 3-6); sibling" register="yes" offset="0x63" access="rw" reset="0x0">
-    <doc>Sequencer RAM address, high bit. The table gives one bit (size 1/1).</doc>
+    <doc>Sequencer RAM address, high bit.</doc>
     <field name="seqaddr8" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="ACCUM" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 100, 60 (printed 4-31, 3-6); sibling" register="yes" offset="0x64" access="rw" reset="0x0">
@@ -275,7 +275,7 @@
     <doc>Break address, low byte: the diagnostic breakpoint compare value. Cleared by RST# and CHIPRST.</doc>
   </struct>
   <struct name="BRKADDR1" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 102, 60 (printed 4-33, 3-6); sibling" register="yes" offset="0x68" access="rw" reset="0x80">
-    <doc>Break address, high bit, and the breakpoint disable. Resets to 0x80: breakpoints disabled. The table gives two bits (size 2/2).</doc>
+    <doc>Break address, high bit, and the breakpoint disable. Resets to 0x80: breakpoints disabled.</doc>
     <field name="brkdis" start="7" size="1" type="uint" grade="inferred"/>
     <field name="brkaddr8" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
@@ -294,7 +294,7 @@
     <doc>Source index indirect: a read returns the byte at the address in SINDEX, then increments SINDEX. Usable only by the sequencer, not by the host.</doc>
   </struct>
   <struct name="FUNCTION1" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 104, 60 (printed 4-35, 3-6); sibling" register="yes" offset="0x6e" access="rw" reset="unknown">
-    <doc>Function 1: a write supplies a three-bit value in bits 6:4, and a read returns that value decoded into one bit position of eight (value n sets bit n). Lets sequencer code test or build a single bit in one instruction. The table gives three bits (size 3/3) and no reset value (init xx).</doc>
+    <doc>Function 1: a write supplies a three-bit value in bits 6:4, and a read returns that value decoded into one bit position of eight (value n sets bit n). Lets sequencer code test or build a single bit in one instruction. The book gives no reset value (init xx).</doc>
     <field name="fun1dat" start="4" size="3" type="uint" grade="inferred"/>
   </struct>
   <struct name="STACK" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 105, 60 (printed 4-36, 3-6); sibling" register="yes" offset="0x6f" access="r" reset="0x0">
@@ -313,7 +313,7 @@
     <doc>Device-space device ID, high byte. The AIC-7870 book gives 0x70 and says the value may be changed by a metal change or loaded after reset from the IDDAT pin. The public Linux driver and the shipped IRIX driver bind the AIC-7880 to device ID 0x8078, so 0x80 is recorded here.</doc>
   </struct>
   <struct name="DSCOMMAND" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 133, 134, 61 (printed 4-64, 4-65, 3-7); sibling" register="yes" offset="0x84" access="rw" reset="0x0">
-    <doc>Device-space command. Bits 3:0 are a read-only view of the PCI configuration COMMAND bits; bits 7:4 are read/write. The table gives eight read bits and four write bits (size 8/4). The public Linux register file names the same offset DSCOMMAND0.</doc>
+    <doc>Device-space command. Bits 3:0 are read-only copies of four PCI COMMAND bits (bit 0 MASTEREN, bit 1 MWRICEN, bit 2 PERRESPEN, bit 3 SERRESPEN, that is COMMAND bits 2, 4, 6 and 8); bits 7:4 are read/write. The public Linux register file names the same offset DSCOMMAND0.</doc>
     <field name="cachethen" start="7" size="1" type="uint" grade="inferred"/>
     <field name="dparcken" start="6" size="1" type="uint" grade="inferred"/>
     <field name="mparcken" start="5" size="1" type="uint" grade="inferred"/>
@@ -339,7 +339,7 @@
     <field name="dssta" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="HCNTRL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 137, 138, 61 (printed 4-68, 4-69, 3-7); sibling" register="yes" offset="0x87" access="rw" reset="0x5">
-    <doc>Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is requested paused and chip reset is acknowledged. A write that changes PAUSE is not complete until a read returns the written value. A write to HCNTRL clears the SLP bits in SLEEPCTL. The table gives seven bits (size 7/7).</doc>
+    <doc>Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is requested paused and chip reset is acknowledged. A write that changes PAUSE is not complete until a read returns the written value. A write to HCNTRL clears the SLP bits in SLEEPCTL.</doc>
     <field name="powrdn" start="6" size="1" type="uint" grade="inferred"/>
     <field name="swint" start="4" size="1" type="uint" grade="inferred"/>
     <field name="hcntrl3" start="3" size="1" type="uint" grade="inferred"/>
@@ -377,7 +377,7 @@
     <field name="illopcode" start="2" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DFCNTRL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 145, 146, 61 (printed 4-76, 4-77, 3-7); sibling" register="yes" offset="0x93" access="rw" reset="0x0">
-    <doc>Data FIFO control. Bits 5 and 4 enable SCSI and SCSI-block DMA, bit 3 enables host DMA, bit 2 selects the direction, bit 1 flushes the FIFO and bit 0 resets it, and bits 1 and 0 self-clear. The enable bits read back as the hardware acknowledge: a cleared enable must read back clear before the transfer is guaranteed stopped. Cleared by RST# and CHIPRST. The table gives seven bits (size 7/7).</doc>
+    <doc>Data FIFO control. Bits 5 and 4 enable SCSI and SCSI-block DMA, bit 3 enables host DMA, bit 2 selects the direction, bit 1 flushes the FIFO and bit 0 resets it, and bits 1 and 0 self-clear. The enable bits read back as the hardware acknowledge: a cleared enable must read back clear before the transfer is guaranteed stopped. Cleared by RST# and CHIPRST.</doc>
     <field name="wideodd" start="6" size="1" type="uint" grade="inferred"/>
     <field name="scsien" start="5" size="1" type="uint" grade="inferred"/>
     <field name="sdmaen" start="4" size="1" type="uint" grade="inferred"/>
@@ -397,7 +397,7 @@
     <field name="fifoemp" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DFWADDR" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 157, 63 (printed 4-88, 3-9); sibling" register="yes" offset="0x95" access="rw" reset="0x0">
-    <doc>Data FIFO write address: the write pointer, in 64-bit quad word units; increments on the high byte of a quad word written through DFDAT or moved by the data path. Bit 7 reads the cache threshold look-ahead status. The table gives seven read and six write bits (size 7/6).</doc>
+    <doc>Data FIFO write address: the write pointer, in 64-bit quad word units; increments on the high byte of a quad word written through DFDAT or moved by the data path. Bit 7 reads the cache threshold look-ahead status.</doc>
     <field name="cachethla" start="7" size="1" type="uint" grade="inferred"/>
     <field name="dfwaddr" start="0" size="6" type="uint" grade="inferred"/>
   </struct>
@@ -416,7 +416,7 @@
     <doc>Data FIFO port, one byte per access: a write stores one byte at the write address and a read takes one from the read address. Load the host address and write FIFORESET first. The value after reset is unknown (init xx).</doc>
   </struct>
   <struct name="SCBCNT" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 153, 154, 63 (printed 4-84, 4-85, 3-9); sibling" register="yes" offset="0x9a" access="rw" reset="0x0">
-    <doc>SCB byte counter. With SCBAUTO clear the window offset selects the byte and the counter is unused. With SCBAUTO set the counter replaces the window offset, advances once per completed byte access and wraps within the 32-byte page. Reset is zero. The table gives six bits (size 6/6).</doc>
+    <doc>SCB byte counter. With SCBAUTO clear the window offset selects the byte and the counter is unused. With SCBAUTO set the counter replaces the window offset, advances once per completed byte access and wraps within the 32-byte page. Reset is zero.</doc>
     <field name="scbauto" start="7" size="1" type="uint" grade="inferred"/>
     <field name="scbcnt" start="0" size="5" type="uint" grade="inferred"/>
   </struct>
@@ -458,7 +458,7 @@
     <doc>PCI device ID. The AIC-7870 book gives 0x7078 and says the high byte may be changed by a metal change or loaded after reset from the IDDAT pin. The public Linux driver and the shipped IRIX driver bind the AIC-7880 to 0x8078, which is recorded here.</doc>
   </struct>
   <struct name="COMMAND" size="2" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 109, 110, 62 (printed 4-40, 4-41, 3-8); sibling" register="yes" offset="0x4" access="rw" space="aic7880_pci_config" reset="0x0">
-    <doc>PCI command. A write of zero logically disconnects the chip from PCI transactions other than configuration accesses. Bits 9, 7, 5 and 3 read zero: the chip supports no fast back-to-back master cycles, wait control, VGA snooping or special cycles. Every writable bit is inactive after RST#. Bits 3:0 are mirrored read-only in DSCOMMAND.</doc>
+    <doc>PCI command. A write of zero logically disconnects the chip from PCI transactions other than configuration accesses. Bits 9, 7, 5 and 3 read zero: the chip supports no fast back-to-back master cycles, wait control, VGA snooping or special cycles. Every writable bit is inactive after RST#. DSCOMMAND bits 0 to 3 are read-only copies of the writable bits MASTEREN, MWRICEN, PERRESPEN and SERRESPEN (COMMAND bits 2, 4, 6 and 8).</doc>
     <field name="mfbtben" start="9" size="1" type="uint" grade="inferred"/>
     <field name="serrespen" start="8" size="1" type="uint" grade="inferred"/>
     <field name="waitctlen" start="7" size="1" type="uint" grade="inferred"/>

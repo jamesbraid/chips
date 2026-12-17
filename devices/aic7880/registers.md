@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c -->
+<!-- input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070 -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 
@@ -138,7 +138,7 @@ SCSI sequence control. Each bit enables one hardware selection or reselection se
 
 ### Register `sxfrctl0`
 
-SCSI transfer control 0. The book's table gives six writable bits (size 6/6): DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls not used.
+SCSI transfer control 0. The book's table gives six writable bits: DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls not used.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -262,7 +262,7 @@ SCSI status 3: the synchronous transfer counters. Do not read it unless transfer
 
 ### Register `scsitest`
 
-SCSI test control: forces test modes in the SCSI module. The table gives four writable bits (size 4/4).
+SCSI test control: forces test modes in the SCSI module.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -273,7 +273,7 @@ SCSI test control: forces test modes in the SCSI module. The table gives four wr
 
 ### Register `simode0`
 
-SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert SCSIINT on IRQA#. The table gives seven writable bits (size 7/7).
+SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert SCSIINT on IRQA#.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -349,7 +349,7 @@ Sleep control. The sequencer sets SLP bits to sleep until a chosen status wakes 
 
 ### Register `brdctl`
 
-Board control: reads and writes external board logic on the memory port, only while SEECTL SEEMS is set and EXTARBACK# is asserted. The table gives eight read bits and six write bits (size 8/6). BRDSTB and BRDCS drive their pins inverted.
+Board control: reads and writes external board logic on the memory port, only while SEECTL SEEMS is set and EXTARBACK# is asserted. BRDSTB and BRDCS drive their pins inverted.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -361,7 +361,7 @@ Board control: reads and writes external board logic on the memory port, only wh
 
 ### Register `seectl`
 
-Serial EEPROM control on the memory port. The reset value depends on the EXTARBACK# and EXTARBREQ# pins and is not a fixed value. The table gives eight read bits and four write bits (size 8/4). SEERDY doubles as an 800 ns timer after each write.
+Serial EEPROM control on the memory port. The reset value depends on the EXTARBACK# and EXTARBREQ# pins and is not a fixed value. SEERDY doubles as an 800 ns timer after each write.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -376,7 +376,7 @@ Serial EEPROM control on the memory port. The reset value depends on the EXTARBA
 
 ### Register `sblkctl`
 
-SCSI block control: the diagnostic LED, auto flush and wide selection. Bits 7 and 6 reset to one and bit 5 to zero; SELWIDE follows the WIDEPS# input at reset, so the reset value of the register depends on the board and is not recorded here. The table gives four writable bits (size 4/4).
+SCSI block control: the diagnostic LED, auto flush and wide selection. Bits 7 and 6 reset to one and bit 5 to zero; SELWIDE follows the WIDEPS# input at reset, so the reset value of the register depends on the board and is not recorded here.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -417,7 +417,7 @@ Sequencer RAM address, low byte: the address that executes on the next clock edg
 
 ### Register `seqaddr1`
 
-Sequencer RAM address, high bit. The table gives one bit (size 1/1).
+Sequencer RAM address, high bit.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -441,7 +441,7 @@ Break address, low byte: the diagnostic breakpoint compare value. Cleared by RST
 
 ### Register `brkaddr1`
 
-Break address, high bit, and the breakpoint disable. Resets to 0x80: breakpoints disabled. The table gives two bits (size 2/2).
+Break address, high bit, and the breakpoint disable. Resets to 0x80: breakpoints disabled.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -471,7 +471,7 @@ Source index indirect: a read returns the byte at the address in SINDEX, then in
 
 ### Register `function1`
 
-Function 1: a write supplies a three-bit value in bits 6:4, and a read returns that value decoded into one bit position of eight (value n sets bit n). Lets sequencer code test or build a single bit in one instruction. The table gives three bits (size 3/3) and no reset value (init xx).
+Function 1: a write supplies a three-bit value in bits 6:4, and a read returns that value decoded into one bit position of eight (value n sets bit n). Lets sequencer code test or build a single bit in one instruction. The book gives no reset value (init xx).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -499,7 +499,7 @@ Device-space device ID, high byte. The AIC-7870 book gives 0x70 and says the val
 
 ### Register `dscommand`
 
-Device-space command. Bits 3:0 are a read-only view of the PCI configuration COMMAND bits; bits 7:4 are read/write. The table gives eight read bits and four write bits (size 8/4). The public Linux register file names the same offset DSCOMMAND0.
+Device-space command. Bits 3:0 are read-only copies of four PCI COMMAND bits (bit 0 MASTEREN, bit 1 MWRICEN, bit 2 PERRESPEN, bit 3 SERRESPEN, that is COMMAND bits 2, 4, 6 and 8); bits 7:4 are read/write. The public Linux register file names the same offset DSCOMMAND0.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -537,7 +537,7 @@ Data FIFO threshold select, with a read-only view of six PCI status bits. Power-
 
 ### Register `hcntrl`
 
-Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is requested paused and chip reset is acknowledged. A write that changes PAUSE is not complete until a read returns the written value. A write to HCNTRL clears the SLP bits in SLEEPCTL. The table gives seven bits (size 7/7).
+Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is requested paused and chip reset is acknowledged. A write that changes PAUSE is not complete until a read returns the written value. A write to HCNTRL clears the SLP bits in SLEEPCTL.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -598,7 +598,7 @@ Error status, the read side of offset 0x92: errors that stop normal operation. A
 
 ### Register `dfcntrl`
 
-Data FIFO control. Bits 5 and 4 enable SCSI and SCSI-block DMA, bit 3 enables host DMA, bit 2 selects the direction, bit 1 flushes the FIFO and bit 0 resets it, and bits 1 and 0 self-clear. The enable bits read back as the hardware acknowledge: a cleared enable must read back clear before the transfer is guaranteed stopped. Cleared by RST# and CHIPRST. The table gives seven bits (size 7/7).
+Data FIFO control. Bits 5 and 4 enable SCSI and SCSI-block DMA, bit 3 enables host DMA, bit 2 selects the direction, bit 1 flushes the FIFO and bit 0 resets it, and bits 1 and 0 self-clear. The enable bits read back as the hardware acknowledge: a cleared enable must read back clear before the transfer is guaranteed stopped. Cleared by RST# and CHIPRST.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -626,7 +626,7 @@ Data FIFO status. Resets to 0x21: FIFOQWDEMP and FIFOEMP set. MREQPEND is a pend
 
 ### Register `dfwaddr`
 
-Data FIFO write address: the write pointer, in 64-bit quad word units; increments on the high byte of a quad word written through DFDAT or moved by the data path. Bit 7 reads the cache threshold look-ahead status. The table gives seven read and six write bits (size 7/6).
+Data FIFO write address: the write pointer, in 64-bit quad word units; increments on the high byte of a quad word written through DFDAT or moved by the data path. Bit 7 reads the cache threshold look-ahead status.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -656,7 +656,7 @@ Data FIFO port, one byte per access: a write stores one byte at the write addres
 
 ### Register `scbcnt`
 
-SCB byte counter. With SCBAUTO clear the window offset selects the byte and the counter is unused. With SCBAUTO set the counter replaces the window offset, advances once per completed byte access and wraps within the 32-byte page. Reset is zero. The table gives six bits (size 6/6).
+SCB byte counter. With SCBAUTO clear the window offset selects the byte and the counter is unused. With SCBAUTO set the counter replaces the window offset, advances once per completed byte access and wraps within the 32-byte page. Reset is zero.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -730,7 +730,7 @@ PCI device ID. The AIC-7870 book gives 0x7078 and says the high byte may be chan
 
 ### Register `command`
 
-PCI command. A write of zero logically disconnects the chip from PCI transactions other than configuration accesses. Bits 9, 7, 5 and 3 read zero: the chip supports no fast back-to-back master cycles, wait control, VGA snooping or special cycles. Every writable bit is inactive after RST#. Bits 3:0 are mirrored read-only in DSCOMMAND.
+PCI command. A write of zero logically disconnects the chip from PCI transactions other than configuration accesses. Bits 9, 7, 5 and 3 read zero: the chip supports no fast back-to-back master cycles, wait control, VGA snooping or special cycles. Every writable bit is inactive after RST#. DSCOMMAND bits 0 to 3 are read-only copies of the writable bits MASTEREN, MWRICEN, PERRESPEN and SERRESPEN (COMMAND bits 2, 4, 6 and 8).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

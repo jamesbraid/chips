@@ -1,7 +1,7 @@
 // @generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c
+// input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070
 // Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -92,7 +92,7 @@ pub mod scsiseq {
         }
     }
 }
-/// SCSI transfer control 0. The book's table gives six writable bits (size 6/6): DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux regi (inferred)
+/// SCSI transfer control 0. The book's table gives six writable bits: DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file a (inferred)
 pub mod sxfrctl0 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1;
@@ -704,7 +704,7 @@ pub mod sstat3 {
         }
     }
 }
-/// SCSI test control: forces test modes in the SCSI module. The table gives four writable bits (size 4/4). (inferred)
+/// SCSI test control: forces test modes in the SCSI module. (inferred)
 pub mod scsitest {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xf;
@@ -749,7 +749,7 @@ pub mod scsitest {
         }
     }
 }
-/// SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert SCSIINT on IRQA#. The table gives seven writable bits (size 7/7). (inferred)
+/// SCSI interrupt mask 0. Each set bit lets the matching SSTAT0 status assert SCSIINT on IRQA#. (inferred)
 pub mod simode0 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x10;
@@ -1062,7 +1062,7 @@ pub mod sleepctl {
         }
     }
 }
-/// Board control: reads and writes external board logic on the memory port, only while SEECTL SEEMS is set and EXTARBACK# is asserted. The table gives ei (inferred)
+/// Board control: reads and writes external board logic on the memory port, only while SEECTL SEEMS is set and EXTARBACK# is asserted. BRDSTB and BRDCS d (inferred)
 #[allow(clippy::module_inception)]
 pub mod brdctl {
     pub const WIDTH: u32 = 8;
@@ -1118,7 +1118,7 @@ pub mod brdctl {
         }
     }
 }
-/// Serial EEPROM control on the memory port. The reset value depends on the EXTARBACK# and EXTARBREQ# pins and is not a fixed value. The table gives eigh (inferred)
+/// Serial EEPROM control on the memory port. The reset value depends on the EXTARBACK# and EXTARBREQ# pins and is not a fixed value. SEERDY doubles as an (inferred)
 pub mod seectl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1e;
@@ -1360,7 +1360,7 @@ pub mod seqaddr0 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x62;
 }
-/// Sequencer RAM address, high bit. The table gives one bit (size 1/1). (inferred)
+/// Sequencer RAM address, high bit. (inferred)
 pub mod seqaddr1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x63;
@@ -1395,7 +1395,7 @@ pub mod brkaddr0 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x67;
 }
-/// Break address, high bit, and the breakpoint disable. Resets to 0x80: breakpoints disabled. The table gives two bits (size 2/2). (inferred)
+/// Break address, high bit, and the breakpoint disable. Resets to 0x80: breakpoints disabled. (inferred)
 pub mod brkaddr1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x68;
@@ -1500,7 +1500,7 @@ pub mod dsdevid1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x83;
 }
-/// Device-space command. Bits 3:0 are a read-only view of the PCI configuration COMMAND bits; bits 7:4 are read/write. The table gives eight read bits an (inferred)
+/// Device-space command. Bits 3:0 are read-only copies of four PCI COMMAND bits (bit 0 MASTEREN, bit 1 MWRICEN, bit 2 PERRESPEN, bit 3 SERRESPEN, that is (inferred)
 pub mod dscommand {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x84;

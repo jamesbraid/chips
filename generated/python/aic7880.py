@@ -1,7 +1,7 @@
 """generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c
+input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070
 Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers"""
 
 UNIT = 'aic7880'
