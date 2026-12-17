@@ -167,8 +167,8 @@ Rating: software expectation unless marked.
   `func_1fc343bc` returns `status & 3`. Caller `0x1fc5f91c` prints "LLP Link never came out of reset!" for nonzero and "LLP
   Link failed after reset!" for 0, and is reached only with link-up clear and diagnostic argument 3, which the discovery
   caller at `0x1fc34464` does not pass. IRIX 6.5.30 tests bits 1:0 in its bus-error check.
-- An uncabled Tezro PROM prints "Local hub NUMAlink is down", while Fuel console traces show a PIO bus error with no link
-  message. Inferred: status bits 1:0 read 1 in that state.
+- An uncabled Tezro PROM prints "Local hub NUMAlink is down", while a Fuel is said to show a PIO bus error with no link
+  message; no held console trace contains that, so the remark is unverified (unknown). Inferred from the Tezro text alone: status bits 1:0 read 1 in that state.
 - Port reset: OpenBSD writes `0x05` (local plus link reset) to every other node and then its own (`ip27_machdep.c`
   706-729); the Itanium code defines `0x06` (`ip37.c` 42-47). The Origin 200 used bit 0 local, bit 1 link and bit 7
   port, so the meanings moved. Both consumers write reset enable (`hubni_next.h` line 143) = 1 before the reset register.
