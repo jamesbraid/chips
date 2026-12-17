@@ -114,7 +114,7 @@ Ratings: software expectations from the public IRIX, Linux and OpenBSD sources a
   real-time comparator, line 3 (bit 13) the profiling comparator, line 4 (bit 14) the Hub error-pending register gated by
   the processor's error mask. Line 5 is the processor's own count and compare. All five are level-triggered: they follow
   pending and mask state and drop when software clears the last visible pending bit. Stated identically by the IRIX header
-  and by Linux's and OpenBSD's setup code (software expectation as a software expectation).
+  and by Linux's and OpenBSD's setup code (software expectation).
 - **Device to Hub path.** A device raises a level at a Bridge; the Bridge writes the crosstalk view of the interrupt-modify
   register (bit 47 set, destination node at bit 38, offset `0x0180_0090`); the write sets pending bit `n` when it carries
   bit 8 and clears it without. Linux and OpenBSD compute the same constant independently. That a write to the register does
@@ -223,10 +223,11 @@ variants. OpenBSD stores a PROM-operation word (request code, magic, skip-diagno
 stack address A (`0x418`) on halt and reboot immediately before resetting through the network interface, so the register must
 survive until the reset. Linux's bus-error setup clears error pending, mask, spool address and spool size.
 
-**Processor-number scratch and enables.** Register `0x20` is used by firmware as a debug scratch convention: a logic-analyser
-macro and a simulation comment, IRIX PCI bridge and Hub I/O drivers store markers there, it is never read back, and the PROM
-exception path stores cause, EPC and bad address there (`0x1fc02998`). This settles the earlier open question of why the PROM
-stores there. PROM 6.156 never stores a nonzero value to either processor enable; its only stores are zeros to the partner's
+**Processor-number scratch and enables.** Register `0x20` is the processor number within the node (see `PI_CPU_NUM` in
+[the Hub page](../hub/README.md)) and software also stores to it as a debug convention: a logic-analyser macro and a simulation comment,
+IRIX PCI bridge and Hub I/O drivers store markers there, no held code reads a stored marker back, and the PROM
+exception path stores cause, EPC and bad address there (`0x1fc02998`). That explains why the PROM stores there. Unknown: whether a store changes what a
+later read returns; a store then a read on a live Hub would settle it. PROM 6.156 never stores a nonzero value to either processor enable; its only stores are zeros to the partner's
 enable on a pair-liveness failure (`0x1fc58850`) and in the withdraw path (`0x1fc57fc8` to `0x1fc57ff8`, with the I/O interface
 scratch alive bit), and the IP27 PROM manual (108-0161-002 section 2.1.1 step 4) says the PROM disables a processor named
 DisableA or DisableB by turning off its enable. IRIX 6.5.30 only reads the enables. Unknown: why the PROM's processor counts come
@@ -320,7 +321,7 @@ Software expectation from the public Linux and OpenBSD sources and IRIX 6.5.30 d
   - A counter that stores a write and returns it satisfies every InfiniteReality reader (inferred, not run); a counter that reads zero does not hang or kill the pipe but costs a full millisecond wait per attach; a wrong count is fatal (above the total kills the pipe, a wrap below zero reads as a large unsigned value). MGRAS's resume path polls with no time limit only when a flag at `+0x44` of a structure is zero and also stops when board-status bit 3 sets, so a counter that stays below the bias would hang it (inferred, not run). Whether the IO6 PROM's InfiniteReality path programs the counter is unknown.
 - **Compare behind the counter, evidence.** In the two-node IRIX 6.5.30 miniroot, writing the secondary processor's compare to zero with the counter high and depending on the silence that follows was reproduced in two configurations: a two-node boot and a single-node two-CPU installed-disk boot caught under a live debugger (the secondary's compare read zero against a counter near 1.6 billion while the match-at-once model cycled through the timer path). Only a second processor brings a stale compare into play; a single-processor boot uses only the first compare. Linux's post-write `-ETIME` guard is the matching view from the other side. Model-run evidence, not a hardware measurement.
 - **Present and enable registers in Linux.** `ip27-init.c` tests bit 0 of the four registers at `0x40`, `0x48`, `0x50` and `0x58` in exactly one place, two print statements: present decides "a" versus "no" CPU, enabled only appends ", CPU is running". The 6.156 PROM's only stores to the enables are zeros (the partner's on a failed rendezvous at `0x1fc58850`, and its own on a withdraw path at `0x1fc57fc8` to `0x1fc57ff8`); a read of either enable by the PROM was not found.
-- **Processor number register.** The registers at `0x20` are defined once in both IRIX and mainline Linux (found by offset, not name). A value written there is never retrievable. IRIX's headers document writing it as a debug convention (a logic-analyser macro and a simulation-log comment); IRIX's PCI bridge and Hub I/O drivers store markers with nothing read back.
+- **Processor number register.** The registers at `0x20` are defined once in both IRIX and mainline Linux (found by offset, not name). No held code reads back a value it wrote there (reads return the processor number). IRIX's headers document writing it as a debug convention (a logic-analyser macro and a simulation-log comment); IRIX's PCI bridge and Hub I/O drivers store markers with nothing read back.
 - **IRIX register table anomalies (for the record).** The table marks all four interrupt mask registers read-only and gives them the pending register's field names, probably copied; Linux and OpenBSD write them on every enable, disable and priority change. The counter clock control's maximum-count field is bits 7:1 with a declared reset of `0x100`, which does not fit seven bits; either the field is bits 8:1 or the reset is wrong.
 - **Interrupt service.** OpenBSD's handler reads the pending bank and mask, writes the mask back with every pending bit removed, services and restores it; Linux does the same to stop recursion.
 
