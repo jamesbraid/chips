@@ -8,13 +8,15 @@ so transfer to that chip is inferred, not established.
 
 ## Reset state
 
-At reset the IRIX register description gives: identity 1, revision 1, chip outputs 1, every link-state bit clear, no local
+For the IP27 router, the IRIX register library (the PROM's router register description, compiled identically into the
+crash analyser; established as what that description states, and a software expectation, not a hardware measurement)
+lists a default for every field. For the IP35 router no held source states any reset value: unknown. The IP27 defaults: identity 1, revision 1, chip outputs 1, every link-state bit clear, no local
 errors, LEDs off, every reset permit set (protection configuration bits 5:0 and every port's reset mask all ones), meta
 identifier 0 and not valid, force-local clear, partition 0, global parameters at their table values with bypass enabled,
 diagnostic parameters 0, both scratch registers 0, every port's parameters at null-timeout 6 and maximum burst `0x3f0`,
 error and histogram registers 0, self-test ready 0, one-wire dividers at 49 with done set. The routing tables hold
 undefined values. The PROM's discovery relies on both scratch registers being zero after a reset and on the tables being
-unprogrammed. The register table's age wrap reset (`0x0a`) and tail-timeout wrap reset (`0xffe`) differ from what the PROM
+unprogrammed (software expectation, from the PROM's own precondition list). The register table's age wrap reset (`0x0a`) and tail-timeout wrap reset (`0xffe`) differ from what the PROM
 and kernel later write (below). The port-reset register has three scopes: bits 1 to 6 reset one link engine, bit 0 the
 local administration block, bit 7 a warm whole-chip reset; no register-retention table exists in any held source. Settled
 by a Router register document or a read of the registers on an idle router before firmware writes.
