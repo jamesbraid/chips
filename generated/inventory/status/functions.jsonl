@@ -269,7 +269,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":492,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":493,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":496,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/bedrock_xb/README.md#first-error","grade":"named-only","row":496,"section":"First error","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":497,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#what-sets-each-bit-and-what-is-latched","grade":"named-only","row":498,"section":"What sets each bit and what is latched","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":499,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -4319,6 +4319,7 @@
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":15662,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15663,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":15664,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
+{"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":15665,"section":"DMA direction and the idle bus","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":15666,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":15667,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":15668,"section":"Where the registers are","state":"To do"}
@@ -11502,6 +11503,7 @@
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":47300,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":47302,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
+{"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":47303,"section":"DMA direction and the idle bus","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":47304,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":47305,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":47306,"section":"Where the registers are","state":"To do"}
@@ -18085,6 +18087,7 @@
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":79777,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79778,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":79779,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
+{"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":79780,"section":"DMA direction and the idle bus","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":79781,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":79782,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":79783,"section":"Where the registers are","state":"To do"}
@@ -22027,7 +22030,7 @@
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107100,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107101,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107105,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"devices/lithium/audio.md#4-interrupts","grade":"named-only","row":107106,"section":"4. Interrupts","state":"To do"}
+{"doc":"devices/crime/README.md#field-layouts-the-specification-leaves-open","grade":"named-only","row":107106,"section":"Field layouts the specification leaves open","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107115,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":107116,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":107118,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
