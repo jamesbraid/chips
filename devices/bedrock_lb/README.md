@@ -10,8 +10,9 @@ the generated reference is [devices/bedrock_lb/registers.md](registers.md). The 
 No Bedrock specification is held. Every field position and the reset statements come from the public Linux 2.5.40
 SN1 local-block register header and its companion masks, and the chip-identity header of the same tree. The Linux
 ia64 L1 driver supplies the one software use described below. The configuration default for the real-time counter
-comes from the SN1 configuration header. None of these is a hardware read, so the grades in the defs file are about
-what the sources state, not about silicon.
+comes from the SN1 configuration header. The reset values the defs file lists come from the stock IP35 PROM's register
+table, a software expectation. None of these is a hardware read, so the grades in the defs file are about what the
+sources state, not about silicon.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
@@ -72,7 +73,7 @@ specification is held, so what these writes mean for silicon is not independent 
 - The error bits are: request and reply bad command, short, long and bad data (bits 0 to 7 in pairs, request before
   reply), request bad address (8), request bad invalidate (9), and global clock drop (10).
 - Reads of the error bits are non-destructive. A write sets the bits it names. The header says the bits survive reset.
-  The power-on value is not stated.
+  The power-on value is not stated (the PROM table lists 0, a software expectation).
 - The error mask clear register clears the bits written as one. Zero bits leave their error bits alone, so any subset
   clears in one atomic write.
 - Header 1 holds the command, supplemental and source fields, the error type (32 to 35), overrun (40) and valid (44).
@@ -96,7 +97,7 @@ specification is held, so what these writes mean for silicon is not independent 
   bit 10.
 - The SN1 configuration header gives the counter a default frequency of 1,250 kHz. That is a software default for the
   kernel, not a measurement, and the block's registers do not state the frequency that results.
-- Neither real-time clock register has a power-on value in the header. The PROM's register table gives `0x100000640` for the local control and 0 for the filter control (software expectation, a firmware table and not a hardware read); the silicon value is unknown.
+- Neither real-time clock register has a power-on value in the header. The PROM's register table gives `0x100000640` for the local control (use-internal set, global clock enable clear, maximum count `0x64`) and 0 for the filter control (software expectation, a firmware table and not a hardware read); the silicon value is unknown. The PROM's own start-up writes a different maximum count (see [Real-time clock use](#real-time-clock-use-and-header-cites)).
 
 ## Scratch registers and locks
 
@@ -140,7 +141,8 @@ significant bit first.
 - The header gives no time unit for the timing fields and no completion latency. The bus transaction is not
   described, so the timing, the command set and the identity content are unknown.
 - The public Linux SN1 tree does not use this register outside its header.
-- Reset `0x31e300002` from the PROM's register table (software expectation, not a hardware read).
+- Reset `0x31e300002` from the PROM's register table (software expectation, not a hardware read): done set, both
+  dividers 99 (`0x63`), sample offset and low-pulse duration 0.
 
 ## What survives a reset
 
@@ -223,7 +225,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly, except where
   A write stores data, then route, then parameters.
 - Reads use request id `0x1c8` and type 0. Writes use request id `0x7b` and type 1. The POD read primitive
   (`0x1fc29054`) uses id `0x123` and a 10,000-iteration poll.
-- Completion: poll status up to 256 times, 100 us apart, for valid (about 205 ms per operation, inferred from the counts).
+- Completion: poll status up to 256 times, 100 us apart, for valid (25.6 ms per attempt, about 205 ms over the 8 attempts; inferred from the counts).
   A reply is accepted only with overrun clear and the request id, write id and address echoed. Status bits 2:0 must equal
   the launched type (a read requires 0 at `0x1fc16858`; a write requires 1, checks at `0x1fc165ac` to `0x1fc165d8`).
   Values 4, 5 and 6 are address, command and protection errors.
@@ -270,8 +272,8 @@ Rating: inferred, from the same disassembly; the store sequence itself is on
 - Scratch 0 is written `0x52c5878c` after the PROM prints "Hub NIC: 0x52c5878c". Rating: observed.
 - OpenBSD's IP35 reboot request goes in scratch 2 (`ip27_machdep.c` lines 680-704, `mnode.h` lines 456-466): magic
   `0x0ead0000` ORed with a command (halt `0x10`, power down `0x20`, restart `0x30`, reboot `0x40`, enter interactive
-  monitor `0x50`) and options (no diagnostics `0x100`, no memory init `0x200`). Software expectation. Unknown: no public
-  source says the firmware reads it back.
+  monitor `0x50`) and options (no diagnostics `0x100`, no memory init `0x200`). Software expectation. No public source says
+  the firmware reads it back; the PROM does (see the scratch 2 item under the further observations below).
 
 ## MicroLAN by analogy with the XBridge
 
@@ -287,7 +289,8 @@ data is in bit 0. Example timings in microseconds:
 | Write 1 | short | 80 (result ignored) |
 
 The Read ROM command is `0x33`, then family code `0x01`, a 48-bit unique value and an 8-bit CRC, least significant bit
-first (p. 80). This is the XBridge's. Whether Bedrock's endpoint is a DS1990A or a DS2505 is not established, and no
+first (p. 80). This is the XBridge's. The header names a Dallas 1990A for Bedrock (a header claim, inferred); whether the part fitted
+on the node board is that or a DS2505 is not established (a node-board part marking would settle it), and no
 public Linux or OpenBSD consumer of the MicroLAN control register exists. The register type is u64 (`arch.h` line 28).
 
 ## Real-time clock use and header cites
@@ -330,9 +333,7 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   hubs have processors, so the only cross-node writes on this path are the vector writes to scratch 1 (inferred from the two
   paths).
 - Scratch 2 at reset (software expectation, IP35 boot PROM 6.210 disassembly): the PROM tests scratch 2 at reset and skips its
-  primary instruction-cache diagnostics when it holds `0x0ead` with the no-diagnostics option. This conflicts with the
-  statement above that no public source says firmware reads it back; the PROM read is the stronger evidence for the PROM,
-  and the public-source statement is only about public trees.
+  primary instruction-cache diagnostics when it holds `0x0ead` with the no-diagnostics option.
 - Node numbers on a directly cabled pair are not settled by the captures. The Nekonomicon two-brick thread holds two
   inventories of the same two modules. In its 2012 posts the modules are joined through a NUMAlink router and the PROM's
   `hinv -v` shows module 001c01 at nasid 1 and 001c02 at nasid 0, so numbers come from discovery, not from the module number.
