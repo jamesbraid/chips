@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a4ec575415d24ad2f4ef4a6ac2c95ab8b543400c4d5d5516e81c0abdeaacd74d */
+/* input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7 */
 /* O2 MACE PCI host bridge control registers */
 #ifndef MACE_PCI_GEN_H
 #define MACE_PCI_GEN_H

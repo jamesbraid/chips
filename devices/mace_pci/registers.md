@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a4ec575415d24ad2f4ef4a6ac2c95ab8b543400c4d5d5516e81c0abdeaacd74d -->
+<!-- input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7 -->
 
 # O2 MACE PCI host bridge control registers
 
@@ -17,7 +17,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `error_addr` | 0x0 | r | 32 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 83) | established | census: 5 sites, 4 routines |
-| `error_flags` | 0x4 | rw | 32 |  |  | 0x6 (MACE 2.0 I/O ASIC specification, Table 84) | established | census: 32 sites, 17 routines |
+| `error_flags` | 0x4 | rw | 32 |  |  | 0x6 (MACE 2.0 I/O ASIC specification, Table 84; the register summary on printed page 162 gives 0, so the whole-word reset is inferred (see README)) | established | census: 32 sites, 17 routines |
 | `control` | 0x8 | rw | 32 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 85) | established | census: 9 sites, 5 routines |
 | `rev` | 0xc | rw | 32 |  |  | unknown | established | census: 4 sites, 4 routines |
 | `config_addr` | 0xcf8 | w | 32 |  |  | unknown | established | census: 15 sites, 6 routines |
