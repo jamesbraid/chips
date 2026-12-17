@@ -31,7 +31,7 @@ Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual, a re
 
 ## The QEMU model
 
-QEMU builds the carrier as `sgi-pci-carrier` (module layer `pci-carrier.yaml` on `sgi-origami`; manual page `docs/system/mips/sgi/hardware/pci-expansion.rst`, anchor `sgi-pci-expansion-carrier`). It puts one Bridge behind the XIO slot and leaves the three slots empty; the user fits cards with `-device`. Devices 0 to 2 are a choice, not evidence: the model refuses a card at device 3 and up. It reports the part, revision `C` and name `PCI-XIO` from the real listings below and reports Bridge revision 3 in the widget identification register while the chip behaves as revision D. The manual page rates the shoebox name for this board *inferred*; the IRIX source row above would let it say *established* for the part prefix.
+QEMU builds the carrier as `sgi-pci-carrier` (module layer `pci-carrier.yaml` on `sgi-origami`; manual page `docs/system/mips/sgi/hardware/pci-expansion.rst`, anchor `sgi-pci-expansion-carrier`). It puts one Bridge behind the XIO slot and leaves the three slots empty; the user fits cards with `-device`. Devices 0 to 2 are a choice, not evidence: the model refuses a card at device 3 and up. It reports the part, revision `C` and name `PCI-XIO` from the real listings below and reports Bridge revision 3 in the widget identification register while its Bridge model implements the revision D behaviour set, the only one it has. That is the model's simplification, not a claim about the board: no held source says how a revision 3 chip differs from revision D. The manual page rates the shoebox name for this board *inferred*; the IRIX source row above would let it say *established* for the part prefix.
 
 ## Not the Octane PCI module
 
@@ -92,7 +92,7 @@ at PCI ids 0 and 1, and reports part `030-1062-002` revision C. A third card pos
 | software expectations | [Bring-up and identity](#bring-up-and-identity) and [Composition and identity](#composition-and-identity) |
 | pixel formats and arithmetic | Not applicable: a passive PCI carrier has no pixel data |
 | algorithms | Not applicable: a passive PCI carrier computes nothing |
-| errata and driver workarounds | The Bridge driver's only hint for the part is the fixed read response buffers ([Bring-up and identity](#bring-up-and-identity)). No erratum is held; the owner's guide errata are unread (unknown; would be settled by a service bulletin for the part) |
+| errata and driver workarounds | The Bridge driver's only hint for the part is the fixed read response buffers ([Bring-up and identity](#bring-up-and-identity)). No erratum is held; the owner's guide (007-3456-003) was searched in full and has no errata or known-problem list, so none is held (unknown; would be settled by a service bulletin for the part) |
 | board wiring | Unknown: which Bridge device and interrupt pin each carrier slot uses (the QEMU model's devices 0 to 2 are a choice, [The QEMU model](#the-qemu-model)); would be settled by a `hinv -v` capture from a real carrier naming each slot's device, plus a trace or an INTB interrupt read. The PCI id positions seen are in [What real captures show](#what-real-captures-show); see [Not yet settled](#not-yet-settled) |
 
 Checklist: complete
