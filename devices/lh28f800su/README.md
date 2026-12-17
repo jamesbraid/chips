@@ -90,7 +90,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - A `0x97` cycle with no `0xd0` after it is a setup cycle, not an upload. (inferred from the two-cycle form of
   the command)
 - Page 13 lists the upload among the operations checked through GSR bit 7, but gives no upload duration. The
-  duration is unknown.
+  duration is unknown; would be settled by timing the status read after 0x97 0xd0 on a part, or a revision of the datasheet that states it.
 
 ## Status register (CSR, p. 12)
 
@@ -123,7 +123,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
   ready with flags clear and the device to its default configuration. (unknown) Settled by the Sharp LH28F800SU User's Manual
   the datasheet cites (p. 12, note 9; not held), or a BSR read after an `RP` pulse on a part that had been uploaded.
 - The final contents of a word or block interrupted by `RP` or by power loss are not defined (pp. 2, 5 to 6).
-  (unknown)
+  (unknown; would be settled by reading the word or block back after an RP pulse on a part)
 - Page 7 describes the `RP`-low state in shorter words: the `CSR`, `GSR` and `BSR` registers are "cleared". Page 4 says the status registers return to ready with all status flags
   cleared. The page-4 wording is the one that fixes what a status read shows after reset (ready bit set, every error flag clear). (established; the two passages do not conflict)
 
@@ -137,7 +137,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
   locked block with `WP` low sets; `WP` is described only as protecting the block (pp. 4 to 5). The status tables on pp. 12 to 14
   and the bus tables on p. 9 give no further pattern. (unknown) Settled by the Sharp LH28F800SU User's Manual (not held) or a
   status read after each case on a part.
-- No partial result is described for a failed or interrupted operation. (unknown)
+- No partial result is described for a failed or interrupted operation. (unknown; would be settled by reading back after a forced failure on a part, or a Sharp application note)
 - `WP` high does not change the stored lock bit. (inferred from the description of `WP` high permitting writes
   and erases regardless of the lock bits)
 
@@ -147,7 +147,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
   this unit.
 - The pin-disable command for `RY/BY`.
 - The supply current of the programming level.
-- Which board uses this part, and the wiring of its chip select, byte lanes, `WP`, `VPP` and `RP`. (unknown)
+- Which board uses this part, and the wiring of its chip select, byte lanes, `WP`, `VPP` and `RP`. (unknown; would be settled by the Octane board schematic or a continuity check of the part's pins)
 
 ## Reset values
 
@@ -240,7 +240,7 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - No Sharp errata sheet is held. Unknown: any erratum for the part; would be settled by a Sharp product change notice or errata sheet.
 - Workarounds in software (software expectation): the GIO-mode skip above; the alternate probe base for recovering a damaged flash;
   invalidate-the-header-first update order; the exact-`0x80` acceptance test; refusing power-off during a write.
-- Whether any of these works around a chip fault rather than a board or Bridge issue is not stated (unknown).
+- Whether any of these works around a chip fault rather than a board or Bridge issue is not stated (unknown; would be settled by a Sharp errata sheet or the board schematic).
 
 ## Board wiring
 
