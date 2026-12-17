@@ -14,7 +14,7 @@ offset = 0x00
 access = "rw"
 width = 32
 grade = "established"
-doc = "Memory controller control. At timer set-up the HAL also stores 0 here and 0 in the error status. The PROM self-test sets bit 0 with a full-word store of 1 and clears it with a store of 0; the main module clears bit 0 by read-modify-write before it sizes memory; none depends on a value read before the first write. The NT HAL clears it at start-up and sets bit 0, together with the CPU block's control bit 0, to turn ECC checking on (halborg.dll 1.3, HalpEccControl). Other bits are not touched by any software read."
+doc = "Memory controller control. At timer set-up the HAL also stores 0 here and 0 in the error status. The PROM self-test sets bit 0 with a full-word store of 1 and clears it with a store of 0; the main module clears bit 0 by read-modify-write before it sizes memory; none depends on a value read before the first write. The NT HAL clears it at start-up and sets bit 0, together with the CPU block's control bit 0, to turn ECC checking on (halborg.dll 1.3, HalpEccControl). Other bits are not touched by any software read. One PROM routine the automatic self-test does not reach writes 2 (bit 1 only) before a test store; the meaning of bit 1 is unknown."
 
 [registers.ecc_control.fields]
 ecc_enable = { bits = [0, 0], grade = "established", doc = "1 enables ECC checking." }
@@ -62,7 +62,7 @@ offset = 0x18
 access = "rw"
 width = 32
 grade = "established"
-doc = "Memory error status. The NT HAL's error handler reads it, treats the error as non-fatal when bit 16 is set or when bit 16 or 17 is set and the syndrome is zero, and clears the register by writing zero. The handler's message text, selected by the bits below, gives each bit its meaning (inferred from the text; the bit positions are exact). On the fatal path bit 16 is clear, so the soft ECC text can never print in this HAL build."
+doc = "Memory error status. The NT HAL's error handler reads it, treats the error as non-fatal when bit 16 is set or when bit 16 or 17 is set and the syndrome is zero, and clears the register by writing zero. The handler's message text, selected by the bits below, gives each bit its meaning (inferred from the text; the bit positions are exact). On the fatal path bit 16 is clear, so the soft ECC text can never print in this HAL build. The PROM self-test clears it before each ECC-on RAM test and fails the test when a read-back finds it non-zero (README, Error behaviour)."
 
 [registers.error_status.fields]
 soft_ecc = { bits = [16, 16], grade = "inferred", doc = "Soft ECC error. Non-fatal to the HAL." }
@@ -84,7 +84,7 @@ offset = 0x28
 access = "r"
 width = 32
 grade = "established"
-doc = "Memory error address, printed by the HAL as the address of the error."
+doc = "Memory error address, printed by the HAL as the address of the error. The PROM self-test reads it after a failed read-back and adds the failing byte lane's offset (README, Error behaviour)."
 
 [registers.error_syndrome]
 space = "mc"
@@ -92,7 +92,7 @@ offset = 0x30
 access = "r"
 width = 32
 grade = "established"
-doc = "Memory error ECC syndrome. A nonzero syndrome with a correctable error sends the HAL to HalpCorrectSoftEccError, which computes a quadword offset from the syndrome byte that is nonzero but performs no write-back; a model must not depend on a HAL write."
+doc = "Memory error ECC syndrome. A nonzero syndrome with a correctable error sends the HAL to HalpCorrectSoftEccError, which computes a quadword offset from the syndrome byte that is nonzero but performs no write-back; a model must not depend on a HAL write. The PROM reads it as a byte-lane mask: zero counts as 0xff, the lowest non-zero byte picks the quadword lane (README, Error behaviour)."
 
 [constants]
 BASE = { value = 0xc6000000, grade = "established", doc = "Physical base of the memory-controller block, mapped by the NT HAL as one page (the HAL maps the three blocks with a page count of 1 and sets the page-table entries cache-disabled and write-through; the PROM maps one page each too). No code reads past the first page; the highest offset used in this block is bank register 15 (last in the register file; offsets in the memory controller README), so the extent is at least that and not otherwise known. The firmware also reads bank registers from 0xc6000048 upward; the HAL never does." }

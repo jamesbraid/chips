@@ -1,7 +1,7 @@
 <!-- generated from devices/cobalt_mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 dbb1bf9cedc23265bec39ef98a72c5cb74abdb789bb0760e2418db715eacf22a -->
+<!-- input sha256 dac040f4543a0c28e76b862a6f27d1098486b98d6c3e713ac34f72f22d91f7de -->
 
 # Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC control, error reporting and the bank registers
 
@@ -33,7 +33,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `ecc_control`
 
-Memory controller control. At timer set-up the HAL also stores 0 here and 0 in the error status. The PROM self-test sets bit 0 with a full-word store of 1 and clears it with a store of 0; the main module clears bit 0 by read-modify-write before it sizes memory; none depends on a value read before the first write. The NT HAL clears it at start-up and sets bit 0, together with the CPU block's control bit 0, to turn ECC checking on (halborg.dll 1.3, HalpEccControl). Other bits are not touched by any software read.
+Memory controller control. At timer set-up the HAL also stores 0 here and 0 in the error status. The PROM self-test sets bit 0 with a full-word store of 1 and clears it with a store of 0; the main module clears bit 0 by read-modify-write before it sizes memory; none depends on a value read before the first write. The NT HAL clears it at start-up and sets bit 0, together with the CPU block's control bit 0, to turn ECC checking on (halborg.dll 1.3, HalpEccControl). Other bits are not touched by any software read. One PROM routine the automatic self-test does not reach writes 2 (bit 1 only) before a test store; the meaning of bit 1 is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Counter the PROM self-test polls (signed compares) until it is at or below, then
 
 ### Register `error_status`
 
-Memory error status. The NT HAL's error handler reads it, treats the error as non-fatal when bit 16 is set or when bit 16 or 17 is set and the syndrome is zero, and clears the register by writing zero. The handler's message text, selected by the bits below, gives each bit its meaning (inferred from the text; the bit positions are exact). On the fatal path bit 16 is clear, so the soft ECC text can never print in this HAL build.
+Memory error status. The NT HAL's error handler reads it, treats the error as non-fatal when bit 16 is set or when bit 16 or 17 is set and the syndrome is zero, and clears the register by writing zero. The handler's message text, selected by the bits below, gives each bit its meaning (inferred from the text; the bit positions are exact). On the fatal path bit 16 is clear, so the soft ECC text can never print in this HAL build. The PROM self-test clears it before each ECC-on RAM test and fails the test when a read-back finds it non-zero (README, Error behaviour).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -68,11 +68,11 @@ Memory error status. The NT HAL's error handler reads it, treats the error as no
 
 ### Register `error_address`
 
-Memory error address, printed by the HAL as the address of the error.
+Memory error address, printed by the HAL as the address of the error. The PROM self-test reads it after a failed read-back and adds the failing byte lane's offset (README, Error behaviour).
 
 ### Register `error_syndrome`
 
-Memory error ECC syndrome. A nonzero syndrome with a correctable error sends the HAL to HalpCorrectSoftEccError, which computes a quadword offset from the syndrome byte that is nonzero but performs no write-back; a model must not depend on a HAL write.
+Memory error ECC syndrome. A nonzero syndrome with a correctable error sends the HAL to HalpCorrectSoftEccError, which computes a quadword offset from the syndrome byte that is nonzero but performs no write-back; a model must not depend on a HAL write. The PROM reads it as a byte-lane mask: zero counts as 0xff, the lowest non-zero byte picks the quadword lane (README, Error behaviour).
 
 ### Register `dimm_speed_check`
 
