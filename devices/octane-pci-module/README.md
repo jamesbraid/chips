@@ -43,7 +43,9 @@ means a reading of one. **Unknown** means no source here settles it.
   | 12.0 V | 1.5 A | 12.0 W |
   | -12.0 V | 0.3 A | 3.6 W |
 
-  **Established**: 007-3547-001, printed page 3. The four rail maxima add up to 93.6 W, which is more than the
+  **Established**: 007-3547-001, printed page 3, Table 1-1, as printed. The 12.0 V row is inconsistent in the guide itself:
+  1.5 A at 12 V is 18 W, not the 12.0 W it prints (the other three rows multiply out). Which of the two figures is the
+  intended one is unknown; a later revision of the guide would settle it. The four printed power maxima add up to 93.6 W, which is more than the
   45.0 W total. The guide states the total as the sum over all rails, so the total is the binding limit and the
   rail figures are ceilings for each rail. The guide does not say how the two combine beyond that.
 - **Power is a published rating.** The module reports nothing about its load.
@@ -109,11 +111,15 @@ a software expectation for Linux's code and unknown for IRIX. The Bridge's own i
 ## Limits software sees, and what IRIX and the PROM show
 
 - Bus speed up to 33 MHz (Technical Report page 2-21); 5 V signalling; "PCI-64" slots (Technical Report page 1-2), with which slot is 32 or 64 bit
-  **unknown**: the installation guide and the Technical Report, both searched for it, say only that the bus takes "32- or 64-bit wide devices" (Technical Report page 2-21) and state no per-slot width. A photograph of the cage's connectors, or the 64-bit-capable status a card reports in a configuration read of each slot, would settle it. Established as published ratings, not reported by the hardware.
+  **unknown**: the installation guide and the Technical Report, both searched for it, say only that the bus takes "32- or 64-bit wide devices" (Technical Report page 2-21) and state no per-slot width. A photograph of the cage's connectors, or the 64-bit-capable status a card reports in a configuration read of each slot, would settle it. Established as published ratings, not reported by the hardware. A model that needs a per-slot width can use 32 bit for every slot, the width every card needs to work; that is an approximation, not evidence.
 - `hinv`: `PCI Adapter ID (vendor V, device D) PCI slot N` for each card, N from 1 to 3; the onboard Bridge's devices are slots 0 to 3, so a module card
   repeats a number the onboard devices use. A card with an identity record gets its own `Location: /hw/node/xtalk/13/pci/N` line (a Cad Duo shows `PCI_ENET`). **Observed.**
 - `/etc/ioconfig.conf` rows `/hw /node /xtalk /13 /pci /N` (007-3547-001 Table 3-1, **established**).
-- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 held inventories that print `XTALKPCI` are all IRIX `hinv` output, searched 2026-12-17). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The PROM's widget probe
+- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 held inventories that print `XTALKPCI` are all IRIX `hinv` output, searched 2026-12-17). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The shipped IP30 PROM image
+  (`IP30prom.bin`) carries a chip listing under "Chips/NICs" with the formats `bridge(rev %c)`, `xbow(rev ...)`, `heart(rev %c)` and
+  `ioc3(rev %d)`, and the text `unknown widget partno=0x%x` (software expectation, strings only; the routine was not read). So that
+  PROM prints a Bridge revision letter, not the IP27 PROM's `ASIC BRIDGE Rev N` line, and whether it lists widget 13
+  is unknown; reading that routine in the image would settle it without a capture. The PROM's widget probe
   reads the module's window only if the Crossbow link is alive ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
 - Software behaviour: IRIX's `pcibr_intr_bits` (IP30 `unix` `0xa800000020049bdc`, read in full; the IP27 kernel's copy at `0xc000000000078108` is identical)
   takes the device number `n` kept at byte `+0x21c` of the device record, maps pin A or C to Bridge input `n` and pin B or D to input `n ^ 4`, and returns 0 when `n`
