@@ -6,7 +6,7 @@ HPC1's SCSI DMA channel moves bulk data through the same chip without CPU help. 
 the IRIX R4000 Indigo driver and the 4.0.5D PROM drive it, the reset and detection sequences, the command and status codes
 they use, and how the interrupt and the DMA channel meet the chip. The register layout, grades and `ro` masks are in
 [`registers.toml`](registers.toml); the generated reference is `registers.md`. The HPC1 side (DMA channel registers,
-descriptors, byte order) belongs to the HPC1 page, `devices/hpc1`, when it lands; this page only records what the SCSI
+descriptors, byte order) belongs to the [HPC1 page](../hpc1/README.md); this page only records what the SCSI
 driver does to that channel.
 
 Also searched as: WD33C93, WD33C93A, WD33C93B, WD93, `wd93` driver, Indigo SCSI, IP12 and IP20 SCSI, `sc0`, Western Digital SCSI bus interface controller.
@@ -84,7 +84,7 @@ qtest can check.
 | Index | Name | Role | qtest hook |
 |---|---|---|---|
 | port | `aux_status` | INT, LCI, BSY, CIP, PE, DBR | reset reads `0x80`; INT clears on a status read |
-| `0x00` | `own_id` | bus ID, EAF, EHP, EIH/RAF, clock select | all eight bits read back; hard reset clears it |
+| `0x00` | `own_id` | bits 2:0 bus ID, bit 3 EAF, bit 4 EHP, bit 5 EIH (A rev E/F) or RAF (B), bits 7:6 clock select | all eight bits read back; hard reset clears it |
 | `0x01` | `control` | DMA mode, IDI, EDI, HHP, HA, HSP | cleared by Reset command; IRIX writes `0x2d` or `0x8d` |
 | `0x02` | `timeout` | selection timeout; 0 disables it | select to an absent target ends with `0x42` only when non-zero |
 | `0x03`-`0x0e` | `cdb[12]` | CDB bytes for Select-and-Transfer | auto-increment |
@@ -95,11 +95,14 @@ qtest can check.
 | `0x15` | `dest_id` | target to select, data direction | written at each command start |
 | `0x16` | `source_id` | reselection enable, who selected | `0x80` after reset when disconnect is on |
 | `0x17` | `scsi_status` | interrupt cause | read clears INT; the chip holds it until read |
-| `0x18` | `command` | command code, single-byte bit | write with INT set sets LCI and is ignored |
+| `0x18` | `command` | bits 6:0 command code, bit 7 SBT (single byte transfer) | write with INT set sets LCI and is ignored |
 | `0x19` | `data` | FIFO port | polled for DBR in programmed phases |
 | `0x1a` | `queue_tag` | WD33C93B only | write sticks only on a B |
 
-Reset values: registers `0x01` to `0x16` read zero after a Reset command (own ID keeps what the driver wrote), `0x17` reads `0x00` or `0x01` (see below), the command
+Own ID bit 5 is unused on the original A part, EIH (enable immediate halt) on A revisions E and F, and RAF on the B; bits 7:6 select the clock divisor, 2 meaning 16 to 20 MHz (data sheet 6.2.3, application note E062-B). The data sheet's soft-reset note says EAF is bit 4, which disagrees with its own register figure and every other mention. IRIX and the PROM write `0xa8`: clock select 2, bit 5 and EAF.
+The command register's SBT bit makes an information-transfer command move exactly one byte whatever the transfer count says, and the chip leaves the counter alone (data sheet 6.2.20); `0xa0` is Transfer Info with SBT.
+
+Reset values: registers `0x01` to `0x16` read zero after a Reset command (own ID keeps what the driver wrote; index `0x03` is an exception, see the revision paragraph below), `0x17` reads `0x00` or `0x01` (see below), the command
 register reads zero, and the auxiliary status register reads `0x80` after a hardware reset (data sheet 6.3.1 and 6.3.2). These are
 **established for the part**. After a power-on hard reset the registers `0x01` to `0x15` are unaffected, so their power-on value is
 unknown; the PROM never depends on one because it issues a Reset command before using any of them.
@@ -150,6 +153,8 @@ guest prints the message, reads status `0x00` and demotes the chip to plain mode
 the error message; one that returned another status would silently demote the chip to plain mode. A qtest can discriminate:
 own ID `0xa8`, command 0, INT set, status 1; own ID `0x80`, command 0, status 0.
 
+Selection timeout unit (established, data sheet 6.2.5): register value = period in ms times the input clock in MHz (at the CLK pin, no divisor) divided by 80, rounded up. `0x40` is 256 ms at 20 MHz and 320 ms at 16 MHz. Zero disables the timeout.
+
 Index `0x03` after the Reset: IRIX stores this byte as the chip's revision (`wd93reset`, IP12 5.3 `wd93.o 0x2a0c`, `sb` to the info structure at `+4`; the IP12 5.3 `wd93hinv`, `0xbc0`, passes it to the inventory as the unit field, which the shipped header documents as the microcode revision for A and B parts) and `hinv` prints it. Published `hinv` captures show what the parts return with the driver's own ID `0xa8` (RAF set): a WD33C93A prints `revision 9` and a WD33C93B `revision C` or `D` (see below), so the A part does **not** read zero here: the data sheet's "registers cleared by reset" does not cover index `0x03` (**observed** with own ID `0xa8`; that bit 5 is what makes the byte non-zero is **inferred**, since the data sheet calls bit 5 unused on the A and is silent on index `0x03`; **inferred** that the bytes are 9, 12 and 13, the `%X` format `hinv` prints the field with is in `sbin/hinv` but its call site was not traced). The type threshold agrees: below 11 is type 4 (A), 11 and above type 8 (B). NetBSD's `rev=0` on an R3000 Indigo is then a read without RAF (inferred from its own comment).
 
 ## Chip revision detection (software expectation for the sequence; revision values inferred)
@@ -162,7 +167,7 @@ Index `0x03` after the Reset: IRIX stores this byte as the chip's revision (`wd9
 | Status `0x01` after Reset | not reachable | yes | yes |
 
 IRIX and the PROM test only the first two rows. They do not use the queue-tag test, the B's fast SCSI bit or its tag
-messages. A model should answer as the variant it is configured for (status `0x01`; index `0x03` after a Reset with own ID bit 5 set reads 9 for the A, 12 or 13 for the B; no queue tag register on an A). **Which part boards carry (observed, Usenet `hinv`, 2026-11-27):** R3000 Indigos report A revision 9 (39 of 97 snippets that print a variant) or B revision C or D (58); R4000 Indigos report B in 95 of 95: revision C 69, D 26, never A. The pairing with the audio revision and the board revision is on the [IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows). Whether an R4000 board could carry an A is open. The 4.0.5D PROM
+messages. A model should answer as the variant it is configured for (status `0x01`; index `0x03` after a Reset with own ID bit 5 set reads 9 for the A, 12 or 13 for the B; no queue tag register on an A). **Which part boards carry (counted from published Usenet `hinv` snippets on 2026-11-27; the snippets are not kept in this repository, so the counts are second-hand and graded inferred):** R3000 Indigos report A revision 9 (39 of 97 snippets that print a variant) or B revision C or D (58); R4000 Indigos report B in 95 of 95: revision C 69, D 26, never A. The pairing with the audio revision and the board revision is on the [IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows). Whether an R4000 board could carry an A is open; the field-service parts list names only B-class parts for the R4000 board (inferred, [board revisions](../../platforms/ip12/board-revisions.md)). The 4.0.5D PROM
 and IRIX run on both an A and a plain part, and the IRIX driver chooses its CDB-size mode from status `0x01` alone (`startwd93`
 writes the CDB length into own ID only when the chip type has bit 2 or 3 set).
 
@@ -203,6 +208,31 @@ are `0x16` (complete; the target status is in the LUN register), `0x21` (save da
 `0x85` (disconnect), `0x81`/`0x80` (reselect), `0x41` (unexpected disconnect), `0x42` (select timeout), `0x43`/`0x44` (parity),
 `0x47` (bad status), `0x48` to `0x4f` (unexpected phase) and `0x8f`/`0x8e` (REQ for message in or out). A status of `0x00` after a
 command is treated as a spurious controller reset and sends the driver through `handle_reset`.
+
+Status codes (established by the data sheet, 6.2.19; the names are the driver header's). The high nibble is the group and the low three bits of the `0x18`, `0x48`
+and `0x8x` families are the requested bus phase (bit 2 message, bit 1 command or data, bit 0 input; 0 data out, 1 data in, 2 command, 3 status, 6 message out, 7 message in):
+
+| Status | Meaning |
+|---|---|
+| `0x00`, `0x01` | Reset done, without or with advanced features |
+| `0x11` | Select done, now an initiator |
+| `0x16` | Select-and-Transfer done; target status in the LUN register |
+| `0x18` to `0x1f` | Transfer Info (not message-in) done; the low bits name the next phase |
+| `0x20` | Transfer Info for a message-in byte paused with ACK held |
+| `0x21` | Save-data-pointers message arrived during Select-and-Transfer |
+| `0x27` | Reselected during Select-and-Transfer by the wrong ID or LUN (advanced mode only) |
+| `0x40` | Invalid command |
+| `0x41` | Unexpected disconnect |
+| `0x42` | Selection timed out |
+| `0x43`, `0x44` | Parity error, ATN not asserted, asserted |
+| `0x47` | Bad status byte (parity) during Select-and-Transfer |
+| `0x48` to `0x4f` | Unexpected phase requested (`0x4a` command, `0x4b` status, `0x4e` message out, `0x4f` message in) |
+| `0x80`, `0x81` | Reselected; `0x81` is advanced mode, with the source ID and Identify byte readable |
+| `0x85` | Disconnect occurred |
+| `0x88` to `0x8f` | REQ with a new phase (`0x8e` message out, `0x8f` message in) |
+
+The driver's command phase register values (index `0x10`) are `0x00` no selection, `0x10` selected, `0x20` Identify sent, `0x30` to `0x3c` command bytes going out, `0x41` save data pointers, `0x42` disconnect message received,
+`0x43` target disconnected, `0x44` reselected, `0x45` Identify received, `0x46` data done, `0x50` status received and `0x60` command complete (software expectation, driver header).
 
 ## Interrupt path
 
@@ -261,18 +291,15 @@ entries.
 
 - **Whether an R4000 board can fit a WD33C93A, and which board revision fits which variant.** Settled in part (2026-11-27): published `hinv` captures show R4000 Indigos with a WD33C93B (revision C 69, D 26 of 95) and R3000 Indigos with either; the IRIX driver reads index `0x03` after a Reset with own ID `0xa8` as the revision and `hinv` prints it. Open: no capture records the board revision beside the chip, and no capture shows an A on an R4000 board. Route: a capture with `hinv` and the board id word, or a parts list.
 - **The board's clock frequency.** IRIX and the PROM write clock select 2 (16 to 20 MHz) and a selection timeout of `0x40`, which
-  is 256 ms at 20 MHz and 320 ms at 16 MHz. No shipped code names the crystal. Route: the Indigo schematic, or a timing measurement.
+  is 256 ms at 20 MHz and 320 ms at 16 MHz. No shipped code names the crystal. The HP-1 schematic (held in the Library) wires the chip's CLK pin to a net named `CLK.20`, which suggests 20 MHz (inferred from the net name; the oscillator was not traced). Route: trace that net, or a timing measurement.
 - **Exact revision bytes.** `hinv` prints 9, C and D; the driver stores one byte and the shipped header calls it the microcode revision. That the bytes are 9, 12 and 13 is inferred from the print format. Route: a debugger read of the info structure or a capture of the raw byte, or the WD33C93B data sheet, not held.
 - **Whether the HPC1 SCSI control bit 0 pulse also asserts SCSI RST on the bus.** NetBSD says it resets "the channel and the external
   controller"; IRIX calls the routine `wd93_resetbus`. The effect on the chip (status zero, INT set) is read from NetBSD's
-  probe only. Route: the HPC1 specification, or the HPC1 page when it lands.
-- **How the HPC1 gates and latches the chip's interrupt request into INT2 local 0 bit 2.** Route: the HPC1 page.
+  probe only. The HPC1 page records the same as unknown. Route: the HPC1 specification, or a bus measurement.
+- **How the HPC1 gates and latches the chip's interrupt request into INT2 local 0 bit 2.** The HPC1 page says only that the line reaches the interrupt controller as local source 2 and that the HPC1 raises none of its own for SCSI; any gating is unknown. Route: the HPC1 specification, or reading INT2 local 0 status with the chip's interrupt masked.
 - **Byte access under little-endian CPU mode and with halfword or word accesses.** Every shipped access is a byte at the big-endian
-  lane `+2`; what the HPC1 returns for a word read (NetBSD's probe reads a word and shifts) is not in the IRIX or PROM code. Route:
-  the HPC1 page.
-- **What the driver flag bytes `0x60` and the per-controller word mean.** The `scuzzy` table's byte at offset `0x20` (`0x60`) is
-  ORed with the chip type into the driver's flags byte, whose bits 5 and 6 are not decoded here. Route: the rest of `wd93.o`
-  (the abort and subrelease routines).
+  lane `+2`; the HPC1 page puts the ports in bits 15:8 of the words at `+0x120` and `+0x124`, with the `+0x121` and `+0x125` byte addresses under little-endian CPU mode (software expectation, from NetBSD's probe and the header). What the other bits of those words read, and halfword access, are unknown. Route: the HPC1 specification, or a read on a board.
+- **Driver flag bytes.** The `scuzzy` table's byte at offset `0x20` (`0x60`) is ORed with the chip type into the driver's flags byte. Bit 5 (`0x20`) tells the driver the DMA map is kept across disconnects, so it advances the map after a partial transfer instead of reloading it; bit 6 (`0x40`) says the PROM understands synchronous SCSI, so on halt the driver turns synchronous mode off per target rather than resetting the chip (software expectation, driver header and source; neither changes anything the chip sees). The per-controller word beside it is still undecoded.
 
 ## Register map
 
@@ -305,8 +332,7 @@ Behaviour under little-endian CPU mode and with wider accesses is under Open que
 
 The status codes the driver acts on are in "Select-and-Transfer in the driver, step by step": `0x42` selection timeout, `0x43` and `0x44`
 parity, `0x47` bad status, `0x48` to `0x4f` unexpected phase and `0x00` spurious reset (software expectation, `handle_intr`). The chip's own
-meaning of each code is the data sheet's status table (section 6.2.19, established); the per-code constants other than those the review
-re-derived are unverified (see the review).
+meaning of each code is the data sheet's status table (section 6.2.19, established), tabulated above.
 
 ## Timing and ordering
 
@@ -369,4 +395,4 @@ Wrong, fixed in the review commit: the Reset command clears registers `0x01` to 
 
 What the model must produce to avoid "sc%d controller didn't reset correctly": after the guest writes command 0 to the command register, INT (auxiliary status bit 7) must be set on a read within the 125-read budget in step 6 above, counting one for each microsecond that CIP was seen set; the following status read must return `0x01` (own ID bit 3 set) or `0x00` and clear INT. The routine does not look at the status value before printing: the message means INT never rose. A model that raises INT synchronously in the command write satisfies both programs.
 
-Grades unchanged but unverified here: the per-code status constants other than `0x11`, `0x8e`, `0x16`, `0x42` and `0x00`/`0x01` were not each re-derived from `handle_intr`; the NetBSD capture of an R3000 Indigo ("WD33C93A, rev=0") was not re-read; whether the HPC1 control pulse drives SCSI RST stays inferred; the hardware-reset claim that registers `0x01` to `0x15` are unaffected is the data sheet's, not a measurement.
+Grades unchanged but unverified here: the NetBSD capture of an R3000 Indigo ("WD33C93A, rev=0") was not re-read; whether the HPC1 control pulse drives SCSI RST stays inferred; the hardware-reset claim that registers `0x01` to `0x15` are unaffected is the data sheet's, not a measurement.
