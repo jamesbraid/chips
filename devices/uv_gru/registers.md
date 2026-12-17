@@ -1,7 +1,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9fd998eb93a63f0428f5eca34e50f2c7058b2d23a787c4039f35569109e1a020 -->
+<!-- input sha256 875aa5cdb8349706f849be42a92131ad1d443ab62c960b35e1ddaeb6b6cd5e1e -->
 
 # UV global reference unit (GRU): chiplet memory map, handles and instruction word
 
@@ -182,7 +182,7 @@ TLB global handle, dword 3: address mask and the count of pages to purge.
 | `NUM_CB` | 0x80 | established |  | Control blocks per chiplet (and CBE and TFH handles). |
 | `NUM_CCH` | 0x10 | established |  | Contexts per chiplet (one context configuration handle each). |
 | `NUM_DSR_BYTES` | 0x8000 | established |  | Data segment bytes per chiplet. |
-| `NUM_TFM` | 0x10 | established |  | TLB fault maps per chiplet. |
+| `NUM_TFM` | 0x10 | established |  | TLB fault maps per chiplet, one per cpu core of the blade. |
 | `NUM_TGH` | 0x18 | established |  | TLB global handles per chiplet. |
 | `OP_BCOPY` | 0x1 | established |  | Block copy. |
 | `OP_BSTORE` | 0xe | established |  | Block store. |
@@ -208,7 +208,7 @@ TLB global handle, dword 3: address mask and the count of pages to purge.
 | `TFHOP_WRITE_ONLY` | 0x2 | established |  | TFH opcode: write the TLB entry, do not restart. |
 | `TFHOP_WRITE_RESTART` | 0x3 | established |  | TFH opcode: write the TLB entry and restart. |
 | `TFH_BASE` | 0x4018000 | established |  | Offset of the TLB fault handles. |
-| `TFM_BASE` | 0x4000000 | established |  | Offset of the TLB fault maps. |
+| `TFM_BASE` | 0x4000000 | established |  | Offset of the TLB fault maps, one per cpu core. |
 | `TGHOP_TLBINV` | 0x1 | established |  | TGH opcode: invalidate TLB entries. |
 | `TGH_BASE` | 0x4008000 | established |  | Offset of the TLB global handles. |
 | `XTYPE_B` | 0x0 | established |  | Transfer element: byte. |

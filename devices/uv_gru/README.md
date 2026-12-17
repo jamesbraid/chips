@@ -7,30 +7,45 @@ atomic memory operations on global addresses, with its own TLB that the kernel f
 GRU chiplets. Constants, handle words and the instruction word are in [registers.toml](registers.toml); the
 reference is [registers.md](registers.md). Grades: **established** where SGI's Linux driver states a number or
 a macro, **inferred** where a field position follows from the declared bitfield order (those words say so).
-Source: the Linux v6.6 tree's `drivers/misc/sgi-gru` driver (GPL, SGI-written). No hardware specification is held.
+Source: the Linux v5.3 tree's `drivers/misc/sgi-gru` driver and `uv_hub.h` (GPL, SGI-written; only v5.3 was read, and every
+`linux-5.3` citation on this page is that tree). No hardware specification is held.
 
 ## What the driver supports
 
 The driver runs only when the hub's software revision is below 5, which is UV1 and UV2 (software expectation). UV3 and later
 have GRU registers in the kernel header but no driver. Where the unit lives: the base of the GRU window is the base
 field of `rh_gam_gru_overlay_config` (UV1 to UV4) in the local MMR window, masked to 47 bits; the driver spans 128 MiB
-per chiplet times the maximum blade count (software expectation). The GRU sees MMR space through a different address form: the
-fixed GRU MMR base 0x4000000, the offset, and the pnode shifted by M (software expectation, `uv_hub.h`).
+per chiplet times the maximum blade count (software expectation). The GRU's own MMR space has a second address form: `uv_hub.h` defines a fixed GRU MMR base of 0x4000000
+(the same offset as the handle area below) and the hub info holds a firmware-supplied GRU base and pnode shift, but
+v5.3 has no helper that combines them and the driver never uses either (inferred form: base, plus pnode shifted by that shift, plus
+offset).
 
 ## Layout of one chiplet (128 MiB)
 
 | Range | Contents | Grade |
 |---|---|---|
 | 0 to 0x4000000 | user segments, one per context, every 4 MiB; each maps control blocks then the data segment | software expectation |
-| 0x4000000 | TLB fault maps, 16, one per context | software expectation |
+| 0x4000000 | TLB fault maps, 16, one per cpu core (see below) | software expectation |
 | 0x4008000 | TLB global handles, 24 | software expectation |
 | 0x4010000 | control block extended handles, 128 | software expectation |
 | 0x4018000 | TLB fault handles, 128 | software expectation |
 | 0x4020000 | context configuration handles, 16 | software expectation |
 
 Every handle starts on a 256-byte boundary and uses the first 64 bytes. Within a user segment control block *n* is at
-256 times *n* (128 blocks, 32 KiB) and the 32 KiB data segment starts at 0x20000. Chiplet address is the base plus
-128 MiB times (2 times pnode plus chiplet number).
+256 times *n* (128 blocks, 0 to 0x8000). The data segment starts at 0x20000 (128 KiB into the segment), is 32 KiB
+long and ends at 0x28000, in 64-byte cache lines. The user mapping of one segment is 256 KiB, so the bytes between
+the control blocks and the data segment are not used by the driver (software expectation, `gru.h`, `gruhandles.h`).
+Chiplet address is the base plus 128 MiB times (2 times pnode plus chiplet number).
+
+**TLB fault map.** Each map is a 256-byte slot of which the first 64 bytes are used: two 64-bit words of fault bits
+(bytes 0 to 15), 16 bytes unused, two words of done bits (bytes 32 to 47), 16 bytes unused. Bit *n* of a word pair
+belongs to control block *n* of the chiplet, 128 bits each. The hardware sets a fault bit when a block takes a TLB
+miss and the context's fault bit enable is set; it sets a done bit when a block of a context with the done bit enable
+(the kernel's own context) completes. The map is private to a cpu core, chosen as core number plus the per-socket core
+count times the socket number, so up to 16 maps per chiplet; several cpus may share one on ia64, where it is the
+blade processor number modulo 16. The kernel reads each word and clears it with an atomic exchange, because the
+hardware sets bits asynchronously (software expectation, `grufault.c`, `grumain.c`, `gruhandles.h`). The map is not
+indexed by context; the context configuration handle's interrupt select field picks which of the 16 TLB interrupt registers, and so which cpu, is signalled.
 
 ## How software uses it
 
@@ -68,7 +83,8 @@ timeout, non-fatal response (requester or home side), response data error (reque
 
 Everything about how the engine behaves beyond what the driver does: TLB size and replacement, ordering rules between
 blocks, the message queue wire format beyond the head word (head and limit, 32 bits each), and reset state of every
-handle. See [questions/uv-open.md](../../questions/uv-open.md).
+handle. A UV hub reference would settle them; so would a trace of a UV system (needs the owner's approval). See
+[questions/uv-open.md](../../questions/uv-open.md).
 
 ## Behaviour checklist
 
