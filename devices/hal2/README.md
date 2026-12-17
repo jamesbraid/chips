@@ -46,7 +46,7 @@ wait; the result is in `idr0`, and a register wider than 16 bits is read one wor
 | Clock generators (2) | three, each a master select and a rate pair | software expectation |
 | Unix timer (3) | one 64-bit register | inferred (header and Linux only, no shipped use) |
 
-Start-up in the shipped code (software expectation, kernel driver `hal2_init`): write `isr` = `0x18` (the driver does not assert reset first; the diagnostics
+Start-up in the shipped code (software expectation, IRIX kernel driver `hal2_init`): write `isr` = `0x18` (that driver does not assert reset first; Linux's `hal2_detect` does, writing 0 and then `0x18` before its first indirect write, read in the Linux tree; the diagnostics
 write 0, wait 990 us, write `0x18`, wait 70 us), then port enable `0x1e`, port endian 0, PBUS drive `0xf`, the codec and AES-transmitter control words, the AES-receiver control word, the relay
 bit 1, the volume words, then the AES receiver and transmitter probes. The PROM runs a shorter version for the AES transmitter only. No source gives a reset value of any register.
 
@@ -119,7 +119,7 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   transmitter generator 3, Linux the DAC generator 1 and the ADC generator 2.
 - **Changing a rate.** The kernel driver first writes increment 0 and modulus control `0xffff` (stopping the generator), then the master select, then the new pair. Software expectation.
   The diagnostics write the pair alone when only the divisor changes.
-- **Timestamps.** The unix timer (indirect `0x3104`) is **inferred** from the header and Linux; the shipped driver does not use it.
+- **Timestamps.** The unix timer (indirect `0x3104`) is **inferred** from the header and Linux; the shipped driver does not use it (a search of `a2_dd.o` for the indirect index and of the `kdsp` objects, which are not in this checkout's `root/`, would confirm that for the framework as well).
 
 ## Interrupts
 
@@ -159,7 +159,7 @@ What the sources establish:
    The input channel's `cfgdma` word is the same `0x08248844` as every other channel (`hal2_configure_pbus_dma` calls `hal2_configure_dma` for channels 1, 0, 2 and 3 from one table at `.data` `0x2678`; `ds_16` 1, `even_high` 0).
    So the shipped driver asks for **big-endian on every layer** for the record path: HPC3 channel big, HAL2 `codec_rx` big, descriptors big. It has no little-endian branch.
    What follows for memory (**inferred**): with all three big and no software swap, a 16-bit sample reaches memory as a big-endian halfword (more significant byte at the lower address), the order a big-endian CPU reads as a native `short`.
-   The inference rests on the driver doing no swap itself and the IRIX audio framework (`kdsp.a`, not read in full; its routine names show no byte-swap for the mapped ring buffer) handing the buffer on as it lands.
+   The inference rests on the driver doing no swap itself and the IRIX audio framework (`kdsp.a`, not read in full; its routine names show no byte-swap for the mapped ring buffer) handing the buffer on as it lands. Reading `kdsp_di.o` for a swap on the mapped ring would settle it (not in this checkout's `root/`).
    The lane mapping inside the chip (which PBUS byte of a halfword is the sample's high byte) is not given by any held source and is the same unknown as the `ds_16` and `even_high` question above.
    The little-endian-CPU order stays **unknown**: the shipped driver never sets either bit for the record channel, no source describes the chip's behaviour with `little` or `codec_rx` set, and the PROM only plays (output). Routes tried: this object, the PROM, the held HPC3 specification (section 1.4), the Library (no HAL2 specification under any title), Linux and NetBSD (both big-endian CPUs only).
 6. What would settle it: a play of a known asymmetric 16-bit pattern (for example a full-scale ramp, where a byte swap shows as noise) from a little-endian CPU on an Indy or Indigo2, in each of the
@@ -210,7 +210,7 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
 - Which jack input select 1 is (the manual below makes it the line input, by elimination), the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
   "Recording, stopping and the volume ranges"). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
   `haltwo.c` and `haltworeg.h`; no HAL2 specification is held.
-- The IP26 and IP28 `a2_dd.o` objects, which differ from the IP22 one in word size, were not compared.
+- The IP26 and IP28 `a2_dd.o` objects, which differ from the IP22 one in word size, were not compared. Would be settled by a function-by-function comparison of those two objects against the IP22 one (the 6.5 base set's `IP26boot` and `IP28boot`; not in this checkout's `root/`).
 
 ## What the published manual adds
 
@@ -241,8 +241,8 @@ interface-parameter routines were read by their register stores only. The `a2_dd
 
 ## Reset values
 
-**Unknown.** No source gives a reset value for any register. The shipped kernel driver does not assert reset before its first write; it
-writes `isr` = `0x18` directly, and the diagnostics assert reset first (write 0, wait 990 microseconds, write `0x18`, wait 70). A model must
+**Unknown.** No source gives a reset value for any register. The shipped IRIX kernel driver does not assert reset before its first write; it
+writes `isr` = `0x18` directly, while Linux and the diagnostics assert reset first (Linux writes 0 then `0x18`; the diagnostics write 0, wait 990 microseconds, write `0x18`, wait 70). A model must
 therefore not depend on a state before the first write. Settled by the HAL2 specification (not held; the Library has no HAL2 document under
 any title, only drivers and an emulator's notes) or by a hardware read before any write (needs the owner's approval; no Indy or Indigo2 audio
 module is owned).
@@ -267,7 +267,7 @@ module is owned).
 - **Software expectation** (kernel driver, Linux, NetBSD): an indirect register write is data registers first, then the address; software waits for
   `isr` bit 0 to clear before touching the data registers again. A rate change writes increment 0 and modulus `0xffff` first, then the master
   select, then the new pair ([Clocks and sample rates](#clocks-and-sample-rates)). A reset sequence has the delays above.
-- **Established** (HPC3 spec pp. 26-31, a design analysis, not a measurement): the audio sample period is 20 microseconds at 48 kHz; the four
+- **Established** (HPC3 spec pp. 26-31, a design analysis, not a measurement): the specification gives the audio sample period as 20 microseconds at 48 kHz (the exact period is 1/48000 s, 20.8 microseconds, so the specification's figure is rounded down); the four
   channels carry samples of 8, 16, 16 and 24 bytes; HAL2 holds one sample on the host side, moves it to the device side and requests PBUS
   service about once per period, so HPC3 has about one period to respond. PIO to a PBUS device is limited to 480 nanoseconds so it cannot
   starve DMA, and PBUS PIO and DMA alternate. The specification says PROM and battery-RAM PIO shall not happen while audio runs in real time.

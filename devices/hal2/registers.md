@@ -1,7 +1,7 @@
 <!-- generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3e10fd1b1fcf960d250eb8945a0dd7536d135fb2200ed9c3f0f7f51475d3d466 -->
+<!-- input sha256 01f3734f887de0f081e616221eeacd100df2754c4f8959cc21b7c90fad900051 -->
 
 # HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 
@@ -176,7 +176,7 @@ Global PBUS DMA enable: one bit per HPC3 peripheral-bus channel, bit n lets the 
 
 ### Register `isr`
 
-Status and reset. Software writes 0x18 to release the chip and the codec from reset (the Linux driver and the diagnostics first write 0 to assert both). Bit 0 is polled after every indirect-register access and reads 1 while the access is in progress; the kernel driver polls it with no timeout. The meaning of bit 1 (the timer is armed) and bit 2 (codec mode) comes from the public header and Linux only; no shipped binary uses either.
+Status and reset. Software writes 0x18 to release the chip and the codec from reset (Linux and the diagnostics first write 0 to assert both; the IRIX kernel driver does not). Bit 0 is polled after every indirect-register access and reads 1 while the access is in progress; the kernel driver polls it with no timeout. The meaning of bit 1 (the timer is armed) and bit 2 (codec mode) comes from the public header and Linux only; no shipped binary uses either.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

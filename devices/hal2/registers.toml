@@ -35,7 +35,7 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect"
-doc = "Status and reset. Software writes 0x18 to release the chip and the codec from reset (the Linux driver and the diagnostics first write 0 to assert both). Bit 0 is polled after every indirect-register access and reads 1 while the access is in progress; the kernel driver polls it with no timeout. The meaning of bit 1 (the timer is armed) and bit 2 (codec mode) comes from the public header and Linux only; no shipped binary uses either."
+doc = "Status and reset. Software writes 0x18 to release the chip and the codec from reset (Linux and the diagnostics first write 0 to assert both; the IRIX kernel driver does not). Bit 0 is polled after every indirect-register access and reads 1 while the access is in progress; the kernel driver polls it with no timeout. The meaning of bit 1 (the timer is armed) and bit 2 (codec mode) comes from the public header and Linux only; no shipped binary uses either."
 
 [registers.isr.fields]
 tstatus = { bits = [0, 0], grade = "established", doc = "Read-only. 1 while an indirect access is in progress." }
