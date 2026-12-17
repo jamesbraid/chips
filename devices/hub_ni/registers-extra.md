@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fd484447b0ca80e30720b250708f0a3df5358e96a7eb457ed44eadfb66a9c61b -->
+<!-- input sha256 fa66adae7602bc12de3cf374f75b0e46b0df078354f05de12755322cfb713510 -->
 
 # Hub network interface field layouts, port and vector fields, and register offsets outside the census
 
@@ -14,12 +14,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `ni_status_rev_id` | 0x600000 | r | 64 |  |  | 0x20020 (established) | established | census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed) |
+| `ni_status_rev_id` | 0x600000 | rw | 64 |  |  | 0x20020 (established) | established | census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed); IRIX register table: bits 18, 17 and 16:8 read-write, the rest read-only; the PROM writes bits 17 and 16:8 |
 | `ni_port_reset` | 0x600008 | w | 64 |  |  | unknown | established | census: 6 sites, 6 routines |
-| `ni_protection` | 0x600010 | r | 64 |  |  | 0x1 (established) | established | census: 3 sites, 2 routines |
+| `ni_protection` | 0x600010 | rw | 64 |  |  | 0x1 (established) | established | census: 3 sites, 2 routines; IRIX register table: read-write; the PROM writes it |
 | `ni_global_parms` | 0x600018 | rw | 64 |  |  | 0x3fffffe000f00f0 (established) | established | census: 2 sites, 1 routines |
 | `ni_diag_parms` | 0x600110 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines (rw); census: 2 sites, 1 routines (rw, indexed) |
-| `ni_vector_parms` | 0x600200 | w | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
+| `ni_vector_parms` | 0x600200 | rw | 64 |  |  | unknown | established | census: 3 sites, 3 routines (w); IRIX register table: read-write |
 | `ni_vector_status` | 0x600300 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 7 sites, 3 routines (r, indexed) |
 | `ni_return_vector` | 0x600308 | rw | 64 |  |  | unknown | established |  |
 | `ni_vector_clear` | 0x600380 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
@@ -34,7 +34,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ni_age_io_memory` | 0x600530 | rw | 64 |  |  | 0x0 (established) | established |  |
 | `ni_age_io_pio` | 0x600538 | rw | 64 |  |  | 0x0 (established) | established |  |
 | `ni_port_parms` | 0x608000 | rw | 64 |  |  | 0x1bf0 (established) | established |  |
-| `ni_port_error` | 0x608008 | r | 64 |  |  | unknown | established | census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed) |
+| `ni_port_error` | 0x608008 | rw | 64 |  |  | unknown | established | census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed); IRIX register table: read-write |
 | `ni_port_error_clear` | 0x608088 | r | 64 |  |  | unknown | established | census: 10 sites, 4 routines (r); census: 3 sites, 3 routines (r, indexed) |
 | `ni_meta_entry` | 0x638008 | rw | 64 | 31 |  | unknown | inferred | public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants) |
 | `ni_local_entry` | 0x638108 | rw | 64 | 15 |  | unknown | inferred | public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants) |
@@ -260,13 +260,13 @@ Layout of the port error register, ni_port_error, and of its clearing alias, ni_
 
 ### Register `ni_meta_entry`
 
-Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The entry width is not stated in the header and is not imported.
+Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field.
 
 Array of 31 registers, stride 8.
 
 ### Register `ni_local_entry`
 
-Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The entry width is not stated in the header and is not imported.
+Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field.
 
 Array of 15 registers, stride 8.
 

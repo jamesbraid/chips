@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "fd484447b0ca80e30720b250708f0a3df5358e96a7eb457ed44eadfb66a9c61b",
+ "input_sha256": "fa66adae7602bc12de3cf374f75b0e46b0df078354f05de12755322cfb713510",
  "schema": "defs-flat/1",
  "source": "devices/hub_ni/registers-extra.toml",
  "profile": "public",
@@ -11,14 +11,14 @@
    "kind": "register",
    "name": "ni_status_rev_id",
    "offset": 6291456,
-   "access": "r",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
    "reset": 131104,
    "grade": "established",
-   "from": "census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed)"
+   "from": "census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed); IRIX register table: bits 18, 17 and 16:8 read-write, the rest read-only; the PROM writes bits 17 and 16:8"
   },
   {
    "unit": "hub_ni_extra",
@@ -170,14 +170,14 @@
    "kind": "register",
    "name": "ni_protection",
    "offset": 6291472,
-   "access": "r",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
    "reset": 1,
    "grade": "established",
-   "from": "census: 3 sites, 2 routines"
+   "from": "census: 3 sites, 2 routines; IRIX register table: read-write; the PROM writes it"
   },
   {
    "unit": "hub_ni_extra",
@@ -293,14 +293,14 @@
    "kind": "register",
    "name": "ni_vector_parms",
    "offset": 6291968,
-   "access": "w",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "census: 3 sites, 3 routines"
+   "from": "census: 3 sites, 3 routines (w); IRIX register table: read-write"
   },
   {
    "unit": "hub_ni_extra",
@@ -1112,14 +1112,14 @@
    "kind": "register",
    "name": "ni_port_error",
    "offset": 6324232,
-   "access": "r",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed)"
+   "from": "census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed); IRIX register table: read-write"
   },
   {
    "unit": "hub_ni_extra",

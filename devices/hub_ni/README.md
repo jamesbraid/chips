@@ -11,9 +11,11 @@ reset-value status are in [devices/hub/registers.md](../hub/registers.md). The f
 
 The field layouts, enumerations, the offsets the census does not reach, and the software default
 constants come from the public Linux SN0 Hub network interface header (arch/mips/include/asm/sn/sn0/hubni.h). The header
-gives names, masks and shifts. It gives no access types and no reset values. So the access of each
-register added here is an assumption and is graded inferred, the reset of every register stays
-unknown, and the header's default constants are graded inferred as values software writes.
+gives names, masks and shifts. It gives no access types and no reset values. Where the IRIX register table states a
+register's access or reset, the register is graded established and `registers-extra.toml` carries the table's value
+(see [Firmware and driver evidence](#firmware-and-driver-evidence-for-the-network-interface-software-expectation-unless-stated));
+a register the table does not list keeps an assumed access, graded inferred, and no reset. The header's default constants
+are graded inferred as values software writes. No reset here is a hardware read.
 
 - **Status, revision and identity.** Eight-bit mode at bit 30, link-up at 29 and the down reason at
   28. The header's comment says the down reason reads 0 for a link that failed and 1 for one that
@@ -36,17 +38,19 @@ unknown, and the header's default constants are graded inferred as values softwa
   error, 5 command error, 6 protection error and 7 unknown, and says a type with bit 2 set is an
   error. The header gives no meaning for the source field.
 - **Port error.** Link reset at bit 37, internal error at 36, bad message at 35, bad destination at
-  34 and queue overflow at 33. Four error counts follow: credit timeout at 31:28, tail timeout at
+  34 and queue overflow at 33. Five error counts follow: credit timeout at 31:28, tail timeout at
   27:24, retry at 23:16, check-bit errors at 15:8 and sequence-number errors at 7:0. Bit 32 is outside
-  the header's error mask and has no name. Each counter's maximum is 0xff.
+  the header's error mask and has no name. The header gives the sequence counter a maximum of 0xff; the retry and
+  check-bit counters are also eight bits and the two timeout counts four.
 - **Ageing controls.** Virtual channel at 11:10 with three named values (A, B and any), a two-bit
   congestion field at 9:8 that the header gives no values for, and an eight-bit age at 7:0. The
   census names the CPU 0 and CPU 1 memory controls. The header also names the CPU PIO controls, the
   block-transfer engine controls and the I/O memory and PIO controls, which this unit adds at their
   header offsets.
 - **Routing tables.** The header gives 32 meta entries and 16 local entries, each eight bytes apart.
-  The census names entry 0 of each. The entry width is not in the header, so entries 1 to 31 and
-  1 to 15 are added as arrays with no width.
+  The census names entry 0 of each. The header's exit-port mask is four bits (`0xf`, see
+  [hub_windows](../hub_windows/registers.md)) and it names no other field, so entries 1 to 31 and 1 to 15 are added as arrays of
+  64-bit registers with no field list.
 - **Other offsets the census does not reach.** The return vector, the PIO protection bits and their
   override register, and the port parameters register are added at their header offsets. The override
   register's unlock value is not in the header and is not imported.
@@ -85,6 +89,11 @@ Software error codes: 0 none, -1 hardware (stale valid), -2 overrun, -3 reply mi
 error, -6 protection error, -7 timeout (retries exhausted), -8 invalid vector or path, -9 router lock timeout.
 `NET_VEC_NULL` is route 0; the PROM treats a zero-length route as "no hops, no router programming needed".
 
+What the target does with each operation: a read returns the register and a write stores the datum. An exchange is
+described in the PROM's own vector code as storing the datum only if the register currently holds zero and returning the old value either way
+(software expectation; the one use is the router lock on scratch register 1, which works with an unconditional swap too, so the
+conditional rule rests on that description alone; see [the Router register map](../router_origin2000/register-map.md)).
+
 **What a vector to a null route with the link down returns on real hardware** is not stated by any source. The software
 contract is that the status register never shows valid, the operation times out after the retries and the routine
 returns -7 (so about 8 x 128 reads for a read, plus the delays). An address, command or protection reply (types 4 to 6)
@@ -97,7 +106,7 @@ link down and reading `NI_VECTOR_STATUS` at once.
 These are recorded in the unit rather than resolved.
 
 - **Null-packet timeout.** The header gives this field a shift of 10 and a mask of six bits at bit 16.
-  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (software expectation). No shipped routine of the IP27 kernel or the IP27 PROM reaches `NI_PORT_PARMS` (no census row in either image), so no code settles the width against the header's bit-16 mask; a Hub document would.
+  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (software expectation). No shipped routine of the IP27 kernel or the IP27 PROM reaches `NI_PORT_PARMS` (no census row in either image), so no code settles the width against the header's bit-16 mask; a Hub document would. The header also carries two software default words for this register, `0x1bf0` and `0x7f0` (null-packet timeout 1, for Hub 2.0), which IRIX writes by Hub revision; they are values software writes, not resets, and the table's reset is `0x1bf0`.
 - **Vector parameters, access identifier.** The header's mask covers 49:40. Another source places the
   top bit at 50. This unit follows the header. The three identifiers the 6.5.30 kernel writes (123, 456 and 789) all fit in ten bits, and its reply check masks the status identifier with `0x3ff`, so shipped software never uses bit 50 of either word (software expectation, `vector_write_node`, `vector_read_node` and `vector_exch_node` in [the Hub page](../hub/README.md)); it cannot tell 49:40 from 50:40.
 - **Vector status, source field.** The header's mask covers 60:51. Another source gives it one more
@@ -130,7 +139,7 @@ read except where a capture is named.
 - **Vector operations.** The sequence IRIX and the PROM use is under
   [How software launches a vector operation](#how-software-launches-a-vector-operation), including the retry counts and
   the software error codes.
-- **Reset.** The error registers' reset values are undefined in the header; the hardware leaves them undefined at reset.
+- **Reset.** The header and the vendor table give the error registers no reset value; what the hardware holds at reset is unknown.
   Unknown: link reset, warm reset and forced eight-bit mode, and which registers survive a link reset; settled by a Hub
   specification or a capture of a link reset on hardware.
 - **DMA.** The unit is not a DMA engine; it carries coherent remote traffic, including DMA requests that entered through
@@ -152,14 +161,16 @@ machine.
 
 **Access and reset, as the IRIX register table states them.** The status register's bits 18 (more nodes), 17 (region
 size) and 16:8 (node number) are read-write because firmware assigns them; bits 30:28 are read-only; chip revision 7:4 and
-identity 3:0 are read-only. Reset: bit 18 = 0 (M mode), bit 17 = 1 (fine), node 0, revision 2, identity 0, bits 30:28 = 0.
-Protection configuration (`0x600010`, one bit, reset 1, bit 0 permits reset) is read-write. The register file's `r` for
-these two comes from a census of reads only, and the Hub page already says the PROM also writes bits 17 and 16:8. Vector
+identity 3:0 are read-only. Reset: bit 18 = 0 (M mode), bit 17 = 1 (fine), node 0, revision 2, identity 0, bits 30:28 = 0
+(`0x20020`). Bits 30:28 are link state the hardware reports, so the table's 0 there is not a state the register holds; the
+Behaviour notes infer bit 28 set on a Hub with no peer.
+Protection configuration (`0x600010`, one bit, reset 1, bit 0 permits reset) is read-write. The register file records them read-write: the table says so, and the PROM writes bits 17 and 16:8 of status and writes the protection register. Vector
 parameters (`0x600200`, 51 bits), vector (`0x600208`), vector write data (`0x600210`) and return vector (`0x600308`) are
 read-write with undefined reset; vector status (`0x600300`) is readable, valid and overrun reset 0, with its clearing alias
 `0x600380` reading and clearing (same fields as the plain register is inferred, since the table gives the alias one
 undivided read-clear field). Port error (`0x608008`, 38 bits) is read-write with undefined reset; alias `0x608088` clears
-on read. The register file's `w` for vector parameters and `r` for port error are census limits. The PROM zeroes the return
+on read. The register file records vector parameters and port error read-write as the table states (the census saw only writes and reads).
+Unknown: whether a write to port error (`0x608008`) clears bits or is ignored; the table says read-write and the clearing alias is the read-clear path. The PROM zeroes the return
 vector and a diagnostic command writes a recognisable value before launch, which supports software access but not a reset
 value or an automatic-update rule.
 
@@ -235,8 +246,8 @@ the encoding and who writes what, effects inferred). Unknown: whether bit 0 rese
 
 **Link reset (bit 1).** The link layer re-runs its reset handshake with the peer (Spider router paper: peers negotiate
 width at reset, starting narrow to the widest shared width, established; that a software reset re-runs it is inferred). Node
-number, region and addressing mode, protection, routing tables, vector registers, diagnostic and port parameters survive
-(IRIX keeps running across it). While resetting: link-up 0, down-reason 1; afterwards link-up 1, reason 0, bit 30 reads the
+number, region and addressing mode, protection, routing tables, vector registers, diagnostic and port parameters are inferred to survive
+(IRIX keeps running across it; no source states it register by register, so which registers survive is unknown, as above). While resetting: link-up 0, down-reason 1; afterwards link-up 1, reason 0, bit 30 reads the
 negotiated width; with no peer answer the link stays down with reason 1. Port error bit 37 sets on this Hub and on the peer;
 firmware clears it on the sender, the kernel clears it on every node's Hub in its handler, and the PROM notes it may read set
 after a system reset (inferred). A read of `0x608088` returns and clears the register; while the reset runs bit 37 reads set

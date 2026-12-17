@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fd484447b0ca80e30720b250708f0a3df5358e96a7eb457ed44eadfb66a9c61b */
+/* input sha256 fa66adae7602bc12de3cf374f75b0e46b0df078354f05de12755322cfb713510 */
 /* Hub network interface field layouts, port and vector fields, and register
  * offsets outside the census */
 #ifndef HUB_GEN_H
@@ -48,8 +48,9 @@
  * node number, a shift of 4 for the chip revision and a test of bit 17 for the
  * region size; the header's layout agrees.
  */
-/* ni_status_rev_id: r64, reset 0x20020; census: 18 sites, 16 routines (r);
- * census: 5 sites, 4 routines (r, indexed) */
+/* ni_status_rev_id: rw64, reset 0x20020; census: 18 sites, 16 routines (r);
+ * census: 5 sites, 4 routines (r, indexed); IRIX register table: bits 18, 17
+ * and 16:8 read-write, the rest read-only; the PROM writes bits 17 and 16:8 */
 #define HUB_NI_STATUS_REV_ID_OFFSET                  0x600000u /* established */
 #define HUB_NI_STATUS_REV_ID_EIGHTBIT_MODE_SHIFT     30 /* established */
 #define HUB_NI_STATUS_REV_ID_EIGHTBIT_MODE_MASK      0x1ull
@@ -95,7 +96,8 @@
 /*
  * Layout of the protection configuration register, ni_protection.
  */
-/* ni_protection: r64, reset 0x1; census: 3 sites, 2 routines */
+/* ni_protection: rw64, reset 0x1; census: 3 sites, 2 routines; IRIX register
+ * table: read-write; the PROM writes it */
 #define HUB_NI_PROTECTION_OFFSET                     0x600010u /* established */
 #define HUB_NI_PROTECTION_RESET_OK_SHIFT             0 /* established */
 #define HUB_NI_PROTECTION_RESET_OK_MASK              0x1ull
@@ -147,7 +149,8 @@
  * header's identifier mask covers bits 49:40. Other sources put the top bit of
  * that field at 50; this layout follows the public header.
  */
-/* ni_vector_parms: w64, reset unknown; census: 3 sites, 3 routines */
+/* ni_vector_parms: rw64, reset unknown; census: 3 sites, 3 routines (w); IRIX
+ * register table: read-write */
 #define HUB_NI_VECTOR_PARMS_OFFSET                   0x600200u /* established */
 #define HUB_NI_VECTOR_PARMS_PIO_ID_SHIFT             40 /* established */
 #define HUB_NI_VECTOR_PARMS_PIO_ID_MASK              0x3ffull
@@ -374,8 +377,8 @@
  * bit 32. NPE_MASK, 0x3effffffff, is the header's own mask of defined bits and
  * agrees.
  */
-/* ni_port_error: r64, reset unknown; census: 4 sites, 4 routines (r); census: 1
- * sites, 1 routines (r, indexed) */
+/* ni_port_error: rw64, reset unknown; census: 4 sites, 4 routines (r); census:
+ * 1 sites, 1 routines (r, indexed); IRIX register table: read-write */
 #define HUB_NI_PORT_ERROR_OFFSET                     0x608008u /* established */
 #define HUB_NI_PORT_ERROR_LINK_RESET_SHIFT           37 /* established */
 #define HUB_NI_PORT_ERROR_LINK_RESET_MASK            0x1ull
@@ -450,8 +453,8 @@
 /*
  * Meta routing table entries 1 to 31, eight bytes apart from the census entry
  * ni_meta_table0. The header gives the stride and the count of 32 entries.
- * Access is assumed read and write. The entry width is not stated in the header
- * and is not imported.
+ * Access is assumed read and write. The header's exit-port mask is 0xf (four
+ * bits, see hub_windows) and it names no other field.
  */
 /* ni_meta_entry: rw64, reset unknown; public Linux SN0 Hub network interface
  * header, pinned linux tree (names, masks, shifts and software default
@@ -463,8 +466,8 @@
 /*
  * Local routing table entries 1 to 15, eight bytes apart from the census entry
  * ni_local_table0. The header gives the stride and the count of 16 entries.
- * Access is assumed read and write. The entry width is not stated in the header
- * and is not imported.
+ * Access is assumed read and write. The header's exit-port mask is 0xf (four
+ * bits, see hub_windows) and it names no other field.
  */
 /* ni_local_entry: rw64, reset unknown; public Linux SN0 Hub network interface
  * header, pinned linux tree (names, masks, shifts and software default

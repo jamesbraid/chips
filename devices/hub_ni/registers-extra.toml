@@ -6,10 +6,10 @@ public_from = ["census:", "public Linux SN0 Hub network interface header", "ship
 
 # The census has the offsets of most network interface registers and no field layouts. The word
 # layouts here come from the public header's masks and shifts; the offsets the census lacks come
-# from the same header. The header states no access type and no reset value for any register, so
-# the access of each register added here is an assumption and is graded inferred. Its default
-# constants are values software writes, not resets read from hardware. The header says every
-# register in it is subject to change until tapeout.
+# from the same header. The header states no access type and no reset value for any register. Where
+# the IRIX register table states them the register is graded established and carries the table's
+# reset (software expectation, not a hardware read); the rest keep an assumed access graded inferred.
+# The header says every register in it is subject to change until tapeout.
 
 [enums.ni_node_mode]
 values = { more_memory = { value = 0, grade = "established" }, more_nodes = { value = 1, grade = "established" } }
@@ -179,7 +179,7 @@ count = 31
 access = "rw"
 width = 64
 grade = "inferred"
-doc = "Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The entry width is not stated in the header and is not imported."
+doc = "Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field."
 
 [registers.ni_local_entry]
 offset = 0x638108
@@ -187,15 +187,15 @@ count = 15
 access = "rw"
 width = 64
 grade = "inferred"
-doc = "Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The entry width is not stated in the header and is not imported."
+doc = "Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field."
 
 # ---- NI: network interface (status, port, vector, routing tables)
 [registers.ni_status_rev_id]
 offset = 0x600000
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed)"
+from = "census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed); IRIX register table: bits 18, 17 and 16:8 read-write, the rest read-only; the PROM writes bits 17 and 16:8"
 reset = 0x20020
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register NI_STATUS_REV_ID (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f50"
@@ -226,10 +226,10 @@ local_reset = { bits = [0, 0], grade = "established", doc = "Reset the whole Hub
 
 [registers.ni_protection]
 offset = 0x600010
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 3 sites, 2 routines"
+from = "census: 3 sites, 2 routines; IRIX register table: read-write; the PROM writes it"
 reset = 0x1
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register NI_PROTECTION_CONFIG (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f80"
@@ -271,10 +271,10 @@ send_error = { bits = [0, 0], grade = "established", doc = "Send a data error, b
 
 [registers.ni_vector_parms]
 offset = 0x600200
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 3 sites, 3 routines"
+from = "census: 3 sites, 3 routines (w); IRIX register table: read-write"
 doc = "Layout of the vector routing parameters register, ni_vector_parms. The header's identifier mask covers bits 49:40. Other sources put the top bit of that field at 50; this layout follows the public header."
 
 [registers.ni_vector_parms.fields]
@@ -302,10 +302,10 @@ pio_type = { bits = [2, 0], grade = "established", enum = "ni_pio_type", doc = "
 
 [registers.ni_port_error]
 offset = 0x608008
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed)"
+from = "census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed); IRIX register table: read-write"
 doc = "Layout of the port error register, ni_port_error, and of its clearing alias, ni_port_error_clear. Bit 32 is outside the header's error mask and has no name. The rsvd mask is the header structure's unused members: bits 63:38 and bit 32. NPE_MASK, 0x3effffffff, is the header's own mask of defined bits and agrees."
 rsvd = 0xffffffc100000000
 
