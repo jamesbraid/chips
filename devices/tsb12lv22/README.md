@@ -55,7 +55,7 @@ The reset domains, as the datasheet gives them. `X` in a published reset diagram
 
 | Reset domain | Established effect | Still open | TI pages |
 |---|---|---|---|
-| Hardware and PCI reset | The published reset diagrams apply. An optional serial ROM loads the identity and bus-information fields it specifies | Exact timing, and which externally sampled inputs change at each reset | 6–7, 11–12, 20, 23 |
+| Hardware and PCI reset | The published reset diagrams apply. An optional serial ROM loads the identity and bus-information fields it specifies | Exact timing, and which externally sampled inputs change at each reset. A logic-analyser capture of PCI RST# against the first register access on a real board would settle the timing | 6–7, 11–12, 20, 23 |
 | Controller SoftReset | Flushes FIFOs, resets controller state and OHCI registers to hardware values unless an exception applies. PCI registers are not affected. HCControl bit 16 stays set during reset and clears on completion | Completion latency, reset of fields the datasheet leaves undefined, and persistence exceptions | 25, table 30 |
 | SoftReset exception | BusOptions max_rec survives. Its hardware default is 2048 bytes (max_rec 10) | Other BusOptions fields have unspecified reset bits. Bit 27 is writable and resets to zero | 22–23, table 26 |
 | D3hot to D0 | An internally generated reset leaves PM control and status unaffected | Remaining scope and timing of this reset, and the effect of writes to unsupported power states | 14 |
@@ -416,11 +416,9 @@ Checklist: complete
 
 ## Unknown
 
-- The PHY part on the I-brick, and whether the board uses 1394a acceleration.
+- The PHY part on the I-brick, and whether the board uses 1394a acceleration. The `TI 1394` string in both PROM payloads labels the PCI link controller in a
+  device-type table, not the PHY. Neither the PROM nor IRIX reads a PHY identity register, and neither writes a PHY register
+  other than register 1 (software expectation for the PROM; inferred for IRIX). A photograph of the PHY's package marking would settle the part.
 - Reset values of the bits TI's diagrams mark unspecified (listed under Reset); the other registers' reset values are in the table.
 - DMA, cycle scheduling, SBP-2 and every PHY or bus behaviour beyond the register stage.
 - The I-brick's topology beyond what the inventories show: the controller and an internal CD-ROM. No inventory lists a PHY, and none could, because a PHY is not a PCI function.
-- The PHY part on the I-brick (as above). The `TI 1394` string in both PROM payloads labels the PCI link controller in a
-  device-type table, not the PHY. Neither the PROM nor IRIX reads a PHY identity register, and neither writes a PHY register
-  other than register 1 (software expectation for the PROM; inferred for IRIX).
-
