@@ -165,7 +165,7 @@ Totals for the shipped `gif_1.xla.mcs` (179233 bytes): 3 stores in the reset ste
 pair, 8 x 2 x 179233 = 2,867,728 data stores and 20 in the stop pairs, all to `0x120000`, and about as many
 `wait(20)` stores to `0x6c` (one per clock-pair half). The clock pairs in total number 1 + 8 x 179233 + 10 =
 1,433,875, against the 24-bit length count inside the image of 1,433,857 (section 7). That 18-pulse margin is
-**E** as arithmetic and is the reason for the **I** reading in section 9.
+**E** as arithmetic and is the reason for the **I** reading in section 9: it splits into the 7 bits of the image beyond its own count plus the 11 extra pulses (the first pair of the start routine and the ten after the last byte), as a one-bit-per-pulse load would need.
 
 **The check argument is ignored for the GIF.** Kind 1 always runs all of the steps above, including the DONE
 test at step 4 after the pulse of steps 1 to 3, so a GIF reload with DONE already set works only because

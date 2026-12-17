@@ -82,14 +82,14 @@ window base.
 | `0x74` | read-modify-write at init: `(x >> 16 & 0x3f) << 16 | (x >> 22 & 0x3f) << 22 | 0x3f40` | E (store); U (meaning) |
 | `0x94` | read after a map-RAM parity or invalid error: the offending map-RAM address, printed `%05x` | E |
 | `0x9c` | NIC access register (the one-wire reader), see section 1 | E |
-| `0x100000` to about `0x100000 + 4*entries` | **map RAM**: one 32-bit entry per 16 KiB page of the board's own DMA address space, at `0x100000 + (dma_addr >> 14) * 4`. A valid entry is `(v & 0x3ffffff) << 2 | 0x20000000`, where v is the page number the caller passes (the system DMA address >> 14, **I** from the call in `init_gif`); an invalidated entry is `index | 0x10000000`. `xtdigvid_write_mapram` and `xtdigvid_invalidate_mapram` (text 0x2e3ec, 0x2e380) do exactly this; the check string "(*page & ~XG_MAP_RAM_PPN_MASK) == 0" names the mask | E |
+| `0x100000` to about `0x100000 + 4*entries` | **map RAM**: one 32-bit entry per 16 KiB page of the board's own DMA address space, at `0x100000 + (dma_addr >> 14) * 4`. A valid entry is `(v & 0x3ffffff) << 2 | 0x20000000`, where v is the page number the caller passes: the system DMA address >> 14, **E** at both callers (`init_gif` shifts the address `xtalk_dmamap_addr` returns for the status page right by 14 before the call, IP30 text 0x68a0 and 0x5fb8; the data path shifts each 16 KiB chunk address the same way, [DMA part](dma.md) section 4); an invalidated entry is `index | 0x10000000`. `xtdigvid_write_mapram` and `xtdigvid_invalidate_mapram` (text 0x2e3ec, 0x2e380) do exactly this; the check string "(*page & ~XG_MAP_RAM_PPN_MASK) == 0" names the mask | E |
 | `0x120000` | GIF FPGA programming and status register; bit 0 set means the GIF FPGA is configured (`xtdigvid_verify_gif_loaded`, text 0x5974), bit 1 is the INIT indication during programming (section 6) | E |
 | `0x800000` window | the GIF FPGA's register file | E for the offsets listed |
 | `0x800004` | GIF reset/enable word, cleared when `init_gif` is asked to reinitialise; polled for the value `0x80` during FPGA download (section 6) | E (access); U (bit meaning) |
 | `0x80000c` | per-FPGA programming control for the seven FPGAs behind the GIF (section 6) | E |
 | `0x800014` (pipe 0), `0x80003c` (pipe 1) | the pipe's DMA control word; the driver keeps a shadow (`gif_dma_control_shadow`) and rewrites the whole word. Bit 12 `0x1000`, bit 10 `0x400`, bit 9 `0x200` are set and cleared by the raster configuration; the abort path sets bits through the shadow. Initial value `0xea040` (pipe 0) and `0xa040` (pipe 1) | E (offsets, initial values); I (bit roles) |
 | `0x800064` (pipe 1), `0x800074` (pipe 0) | per-pipe words cleared when the pipe's status buffer is set up, and by the clink-timeout path | E (stores and pipe assignment, [DMA part](dma.md) section 8 item 3); U (meaning) |
-| `0x800084` | GIF identification: upper 24 bits must read `0x474946` ("GIF" in ASCII); the low byte is the GIF version, printed "GIF version %x". Read only by the GIF initialisation routine, which the board-reset ioctl calls after the library has loaded the GIF ([FPGA page](fpga-load.md) section 11), not at attach. Any other value fails that ioctl with "malfunction: invalid GIF version" | E |
+| `0x800084` | GIF identification: upper 24 bits must read `0x474946` ("GIF" in ASCII); the low byte is the GIF version, printed "GIF version %x" at debug level 3 and above. Read only by the GIF initialisation routine, which the board-reset ioctl calls after the library has loaded the GIF ([FPGA page](fpga-load.md) section 11), not at attach. Only the upper 24 bits are compared: a value whose bits 31:8 are not `0x474946` fails that ioctl with "malfunction: invalid GIF version", and **every** low byte passes, so there is no accepted version number (IP27, IP30 and IP35 objects identical: `srl 8` and one compare, IP30 text 0x5c48 to 0x5c58) | E |
 | `0x80008c` | cleared at UST initialisation (`xtdigvid_init_ust`, text 0x9ff4), just before the host UST is sampled | E (store); U (this is the board's own UST/MSC counter, **I** from the cleared-then-sampled pattern and the message "Use hw ust") |
 | `0x80180c`, `0x80200c` | video control word of each pipe, written with the second shadow word (bit 0 cleared on abort) | E (stores); I (roles) |
 | `0x8038ec`, `0x8038f4` | words the ioctl and event paths touch | E (offsets); U |
@@ -109,10 +109,9 @@ program clink_pgen_lo") but their offsets live in code that was not decompiled (
   to one shared service routine, so "gv 0" belongs to pipe 1 (labelled "in", the video input) and "gv 1" to pipe 0 (labelled "out").
 - **E.** The XG error interrupt reads and clears the cause word at `0x6c` (bits in section 5). The video interrupts read the status
   record the board has written into host memory (section 4) rather than a register.
-- **I.** The video interrupt causes the driver logs, named by its own event table in the order bits are named: VALID, INPUT_OFF,
-  TRS_ERROR, OVERFLOW, IN_CHANGE, F_INTR (field interrupt), DONE_0..3, ABORTED_0..3, CURRENT_VALID_0/1, CLINK_XMIT_DONE,
-  CLINK_RCV_DONE. That these are bit positions of the status flag word, and their order, is inferred from the table and from the flag
-  printer; not checked bit by bit.
+- **E.** The video interrupt causes the driver logs are the bits of the status flag word. The bit numbers are read from the driver's own table: VALID 0, F 1, INPUT_OFF 2, TRS_ERROR 3, OVERFLOW 4, IN_CHANGE 5, FIF 6, F_INTR 7,
+  DONE_0 to DONE_3 8 to 11, ABORTED_0 to ABORTED_3 12 to 15, CURRENT_VALID_0 and 1 at 16 and 17, CLINK_XMIT_DONE 18, CLINK_RCV_DONE 19 (**E**,
+  [interrupts-status.md](interrupts-status.md) section 6, which also gives each bit's use in the service routine; the hardware meaning of a bit is **I**, from its name).
 - **E.** Xbow arbitration: with the tunable `xtdigvid_xbow_arb_reg_enable` set (default 1), attach reads the widget number from its
   hardware-graph path and sets bit `5 + 8 * (widget & 3)` in a word in the Xbow register file: offset `0x11c` for widgets other than 12 to 15, `0x124` for 12 to 15
   (the IP30 object hard-codes the address `0x900000001000011c` and `0x9000000010000124`). The meaning of the bit (an arbitration
@@ -133,7 +132,7 @@ bodies of `xtdigvid_dma` and the video interrupt service are not read (section 9
   (`0x7ffc000` and `0x8ffc000` are invalidated at set-up).
 - **E.** The board reports progress by writing a **status ring** into host memory: 16 entries of 0x80 bytes per pipe, the flag word at
   entry offset 4, a counter `status_dma_counter`, and a ring pointer the interrupt routine advances; the debug dump prints the 16 flag
-  words and names each set flag from the table above. The rest of each 0x80-byte entry is **U**.
+  words and names each set flag from the table above. Word 0 is the board's media stream counter, 24 bits wide (**I**); bytes 0x08 to 0x7f are read by no shipped code ([interrupts-status.md](interrupts-status.md) section 5), so "no software depends on them" is the end state.
 - **E.** The driver tracks per descriptor an `int_sema`, an `msc` (media stream counter), a `gif_buf_idx` and a `dma_status` (values 1,
   2 and 5 are tested), and a `dma_address`. Raster geometry (line length, field lengths, interleave, line order, progressive flag,
   MSC increment) is validated and turned into the start-address words and the control word; line length must be even in some cases
@@ -141,10 +140,9 @@ bodies of `xtdigvid_dma` and the video interrupt service are not read (section 9
 - **I.** UST and MSC stamps: the driver stores the host UST at the field interrupt and the board's counter at DMA completion, and
   corrects "unusually quick" completions; there is a "device UST/MSC" that the interrupt reads back from the status record. How the
   board generates the stamp (field counter fed by the genlocked field clock) is not shown by the driver.
-- **U.** The DMA descriptor format the host writes to the GIF to start a transfer (the slot programming at `0x180c`, `0x200c` and
-  nearby), the descriptor ring depth limit (`XTHD_VIDEO_DMA_DEPTH`, named in an assertion string, value not read), the layout of the 0x80-byte
-  status entry beyond the flag word, and the "valid bits" protocol (the strings "programming both valid bits now", "DMA_VALID_MASK",
-  "DMA_ABORT_MASK" name them).
+- **E.** The in-flight buffer limit `XTHD_VIDEO_DMA_DEPTH` is 4: the object asserts `num_outstanding_dmas <= XTHD_VIDEO_DMA_DEPTH+1` and compiles it as the incremented count being below 6 (IP30 `xtdigvid_dma` text 0x23378 to 0x233a8), so the macro is 4, the number of slots ([DMA part](dma.md) section 5; the value is read as arithmetic of the compiled test, not from a stored constant).
+- **U.** The exact bit roles of the slot-programming words at `0x180c`, `0x200c` and nearby, and the hardware side of the "valid bits" protocol (the strings
+  "programming both valid bits now", "DMA_VALID_MASK", "DMA_ABORT_MASK" name them); the host side is in [dma.md](dma.md) section 4.
 
 ## 5. XG error causes (DM2)
 
@@ -176,11 +174,12 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
 - **How, GIF first.** The GIF FPGA is configured by PIO through the status/program register at `0x120000`: write `0x300`, wait 300, write `0x100`, wait
   400, write `0x300` (delays are in the unit of the library's delay helper, microseconds by **I**); require bit 0 (DONE) clear ("DONE set at start" otherwise); poll bit 1 (INIT) up to 1000 times, 4 ms apart ("INIT timed out");
   send each byte by writing it to bits 7:0 with bit 9 then bits 9:8 set (clock low, clock high), **eight times per byte, 20 units apart** (the routine
-  has no shift, so the byte is written eight times; why is **U**, a bit-serial stream with eight parallel receivers is one reading); finish with ten more clock
+  has no shift, so the same byte is written eight times; the reading that fits is one configuration bit per clock pulse, the board picking bit k of the byte on pulse k, least-significant bit first (**I**, [FPGA page](fpga-load.md) sections 7 and 9: 8 pulses per byte match the image's own bit count, a Xilinx-style serial load; which data line the GIF samples on each edge is **U**, since no software shifts and no GIF logic is shipped)); finish with ten more clock
   pairs and poll DONE (bit 0) for up to ten tries, 20 units apart ("DONE timed out"). Then `verify_gif_loaded` reads bit 0.
 - **How, the other seven.** CLINK, HDOC, OXCC, UNPACKER, VIF, PACKER and IXCC are configured **through the GIF**: write the control word at
   `0x80000c` with bit 7 set (and cleared), wait, poll `0x800004` for the value `0x80`, and send bytes to `0x880004`; status words are compared with per-FPGA masks held in
   the table `xthd_fpga_info` (eight records of 28 bytes: a pointer to the name, a kind 0, 1 or 2, a byte count, and mask words). The table's contents were not dumped (**U**, small).
+- **Good and bad streams.** The library judges a GIF load only from two bits of `0x120000`: after the last byte INIT (bit 1) must still read 1, and after ten more clock pairs DONE (bit 0) must read 1 within ten reads. INIT reading 0 at that point, or DONE staying 0, is the bad-stream result ("INIT_L is active", "DONE timed out"). That a corrupt stream is what drives INIT low is the usual Xilinx convention (**I**, not checked against the part's documents); the GIF returns nothing else, so a model decides success by those two bits.
 - **Failure shape.** Every failure prints "[xt-digvid] Failed to load <name> FPGA with image <file>" and the open fails; a missing or bad file prints "no FPGA file" or "bad FPGA file". With the kernel side, `init_gif` fails attach with "GIF FPGA not loaded" or "invalid GIF version".
 - **Audit of a boot.** The GIF image must therefore be loadable before the version word at `0x800084` can read "GIF"; everything after that depends on the other seven loads
   succeeding through the GIF.
@@ -198,8 +197,7 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
 - **E.** With no VBOB (environment variable `_XTDIGVID_NO_VBOB_SUPPORT`) the library prints "Running diag version of libdigvid with no vbob support!!" and configures the CLINK FPGA to
   **generate an on-board 50 MHz clock** (messages "Failed to program clink_pgen_lo/hi"). So the board can run without the box; video I/O then has no real source or sink.
 - **E.** The VBOB itself holds its own firmware, flashed by the shipped `vbob_flash` and `vbob_update1/2`: six `oxcc_N.mcs`, `csc`, `cshi`, `cslo`, `dctl`, `ecc`, `fmta`, `fmtb`, `glock`, `glue`, `hdcntl`,
-  `hdoc_sd/hd`, `out`, `scxp13`, `scxp24`, `sdcntl` FPGA files plus `bootloader.bin` (a CPU boot image) and `vbobSrec*` S-record images (a firmware set for a CPU on the box).
-  `VERSION` files name the release. A model can stop at the XIO side with a virtual VBOB endpoint **if** the message set the library uses is covered; **no**
+  `hdoc_sd/hd`, `out`, `scxp13`, `scxp24`, `sdcntl` FPGA files plus `bootloader.bin` (a 68000-family boot image, version 1.1). The `VERSION` file names operating images `vbob_a.bin` and `vbob_b.bin` (1.3.21) that the update scripts flash, but they are not in the shipped set ([vbob.md](vbob.md)), so the box's CPU code is not available. A model can stop at the XIO side with a virtual VBOB endpoint **if** the message set the library uses is covered; **no**
   fact about the box's CPU or its internal bus is needed for that. Which messages the box answers, with what, is **U** (section 9).
 
 ## 8. Genlock (DM2)
@@ -218,7 +216,7 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
 |---|---|---|
 | Bodies of the DMA start path and the video interrupt service (they are inside one 97,484-byte symbol, `xtdigvid_dma`, which also covers three unnamed static routines) | about 97 KB of code, plus 23,240 bytes in `xtdigvid_ioctl` (whose jump table the decompiler lost) | split the symbol at its internal call targets and read it with the disassembler; the ioctl dispatch by its case table. Software route, same object |
 | GIF registers outside those listed in section 2 (start addresses, vid_control words, CLINK, colour-matrix and LUT registers) | about 20 offsets located so far in a 16 MiB window; the library names about 20 more registers by message | the ML module's per-register programming routines (about 15 functions in `libdigvid.so`) and the diagnostic programs (`xtdigvidtst`, `dv_*`) |
-| Status entry layout beyond the flag word; flag bit order | 0x80 bytes per entry, one word known | the interrupt service routine and `xtdv_log_intrs` table, read bit by bit |
+| Status entry layout beyond the flag word | 0x80 bytes per entry, two words known (counter, flags; flag bit order is read, [interrupts-status.md](interrupts-status.md) section 6) | nothing in shipped software reads bytes 0x08 to 0x7f; a capture of ring memory would show what the board writes |
 | `xthd_fpga_info` records (masks, sizes, order) | 8 records, 224 bytes | dump the table from the library data section |
 | VBOB message formats and replies | about 12 message kinds in 24-byte frames; the reply side is not read | the library's `xhd*` functions and the `vbob_config` tool |
 | XG revision, widget ID register readback, reset values, what bit 5 of status means | a handful of words | no shipped software reads them. Settled only by a capture of a board's status and ID words, which is a physical test and needs the agreement procedure in the repository rules; or recorded as "chosen by the implementer" |
@@ -230,8 +228,8 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
 **DM2 on Octane2: yes, at the level of the contract software relies on, and no physical hardware is needed to learn it.** Established: the widget identity, the NIC check, the 16 MiB window,
 the XG control/interrupt/error contract, the map-RAM page table, the GIF identity and its programming handshake, the seven-FPGA download path, the two-pipe status-ring and interrupt
 structure, and the shape of the VBOB control channel. What is not yet known is bounded and sits in code already in hand (sections 4 and 9: the DMA start and interrupt routines, about 120 KB
-of object code, and about 15 library functions). Nothing in the DM2 stack runs on an on-board CPU: the "firmware" is FPGA configuration that the software downloads and never
-interprets, so an implementation has no firmware to source. Two things remain beyond software evidence: the widget revision and reset values, and the VBOB-side behaviour beyond the messages the library sends. Both are decisions for the implementer
+of object code, and about 15 library functions). Nothing on the DM2 board runs on a CPU: its "firmware" is FPGA configuration that the software downloads and never
+interprets, so an implementation has no firmware to source. The VBOB box does have a CPU (a bootloader is shipped, its operating code is not); the model stops at the XIO side with a virtual VBOB endpoint (section 7), so that CPU is out of scope and the box's replies are chosen by the implementer, not measured. Two things remain beyond software evidence: the widget revision and reset values, and the VBOB-side behaviour beyond the messages the library sends. Both are decisions for the implementer
 (documented as chosen, not as measured).
 
 **DIVO on Onyx2 (fallback): reachable but not cheaper.** See section 11.
@@ -270,9 +268,9 @@ mailbox protocol and the board bus map.
 - [DMA start path: map RAM entries, pipe control writes, start, completion, errors](dma.md)
 - [Pixel formats: packings, how one is selected, what Flame 9.0 requests by default](pixel-formats.md)
 - [Video interrupts and the status ring](interrupts-status.md)
-- ioctl dispatch: every command, argument block and return code (the kudzu repository, `docs/dm2-ioctl.md`)
+- ioctl dispatch: every command, argument block and return code (the kudzu repository, `software/video/dm2-ioctl.md`)
 - [GIF FPGA registers, XG register block and the widget block](gif-registers.md)
-- Discreet's DM2 module against SGI's 1.1.3ml build (the Discreet application notes)
+- Discreet's DM2 module against SGI's 1.1.3ml build: [start-up contract](../xthd/xt-digvid-startup.md), [which boards Discreet drives](../../software/video/discreet-hd-video-boards.md) and [what Flame 9.0 asks for](pixel-formats.md#4-what-flame-90-asks-for-by-default)
 
 ## Behaviour checklist
 
