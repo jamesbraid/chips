@@ -32,8 +32,9 @@ when the chip type is 3 or the part number is `0xe000` or `0xe010`: the `tiocp` 
   same 64-bit layout as PIC. The census differs from the PIC rows in one register: `+0x48`
   (`pcireg_llp_cfg_get` and `pcireg_llp_cfg_set`) is reached only on the PIC path. In `pcireg_llp_cfg_get`
   (`pcibr.o` `0x10bb4`, read in full) a record with chip type 3 branches to a `panic` call (at `0x10d18`), and so does a
-  raw pointer whose part number is `0xe000` or `0xe010` with manufacturer 36; the message text was not read, so whether it
-  says the register is undefined for the chip is unknown.
+  raw pointer whose part number is `0xe000` or `0xe010` with manufacturer 36. The IP35 object's message for that panic reads
+  "pcireg_llp_cfg_get(): undefined register" (string in `.rodata`, reached through the object's small-data pointer; the other
+  panic in the routine says "unknown bridgetype"), so `+0x48` is undefined for the chip, as the Linux header's padding says.
 
 ## Against the public Linux ia64 header (reported after the reading above)
 
@@ -83,7 +84,7 @@ The PIC has the write request RAM too, at the same offsets, and no read response
 
 ## Field layouts, reads and reset (SGI Linux v5.3 provider; PROM names)
 
-Bit layouts are in the extra unit's words ([registers-extra.md](registers-extra.md)): the translation entry flags, the 64-bit direct DMA address
+Bit layouts are in the extra unit's words ([registers-extra.md](registers-extra.md), 35 registers and 12 constants besides the census registers in [registers.md](registers.md)): the translation entry flags, the 64-bit direct DMA address
 attributes (command type in 61:60), the swap bit of a 32-bit mapped address, the control register's page-size bit (21), the device register's
 swap-direction bit (19), the widget identification split, the per-pin interrupt bits and the 54-bit interrupt destination field. All
 **software expectation** as software definitions, and only for the bits the provider touches. The header gives no field layout for any other register, so
@@ -101,7 +102,8 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
   `PAGE_SIZE`, `CRED_LIMIT` and `SYS_END`; in each device register `EN_ERROR_LOCK`, `EN_PAGE_CHK`, `FORCE_PCI_PAR`, `EN_VIRTUAL`, `DIR_WRT_GEN`,
   `DEV_SIZE`, `REAL_TIME`, `SWAP_DIRECT`, `PREFETCH`, `PRECISE`, `BARRIER`, `CTALK_ARB`, `DEV_SWAP`, `DEV_IO_MEM` and `DEV_OFF`; and a
   status register with `TX_REQ_CREDIT_CNT`, `TX_RSP_CREDIT_CNT`, `PCI_X_SPEED`, `PCI_X_ACTIVE`, `RX_REQ_CREDIT_CNT`. The names confirm the
-  Linux bits (page size, swap direction, prefetch, precise, barrier). Where each field sits is **unknown**: no static pointer to the
+  Linux bits (page size, swap direction, prefetch, precise, barrier). Where each field sits is **unknown**. The pool is plain NUL-separated text at image offset `0x21a576` (address `0xffc1a576`) in the 5.04
+  image, 189 `TIO_CP` names, with each register name followed by its field names in order and no width, shift or other byte between them; no static pointer to the
   name pool was found in the image, so the decoder tables are built by code that was not read. Route: read the error decoder that formats
   `TIO_CP_CONTROL` and `TIO_CP_DEVICE_0` (Ghidra export of the 5.04 image; a function-finding pass is needed because the analysis did not
   create the TIOCP attach routine).
@@ -138,7 +140,8 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
 
 ## Open
 
-- Which Altix model carries a TIOCP. The Altix PROM handles one (its widget-to-bus routine is read; boards stay unknown); IRIX does not. A published hardware
+- Which Altix model carries a TIOCP. The Altix PROM handles one (its widget-to-bus routine is read; boards stay unknown); IRIX does not. SGI's Linux 5.3 platform tree names no product for the
+  TIOCP (every `tiocp` hit under `arch/ia64/sn` is code; searched 2026-12-17). A published hardware
   overview of the Altix-class generation would name the models ([question](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product)).
 - The `+0x14000` manual-parity translation RAM and the `+0x18000` and `+0x1c000` write-request and read-response RAMs
   exist only in the public header. No IRIX accessor reaches them. They are now named registers of the extra unit.
