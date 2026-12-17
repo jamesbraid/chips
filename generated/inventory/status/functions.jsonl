@@ -7552,6 +7552,7 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":28874,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":28876,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":28877,"section":"What the kernel does (established)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":28940,"section":"What IRIX accepts","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":28968,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":28983,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":29006,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
@@ -13948,6 +13949,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":58547,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":58548,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":58681,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":58833,"section":"What IRIX accepts","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":58860,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":58875,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":58898,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
@@ -17318,6 +17320,7 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":74885,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":74887,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":74888,"section":"What the kernel does (established)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":74951,"section":"What IRIX accepts","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":75101,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":75102,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":75142,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -21446,6 +21449,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":93300,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":93301,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":93434,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":93586,"section":"What IRIX accepts","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":93613,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":93628,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":93651,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
