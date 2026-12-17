@@ -1,13 +1,14 @@
 <!-- generated from devices/cobalt/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 227f99188f7621959f0a363f89816adf63abc0248581cdd907555397055db96e -->
+<!-- input sha256 df3281b1e5dc60c34db239dc9d3b1d21fdcedbcf81c87e968cb020edec9875a4 -->
 
 # Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block with its timer, and the interrupt controller
 
 Offsets, bit positions and values come from the Linux Visual Workstation code (kernel 2.2 to 3.14) and are cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3). Grades: established means the shipped HAL programs the item the same way (or the item is its own table); inferred means only Linux defines it, a software expectation of Linux and not of the shipped system. Where the HAL differs, the item says so. The chip's own specification is not held. Offsets are relative to the base of each block (CPU_PHYS and APIC_PHYS below). Linux reads and writes every register as a 32-bit word. Names: the register and constant names follow the public Linux header and the shipped HAL's own function names (where the HAL names the feature); the memory controller, which neither names, is the separate unit cobalt_mc with names of our own. Reset values are unknown throughout. Only what the kernel, the NT HAL and the PROM touch is here; the graphics engine registers are not.
 
 Unit `cobalt`, macro prefix `COBALT`.
+Default source: SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -22,18 +23,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `apic_lo` | 0x0 | rw | 32 | 30 | apic | unknown | established |  |
-| `apic_hi` | 0x4 | rw | 32 | 30 | apic | unknown | established |  |
-| `apic_id` | 0xffc | rw | 32 |  | apic | unknown | established |  |
-| `cpu_rev` | 0x8 | r | 32 |  | cpu | unknown | established |  |
-| `cpu_ctrl` | 0x10 | rw | 32 |  | cpu | unknown | established |  |
-| `cpu_reset` | 0x18 | rw | 32 |  | cpu | unknown | established |  |
-| `cpu_stat` | 0x20 | rw | 32 |  | cpu | unknown | established |  |
-| `cpu_timeval` | 0x30 | rw | 32 |  | cpu | unknown | established |  |
-| `cpu_timecur` | 0x38 | r | 32 |  | cpu | unknown | established |  |
-| `cpu_cacheop_ctl` | 0x40 | rw | 32 |  | cpu | unknown | inferred |  |
-| `cpu_cacheop_addr` | 0x48 | rw | 32 |  | cpu | unknown | inferred |  |
-| `cpu_cacheop_busy` | 0x50 | r | 32 |  | cpu | unknown | inferred |  |
+| `apic_lo` | 0x0 | rw | 32 | 30 | apic | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `apic_hi` | 0x4 | rw | 32 | 30 | apic | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `apic_id` | 0xffc | rw | 32 |  | apic | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_rev` | 0x8 | r | 32 |  | cpu | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_ctrl` | 0x10 | rw | 32 |  | cpu | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_reset` | 0x18 | rw | 32 |  | cpu | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_stat` | 0x20 | rw | 32 |  | cpu | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_timeval` | 0x30 | rw | 32 |  | cpu | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_timecur` | 0x38 | r | 32 |  | cpu | unknown | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_cacheop_ctl` | 0x40 | rw | 32 |  | cpu | unknown | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_cacheop_addr` | 0x48 | rw | 32 |  | cpu | unknown | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
+| `cpu_cacheop_busy` | 0x50 | r | 32 |  | cpu | unknown | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md |
 
 ### Register `apic_lo`
 
@@ -43,13 +44,13 @@ Array of 30 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 17 | `bit17` | unknown |  |  | The NT HAL writes the NMI entry with this bit clear, reads it back, and aborts NMI set-up (masking the entry) if it reads set. Its meaning is not known. |
-| 16 | `mask` | established |  |  | 1 masks the line, 0 enables it. |
-| 15 | `level` | established |  |  | 1 level-triggered, 0 edge. The kernel sets it on every line it enables. |
-| 14 | `remote_irr` | established |  |  | The NT HAL reads it on the NMI entry and clears it by writing the entry back with the bit zero (HalpHandleCoNMI), then re-reads it. Whether it is set by delivery of a level line and cleared by the local APIC end of interrupt is not shown. |
-| 11 | `dest_mode` | established |  |  | 1 means the high word's destination is a logical mask, 0 a physical id. The NT HAL sets it only on the NMI entry; device entries are physical. |
-| 10:8 | `delivery_mode` | established |  |  | Delivery mode in the I/O APIC layout. The NT HAL writes 0 (fixed) for every device entry and 4 (NMI) for the NMI entry, after first writing the entry with 0 and reading it back. |
-| 7:0 | `vector` | established |  |  | Interrupt vector delivered to the processor. The kernel's value fits in eight bits; the field's extent is not stated by any code and follows the standard I/O APIC layout. |
+| 17 | `bit17` | unknown |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | The NT HAL writes the NMI entry with this bit clear, reads it back, and aborts NMI set-up (masking the entry) if it reads set. Its meaning is not known. |
+| 16 | `mask` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 masks the line, 0 enables it. |
+| 15 | `level` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 level-triggered, 0 edge. The kernel sets it on every line it enables. |
+| 14 | `remote_irr` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | The NT HAL reads it on the NMI entry and clears it by writing the entry back with the bit zero (HalpHandleCoNMI), then re-reads it. Whether it is set by delivery of a level line and cleared by the local APIC end of interrupt is not shown. |
+| 11 | `dest_mode` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 means the high word's destination is a logical mask, 0 a physical id. The NT HAL sets it only on the NMI entry; device entries are physical. |
+| 10:8 | `delivery_mode` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Delivery mode in the I/O APIC layout. The NT HAL writes 0 (fixed) for every device entry and 4 (NMI) for the NMI entry, after first writing the entry with 0 and reading it back. |
+| 7:0 | `vector` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Interrupt vector delivered to the processor. The kernel's value fits in eight bits; the field's extent is not stated by any code and follows the standard I/O APIC layout. |
 
 ### Register `apic_hi`
 
@@ -59,7 +60,7 @@ Array of 30 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `dest` | inferred |  |  | Destination (what the HAL writes is established; the meaning follows the I/O APIC layout and is inferred): a logical processor mask when the low word's dest_mode is set (the NMI entry), otherwise a processor id (device entries, written as 0). |
+| 31:24 | `dest` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Destination (what the HAL writes is established; the meaning follows the I/O APIC layout and is inferred): a logical processor mask when the low word's dest_mode is set (the NMI entry), otherwise a processor id (device entries, written as 0). |
 
 ### Register `apic_id`
 
@@ -67,8 +68,8 @@ Controller identification and enable. The kernel reads it, sets the enable bit w
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27:24 | `id` | established |  |  | Controller id field. The NT HAL writes 4 here only when the field reads zero (with the enable bit cleared in that store); the PROM main module does the same test, and its self-test and early start-up write 4 unconditionally. What the id is used for is not known. |
-| 8 | `enable` | established |  |  | 1 enables the interrupt controller. Linux sets it once at start-up. |
+| 27:24 | `id` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Controller id field. The NT HAL writes 4 here only when the field reads zero (with the enable bit cleared in that store); the PROM main module does the same test, and its self-test and early start-up write 4 unconditionally. What the id is used for is not known. |
+| 8 | `enable` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 enables the interrupt controller. Linux sets it once at start-up. |
 
 ### Register `cpu_rev`
 
@@ -80,10 +81,10 @@ Timer and memory control. Linux sets timer_run and clears timer_mask, each by a 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `timer_mask` | established |  |  | 1 masks the timer interrupt; 0 lets it through. |
-| 2 | `timer_run` | established |  |  | 1 starts the system timer; 0 leaves it stopped. |
-| 1 | `page_close` | established |  |  | Page policy. The HAL ORs 2 in for PAGEOPENPOLICY=CLOSE and 0 for OPEN (the default); it never clears the bit, so what OPEN means for a bit the firmware set is unknown. That the bit makes the controller close DRAM pages after an access is inferred from the option's names only. |
-| 0 | `ecc_enable` | established |  |  | 1 turns ECC checking on (the HAL sets it with bit 0 of the first memory-controller register). Cleared by the HAL at start-up; the NT HAL never sets it on a Cobalt Lite revision (0xa0, 0xa8). |
+| 3 | `timer_mask` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 masks the timer interrupt; 0 lets it through. |
+| 2 | `timer_run` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 starts the system timer; 0 leaves it stopped. |
+| 1 | `page_close` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Page policy. The HAL ORs 2 in for PAGEOPENPOLICY=CLOSE and 0 for OPEN (the default); it never clears the bit, so what OPEN means for a bit the firmware set is unknown. That the bit makes the controller close DRAM pages after an access is inferred from the option's names only. |
+| 0 | `ecc_enable` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 turns ECC checking on (the HAL sets it with bit 0 of the first memory-controller register). Cleared by the HAL at start-up; the NT HAL never sets it on a Cobalt Lite revision (0xa0, 0xa8). |
 
 ### Register `cpu_reset`
 
@@ -91,7 +92,7 @@ Machine reset on early boards (the PROM main module's reboot routine does the sa
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `reset` | established |  |  | 1 resets the machine on the boards named above. |
+| 0 | `reset` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 resets the machine on the boards named above. |
 
 ### Register `cpu_stat`
 
@@ -99,8 +100,8 @@ Timer status. The HAL also stores all ones here once while setting up the timer,
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `timer_intr` | established |  |  | Read: 1 means the timer interrupt is pending. Write 0: clear it. |
-| 0 | `cacheop_intr` | established |  |  | Read: 1 means a cache-operation interrupt is pending. The NT HAL treats it as unexpected (halborg.dll 1.3, CacheopInterrupt) and clears it by writing the register with this bit zero and every other bit one. Which cache operation raises it is unknown. |
+| 1 | `timer_intr` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Read: 1 means the timer interrupt is pending. Write 0: clear it. |
+| 0 | `cacheop_intr` | established |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Read: 1 means a cache-operation interrupt is pending. The NT HAL treats it as unexpected (halborg.dll 1.3, CacheopInterrupt) and clears it by writing the register with this bit zero and every other bit one. Which cache operation raises it is unknown. |
 
 ### Register `cpu_timeval`
 
@@ -116,9 +117,9 @@ Cache-operation request, used by the NT HAL's cache flush routine. It first wait
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 18 | `invalidate` | inferred |  |  | Set when the caller asks for invalidate and the HAL's invalidate flag is set. |
-| 16 | `start` | inferred |  |  | Set by the HAL with the line count to start the operation; the HAL waits for it to clear before the next request. |
-| 15:0 | `line_count` | inferred |  |  | Number of 32-byte lines, at most 0xffff per request. |
+| 18 | `invalidate` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Set when the caller asks for invalidate and the HAL's invalidate flag is set. |
+| 16 | `start` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Set by the HAL with the line count to start the operation; the HAL waits for it to clear before the next request. |
+| 15:0 | `line_count` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Number of 32-byte lines, at most 0xffff per request. |
 
 ### Register `cpu_cacheop_addr`
 
@@ -130,34 +131,34 @@ Bit 16 is set while cache operations are outstanding. The HAL polls it, stalling
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `busy` | inferred |  |  | 1 while cache operations are outstanding; the HAL polls it until clear after the last request. |
+| 16 | `busy` | inferred |  | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | 1 while cache operations are outstanding; the HAL polls it until clear after the last request. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `APIC_8259` | 0xc | established |  | Line the PIIX4's cascaded interrupt controllers drive. |
-| `APIC_AS` | 0x18 | established |  | Linux does not use the line; the NT graphics miniport (sgcomp.sys) asks the HAL for the vector of line 24 and connects a handler to it. The line number is established; the name is Linux's. |
-| `APIC_CPU` | 0x1c | established |  | Line of the Cobalt timer, which the header also calls the cache interrupt. |
-| `APIC_IDE0` | 0x4 | inferred |  | Line of the first IDE channel (on board 320 revision 5 the kernel uses line 5). The NT HAL uses line 4 on the newest 320 generation and the 540 except revision 0, 5 on the middle 320 generation and the 540 revision 0, and line 1 on the oldest 320 generation, which Linux has no case for. |
-| `APIC_IDE1` | 0x2 | established |  | Line of the second IDE channel, on the 320 only. |
-| `APIC_LINES` | 0x1e | established |  | Number of interrupt lines the kernel knows (0 to 29). |
-| `APIC_LI_AUDIO` | 0x16 | inferred |  | Line of the Lithium audio engine. |
-| `APIC_MEM_ERR0` | 0x1a | established |  | First memory-error interrupt line. The NT HAL (halborg.dll 1.3, HalpMemErrInterrupt, HalpInitMemErrSubsystem) connects lines 26 and 27, only when the board is not a Cobalt Lite revision. Line 26 has vector 0xf1 (HalpInitMemErrSubsystem, 0x8001a041 to 0x8001a071). Which error uses which line is not recovered. |
-| `APIC_MEM_ERR1` | 0x1b | established |  | Second memory-error interrupt line; Line 27 has vector 0xf2 (HalpInitMemErrSubsystem, 0x8001a041 to 0x8001a071). On Lite revisions 0xa0 and 0xa8 the HAL puts the clock here and the NMI on line 28. |
-| `APIC_NMI` | 0x1d | established |  | Last line; named NMI by the header and unused by Linux. The NT HAL programs it as an NMI-delivery entry (entry 28 on the Lite revisions 0xa0 and 0xa8 moves the NMI to 28 and the clock to 27). |
-| `APIC_PCIA_BASE0` | 0x0 | established |  | First line of the per-slot INTA lines of Lithium bridge A. |
-| `APIC_PCIA_BASE123` | 0x5 | established |  | First of the lines bridge A shares among INTB, INTC and INTD (the header comment says 5 and 6). |
-| `APIC_PCIB_BASE0` | 0x8 | established |  | First line of the per-slot INTA lines of Lithium bridge B (8 to 12). |
-| `APIC_PCIB_BASE123` | 0xd | established |  | First of the lines bridge B shares among INTB, INTC and INTD (13 to 15). Linux uses none of them; the NT HAL's bridge B interrupt map does (shared pins on entries 13 to 15). |
-| `APIC_PHYS` | 0xc4000000 | established |  | Physical base of the interrupt controller. |
-| `APIC_PIIX4_USB` | 0x7 | established |  | Line of the PIIX4's USB function. |
-| `APIC_RE` | 0x19 | established |  | Linux does not use the line; the NT graphics miniport (sgcomp.sys) asks the HAL for the vector of line 25 and connects a handler to it. The line number is established; the name is Linux's. |
-| `APIC_VIDIN0` | 0x12 | established |  | Video input 0 interrupt. |
-| `APIC_VIDIN1` | 0x13 | established |  | Video input 1 interrupt. |
-| `APIC_VIDOUT0` | 0x10 | established |  | Video output 0 interrupt. |
-| `APIC_VIDOUT1` | 0x11 | established |  | Video output 1 interrupt. |
-| `CPU_MAX` | 0x4 | inferred |  | Most processors the kernel accepts from that table. |
-| `CPU_NUM_PHYS` | 0x1e00 | established |  | Physical address of the 16-bit processor count in low memory; the processor table follows at the next two bytes. Not a register: written by the machine firmware. |
-| `CPU_PHYS` | 0xc2000000 | established |  | Physical base of the CPU block. |
-| `TIME_HZ` | 0x5f5e100 | inferred |  | The core rate the Linux kernel divides by the tick rate to load the timer. The NT HAL assumes no rate: it measures the timer against the RTC update flag at start-up (nt-hal.md). |
+| `APIC_8259` | 0xc | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Line the PIIX4's cascaded interrupt controllers drive. |
+| `APIC_AS` | 0x18 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Linux does not use the line; the NT graphics miniport (sgcomp.sys) asks the HAL for the vector of line 24 and connects a handler to it. The line number is established; the name is Linux's. |
+| `APIC_CPU` | 0x1c | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Line of the Cobalt timer, which the header also calls the cache interrupt. |
+| `APIC_IDE0` | 0x4 | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Line of the first IDE channel (on board 320 revision 5 the kernel uses line 5). The NT HAL uses line 4 on the newest 320 generation and the 540 except revision 0, 5 on the middle 320 generation and the 540 revision 0, and line 1 on the oldest 320 generation, which Linux has no case for. |
+| `APIC_IDE1` | 0x2 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Line of the second IDE channel, on the 320 only. |
+| `APIC_LINES` | 0x1e | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Number of interrupt lines the kernel knows (0 to 29). |
+| `APIC_LI_AUDIO` | 0x16 | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Line of the Lithium audio engine. |
+| `APIC_MEM_ERR0` | 0x1a | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | First memory-error interrupt line. The NT HAL (halborg.dll 1.3, HalpMemErrInterrupt, HalpInitMemErrSubsystem) connects lines 26 and 27, only when the board is not a Cobalt Lite revision. Line 26 has vector 0xf1 (HalpInitMemErrSubsystem, 0x8001a041 to 0x8001a071). Which error uses which line is not recovered. |
+| `APIC_MEM_ERR1` | 0x1b | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Second memory-error interrupt line; Line 27 has vector 0xf2 (HalpInitMemErrSubsystem, 0x8001a041 to 0x8001a071). On Lite revisions 0xa0 and 0xa8 the HAL puts the clock here and the NMI on line 28. |
+| `APIC_NMI` | 0x1d | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Last line; named NMI by the header and unused by Linux. The NT HAL programs it as an NMI-delivery entry (entry 28 on the Lite revisions 0xa0 and 0xa8 moves the NMI to 28 and the clock to 27). |
+| `APIC_PCIA_BASE0` | 0x0 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | First line of the per-slot INTA lines of Lithium bridge A. |
+| `APIC_PCIA_BASE123` | 0x5 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | First of the lines bridge A shares among INTB, INTC and INTD (the header comment says 5 and 6). |
+| `APIC_PCIB_BASE0` | 0x8 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | First line of the per-slot INTA lines of Lithium bridge B (8 to 12). |
+| `APIC_PCIB_BASE123` | 0xd | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | First of the lines bridge B shares among INTB, INTC and INTD (13 to 15). Linux uses none of them; the NT HAL's bridge B interrupt map does (shared pins on entries 13 to 15). |
+| `APIC_PHYS` | 0xc4000000 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Physical base of the interrupt controller. |
+| `APIC_PIIX4_USB` | 0x7 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Line of the PIIX4's USB function. |
+| `APIC_RE` | 0x19 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Linux does not use the line; the NT graphics miniport (sgcomp.sys) asks the HAL for the vector of line 25 and connects a handler to it. The line number is established; the name is Linux's. |
+| `APIC_VIDIN0` | 0x12 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Video input 0 interrupt. |
+| `APIC_VIDIN1` | 0x13 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Video input 1 interrupt. |
+| `APIC_VIDOUT0` | 0x10 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Video output 0 interrupt. |
+| `APIC_VIDOUT1` | 0x11 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Video output 1 interrupt. |
+| `CPU_MAX` | 0x4 | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Most processors the kernel accepts from that table. |
+| `CPU_NUM_PHYS` | 0x1e00 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Physical address of the 16-bit processor count in low memory; the processor table follows at the next two bytes. Not a register: written by the machine firmware. |
+| `CPU_PHYS` | 0xc2000000 | established | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | Physical base of the CPU block. |
+| `TIME_HZ` | 0x5f5e100 | inferred | SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md | The core rate the Linux kernel divides by the tick rate to load the timer. The NT HAL assumes no rate: it measures the timer against the RTC update flag at start-up (nt-hal.md). |

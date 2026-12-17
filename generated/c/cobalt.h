@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 227f99188f7621959f0a363f89816adf63abc0248581cdd907555397055db96e */
+/* input sha256 df3281b1e5dc60c34db239dc9d3b1d21fdcedbcf81c87e968cb020edec9875a4 */
 /* Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block
  * with its timer, and the interrupt controller */
 #ifndef COBALT_GEN_H
@@ -18,7 +18,10 @@
  * masking. The vector it writes is the kernel's irq number plus 0x20, so it is
  * not the line number.
  */
-/* apic_lo: rw32, space apic, reset unknown */
+/* apic_lo: rw32, space apic, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_APIC_LO_OFFSET                        0x0u /* established */
 #define COBALT_APIC_LO_COUNT                         30
 #define COBALT_APIC_LO_STRIDE                        16
@@ -53,7 +56,10 @@
  * id 0, physical' for device entries are inferred from the layout. The HAL
  * never steers a device entry to another processor.
  */
-/* apic_hi: rw32, space apic, reset unknown */
+/* apic_hi: rw32, space apic, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_APIC_HI_OFFSET                        0x4u /* established */
 #define COBALT_APIC_HI_COUNT                         30
 #define COBALT_APIC_HI_STRIDE                        16
@@ -79,7 +85,10 @@
  * ends by masking all entries and clearing bit 8. No reset value is known.
  * Addresses: the Cobalt README.
  */
-/* apic_id: rw32, space apic, reset unknown */
+/* apic_id: rw32, space apic, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_APIC_ID_OFFSET                        0xffcu /* established */
 #define COBALT_APIC_ID_ID_SHIFT                      24 /* established */
 #define COBALT_APIC_ID_ID_MASK                       0xfu
@@ -103,7 +112,10 @@
  * machine reports. Byte and dword reads both occur. The register is only ever
  * read, so no reset value is known. Addresses: the Cobalt README.
  */
-/* cpu_rev: r32, space cpu, reset unknown */
+/* cpu_rev: r32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_REV_OFFSET                        0x8u /* established */
 
 /*
@@ -115,7 +127,10 @@
  * cpu_timeval), ORs in page_close from its PAGEOPENPOLICY boot option, and sets
  * ecc_enable together with bit 0 of the memory block when it enables ECC.
  */
-/* cpu_ctrl: rw32, space cpu, reset unknown */
+/* cpu_ctrl: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_CTRL_OFFSET                       0x10u /* established */
 #define COBALT_CPU_CTRL_TIMER_MASK_SHIFT             3 /* established */
 #define COBALT_CPU_CTRL_TIMER_MASK_MASK              0x1u
@@ -144,7 +159,10 @@
  * extended CMOS byte 0x8c, and a store of 1 on a second path whose caller was
  * not traced. What bit 1 does is unknown. Addresses: the Cobalt README.
  */
-/* cpu_reset: rw32, space cpu, reset unknown */
+/* cpu_reset: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_RESET_OFFSET                      0x18u /* established */
 #define COBALT_CPU_RESET_RESET_SHIFT                 0 /* established */
 #define COBALT_CPU_RESET_RESET_MASK                  0x1u
@@ -159,7 +177,10 @@
  * and later code never writes it, so whether a level timer interrupt needs this
  * clear to deassert is open.
  */
-/* cpu_stat: rw32, space cpu, reset unknown */
+/* cpu_stat: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_STAT_OFFSET                       0x20u /* established */
 #define COBALT_CPU_STAT_TIMER_INTR_SHIFT             1 /* established */
 #define COBALT_CPU_STAT_TIMER_INTR_MASK              0x1u
@@ -185,7 +206,10 @@
  * timer_mask. The HAL never reads this register back. Addresses: the Cobalt
  * README.
  */
-/* cpu_timeval: rw32, space cpu, reset unknown */
+/* cpu_timeval: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_TIMEVAL_OFFSET                    0x30u /* established */
 
 /*
@@ -194,7 +218,10 @@
  * over one RTC second (halborg.dll 1.3, HalpCalibrateCobaltTimer); it counts
  * down.
  */
-/* cpu_timecur: r32, space cpu, reset unknown */
+/* cpu_timecur: r32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_TIMECUR_OFFSET                    0x38u /* established */
 
 /*
@@ -207,7 +234,10 @@
  * revisions. The bit meanings come from this use only; nothing says what the
  * operation does on the bus.
  */
-/* cpu_cacheop_ctl: rw32, space cpu, reset unknown */
+/* cpu_cacheop_ctl: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll
+ * 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_CACHEOP_CTL_OFFSET                0x40u /* inferred */
 #define COBALT_CPU_CACHEOP_CTL_INVALIDATE_SHIFT      18 /* inferred */
 #define COBALT_CPU_CACHEOP_CTL_INVALIDATE_MASK       0x1u
@@ -224,7 +254,10 @@
  * request register (cpu_cacheop_ctl). The HAL stores it immediately before the
  * request word and never reads it.
  */
-/* cpu_cacheop_addr: rw32, space cpu, reset unknown */
+/* cpu_cacheop_addr: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll
+ * 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_CACHEOP_ADDR_OFFSET               0x48u /* inferred */
 
 /*
@@ -232,7 +265,10 @@
  * stalling between reads, after the last flush request; the request routine
  * polls bit 16 of the request register the same way before it starts a new one.
  */
-/* cpu_cacheop_busy: r32, space cpu, reset unknown */
+/* cpu_cacheop_busy: r32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll
+ * 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
+ * Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and
+ * references/visws-sources.md */
 #define COBALT_CPU_CACHEOP_BUSY_OFFSET               0x50u /* inferred */
 #define COBALT_CPU_CACHEOP_BUSY_BUSY_SHIFT           16 /* inferred */
 #define COBALT_CPU_CACHEOP_BUSY_BUSY_MASK            0x1u
