@@ -50,7 +50,8 @@ The device register block runs from 0x00 to 0xff. The sequencer reads and writes
 
 - SCSI registers: 0x00 to 0x1f.
 - Scratch RAM: 0x20 to 0x5f.
-- Sequencer registers: 0x60 to 0x7f.
+- Sequencer registers: 0x60 to 0x6f.
+- 0x70 to 0x7f: unassigned (inferred; PDF 57, 64, 130).
 - Host, SCB and data FIFO registers: 0x80 to 0x9f.
 - SCB array: 0xa0 to 0xbf.
 - 0xc0 to 0xff: reserved (inferred; PDF 57).
@@ -100,7 +101,7 @@ Byte 0x8f is reserved. The book says reads return zero and writes are ignored, a
 - `SCSIEN` or `SDMAEN` overrides automatic PIO, which may stay enabled (inferred; PDF 74).
 - `WIDEODD` is `DFCNTRL` bit 6. It has no effect except in a wide transfer with an odd byte count. The book warns against a manual `FIFOFLUSH` while `WIDEODD` is active (inferred; PDF 145–146). The public Linux driver's register file labels bit 6 `WIDEODD` as well, which agrees with the book (software expectation, graded inferred; `drivers/scsi/aic7xxx/aic7xxx.reg` lines 969–981 in the pinned `linux-5.3` submodule).
 - Unknown: whether the AIC-7880 follows the book for a manual `FIFOFLUSH` with `WIDEODD` active. No measurement of the chip settles it.
-- Unknown: the AIC-7880 meaning of `DFCNTRL` bit 7. The public Linux driver labels it `PRELOADEN` for the AIC-7890 only, and the book extract does not define it.
+- Unknown: the AIC-7880 meaning of `DFCNTRL` bit 7. The AIC-7870 book leaves it undefined. The AIC-7890A/7891 book (stock 511683-00 Rev. B, printed p. 4-126) defines it as `PRELOADEN`, a self-clearing write that validates a preloaded `HADDR`/`HCNT` pair, usable only while the chip signals that a preload slot is free; the public Linux driver labels it `PRELOADEN` for the AIC-7890 family only. That belongs to the later 3-element scatter/gather store, which the AIC-7870 book does not describe, so treat it as reserved on the AIC-7880 (inferred by sibling). A write of bit 7 on an O2 controller, observing the next transfer, would settle it.
 - `DIRECTION=1` moves data from memory or the FIFO toward the SCSI block (inferred; PDF 145–146).
 - The SCSI count and address are separate from the host count and address. Each accepted SCSI byte advances the SCSI address and decrements the SCSI count once (inferred; PDF 82, 171–172).
 - Loading a nonzero SCSI count, or clearing `SDMAEN`, clears `SDONE` (inferred; PDF 84).
@@ -120,7 +121,7 @@ Byte 0x8f is reserved. The book says reads return zero and writes are ignored, a
 - Unknown: whether the chip keeps a partial command across a host-count or SCSI-count reload.
 - Unknown: whether a bus-free or SCSI bus reset drops a partial command or the FIFO. The extract says the bus reset is a bus operation, and it does not say what it does to the host-side FIFO or counts.
 - The book's page numbers for the PIO and normal DMA transfer modes are PDF 167-168 (printed 5-5 and 5-6); the independent SCSI counters and the SCSI bus reset text are PDF 171-172 (printed 5-9 and 5-10).
-- The COMMAND transfer is bounded by the programmed SCSI count (`STCNT`). The book describes no CDB-length decode, and neither `HCNT` nor the CDB length rewrites the other counter (inferred; PDF 82, 168).
+- The COMMAND transfer is bounded by the programmed SCSI count (`STCNT`). The book describes no CDB-length decode, and neither `HCNT` nor the CDB length rewrites the other counter (inferred; PDF 82, 168). The chip therefore has no list of accepted CDB lengths. The stock Linux microcode treats a length of 12 or less as embedded, written through `DFDAT`, and a longer one as fetched from host memory with `HCNT` set to the length (software expectation; `p_command_okay` and `p_command_from_host` in `aic7xxx.seq`).
 - Unknown: whether `FIFORESET` clears `HDONE` (the book states only that loading a nonzero `HCNT` clears it), and the lifetime of an already latched `SPIORDY` when `SCSIEN` or `SDMAEN` is set while `SPIOEN` stays set (the book states the override only; PDF 74, 145-146, 168). An AIC-7880 book or a measured test would settle them.
 
 ## FIFO start thresholds
