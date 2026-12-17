@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b */
+/* input sha256 379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305 */
 /* Hub memory and directory register layouts and constants outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -110,7 +110,9 @@
 /*
  * Layout of the refresh control register.
  */
-/* md_refresh_control: r64, reset 0x400; census: 1 sites, 1 routines */
+/* md_refresh_control: rw64, reset 0x400; census: 1 sites, 1 routines (r); IRIX
+ * register table: read-write; the PROM writes the enable and threshold
+ * (memory-sizing-and-init.md) */
 #define HUB_MD_REFRESH_CONTROL_OFFSET                0x200020u /* established */
 #define HUB_MD_REFRESH_CONTROL_ENABLE_SHIFT          63 /* established */
 #define HUB_MD_REFRESH_CONTROL_ENABLE_MASK           0x1ull
@@ -392,7 +394,8 @@
  * Layout of performance counters 0 to 5. Bit positions come from the header's
  * structure, read in the same order as the select register and so inferred.
  */
-/* md_perf_cnt0: w64, reset unknown; census: 1 sites, 1 routines */
+/* md_perf_cnt0: rw64, reset unknown; census: 1 sites, 1 routines (w); IRIX
+ * register table: read-write; the PROM reads it as lock storage */
 #define HUB_MD_PERF_CNT0_OFFSET                      0x210010u /* established */
 #define HUB_MD_PERF_CNT0_PERF_CNT_SHIFT              0 /* inferred */
 #define HUB_MD_PERF_CNT0_PERF_CNT_MASK               0xfffffull

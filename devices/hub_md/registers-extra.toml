@@ -8,8 +8,9 @@ public_from = ["census:", "public Linux SN0 Hub memory/directory header", "shipp
 # 0x210000 to 0x210038, and their access sites. It has no field layouts. These word layouts
 # come from the public header's masks and shifts. The register offsets themselves stay in
 # devices/hub/registers.toml. Each word here is the bit layout of a register that the census names.
-# The header states no access type for any of them. Reset defaults are software constants in
-# the header, not a reset read from hardware, so they are graded inferred.
+# The header states no access type for any of them. Reset defaults in the header are software constants,
+# not a reset read from hardware, so they are graded inferred; resets carried from the IRIX register table
+# are software expectation and say so in reset_from.
 
 [words.MD_MIG_CANDIDATE_FORMAT]
 width = 64
@@ -219,10 +220,10 @@ fprom_cyc = { bits = [53, 49], grade = "established", doc = "Five-bit boot flash
 
 [registers.md_refresh_control]
 offset = 0x200020
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 1 sites, 1 routines"
+from = "census: 1 sites, 1 routines (r); IRIX register table: read-write; the PROM writes the enable and threshold (memory-sizing-and-init.md)"
 reset = 0x400
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register MD_REFRESH_CONTROL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7470"
@@ -392,10 +393,10 @@ perf_sel = { bits = [2, 0], grade = "inferred", doc = "Event select, three bits 
 
 [registers.md_perf_cnt0]
 offset = 0x210010
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
-from = "census: 1 sites, 1 routines"
+from = "census: 1 sites, 1 routines (w); IRIX register table: read-write; the PROM reads it as lock storage"
 doc = "Layout of performance counters 0 to 5. Bit positions come from the header's structure, read in the same order as the select register and so inferred."
 
 [registers.md_perf_cnt0.fields]

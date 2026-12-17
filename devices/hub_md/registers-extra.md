@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b -->
+<!-- input sha256 379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305 -->
 
 # Hub memory and directory register layouts and constants outside the census
 
@@ -18,7 +18,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_io_prot_ovrrd` | 0x200008 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_IO_PROT_OVRRD (offset and name) |
 | `md_hspec_protect` | 0x200010 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_HSPEC_PROTECT (offset and name) |
 | `md_memory_config` | 0x200018 | rw | 64 |  |  | 0x1e7fbc3fffffff (inferred) | established | census: 3 sites, 3 routines (r); census: 13 sites, 12 routines (rw, indexed) |
-| `md_refresh_control` | 0x200020 | r | 64 |  |  | 0x400 (established) | established | census: 1 sites, 1 routines |
+| `md_refresh_control` | 0x200020 | rw | 64 |  |  | 0x400 (established) | established | census: 1 sites, 1 routines (r); IRIX register table: read-write; the PROM writes the enable and threshold (memory-sizing-and-init.md) |
 | `md_fandop_cac_stat` | 0x200028 | r | 64 |  |  | 0xc0 (established) | established | census: 1 sites, 1 routines |
 | `md_mig_diff_thresh` | 0x200030 | rw | 64 |  |  | unknown | established | census: 6 sites, 3 routines |
 | `md_mig_value_thresh` | 0x200038 | rw | 64 |  |  | unknown | established | census: 10 sites, 5 routines |
@@ -32,7 +32,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_moq_size` | 0x2000a0 | w | 64 |  |  | 0x3212 (established) | established | census: 1 sites, 1 routines |
 | `md_mlan_ctl` | 0x2000a8 | rw | 64 |  |  | 0x18b100002 (inferred) | established | census: 6 sites, 1 routines |
 | `md_perf_sel` | 0x210000 | w | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
-| `md_perf_cnt0` | 0x210010 | w | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
+| `md_perf_cnt0` | 0x210010 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines (w); IRIX register table: read-write; the PROM reads it as lock storage |
 | `md_slotid_ustat` | 0x220048 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines (r); census: 2 sites, 2 routines (r, indexed) |
 | `md_led0` | 0x220050 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines (w); census: 40 sites, 11 routines (w, indexed) |
 | `md_led1` | 0x220058 | w | 64 |  |  | unknown | established |  |

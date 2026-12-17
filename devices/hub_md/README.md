@@ -18,8 +18,10 @@ Mapped uncached accesses, the region-present register and the memory configurati
 
 The field layouts, bank-size codes and default constants come from the public Linux SN0 Hub
 memory and directory header (Linux v7.2-rc7). The header
-gives names, masks and shifts. It gives no access types and no reset values, so the reset of each
-register stays unknown and the header's default constants are graded inferred.
+gives names, masks and shifts. It gives no access types and no reset values. The header's default constants are graded
+inferred. Resets in `registers-extra.toml` come from the IRIX register table (software expectation, not a hardware read; see
+[Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)); the hardware
+reset of every register is unknown.
 
 - **Memory configuration.** Eight three-bit bank size codes at bits 23:0, a four-bit reply
   guarantee at 27:24, the directory format bit at 28 and the ignore-ECC bit at 29. Bit 30 has a
@@ -99,8 +101,9 @@ the same access routine (software expectation: IRIX source, which defines the ro
   software, so it is unknown.
 - **Fields written** (software expectation, IRIX source): bits 33:27 and 26:20 are the two seven-bit phase values, both set to
   `(hub clock in MHz / 2) - 1`, which makes one tick of the pulse and sample fields one microsecond; bits 19:10 are
-  the pulse length in those ticks and bits 9:2 the sample time. The power-on value of the phase fields is `0x31` in
-  each (a 100 MHz hub clock).
+  the pulse length in those ticks and bits 9:2 the sample time. The IRIX register table resets the phase fields to `0x31` in
+  each (software expectation, a 100 MHz hub clock; the completion-bit conflict is under
+  [One-wire records](#one-wire-records-seen-on-real-machines-and-what-is-unsettled)).
 - **Slot recipes the software uses** (pulse, sample, recovery delay in microseconds): reset and presence
   detect 520, 65, 500 (data bit reads 0 when a part answers); write 1: 6, 110, 0; write 0: 80, 30, 0; read bit:
   6, 13, 100.
@@ -218,8 +221,9 @@ hwreg reader, which ORs each declared field reset into zero) gives `0x001e_7fbc_
 every bank code 7, reply guarantee `0xf`, directory-format and ignore-ECC bits both 1, bits 31:30 clear, DIMM select
 0, flash write timing 7, flash cycle timing 15, second timing pair 15 (bits 38:34) and 31 (bits 43:39); 54 bits are
 defined and the rest read zero. The composite default constant in the IRIX memory header evaluates to the same value
-but is the same lineage. The older paragraph above that calls the reset unknown and the table value "a value software
-writes" still holds as to hardware: this is software expectation, not an observed reset, and the register's reset is graded inferred in [registers-extra.md](registers-extra.md).
+but is the same lineage. The header calls its own constant a value software writes, so the table value is software expectation, not an observed
+reset, and the register's reset is graded inferred in [registers-extra.md](registers-extra.md) (the other registers' table resets are graded established in the
+retools sense, because the table states them).
 
 **Operational values differ from reset.** The PROM read-modify-writes the register in two places. It reloads both
 flash timings from the flash configuration block (cycle 15, equal to reset; write 4, reset 7) (these are the Origin 200 pair, and the IRIX kernel's own flash-timing store uses them for SN00 boards; the distribution image `firmware/ip27prom.img` (SHA-256 `0dbd5d5f7027e380383ce81523e1f614d58343ca82e07ec48bb4740b287eba0e`, PROM 6.156), whose payload SHA-256 is `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`, carries 8 at payload offset `0x8c` and 1 at `0x9c`, the Origin 2000 pair the kernel stores for non-SN00 boards; read from the file, see [the node configuration page](../../platforms/ip27/node-configuration.md)) and writes the second
@@ -240,7 +244,7 @@ must be populated; banks 1 to 3 are optional and may differ in size; bank 3 is t
 printed four banks of 256, 512, 128 and 128 MB in index order (PROM `hinv -v` capture posted 2012-06-17 and a
 `hinv -vm` capture posted 2012-11-27); a held 225 MHz Origin 200 reports 2048 MB as four 512 MB banks. Origin 2000 and
 Onyx2 node boards show 512 MB banks on the same Hub (eight 512 MB banks per node on Onyx2 captures; 128 and 256 MB
-banks on a 2013 Origin 2000 PROM capture). I did not re-open these captures.
+banks on a 2013 Origin 2000 PROM capture). These captures were not re-opened.
 
 **Node memory (established, Theory of Operations 007-3439-002 printed pp. 35-36).** An IP27 node wires eight banks,
 each a matched pair of DIMMs. 16-Mb parts give 64 or 128 MB banks (up to 1 GB a node); 64-Mb parts give 512 MB banks
@@ -288,13 +292,13 @@ programmer trace or a flash read on a board of each revision.
 
 **Refresh, protection and other register resets (software expectation, the IRIX Hub description table).** Refresh control
 (`0x200020`) is read-write in the table, reset `0x400` (threshold 11:0, counter 23:12 zero, enable bit 63 clear), so
-refresh is off with the threshold programmed; the census-only read-only access in the register file is a census limit.
+refresh is off with the threshold programmed; the register file records it read-write.
 I/O access protection (`0x200000`) and hub-special access protection (`0x200010`) reset to all ones (permissive). The
 protection override (`0x200008`) has no reset (a password is written). Fetch-and-op cache status address field resets to 3
 and output-queue sizes to reply `0x32`, request `0x12`. The one-wire register's two clock-phase fields reset `0x31` each.
 Indicator registers (`0x220050`, `0x220058`) are write-only, 8-bit, reset 0; the DIMM-init registers (`0x200090`,
 `0x200098`) are write-only (DIMM select 35:32, mode 11:0). Performance counter 0 (`0x210010`) is a 20-bit read-write field
-in the table and PROM 6.156 also uses it as retained lock storage: at `0xc00000001fc54710` to `0xc00000001fc54730` it
+in the table (the register file records it read-write) and PROM 6.156 also uses it as retained lock storage: at `0xc00000001fc54710` to `0xc00000001fc54730` it
 compares the real-time counter with a deadline (an unsigned `deadline < current count` test, so equality permits one more
 lock test and the next sample normally exceeds the deadline; only an interval that straddles the 52-bit real-time counter
 wrap turns that ordering into a wrap-length wait; software expectation, PROM 6.156 disassembly) and loops while counter 0
@@ -304,8 +308,8 @@ table also has a companion directory table of twelve registers whose fields all 
 
 **One-wire completion bit.** The register is at least 34 bits wide (upper phase field 33:27), so a model that truncates to
 32 bits turns phase value 44 into 12. The public header's reset constant (both phase fields non-zero, completion clear)
-has no consumer, and the IRIX table says done is set at reset. Starting a transaction must clear completion. Unsettled:
-see [hub-onewire notes in the Hub page](../hub/README.md).
+has no consumer, and the IRIX table says done is set at reset. Starting a transaction must clear completion (inferred, as above).
+Unsettled: see [Completion-bit reset](#one-wire-records-seen-on-real-machines-and-what-is-unsettled), which names the read that would settle it.
 
 **Error latch aliases.** The PROM's basic memory diagnostic first reads all four error-clear aliases (`0x200058`,
 `0x200068`, `0x200078`, `0x200088`), then checks every valid bit in the four plain registers (`0x200050`, `0x60`, `0x70`,
@@ -568,7 +572,7 @@ The four pairs `0x4e`/`0xa1`, `0x4f`/`0x9d`, `0x50`/`0x9e` and `0x51`/`0x9f` are
 | Section | Answer |
 |---|---|
 | register map | [registers-extra.md](registers-extra.md#registers) and [the Hub register reference](../hub/registers.md) |
-| reset values | Software expectation only. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, the model's reset, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
+| reset values | Software expectation only. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
 | bring-up sequence | [memory-sizing-and-init.md](memory-sizing-and-init.md) |
 | interrupts | [Behaviour notes](#behaviour-notes) |
 | DMA and descriptor formats | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
@@ -586,8 +590,9 @@ Checklist: complete
 
 ## What stays open
 
-- The access type and reset value of every register in this unit. The census reads most of them and
-  the header states neither.
+- The hardware reset value of every register in this unit. The header states none; the values here are the IRIX table's. Access
+  comes from the census and the table where it states it, and is assumed (inferred) for the rest. A Hub specification, or a read of each
+  register on a node before firmware writes it, would settle both.
 - The reset value of the one-wire done bit, whether a guest store to bits 1:0 sticks (see
   [One-wire control](#one-wire-control-md_mlan_ctl-microlan-nic)) and the physical meaning of the one-wire phase, pulse and
   sample fields. The part class on the bus is settled below.
@@ -630,13 +635,13 @@ not evidence from hardware. The public IRIX source tree is an allowed basis now 
 software expectation), and the IP27 PROM 6.156 disassembly is held; the items below say where each has since been written
 up, and the rest stay unwritten.
 
-- The bank population of the Origin 200 board, its DIMM pairs and the mandatory bank 0.
+- The bank population of the Origin 200 board, its DIMM pairs and the mandatory bank 0: now written under "Firmware evidence" (Origin 200 memory population).
 - The premium-directory probe at boot and the firmware's writes to the memory configuration: now written from the
   IRIX source in [memory-sizing-and-init.md](memory-sizing-and-init.md); the PROM's bank-pair exchange, its stores
   that set bits 28 and 29, and its flash-timing store are in
   [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md); the PROM 6.156's
   size probe is in [platforms/ip27/prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md).
-- The read-miss, write and invalidation sequences of the directory protocol.
+- The read-miss, write and invalidation sequences of the directory protocol: now written under "Firmware evidence" (Coherence sequences).
 - The boot flash address decode and its uncached and cached views. The access rules are under "Boot flash access".
 - The PIMM record behind the one-wire bus. The parts on the bus are DS2505 and DS1982 style identity memories (family
   codes `0x0b` and `0x09`, IRIX source), read as described above.

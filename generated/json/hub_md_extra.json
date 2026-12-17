@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b",
+ "input_sha256": "379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305",
  "schema": "defs-flat/1",
  "source": "devices/hub_md/registers-extra.toml",
  "profile": "public",
@@ -741,14 +741,14 @@
    "kind": "register",
    "name": "md_refresh_control",
    "offset": 2097184,
-   "access": "r",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
    "reset": 1024,
    "grade": "established",
-   "from": "census: 1 sites, 1 routines"
+   "from": "census: 1 sites, 1 routines (r); IRIX register table: read-write; the PROM writes the enable and threshold (memory-sizing-and-init.md)"
   },
   {
    "unit": "hub_md_extra",
@@ -1457,14 +1457,14 @@
    "kind": "register",
    "name": "md_perf_cnt0",
    "offset": 2162704,
-   "access": "w",
+   "access": "rw",
    "width": 64,
    "count": 1,
    "stride": 8,
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "census: 1 sites, 1 routines"
+   "from": "census: 1 sites, 1 routines (w); IRIX register table: read-write; the PROM reads it as lock storage"
   },
   {
    "unit": "hub_md_extra",

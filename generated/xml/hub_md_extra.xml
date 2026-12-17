@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 181067644c1b915695c2688112bfcf27f2a7459acec8445256313eb22b2cb08b -->
+<!-- input sha256 379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305 -->
 <genxml unit="hub_md_extra" prefix="HUB" title="Hub memory and directory register layouts and constants outside the census" from="public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants)">
   <enum name="md_bank_size">
     <value name="size_empty" value="0" grade="established"/>
@@ -44,7 +44,7 @@
     <field name="bank1" start="3" size="3" type="md_bank_size" grade="established" from="public Linux SN0 Hub memory/directory header: MD_MEMORY_CONFIG fields (MMC_*)"/>
     <field name="bank0" start="0" size="3" type="md_bank_size" grade="established" from="public Linux SN0 Hub memory/directory header: MD_MEMORY_CONFIG fields (MMC_*)"/>
   </struct>
-  <struct name="MD_REFRESH_CONTROL" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x200020" access="r" reset="0x400">
+  <struct name="MD_REFRESH_CONTROL" size="8" grade="established" from="census: 1 sites, 1 routines (r); IRIX register table: read-write; the PROM writes the enable and threshold (memory-sizing-and-init.md)" register="yes" offset="0x200020" access="rw" reset="0x400">
     <doc>Layout of the refresh control register.</doc>
     <field name="enable" start="63" size="1" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MD_REFRESH_CONTROL fields (MRC_*)"/>
     <field name="counter" start="12" size="12" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MD_REFRESH_CONTROL fields (MRC_*)"/>
@@ -143,7 +143,7 @@
     <field name="perf_en" start="3" size="1" type="uint" grade="inferred" from="public Linux SN0 Hub memory/directory header: md_perf_sel_t structure"/>
     <field name="perf_sel" start="0" size="3" type="uint" grade="inferred" from="public Linux SN0 Hub memory/directory header: md_perf_sel_t structure"/>
   </struct>
-  <struct name="MD_PERF_CNT0" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x210010" access="w" reset="unknown">
+  <struct name="MD_PERF_CNT0" size="8" grade="established" from="census: 1 sites, 1 routines (w); IRIX register table: read-write; the PROM reads it as lock storage" register="yes" offset="0x210010" access="rw" reset="unknown">
     <doc>Layout of performance counters 0 to 5. Bit positions come from the header's structure, read in the same order as the select register and so inferred.</doc>
     <field name="perf_cnt" start="0" size="20" type="uint" grade="inferred" from="public Linux SN0 Hub memory/directory header: md_perf_cnt_t structure"/>
   </struct>

@@ -29,8 +29,9 @@ The node board's entry in KLCONFIG (the board list reached from the per-node dir
 | `membnk_attr` | bit per bank, set when the bank has premium directory memory |
 
 Bank b is the 512 MB window at node offset b << 29 (`MD_BANK_SHFT`). The size codes of the Hub memory configuration word are
-4 MB shifted left by the code: 64 MB, 128 MB and 512 MB are the valid codes; the IP27 PROM refuses 256 MB banks
-([decode page](../decode-mapped-uncached-and-region.md), "Size"). A real IP27 node therefore never reports a 256 MB bank.
+4 MB shifted left by the code: 64 MB, 128 MB and 512 MB are the codes the header marks valid. The IP27 PROM does not refuse 256 MB banks by
+board type; it disables one only when the node's processor clock is 180 or 195 MHz ([decode page](../decode-mapped-uncached-and-region.md), "Bank enable"),
+so a 256 MB bank can appear on a faster node (a held 270 MHz Origin 200 reports two).
 
 ## Which bank number: the maintenance guide, the hinv listing and the array index
 
