@@ -1,10 +1,10 @@
-# DS1742W nonvolatile timekeeping RAM (Fuel L1)
+# DS1742W nonvolatile timekeeping RAM (Fuel IP34 board)
 
-Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the Fuel L1 NVRAM", "the L1 clock chip",
-"the Dallas Timekeeping RAM" on the board marking.
+Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the Dallas Timekeeping RAM" on the board marking.
+Owner notes also call it "the Fuel L1 NVRAM" or "the L1 clock chip"; that role is inferred, and the sources disagree about it ("Fuel use (inferred)").
 
 The DS1742W is a 3.3 V, 2,048-byte battery-backed SRAM with a clock, identified on a revision B Fuel
-board by its package marking. The register facts the sources state are in `devices/ds1742/registers.toml`, and
+board by its package marking. Which Fuel function it serves, the L1's storage or the system clock, is not settled. The register facts the sources state are in `devices/ds1742/registers.toml`, and
 the generated reference is `devices/ds1742/registers.md`. This page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the manufacturer specification states it, as the
@@ -69,6 +69,10 @@ was measured on a board.
   log and serial number follow it. Inferred: no capture of the L1's bus traffic was read.
 - **OpenBSD labels the part.** The `dsrtc` driver reports a `DS1742W` on Fuel and gives it a software
   address. Inferred: the driver's own comment calls its IOC3 mapping a guess.
+- **Two readings of its role.** Hartley's article and the thread call the chip the L1's own storage and say the
+  system clock is a separate part. OpenBSD's driver comment instead says the clock it reaches through IOC3
+  byte-bus select 0 on a Fuel is labelled DS1742W. Both cannot be fully right, and no source held shows the
+  part's wiring, so the page does not choose; a Fuel schematic would settle it. Inferred either way.
 - **Package marking.** The detail photograph shows a `DS1742W-120` package on an IP34
   board. Inferred: this establishes the marking on that board only, not the address wiring or behaviour on other
   revisions.
@@ -118,8 +122,9 @@ counts only two year digits, so the year base is software's: OpenBSD's IP35 bran
 ## Errata and driver workarounds
 
 The datasheet carries no errata. Revision 6/13 rewrote the setting-the-clock text, so a driver written to an older revision may clear the century by writing 00h. **Software expectation:** OpenBSD's
-`dsrtc` driver labels the IOC3 byte-bus placement a guess, prints `DS1742W` without probing, and does not read the century field. **Unknown:** other workarounds in IRIX or the L1 firmware;
-would be settled by reading the Fuel L1 firmware, which no held document is.
+`dsrtc` driver labels the IOC3 byte-bus placement a guess, prints `DS1742W` without probing, and does not read the century field. **Software expectation, IRIX 6.5.30 IP35 kernel** (read in full, [IOC4 byte-bus page](../ioc4/bytebus-clock.md#which-map)): for an IOC3 it first probes the register layout (it writes 0 to byte `0b`, `ff` to byte 6 and `80` to byte `0b`, then reads byte 6) and takes the 32 KiB layout only if it reads `ff`; it
+writes 0 to the weekday byte on every set, which also clears the frequency-test bit; it never reads or writes the century; and it replaces a calendar field out of range with a fixed 1998 date. The only L1 firmware held is the Origin 300's 1.44.0
+image, a different brick: its strings name an L1 NVRAM and EEPROM for serial numbers and settings and no Timekeeper part, and this pass did not trace what it drives. **Unknown:** other workarounds in the Fuel's own L1 firmware, which no held document is; would be settled by reading that firmware.
 
 ## IO9 and IOC4 byte-bus use
 
@@ -130,13 +135,15 @@ would be settled by reading the Fuel L1 firmware, which no held document is.
 
 ## Board wiring
 
-Fuel: the DS1742W-120 package is marked on the IP34 board and is the L1's own storage on public evidence; its connection to the L1 and to IOC3 byte-bus select 0 is
+Fuel: the DS1742W-120 package is marked on the IP34 board; public evidence calls it the L1's own storage (inferred) while OpenBSD's comment ties the same label to the IOC3 byte-bus clock, so its connection to the L1 and to IOC3 byte-bus select 0 is
 **Unknown**; would be settled by a Fuel schematic or a revision-specific board measurement ("Open questions"). No interrupt, DMA or reset line exists on the part.
 
 ## Open questions
 
-- Unknown: the system Timekeeper on Fuel. Public evidence supports a separate system Timekeeper, distinct from the L1 part, and its part and connection through IOC3 are not known; would be settled
-  by a Fuel board schematic, or a revision-specific measurement with its provenance recorded. The
+- Unknown: the part of the system Timekeeper on Fuel. Its connection is answered as far as software goes: the IP35 IRIX 6.5.30 kernel (`nvram_baseinit`, `rtodc`, `wtodc`,
+  read in full) takes the console chip's identity word, and for an IOC3 (`0x000310a9`) sets one byte pointer at the chip's byte-bus select 0, offset `0x80000`, for both the NVRAM and the clock, with
+  the clock in the top eight bytes of the 32 KiB span. **Software expectation**; the full reading is on [the IOC4 byte-bus page](../ioc4/bytebus-clock.md#the-part-and-the-window). No held source names the fitted part, so it
+  would be settled by a Fuel board schematic, or a revision-specific measurement with its provenance recorded. The
   [system Timekeeper page](../../platforms/ip34/system-timekeeper.md) has the driver's byte map and year base.
 - Unknown: the address decode of the IOC3 path. OpenBSD addresses its presumed Fuel system clock through IOC3
   byte-bus select 0 at the top of a 32 KiB window, offsets `0x7ff8` to `0x7fff`. The part has only
