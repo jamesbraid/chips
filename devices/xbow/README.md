@@ -772,7 +772,7 @@ Checklist: complete
 
 See questions/README.md: the PROMs' large crossbar routines (initialisation, credits, arbitration, diagnostics) that
 take their window pointer from a record field, the input-buffer flush use, the packet time-out, LLP control and
-arbitration reload values, and the interrupt vector assignment.
+arbitration reload values. The interrupt vector assignment the three kernels program into `0x30` and `0x38` is answered in "Which interrupt vectors fire?" above (58 on IP30, a run-time level in 64 to 127 on IP27 and IP35); what the PROM images program there was not searched, and the PROM routines reach the crossbar through a window pointer held in a record field that the census does not follow (the route is to resolve that field from each PROM's initialisation routine to its allocation).
 
 ## Used by
 
