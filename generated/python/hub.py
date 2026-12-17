@@ -1,7 +1,7 @@
 """generated from devices/hub/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6bf3fda6c1e7672aa1be30fb35d9b7dd0137dcc83b4f8e2f169659ff5265db35
+input sha256 e59d1938cbbcf3f35250df274a632cc9b908d3792d53e4c893f4960a8fd7a112
 Hub (Origin 2000 node controller)"""
 
 UNIT = 'hub'

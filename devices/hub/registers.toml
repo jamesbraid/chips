@@ -17,7 +17,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed)"
 reset = 0xffffffffffffffff
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_REGION_PRESENT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6c60"
 
 [registers.pi_cpu_num]
@@ -27,7 +27,7 @@ width = 64
 grade = "established"
 from = "census: 136 sites, 20 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_CPU_NUM (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6c78"
 
 [registers.pi_max_crb_timeout]
@@ -37,7 +37,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0x80
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_MAX_CRB_TIMEOUT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6ca8"
 
 [registers.pi_crb_sfactor]
@@ -47,7 +47,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_CRB_SFACTOR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6cc0"
 
 [registers.pi_cpu_present_a]
@@ -57,7 +57,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_CPU_PRESENT_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6cd8"
 
 [registers.pi_cpu_present_b]
@@ -67,7 +67,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_CPU_PRESENT_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6cf0"
 
 [registers.pi_cpu_enable_a]
@@ -77,7 +77,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_CPU_ENABLE_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6d08"
 
 [registers.pi_cpu_enable_b]
@@ -87,7 +87,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_CPU_ENABLE_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6d20"
 
 [registers.pi_nmi_a]
@@ -97,7 +97,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_NMI_A (field reset values are the system reset initial values; the field is write-only with the value ignored, so nothing reads it back)"
 
 [registers.pi_int_pend0]
@@ -107,7 +107,7 @@ width = 64
 grade = "established"
 from = "census: 11 sites, 8 routines (r); census: 2 sites, 2 routines (r, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_INT_PEND0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6dc8"
 
 [registers.pi_int_pend1]
@@ -117,7 +117,7 @@ width = 64
 grade = "established"
 from = "census: 5 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_INT_PEND1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6de0"
 
 [registers.pi_int_mask0_a]
@@ -127,7 +127,7 @@ width = 64
 grade = "established"
 from = "census: 4 sites, 4 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_INT_MASK0_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6df8"
 
 [registers.pi_int_mask1_a]
@@ -137,7 +137,7 @@ width = 64
 grade = "established"
 from = "census: 4 sites, 4 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_INT_MASK1_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6e10"
 
 [registers.pi_int_mask0_b]
@@ -147,7 +147,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_INT_MASK0_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6e28"
 
 [registers.pi_int_mask1_b]
@@ -157,7 +157,7 @@ width = 64
 grade = "established"
 from = "census: 6 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_INT_MASK1_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6e40"
 
 [registers.pi_rt_compare_a]
@@ -167,7 +167,7 @@ width = 64
 grade = "established"
 from = "census: 25 sites, 6 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RT_COMPARE_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6ee8"
 
 [registers.pi_rt_compare_b]
@@ -177,7 +177,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RT_COMPARE_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f00"
 
 [registers.pi_profile_compare]
@@ -187,7 +187,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_PROFILE_COMPARE (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f18"
 
 [registers.pi_rt_pend_a]
@@ -197,7 +197,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RT_INT_PEND_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f30"
 
 [registers.pi_rt_pend_b]
@@ -207,7 +207,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RT_INT_PEND_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f48"
 
 [registers.pi_prof_pend_a]
@@ -217,7 +217,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_PROF_INT_PEND_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f60"
 
 [registers.pi_prof_pend_b]
@@ -227,7 +227,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_PROF_INT_PEND_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f78"
 
 [registers.pi_rt_en_a]
@@ -237,7 +237,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RTC_INT_EN_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6f90"
 
 [registers.pi_rt_en_b]
@@ -247,7 +247,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RTC_INT_EN_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6fa8"
 
 [registers.pi_prof_en_a]
@@ -257,7 +257,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines (w); census: 1 sites, 1 routines (w, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_PROF_INT_EN_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6fc0"
 
 [registers.pi_prof_en_b]
@@ -267,7 +267,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines (w); census: 1 sites, 1 routines (w, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_PROF_INT_EN_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6fd8"
 
 [registers.pi_gfx_int_cmp_a]
@@ -277,7 +277,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_GFX_INT_CMP_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7128"
 
 [registers.pi_gfx_int_cmp_b]
@@ -287,7 +287,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_GFX_INT_CMP_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd71a0"
 
 [registers.pi_err_stack_addr_a]
@@ -297,7 +297,7 @@ width = 64
 grade = "established"
 from = "census: 4 sites, 3 routines (r); census: 2 sites, 1 routines (w, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_ERR_STACK_ADDR_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7200"
 
 [registers.pi_err_stack_addr_b]
@@ -307,7 +307,7 @@ width = 64
 grade = "established"
 from = "census: 7 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_ERR_STACK_ADDR_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7218"
 
 [registers.pi_err_stack_size]
@@ -317,7 +317,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines (r); census: 2 sites, 1 routines (r, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_ERR_STACK_SIZE (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7230"
 
 # ---- PI space above 0x20000: the hard-reset bit and the real-time counter (the local block, grouped by address)
@@ -328,7 +328,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x1
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_UNUSED (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6d50"
 
 [registers.pi_rt_count]
@@ -338,7 +338,7 @@ width = 64
 grade = "established"
 from = "census: 161 sites, 80 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register PI_RT_COUNTER (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6ed0"
 
 # ---- MD: memory and directory (configuration, migration, error latches)
@@ -384,7 +384,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CACR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8250"
 
 [registers.ifdr_fix_value]
@@ -394,7 +394,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CRQQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8268"
 
 [registers.reply_queue_depth]
@@ -404,7 +404,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CRPQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8280"
 
 [registers.rev_war_ctrl]
@@ -414,7 +414,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CFDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8298"
 
 # ---- MD junk-bus block: microcontroller registers, slot id, LEDs
@@ -425,7 +425,7 @@ width = 64
 grade = "established"
 from = "census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register MD_UREG0_0 (field reset values are the system reset initial values)"
 
 [registers.md_ureg0_1]
@@ -435,7 +435,7 @@ width = 64
 grade = "established"
 from = "census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register MD_UREG0_1 (field reset values are the system reset initial values; the entry shares the field list of MD_UREG0_0)"
 
 [registers.md_ureg1_0]
@@ -445,7 +445,7 @@ width = 64
 grade = "established"
 from = "census: 38 sites, 9 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register MD_UREG1_0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd77b8"
 
 # ---- II: I/O interface (widget, protection, error, CRB and PRB registers)
@@ -456,7 +456,7 @@ width = 64
 grade = "established"
 from = "census: 5 sites, 3 routines"
 reset = 0xffffffffffffffff
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IIDEM (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7968"
 
 [registers.piomap_alloc]
@@ -466,7 +466,7 @@ width = 64
 grade = "established"
 from = "census: 5 sites, 4 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40"
 
 [registers.mlreset]
@@ -476,7 +476,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE7 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ad0"
 
 [registers.iio_ioprb_0]
@@ -486,7 +486,7 @@ width = 64
 grade = "established"
 from = "census: 7 sites, 4 routines"
 reset = 0x1
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IPRB0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ae8"
 
 [registers.iio_ibcn]
@@ -510,7 +510,7 @@ width = 64
 grade = "established"
 from = "census: 4 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IPRTE (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7c38"
 
 [registers.iio_icto]
@@ -520,7 +520,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICTO (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7da0"
 
 [registers.iio_ictp]
@@ -530,7 +530,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICTP (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7db8"
 
 [registers.iio_icrb_a]
@@ -577,7 +577,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBSA0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e18"
 
 [registers.iio_ibda_0]
@@ -587,7 +587,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBDA0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e30"
 
 [registers.iio_ibsa_1]
@@ -597,7 +597,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBSA1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ea8"
 
 [registers.iio_ibda_1]
@@ -607,7 +607,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBDA1 (field reset values are the system reset initial values; the entry shares the field list of II_IBDA0)"
 
 [registers.iio_ibna_1]
@@ -617,7 +617,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBNA1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ef0"
 
 # ---- NI: network interface (status, port, vector, routing tables)
@@ -628,7 +628,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register NI_SCRATCH_REG0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7fb0"
 
 [registers.ni_scratch_reg1]
@@ -638,7 +638,7 @@ width = 64
 grade = "established"
 from = "census: 14 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register NI_SCRATCH_REG1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7fc8"
 
 [registers.ni_vector]
