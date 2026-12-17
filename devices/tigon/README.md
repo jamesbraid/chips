@@ -21,8 +21,9 @@ facts. **Unknown** means not settled, with the route that would settle it.
 - **SGI IRIS Gigabit Ethernet Board User's Guide**, 007-3819-004. Cited as `007-3819-004 p. N` by
   printed page. The page numbers for the board facts below are the ones the source citation gives for
   the group.
+- **IRIS Gigabit Ethernet Owner's Guide**, 007-3819-002 (held in the Library, technical publications set). Cited once below for the card being a 64-bit-capable PCI master; the page number was not recorded and the guide was not re-read for this pass, so treat that sentence as carried over.
 
-Neither source carries a confidentiality marking.
+The first two carry no confidentiality marking; the markings of 007-3819-002 were not checked.
 
 The driver sections below also rest on three other sources:
 
@@ -81,7 +82,8 @@ For Tigon revision 5 and later:
   manual says they should normally be initialized to seven and six (Alteon p. 77). Bit 17 selects
   Memory Read Multiple in place of Memory Read Line for DMA reads.
 - **Established.** The DMA maximum fields (PCI State bits 7 to 5 for writes, 4 to 2 for reads) use the
-  same list of boundaries: disable, 4 or 8, 16, 32, 64, 128, 256 and 1k (Alteon p. 77). The manual gives the list but no numeric codes, so reading the field value five as 128 bytes comes from the Linux acenic driver (drivers/net/acenic.h v2.4.37, lines 236 to 249), a software expectation.
+  same list of boundaries: disable, 4 or 8, 16, 32, 64, 128, 256 and 1k (Alteon p. 77).
+- **Software expectation.** The manual gives the list without numeric codes. Reading the field value five as 128 bytes comes from the Linux acenic driver (drivers/net/acenic.h v2.4.37, lines 236 to 249), which also matches the `0xa0` write and `0x14` read maximum bits in IRIX's PCI State value; the mapping from field value to byte count is not in a card document.
 - **Established.** Writing PCI State bit 20 from revision 5 forces 32-bit PCI operation, as in the
   bus-width section above. The manual says every PCI State bit is zero at reset and that the Miscellaneous
   Host Control reset leaves the register alone (Alteon p. 77).
@@ -115,7 +117,7 @@ For Tigon revision 5 and later:
   The next section records what the IRIX driver and its headers show of that convention, at the level
   of a software expectation, not a hardware specification.
 - **Unknown.** The manual does not define the firmware's command and event set, its statistics block, or the
-  firmware mode word that holds the descriptor word-swap and jumbo-fragmentation bits. The IRIX headers
+  firmware mode word that holds the descriptor word-swap and do-not-fragment-jumbo bits. The IRIX headers
   name them (see the next section), but nothing here checks them against the card.
 - **Unknown.** Which revision the board's card is. The manual records a second processor first in revision
   5, with revision 6 as the Tigon II, but does not say which revision is on the board.
@@ -353,8 +355,8 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   it and no held IRIX code tests bit 20. Settled by a firmware reference for the mode word, a manual statement of word
   placement with the word swap off, and the board's data-phase width.
 - **Unknown (what the descriptor word swap does).** `WORDSWAP_BD` (`0x4`; NetBSD `if_tireg.h` and Linux `acenic.h` name it)
-  is set by Linux and IRIX. The separate `0x200` bit is jumbo fragmentation, so `0x4000000c` already sets the word swap and
-  `0x4000020c` adds only the jumbo bit. What the bit does to descriptor words other than the 64-bit host-address pair, and
+  is set by Linux and IRIX. The separate `0x200` bit is do-not-fragment-jumbo (NetBSD `TI_OPMODE_DONT_FRAG_JUMBO`; IRIX's header names it the same way), a set bit meaning jumbo frames are not fragmented, so `0x4000000c` already sets the word swap and
+  `0x4000020c` adds only the do-not-fragment bit, which IRIX 6.5.30 sets. What the bit does to descriptor words other than the 64-bit host-address pair, and
   whether it acts on every 64-bit unit or only addresses, is recorded nowhere held. Alteon 020016 rev 1.04 p. 21 says the
   host descriptor layout is a software and firmware convention and points to a separate Host/NIC Software Interface
   Definition (not held); p. 22 allows swapping in groups of four or eight bytes but does not map this OPMODE bit to the two
@@ -492,8 +494,8 @@ subsystem carries the compiled `eg` driver object for IP27 (`usr/cpu/sysgen/IP27
 configuration file `var/sysgen/master.d/if_eg`, the headers for the driver and the Tigon interface, and the user programs
 `usr/etc/egcmd` and `usr/etc/egconfig`. No other subsystem on any disc references `if_eg`; the driver was folded into base
 somewhere in the 6.5.x stream (an older 6.5-base snapshot carries only an `if_eg2` shell). No separate firmware blob is on any
-disc; `egconfig` (113 KB) might embed one (public NetBSD's Tigon firmware is over 100 KB) but was not opened. The 007-3935
-software product is not held (only its 4-page manual). Unknown: where the downloadable firmware image comes from.
+disc. The firmware is inside `egconfig`: its 6.5.7 source includes the whole image as a compiled-in array set (a Tigon II image labelled release 12.4.3, start and text address `0x4000`, text length `0x117c0` bytes, read-only data from `0x157c0`, data from `0x16860`) and the program hands text, data and read-only data to the driver in one ioctl, which the driver later downloads at open (software expectation, IRIX 6.5.7 source; the loader and driver paths agree with the firmware-load description above). The shipped 6.5.30 `egconfig` (113 KB, roughly the size of those pieces plus the program) was not opened here because the file is not extracted into this repository's `root/`; that it carries the same release is inferred. An image labelled Tigon II fits the board feature list (two RISC processors) and the model's revision 6; it does not prove the board's chip revision. The 007-3935
+software product is not held (only its 4-page manual).
 
 `egconfig`'s synopsis is `egconfig [-l [0|1]] [-f [0|1]] [-q] interface-name` (board reset, disabling autonegotiation, disabling
 flow control; no transfer-unit option); `egcmd` names `LINK_PREF`, `DEBUG_SET`, `READ_MEM`, the trace, profile and statistics
@@ -688,5 +690,15 @@ Checklist: complete
 | Swap bits in the slot's Device register when the eg driver maps | A PROM listing of the Device setup, or a register read after the PROM has run |
 | How the firmware routes a received frame to the standard or jumbo ring | Firmware documentation or a capture of a mixed-size receive |
 | The EEPROM contents of the SGI board | A capture of its serial EEPROM |
+| Which Tigon revision the board's card is (the model presents revision 6; IRIX is built for 5; the shipped firmware image is labelled Tigon II) | A read of Miscellaneous Host Control bits 31 to 28 and the PCI revision byte on a real board |
+| Word placement of a 64-bit data phase with the DMA word swap off, and the board's data-phase width in an Origin 300 slot | A PCI trace of one DMA with distinct words on a real board, or a firmware reference for the mode word |
+| Which word of an eight-byte mailbox latches the event (the manual contradicts itself; the page's reading is inferred from Linux) | A PCI-level write of each word on a real board, watching the processor's event bit, or the Host/NIC interface definition |
+| Whether link-up is posted without a driver request and when it lands against firmware-up (the model posts it after the driver's negotiation request) | Host-memory capture of the event ring from reset on a real board with the link already up |
+| Layout of the firmware error event (event 7) payload | The Host/NIC definition, or provoking a fault on a real board and reading the event |
+| What the firmware does with a frame whose ring has no buffer, and which counter moves | Read the counter block while a driver stops replenishing one ring on a real board |
+| How often the firmware refreshes the head of the statistics block, and whether it writes the interface type, description, last-change, high-speed and promiscuous fields | Sample the host block at fixed intervals against known traffic on a real board |
+| Reset values of Miscellaneous Local Control, the general communication block and the mailboxes; the on-card SRAM size | A register and SRAM dump taken straight after a hard reset on a real board, before the driver loads firmware |
+| The SGI firmware's command and event opcode set against the public set | Extract the image from `egconfig` (or the 6.5.7 source's image tables) and compare its dispatch tables with the public command and event lists |
+| Whether the board's SRAM is synchronous and whether the firmware avoids the three Tigon II errata | The SRAM part number on the board, or the firmware's DMA setup in the extracted image |
 
 These items are also listed in [open-questions.md](../../questions/README.md).
