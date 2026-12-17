@@ -77,7 +77,7 @@ No erratum is published in the datasheet held. The IRIX driver rewrites the conv
 
 ## Board wiring
 
-Software expectation ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Unknown: the DZF and PDN connections and the output stage; would be settled by a board photograph or schematic.
+Software expectation ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Inferred: the driver does not drive PDN. The Revolution path it reads in full (`mad_init_revolution` and its GPIO helpers) writes only GPIO 1, 3, 4 to 6 and 22, so no listed pin is a power-down line; no other routine's GPIO writes were searched. Unknown: the DZF and PDN connections and the output stage; would be settled by a board photograph or schematic.
 
 ## Behaviour checklist
 
