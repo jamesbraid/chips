@@ -1,7 +1,7 @@
 <!-- generated from devices/tl16pir552/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3e2e50de5e5e0e4fa39c8450ad2520b250adcd93013d4b878cacd3fb64dce4f0 -->
+<!-- input sha256 237aba12dd9894d588c321015e34c3bee6b456342592208e7c86cd6e54618baa -->
 
 # TI TL16PIR552 dual UART and IEEE 1284 parallel port, parallel-port register contract (Fuel and Origin 200 board part)
 
@@ -36,7 +36,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `test_fifo` | 0x0 | rw | 8 |  | ecpcs_tfifo | unknown | established |  |
 | `data` | 0x0 | rw | 8 |  | ppcs | unknown | established |  |
 | `dsr` | 0x1 | r | 8 |  | ppcs | unknown | established |  |
-| `dcr` | 0x2 | rw | 8 |  | ppcs | unknown | established |  |
+| `dcr` | 0x2 | rw | 8 |  | ppcs | 0xc0 | established |  |
 | `epp_addr` | 0x3 | rw | 8 |  | ppcs | unknown | established |  |
 | `epp_data` | 0x4 | rw | 8 | 4 | ppcs | unknown | established |  |
 | `ecp_afifo` | 0x0 | w | 8 |  | ppcs_ecp | unknown | established |  |
@@ -54,7 +54,7 @@ Configuration register B, read only. Its IRQ-line sample bit depends on the boar
 
 ### Register `ecr`
 
-Extended control register. Its top three bits select the mode, which also decides what the other chip-select offsets hold. The two low bits are read only.
+Extended control register. Table 20 has no reset column; the mode summary (Table 14, p. 42) names mode 000 as the default, which fixes only the top three bits. Its top three bits select the mode, which also decides what the other chip-select offsets hold. The two low bits are read only.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

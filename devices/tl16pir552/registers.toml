@@ -86,7 +86,8 @@ offset = 2
 space = "ppcs"
 access = "rw"
 width = 8
-reset = "unknown"
+reset = 0xc0
+reset_from = "TI TL16PIR552 datasheet, Table 17, p. 44 (default column: bits 7 and 6 one, bits 5 to 0 zero)"
 grade = "established"
 from = "TI TL16PIR552 datasheet, p. 44"
 doc = "Parallel control register."
@@ -189,7 +190,7 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "TI TL16PIR552 datasheet, p. 45"
-doc = "Extended control register. Its top three bits select the mode, which also decides what the other chip-select offsets hold. The two low bits are read only."
+doc = "Extended control register. Table 20 has no reset column; the mode summary (Table 14, p. 42) names mode 000 as the default, which fixes only the top three bits. Its top three bits select the mode, which also decides what the other chip-select offsets hold. The two low bits are read only."
 
 [registers.ecr.fields]
 mode = { bits = [7, 5], grade = "established", enum = "ecr_mode", from = "TI TL16PIR552 datasheet, p. 45", doc = "Mode select. The value decides which register the chip-select offsets 0 and 1 answer as." }

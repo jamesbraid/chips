@@ -65,8 +65,10 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
 
 - After reset the UART registers match the TL16C450 set (p. 1). The active-high RESET input clears the UART and parallel-port
   registers; control outputs are open-drain in Centronics mode and push-pull otherwise (p. 5).
-- DSR: bit 7 default per Table 16, bits 1 and 0 clear. DCR: bits 7 and 6 set, bits 5 to 0 clear, so `0xc0` (Table 17, p. 44).
-- ECR: mode bits and DMAEN reset to 0 (Table 20, p. 45), which selects the standard mode.
+- DSR: Table 16 (p. 43) gives bits 1 and 0 a default of 0; the bit 7 cell reads "Default" without a value and bits 6 to 3 show no default (they follow the input pins), so the register's
+  reset value is not fully stated. DCR: bits 7 and 6 set, bits 5 to 0 clear, so `0xc0` (Table 17, p. 44, default column).
+- ECR: Table 20 (p. 45) has no reset column. The mode summary (Table 14, p. 42) names mode `000`, standard Centronics, as the default, which fixes bits 7 to 5; the other bits' reset values
+  (DMAEN, SERVICEINTR, FULL, EMPTY) are not stated. Inferred: DMAEN clear, since DMA is off in the default mode.
 - CNFGA reads `0x1f`. CNFGB reads bit 7 clear, bit 6 the sampled IRQ line, bits 5 to 3 `001` (IRQ7), bits 2 to 0 `011` (DMA 3)
   (p. 44). The IRQ-line sample depends on the board.
 - Unknown: the value of every register on a Fuel or Origin 200 board at power-on, since RESET wiring is a board fact;
@@ -82,10 +84,10 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
   [IOC3 pages](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources)): it asks whether the board's IOC3 enables subdevice 6, maps the first `0x20180` bytes of the IOC3 window, reads ECR and requires FIFO empty set and FIFO full clear, writes
   ECR `0x34` (bidirectional mode `001`, the fault and service interrupts disabled) and checks that FIFO empty still reads 1, then writes ECR `0x54` (parallel FIFO mode `010`, still no DMA, fault and service interrupts disabled) and connects its handler to the IOC3
   interrupt sources in mask `0x3c0000`. It never selects ECP mode (`011`). DMA is only ever armed toward the peripheral: before it IRIX clears DCR bit 5 (forward direction) and
-  the IOC3 DMA direction bit. The object also has negotiation routines (`plp_negotiate`, `plp_revtofwd`) whose reverse-direction reads, if any, were not read for this page (unknown).
+  the IOC3 DMA direction bit. The object also has two IEEE 1284 handshake routines, both read in the IP35 `ecpplp.o`. `plp_negotiate(request)` writes the request byte to the data port (window offset `0x20150`), sets DCR bit 1 (AUTOFD) and clears bit 3 (SELECT), then polls DSR (`0x20151`) until bits 5 to 3 (PERROR, SELECT, FAULT) all read 1 (up to 3500 tries, 10 microseconds apart); it pulses DCR bit 0 (STROBE) for one microsecond, clears DCR bits 1 and 0, and for the ECP request value `0x10` checks that DSR bits 7, 5 and 4 read `1001` (mask `0xb0`, value `0x90`) and waits for DSR bit 6 (ACK); it then sets DCR bit 1 and waits for DSR bit 5, clears DCR bit 1 and records state 5. `plp_revtofwd` (reverse to forward turnaround) sets DCR bit 2, tests DSR bit 6, waits one microsecond and tests DSR bit 5; on success it records state 5. Neither routine reads the data port or FIFO, so IRIX issues no reverse-direction data read in these routines. Software expectation (disassembly).
 - Reverse transfers (the part, established; the model, approximation): in ECP reverse mode the peripheral's bytes enter the 16-byte FIFO, with run-length expansion (p. 42), and the host reads them out by FIFO access or DMA.
   The QEMU model has no peripheral behind the port, so a reverse transfer stays armed and nothing arrives. No held software exercises it.
-- Unknown: the firmware's own initialisation of this part on Fuel or Origin 200. A string search of the IP35 PROM image (`ip35prom.img`; whether it is the Fuel's build was not checked) finds no parallel-port or printer text, which does not show that the PROM leaves the port alone; would be settled by a disassembly of the PROM for accesses at IOC3 offsets `0x20150` to `0x2015a`, not yet done.
+- Unknown: the firmware's own initialisation of this part on Fuel or Origin 200. A string search of the IP35 PROM image (`ip35prom.img`; whether it is the Fuel's build was not checked) finds no parallel-port or printer text, which does not show that the PROM leaves the port alone. A scan of the CPU PROM segment and the nested decompressed I/O PROM image (both disassembled as big-endian MIPS) for a `lui 0x2` followed within a few instructions by a displacement or immediate of `0x140` to `0x170` found none, but the scan has no positive control for other ways to build that address, so it does not show absence; would be settled by tracing the PROM's IOC3 access helpers for window offsets `0x20150` to `0x2015a`.
 
 ## Interrupts and DMA
 
@@ -118,8 +120,8 @@ Not applicable to the part: the registers are single bytes. How IOC3 swaps the D
 
 - The 10 microsecond EPP timeout is the only timing the register contract states (p. 43).
 - Mode switching is constrained as in [Bring-up sequence](#bring-up-sequence).
-- Unknown: reset-to-first-access delay and the EPP and ECP strobe timing beyond the TI figures; would be settled by the datasheet's electrical
-  tables, not carried onto this page, or a logic-analyser capture on a board.
+- The datasheet's electrical tables state: RESET pulse at least 1 microsecond (tw3, p. 10); PINTR delay from FAULT or ACK 20 ns and pulse width 80 to 100 ns (td26, td27, tw4, p. 11); an EPP write or read cycle that times out between 10 and 12 microseconds after IOW or IOR falls without BUSY rising (td32, td45, p. 12). Established for the part.
+- Unknown: a reset-to-first-access delay (the datasheet gives none) and the board's reset wiring; would be settled by a logic-analyser capture on a board.
 
 ## Revision differences
 
@@ -134,7 +136,7 @@ Not applicable to the part: the registers are single bytes. How IOC3 swaps the D
 
 ## Errata and driver workarounds
 
-- Unknown: any TI errata for SLLS222A; would be settled by a TI errata sheet, none held in the Library.
+- Unknown: any TI errata for SLLS222A; a Library search for errata or an application note for the part found none; would be settled by a TI errata sheet.
 - No SGI driver workaround for this part is known; the IRIX `ecplp` readings are on [the `ecplp` page](../ecplp/README.md#software-expectations).
 
 ## Fuel wiring (unknown)
