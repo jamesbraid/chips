@@ -133,7 +133,7 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 
 ## Revision differences
 
-- R12000 and R12000L: NEC UM4 reprints chapter 9 including both matrices unchanged and Appendix B lists no change to secondary-cache error protection. Inferred equal to the R10000.
+- R12000 and R12000L: NEC UM4 reprints chapter 9 including both matrices unchanged and Appendix B lists no change to secondary-cache error protection. Inferred equal to the R10000. One Appendix B item touches delivery: on the R12000, when a cache error is detected, all instruction graduation is inhibited from the following cycle (B.18, printed p. 353), so fewer instructions graduate between detection and the exception than on the R10000 (inferred).
 - R12000A: adds a read-only 9-bit syndrome of the most recent secondary data error in performance control 0 bits 31:23. Established (NEC UM4 Appendix C, printed p. 358). See [the R12000A page](../r12000a_variant/README.md).
 - R14000 and R16000: no manual for either is held (the Library was searched under both names and the NEC and MIPS manuals for the R10000 and R12000 family are the latest). IRIX reads the syndrome field on every implementation `0x0f` part, which makes its presence a software expectation; matrices and delivery are inferred unchanged. Unknown: a published R14000 or R16000 user's manual or a fault-injection capture would settle it.
 
