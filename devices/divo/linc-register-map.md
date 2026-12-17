@@ -27,7 +27,7 @@ the driver's literals; names in the second column are mine, chosen from what the
 | `0x07800000` | 32-bit, read-modify-write | LINC control: see section 2 | SE |
 | `0x07800008` | 32-bit write | `0x7bd83f02` at attach, `0x7bd00002` in the boot-mode sequence | SE |
 | `0x07800018` | 32-bit, write and read | LINC status/acknowledge: see section 2 | SE |
-| `0x07800020` | 32-bit, read-modify-write | LINC interrupt control: bits 21:20 set at attach and in boot mode, cleared on release | SE (bits), I (they mask the two interrupt sources) |
+| `0x07800020` | 32-bit, read-modify-write | LINC interrupt control: bits 21:20 set at attach and in boot mode, cleared on release. Neither `lincprom` nor `divofw` has an access at this offset (found by scanning for base-plus-offset accesses to the board's LINC window; a computed address would be missed), so it is driver-only | SE (bits), I (they mask the two interrupt sources) |
 | `0x07800100` | 32-bit write | `0x01000000` (boot-mode sequence) | SE |
 | `0x07800200` | 32-bit write | `0x0001f820` (byte-bus setup) | SE |
 | `0x07800220` | 32-bit write | `0x20000000` (boot-mode sequence) | SE |
@@ -50,13 +50,14 @@ index (the position is BAR1 in standard configuration space, and the code treats
 | `[0x07800000]` bit 0 | cleared by the byte-bus setup | SE |
 | `[0x07800000]` bit 1 | pulsed (set, then cleared) in the byte-bus setup; cleared once more at attach | SE |
 | `[0x07800000]` bits 3:2 | pulsed at attach on pipe 0 only (set bit 2, then restore); cleared on release from reset | SE |
-| `[0x07800000]` bit 6 | read after the release-from-reset clears bits 3:2: if set, the reset ioctl fails with `EBUSY` and the video library retries up to 200 times at 100 ms; a model should read it as 0 | SE (use), I (meaning "board still coming up") |
+| `[0x07800000]` bit 6 | read after the release-from-reset clears bits 3:2: if set, the reset ioctl fails with `EBUSY` and the video library retries up to 200 times at 100 ms; a model should read it as 0. On the board side, the boot PROM's reset code stores `0x40` to this word (offset 0 of the same LINC window, at `0xa7800000` in the board's own address space) before it does anything else, and `divofw`'s `main` clears the bit (read, and with `~0x40`, write) once its mailbox and DMA set-up have returned (`0x80000558`..`0x80000568`) | SE (use and both board-side accesses), I (meaning "board still starting"; that the board's word and the host's offset 0 are one register, from the board writing `0x7bd83f02` to offset 8 exactly as the driver does at attach) |
 | `[0x07800000] = 0x00800018` | boot-mode sequence start | SE |
 | `[0x07800018]` write `0x00300000` | clear status bits 21:20 (attach, release from reset) | SE |
 | `[0x07800018]` write `0x00100000` | acknowledge the interrupt: the handler writes it, reads the register back and repeats while bit 20 stays set | SE |
 | `[0x07800018]` bit 20 | interrupt pending, write 1 to clear (inferred from the loop) | I |
 | `[0x07800018]` bit 21 | firmware panic: if set the handler writes `0x00200000` and runs the panic path (logs "firmware crash", masks bits 21:20 again, wakes every waiter, restores the four block-slot semaphores, posts a fatal event of size 0x80 with code 0x35; see the [datasheet](README.md) section 5a) | SE (use), I (name) |
 | `[0x07800018] = 0x01000000` | boot-mode sequence | SE |
+| board side of `[0x07800018]` | `divofw` raises the interrupt by writing `0x00100000` to its own `0x18` when bit 20 is not already set, after a 1 microsecond delay (`host_interrupt_ready`, `0x80006f84`; also `0x80004094`). Its exception handler writes `0x00200000`, flushes the data cache and halts (`0x80023448`..`0x8002345c`), the only `0x00200000` write to this register in `divofw` | SE (code), I (that the board's write and the host's read are the same register, as for offset 0) |
 
 The LINC raises PCI INTA on its own device: the driver allocates one interrupt per pipe (names `divo_0 a`, `divo_1 a`)
 and connects `divo_intr_0` and `divo_intr_1`. A model must drop the line when `[0x07800018]` bit 20 is cleared and
