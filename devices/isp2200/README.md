@@ -26,8 +26,8 @@ documents:
 - the QLogic QLA2200 board family installation guide, FC0151103-00 D (2000), which gives board RAM and NVRAM sizes
   and the interrupt line but no programming detail.
 
-Those are software expectations. A value two drivers agree on is graded software expectation, and that means the drivers
-agree and work against real adapters. It does not prove the reset value, the timing, or any behaviour the drivers
+Those are software expectations. A value two drivers agree on is graded software expectation here, and that means the drivers
+agree and work against real adapters. `registers.toml` and `registers.md` call the same two-driver agreement `established`; that is their local scale for driver agreement, so a row they grade established is a software expectation on this page, and neither is a manual or a measurement. It does not prove the reset value, the timing, or any behaviour the drivers
 never exercise. A value one driver uses is inferred.
 
 ## Sources and examined revisions
@@ -55,7 +55,7 @@ file by symbol was read; the payloads were not.
 
 ## Identity and the register window
 
-The part identifies as `1077:2200`. All three public drivers match on vendor and device only. NetBSD reads the PCI revision byte for every part, stores it and prints it in its attach banner, but branches on it only for the ISP2100 and the 2300 family, so no public driver uses it to tell an ISP2200 apart; Linux and OpenBSD do not read it for this part. IRIX 6.5.30's driver reads the revision from PCI configuration, and what it does with it is not known. The revision byte and the class code of the fitted part are unknown. Fibre Channel class `0x0c04` is the natural value, and no source states it. The pci.ids entry for `1077:0002` names a retail QLA2200 board. The I-brick card's subsystem IDs are not known. 
+The part identifies as `1077:2200`. All three public drivers match on vendor and device only. NetBSD reads the PCI revision byte for every part, stores it and prints it in its attach banner, but branches on it only for the ISP2100 and the 2300 family, so no public driver uses it to tell an ISP2200 apart; Linux and OpenBSD do not read it for this part. IRIX 6.5.30's driver reads the revision from PCI configuration (IP35 `qlfc.a`, `qlfc_setup_pci`: a one-byte read of offset 8, stored as a halfword in the adapter record) and never uses it: no load of that field appears anywhere in the archive (software expectation, static search of the disassembly). The revision byte and the class code of the fitted part are unknown. Fibre Channel class `0x0c04` is the natural value, and no source states it. The pci.ids entry for `1077:0002` names a retail QLA2200 board. The I-brick card's subsystem IDs are not known. 
 (Software expectation for the driver behaviour; unknown for the values. A PCI configuration capture from the same board, or a QLogic PCI datasheet, would settle them.)
 
 BAR0 is an I/O-space BAR and BAR1 a memory-space BAR. The drivers read the same window through either. Linux uses
@@ -169,7 +169,7 @@ While the RISC is held in reset, mailbox 0 reads `0x0004`. After a release, Linu
 
 ### Product ID and reset mailboxes
 
-Three drivers read mailboxes 1 to 3 after a reset. These are the values they check:
+Linux and NetBSD read mailboxes 1 to 3 after a reset; OpenBSD reads them at attach, before any reset. These are the values they check:
 
 - mailbox 1: `0x4953`, which reads as `IS`;
 - mailbox 2: `0x5020`, which reads as `P ` (OpenBSD requires it; Linux also accepts zero);
@@ -204,7 +204,7 @@ The commands the drivers send, with grades:
 | `0x000B` | load RAM by DMA, as `0x0009`, with RAM address bits 31 to 16 in mailbox 8 (Linux only) | inferred |
 | `0x001F` | firmware status; OpenBSD reads the outstanding-command maximum from mailbox 2 | inferred |
 | `0x0028` | get firmware options (Linux, before init) | inferred |
-| `0x0038` | set firmware options in mailboxes 1 to 3 (OpenBSD) | inferred |
+| `0x0038` | set firmware options in mailboxes 1 to 3 (OpenBSD and Linux) | software expectation |
 | `0x0060` | initialize firmware from the initialization control block | software expectation |
 
 The drivers also send Fibre Channel commands (loop ID, port database, login, name server, link status and others) that
@@ -381,7 +381,7 @@ Two things about the pointer registers are shown by the driver code and not by a
 
 - Linux and OpenBSD both write mailbox 4 with no doorbell, as a producer update.
 - Linux writes all 24 mailboxes on every command, so mailbox 4 is written as zero inside a command as well.
-- Linux's `qla2x00_config_rings` writes 0 to all four ring pointers (on the 2200 these are mailboxes 4 and 5) before every INIT FIRMWARE, with no doorbell. On the firmware-load path this follows the soft reset, so no queue is initialized yet. When the NVRAM host parameters have bit 4 set on a 2100 or 2200, Linux skips both the soft reset and the download if the code already in RAM verifies, so the same writes would land on initialized queues; what they do there is unknown.
+- Linux's `qla2x00_config_rings` writes 0 to all four ring pointer names (on the 2200 they resolve to two registers: request in and request out are both mailbox 4, response in and response out both mailbox 5) before every INIT FIRMWARE, with no doorbell. On the firmware-load path this follows the soft reset, so no queue is initialized yet. When the NVRAM host parameters have bit 4 set on a 2100 or 2200, Linux skips both the soft reset and the download if the code already in RAM verifies, so the same writes would land on initialized queues; what they do there is unknown.
 - A command whose result includes mailbox 4 or 5 overlaps the queue-pointer registers. Linux's About Firmware reads mailboxes 0 to 6 back, so it asks for both. Before INIT FIRMWARE the two mailboxes are plain storage (Linux's register test writes `0x55AA` and `0xA5A5` to mailboxes 4 and 5 and reads them back before any queue exists). What a read of either returns between a command's result and the next queue update is unknown.
 
 Whether a pointer write that lands between a mailbox 0 write and the doorbell is taken as a pointer or as a command
@@ -394,7 +394,7 @@ missed by Linux, which is a Linux limitation.
 
 ### Command entry
 
-Request type `0x19` is the command entry for 64-bit segment addresses (software expectation). The layout the drivers agree on
+Request type `0x19` is the command entry for 64-bit segment addresses (software expectation; `established` in `registers.md`, which is the same two-driver agreement). The layout the drivers agree on
 for the fields they use:
 
 | Offset | Size | Field |
@@ -544,7 +544,7 @@ count and delay, hard address, inquiry data, login timeout, extra firmware optio
 block (`qla.c:573-584`). The shipped PROM and IRIX drivers read bytes 18 to 25 and the checksum only.
 
 The EEPROM part is a 256-byte microwire device. Its class, 93C66 or another, is inferred from the command format and
-no part list was read. Whether a real part drives a dummy zero before the first data bit is unknown.
+no part list was read. Whether a real part drives a dummy zero before the first data bit is unknown; it would be settled by the EEPROM's datasheet once its part number is known (the 93C66 family drives one in its read cycle), or by a logic-analyser capture of the NVRAM data line during a read.
 
 The contents of the I-brick card's own NVRAM are unknown. No public source records them.
 
@@ -668,7 +668,7 @@ register write, which is not part of the contract): eleven command bits most sig
 each bit D written as `(D << 2) | 2`, `(D << 2) | 3`, `(D << 2) | 2`; then sixteen data bits, most significant first, each as write 3, read the register and take
 bit 3, write 2; then deselect (write 0). Both shipped drivers read words 0 to 127 on this part (IRIX starts at word 128 only for the later device id `0x2312`,
 function 1). A word is stored little-endian (the PROM stores the halfword big-endian and swaps the eight name bytes it uses, with the same result). The part is a
-256-byte microwire EEPROM (93C66 class inferred). Unknown: whether a real part drives a dummy zero before the first data bit.
+256-byte microwire EEPROM (93C66 class inferred). Unknown: whether a real part drives a dummy zero before the first data bit; settled by the EEPROM part's datasheet or a logic-analyser capture of the data line.
 
 **Image layout and what each driver checks.** Bytes 0 to 3 `ISP ` and byte 4 version at least 1 (Linux only); bytes 18 to 25 the port name, big-endian (PROM, IRIX,
 Linux); bytes 250 to 253 the subsystem vendor and device (nobody here reads them; inferred from Linux's structure); byte 255 the checksum (IRIX and Linux as part of
@@ -707,7 +707,7 @@ printed line per send and nothing else. The probe-time send happens only when `0
 untagged). In the bus probe the driver first sets the port's stored throttle to 1 (a throttle of 1 matches an untagged device, inferred) and then sends `0x39`. The driver's record of depth and throttle is filled before the send, from the `0x29` reply (or 256 and 255 when `0x29` fails), and the `0x39` routine only reads it. NetBSD's table lists `0x39` with inputs m0 to m3 and outputs m0 to m2 and uses it on SCSI parts with m1 = channel, target and LUN, m2 depth, m3 throttle; Linux's
 `qla1280` does likewise; no public Fibre Channel driver sends it and Linux's Fibre Channel driver and OpenBSD define no such mailbox command. A completion below `0x4000` or
 above `0x7fff` that is not an event code prints an "unexpected status" line and the command never completes (the polled wait gives up after about 10 s). Unknown: the real
-status for a present port, an absent port and out-of-range depth or throttle; the PROM's use of `0x39`.
+status for a present port, an absent port and out-of-range depth or throttle. The PROM's use of `0x39`: the seven commands found through its helpers do not include it, so it is inferred not to send it; a direct call or an indirect path would not appear in that search, and a scan of the unpacked PROM 6.210 payload for every mailbox-send call site would settle it.
 
 **Differences between the three public consumers.** Linux writes zero into m4 and m5 on every command and does producer writes without a doorbell; OpenBSD writes m4 = m5 = 0
 as INIT_FIRMWARE inputs and writes all four pointers 0 in its soft reset; NetBSD writes all four pointers 0 right after the release (`isp.c:642-645`). Initialise-firmware input
@@ -742,7 +742,7 @@ All of this is software expectation from the pinned Linux, OpenBSD and NetBSD dr
 - **GPIO.** `0xCC` data and `0xCE` enable carry board LED bits `0x00C0` (Linux and OpenBSD name them; inferred).
 - **Gap `0x20` to `0x94`.** Linux has 59 reserved words after mailbox 7. NetBSD's mailbox table puts mailboxes 8 to 11 at `0x20` onward but never uses them on this part, and its reset path writes the DMA-engine control registers that resolve to `0x20`, `0x40` and `0x60`. A register in this range is therefore the only named use.
 - **Not the 2300 layout.** Linux's 2300 map puts queue registers and 32 mailboxes at other offsets; NetBSD labels `0x10` as the request-in register "specific to the 2300". On the 2200, `0x10` to `0x16` are mailboxes 0 to 3. Linux's comment calls mailbox 23 (`0xFE`) a probe register; the total window is exactly `0x100` bytes (checked by compiling Linux's field list).
-- **Soft reset side effects.** The drivers rewrite the interrupt control, interrupt status, semaphore and NVRAM port after a soft reset and none reads them first, so their post-reset values are inferred zero. Every consumer re-initializes the queues after a reset, so a later INIT FIRMWARE must work from scratch (software expectation).
+- **Soft reset side effects.** The drivers rewrite the interrupt control, interrupt status, semaphore and NVRAM port after a soft reset and none reads them first, so their post-reset values are unknown: the drivers' writes give no value. Every consumer re-initializes the queues after a reset, so a later INIT FIRMWARE must work from scratch (software expectation).
 - **Self-test codes.** Linux names mailbox 0 values `0` "firmware alive", `1` "checksum error" and `4` busy (`qla_def.h` lines 1130-1132). Where `0` and `1` appear is unknown. Mailbox 4 after reset is recorded by Linux as product-ID word 3 and never tested.
 - **HCCR read bits.** NetBSD names bit 6 "reset in progress"; OpenBSD names bit 4 "RISC external"; its meaning is unknown. Linux treats a paused status seen during an interrupt as a fault and resets the RISC. OpenBSD's comment on writing `0x4000` between reset and release is "from isp(4)".
 - **Debounced reads.** Linux debounces mailbox 4 and 5 reads when a command asks for them back. OpenBSD reads queue pointers twice until two reads agree only on the 2100 (`qla_read_queue_2100`) and prints "queue ptr unstable" only on that path. No driver shows an unstable 2200 read.

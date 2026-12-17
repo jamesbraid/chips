@@ -277,9 +277,9 @@ doc = "Read the firmware options words kept by the firmware. Linux sends it befo
 
 [constants.OP_SET_FIRMWARE_OPTIONS]
 value = 0x0038
-grade = "inferred"
-from = "OpenBSD qla set-options call during attach"
-doc = "Store firmware options in mailboxes 1 to 3. OpenBSD treats a refusal as a failed attach."
+grade = "established"
+from = "OpenBSD qla set-options call during attach; Linux qla2xxx set-firmware-options call"
+doc = "Store firmware options in mailboxes 1 to 3. OpenBSD treats a refusal as a failed attach; Linux also sends mailbox 12 as zero and mailboxes 10 and 11 on this class of part."
 
 [constants.OP_INIT_FIRMWARE]
 value = 0x0060

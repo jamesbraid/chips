@@ -1,7 +1,7 @@
 // @generated from devices/isp2200/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 25a998dedd313ff21d1b53226cd2a6032d477219d8ee05e36c714d5d4a76e4ef
+// input sha256 de0f767c4d66e73dbfdcab719f9f5d18b4d5864cfd95c4ab584e17a39ede47a5
 // QLogic ISP2200 Fibre Channel host adapter (PCI 1077:2200), the host interface the public drivers use
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -313,7 +313,7 @@ pub const OP_LOAD_RAM_EXT: u32 = 0xb; // inferred
 pub const OP_MAILBOX_TEST: u32 = 0x6; // inferred
 pub const OP_NOOP: u32 = 0x0; // established
 pub const OP_READ_RAM_WORD: u32 = 0x5; // inferred
-pub const OP_SET_FIRMWARE_OPTIONS: u32 = 0x38; // inferred
+pub const OP_SET_FIRMWARE_OPTIONS: u32 = 0x38; // established
 pub const OP_VERIFY_CHECKSUM: u32 = 0x7; // established
 pub const OP_WRITE_RAM_WORD: u32 = 0x4; // established
 pub const PCI_BAR_IO_CONFIG_OFFSET: u32 = 0x10; // established
