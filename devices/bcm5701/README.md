@@ -371,7 +371,7 @@ Checklist: complete
 | Whether the B5 data-corruption errata affect the IO9's bridge | a DMA stress test through the model of that bridge, or SGI's field notes |
 | The 64-bit data-phase and lane behaviour of this chip behind the PIC on a little-endian CPU | the PIC lane question (rule R) |
 | What bit 1 of PHY register `0x10` does on the integrated PHY (set by one id-table flag byte) | the PHY's datasheet, or a read of the register in both settings on a real part |
-| Which software read NIC SRAM in descending order from `0x60c` to `0x5d8` in an earlier model trace | the trace's caller; not in IRIX's reset or init routines |
+| Which software read NIC SRAM in descending order from `0x60c` to `0x5d8` in an earlier model trace | the trace's caller. The range lies inside the statistics block (`0x300` to `0xaff`). The only NIC-memory accesses found in the IP35 `if_tg.o` are the ascending word writes that zero that block in `tg_init_card`, and the mailbox handshake; no routine reads `0x5d8` to `0x60c` in descending order (software expectation, static search of the window base and its displacements, IP35 object). The reader is probably not the IRIX driver; the trace's guest program counter at the first read would name it |
 | Which subsystem id row an IO9, Origin 200 or Octane card carries | a configuration dump of offsets `0x2c` to `0x2f` |
 | Whether the bridge delivers 64-bit descriptor values unchanged on each IRIX path | the PIC page's byte-lane question |
 | The latency of the DMA terms from mailbox write to status update | a real-time-counter measurement on an IO9 |
