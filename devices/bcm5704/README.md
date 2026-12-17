@@ -107,8 +107,7 @@ what differs or must be present for the 5704 is listed here.
   reads the chip revision from PCI config `0x68` (`MISC_HOST_CTRL`) bits 31:16 and decodes the ASIC family from
   it. For the 5704 the family code is `0x02` and the full ids are `0x2000` (A0), `0x2001`, `0x2002`, `0x2003`, `0x2100` (B0)
   (`tg3.h`, lines 147 to 150 and 201 to 202). The 5701 family code is `0x00` (A0 `0x0000`, B0 `0x0100`, B2 `0x0102`, B5 `0x0105`).
-- Memory BAR 0 holds the register file; the driver maps whatever the BAR holds and does not read its size, which is
-  **unknown** here. It also needs bus-master enable and memory enable in the command register. Other BARs are unused.
+- Memory BAR 0 holds the register file; the driver maps whatever the BAR holds and does not read its size. PG105 (printed p. 203, Figures 77 and 78) gives a 64 KB block in standard mode, so the BAR's first programmable bit is bit 16 (probe mask `0xffff0000`), type 64-bit memory (type bits `10`), non-prefetchable; flat mode asks for 32 MB (the guide's figure label says 2M for `0x02000000`, which is 32 MB). IRIX assumes the standard mode (it maps the 64 KB window, PCI state bit 8 clear). Established for the chip family; the guide does not give a separate 5704 figure. It also needs bus-master enable and memory enable in the command register. Other BARs are unused.
 - PCI-X capability: for the 5700 to 5704 and the 5780 class the driver fails the probe with `Cannot find PCI-X capability,
   aborting` if the capability is missing, even on a conventional PCI bus (`tg3_get_invariants`, line 16606). The
   PCI-X mode flag is set when `TG3PCI_PCISTATE` (config `0x70`) bit 2 (conventional PCI mode) is **clear**. On a 66 MHz
@@ -121,7 +120,7 @@ what differs or must be present for the 5704 is listed here.
   channel mask. The driver reads it through the memory BAR, not config space (`tr32`, `tg3_get_device_address`), so BAR 0
   offset `0xb8` must show the same value. It uses bit 2 to pick the NVRAM station-address offset (below). The dual-MAC modes of the chip are on `p.25@PG105`, Figure 8: both
   MACs as functions 0 and 1; only A as function 0; only B, answering as function 0; or one config space with two BARs.
-  The 330 shows the first. Established for the modes; observed for the 330's choice.
+  The 330 console shows two functions at one slot, which fits the first mode (both MACs enabled, each its own config space and BAR) and not the BAR-XBAR mode (one function) or the single-MAC modes; that is a reading of an unidentified two-function device, so it is inferred for the 330 and says nothing about the dual-MAC control value of a BCM5704 specifically. Established for the modes.
 - Sibling function: `tg3_find_peer` (line 16113) looks for another function in the same device slot; if there is none the
   driver treats the chip as a single-port 5704 (`pdev_peer == pdev`). It uses the peer for aux power sequencing and
   not for traffic.
@@ -139,7 +138,7 @@ signature word at `0x0b54` is `0x4b657654` ("KevT"); when present the driver rea
 | Item | BCM5701 | BCM5704 | Rating |
 |---|---|---|---|
 | Functions | one | two (dual MAC), each its own config space and BAR | software expectation; established for the chip (`p.25@PG105`) |
-| Interrupt pin | INTA | INTA for function 0, INTB for function 1 | observed on the 330 |
+| Interrupt pin | INTA | INTA for function 0, INTB for function 1 | established for the chip (PG105 "PME, INTA": MAC A's INTA is on INTA, MAC B's on INTB); the 330 console shows INTA and INTB on its two functions, which fits but does not identify the part |
 | ASIC family code in `MISC_HOST_CTRL` bits 31:28 | `0x0` | `0x2` | software expectation (`tg3_asic_rev`, `tg3.h` line 3447) |
 | Station address source | NIC SRAM mailbox (`0x0c14`, high half `0x484b`), then NVRAM offset `0x7c`, then the MAC address registers | the same chain, but the NVRAM offset is `0xcc` when `DUAL_MAC_CTRL` bit 2 is set; the driver takes the NVRAM lock first and resets the NVRAM interface if it cannot | software expectation (`tg3_get_device_address`, line 17107) |
 | NVRAM | none: the driver uses the serial EEPROM path (`GRC_EEPROM_*`) only | `NVRAM_CMD`/`NVRAM_CFG1` interface, flash or EEPROM; the driver takes an arbitration lock (`NVRAM_SWARB`: set `SWARB_REQ_SET1`, wait up to 160 ms for `SWARB_GNT1`) before reading | software expectation (`tg3_nvram_init`, line 15066; `tg3_nvram_lock`, line 3131) |
@@ -174,9 +173,9 @@ The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in al
 | DMA swap group in the mode register `0x6800` (`0x36`) | cleared | set in conventional PCI mode (config `0x70` bit 2 set), cleared in PCI-X mode |
 | Bridge byte-stream flag (`0x1000`) | not added | added in conventional PCI mode |
 | Bridge virtual-channel flag | `0x02000000` | `0x01000000` for function 0, `0x02000000` for function 1 |
-| DMA read/write control, config `0x6c` | conventional PCI `0x765b0480`, PCI-X `0x764b0080` | `0x76800080` plus `0x1b0400` in conventional PCI (`0x769b0480`) or plus `0x181200` and `0x30000` in PCI-X (`0x769b1280`); includes assert-all-byte-enables (`0x800000`); a driver parameter can replace the low 24 bits |
+| DMA read/write control, config `0x6c` | conventional PCI `0x765b0480`, PCI-X `0x764b0080` | `0x76800080` plus `0x1b0400` in conventional PCI (`0x769b0480`) or plus `0x181200` and `0x30000` in PCI-X (`0x769b1280`); includes assert-all-byte-enables (`0x800000`); the per-card parameter `dma_rw_ctrl` (set from the `tgconfig` command; the driver logs "Setting dma_rw_ctrl") replaces the low 24 bits when nonzero |
 | Mbuf pool length `0x440c` | `0x18000` | `0x10000` |
-| NVRAM strap `0x7014` | not read | read at attach; its low byte selects the NVRAM or EEPROM route of the driver's ioctl EEPROM routine |
+| NVRAM strap `0x7014` | not read | read at attach, low byte kept. It is the NVRAM configuration register (`NVRAM_CFG1`); bit 0 set (flash interface enabled) sends the driver's ioctl EEPROM read through the NVRAM command interface (arbitration request `2` to `0x7020`, wait for grant `0x200` for up to 1000 passes of 20 us, address to `0x700c`, command `0x198` to `0x7000`, poll done bit `0x8` up to 1000 passes of 10 us, data from `0x7010`, then release with `0x20`); bit 0 clear sends it through the serial EEPROM registers (`0x6838`, `0x683c`). Bit 1 (buffered mode) selects the Atmel page translation: address becomes `(address / 264) << 9 + address % 264`, the same translation `tg3` applies to an AT45DB0x1B. The vendor field is not decoded (software expectation, `if_tgattach`, `tg_read_eeprom`) |
 | PHY | integrated copper | the copper part uses the copper routine; the `10a9:8014` S part uses the fibre routine |
 
 The station address is read from the registers at `0x410` as on the BCM5701, once per function from that function's own BAR with its own cached copy ([BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix)); the `0xcc` NVRAM offset below is `tg3`'s, not IRIX's. The swap decision does not depend on which function a 5704 is; the function selects the virtual-channel flag.
@@ -194,10 +193,10 @@ Descriptor layout and the station-address route are the same as for the BCM5701:
 The register file, reset values, status block, interrupt acknowledge, descriptors, byte-swap groups and multicast hash are the BCM57XX family's and are written once on [the BCM5701 page](../bcm5701/README.md). For this part:
 
 - Reset values: Broadcom's guide (PG105) gives an "Init" column per register ([BCM5701 reset values](../bcm5701/README.md#reset-values)). The boot-code handshake after reset is the BCM5701's ([Reset, firmware handshake, NIC memory](#reset-firmware-handshake-nic-memory)).
-- Interrupts: each function raises its own pin, INTA for function 0 and INTB for function 1 (observed on the 330 console). The claim, mask and acknowledge sequence is the family's ([Interrupt acknowledge](../bcm5701/README.md#interrupt-acknowledge)); `tg3` additionally uses the status tag in tagged mode. Software expectation for `tg3`, established for the registers by PG105.
+- Interrupts: each function raises its own pin, INTA for function 0 and INTB for function 1 (established for the chip by PG105 "PME, INTA"; the 330 console shows the same two pins on an unidentified two-function device). The claim, mask and acknowledge sequence is the family's ([Interrupt acknowledge](../bcm5701/README.md#interrupt-acknowledge)); `tg3` additionally uses the status tag in tagged mode. Software expectation for `tg3`, established for the registers by PG105.
 - DMA, descriptors and error attention: the same as the BCM5701 ([descriptors](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix), [error behaviour](../bcm5701/README.md#error-behaviour)). The 5704 in PCI-X mode needs the DMA read/write control values in [What differs from the BCM5701](#what-differs-from-the-bcm5701-in-the-driver).
 - Byte order: the card holds descriptors and payload big-endian internally; the swap groups IRIX sets for the 5704 are in [What IRIX's `tg` driver does](#what-irixs-tg-driver-does-for-the-bcm5704-and-bcm5704s) and the full rule on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group).
-- Multicast hash: the same 128-bit table and CRC rule ([multicast hash](../bcm5701/README.md#multicast-hash)). Dual-MAC parts have one table per MAC; PG105's per-function wording was not read for this page, so that is unknown.
+- Multicast hash: the same 128-bit table and CRC rule ([multicast hash](../bcm5701/README.md#multicast-hash)). Each MAC has its own register file and BAR (PG105 Table 11, "each MAC has its own config space and independent BAR registers") and the hash registers sit in that file at `0x470` to `0x47c`, so each function has its own 128-bit table and filters only its own frames (inferred from Table 11 and the register map; PG105 has no sentence about a per-function table). IRIX writes each function's table through that function's own BAR.
 - Timing: the NVRAM arbitration wait (160 ms) is in the table above; other waits are the BCM5701's ([Bring-up polls and timeouts](../bcm5701/README.md#bring-up-polls-and-timeouts)).
 
 ## Revision differences
@@ -213,7 +212,8 @@ Software expectations from Linux `tg3`; no vendor errata sheet is held.
 - B steppings: `tg3` sets bits 26, 28 and 29 of the MSI data register "to enable some hardware fixes".
 - 5704S: `tg3` sets the SerDes drive level to 1.2 V unless the pre-emphasis bit is set, and uses hardware auto-negotiation.
 - DMA control: a 5704 behind a 40-bit-DMA-bug bridge gets a less restrictive one-DMA workaround bit; otherwise a clock-control value of 6 or 7 selects the one-DMA-at-once workaround ([DMA control register row above](#what-differs-from-the-bcm5701-in-the-driver)).
-- Unknown: which steppings the Altix 330 or the Origin boards fit, and whether IRIX applies any stepping workaround. Would be settled by a configuration dump of the chip id and by decoding IRIX's `tg_init_card` for stepping checks (not done).
+- IRIX applies no stepping workaround to the 5704 (software expectation, IP35 object read for every load of the saved chip id). The driver keeps config `0x68` bits 31:16 in its record and tests them once, in `tg_init_card`: only the `0x70xx` and `0x71xx` families (not the 5701 or 5704) skip setting the status block size bit of host coalescing mode. No other routine reads the stepping; the workarounds it has depend on the device id (5701, 5704, 5704S) and the PCI state bits, not the A0 to B0 steppings.
+- Unknown: which steppings the Altix 330 or the Origin boards fit. Would be settled by a configuration dump of the chip id.
 
 ## Board wiring
 
@@ -247,6 +247,8 @@ Checklist: complete
 | Exact part (5704C, 5704S, 5714, 5715 or other), PCI revision, subsystem ids | `lspci -nnvv` of a 330; the `tg3` probe banner; a board manual |
 | Whether the bus runs conventional PCI or PCI-X at that slot, and the width | the same `lspci -vv` (PCI-X status) and `PCISTATE` |
 | Where the station address lives (SRAM mailbox or NVRAM) and the NVRAM type | a `tg3` register dump of a 330, or ethtool `-e` |
-| Whether the two MACs are in the "both functions" mode on every 330 | the same `lspci` (observed once only) |
+| Whether the two MACs are in the "both functions" mode on every 330 | the same `lspci` on several units (the console shows one unit, and shows two functions of an unidentified part) |
+| Which GPIO pins the 330's board uses (power, PHY reset, LED) | the board manual, or reads of `0x6808` (local control) and the GPIO bits after the board's firmware has run, on a real 330 |
+| The dual-MAC control value (config `0xb8`) the 330's firmware programs | a read of offset `0xb8` on a real 330 |
 
 Not yet independently reviewed.
