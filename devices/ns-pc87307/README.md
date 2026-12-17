@@ -120,8 +120,8 @@ the software touches. Valid end state for software: no dependency. The strap lev
   p.34); for the PC97307 the whole byte, 0xcf, is the identification (Figure 2-2).
 - **Printed values.** Table 2-12 prints the keyboard command base low byte as "64", read here as 0x64; the watchdog status text
   in Section 9.1.2 says bit 1 while the register description and bitmap say bit 0 (this unit uses bit 0); the function enable
-  register 2 text marks the cleared state of bit 7 as the default while the register table and bitmap reset it to 1 (the
-  sibling PC87317 datasheet resets the same bit to 1). This unit takes 0xff for the register, as the table does; nothing depends on the choice, because the PROM and Linux both write bit 7 themselves (inferred for bit 7); the UART configuration register resets to 0x02 in Sections 2.8.1 and
+  register 2 bit 7 description (Section 9.2.4, printed p. 174) marks the cleared state as the default, while the same section's lead sentence (p. 173), the bitmap (Figure 9-4) and the register table (p. 177) reset the whole register to 0xff (the
+  sibling PC87317 datasheet resets the same bit to 1). This unit takes 0xff for the register, as the sentence, bitmap and table do; nothing depends on the choice, because the PROM and Linux both write bit 7 themselves (inferred for bit 7); the UART configuration register resets to 0x02 in Sections 2.8.1 and
   2.9.1 and to 0x00 in the bitmap summary on p.42 (this unit takes 0x02).
 
 ## Unknowns
