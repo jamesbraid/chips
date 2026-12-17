@@ -44,7 +44,7 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - Each UART's interrupt request is peripheral status bit 20 or 26, level, read-only, into CRIME slot 4
   ([mace] 125; see [mace_isa](../mace_isa/README.md#interrupts)).
 - MCR bit 3 (OUT2 on a standard 16550) enables the external serial interrupt output on the TI part ([ti] 30, registers
-  page above). Whether the O2 gates the MACE input with it is unknown; IRIX never sets it and Linux's 8250 core does
+  page above). Whether the O2 gates the MACE input with it is unknown; settled by a serial interrupt test on a part with MCR bit 3 clear and then set (a pending transmit-empty cause and the ISA status bit read in each state), or by an O2 schematic showing which output pin of the part feeds the MACE input. IRIX never sets it and Linux's 8250 core does
   ([the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 - Established ([ti] 28, Table 4): the part's four interrupt sources clear by software action: receiver line status by reading the line-status register, received data and character time-out by reading the receiver buffer, modem status by reading the modem-status register, and transmitter-holding-register empty by reading the interrupt-identification register (only when that interrupt is the one identified) or writing the transmitter holding register. A read of the identification register can therefore acknowledge a transmitter-empty interrupt. Whether the MACE-side status bit follows the part's output directly is as above.
 - With DMA enabled only the modem-status interrupt may be enabled ([mace] 129; see
@@ -96,6 +96,15 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
   63 divide by 2 to 31.5 ([ti] 34, table 10; [mace] 126, table 55). The specification's examples are prescaler 3
   giving 7.33 MHz and 5.5 giving 4.00 MHz for MIDI ([mace] 126). The TI sheet's own example uses 22.118 MHz ([ti] 33,
   table 9), so a driver should take 22 MHz from the MACE page, not the sheet.
+- Encoding, one table for the three statements above. Register value `r` is bits 5:0 of the scratch position with DLAB set:
+
+  | `r` (bits 5:0) | divisor of the 22 MHz input | UART clock |
+  |---|---|---|
+  | 0 | none, clock held high | stopped |
+  | 1 to 3 | 1 | 22 MHz |
+  | 4 to 63 (`0x04` to `0x3f`) | `r / 2`, 2 to 31.5 in half steps | 11 MHz down to 0.70 MHz |
+
+  The specification's "divisor 3" for 7.33 MHz is `r = 6`, its 5.5 for 4.00 MHz is `r = 11`, and the PROM's `0x18` is `r = 24`, divisor 12 (established for the table, [ti] 34 table 10; the 7.33 MHz and 4.00 MHz figures are [mace] 126).
 - Worked case: prescaler register `0x18` (divide by 12) gives 1.8333 MHz, so divisor 12 gives 9548 baud, 0.5 per cent
   below 9600 (arithmetic from the formulas above).
 - What drivers do: the PROM stores `0x18`; IRIX tries prescalers 6 to 29 and keeps the one with the smallest baud
