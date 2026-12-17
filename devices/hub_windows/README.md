@@ -20,14 +20,14 @@ Also called: Hub register windows, PRB and PRTE arrays, routing-table arrays, `M
 
 Software expectation: the IRIX 6.5.7 Hub register description table, whose compiled copy is in the IP27 PROM 6.156 image (rules and caveats:
 [Hub reset expectations](../hub/README.md#reset-expectations)). Each array takes the value of the registers the table lists at its offsets; the
-table gives a register that "see"s another the same fields. No value below is a read from a Hub.
+table marks a register as "see" another register, that register takes the other's fields and therefore its reset values. No value below is a read from a Hub.
 
 | Array | Table value per entry | Basis in the table |
 |---|---|---|
 | `pi_gfx_window` | 0 | every field of the five graphics registers reads 0 |
 | `md_perf_cnt` | unknown | the 20-bit count field has no reset value |
 | `md_ureg0`, `md_ureg1` | 0 | the 8-bit data field is flagged 0 in all 8 and 16 entries |
-| `iio_ioprb` | 1 | credits (7:0) reset 1, every other field 0, for entry 0 and entries 8 to 15 |
+| `iio_ioprb` | 1 | credits (7:0) reset 1, every other field 0, for each of the nine entries (entry 0 and entries 8 to 15; the array has no entries 1 to 7, and the table lists only these nine) |
 | `iio_prte` | 0 | all eight entries, every field 0 |
 | `ni_age` | 0 | all eight registers, every field 0 |
 | `ni_meta_table`, `ni_local_table` | unknown | the exit-port field has no reset value |
