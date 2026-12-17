@@ -1,7 +1,7 @@
 // @generated from devices/uv_bau/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d377c8f628994985cd0bc5f98842eecd64b91940feb0730424fd3e886d92cc4d
+// input sha256 abb16c8c54f7a55e15b0797861016843cbb3aba061a1ce70a2c0e3a3504bb8f4
 // UV broadcast assist unit (BAU): descriptor, payload queue and constants
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -61,7 +61,7 @@ pub mod desc_hdr_hi {
         }
     }
 }
-/// Low dword of the UV2 and UV3 message header (descriptor bytes 0x30 to 0x37, the message header at the top of the 64-byte descriptor). Only fields the  (established)
+/// Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27: the message header follows the 32-byte distribution vector and precedes th (established)
 pub mod desc_hdr_lo {
     pub const WIDTH: u32 = 64;
     pub mod swack_flag { // bits 52:52, established

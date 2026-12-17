@@ -40,7 +40,7 @@ UV2_SOFT_ACK_PERIOD = { value = 15, grade = "established", doc = "Soft ack timeo
 [words.DESC_HDR_LO]
 width = 64
 grade = "established"
-doc = "Low dword of the UV2 and UV3 message header (descriptor bytes 0x30 to 0x37, the message header at the top of the 64-byte descriptor). Only fields the driver sets or reads are listed; the rest are reserved or payload."
+doc = "Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload."
 [words.DESC_HDR_LO.fields]
 base_dest_nasid = { bits = [14, 0], grade = "established", doc = "Nasid of the first destination in the distribution vector." }
 dest_subnodeid = { bits = [19, 15], grade = "established", doc = "Must be 0x10, the local block." }

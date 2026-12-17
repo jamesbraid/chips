@@ -42,10 +42,13 @@ follows from bitfield order. UV5 has no BAU registers in the header.
 
 ## Message formats
 
-The activation descriptor is 64 bytes: a 32-byte distribution vector, a 16-byte message header and a 16-byte payload.
-The driver's comments put the payload at bytes 0x20 to 0x2f and the header at 0x30 to 0x3f, while the struct declares
-the header first; which is right is open ([questions/uv-open.md](../../questions/uv-open.md) item 3). Positions below
-are from the driver's bit comments and bitfield order (linux-5.3 `uv_bau.h`).
+The activation descriptor is 64 bytes: a 32-byte distribution vector at 0x00, a 16-byte message header at 0x20 and a
+16-byte payload at 0x30. That is the order of the driver's `bau_desc` struct, and the driver fills every descriptor
+through it: the command byte (header bits 127:120) lands at byte 0x2f and the payload address at 0x30. The comments on
+the header and payload structs say the opposite (payload 0x20 to 0x2f, header 0x30 to 0x3f). The driver works on shipped
+hubs, so the struct order is what the hardware accepts (software expectation, inferred from that); the comments are
+wrong or count from the other end. Hub-side confirmation is still missing. Header and payload positions below are from
+the driver's bit comments and bitfield order (linux-5.3 `uv_bau.h`).
 
 Distribution vector, 32 bytes: one bit per destination, even node ids from the base.
 
@@ -59,12 +62,14 @@ Distribution vector, 32 bytes: one bit per destination, even node ids from the b
 | 20:6 | base_dest_nasid | nasid of the first bit of the distribution vector (bits 14:0 on UV2 and UV3) |
 | 28:21 | command | 0x38 on UV1, the endpoint interrupt message (bits 127:120 on UV2 and UV3, 0x28) |
 | 40:29 | reserved | must be zero |
-| 56:41 | sequence | message sequence number |
-| 58 | replied_to | sent as 0; the destination sets it |
-| 61:59 | msg_type | software message type |
-| 62 | canceled | message canceled, resource to be freed |
+| 56:41 | sequence | message sequence number; copied to queue bytes 16 and 17 |
 | 57 | reserved | must be zero |
-| 81:63 | payload bits | not used by the driver; bits 58 to 81 are copied into queue bytes 12 to 14 |
+| 58 | replied_to | sent as 0; the destination sets it; queue byte 12 bit 0 |
+| 61:59 | msg_type | software message type; queue byte 12 bits 3:1 |
+| 62 | canceled | message canceled, resource to be freed; queue byte 12 bit 4 |
+| 65:63 | payload bits | not used by the driver; queue byte 12 bits 7:5 |
+| 73:66 | payload bits | not used by the driver; queue byte 13 |
+| 81:74 | payload bits | not used by the driver; queue byte 14 |
 | 88:82, 95:90, 100:96 | reserved | must be zero |
 | 89 | swack_flag | destination interrupt waits for a software acknowledge; the driver sets it |
 | 101 | int_both | interrupt both sockets of the hub; the driver sets it (UV2 and later use `bau_data_broadcast`) |
@@ -72,6 +77,12 @@ Distribution vector, 32 bytes: one bit per destination, even node ids from the b
 | 105 | multilevel | zero for TLB shootdowns |
 | 106 | chaining | next descriptor is part of this activation |
 | 127:107 | reserved | must be zero |
+
+The 24 bits 81:58 of the UV1 header (bits 28:21 on UV2 and UV3: replied_to at 21, msg_type 24:22, canceled 25,
+unused 44:26) are copied in order into queue bytes 12 to 14, eight bits per byte, lowest bit first; the UV1 sequence
+(bits 56:41, and 93:78 on UV2 and UV3) goes to queue bytes 16 and 17. The copy rule is the driver's own comment on the
+queue entry struct, not a hub reference (inferred). The prose block above that struct gives the UV2 sequence as "bits
+70-78", which disagrees with the header struct's field comments (bits 93:78); the field comments are used here.
 
 **Payload, 16 bytes with 12 usable:**
 
@@ -96,8 +107,8 @@ rest comes from the payload and header bits above. The same entry struct is used
 | 0 to 7 | address | payload |
 | 8 to 9 | sending_cpu | payload |
 | 10 to 11 | acknowledge_count | filled in by the destination |
-| 12 | replied_to (bit 0), msg_type (bits 3:1), canceled (bit 4) | header bits 58 to 62; bits 7:5 unused |
-| 13 to 14 | unused | header payload bits |
+| 12 | replied_to (bit 0), msg_type (bits 3:1), canceled (bit 4) | UV1 header bits 58 to 62 (UV2 and UV3 bits 21 to 25); bits 7:5 are header bits 63 to 65, unused |
+| 13 to 14 | unused | UV1 header bits 66 to 81 (UV2 and UV3 bits 29 to 44), eight bits each |
 | 15 | swack_vec | written by the hub, the software-ack resource vector |
 | 16 to 17 | sequence | header |
 | 18 to 19 | unused | |
