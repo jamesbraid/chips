@@ -75,8 +75,9 @@ not given in a form that can be read off the figure: **unknown**. Settled by: re
 loses the figure's bit labels), or a capture of a micropacket with known sequence numbers.
 
 **Check code.** The Origin manual says errors are found with a CCITT CRC code
-(007-3439-002 printed p. 82). The 16-bit width matches CRC-16-CCITT. The exact
-polynomial, the initial value, which bits it covers (data only, or data plus
+(007-3439-002 printed p. 82). The manual names the code and prints no polynomial; the 16-bit width matches CRC-16-CCITT, whose usual polynomial
+(`x^16 + x^12 + x^5 + 1`) is an inferred lead only. The
+polynomial's confirmation, the initial value, which bits it covers (data only, or data plus
 sideband and sequence numbers) and its bit order are **unknown**. Settled by: the polynomial in the
 published link-controller patent text or an LLP figure in a router specification, or a captured link trace with
 known payloads; none is held. The Crossbow

@@ -118,14 +118,15 @@ One micropacket carries 128 bits of data, 16 check bits, a 4-bit transmit sequen
 number, a 4-bit receive sequence number and 8 sideband bits. Established: Crossbow spec
 pp21-22 (*spec*), the Origin glossary (007-3439-002 p97, two 64-bit doublewords plus
 control halfwords), the OCTANE Technical Report section 2.1.7, and US 6,553,446 B1. The
-manual says a CCITT CRC finds errors (p82). Retry is a sliding window with go-back-N: the
+manual says a CCITT CRC finds errors (p82); it gives the name and no polynomial, so the name is a lead (the usual CRC-16-CCITT
+polynomial `x^16 + x^12 + x^5 + 1`, inferred, not checked against a capture) and nothing more. Retry is a sliding window with go-back-N: the
 sender holds everything unacknowledged, the receiver stays silent on a bad CRC or wrong
 sequence number, and the sender resends the buffer after a short silence until the retry
 count runs out and the link shuts down (needs a link reset). Acknowledgements ride in the
 receive-sequence field of returning traffic, or in a micropacket of their own.
 
-Unknown: the bit order of the check halfword, the CRC polynomial, initial value and
-coverage, the sideband bit positions (start, stop, invalid, free-buffer credit,
+Unknown: the bit order of the check halfword, the CRC's initial value and
+coverage (the polynomial is only the inferred lead above), the sideband bit positions (start, stop, invalid, free-buffer credit,
 administrative), the real window size, the null-micropacket pattern and the width and
 reset encodings. All are bus-capture items (section 11).
 
@@ -275,7 +276,9 @@ are bits 6 and 5 on the Hub and bits 5 and 4 on Bedrock. Software expectation
   port only and also drives the peer's reset input (a Bridge resets its core from it).
   Each link layer ignores further reset patterns for 1024 cycles after the first (Crossbow spec p. 133). Established for the 1024 cycles; the specification does not say which clock they count, and 10.24 us assumes the 100 MHz core clock: inferred.
   Per-destination reset fences on revision-code-5 silicon: existence software expectation by one
-  Octane2 PROM-monitor read, independence across a warm reset inferred. Wider Hub effect
+  Octane2 PROM-monitor read, independence across a warm reset inferred. Whether a programmed fence survives an accepted warm
+  reset is unknown: the monitor reads show that fences exist and hold a programmed value, not what a warm reset does to them
+  (see [the Crossbow page](../xbow/family.md#warm-reset-on-a-crossbow-and-what-the-code-5-fences-change)). Wider Hub effect
   of a received link reset: unknown.
 - **Kernel policy.** The shipped 6.5.30 kernel treats every Crossbow link or widget-0
   error bit as fatal except a handled illegal destination and a transmitter retry
@@ -333,7 +336,12 @@ to 12, a PCI cage Bridge at 13, the base-I/O Bridge at 15; an Origin 2000 or Ony
 midplane Crossbow has Hubs on links 9 and A; an Origin 200 base board has no Crossbow and
 a Bridge directly on the Hub (Bridge at widget 8, Hub master 0xa); Origin 300 and Fuel
 have the Bedrock on link `0xa` and Xbridge heads at 14 and 15; Origin 350 and Tezro have
-the Bedrock on `0xa` and PICs on `0xb` and `0xf`. The mapping from a physical connector
+the Bedrock on `0xa` and PICs on `0xb` and `0xf`. A widget's own number is the nibble firmware wrote into
+its control register (reset value 0xF in the Bridge specification rev 4.0), so a Bridge that answers at widget 0 on a switchless host still carries its own number there: firmware
+picks 8 on an Origin 200 and avoids 0 (software expectation, see [the Crossbow page](../xbow/README.md#behaviour-notes)); no
+read of that nibble on an Origin 200 is held (unknown, settled by one read of the Bridge control register's low four bits from
+the PROM monitor). With no switch between, the Hub's packets reach the Bridge whatever number they carry, so the Bridge
+answers at 0 and 8 alike. The mapping from a physical connector
 or slot to a link number is unknown ([xbow-family.md](../xbow/family.md) section 6).
 
 ### 3.2 Address = widget number + offset
@@ -397,7 +405,8 @@ generic layout, with chip-specific differences noted in the owning chip page:
 | Error command word | destination ID 31:28, source ID 27:24, packet type 23:20, transaction number 19:15, coherent bit 14, data-size field 13:12, guaranteed-bandwidth bit 11, virtual-bandwidth-priority bit 10, error bit 9, barrier bit 8 |
 | LLP configuration | maximum retry 25:16, null timeout 15:10, maximum burst 9:0 |
 
-The Hub and Bedrock pages give the credit field as 15:13 from their own specification; the
+The layout above is the generic one, and a widget may use its own: the TPU puts the crossbar credit at 31:24 and tag mode at
+bit 19 ([TPU registers](../tpu/registers.md#register-control), established from its shipped header). The Hub and Bedrock pages give the credit field as 15:13 from their own specification; the
 generic header's four-bit field is the Bridge-class reading. A given chip implements a
 subset (the Hub and Bedrock have no `0x28` register, the Crossbow reuses `0x20`).
 
