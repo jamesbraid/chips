@@ -36,7 +36,7 @@ The vendor and device IDs come from the public hinv capture and the USS-312 data
 resets the subsystem vendor ID to `0x11c1` and the subsystem ID to `0x5802`, Min_Gnt to `0x03`, Max_Lat to `0x56`, the interrupt pin
 to `0x01` (INTA) and BAR 0 to a 4 KB memory window (its lower 12 bits read-only, Table 14); BARs 1 to 5 read zero (all established
 for the chip). The datasheet makes the subsystem fields read-only unless system firmware opens them through configuration register
-`0x4C`. Whether the IO-8 firmware does so is unknown, so the fitted part's subsystem identity is the datasheet reset pair unless
+`0x4C`. Whether the IO-8 firmware does so is unknown (the route and what was read are under Not known), so the fitted part's subsystem identity is the datasheet reset pair unless
 firmware rewrote it (inferred); an emulator that shows other values, such as `0xffff:0xffff`, is using placeholders.
 
 The reset word of the PCI Command and Status registers is held for the chip: Command `0x0000` and Status `0x0200` (medium DEVSEL
@@ -51,7 +51,7 @@ enabled, follows the low-strap case (inferred).
 - **Frame interval.** The specification gives the frame interval field and the toggle the reset values `0x2edf` and zero.
   It marks the largest data packet size field TBD, leaving it to the part. The USS-312 data sheet (Table 40, "FS Largest Data Packet" reset `0h`, read and write by the driver) gives that field
   a reset of zero (established), so the word resets to `0x00002edf`. The board test also requires zero. Linux instead programs `0x2778` into the field, which is the specification's formula
-  (6/7 of the frame interval less 210) applied to `0x2edf` (software expectation, public driver).
+  (6 x (interval - 210) / 7, rounded down) applied to the interval `0x2edf` = 11999: 6 x 11789 / 7 = 10104 = `0x2778` (software expectation, public driver).
 - **Frame number.** The specification makes this register read-only to the driver, written only by the controller, with
   reset zero, and a HostControllerReset clears it again (OpenHCI 1.0a section 7.1.3, established). The board test writes `0xffff` to it while the controller is not operational and again during a USB reset,
   and requires the read-back under mask `0x0000ffff`. The board test's register table gives the full 16-bit field that
@@ -101,7 +101,7 @@ With NoPowerSwitching set, ports are always powered and PortPowerStatus always r
 clear, only ClearGlobalPower and SetGlobalPower (HcRhStatus) switch the ports, all together. With PowerSwitchingMode set, a port whose
 PortPowerControlMask bit is set answers only ClearPortPower and SetPortPower in its own HcRhPortStatus, and a port whose bit is clear
 answers only the global commands. The specification does not say what a command does while NoPowerSwitching is set, nor what a port
-holds when switching is selected again; both are unknown on the part.
+holds when switching is selected again; both are unknown on the part. A read of both port status registers after a power command with NoPowerSwitching set, and again after clearing it, on a part would settle them.
 
 ## Published diagnostics
 
@@ -232,12 +232,12 @@ Checklist: complete
 ## Not known
 
 - Whether the board ties the part's PMIENABLE strap high (Status reset `0x0210` rather than `0x0200`).
-- Whether the IO-8 firmware writes the subsystem identity fields, and the subsystem values a fitted part reports. Route: the stand-alone USB driver is in the BaseIO monitor ELF, a gzip stream at offset `0x8cbb0` of `ip35prom.img` (load address `0xc000000013000000`, strings such as `Attaching bus with ohci registers at` at image offset `0xfefc8`); the routines that touch configuration register `0x4C` and the root hub registers have not been located in it yet.
+- Whether the IO-8 firmware writes the subsystem identity fields, and the subsystem values a fitted part reports. Route: the stand-alone USB driver is in the BaseIO monitor ELF, a gzip stream at offset `0x8cbb0` of `ip35prom.img` (load address `0xc000000013000000`, strings such as `Attaching bus with ohci registers at` at image offset `0xfefc8`); the routines that touch configuration register `0x4C` and the root hub registers have not been located in it yet. What was read (software expectation, instructions read): the monitor's PCI driver table lists `11c1:5801`, `11c1:5802` and the OPTi `1045:c861` with one shared attach callback, and that callback itself (read in full) allocates a descriptor, copies a template into it and calls a registration routine, with no configuration write of its own; the callees were not read. The only other load of the constant `0x4C` as a configuration offset in the image is in a generic PCI configuration-register pattern test, not tied to this part. So no `0x4C` write was found on the firmware's USB attach path, but absence in the unread callees is not shown; reading those callees would settle it.
 - Which PCI Status bits and signals the part raises when it stops the list on an unrecoverable error.
 - What a driver write to the frame number register does while the controller is operational.
 - Which bits of the four fields the board test's narrower masks cover the part keeps.
 - Whether USBRESET keeps the root hub descriptor B port bits, which the specification's prose argues against (the data sheet has no USBRESET reset column; a real read after USBRESET would settle it).
-- What a power command does while NoPowerSwitching is set.
+- What a power command does while NoPowerSwitching is set, and what the ports hold when switching is selected again (settled by port status reads around a power command on a part, see Root-hub port power).
 - Which Fuel boards carry this part: an IRIX inventory of an IP34 `030-1707-003` revision G lists it, and the Fuel guide names a USS-312, but a Fuel running OpenBSD reports an [OPTi 82C861](../opti_82c861/README.md) at the same device. The revision split is not known beyond two boards.
 - Why the part needs the larger retry hold and the smaller Hub read-response prescale IRIX sets (the fields themselves are identified above).
 - Whether the IO-8 firmware's own USB driver repeats the IRIX set-up (the stand-alone driver inside the I/O PROM was not read; see the route in the subsystem item above).
