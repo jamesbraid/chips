@@ -63,7 +63,7 @@ Completion codes and flags (`0` complete, `1` incomplete, `2` DMA error, `4` res
 
 The chip keeps no microcode; the host loads it. Every source loads at RISC address `0x1000` and starts it with `0x02`. There are two ways: OpenBSD and NetBSD write RAM one word at a time with `0x04` and verify with `0x07`; Linux and the IRIX object (for this part) DMA the image with the 64-bit load `0x09`, Linux in chunks and IRIX in one transfer of the whole image. The IRIX object's ISP1040 path uses word writes.
 
-Image header, as read in all the images here: word 1 is `0x1041`, word 2 zero, word 3 the length in 16-bit words, word 4 zero, then a copyright banner and the code. The 16-bit words of each ISP12160 image read here sum to zero modulo 65536 (checked on the IRIX image and the public one), which is what the verify-checksum command is expected to check.
+Image header, as read in all the images here (zero-based 16-bit word indexes): word 0 is `0x0804`, word 1 `0x1041`, word 2 zero, word 3 the length in 16-bit words, word 4 zero, then a copyright banner and the code. The IRIX image reads `0x0804 0x1041 0x0000 0x361d 0x0000` and the OpenBSD one `0x0804 0x1041 0x0000 0x36c9 0x0000`, so the length is word 3 in both and matches the file size (13,853 words is 27,706 bytes). What words 0 and 1 mean is not stated by any source held. The 16-bit words of each ISP12160 image read here sum to zero modulo 65536 (checked on the IRIX image and the public one), which is what the verify-checksum command is expected to check.
 
 - The IRIX 6.5.30 IP35 object carries three images, for the ISP1040, the ISP1080 family and this part. The ISP12160 one is 27,706 bytes (13,853 words, length word `0x361d`), banner "ISP1216 Firmware Version 10.04", load address `0x1000`. It is SGI's copy and is not committed or redistributable here.
 - The public image is firmware 10.04.41 (10:30 Mar 21, 2003) in OpenBSD and NetBSD (`sys/dev/microcode/isp/asm_12160.h`) and 10.04.42 (15:44 Apr 18, 2003) in Linux's `qlogic/12160.bin` (14,025 words, length word `0x36c9`; 14,022 of the 14,025 words equal the BSD copy). It is a later build than IRIX's. That the public build runs on an IO9's chip is expected (Linux and the BSDs run it on this chip family), not observed.
@@ -162,8 +162,10 @@ The disc-type tests in `cdrom.c` read per-track entries with READ TOC format 0: 
 ## Semaphore
 
 Read as the interrupt discriminator above and written to zero to release the mailbox registers. The SCSI section of the Origin 300 IO-8 board test writes the semaphore while it is already set and then expects
-bits 0 and 1 to read back as `0x3`, reading bit 1 as "semaphore in use by someone". That is the diagnostic's
-expectation, not a chip fact. OpenBSD and IRIX name bit 1 "status" but neither reads it, and no source states a busy rule, so a model must not invent one.
+bits 0 and 1 to read back as `0x3`; the test's own message labels bit 1 "busy". This page asserts only what the test needs: after those
+two writes bit 1 reads as set. That is the diagnostic's expectation (software expectation), not a chip fact. OpenBSD and IRIX name bit 1
+"status" but neither reads it, and no source states a rule for when the chip sets or clears it, so a model must not invent one: storing
+bits 0 and 1 as written satisfies the test, and the QEMU model stores both bits as written.
 
 ## Host-bus facts for a Windows NT driver
 
@@ -215,10 +217,10 @@ waiting command alone.
 in its DMA test (disassembly and a live debugger trace; software expectation); an implementation that rejects both answers invalid-command `0x4001` and the
 diagnostic prints "SCSI failed diag ... Failed SCSI DMA test". This supersedes any reading of those opcodes as unobserved on this part. The 16-bit address
 field does not prove all 65,536 words are populated, so the physical RAM size and reset contents are unknown, as are the DMA-failure result and partial-transfer
-behaviour. Checksum (`0x0007`) takes a start address in mailbox 1; the image length is the fourth image word (zero-based index 3 from the start); the sum
+behaviour. Checksum (`0x0007`) takes a start address in mailbox 1; the image length is image word 3 (zero-based, the fourth word; see the image header above); the sum
 of that many 16-bit words modulo 65,536 comes back in mailboxes 1 and 2 and the command succeeds only if it is zero. The IRIX 6.5.30 object carries a
-separate 27,706-byte ISP12160 program of `0x361d` words whose header's fourth word is also `0x361d` (software expectation; no program bytes are recorded
-here). The completion code for a malformed length or range is unknown.
+separate 27,706-byte ISP12160 program of `0x361d` words whose header word 3 is also `0x361d` (software expectation; no program bytes are recorded
+here). The completion code for a malformed length or range is unknown (the QEMU model returns a parameter error); a firmware description or a trace of the command with a bad length on a real part would settle it.
 
 **Missing-target status flags (software expectation, observed in emulator runs).** IRIX 6.5.30 validates the status-flag word of a completion for an
 absent target. With the word clear the kernel declares a hard error for every absent target it scans; with selection-timeout bit `0x0040` set it accepts the
@@ -231,12 +233,12 @@ and what it leaves in the residual field are open.
 selector, since the object exposes no request handle), and bus reset (`0x0018`) with mailbox 1 a byte read from the channel's state and mailbox 2 the channel
 number (the object alone does not name the mailbox-1 value or its units). The bus-reset shape matches Linux's mailbox placement. Abort device differs from
 command abort (`0x0015`, which carries a handle) and from target reset (`0x0017`, whose reviewed Linux selector omits the LUN). Whether the hold-off is per
-channel is unknown for the part itself; a reset of one channel quieting the other is not established.
+channel is unknown for the part itself; a reset of one channel quieting the other is not established. A QLogic firmware description, or a bus trace that resets one channel and then sends a command to the other during the delay, would settle it; the QEMU model keeps a delay per channel, which is one reading of the unknown.
 
 **Semaphore busy bit.** The held QLogic documents (the 1999 ISP12160A data sheet, four pages, and the ISP1000, ISP1020B/1040B, ISP1040B, ISP1040C, ISP1080,
 ISP10160A, ISP1240 and ISP1280 data sheets) contain no register-level semaphore description and none of them contains the word "semaphore"; a scoped Library
 search of the project documents and technical publications found no QLogic technical manual. The board test fails a model that answers `0x1` with "Testing
-bus semaphore register busy bit (2^1). Tried to write semaphore when it was already set", so bit 1 is read as busy. Unknown: the rule; would be settled by a QLogic technical manual with the register definition or a register read on a real part.
+bus semaphore register busy bit (2^1). Tried to write semaphore when it was already set", so the test needs bit 1 to read back set (it calls it busy; see Semaphore above for what this page asserts). Unknown: the chip's rule for bit 1; would be settled by a QLogic technical manual with the register definition or a register read on a real part.
 
 **PCI configuration.** The earlier "board diagnostic's writes were not decoded" entry in the list below is superseded by the Command, latency timer and
 power-management findings above. What remains unknown is the physical reset word and capability bytes: a raw configuration capture after IO-8 PCI reset
