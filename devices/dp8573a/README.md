@@ -60,8 +60,10 @@ Software mixes access widths. The PROM and the IRIX kernel read and write the re
 and use the low byte (`andi 0xff`, a `char` truncation, or the written value is at most 0xff). The PROM's start-up RAM test uses byte
 accesses at `+4n+3`. Every shipped reader ignores the upper 24 bits of a word read; one shipped sequence does
 `status |= 0x40` as a word read-modify-write, so whatever the upper bits read is written back and must be harmless. How the HPC1
-turns a word access into the one-byte peripheral cycle is the HPC1 page's contract; this page only needs the low byte of the word to
-reach the chip.
+turns a word access into the one-byte peripheral cycle is not stated on the [HPC1 page](../hpc1/README.md), which records only that a one-byte register uses one lane of its 32-bit slot
+(software expectation); this page only needs the low byte of the word to reach the chip. Every shipped access is a word at `4n` or a byte at `4n+3`. What an access that does not end on the
+lane (a byte or halfword at `4n`, or a halfword at `4n+1`) does is **unknown**: no shipped code makes one and no HPC1 specification is held. A model may refuse it; that is its choice, not a hardware fact.
+A bus measurement or the HPC1 specification would settle it.
 
 IP12 uses the same address and stride (the IP12 kernel's accessor and NetBSD agree; the kernel uses 32-bit word accesses at `4n`, below).
 
@@ -80,14 +82,14 @@ All offsets are `4n+3`; `registers.md` has the bits. "Both" means the register a
 | 4 | `0x13` | 1 | interrupt control 1 | alarm compare enables, alarm and power-fail enables |
 | 5 to 11 | `0x17` to `0x2f` | both | counters | hundredths, seconds, minutes, hours, day of month, month, year (BCD) |
 | 12, 13 | `0x33`, `0x37` | both | RAM, and a two-bit byte | unused by Indigo software |
-| 14 | `0x3b` | both | day of week | 1 to 7 |
+| 14 | `0x3b` | both | day of week | 1 to 7, see Counters |
 | 15 to 18 | `0x3f` to `0x4b` | | not present | the structure leaves four unused slots; reads unknown |
 | 19 to 24 | `0x4f` to `0x63` | both | compare RAM | seconds, minutes, hours, day of month, month, day of week |
 | 25 to 29 | `0x67` to `0x77` | both | time save RAM | seconds, minutes, hours, day of month, month |
 | 30, 31 | `0x7b`, `0x7f` | both | RAM; RAM or test mode register | |
 
 Registers 1 and 2 have no block 0 meaning (the data sheet lists them N/A there) and registers 3 and 4 swap between the two roles by main
-status bit 6. A model needs two register-select-dependent pairs; everything else is flat.
+status bit 6. A model needs two register-select-dependent pairs; everything else is flat. What a read of registers 1 and 2 returns with block 0 selected is **unknown**: the data sheet marks them N/A, and a read on a board would settle it.
 
 ## Behaviour a model has to get right
 
@@ -96,16 +98,16 @@ All established from the data sheet unless marked.
 - **Register select.** Main status bit 6 selects block 1 for slots 1 to 4. The shipped read routines set it with a read-modify-write (`status |= 0x40`) and
   *leave it set* after reading the mode register; the shipped write routines set it with a plain store of `0x40`. Every sequence clears it by
   writing zero to main status first, which is why that write is always the opening step.
-- **12/24-hour mode.** Real time mode bit 2 set selects 12-hour mode with the AM/PM flag in hours bit 7 (data sheet, DP8573A real time mode register and the note under Table III, handbook page 2-81 to 2-82). The public IRIX header names the 24-hour value `RTC_24H` as `0`, a no-op (bit clear), and IRIX and the PROM write mode `0x18 | leap`, so bit 2 is always clear (24-hour). NetBSD's `DP8573A_RT_MODE_1224` comment reads "12(low)/24(high)", which contradicts the data sheet, but its driver code treats a set bit as 12-hour (it masks the hours with `0x1f` and uses the AM/PM test), i.e. agrees with the data sheet; the header comment is the stale part. No shipped software sets the bit, so the model need only keep bit 2 as plain storage that selects the 12-hour decode.
+- **12/24-hour mode.** Real time mode bit 2 set selects 12-hour mode with the AM/PM flag in hours bit 7 (data sheet, DP8573A real time mode register and the note under Table III, handbook page 2-81 to 2-82). The public IRIX header names the 24-hour value `RTC_24H` as `0`, a no-op (bit clear), and IRIX and the PROM write mode `0x18 | leap`, so bit 2 is always clear (24-hour). NetBSD's `DP8573A_RT_MODE_1224` comment reads "12(low)/24(high)", which contradicts the data sheet, but its driver code treats a set bit as 12-hour (it masks the hours with `0x1f` and uses the AM/PM test), i.e. agrees with the data sheet; the header comment is the stale part. No shipped software sets the bit, so the model need only keep bit 2 as plain storage that selects the 12-hour decode. Field width (inferred from the BCD ranges the data sheet gives, 1 to 12 and 0 to 23, and the AM/PM flag in bit 7; NetBSD masks the same way): 12-hour mode uses bits 4:0 for the BCD hour plus bit 7; 24-hour mode uses bits 5:0.
 - **Counters.** BCD, 10 ms per tick, clocked only while real time mode bit 3 is set. Rollovers: hundredths into seconds at 100, seconds and minutes at 60,
-  hours at 24 (or 12 with an AM/PM flag in bit 7), day of week 7 to 1, day of month and month roll to 1. Year is a free two-digit counter. The leap-year field (mode bits 1:0)
+  hours at 24 (or 12 with an AM/PM flag in bit 7), day of week 7 to 1, day of month and month roll to 1. The data sheet gives no weekday for any day-of-week value: software picks which day is 1 and the chip only cycles 1 to 7 (established). IRIX never writes it; NetBSD writes the Unix weekday (0 for Sunday, so it can store 0, outside the counter's range; what the counter does from 0 is unknown). A model needs the cycle, and any day-to-value map it picks is its own choice. Year is a free two-digit counter. The leap-year field (mode bits 1:0)
   counts years since the last leap year; it increments on 31 December and February has 29 days while it reads zero.
 - **Start/stop.** With bit 3 clear the counters hold and are writable. Software clears it, writes the counters and sets it again (both the kernel and
   the PROM do exactly this). Setting bit 3 with the oscillator running also clears the oscillator-fail flag (periodic flag bit 6).
   Power-up state per the data sheet: oscillator-fail flag set, start bit clear, everything else random.
 - **Time save (latched read).** While time save control bit 7 is set, the five time save bytes continuously copy seconds, minutes, hours, day of month and month. A write that clears the bit freezes them. Software
   writes 0x80 then 0x00, then reads the frozen bytes and the year counter. The data sheet says to clear the time save bytes first because only the bits the counters
-  use are latched; the PROM does, the kernel does not.
+  use are latched; the PROM does, the kernel does not. The latched bits are those the counter fields use, so a BCD digit range sets the mask (inferred; the data sheet names no bits): seconds and minutes bits 6:0, hours bits 5:0 and bit 7 (the AM/PM flag), day of month bits 5:0, month bits 4:0. Every other bit keeps its RAM contents.
 - **Compare RAM.** A compare byte only participates when its enable bit in interrupt control 1 is set; with the bit clear the comparison counts as equal and
   the byte is plain RAM. All six enables clear (what IRIX and the PROM write) means no alarm ever fires and all six bytes are RAM.
 - **Periodic flags** (periodic flag bits 0 to 5) set at each rollover whether or not the matching interrupt is enabled, and clear on any read or any write of the register
@@ -188,7 +190,7 @@ A model satisfies the PROM when:
 4. The time save latch works (write 0x80 then 0 to the time save control register freezes the five bytes); a model with plain RAM there returns zeros, month 0 fails validation and the clock is reset to the epoch on every call.
 5. After the PROM writes the epoch the registers read back what was written (mode `0x18`, leap field 0, counters 1970-01-01).
 
-A model that starts running with a valid calendar (mode `0x18` or `0x1a`, counters at a current date) skips the "Initializing" path entirely and only the motion test remains. A model that starts
+A model that starts running with a valid calendar (mode `0x18` or `0x1a`, counters at a current date) skips the "Initializing" path entirely and only the motion test remains. It should read the oscillator-fail flag (periodic flag bit 6) clear: the data sheet clears it only by starting the clock, so a running part has had it cleared (inferred; no shipped code reads it). A model that starts
 with everything zero takes the epoch path once. Either passes.
 
 ## What lives in the battery RAM
@@ -239,8 +241,7 @@ The HP-1 schematic (R3000 Indigo, sheet 16) names the clock **DP8572A** (U61, 32
 | Real time mode, bits 7:6 | RAM | **crystal select** XT1:XT0 (`00` 32.768 kHz, `01` 4.194304 MHz, `10` 4.9152 MHz, `11` 32.000 kHz); the handbook says the bits power up random | writes `0x18 | leap` always, so the bits are `00`: 32.768 kHz, which is what the board's crystal is. The write is also what makes the part count correctly; a model that never checks this passes |
 | Real time mode, bit 5 | RAM | RAM | never written non-zero |
 | Time save control | bit 6 reads 0, bits 5:0 RAM | bit 6 **low battery flag** (read only, valid when the power-fail interrupt is enabled), bit 5 **power-fail delay enable** (480 us lock-out delay), bits 4:0 RAM | writes only `0x80` (save enable) and `0x00`; the delay enable stays 0, so on a power fail the bus locks out after 30 to 63 us; low battery is never read |
-| Output mode, bit 7 | RAM | MFO pin as oscillator output | writes 0 |
-| Compare RAM, time save RAM, periodic flag, interrupt control, start/stop, hundredths, 12/24 hour, leap counter, oscillator-fail and single-supply bit | as the register map | same layout and behaviour | the whole PROM and kernel contract is here |
+| Output mode bit 7 (MFO carries the power-fail interrupt when clear, the buffered crystal oscillator when set), compare RAM, time save RAM, periodic flag, interrupt control, start/stop, hundredths, 12/24 hour, leap counter, oscillator-fail and single-supply bit | as the register map | same layout and behaviour | the whole PROM and kernel contract is here |
 
 So the software contract (every access the PROM and the kernel make) is identical on both parts. What a model must still choose is power-up contents: both parts power up with the oscillator-fail flag set and the start bit clear, and the rest random, but the 8572A's random mode byte can have bit 4 set and bits 7:6 anything. A mode byte with bits 3 and 4 clear is what makes the PROM write the epoch; with bit 4 set and bit 3 clear the PROM treats the clock as running, the motion test fails (the counters do not move), and the epoch path is taken anyway, so a model gains nothing by power-up randomness and should start with mode `0x00` or a valid calendar. Interrupt routing differs from what the IP20 notes guessed for the R3000 board only in that the schematic sends the chip's `INTR` to the HPC1, not to an INT2 input (sheet 16 to sheet 13, from the net `RTC.IRQ` and its sheet reference); nothing in the PROM or kernel handles a clock interrupt, so a model that never raises it is consistent with both boards. The clock's MFO pin is not wired to an INT2 input on the sheets read. Grades: differences [public], software behaviour [binary], schematic routing [public, read from the OCR text of the sheets].
 
@@ -272,10 +273,10 @@ The register contract tests worth writing (each is one line of the table above):
 The chip has no reset pin (pin list, handbook page 2-74), so "reset" is the first application of power. **Established** (handbook pages 2-75 and
 2-80, 2-81): the control registers, counters and RAM read random; the oscillator-fail flag (periodic flag bit 6) is set and the real-time mode
 start/stop bit (bit 3) is clear. The same bit 6, written, selects single-supply mode when one and battery-backed mode when zero, and it powers up as
-one. Interrupt control bits 5:0 of register 3 and 6:7 of register 4 clear on entry to standby when real-time mode bit 4 is clear (page 2-82).
+one. The data sheet defines a read of bit 6 as the oscillator-fail flag and says nothing of the written select reading back, so a model returns the flag and keeps the select separately (inferred). Interrupt control bits 5:0 of register 3 and 6:7 of register 4 clear on entry to standby when real-time mode bit 4 is clear (page 2-82).
 **Software expectation:** the IP20 PROM reads the mode byte before writing anything (the get-time routine at `0xbfc2c390`) and treats bits 3 and 4
 clear as a stopped clock, so the data-sheet state sends it down the epoch-write path. What a flat-battery Indigo board actually reads is **Unknown**
-(see "Unknown", last list).
+(see "Unknown", last list). A model that starts all zero with the oscillator-fail flag set is making a choice within the data sheet's "random"; the board capture above would settle the real values.
 
 ## Bring-up sequence
 
