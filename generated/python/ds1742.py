@@ -1,8 +1,8 @@
 """generated from devices/ds1742/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 b5672543306ae2503fda41b02a00f5048d44954b349878d975e681f37ea3002a
-Dallas DS1742W nonvolatile timekeeping RAM (Fuel L1 storage part, 3.3 V, 2 KiB)"""
+input sha256 021ab9d75ef46e191f89921c6e8c43be9794fb8875320844b37489ac025ca858
+Dallas DS1742W nonvolatile timekeeping RAM (3.3 V, 2 KiB; fitted on a Fuel board, where its role is disputed)"""
 
 UNIT = 'ds1742'
 REGISTERS = {'ram': {'offset': 0, 'access': 'rw', 'width': 8, 'count': 2040, 'stride': 1, 'space': 'chip', 'reset': 'unknown', 'grade': 'inferred'}, 'clock': {'offset': 2040, 'access': 'rw', 'width': 8, 'count': 8, 'stride': 1, 'space': 'chip', 'reset': 'unknown', 'grade': 'established'}}

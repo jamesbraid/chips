@@ -1,6 +1,6 @@
 unit = "ds1742"
 prefix = "DS1742"
-title = "Dallas DS1742W nonvolatile timekeeping RAM (Fuel L1 storage part, 3.3 V, 2 KiB)"
+title = "Dallas DS1742W nonvolatile timekeeping RAM (3.3 V, 2 KiB; fitted on a Fuel board, where its role is disputed)"
 doc = "The 2,048-byte battery-backed SRAM and clock part identified on a revision B Fuel board. The register contract here covers what the sources state: the clock bytes at the top of the address range and the remaining bytes as RAM. Grades say how each item was derived: established means the manufacturer specification as the source records it, inferred means a public driver, a board marking or arithmetic on an established fact. The clock byte meanings are in Table 2 of the datasheet (see the device README); the reset state and the RAM layout are not stated by the sources and are not listed."
 from = "Maxim DS1742 Y2KC nonvolatile timekeeping RAM datasheet, 19-6715, Rev 6/13"
 public_from = ["Maxim DS1742 Y2KC datasheet 19-6715", "OpenBSD dsrtc driver", "Fuel IP34 board photograph"]

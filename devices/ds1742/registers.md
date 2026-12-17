@@ -1,9 +1,9 @@
 <!-- generated from devices/ds1742/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b5672543306ae2503fda41b02a00f5048d44954b349878d975e681f37ea3002a -->
+<!-- input sha256 021ab9d75ef46e191f89921c6e8c43be9794fb8875320844b37489ac025ca858 -->
 
-# Dallas DS1742W nonvolatile timekeeping RAM (Fuel L1 storage part, 3.3 V, 2 KiB)
+# Dallas DS1742W nonvolatile timekeeping RAM (3.3 V, 2 KiB; fitted on a Fuel board, where its role is disputed)
 
 The 2,048-byte battery-backed SRAM and clock part identified on a revision B Fuel board. The register contract here covers what the sources state: the clock bytes at the top of the address range and the remaining bytes as RAM. Grades say how each item was derived: established means the manufacturer specification as the source records it, inferred means a public driver, a board marking or arithmetic on an established fact. The clock byte meanings are in Table 2 of the datasheet (see the device README); the reset state and the RAM layout are not stated by the sources and are not listed.
 
