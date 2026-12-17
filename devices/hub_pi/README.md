@@ -329,7 +329,7 @@ Software expectation from the public Linux and OpenBSD sources and IRIX 6.5.30 d
 | Section | Answer |
 |---|---|
 | register map | [registers-extra.md](registers-extra.md#registers) and [Hub register inventory](../hub/README.md#pi-processor-interface) |
-| reset values | Unknown: the header gives none for the registers it adds; the census registers carry the IRIX register description's values in [the Hub register reference](../hub/registers.md); settled by a Hub specification or a read of each register on a live Hub before firmware writes it |
+| reset values | Software expectation for the 26 registers of [registers-extra.toml](registers-extra.toml) and the census registers that the IRIX register table gives a reset ([the Hub register reference](../hub/registers.md)); unknown for the rest and for every hardware read; settled by a Hub specification or a read of each register on a live Hub before firmware writes it |
 | bring-up sequence | [Behaviour notes](#behaviour-notes) (boot state) and the [Hub access sequences](../hub/README.md#access-sequences-established-unless-marked) |
 | interrupts | [Behaviour notes](#behaviour-notes) and [interrupt-delivery.md](../hub/interrupt-delivery.md) |
 | DMA and descriptor formats | Not applicable: the interface forwards processor requests and holds interrupt, timer and error state; it has no DMA engine |
@@ -347,8 +347,10 @@ Checklist: complete
 
 ## Open
 
-- **Reset values** of every processor interface register: unknown. A read of each register on a live
-  Hub before firmware writes it would settle them, or a Hub specification.
+- **Reset values.** The IRIX register table states a reset for 26 of the registers in `registers-extra.toml` and for
+  the census registers (software expectation: a vendor table, never a hardware read; `reset_from` names the table and its PROM image offset). The remaining
+  registers have none, and no hardware read of any reset is held. A read of each register on a live Hub before firmware writes it
+  would settle them, or a Hub specification.
 - **Graphics credit semantics** and the page address field: see the graphics section.
 - **Sense of the interrupt-modify write.** Settled: bit 8 set posts the level and bit 8 clear removes it, from the public IRIX
   source (send is `0x100 | level`, clear is the bare level) and the PROM's paired set and clear stores. See

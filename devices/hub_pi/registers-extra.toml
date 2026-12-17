@@ -9,7 +9,8 @@ public_from = ["census:", "public Linux SN0 Hub processor-interface header", "sh
 # interface offsets the census does not reach: protection, cross-call, the self-test block,
 # the graphics page and credit block, and the spool, timeout, check and count registers. Their
 # offsets and names are from the public header. The header states no access type and no reset
-# value. The field layouts are the header's own masks and shifts and are established as
+# value; where a register has a reset, it is from the IRIX register table (`reset_from`) and is a software
+# expectation, not a hardware read. The field layouts are the header's own masks and shifts and are established as
 # header facts. The register offsets already in devices/hub/registers.toml are not repeated here.
 
 # Access comes from the IRIX register table (the from names the header and the table) or, for the twelve
