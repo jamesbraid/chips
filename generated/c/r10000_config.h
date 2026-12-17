@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0580d249b5551d941ad5b2a7331cd807379aa9f82693a2fb7fecba176b04363a */
+/* input sha256 b6538ff0193695b9a1e49a7d0e39830351333c3d2f2b426a7b4b09480b99828c */
 /* R10000 family CP0 Config register field positions and hardwired primary-cache
  * codes */
 #ifndef R10KCFG_GEN_H

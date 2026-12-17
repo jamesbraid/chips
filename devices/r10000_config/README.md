@@ -33,7 +33,7 @@ No R14000 or R16000 manual is held, so each item is inferred for those parts.
 | DC | 28:26 | primary data cache size, hardwired 011 (32 KiB) | hardwired |
 | IC | 31:29 | primary instruction cache size, hardwired 011 (32 KiB) | hardwired |
 
-Established for the R10000 (R10000 manual pp. 164-166 and 256; the VR10000 manual's field table, printed p. 230, gives the same fields for the R10000 and R12000 columns). The DSD row follows NEC UM4 (printed pp. 182 and 230, Table B-3 on p. 347). Mode-bit values the manual defines but Config does not hold (SysAD[28:25] SCClkTap, bit 30 ODrainSys, bit 31 cache test mode) are not visible in Config.
+Established for the R10000 (R10000 manual pp. 164-166 and 256; the VR10000 manual's field table, printed p. 230, gives the same fields for the R10000 and R12000 columns). The DSD row follows NEC UM4 (printed pp. 182 and 230, Table B-3 on p. 347). With DSD set, the R12000 delays setting a secondary-cache block dirty until the store is the oldest in the active list; Status bit 24 turns the same mode on for kernel code (NEC UM4 p. 182, footnote, and Appendix B.2; [CP0 page](../r10000_cp0/README.md)). Mode-bit values the manual defines but Config does not hold (SysAD[28:25] SCClkTap, bit 30 ODrainSys, bit 31 cache test mode) are not visible in Config.
 
 ## Clock-divisor codes
 
