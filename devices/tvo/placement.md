@@ -34,7 +34,7 @@ The widget through which the pipe attaches is the Ktown2, not the TVO: the TVO h
 
 | Record | Value | Grade |
 |---|---|---|
-| Identity word, bits 21-19 | 3 | software expectation; observed (`f9191002` on an IR4 Onyx 350) |
+| Identity word, bits 21-19 | 3 | software expectation; inferred for the example word `f9191002` (bits 21-19 decode to 3; the capture it came from is unknown, see below) |
 | Option mask (as reported to the X module) | 0x40; the firmware's id table has a separate board-type mask, 0x7e | software expectation |
 | One-wire name and part | TVO; 030-1511-XXX (rev C, dash 004 seen) | software expectation; observed |
 | `gfxinfo` | "TVO option detected" (also in the published flashing note) | established (007-4636-001 p. 1) |
