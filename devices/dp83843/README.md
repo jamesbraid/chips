@@ -4,8 +4,8 @@ The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches
 10/100 Mb/s transceiver only through the MII management registers. The Origin 200 carries
 a DP83840A. The Origin 300 IO-8 board carries a DP83843. This page records the published
 facts about the two parts that this repository does not already hold, and what is still
-unknown. The DP83843 register contract is in `devices/dp83843/registers.toml`; its generated reference
-is `devices/dp83843/registers.md`. The DP83840A register map is summarised in
+unknown. `devices/dp83843/registers.toml` holds the register fields of BMCR, BMSR, ANER, LBR, 10BTSCR, PCSR and PHYCTRL (generated reference
+`devices/dp83843/registers.md`); ANAR, ANLPAR, ANNPTR, PHYIDR1 and PHYIDR2, PHYSTS, MIPSCR, MIPGSR, DCR, FCSCR and RECR are described only in the sections below and have no register entry. The DP83840A register map is summarised in
 [DP83840A on the Origin 200](#dp83840a-on-the-origin-200); this repository has no machine-readable
 register file for it.
 
@@ -171,6 +171,7 @@ field.
 
 ## Reset values
 
+- BMCR has no single reset value: Table 6 (PDF pp. 47 to 48, printed pp. 46 to 47) gives a per-bit default (established). Bits 15, 14, 11, 9, 7 and 6:0 reset to zero; bit 10 (isolate) resets to one when the PHY address latches `00000` and to zero otherwise; bits 13 (speed), 12 (autonegotiation enable) and 8 (duplex) are strap-set. Section 3.1.2 (PDF p. 29) says the AN0 and AN1 pins do not affect BMCR, which conflicts with the table's text; the datasheet does not reconcile them, so the strap-set bits are unknown here (route: a BMCR read on the board before any write).
 - BMSR resets to `0x7849` with no link and no completed negotiation (established, PDF pp. 48
   to 49). That value has bit 6, preamble suppression, set.
 - ANER resets to `0x0004` (established, PDF p. 53, printed p. 52). Bit 2, next-page capability,

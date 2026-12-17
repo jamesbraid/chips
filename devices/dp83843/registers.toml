@@ -17,7 +17,7 @@ width = 16
 reset = "unknown"
 grade = "inferred"
 from = "DP83843 revision B datasheet, basic mode control register; register number from Table 5, PDF p. 46 (printed p. 45)"
-doc = "Basic mode control. Reset value not stated by the datasheet text consulted."
+doc = "Basic mode control. Table 6 gives a per-bit default, not one reset value: bits 15, 14, 11, 9, 7 and 6:0 reset to zero, bit 10 to one only when the PHY address latches 00000, and bits 13, 12 and 8 are strap-set (the datasheet also says in section 3.1.2 that the AN pins do not affect BMCR, which it does not reconcile), so the whole-register reset is unknown."
 
 [registers.bmcr.fields]
 loopback = { bits = [14, 14], grade = "established", from = "DP83843 revision B datasheet, PDF p. 48 (printed p. 47), Table 6", doc = "Loopback. Setting it also sets LBR bits 5 and 4 (see the lbr register). What clearing it does to those LBR bits is not stated." }

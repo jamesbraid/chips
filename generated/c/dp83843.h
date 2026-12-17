@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5d32b53aec2a75177c3dd81a29087235da1e50cdb6303e242f0e4f25927d9d4b */
+/* input sha256 941ce23cecba87504cf921e23140a33f08d82083c1bfbf4ec368ec31c07ab879 */
 /* National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300
  * IO-8) */
 #ifndef DP83843_GEN_H
@@ -12,7 +12,11 @@
 
 
 /*
- * Basic mode control. Reset value not stated by the datasheet text consulted.
+ * Basic mode control. Table 6 gives a per-bit default, not one reset value:
+ * bits 15, 14, 11, 9, 7 and 6:0 reset to zero, bit 10 to one only when the PHY
+ * address latches 00000, and bits 13, 12 and 8 are strap-set (the datasheet
+ * also says in section 3.1.2 that the AN pins do not affect BMCR, which it does
+ * not reconcile), so the whole-register reset is unknown.
  */
 /* bmcr: rw16, space mii, reset unknown; DP83843 revision B datasheet, basic
  * mode control register; register number from Table 5, PDF p. 46 (printed p.
