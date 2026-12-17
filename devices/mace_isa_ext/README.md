@@ -87,8 +87,13 @@ is on [the DS1685 page](../ds1685/README.md).
 ## Errata and driver workarounds
 
 - The calendar clock NVRAM routine in IRIX reads one byte at a time with a one-byte step from base register `0x0e`,
-  although every other register is 256 bytes apart: the two cannot both describe one chip. Unknown which the hardware
-  decodes (see [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip)).
+  although every other register is 256 bytes apart: the two cannot both describe one chip. The IRIX clock structure
+  pads each of the fourteen time and control registers to 256 bytes on this platform but declares the RAM that follows
+  as plain consecutive bytes, while the same header scales its bank 1 register offsets by 256; so the one-byte step is
+  most likely an oversight in the unused NVRAM routine rather than a hardware decode (inferred; no held code calls
+  it). Unknown which the hardware decodes. Settled by the read-back test in
+  [the MACE coverage page](../mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification):
+  write distinct bytes to user RAM registers 14 and 15 at the 256-byte spacing, then read the consecutive addresses.
 - No workaround for the Super I/O is recorded here; the TI data sheet [ti] was not searched for an errata list (the
   TL16PIR552 page records none).
 
