@@ -93,8 +93,8 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - Baud rate: the baud generator divides its clock by a 16-bit divisor latch, `divisor = clock / (16 x baud)` ([ti] 34).
   On MACE the generator's clock is the prescaler output: the 22 MHz input ([mace] 126) divided by the six-bit
   prescaler value in the scratch position with DLAB set, read as value/2: 0 stops the clock, 1 to 3 divide by 1, 4 to
-  63 divide by 2 to 31.5 ([ti] 34, table 10; [mace] 126, table 55). The specification's examples are prescaler 3
-  giving 7.33 MHz and 5.5 giving 4.00 MHz for MIDI ([mace] 126). The TI sheet's own example uses 22.118 MHz ([ti] 33,
+  63 divide by 2 to 31.5 ([ti] 34, table 10; [mace] 126, table 55). The specification's examples are divisor 3
+  (register value 6) giving 7.33 MHz and divisor 5.5 (register value 11) giving 4.00 MHz for MIDI ([mace] 126). The TI sheet's own example uses 22.118 MHz ([ti] 33,
   table 9), so a driver should take 22 MHz from the MACE page, not the sheet.
 - Encoding, one table for the three statements above. Register value `r` is bits 5:0 of the scratch position with DLAB set:
 
