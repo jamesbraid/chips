@@ -12,8 +12,8 @@ Also searched as: MENET, MENET/MSER, 030-0873, "4-port Fast Ethernet adapter wit
 
 Status: draft, imported from published sources, then re-checked in a verification pass. `menet_vmc` was
 re-read in `IP27boot/menet.o` (324 bytes at `.text` `0x20`): it calls `pcibr_hints_dualslot` for devices 0 to 3 with
-slots 4 to 7 and `pcibr_hints_subdevs` with `0x31`, `0x31`, `0x31` and `0x01`, as the table below says. `ioc3_attach` and
-`ioc3_intb_needed` were not re-read, so the inferred interrupt rows stay inferred. The Usenet postings and the
+slots 4 to 7 and `pcibr_hints_subdevs` with `0x31`, `0x31`, `0x31` and `0x01`, as the table below says. `ioc3_intb_needed` was also re-read in
+`IP27boot/ioc3.o` (6.5.30, `0x13e4`): it returns 1 when no mask is found, otherwise 1 only if mask AND `0xfa` is nonzero, so `0x31` (AND `0xfa` = `0x30`) needs the second interrupt and `0x01` does not (software expectation). `ioc3_attach` was not re-read here; see the [IOC3 page](../ioc3/README.md). The Usenet postings and the
 owner's `hinv` pages cited below were checked only for the Onyx2 deskside posting of 5 June 2004.
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual states it; **observed** means a real listing
@@ -28,7 +28,7 @@ no held source settles it.
 | IOC3s at PCI devices 0, 1, 2 and 3, each vendor `0x10a9`, device `0x0003` | observed | real `hinv -v` listings: an Origin 2000 under IRIX 6.5.4m with one board, and an owner's Origin 2000 under IRIX 6.5 with two boards (both at devices 0 to 3); an Octane listing with `ef1` to `ef4` at PCI 0 to 3 |
 | IOC3s at devices 0 to 2 each drive a serial transceiver with two ports and a 10/100 transceiver; device 3 drives only a 10/100 transceiver | established | 108-0151-001 Figure 1-5, page 1-7 |
 | Four RJ-45 Ethernet ports, labelled ef0 to ef3, and six mini-DIN8 serial ports, labelled tty_1 to tty_6 | established | 108-0151-001 pages 1-9 to 1-11 |
-| Each Ethernet port has a socketed NIC that holds its MAC address | established | 108-0151-001 Figure 1-4 callout, page 1-6 |
+| Each Ethernet port has a socketed NIC that holds its MAC address | established | 108-0151-001 Figure 1-4 callout, page 1-6; the installation guide says so, but it does not say which one-wire bus the NIC sits on, so the IOC3's own bus question under Unknown stays open |
 | A MENET adds six serial ports and four Ethernet interfaces to IRIX's inventory | observed | 6.5.4m listing: `tty1` to `tty8` with one BaseIO and one MENET; owner's listing: `tty1` to `tty14` with one BaseIO and two MENETs |
 | No clock, keyboard, mouse or parallel port | established | the manual lists no such connector; the IRIX words below have bits 3, 6 and 7 clear: bit 3 is keyboard and mouse, bit 6 the parallel port and bit 7 the real-time clock block (established, IRIX source's subdevice numbering: ether 0, generic 1, nic 2, kbms 3, ttya 4, ttyb 5, ecpp 6, rt 7) |
 | Fits any XIO slot; the manual recommends odd slots before even, and low before high | established | 108-0151-001 pages 2-4 and 2-5 |
@@ -130,7 +130,8 @@ Other software's view is the only driver-specific treatment of it (software expe
 - Which chip pin drives each panel LED (the manual gives only the colours): a board photograph or schematic.
 - The configuration-space subsystem value a real IOC3 returns on a MENET. A read-only configuration read on a real
   board would settle it.
-- Whether the `0x31` and `0x01` words hold for every board revision. Three boards are documented.
+- Whether the `0x31` and `0x01` words hold for every board revision. Three boards are documented; a hardware-inventory or kernel-log capture from a board of another revision (a part `-004` rev A board in particular) would settle it.
+- The silicon revision of the IOC3 chips on a MENET: no held source reads it from a MENET (unknown; the IOC3 page records revision C silicon on other boards, and a configuration read at offset `0x08` on a MENET would settle it).
 - The MENET board identity record bytes (part `030-0873-`, name `MENET`, revisions C, J and A seen) follow the 64-byte two-page layout of the BaseIO record, whose CRC-16 residue after each page is `0xb001`; the byte-for-byte contents of a real board's record are not captured (unknown; would be settled by a dump of a real MENET's one-wire memory).
 
 ## Sources
