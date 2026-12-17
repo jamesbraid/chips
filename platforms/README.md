@@ -163,7 +163,7 @@
 | [fuel-board.md](ip34/fuel-board.md) | Fuel (IP34) board: evidence, population, option slots and L1 identity | What published manuals, public captures and public driver sources establish about the Fuel system board (IP34, IP35... |
 | [ioc3-masks-and-driver-expectations.md](ip34/ioc3-masks-and-driver-expectations.md) | Fuel (IP34): which IOC3 functions IRIX enables for class 0x4000, and what OpenBSD assumes about the same board | The IRIX 6.5.30 IP35 IOC3 driver picks the enabled-function mask from the node's board class, and class `0x4000`... |
 | [prom-fuel-class-paths.md](ip34/prom-fuel-class-paths.md) | Fuel (IP34) in the IP35 PROM 6.210: which image, the PS/2 diagnostic and the base I/O type letter | The IP35 PROM that ships for the Fuel (board class `0x4000`) takes its own branch in the PS/2 keyboard and mouse... |
-| [system-timekeeper.md](ip34/system-timekeeper.md) | IP34 (Fuel) system Timekeeper | The Fuel has a second battery-backed clock and calendar, apart from the Dallas DS1742W that holds the L1's state. |
+| [system-timekeeper.md](ip34/system-timekeeper.md) | IP34 (Fuel) system Timekeeper | The Fuel is reported to have a second battery-backed clock and calendar, apart from the Dallas DS1742W that public... |
 
 ## ip35
 
