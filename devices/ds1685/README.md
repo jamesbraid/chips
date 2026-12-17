@@ -251,8 +251,8 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   64-byte run writes the bare base every time and never advances the position, so the position sticks
   below the bank-0 total and control never reaches the bank-1 section. The read path has the offset
   arithmetic the write path lacks. Nothing here says the part behaves so; it is a driver slip.
-- **Unknown**: what an Octane's firmware keeps in the 242 bytes. Linux exposes them as unstructured storage
-  and no public source consulted gives a layout.
+- Linux exposes the 242 bytes as unstructured storage. The layout IRIX gives them is in open question 4
+  (software expectation); what a particular Octane's bytes hold is **unknown** until a real part is read.
 
 ## Identification
 
@@ -351,8 +351,11 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
    HEART. IRIX handles pin 6 as the clock's kickstart signal and acknowledges it in the clock
    ("Interrupts"). Whether the clock's IRQ pin or only its KS-driven PWR path reaches pin 6 is unsettled.
    Settled by a board schematic.
-3. **The CRC polynomial.** The datasheet gives none. Settled by a Dallas or Maxim note on the 64-bit serial
-   number, or by firmware that checks the bytes.
+3. **The CRC polynomial.** The datasheet gives none, and no IRIX 6.5.7 source consulted (kernel clock and nvram
+   code, the standalone clock library, the diagnostic RTC tests) reads registers `40h` to `47h`, so no shipped
+   software here checks it. Maxim's 1-Wire ROM numbers use the CRC-8 polynomial x^8 + x^5 + x^4 + 1, which is a
+   hypothesis for this serial number, not a fact about this part (inferred by sibling at best). Settled by a Dallas
+   or Maxim note on this 64-bit serial number, or by a PROM routine that checks the bytes.
 4. **Firmware use of the 242 bytes.** Answered in outline. The IRIX standalone PROM library and kernel treat the
    242 bytes as one table of firmware variables (checksum, layout revision, console selection, baud rates, boot
    and diagnostic flags, a password key and others) addressed by a logical offset n from 0. Offsets 0 to 113 are
@@ -360,9 +363,17 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
    go through the extended-RAM ports: the address port gets `(0Eh + n) & 7Fh`, so the 128 extended bytes are
    covered in order from address 0. The library reads every byte once into a memory copy and serves later
    reads from it. The Ethernet address is not read from these bytes (the PROM takes it from the one-wire
-   part). **Software expectation** (IRIX source and its nvram header, read in own words; the PROM image was not
-   decoded variable by variable). The per-variable table is not reproduced here. A byte-for-byte reading of a
-   real Octane's bytes would settle what a particular machine holds.
+   part). **Software expectation** (IRIX 6.5.5 source and its nvram header, layout revision 7, read in own words;
+   the PROM image was not decoded variable by variable). The layout, by logical offset n and length in bytes:
+   0 is a byte reserved for clock diagnostics; 1 (1) checksum; 2 (1) layout revision; 3 (2) console selection;
+   5 (6) text-port background colour; 11 (8) initial baud rate; 19 (1) diskless flag; 20 (1) autoload flag;
+   21 (8) diagnostic mode; 29 (20) network address; 49 (1) no-keyboard flag; 50 (5) keyboard map override;
+   55 (17) password key; 72 (3) boot volume; 75 (1) logo flag; 76 (8) debugger-port baud rate; 84 (1) AC-fail
+   recovery; 85 (8) monitor override; 93 (1) reboot-after-panic; 94 (1) boot-tune select; 95 (6) base Ethernet mode;
+   101 (2) CPU-disable word; 103 (1) auto power-on; 104 to 115 three 4-byte flash counts; 116 (4) uptime counter;
+   120 (1) uncached-PROM hook; 121 (2) boot-flag word; 123 to 241 (119) free. The sizes sum to 242. The source
+   keeps the system partition, loader, load file, load options and fan setting in flash, not in this part.
+   A byte-for-byte reading of a real Octane's bytes would settle what a particular machine holds.
 5. **Power-up and reset contents.** The datasheet says the register state is undefined at power-up except that
    DV1 and E32K are set when VCC is applied, and PAB clears only on a successful wake-up or kickstart power-on
    ("Reset values"). DV0
