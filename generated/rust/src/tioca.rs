@@ -1,7 +1,7 @@
 // @generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 43ef57e9313158fe2c92a04e847e6ffebe8d5de4c790737f0a219cedbb75c7ec
+// input sha256 dd337b722a18aa506d92493ec3e457f75fb4c706112d753ef3901e79e6b45bf1
 // TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

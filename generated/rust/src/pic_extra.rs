@@ -1,7 +1,7 @@
 // @generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da
+// input sha256 829a1d472a135ce181f6cb3933295f72f5e902a5d354d721881196111ccd5cdd
 // PIC bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

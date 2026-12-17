@@ -1,7 +1,7 @@
 // @generated from devices/tioce/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 52905da533c0fdd4266ab81f4644ea275734bd46daf5436fb5dcce504d25b373
+// input sha256 0cc615a4bad1450adb883c591df11bb0b7f6296679b9cb287f047042f5903be5
 // TIOCE (TIO PCI Express bridge), as SGI's Linux Altix platform code defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -63,17 +63,17 @@ pub mod adm_last_credit_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18;
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_credit_limit). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_credit_limit). The header gives no access direction or reset value; access is (established)
 pub mod adm_credit_limit {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x20;
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_force_credit). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_force_credit). The header gives no access direction or reset value; access is (established)
 pub mod adm_force_credit {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x28;
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_control). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_control). The header gives no access direction or reset value; access is reco (established)
 pub mod adm_control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30;
@@ -93,7 +93,7 @@ pub mod adm_ssp_dre_timeout {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x48;
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_sel). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_sel). The header gives no access direction or reset value; access i (established)
 pub mod adm_ssp_debug_sel {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
@@ -713,7 +713,7 @@ pub mod adm_int_mask {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_int_pending). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_int_pending). The header gives no access direction or reset value; access is  (established)
 pub mod adm_int_pending {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x70;
@@ -915,7 +915,7 @@ pub mod adm_int_dest {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_error_summary). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_error_summary). The header gives no access direction or reset value; access i (established)
 pub mod adm_error_summary {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100;
@@ -2165,7 +2165,7 @@ pub mod adm_error_summary_alias {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_error_mask). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_error_mask). The header gives no access direction or reset value; access is r (established)
 pub mod adm_error_mask {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110;
@@ -2790,7 +2790,7 @@ pub mod adm_error_mask {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_first_error). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_first_error). The header gives no access direction or reset value; access is  (established)
 pub mod adm_first_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x118;
@@ -2805,7 +2805,7 @@ pub mod adm_error_overflow_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x128;
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_tnum_error). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_tnum_error). The header gives no access direction or reset value; access is r (established)
 pub mod adm_tnum_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x140;
@@ -2925,12 +2925,12 @@ pub mod adm_ssp_trig_compare_en_top {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x278;
 }
-/// Name and offset are the vendor header's definition (struct member ce_adm_bap_ctrl). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_adm_bap_ctrl). The header gives no access direction or reset value; access is rec (established)
 pub mod adm_bap_ctrl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400;
 }
-/// Name and offset are the vendor header's definition (struct member ce_msg_buf_data63_0). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_msg_buf_data63_0). The header gives no access direction or reset value; access is (established)
 pub mod msg_buf_data63_0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x800;
@@ -2944,63 +2944,63 @@ pub mod msg_buf_data127_64 {
     pub const COUNT: u32 = 35;
     pub const STRIDE: u64 = 8;
 }
-/// Name and offset are the vendor header's definition (struct member ce_msg_buf_parity). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_msg_buf_parity). The header gives no access direction or reset value; access is r (established)
 pub mod msg_buf_parity {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xc00;
     pub const COUNT: u32 = 35;
     pub const STRIDE: u64 = 8;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_lpu_id). The header gives no access direction or reset value; access rw is a  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_lpu_id). The header gives no access direction or reset value; access is recor (established)
 pub mod lsi_lpu_id {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2000;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rst). The header gives no access direction or reset value; access rw is a pla (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rst). The header gives no access direction or reset value; access is recorded (established)
 pub mod lsi_rst {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2008;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_dbg_stat). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_dbg_stat). The header gives no access direction or reset value; access is rec (established)
 pub mod lsi_dbg_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2010;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_dbg_cfg). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_dbg_cfg). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_dbg_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2018;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_ctrl). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_ctrl). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_ltssm_ctrl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2020;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_stat). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_stat). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_lk_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2028;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_int_and_stat). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_int_and_stat). The header gives no access direction or reset value; access is (established)
 pub mod lsi_int_and_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2040;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_int_mask). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_int_mask). The header gives no access direction or reset value; access is rec (established)
 pub mod lsi_int_mask {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2048;
@@ -3021,7 +3021,7 @@ pub mod lsi_lk_perf_cnt_ctrl {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt1). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt1). The header gives no access direction or reset value; access is (established)
 pub mod lsi_lk_perf_cnt1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2120;
@@ -3035,7 +3035,7 @@ pub mod lsi_lk_perf_cnt1_test {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt2). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt2). The header gives no access direction or reset value; access is (established)
 pub mod lsi_lk_perf_cnt2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2130;
@@ -3049,14 +3049,14 @@ pub mod lsi_lk_perf_cnt2_test {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_cfg). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_cfg). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_lk_lyr_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2200;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_status). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_status). The header gives no access direction or reset value; access i (established)
 pub mod lsi_lk_lyr_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2208;
@@ -3084,7 +3084,7 @@ pub mod lsi_lk_ly_int_stat_mask {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_fc_upd_ctl). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_fc_upd_ctl). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_fc_upd_ctl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2240;
@@ -3126,21 +3126,21 @@ pub mod lsi_ack_nak_lat_tmr {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rply_tmr_thr). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rply_tmr_thr). The header gives no access direction or reset value; access is (established)
 pub mod lsi_rply_tmr_thr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2410;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rply_tmr). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rply_tmr). The header gives no access direction or reset value; access is rec (established)
 pub mod lsi_rply_tmr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2418;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rply_num_stat). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rply_num_stat). The header gives no access direction or reset value; access i (established)
 pub mod lsi_rply_num_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2420;
@@ -3154,7 +3154,7 @@ pub mod lsi_rty_buf_max_addr {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rty_fifo_ptr). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rty_fifo_ptr). The header gives no access direction or reset value; access is (established)
 pub mod lsi_rty_fifo_ptr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2430;
@@ -3168,14 +3168,14 @@ pub mod lsi_rty_fifo_rd_wr_ptr {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rty_fifo_cred). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rty_fifo_cred). The header gives no access direction or reset value; access i (established)
 pub mod lsi_rty_fifo_cred {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2440;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_seq_cnt). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_seq_cnt). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_seq_cnt {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2448;
@@ -3210,77 +3210,77 @@ pub mod lsi_seq_cnt_rd_wr_ptr {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_lk_ts_ctl). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_lk_ts_ctl). The header gives no access direction or reset value; access is (established)
 pub mod lsi_tx_lk_ts_ctl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2470;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_addr_ctl). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_addr_ctl). The header gives no access direction or reset value; access is (established)
 pub mod lsi_mem_addr_ctl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2480;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld0). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld0). The header gives no access direction or reset value; access is re (established)
 pub mod lsi_mem_d_ld0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2488;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld1). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld1). The header gives no access direction or reset value; access is re (established)
 pub mod lsi_mem_d_ld1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2490;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld2). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld2). The header gives no access direction or reset value; access is re (established)
 pub mod lsi_mem_d_ld2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2498;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld3). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld3). The header gives no access direction or reset value; access is re (established)
 pub mod lsi_mem_d_ld3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x24a0;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld4). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld4). The header gives no access direction or reset value; access is re (established)
 pub mod lsi_mem_d_ld4 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x24a8;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rty_d_cnt). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rty_d_cnt). The header gives no access direction or reset value; access is re (established)
 pub mod lsi_rty_d_cnt {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x24c0;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_seq_buf_cnt). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_seq_buf_cnt). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_seq_buf_cnt {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x24c8;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_seq_buf_bt_d). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_seq_buf_bt_d). The header gives no access direction or reset value; access is (established)
 pub mod lsi_seq_buf_bt_d {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x24d0;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ack_lat_thr). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ack_lat_thr). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_ack_lat_thr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x24e0;
@@ -3301,14 +3301,14 @@ pub mod lsi_unsp_dllp_rcvd {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_lk_ts_ctl). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_lk_ts_ctl). The header gives no access direction or reset value; access i (established)
 pub mod lsi_rcv_lk_ts_ctl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2510;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_phy_lyr_cfg). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_phy_lyr_cfg). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_phy_lyr_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2600;
@@ -3336,28 +3336,28 @@ pub mod lsi_phy_lyr_int_mask {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_cfg). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_cfg). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_rcv_phy_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2680;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat1). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat1). The header gives no access direction or reset value; access i (established)
 pub mod lsi_rcv_phy_stat1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2688;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat2). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat2). The header gives no access direction or reset value; access i (established)
 pub mod lsi_rcv_phy_stat2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2690;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat3). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat3). The header gives no access direction or reset value; access i (established)
 pub mod lsi_rcv_phy_stat3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2698;
@@ -3385,14 +3385,14 @@ pub mod lsi_rcv_phy_int_mask {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_cfg). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_cfg). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_tx_phy_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2700;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_stat). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_stat). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_tx_phy_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2708;
@@ -3420,56 +3420,56 @@ pub mod lsi_tx_phy_int_mask {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_stat2). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_stat2). The header gives no access direction or reset value; access is (established)
 pub mod lsi_tx_phy_stat2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2728;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg1). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg1). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_ltssm_cfg1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2780;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg2). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg2). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_ltssm_cfg2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2788;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg3). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg3). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_ltssm_cfg3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2790;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg4). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg4). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_ltssm_cfg4 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2798;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg5). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg5). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_ltssm_cfg5 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x27a0;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_stat1). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_stat1). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_ltssm_stat1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x27a8;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_stat2). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_stat2). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_ltssm_stat2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x27b0;
@@ -3504,7 +3504,7 @@ pub mod lsi_ltssm_stat_wr_en {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg1). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg1). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_gb_cfg1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2800;
@@ -3601,35 +3601,35 @@ pub mod lsi_gb_cfg1 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg2). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg2). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_gb_cfg2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2808;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg3). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg3). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_gb_cfg3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2810;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg4). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg4). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_gb_cfg4 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2818;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_stat). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_stat). The header gives no access direction or reset value; access is reco (established)
 pub mod lsi_gb_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2820;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_stat). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_stat). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_gb_int_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2828;
@@ -3643,28 +3643,28 @@ pub mod lsi_gb_int_stat_test {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_mask). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_mask). The header gives no access direction or reset value; access is  (established)
 pub mod lsi_gb_int_mask {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2838;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_pwr_dn1). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_pwr_dn1). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_gb_pwr_dn1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2840;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_pwr_dn2). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_lsi_gb_pwr_dn2). The header gives no access direction or reset value; access is r (established)
 pub mod lsi_gb_pwr_dn2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2848;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 4096;
 }
-/// Name and offset are the vendor header's definition (struct member ce_crm_debug_mux). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_crm_debug_mux). The header gives no access direction or reset value; access is re (established)
 pub mod crm_debug_mux {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x4050;
@@ -3674,12 +3674,12 @@ pub mod crm_ssp_err_cmd_wrd {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x4060;
 }
-/// Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_addr). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_addr). The header gives no access direction or reset value; access is (established)
 pub mod crm_ssp_err_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x4068;
 }
-/// Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_syn). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_syn). The header gives no access direction or reset value; access is  (established)
 pub mod crm_ssp_err_syn {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x4070;
@@ -3694,12 +3694,12 @@ pub mod cxm_last_credit_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x5018;
 }
-/// Name and offset are the vendor header's definition (struct member ce_cxm_credit_limit). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_cxm_credit_limit). The header gives no access direction or reset value; access is (established)
 pub mod cxm_credit_limit {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x5020;
 }
-/// Name and offset are the vendor header's definition (struct member ce_cxm_force_credit). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_cxm_force_credit). The header gives no access direction or reset value; access is (established)
 pub mod cxm_force_credit {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x5028;
@@ -3709,7 +3709,7 @@ pub mod cxm_disable_bypass {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x5030;
 }
-/// Name and offset are the vendor header's definition (struct member ce_cxm_debug_mux). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_cxm_debug_mux). The header gives no access direction or reset value; access is re (established)
 pub mod cxm_debug_mux {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x5050;
@@ -3742,28 +3742,28 @@ pub mod dtl_dtl_last_credit_stat {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8192;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dtl_dtl_ctrl). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_dtl_dtl_ctrl). The header gives no access direction or reset value; access is rec (established)
 pub mod dtl_dtl_ctrl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x6020;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8192;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dtl_debug_sel). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_dtl_debug_sel). The header gives no access direction or reset value; access is re (established)
 pub mod dtl_debug_sel {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x6050;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8192;
 }
-/// Name and offset are the vendor header's definition (struct member ce_utl_utl_ctrl). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_utl_utl_ctrl). The header gives no access direction or reset value; access is rec (established)
 pub mod utl_utl_ctrl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x7000;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8192;
 }
-/// Name and offset are the vendor header's definition (struct member ce_utl_debug_sel). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_utl_debug_sel). The header gives no access direction or reset value; access is re (established)
 pub mod utl_debug_sel {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x7008;
@@ -3780,12 +3780,12 @@ pub mod ure_last_credit_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb018;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_credit_limit). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_credit_limit). The header gives no access direction or reset value; access is (established)
 pub mod ure_credit_limit {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb020;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_control). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_control). The header gives no access direction or reset value; access is reco (established)
 pub mod ure_control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb030;
@@ -3950,12 +3950,12 @@ pub mod ure_control {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_status). The header gives no access direction or reset value; access rw is a  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_status). The header gives no access direction or reset value; access is recor (established)
 pub mod ure_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb038;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_debug_sel). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_debug_sel). The header gives no access direction or reset value; access is re (established)
 pub mod ure_debug_sel {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb050;
@@ -3970,7 +3970,7 @@ pub mod ure_ssp_err_cmd_wrd {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb060;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_ssp_err_addr). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_ssp_err_addr). The header gives no access direction or reset value; access is (established)
 pub mod ure_ssp_err_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb068;
@@ -4019,7 +4019,7 @@ pub mod ure_dir_map {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_sel1). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_sel1). The header gives no access direction or reset value; access is re (established)
 pub mod ure_pipe_sel1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb088;
@@ -4144,7 +4144,7 @@ pub mod ure_pipe_sel1 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_mask1). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_mask1). The header gives no access direction or reset value; access is r (established)
 pub mod ure_pipe_mask1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb090;
@@ -4179,7 +4179,7 @@ pub mod ure_pipe_mask1 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_sel2). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_sel2). The header gives no access direction or reset value; access is re (established)
 pub mod ure_pipe_sel2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb098;
@@ -4304,7 +4304,7 @@ pub mod ure_pipe_sel2 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_mask2). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_pipe_mask2). The header gives no access direction or reset value; access is r (established)
 pub mod ure_pipe_mask2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0a0;
@@ -4374,7 +4374,7 @@ pub mod ure_pcie_force_credit {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0d8;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_val). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_val). The header gives no access direction or reset value; access is  (established)
 pub mod ure_rd_tnum_val {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0e0;
@@ -4389,7 +4389,7 @@ pub mod ure_rd_tnum_esent_timer {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0f0;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_error). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_error). The header gives no access direction or reset value; access i (established)
 pub mod ure_rd_tnum_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0f8;
@@ -4404,7 +4404,7 @@ pub mod ure_rd_tnum_link_buf {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb108;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_wr_tnum_val). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_wr_tnum_val). The header gives no access direction or reset value; access is  (established)
 pub mod ure_wr_tnum_val {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb110;
@@ -4424,77 +4424,77 @@ pub mod ure_sram_err_addr2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb128;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr0). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr0). The header gives no access direction or reset value; access i (established)
 pub mod ure_sram_rd_addr0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb130;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr1). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr1). The header gives no access direction or reset value; access i (established)
 pub mod ure_sram_rd_addr1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb138;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr2). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr2). The header gives no access direction or reset value; access i (established)
 pub mod ure_sram_rd_addr2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb140;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr0). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr0). The header gives no access direction or reset value; access i (established)
 pub mod ure_sram_wr_addr0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb148;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr1). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr1). The header gives no access direction or reset value; access i (established)
 pub mod ure_sram_wr_addr1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb150;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr2). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr2). The header gives no access direction or reset value; access i (established)
 pub mod ure_sram_wr_addr2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb158;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush10). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush10). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush10 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb160;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush11). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush11). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush11 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb168;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush12). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush12). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush12 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb170;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush13). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush13). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush13 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb178;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush20). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush20). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush20 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb180;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush21). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush21). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush21 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb188;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush22). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush22). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush22 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb190;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush23). The header gives no access direction or reset value; access rw  (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_buf_flush23). The header gives no access direction or reset value; access is  (established)
 pub mod ure_buf_flush23 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb198;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_pcie_control1). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_pcie_control1). The header gives no access direction or reset value; access i (established)
 pub mod ure_pcie_control1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb1a0;
@@ -4559,7 +4559,7 @@ pub mod ure_pcie_control1 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_pcie_control2). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_pcie_control2). The header gives no access direction or reset value; access i (established)
 pub mod ure_pcie_control2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb1a8;
@@ -4814,7 +4814,7 @@ pub mod ure_maint_rci_data69_42 {
     pub const COUNT: u32 = 64;
     pub const STRIDE: u64 = 8;
 }
-/// Name and offset are the vendor header's definition (struct member ce_ure_maint_rspq). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_ure_maint_rspq). The header gives no access direction or reset value; access is r (established)
 pub mod ure_maint_rspq {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1ba00;
@@ -4876,32 +4876,32 @@ pub mod dre_last_credit_status2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40028;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_credit_limit1). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_credit_limit1). The header gives no access direction or reset value; access i (established)
 pub mod dre_credit_limit1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40030;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_credit_limit2). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_credit_limit2). The header gives no access direction or reset value; access i (established)
 pub mod dre_credit_limit2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40038;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_force_credit1). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_force_credit1). The header gives no access direction or reset value; access i (established)
 pub mod dre_force_credit1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40040;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_force_credit2). The header gives no access direction or reset value; access r (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_force_credit2). The header gives no access direction or reset value; access i (established)
 pub mod dre_force_credit2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40048;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_debug_mux1). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_debug_mux1). The header gives no access direction or reset value; access is r (established)
 pub mod dre_debug_mux1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40050;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_debug_mux2). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_debug_mux2). The header gives no access direction or reset value; access is r (established)
 pub mod dre_debug_mux2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40058;
@@ -4911,7 +4911,7 @@ pub mod dre_ssp_err_cmd_wrd {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40060;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_ssp_err_addr). The header gives no access direction or reset value; access rw (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_ssp_err_addr). The header gives no access direction or reset value; access is (established)
 pub mod dre_ssp_err_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40068;
@@ -4926,12 +4926,12 @@ pub mod dre_comp_err_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40078;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_req_status). The header gives no access direction or reset value; access rw i (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_req_status). The header gives no access direction or reset value; access is r (established)
 pub mod dre_req_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40080;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_config1). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_config1). The header gives no access direction or reset value; access is reco (established)
 pub mod dre_config1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40088;
@@ -4976,7 +4976,7 @@ pub mod dre_config1 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_config2). The header gives no access direction or reset value; access rw is a (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_config2). The header gives no access direction or reset value; access is reco (established)
 pub mod dre_config2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40090;
@@ -5026,12 +5026,12 @@ pub mod dre_config_req_status {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_dyn_fifo). The header gives no access direction or reset value; access rw is  (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_dyn_fifo). The header gives no access direction or reset value; access is rec (established)
 pub mod dre_dyn_fifo {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40100;
 }
-/// Name and offset are the vendor header's definition (struct member ce_dre_last_fifo). The header gives no access direction or reset value; access rw is (established)
+/// Name and offset are the vendor header's definition (struct member ce_dre_last_fifo). The header gives no access direction or reset value; access is re (established)
 pub mod dre_last_fifo {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40120;

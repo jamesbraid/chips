@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 43ef57e9313158fe2c92a04e847e6ffebe8d5de4c790737f0a219cedbb75c7ec */
+/* input sha256 dd337b722a18aa506d92493ec3e457f75fb4c706112d753ef3901e79e6b45bf1 */
 /* TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it */
 #ifndef TIOCA_GEN_H
 #define TIOCA_GEN_H
@@ -254,21 +254,21 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_gfx_detach). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* gfx_detach: rw64, reset unknown */
+/* gfx_detach: unknown64, reset unknown */
 #define TIOCA_GFX_DETACH                             0x000030 /* established */
 
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_inta_dest_addr). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes it when it allocates an interrupt for line A (vector in
- * bits 63:56, Crosstalk address below).
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes it
+ * when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk
+ * address below).
  */
-/* inta_dest_addr: rw64, reset unknown */
+/* inta_dest_addr: unknown64, reset unknown */
 #define TIOCA_INTA_DEST_ADDR                         0x000038 /* established */
 #define TIOCA_INTA_DEST_ADDR_INT_DEST_VECT_SHIFT     56 /* established */
 #define TIOCA_INTA_DEST_ADDR_INT_DEST_VECT_MASK      0xffull
@@ -280,12 +280,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_intb_dest_addr). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes it when it allocates an interrupt for line B (same form as
- * line A).
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes it
+ * when it allocates an interrupt for line B (same form as line A).
  */
-/* intb_dest_addr: rw64, reset unknown */
+/* intb_dest_addr: unknown64, reset unknown */
 #define TIOCA_INTB_DEST_ADDR                         0x000040 /* established */
 #define TIOCA_INTB_DEST_ADDR_INT_DEST_VECT_SHIFT     56 /* established */
 #define TIOCA_INTB_DEST_ADDR_INT_DEST_VECT_MASK      0xffull
@@ -297,12 +296,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_err_int_dest_addr). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
- * The SHub 1 PROM writes it with the kernel's error vector (0x35) and the
- * Crosstalk address.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes it
+ * with the kernel's error vector (0x35) and the Crosstalk address.
  */
-/* err_int_dest_addr: rw64, reset unknown */
+/* err_int_dest_addr: unknown64, reset unknown */
 #define TIOCA_ERR_INT_DEST_ADDR                      0x000048 /* established */
 #define TIOCA_ERR_INT_DEST_ADDR_INT_DEST_VECT_SHIFT  56 /* established */
 #define TIOCA_ERR_INT_DEST_ADDR_INT_DEST_VECT_MASK   0xffull
@@ -314,12 +312,12 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_int_status). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM reads bit 0 after every protected configuration access and treats
- * a set bit as an error to clear.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM reads bit
+ * 0 after every protected configuration access and treats a set bit as an error
+ * to clear.
  */
-/* int_status: rw64, reset unknown */
+/* int_status: unknown64, reset unknown */
 #define TIOCA_INT_STATUS                             0x000050 /* established */
 #define TIOCA_INT_STATUS_GFX_CREDIT_OVFLW_SHIFT      21 /* established */
 #define TIOCA_INT_STATUS_GFX_CREDIT_OVFLW_MASK       0x1ull
@@ -449,10 +447,10 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_mult_error). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* mult_error: rw64, reset unknown */
+/* mult_error: unknown64, reset unknown */
 #define TIOCA_MULT_ERROR                             0x000060 /* established */
 #define TIOCA_MULT_ERROR_GFX_CREDIT_OVFLW_SHIFT      21 /* established */
 #define TIOCA_MULT_ERROR_GFX_CREDIT_OVFLW_MASK       0x1ull
@@ -579,11 +577,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_first_error). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes 0 while attaching.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes 0
+ * while attaching.
  */
-/* first_error: rw64, reset unknown */
+/* first_error: unknown64, reset unknown */
 #define TIOCA_FIRST_ERROR                            0x000070 /* established */
 #define TIOCA_FIRST_ERROR_GFX_CREDIT_OVFLW_SHIFT     21 /* established */
 #define TIOCA_FIRST_ERROR_GFX_CREDIT_OVFLW_MASK      0x1ull
@@ -711,10 +709,10 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_crm_pkterr_type). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* crm_pkterr_type: rw64, reset unknown */
+/* crm_pkterr_type: unknown64, reset unknown */
 #define TIOCA_CRM_PKTERR_TYPE                        0x000080 /* established */
 /* established */
 #define TIOCA_CRM_PKTERR_TYPE_FIRST_CRM_PKTERR_MSSNG_HDR_SHIFT 28
@@ -809,11 +807,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_crm_pkterr_type_alias). Software never touches this register in the code
- * read, so access direction is unknown and rw is a placeholder. Reset value
- * unknown: the header and provider state none, and no firmware reading has been
- * done. The SHub 1 PROM writes all ones while attaching.
+ * read, so access direction is unknown. Reset value unknown: the header and
+ * provider state none, and no firmware reading has been done. The SHub 1 PROM
+ * writes all ones while attaching.
  */
-/* crm_pkterr_type_alias: rw64, reset unknown */
+/* crm_pkterr_type_alias: unknown64, reset unknown */
 #define TIOCA_CRM_PKTERR_TYPE_ALIAS                  0x000088 /* established */
 /* established */
 #define TIOCA_CRM_PKTERR_TYPE_ALIAS_FIRST_CRM_PKTERR_MSSNG_HDR_SHIFT 28
@@ -920,11 +918,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_crm_ct_error_detail_1). Software never touches this register in the code
- * read, so access direction is unknown and rw is a placeholder. Reset value
- * unknown: the header and provider state none, and no firmware reading has been
- * done. The SHub 1 PROM writes 0 while attaching.
+ * read, so access direction is unknown. Reset value unknown: the header and
+ * provider state none, and no firmware reading has been done. The SHub 1 PROM
+ * writes 0 while attaching.
  */
-/* crm_ct_error_detail_1: rw64, reset unknown */
+/* crm_ct_error_detail_1: unknown64, reset unknown */
 #define TIOCA_CRM_CT_ERROR_DETAIL_1                  0x000090 /* established */
 #define TIOCA_CRM_CT_ERROR_DETAIL_1_VALID_SHIFT      63 /* established */
 #define TIOCA_CRM_CT_ERROR_DETAIL_1_VALID_MASK       0x1ull
@@ -960,11 +958,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_crm_ct_error_detail_2). Software never touches this register in the code
- * read, so access direction is unknown and rw is a placeholder. Reset value
- * unknown: the header and provider state none, and no firmware reading has been
- * done. The SHub 1 PROM writes 0 while attaching.
+ * read, so access direction is unknown. Reset value unknown: the header and
+ * provider state none, and no firmware reading has been done. The SHub 1 PROM
+ * writes 0 while attaching.
  */
-/* crm_ct_error_detail_2: rw64, reset unknown */
+/* crm_ct_error_detail_2: unknown64, reset unknown */
 #define TIOCA_CRM_CT_ERROR_DETAIL_2                  0x000098 /* established */
 #define TIOCA_CRM_CT_ERROR_DETAIL_2_PKT_ADDR_SHIFT   3 /* established */
 #define TIOCA_CRM_CT_ERROR_DETAIL_2_PKT_ADDR_MASK    0x1fffffffffffffull
@@ -973,11 +971,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_crm_tnumto). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes 0 while attaching.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes 0
+ * while attaching.
  */
-/* crm_tnumto: rw64, reset unknown */
+/* crm_tnumto: unknown64, reset unknown */
 #define TIOCA_CRM_TNUMTO                             0x0000a0 /* established */
 #define TIOCA_CRM_TNUMTO_CRM_TNUMTO_WR_SHIFT         8 /* established */
 #define TIOCA_CRM_TNUMTO_CRM_TNUMTO_WR_MASK          0x1ull
@@ -989,11 +987,11 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_gart_err). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes 0 while attaching.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes 0
+ * while attaching.
  */
-/* gart_err: rw64, reset unknown */
+/* gart_err: unknown64, reset unknown */
 #define TIOCA_GART_ERR                               0x0000a8 /* established */
 #define TIOCA_GART_ERR_GART_ERR_ADDR_SHIFT           4 /* established */
 #define TIOCA_GART_ERR_GART_ERR_ADDR_MASK            0xfffffffffull
@@ -1005,13 +1003,12 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_pcierr_type). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes 0 before every protected configuration access and, after
- * an error bit, expects bit 47 (master abort) among bits 49:40 before it clears
- * it.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes 0
+ * before every protected configuration access and, after an error bit, expects
+ * bit 47 (master abort) among bits 49:40 before it clears it.
  */
-/* pcierr_type: rw64, reset unknown */
+/* pcierr_type: unknown64, reset unknown */
 #define TIOCA_PCIERR_TYPE                            0x0000b0 /* established */
 #define TIOCA_PCIERR_TYPE_PCIERR_MST_RETRY_TOUT_SHIFT 49 /* established */
 #define TIOCA_PCIERR_TYPE_PCIERR_MST_RETRY_TOUT_MASK 0x1ull
@@ -1056,29 +1053,29 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_pcierr_addr). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done. The
- * SHub 1 PROM writes 0 while attaching and after an error.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done. The SHub 1 PROM writes 0
+ * while attaching and after an error.
  */
-/* pcierr_addr: rw64, reset unknown */
+/* pcierr_addr: unknown64, reset unknown */
 #define TIOCA_PCIERR_ADDR                            0x0000b8 /* established */
 
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_pci_rd_buf_flush). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* pci_rd_buf_flush: rw64, reset unknown */
+/* pci_rd_buf_flush: unknown64, reset unknown */
 #define TIOCA_PCI_RD_BUF_FLUSH                       0x0000d8 /* established */
 
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_pci_dma_addr_extn). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* pci_dma_addr_extn: rw64, reset unknown */
+/* pci_dma_addr_extn: unknown64, reset unknown */
 #define TIOCA_PCI_DMA_ADDR_EXTN                      0x0000e0 /* established */
 #define TIOCA_PCI_DMA_ADDR_EXTN_PCI_DMA_PIO_MEM_TYPE_SHIFT 28 /* established */
 #define TIOCA_PCI_DMA_ADDR_EXTN_PCI_DMA_PIO_MEM_TYPE_MASK 0x1ull
@@ -1113,28 +1110,28 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_force_inta). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* force_inta: rw64, reset unknown */
+/* force_inta: unknown64, reset unknown */
 #define TIOCA_FORCE_INTA                             0x0000f0 /* established */
 
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_force_intb). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* force_intb: rw64, reset unknown */
+/* force_intb: unknown64, reset unknown */
 #define TIOCA_FORCE_INTB                             0x0000f8 /* established */
 
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_debug_vector_sel). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* debug_vector_sel: rw64, reset unknown */
+/* debug_vector_sel: unknown64, reset unknown */
 #define TIOCA_DEBUG_VECTOR_SEL                       0x000100 /* established */
 #define TIOCA_DEBUG_VECTOR_SEL_DEBUG_PM_VSEL_SHIFT   56 /* established */
 #define TIOCA_DEBUG_VECTOR_SEL_DEBUG_PM_VSEL_MASK    0xfull
@@ -1185,11 +1182,10 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_debug_mux_core_sel). Software never touches this register in the code
- * read, so access direction is unknown and rw is a placeholder. Reset value
- * unknown: the header and provider state none, and no firmware reading has been
- * done.
+ * read, so access direction is unknown. Reset value unknown: the header and
+ * provider state none, and no firmware reading has been done.
  */
-/* debug_mux_core_sel: rw64, reset unknown */
+/* debug_mux_core_sel: unknown64, reset unknown */
 #define TIOCA_DEBUG_MUX_CORE_SEL                     0x000108 /* established */
 #define TIOCA_DEBUG_MUX_CORE_SEL_DEBUG_NSEL7_SHIFT   60 /* established */
 #define TIOCA_DEBUG_MUX_CORE_SEL_DEBUG_NSEL7_MASK    0x7ull
@@ -1243,10 +1239,10 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_debug_mux_pci_sel). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* debug_mux_pci_sel: rw64, reset unknown */
+/* debug_mux_pci_sel: unknown64, reset unknown */
 #define TIOCA_DEBUG_MUX_PCI_SEL                      0x000110 /* established */
 #define TIOCA_DEBUG_MUX_PCI_SEL_DEBUG_NSEL7_SHIFT    60 /* established */
 #define TIOCA_DEBUG_MUX_PCI_SEL_DEBUG_NSEL7_MASK     0x7ull
@@ -1300,10 +1296,10 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_debug_domain_sel). Software never touches this register in the code read,
- * so access direction is unknown and rw is a placeholder. Reset value unknown:
- * the header and provider state none, and no firmware reading has been done.
+ * so access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* debug_domain_sel: rw64, reset unknown */
+/* debug_domain_sel: unknown64, reset unknown */
 #define TIOCA_DEBUG_DOMAIN_SEL                       0x000118 /* established */
 #define TIOCA_DEBUG_DOMAIN_SEL_DEBUG_DOMAIN_H_SHIFT  1 /* established */
 #define TIOCA_DEBUG_DOMAIN_SEL_DEBUG_DOMAIN_H_MASK   0x1ull
@@ -1334,10 +1330,10 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_gart_tlb_addr). Software never touches this register in the code read, so
- * access direction is unknown and rw is a placeholder. Reset value unknown: the
- * header and provider state none, and no firmware reading has been done.
+ * access direction is unknown. Reset value unknown: the header and provider
+ * state none, and no firmware reading has been done.
  */
-/* gart_tlb_addr: rw64, reset unknown */
+/* gart_tlb_addr: unknown64, reset unknown */
 #define TIOCA_GART_TLB_ADDR                          0x000208 /* established */
 #define TIOCA_GART_TLB_ADDR_COUNT                    8
 #define TIOCA_GART_TLB_ADDR_STRIDE                   8

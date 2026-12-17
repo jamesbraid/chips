@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da */
+/* input sha256 829a1d472a135ce181f6cb3933295f72f5e902a5d354d721881196111ccd5cdd */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -31,7 +31,7 @@
  * the SN2 driver or the IRIX objects reaches this register, so its behaviour is
  * unknown.
  */
-/* wid_err_upper: rw64, reset unknown */
+/* wid_err_upper: unknown64, reset unknown */
 #define PIC_WID_ERR_UPPER                            0x000010 /* established */
 
 /*
@@ -41,7 +41,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* wid_int_upper: rw64, reset unknown */
+/* wid_int_upper: unknown64, reset unknown */
 #define PIC_WID_INT_UPPER                            0x000030 /* established */
 
 /*
@@ -51,7 +51,7 @@
  * the header or by any code read; nothing in the SN2 driver or the IRIX objects
  * reaches this register, so its behaviour is unknown.
  */
-/* wid_tst_pin_ctrl: rw64, reset unknown */
+/* wid_tst_pin_ctrl: unknown64, reset unknown */
 #define PIC_WID_TST_PIN_CTRL                         0x000070 /* established */
 
 /*
@@ -61,7 +61,7 @@
  * nothing in the SN2 driver or the IRIX objects reaches this register, so its
  * behaviour is unknown.
  */
-/* pci_err_upper: rw64, reset unknown */
+/* pci_err_upper: unknown64, reset unknown */
 #define PIC_PCI_ERR_UPPER                            0x0000d0 /* established */
 
 /*
@@ -71,7 +71,7 @@
  * the header or by any code read; nothing in the SN2 driver or the IRIX objects
  * reaches this register, so its behaviour is unknown.
  */
-/* buf_addr_match: rw64, reset unknown */
+/* buf_addr_match: unknown64, reset unknown */
 #define PIC_BUF_ADDR_MATCH                           0x000300 /* established */
 #define PIC_BUF_ADDR_MATCH_COUNT                     32
 #define PIC_BUF_ADDR_MATCH_STRIDE                    8
@@ -84,7 +84,7 @@
  * stated by the header or by any code read; nothing in the SN2 driver or the
  * IRIX objects reaches this register, so its behaviour is unknown.
  */
-/* buf_flush_w_touch: rw64, reset unknown */
+/* buf_flush_w_touch: unknown64, reset unknown */
 #define PIC_BUF_FLUSH_W_TOUCH                        0x000400 /* established */
 #define PIC_BUF_FLUSH_W_TOUCH_COUNT                  8
 #define PIC_BUF_FLUSH_W_TOUCH_STRIDE                 64
@@ -95,7 +95,7 @@
  * or by any code read; nothing in the SN2 driver or the IRIX objects reaches
  * this register, so its behaviour is unknown.
  */
-/* buf_flush_wo_touch: rw64, reset unknown */
+/* buf_flush_wo_touch: unknown64, reset unknown */
 #define PIC_BUF_FLUSH_WO_TOUCH                       0x000408 /* established */
 #define PIC_BUF_FLUSH_WO_TOUCH_COUNT                 8
 #define PIC_BUF_FLUSH_WO_TOUCH_STRIDE                64
@@ -106,7 +106,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* buf_inflight: rw64, reset unknown */
+/* buf_inflight: unknown64, reset unknown */
 #define PIC_BUF_INFLIGHT                             0x000410 /* established */
 #define PIC_BUF_INFLIGHT_COUNT                       8
 #define PIC_BUF_INFLIGHT_STRIDE                      64
@@ -117,7 +117,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* buf_prefetch: rw64, reset unknown */
+/* buf_prefetch: unknown64, reset unknown */
 #define PIC_BUF_PREFETCH                             0x000418 /* established */
 #define PIC_BUF_PREFETCH_COUNT                       8
 #define PIC_BUF_PREFETCH_STRIDE                      64
@@ -128,7 +128,7 @@
  * or by any code read; nothing in the SN2 driver or the IRIX objects reaches
  * this register, so its behaviour is unknown.
  */
-/* buf_total_pci_retry: rw64, reset unknown */
+/* buf_total_pci_retry: unknown64, reset unknown */
 #define PIC_BUF_TOTAL_PCI_RETRY                      0x000420 /* established */
 #define PIC_BUF_TOTAL_PCI_RETRY_COUNT                8
 #define PIC_BUF_TOTAL_PCI_RETRY_STRIDE               64
@@ -139,7 +139,7 @@
  * any code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* buf_max_pci_retry: rw64, reset unknown */
+/* buf_max_pci_retry: unknown64, reset unknown */
 #define PIC_BUF_MAX_PCI_RETRY                        0x000428 /* established */
 #define PIC_BUF_MAX_PCI_RETRY_COUNT                  8
 #define PIC_BUF_MAX_PCI_RETRY_STRIDE                 64
@@ -150,7 +150,7 @@
  * any code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* buf_max_latency: rw64, reset unknown */
+/* buf_max_latency: unknown64, reset unknown */
 #define PIC_BUF_MAX_LATENCY                          0x000430 /* established */
 #define PIC_BUF_MAX_LATENCY_COUNT                    8
 #define PIC_BUF_MAX_LATENCY_STRIDE                   64
@@ -161,7 +161,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* buf_clear_all: rw64, reset unknown */
+/* buf_clear_all: unknown64, reset unknown */
 #define PIC_BUF_CLEAR_ALL                            0x000438 /* established */
 #define PIC_BUF_CLEAR_ALL_COUNT                      8
 #define PIC_BUF_CLEAR_ALL_STRIDE                     64
@@ -173,7 +173,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* pcix_timeout: rw64, reset unknown */
+/* pcix_timeout: unknown64, reset unknown */
 #define PIC_PCIX_TIMEOUT                             0x000638 /* established */
 
 /*
@@ -183,7 +183,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* pcix_read_buf_addr: rw64, reset unknown */
+/* pcix_read_buf_addr: unknown64, reset unknown */
 #define PIC_PCIX_READ_BUF_ADDR                       0x000a00 /* established */
 #define PIC_PCIX_READ_BUF_ADDR_COUNT                 16
 #define PIC_PCIX_READ_BUF_ADDR_STRIDE                16
@@ -194,7 +194,7 @@
  * any code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* pcix_read_buf_attr: rw64, reset unknown */
+/* pcix_read_buf_attr: unknown64, reset unknown */
 #define PIC_PCIX_READ_BUF_ATTR                       0x000a08 /* established */
 #define PIC_PCIX_READ_BUF_ATTR_COUNT                 16
 #define PIC_PCIX_READ_BUF_ATTR_STRIDE                16
@@ -206,7 +206,7 @@
  * the header or by any code read; nothing in the SN2 driver or the IRIX objects
  * reaches this register, so its behaviour is unknown.
  */
-/* pcix_write_buf_addr: rw64, reset unknown */
+/* pcix_write_buf_addr: unknown64, reset unknown */
 #define PIC_PCIX_WRITE_BUF_ADDR                      0x000b00 /* established */
 #define PIC_PCIX_WRITE_BUF_ADDR_COUNT                8
 #define PIC_PCIX_WRITE_BUF_ADDR_STRIDE               32
@@ -217,7 +217,7 @@
  * any code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* pcix_write_buf_attr: rw64, reset unknown */
+/* pcix_write_buf_attr: unknown64, reset unknown */
 #define PIC_PCIX_WRITE_BUF_ATTR                      0x000b08 /* established */
 #define PIC_PCIX_WRITE_BUF_ATTR_COUNT                8
 #define PIC_PCIX_WRITE_BUF_ATTR_STRIDE               32
@@ -228,7 +228,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* pcix_write_buf_valid: rw64, reset unknown */
+/* pcix_write_buf_valid: unknown64, reset unknown */
 #define PIC_PCIX_WRITE_BUF_VALID                     0x000b10 /* established */
 #define PIC_PCIX_WRITE_BUF_VALID_COUNT               8
 #define PIC_PCIX_WRITE_BUF_VALID_STRIDE              32
@@ -241,7 +241,7 @@
  * code read; nothing in the SN2 driver or the IRIX objects reaches this
  * register, so its behaviour is unknown.
  */
-/* int_ate_mp: rw64, reset unknown */
+/* int_ate_mp: unknown64, reset unknown */
 #define PIC_INT_ATE_MP                               0x012000 /* established */
 #define PIC_INT_ATE_MP_COUNT                         1024
 #define PIC_INT_ATE_MP_STRIDE                        8

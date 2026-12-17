@@ -1,7 +1,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da -->
+<!-- input sha256 829a1d472a135ce181f6cb3933295f72f5e902a5d354d721881196111ccd5cdd -->
 
 # PIC bits outside the census
 
@@ -14,26 +14,26 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `wid_stat` | 0x8 | r | 64 |  |  | unknown | established |  |
-| `wid_err_upper` | 0x10 | rw | 64 |  |  | unknown | established |  |
-| `wid_int_upper` | 0x30 | rw | 64 |  |  | unknown | established |  |
-| `wid_tst_pin_ctrl` | 0x70 | rw | 64 |  |  | unknown | established |  |
-| `pci_err_upper` | 0xd0 | rw | 64 |  |  | unknown | established |  |
-| `buf_addr_match` | 0x300 | rw | 64 | 32 |  | unknown | established |  |
-| `buf_flush_w_touch` | 0x400 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_flush_wo_touch` | 0x408 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_inflight` | 0x410 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_prefetch` | 0x418 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_total_pci_retry` | 0x420 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_max_pci_retry` | 0x428 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_max_latency` | 0x430 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_clear_all` | 0x438 | rw | 64 | 8 |  | unknown | established |  |
-| `pcix_timeout` | 0x638 | rw | 64 |  |  | unknown | established |  |
-| `pcix_read_buf_addr` | 0xa00 | rw | 64 | 16 |  | unknown | established |  |
-| `pcix_read_buf_attr` | 0xa08 | rw | 64 | 16 |  | unknown | established |  |
-| `pcix_write_buf_addr` | 0xb00 | rw | 64 | 8 |  | unknown | established |  |
-| `pcix_write_buf_attr` | 0xb08 | rw | 64 | 8 |  | unknown | established |  |
-| `pcix_write_buf_valid` | 0xb10 | rw | 64 | 8 |  | unknown | established |  |
-| `int_ate_mp` | 0x12000 | rw | 64 | 1024 |  | unknown | established |  |
+| `wid_err_upper` | 0x10 | unknown | 64 |  |  | unknown | established |  |
+| `wid_int_upper` | 0x30 | unknown | 64 |  |  | unknown | established |  |
+| `wid_tst_pin_ctrl` | 0x70 | unknown | 64 |  |  | unknown | established |  |
+| `pci_err_upper` | 0xd0 | unknown | 64 |  |  | unknown | established |  |
+| `buf_addr_match` | 0x300 | unknown | 64 | 32 |  | unknown | established |  |
+| `buf_flush_w_touch` | 0x400 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_flush_wo_touch` | 0x408 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_inflight` | 0x410 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_prefetch` | 0x418 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_total_pci_retry` | 0x420 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_max_pci_retry` | 0x428 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_max_latency` | 0x430 | unknown | 64 | 8 |  | unknown | established |  |
+| `buf_clear_all` | 0x438 | unknown | 64 | 8 |  | unknown | established |  |
+| `pcix_timeout` | 0x638 | unknown | 64 |  |  | unknown | established |  |
+| `pcix_read_buf_addr` | 0xa00 | unknown | 64 | 16 |  | unknown | established |  |
+| `pcix_read_buf_attr` | 0xa08 | unknown | 64 | 16 |  | unknown | established |  |
+| `pcix_write_buf_addr` | 0xb00 | unknown | 64 | 8 |  | unknown | established |  |
+| `pcix_write_buf_attr` | 0xb08 | unknown | 64 | 8 |  | unknown | established |  |
+| `pcix_write_buf_valid` | 0xb10 | unknown | 64 | 8 |  | unknown | established |  |
+| `int_ate_mp` | 0x12000 | unknown | 64 | 1024 |  | unknown | established |  |
 
 ### Register `wid_stat`
 

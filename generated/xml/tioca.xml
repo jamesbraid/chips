@@ -2,7 +2,7 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 43ef57e9313158fe2c92a04e847e6ffebe8d5de4c790737f0a219cedbb75c7ec -->
+<!-- input sha256 dd337b722a18aa506d92493ec3e457f75fb4c706112d753ef3901e79e6b45bf1 -->
 <genxml unit="tioca" prefix="TIOCA" title="TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it">
   <doc>Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does; no reset value is known.</doc>
   <struct name="ID" size="8" grade="established" register="yes" offset="0x0" access="r" reset="unknown">
@@ -76,26 +76,26 @@
     <field name="gart_page_size" start="1" size="1" type="uint" grade="established"/>
     <field name="gart_ap_enb_agp" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="GFX_DETACH" size="8" grade="established" register="yes" offset="0x30" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="GFX_DETACH" size="8" grade="established" register="yes" offset="0x30" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
   </struct>
-  <struct name="INTA_DEST_ADDR" size="8" grade="established" register="yes" offset="0x38" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below).</doc>
+  <struct name="INTA_DEST_ADDR" size="8" grade="established" register="yes" offset="0x38" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below).</doc>
     <field name="int_dest_vect" start="56" size="8" type="uint" grade="established"/>
     <field name="int_dest_addr" start="3" size="51" type="uint" grade="established"/>
   </struct>
-  <struct name="INTB_DEST_ADDR" size="8" grade="established" register="yes" offset="0x40" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A).</doc>
+  <struct name="INTB_DEST_ADDR" size="8" grade="established" register="yes" offset="0x40" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A).</doc>
     <field name="int_dest_vect" start="56" size="8" type="uint" grade="established"/>
     <field name="int_dest_addr" start="3" size="51" type="uint" grade="established"/>
   </struct>
-  <struct name="ERR_INT_DEST_ADDR" size="8" grade="established" register="yes" offset="0x48" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address.</doc>
+  <struct name="ERR_INT_DEST_ADDR" size="8" grade="established" register="yes" offset="0x48" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address.</doc>
     <field name="int_dest_vect" start="56" size="8" type="uint" grade="established"/>
     <field name="int_dest_addr" start="3" size="51" type="uint" grade="established"/>
   </struct>
-  <struct name="INT_STATUS" size="8" grade="established" register="yes" offset="0x50" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear.</doc>
+  <struct name="INT_STATUS" size="8" grade="established" register="yes" offset="0x50" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear.</doc>
     <field name="gfx_credit_ovflw" start="21" size="1" type="uint" grade="established"/>
     <field name="mult_intb" start="20" size="1" type="uint" grade="established"/>
     <field name="mult_inta" start="19" size="1" type="uint" grade="established"/>
@@ -136,8 +136,8 @@
     <field name="gart_fetch_err" start="4" size="1" type="uint" grade="established"/>
     <field name="pci_err" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="MULT_ERROR" size="8" grade="established" register="yes" offset="0x60" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="MULT_ERROR" size="8" grade="established" register="yes" offset="0x60" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="gfx_credit_ovflw" start="21" size="1" type="uint" grade="established"/>
     <field name="mult_intb" start="20" size="1" type="uint" grade="established"/>
     <field name="mult_inta" start="19" size="1" type="uint" grade="established"/>
@@ -178,8 +178,8 @@
     <field name="gart_fetch_err" start="4" size="1" type="uint" grade="established"/>
     <field name="pci_err" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="FIRST_ERROR" size="8" grade="established" register="yes" offset="0x70" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
+  <struct name="FIRST_ERROR" size="8" grade="established" register="yes" offset="0x70" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
     <field name="gfx_credit_ovflw" start="21" size="1" type="uint" grade="established"/>
     <field name="mult_intb" start="20" size="1" type="uint" grade="established"/>
     <field name="mult_inta" start="19" size="1" type="uint" grade="established"/>
@@ -220,8 +220,8 @@
     <field name="gart_fetch_err" start="4" size="1" type="uint" grade="established"/>
     <field name="pci_err" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CRM_PKTERR_TYPE" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="CRM_PKTERR_TYPE" size="8" grade="established" register="yes" offset="0x80" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="first_crm_pkterr_mssng_hdr" start="28" size="1" type="uint" grade="established"/>
     <field name="first_crm_pkterr_mssng_tail" start="27" size="1" type="uint" grade="established"/>
     <field name="first_crm_pkterr_early_tail" start="26" size="1" type="uint" grade="established"/>
@@ -249,8 +249,8 @@
     <field name="crm_pkterr_didn" start="1" size="1" type="uint" grade="established"/>
     <field name="crm_pkterr_sberr_hdr" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CRM_PKTERR_TYPE_ALIAS" size="8" grade="established" register="yes" offset="0x88" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes all ones while attaching.</doc>
+  <struct name="CRM_PKTERR_TYPE_ALIAS" size="8" grade="established" register="yes" offset="0x88" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes all ones while attaching.</doc>
     <field name="first_crm_pkterr_mssng_hdr" start="28" size="1" type="uint" grade="established"/>
     <field name="first_crm_pkterr_mssng_tail" start="27" size="1" type="uint" grade="established"/>
     <field name="first_crm_pkterr_early_tail" start="26" size="1" type="uint" grade="established"/>
@@ -278,8 +278,8 @@
     <field name="crm_pkterr_didn" start="1" size="1" type="uint" grade="established"/>
     <field name="crm_pkterr_sberr_hdr" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CRM_CT_ERROR_DETAIL_1" size="8" grade="established" register="yes" offset="0x90" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
+  <struct name="CRM_CT_ERROR_DETAIL_1" size="8" grade="established" register="yes" offset="0x90" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
     <field name="valid" start="63" size="1" type="uint" grade="established"/>
     <field name="cw_err" start="35" size="1" type="uint" grade="established"/>
     <field name="pio_op" start="34" size="1" type="uint" grade="established"/>
@@ -291,22 +291,22 @@
     <field name="src_id" start="4" size="2" type="uint" grade="established"/>
     <field name="pkt_type" start="0" size="4" type="uint" grade="established"/>
   </struct>
-  <struct name="CRM_CT_ERROR_DETAIL_2" size="8" grade="established" register="yes" offset="0x98" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
+  <struct name="CRM_CT_ERROR_DETAIL_2" size="8" grade="established" register="yes" offset="0x98" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
     <field name="pkt_addr" start="3" size="53" type="uint" grade="established"/>
   </struct>
-  <struct name="CRM_TNUMTO" size="8" grade="established" register="yes" offset="0xa0" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
+  <struct name="CRM_TNUMTO" size="8" grade="established" register="yes" offset="0xa0" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
     <field name="crm_tnumto_wr" start="8" size="1" type="uint" grade="established"/>
     <field name="crm_tnumto_val" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="GART_ERR" size="8" grade="established" register="yes" offset="0xa8" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
+  <struct name="GART_ERR" size="8" grade="established" register="yes" offset="0xa8" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.</doc>
     <field name="gart_err_addr" start="4" size="36" type="uint" grade="established"/>
     <field name="gart_err_source" start="0" size="2" type="uint" grade="established"/>
   </struct>
-  <struct name="PCIERR_TYPE" size="8" grade="established" register="yes" offset="0xb0" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it.</doc>
+  <struct name="PCIERR_TYPE" size="8" grade="established" register="yes" offset="0xb0" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it.</doc>
     <field name="pcierr_mst_retry_tout" start="49" size="1" type="uint" grade="established"/>
     <field name="pcierr_mst_tabt" start="48" size="1" type="uint" grade="established"/>
     <field name="pcierr_mst_mabt" start="47" size="1" type="uint" grade="established"/>
@@ -321,14 +321,14 @@
     <field name="pcierr_enb" start="32" size="4" type="uint" grade="established"/>
     <field name="pcierr_data" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="PCIERR_ADDR" size="8" grade="established" register="yes" offset="0xb8" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching and after an error.</doc>
+  <struct name="PCIERR_ADDR" size="8" grade="established" register="yes" offset="0xb8" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching and after an error.</doc>
   </struct>
-  <struct name="PCI_RD_BUF_FLUSH" size="8" grade="established" register="yes" offset="0xd8" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="PCI_RD_BUF_FLUSH" size="8" grade="established" register="yes" offset="0xd8" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
   </struct>
-  <struct name="PCI_DMA_ADDR_EXTN" size="8" grade="established" register="yes" offset="0xe0" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="PCI_DMA_ADDR_EXTN" size="8" grade="established" register="yes" offset="0xe0" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="pci_dma_pio_mem_type" start="28" size="1" type="uint" grade="established"/>
     <field name="pci_dma_node_id" start="12" size="16" type="uint" grade="established"/>
     <field name="chiplet_id" start="8" size="2" type="uint" grade="established"/>
@@ -338,14 +338,14 @@
     <doc>AGP DMA address extension. The 48-bit direct AGP DMA path reads it and requires its node-id field to equal the upper node bits of the target; the node-id field is 16 bits wide at bit 20, which overlaps the pio-mem-type bit 28 the header also names (see the unit page). Name and offset are the vendor header's definition (struct member ca_agp_dma_addr_extn). The 48-bit direct AGP path reads it (established), so it is readable. Whether software or firmware writes it is not shown by the code read; rw stays as the widest access, write direction unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="agp_dma_node_id" start="20" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="FORCE_INTA" size="8" grade="established" register="yes" offset="0xf0" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="FORCE_INTA" size="8" grade="established" register="yes" offset="0xf0" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
   </struct>
-  <struct name="FORCE_INTB" size="8" grade="established" register="yes" offset="0xf8" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="FORCE_INTB" size="8" grade="established" register="yes" offset="0xf8" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
   </struct>
-  <struct name="DEBUG_VECTOR_SEL" size="8" grade="established" register="yes" offset="0x100" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="DEBUG_VECTOR_SEL" size="8" grade="established" register="yes" offset="0x100" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="debug_pm_vsel" start="56" size="4" type="uint" grade="established"/>
     <field name="debug_ps_vsel" start="52" size="4" type="uint" grade="established"/>
     <field name="debug_as_vsel" start="48" size="4" type="uint" grade="established"/>
@@ -362,8 +362,8 @@
     <field name="debug_pp_vsel" start="4" size="4" type="uint" grade="established"/>
     <field name="debug_mn_vsel" start="0" size="4" type="uint" grade="established"/>
   </struct>
-  <struct name="DEBUG_MUX_CORE_SEL" size="8" grade="established" register="yes" offset="0x108" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="DEBUG_MUX_CORE_SEL" size="8" grade="established" register="yes" offset="0x108" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="debug_nsel7" start="60" size="3" type="uint" grade="established"/>
     <field name="debug_msel7" start="56" size="3" type="uint" grade="established"/>
     <field name="debug_nsel6" start="52" size="3" type="uint" grade="established"/>
@@ -381,8 +381,8 @@
     <field name="debug_nsel0" start="4" size="3" type="uint" grade="established"/>
     <field name="debug_msel0" start="0" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="DEBUG_MUX_PCI_SEL" size="8" grade="established" register="yes" offset="0x110" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="DEBUG_MUX_PCI_SEL" size="8" grade="established" register="yes" offset="0x110" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="debug_nsel7" start="60" size="3" type="uint" grade="established"/>
     <field name="debug_msel7" start="56" size="3" type="uint" grade="established"/>
     <field name="debug_nsel6" start="52" size="3" type="uint" grade="established"/>
@@ -400,8 +400,8 @@
     <field name="debug_nsel0" start="4" size="3" type="uint" grade="established"/>
     <field name="debug_msel0" start="0" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="DEBUG_DOMAIN_SEL" size="8" grade="established" register="yes" offset="0x118" access="rw" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="DEBUG_DOMAIN_SEL" size="8" grade="established" register="yes" offset="0x118" access="unknown" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="debug_domain_h" start="1" size="1" type="uint" grade="established"/>
     <field name="debug_domain_l" start="0" size="1" type="uint" grade="established"/>
   </struct>
@@ -410,8 +410,8 @@
     <field name="gart_ptr_addr" start="12" size="44" type="uint" grade="established"/>
     <field name="gart_ptr_val" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="GART_TLB_ADDR" size="8" grade="established" register="yes" offset="0x208" access="rw" count="8" stride="8" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
+  <struct name="GART_TLB_ADDR" size="8" grade="established" register="yes" offset="0x208" access="unknown" count="8" stride="8" reset="unknown">
+    <doc>Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.</doc>
     <field name="gart_tlb_entry_val" start="63" size="1" type="uint" grade="established"/>
     <field name="gart_tlb_addr" start="0" size="56" type="uint" grade="established"/>
   </struct>

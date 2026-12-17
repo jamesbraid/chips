@@ -115,17 +115,17 @@ gart_ap_base = { bits = [63, 22], grade = "established" }
 
 [registers.gfx_detach]
 offset = 0x30
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.inta_dest_addr]
 offset = 0x38
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below)."
+doc = "Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below)."
 
 [registers.inta_dest_addr.fields]
 int_dest_addr = { bits = [53, 3], grade = "established" }
@@ -133,10 +133,10 @@ int_dest_vect = { bits = [63, 56], grade = "established" }
 
 [registers.intb_dest_addr]
 offset = 0x40
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A)."
+doc = "Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A)."
 
 [registers.intb_dest_addr.fields]
 int_dest_addr = { bits = [53, 3], grade = "established" }
@@ -144,10 +144,10 @@ int_dest_vect = { bits = [63, 56], grade = "established" }
 
 [registers.err_int_dest_addr]
 offset = 0x48
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address."
+doc = "Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address."
 
 [registers.err_int_dest_addr.fields]
 int_dest_addr = { bits = [53, 3], grade = "established" }
@@ -155,10 +155,10 @@ int_dest_vect = { bits = [63, 56], grade = "established" }
 
 [registers.int_status]
 offset = 0x50
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear."
+doc = "Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear."
 
 [registers.int_status.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -209,10 +209,10 @@ gfx_credit_ovflw = { bits = [21, 21], grade = "established" }
 
 [registers.mult_error]
 offset = 0x60
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.mult_error.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -263,10 +263,10 @@ gfx_credit_ovflw = { bits = [21, 21], grade = "established" }
 
 [registers.first_error]
 offset = 0x70
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
+doc = "Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
 
 [registers.first_error.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -317,10 +317,10 @@ gfx_credit_ovflw = { bits = [21, 21], grade = "established" }
 
 [registers.crm_pkterr_type]
 offset = 0x80
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.crm_pkterr_type.fields]
 crm_pkterr_sberr_hdr = { bits = [0, 0], grade = "established" }
@@ -352,10 +352,10 @@ first_crm_pkterr_mssng_hdr = { bits = [28, 28], grade = "established" }
 
 [registers.crm_pkterr_type_alias]
 offset = 0x88
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes all ones while attaching."
+doc = "Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes all ones while attaching."
 
 [registers.crm_pkterr_type_alias.fields]
 crm_pkterr_sberr_hdr = { bits = [0, 0], grade = "established" }
@@ -387,10 +387,10 @@ first_crm_pkterr_mssng_hdr = { bits = [28, 28], grade = "established" }
 
 [registers.crm_ct_error_detail_1]
 offset = 0x90
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
+doc = "Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
 
 [registers.crm_ct_error_detail_1.fields]
 pkt_type = { bits = [3, 0], grade = "established" }
@@ -406,20 +406,20 @@ valid = { bits = [63, 63], grade = "established" }
 
 [registers.crm_ct_error_detail_2]
 offset = 0x98
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
+doc = "Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
 
 [registers.crm_ct_error_detail_2.fields]
 pkt_addr = { bits = [55, 3], grade = "established" }
 
 [registers.crm_tnumto]
 offset = 0xa0
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
+doc = "Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
 
 [registers.crm_tnumto.fields]
 crm_tnumto_val = { bits = [7, 0], grade = "established" }
@@ -427,10 +427,10 @@ crm_tnumto_wr = { bits = [8, 8], grade = "established" }
 
 [registers.gart_err]
 offset = 0xa8
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
+doc = "Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching."
 
 [registers.gart_err.fields]
 gart_err_source = { bits = [1, 0], grade = "established" }
@@ -438,10 +438,10 @@ gart_err_addr = { bits = [39, 4], grade = "established" }
 
 [registers.pcierr_type]
 offset = 0xb0
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it."
+doc = "Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it."
 
 [registers.pcierr_type.fields]
 pcierr_data = { bits = [31, 0], grade = "established" }
@@ -460,24 +460,24 @@ pcierr_mst_retry_tout = { bits = [49, 49], grade = "established" }
 
 [registers.pcierr_addr]
 offset = 0xb8
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching and after an error."
+doc = "Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching and after an error."
 
 [registers.pci_rd_buf_flush]
 offset = 0xd8
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.pci_dma_addr_extn]
 offset = 0xe0
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.pci_dma_addr_extn.fields]
 upper_node_offset = { bits = [5, 0], grade = "established" }
@@ -497,24 +497,24 @@ agp_dma_node_id = { bits = [35, 20], grade = "established" }
 
 [registers.force_inta]
 offset = 0xf0
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.force_intb]
 offset = 0xf8
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.debug_vector_sel]
 offset = 0x100
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.debug_vector_sel.fields]
 debug_mn_vsel = { bits = [3, 0], grade = "established" }
@@ -535,10 +535,10 @@ debug_pm_vsel = { bits = [59, 56], grade = "established" }
 
 [registers.debug_mux_core_sel]
 offset = 0x108
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.debug_mux_core_sel.fields]
 debug_msel0 = { bits = [2, 0], grade = "established" }
@@ -560,10 +560,10 @@ debug_nsel7 = { bits = [62, 60], grade = "established" }
 
 [registers.debug_mux_pci_sel]
 offset = 0x110
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.debug_mux_pci_sel.fields]
 debug_msel0 = { bits = [2, 0], grade = "established" }
@@ -585,10 +585,10 @@ debug_nsel7 = { bits = [62, 60], grade = "established" }
 
 [registers.debug_domain_sel]
 offset = 0x118
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.debug_domain_sel.fields]
 debug_domain_l = { bits = [0, 0], grade = "established" }
@@ -609,10 +609,10 @@ gart_ptr_addr = { bits = [55, 12], grade = "established" }
 offset = 0x208
 count = 8
 stride = 0x8
-access = "rw"
+access = "unknown"
 width = 64
 grade = "established"
-doc = "Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done."
+doc = "Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done."
 
 [registers.gart_tlb_addr.fields]
 gart_tlb_addr = { bits = [55, 0], grade = "established" }

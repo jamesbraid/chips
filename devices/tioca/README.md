@@ -89,7 +89,7 @@ The header gives no direction. What the code read supports:
 | `id`, `status1`, `status2` | r | inferred | named as identification and status words; no code touches them |
 | every other register | rw | unknown | no code read touches it; rw is the widest access, not a finding |
 
-The 24 untouched registers carry `rw` as a placeholder in `registers.toml` and the generated headers. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
+The 24 untouched registers have access `unknown` in `registers.toml` and the generated headers. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
 
 ### Access widths (software expectation)
 

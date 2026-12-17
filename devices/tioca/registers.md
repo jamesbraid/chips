@@ -1,7 +1,7 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 43ef57e9313158fe2c92a04e847e6ffebe8d5de4c790737f0a219cedbb75c7ec -->
+<!-- input sha256 dd337b722a18aa506d92493ec3e457f75fb4c706112d753ef3901e79e6b45bf1 -->
 
 # TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it
 
@@ -21,35 +21,35 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `status1` | 0x18 | r | 64 |  |  | unknown | established |  |
 | `status2` | 0x20 | r | 64 |  |  | unknown | established |  |
 | `gart_aperature` | 0x28 | rw | 64 |  |  | unknown | established |  |
-| `gfx_detach` | 0x30 | rw | 64 |  |  | unknown | established |  |
-| `inta_dest_addr` | 0x38 | rw | 64 |  |  | unknown | established |  |
-| `intb_dest_addr` | 0x40 | rw | 64 |  |  | unknown | established |  |
-| `err_int_dest_addr` | 0x48 | rw | 64 |  |  | unknown | established |  |
-| `int_status` | 0x50 | rw | 64 |  |  | unknown | established |  |
+| `gfx_detach` | 0x30 | unknown | 64 |  |  | unknown | established |  |
+| `inta_dest_addr` | 0x38 | unknown | 64 |  |  | unknown | established |  |
+| `intb_dest_addr` | 0x40 | unknown | 64 |  |  | unknown | established |  |
+| `err_int_dest_addr` | 0x48 | unknown | 64 |  |  | unknown | established |  |
+| `int_status` | 0x50 | unknown | 64 |  |  | unknown | established |  |
 | `int_status_alias` | 0x58 | rw | 64 |  |  | unknown | established |  |
-| `mult_error` | 0x60 | rw | 64 |  |  | unknown | established |  |
+| `mult_error` | 0x60 | unknown | 64 |  |  | unknown | established |  |
 | `mult_error_alias` | 0x68 | rw | 64 |  |  | unknown | established |  |
-| `first_error` | 0x70 | rw | 64 |  |  | unknown | established |  |
+| `first_error` | 0x70 | unknown | 64 |  |  | unknown | established |  |
 | `int_mask` | 0x78 | rw | 64 |  |  | unknown | established |  |
-| `crm_pkterr_type` | 0x80 | rw | 64 |  |  | unknown | established |  |
-| `crm_pkterr_type_alias` | 0x88 | rw | 64 |  |  | unknown | established |  |
-| `crm_ct_error_detail_1` | 0x90 | rw | 64 |  |  | unknown | established |  |
-| `crm_ct_error_detail_2` | 0x98 | rw | 64 |  |  | unknown | established |  |
-| `crm_tnumto` | 0xa0 | rw | 64 |  |  | unknown | established |  |
-| `gart_err` | 0xa8 | rw | 64 |  |  | unknown | established |  |
-| `pcierr_type` | 0xb0 | rw | 64 |  |  | unknown | established |  |
-| `pcierr_addr` | 0xb8 | rw | 64 |  |  | unknown | established |  |
-| `pci_rd_buf_flush` | 0xd8 | rw | 64 |  |  | unknown | established |  |
-| `pci_dma_addr_extn` | 0xe0 | rw | 64 |  |  | unknown | established |  |
+| `crm_pkterr_type` | 0x80 | unknown | 64 |  |  | unknown | established |  |
+| `crm_pkterr_type_alias` | 0x88 | unknown | 64 |  |  | unknown | established |  |
+| `crm_ct_error_detail_1` | 0x90 | unknown | 64 |  |  | unknown | established |  |
+| `crm_ct_error_detail_2` | 0x98 | unknown | 64 |  |  | unknown | established |  |
+| `crm_tnumto` | 0xa0 | unknown | 64 |  |  | unknown | established |  |
+| `gart_err` | 0xa8 | unknown | 64 |  |  | unknown | established |  |
+| `pcierr_type` | 0xb0 | unknown | 64 |  |  | unknown | established |  |
+| `pcierr_addr` | 0xb8 | unknown | 64 |  |  | unknown | established |  |
+| `pci_rd_buf_flush` | 0xd8 | unknown | 64 |  |  | unknown | established |  |
+| `pci_dma_addr_extn` | 0xe0 | unknown | 64 |  |  | unknown | established |  |
 | `agp_dma_addr_extn` | 0xe8 | rw | 64 |  |  | unknown | established |  |
-| `force_inta` | 0xf0 | rw | 64 |  |  | unknown | established |  |
-| `force_intb` | 0xf8 | rw | 64 |  |  | unknown | established |  |
-| `debug_vector_sel` | 0x100 | rw | 64 |  |  | unknown | established |  |
-| `debug_mux_core_sel` | 0x108 | rw | 64 |  |  | unknown | established |  |
-| `debug_mux_pci_sel` | 0x110 | rw | 64 |  |  | unknown | established |  |
-| `debug_domain_sel` | 0x118 | rw | 64 |  |  | unknown | established |  |
+| `force_inta` | 0xf0 | unknown | 64 |  |  | unknown | established |  |
+| `force_intb` | 0xf8 | unknown | 64 |  |  | unknown | established |  |
+| `debug_vector_sel` | 0x100 | unknown | 64 |  |  | unknown | established |  |
+| `debug_mux_core_sel` | 0x108 | unknown | 64 |  |  | unknown | established |  |
+| `debug_mux_pci_sel` | 0x110 | unknown | 64 |  |  | unknown | established |  |
+| `debug_domain_sel` | 0x118 | unknown | 64 |  |  | unknown | established |  |
 | `gart_ptr_table` | 0x200 | rw | 64 |  |  | unknown | established |  |
-| `gart_tlb_addr` | 0x208 | rw | 64 | 8 |  | unknown | established |  |
+| `gart_tlb_addr` | 0x208 | unknown | 64 | 8 |  | unknown | established |  |
 
 ### Register `id`
 
@@ -145,11 +145,11 @@ GART aperture. The provider writes size, page-size and enable bits plus the bus 
 
 ### Register `gfx_detach`
 
-Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 ### Register `inta_dest_addr`
 
-Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below).
+Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -158,7 +158,7 @@ Name and offset are the vendor header's definition (struct member ca_inta_dest_a
 
 ### Register `intb_dest_addr`
 
-Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A).
+Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -167,7 +167,7 @@ Name and offset are the vendor header's definition (struct member ca_intb_dest_a
 
 ### Register `err_int_dest_addr`
 
-Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address.
+Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -176,7 +176,7 @@ Name and offset are the vendor header's definition (struct member ca_err_int_des
 
 ### Register `int_status`
 
-Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear.
+Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -226,7 +226,7 @@ Interrupt status write alias. The provider writes the GART fetch error bit here 
 
 ### Register `mult_error`
 
-Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -276,7 +276,7 @@ Multiple-error write alias. The provider writes the GART fetch error bit here to
 
 ### Register `first_error`
 
-Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
+Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -326,7 +326,7 @@ Interrupt mask. The provider clears the GART fetch error bit (enables it); the s
 
 ### Register `crm_pkterr_type`
 
-Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -359,7 +359,7 @@ Name and offset are the vendor header's definition (struct member ca_crm_pkterr_
 
 ### Register `crm_pkterr_type_alias`
 
-Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes all ones while attaching.
+Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes all ones while attaching.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -392,7 +392,7 @@ Name and offset are the vendor header's definition (struct member ca_crm_pkterr_
 
 ### Register `crm_ct_error_detail_1`
 
-Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
+Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -409,7 +409,7 @@ Name and offset are the vendor header's definition (struct member ca_crm_ct_erro
 
 ### Register `crm_ct_error_detail_2`
 
-Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
+Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -417,7 +417,7 @@ Name and offset are the vendor header's definition (struct member ca_crm_ct_erro
 
 ### Register `crm_tnumto`
 
-Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
+Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -426,7 +426,7 @@ Name and offset are the vendor header's definition (struct member ca_crm_tnumto)
 
 ### Register `gart_err`
 
-Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
+Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -435,7 +435,7 @@ Name and offset are the vendor header's definition (struct member ca_gart_err). 
 
 ### Register `pcierr_type`
 
-Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it.
+Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -455,15 +455,15 @@ Name and offset are the vendor header's definition (struct member ca_pcierr_type
 
 ### Register `pcierr_addr`
 
-Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching and after an error.
+Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done. The SHub 1 PROM writes 0 while attaching and after an error.
 
 ### Register `pci_rd_buf_flush`
 
-Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 ### Register `pci_dma_addr_extn`
 
-Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -482,15 +482,15 @@ AGP DMA address extension. The 48-bit direct AGP DMA path reads it and requires 
 
 ### Register `force_inta`
 
-Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 ### Register `force_intb`
 
-Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 ### Register `debug_vector_sel`
 
-Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -512,7 +512,7 @@ Name and offset are the vendor header's definition (struct member ca_debug_vecto
 
 ### Register `debug_mux_core_sel`
 
-Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -535,7 +535,7 @@ Name and offset are the vendor header's definition (struct member ca_debug_mux_c
 
 ### Register `debug_mux_pci_sel`
 
-Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -558,7 +558,7 @@ Name and offset are the vendor header's definition (struct member ca_debug_mux_p
 
 ### Register `debug_domain_sel`
 
-Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -576,7 +576,7 @@ GART table pointer. The provider stores the coretalk address of the page table O
 
 ### Register `gart_tlb_addr`
 
-Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown and rw is a placeholder. Reset value unknown: the header and provider state none, and no firmware reading has been done.
+Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header and provider state none, and no firmware reading has been done.
 
 Array of 8 registers, stride 8.
 
