@@ -29,7 +29,7 @@ Each row is one published machine or system. "Rev" is the printed CPU revision; 
 | IP53 4-CPU `030-1956-002` -C | 800 MHz | 2.2 | 4 MB | Tezro (IRIX `hinv -vm`, 2018) | observed |
 | IP53 4-CPU `030-2013-001` -D | 800 MHz | 3.0 | 8 MiB at 400 MHz | Onyx 350, module `001c01` of six, PROM 6.211 (2021) | observed |
 | IP35 node boards (assembly not printed) | 800 MHz | 2.2 | 8 MB | eight-node Onyx4, 32 CPUs (PROM 6.210, 2014) | observed |
-| `030-1868-001` -C and `030-1868-002` -A, two nodes (the existing README puts the 2.2 on the `-002` board; this source does not record which node holds which) | 700 MHz | 2.1 (four CPUs) and 2.2 (four CPUs) | 4 MiB | two-node Onyx4, 16 GiB | observed |
+| `030-1868-001` -C and `030-1868-002` -A, two nodes ([README.md](README.md) puts the 2.2 on the `-002` board; this source does not record which node holds which) | 700 MHz | 2.1 (four CPUs) and 2.2 (four CPUs) | 4 MiB | two-node Onyx4, 16 GiB | observed |
 | IP59 4-CPU `030-1989-003` -D | 1 GHz | 3.0 | not printed | the G2N node board of a rebuilt prototype (2021) | observed |
 | a 1 GHz Tezro board | 1 GHz | 3.0 (FPU R16010FPC 3.0) | 16 MiB at 333 MHz, tap 0x15 | Tezro deskside (see README) | observed |
 | (OpenBSD attach) | 1 GHz | 3.0 (FPU 10.11) | 16 MiB two-way | Origin 350 (2009, see README) | observed |
