@@ -38,7 +38,7 @@ The mode word is read at reset. Only its low 25 bits are copied into CP0 Config 
 
   The codes 3 to 11 give the same divisors as the R12000's own table. Established (Table C-1 against Table B-1, printed p. 346). The R10000 formula for the field, PClk = SysClk x (SysClkDiv + 1) / 2, gives the same divisors for codes 3 to 11 (printed p. 172).
 - Code 12 is the only code the R12000A adds. Established (Table C-1, which is the list of mode bits changed in the R12000A).
-- The R12000 and R12000L list code 1100 as reserved. Established (Table B-1, printed p. 346, which carries a footnote that the code can be set in the R12000A). What the R12000 does with a reserved code is unknown.
+- The R12000 and R12000L list code 1100 as reserved. Established (Table B-1, printed p. 346, which carries a footnote that the code can be set in the R12000A). What the R12000 does with a reserved code is unknown; an emulator that refuses code 12 on a plain R12000 and accepts it on an R12000A is applying the table's wording, an approximation and not a measured behaviour.
 - Code 12 gives 7 rather than the 6.5 that a linear step from code 11 would give. The table states 7, so the step is not linear. Established (Table C-1).
 
 ### SCClkDiv, bits 21:19
@@ -75,8 +75,8 @@ The mode word is read at reset. Only its low 25 bits are copied into CP0 Config 
 
 ### Reset state
 
-- At power-up the register is uninitialized. Established (section C.2). The manual gives no value for it, and zero is not a documented reset value.
-- The manual does not say what a reset does to the captured value. Unknown.
+- At power-up the register is uninitialized. Established (section C.2). The manual gives no value for it, and zero is not a documented reset value. An emulator that reads zero until the first capture is making an assumption, an approximation; software cannot rely on it, and IRIX reads the field only after an error.
+- The manual does not say what a reset does to the captured value. Unknown, settled by a capture of the register after each reset kind on a part.
 
 ## Part identity
 
@@ -189,7 +189,7 @@ No R12000 or R12000A errata list is held (searched in the Library by title and p
 - **Interrupt effect of syndrome bit 31.** The manual does not say whether bit 31 of control 0 can assert or acknowledge an interrupt. Settled by the manual's signal description or a test on the part.
 - **Value after reset, and reset behaviour.** The manual gives only the power-up state. Settled by a capture of the register after each reset kind on a part.
 - **R12000 behaviour on SysClkDiv code 12.** The manual lists the code as reserved. What the part does when it is set is not stated. Settled by a boot-mode test on an R12000 part.
-- **R14000 and R16000.** This manual does not cover them. Any statement that they carry the same syndrome field is outside this page. Settled by their own manuals or a capture.
+- **R14000 and R16000.** This manual does not cover them, and no manual for either is held. The IP27 and IP35 kernels read the field on every implementation `0x0f` part, so software expects it there (software expectation, from the identity page). Whether the silicon has it is unknown; an emulator that gives the field to both parts follows that software expectation, an approximation. Settled by their own manuals or a capture.
 - **Physical measurements.** No capture from a real R12000A part exists in this repository for any field here. The manual states the rules, and a capture would show what a part does.
 
 ## Behaviour checklist
