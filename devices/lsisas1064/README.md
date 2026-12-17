@@ -89,7 +89,7 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   all ones. Software expectation.
 - PCI-X: Linux does nothing with it for this part (no capability lookup, no PCI-X register access; `mpt_attach` touches config byte
   `0x6a` only for the FC929X, FC919X and 53C1030). The PROM's driver does read a PCI-X status dword, at fixed config offset `0x6c`
-  (the status register of a PCI-X capability it assumes at `0x68`; the `0x68` is inferred, `0x6c` is what the code reads); see
+  (the status register of a PCI-X capability it assumes at `0x68`; the code reads the constant `0x6c` and follows no capability pointer, so a different capability offset on a real part would not be found, and the `0x68` is inferred, `0x6c` is what the code reads); see
   [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md#1-the-pci-configuration-test). Software expectation.
 - Bus-master enable: the driver calls `pci_set_master` only after the IOC reported READY and facts were read.
 
@@ -340,7 +340,7 @@ registers on a real part before the driver touches them.
 
 One PCI INTx line, raised while `ReplyFifo` is non-empty and `IntMask` bit 3 is clear, with the doorbell interrupt
 (bit 0) masked by the driver (software expectation; see "System interface registers" and "Request and reply queues").
-The Altix 330 console shows no GSI for the controller's pin (observed, "What the real 330 showed").
+The Altix 330 console shows no GSI for the controller's pin (observed, "What the real 330 showed"). The kernel then took IRQ 62 for it; how that number was derived (the 330's ACPI routing for bus 01, device 1, pin A, or a fallback in the kernel's PCI code) is not stated by the log and no ACPI table dump of the 330 is held (unknown; the PROM's ACPI tables, or a boot log with ACPI debugging, would settle it).
 
 ## DMA and descriptor formats
 
