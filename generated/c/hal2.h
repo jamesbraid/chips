@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 41f085a2fbc5b00591227460f833ecfa797a70961c23cc95ef5b1ab14f2e82eb */
+/* input sha256 3e10fd1b1fcf960d250eb8945a0dd7536d135fb2200ed9c3f0f7f51475d3d466 */
 /* HAL2 audio chip (Indy and Indigo2): direct window and indirect registers */
 #ifndef HAL2_GEN_H
 #define HAL2_GEN_H
@@ -16,8 +16,10 @@
 #define HAL2_BRES_MASTER_AES_RX                      2 /* established */
 
 /*
- * Synth DMA control. No shipped software here writes it. The read address is
- * 0x1184.
+ * Synth DMA control. The kernel driver never touches it; a stand-alone
+ * diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write
+ * field (software expectation). No source says what the synth plays or whether
+ * any board has the part. The read address is 0x1184.
  */
 /* synth_c: w16, space indirect, reset unknown */
 #define HAL2_SYNTH_C_OFFSET                          0x1104u /* inferred */
@@ -344,9 +346,15 @@
 #define HAL2_IDR_DATA_INPLACE (HAL2_IDR_DATA_MASK << HAL2_IDR_DATA_SHIFT)
 
 /*
- * AES receiver status words 1 and 2 (the second is at the next word). The bits
- * are not decoded by any software read here; the AES rate code that RAD-class
- * drivers read is a different chip.
+ * AES receiver status words 1 and 2 (the second is at the next word). The
+ * kernel driver never reads them; two shipped diagnostics do. A field
+ * diagnostic reads the low byte of word 2 as flags (software expectation): bit
+ * 4 weak or noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0
+ * validity error, any of bits 4:0 set counting as a failure. A stand-alone
+ * audio diagnostic polls bits 2:1 of word 1, which show which part of the
+ * 24-byte channel-status block is current. Whether the bits are sticky or live
+ * is unknown. The AES rate code that RAD-class drivers read is a different
+ * chip.
  */
 /* aesrx_sr: r32, space pio, reset unknown */
 #define HAL2_AESRX_SR_OFFSET                         0x400u /* inferred */

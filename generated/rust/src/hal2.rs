@@ -1,7 +1,7 @@
 // @generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 41f085a2fbc5b00591227460f833ecfa797a70961c23cc95ef5b1ab14f2e82eb
+// input sha256 3e10fd1b1fcf960d250eb8945a0dd7536d135fb2200ed9c3f0f7f51475d3d466
 // HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -40,7 +40,7 @@ pub mod enums {
     }
 }
 
-/// Synth DMA control. No shipped software here writes it. The read address is 0x1184. (inferred)
+/// Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field ( (inferred)
 pub mod synth_c {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1104;
@@ -603,7 +603,7 @@ pub mod idr {
         }
     }
 }
-/// AES receiver status words 1 and 2 (the second is at the next word). The bits are not decoded by any software read here; the AES rate code that RAD-cla (inferred)
+/// AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic (inferred)
 pub mod aesrx_sr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x400;
