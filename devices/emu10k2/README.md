@@ -11,9 +11,9 @@ Mode: **no-spec**. A stub: the probe and the access shape are read, the rest is 
   for subsystem` is in the linked kernel).
 - **Software expectation.** `emu_attach` (`0x30`) maps window space 8, 32 bytes, flag word 8192, sets config byte `0x0d` to all ones, sets PCI priority
   1. 32 bytes is the public Audigy's I/O port block size.
-- **Software expectation (code read), role unknown.** `emu_ac97_write` (`0x33e0`) polls byte offset `0x1e` bit 7, then stores a halfword
+- **Software expectation (code read).** `emu_ac97_write` (`0x33e0`) polls byte offset `0x1e` bit 7, then stores a halfword
   and a byte in the register block at `0x1c`/`0x1e` and bytes at `0x1c` (the lane arithmetic gives CPU addresses `+0x1c` and
-  `+0x1f`), then waits 25 microseconds. The debug dump strings name a STAC97 codec's GPIO register, an AC'97 register
+  `+0x1f`), then waits 25 microseconds. The first value is an AC'97 codec register number stored in the address register at `0x1e`, the second the value stored in the data register at `0x1c` (one byte store, to its low byte only). Callers (IP35 `emu_dd.o`, all in the same object): `emu_create_subsys` writes register `0x00` (reset) with 0, `0x18` (PCM output volume) with `0x0808`, `0x1a` (record select) with 0, `0x0e` (microphone volume) with `0x8040`, `0x1c` (record gain) with 0 and `0x20` (general purpose) with `0x0200`, in that order, once at attach; `emu_set_ac97_analog_gain` writes `0x1c` and `0x02` (master volume); `emu_ac97_mute` reads register `0x02` and writes it back with bit 15 (mute) set; `emu_set_device_params` rewrites `0x1a` with the left and right record-source fields (bits 10:8 and 2:0). The register numbers follow the AC'97 2.x register map (software expectation, reading of the object). The debug dump strings name a STAC97 codec's GPIO register, an AC'97 register
   link-down message, analog input and output, record select, record gain and record mic gain registers, and "voice"
   routines (`emu_voice_*`, `emu_init_efx`, `emu_wrefx`) that load an effects program.
 - **Inferred.** The part is the EMU10K2 of the Audigy. The hinv string for it is `Iris Audio Processor: version EMU revision %02X, number %d`,
