@@ -119,7 +119,7 @@ Reading it against the driver:
   touches BAR 5 offsets up to `0xf4`, so it is at least `0x100` bytes (inferred from the offsets used); the data sheet
   hardwires BAR 5 bits 7:0 to zero, so also at least 256 bytes (9.1.10, p. 52), and it enables BAR 5 only when the
   `BA5_EN` pin is high. Real size: **unknown**.
-- A model with only BARs 0 to 4 (the QEMU model's current scope; BAR 5 is its not-yet-built stage 2c) serves `pata_sil680`
+- A model with only BARs 0 to 4 (a model that leaves BAR 5 out) serves `pata_sil680`
   and the stock PROM's driver. The old IDE driver maps BAR 5 only if config `0x8a` bit 0 is set or BAR 5 is non-zero, and
   otherwise runs on the I/O ports of BARs 0 to 4 (`siimage_init_one`, `siimage.c@4d856f72c10e`); the 330 used BAR 5, a
   model without it is a stated departure, not a hardware fact. Software expectation.
@@ -270,7 +270,7 @@ SiI0680A at chip revision `01`; inferred for the 330's revision 2 part.
 - **Reset values:** Device and Vendor ID `0x0680_1095`; Class Code and Revision `0x0101_8501`, with the class code set
   by the JP strap (`010185h` for ATA mode, `010400h` for RAID mode) or loaded from an external flash or EEPROM, and the
   revision hardwired `01h`; BAR 0 to 4 `0x0000_0001` (I/O space), BAR 5 `0x0000_0000` and only enabled when the `BA5_EN`
-  input is one (memory space, bits 7:0 hardwired zero, so at least 256 bytes); subsystem `0680h` with vendor `1095h`,
+  input is one (memory space, bits 7:0 hardwired zero, so at least 256 bytes; the data sheet's initialisation sequence, section 11, gives BAR 5 a 256-byte range, which makes 256 bytes the size, established); subsystem `0680h` with vendor `1095h`,
   loadable from the external memory or programmable through configuration register `40h` bit 0; capabilities pointer
   `60h`; the configuration timing, mode and system registers reset as listed under "Reset values" (section 9.1, pp. 48 to 62).
 - **BAR layout:** BAR 0 and 2 are the channel 0 and channel 1 task-file I/O bases (8 bytes), BAR 1 and 3 the control
@@ -282,8 +282,7 @@ SiI0680A at chip revision `01`; inferred for the 330's revision 2 part.
   and bit 16 bus-master active; bit 15 is the OR of the two channels' watchdog expiry and bit 14 a copy of channel 1's
   interrupt.
 - **PRD table and byte count** (sections 9.1.20 and 9.7.2 to 9.7.10): the table address registers hold the PRD table
-  base. The PRD entry format itself is not transcribed here (unknown; the standard bus-master IDE layout is
-  presumed, inferred). The byte-count register (section 9.7.8, p. 76) reads end-of-table in bit 31, a high count in bits
+  base. The PRD entry is 8 bytes (data sheet section 11, Table 11-1, printed pp. 116 to 117; established): bits 31:0 the start address; bits 47:32 the region size, or in large block transfer mode the low 16 bits of the size; bits 62:48 unused, or in large block transfer mode the high 15 bits of the size; bit 63 marks the last entry. Large block transfer mode is entered by starting DMA through the BAR 5 bus master registers at `0x10` or `0x18`, and outside it a region over 64 KB or crossing a 64 KB boundary needs more than one entry. The byte-count register (section 9.7.8, p. 76) reads end-of-table in bit 31, a high count in bits
   30:16 used only in large block transfer mode, and the current DMA byte count in bits 15:0.
 
 The data sheet is the first source for the class-code and subsystem questions the "Not known" table lists; they are
@@ -346,7 +345,7 @@ by a later Silicon Image data sheet or errata for revision 2.
 ## Errata and driver workarounds
 
 The held data sheet lists no errata for revision 01 (see Revision differences). The `pata_sil680` driver reads the
-clock and cable-detect bits at `0xa1` and `0xb1` and uses memory-mapped access only on the Cell (see "PCI configuration
+clock and cable-detect bits at `0x8a` (clock) and `0xa0` and `0xb0` (cable detect) and uses memory-mapped access only on the Cell (see "PCI configuration
 registers the driver touches"; software expectation).
 
 ## Board wiring
