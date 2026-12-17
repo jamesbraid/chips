@@ -20,7 +20,7 @@ width = 64
 grade = "established"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBNA0"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBNA0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e60"
 doc = "Notification address of engine 0, the twin of the engine 1 slot in the census. Offset and name are from the public header. The IRIX register table confirms the access."
 
@@ -31,7 +31,7 @@ width = 64
 grade = "established"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA0"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e78"
 doc = "Interrupt address of engine 0. Offset and name are from the public header. The IRIX register table confirms the access."
 
@@ -46,7 +46,7 @@ width = 64
 grade = "established"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA1"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f08"
 doc = "Interrupt address of engine 1. Offset and name are from the public header. The IRIX register table confirms the access."
 
@@ -79,7 +79,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0xffffffffffffffff
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd78a8"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPR; public Linux SN0 Hub I/O header (pinned linux tree): IIO_ILAPR"
 doc = "Local access protection register, named and placed by the public header. The header gives no fields, access type or reset. The IRIX register table confirms the access."
@@ -91,7 +91,7 @@ width = 64
 grade = "established"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPO; public Linux SN0 Hub I/O header (pinned linux tree): IIO_ILAPO"
 reset = 0x53474972756c6573
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPO (field reset values are the system reset initial values; the one field is write-special and its table value is the override key, so this is not a value a read returns)"
 doc = "Protection override register, named and placed by the public header. The header gives no behaviour, so none is imported. The IRIX register table confirms the access and lists the key (IIO_PROTECT_OVRRD_KEY) as the single field's value."
 
@@ -105,7 +105,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, registers II_ITTE1 to II_ITTE7 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE2; public Linux SN0 Hub I/O header (pinned linux tree): IIO_NUM_ITTES, IIO_ITTE_BASE, IIO_ITTE"
 doc = "Big-window translation entry n, for n from 0 to 6. Entry 0 is at the register offset and each later entry is eight bytes further on. The IRIX register table confirms the access."
@@ -137,7 +137,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a10"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG0; public Linux SN0 Hub I/O header, pinned linux tree: IIO_SCRATCH_REG0 (offset and name)"
 doc = "Scratch register 0. The header names its bit uses for software only and gives a mask of the bits that exist, 0x0000000f00f11fff. The IRIX register table confirms the access. Only the bits in the header's IIO_SCRATCH_MASK, 0x0000000f00f11fff, exist; the rsvd mask is its complement. Established as the header's statement that not all bits are available; whether the missing bits read zero is not stated."
@@ -149,7 +149,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a28"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_SCRATCH_REG1 (offset and name)"
 doc = "Scratch register 1, the twin of register 0. The IRIX register table confirms the access. Only the bits in the header's IIO_SCRATCH_MASK, 0x0000000f00f11fff, exist; the rsvd mask is its complement. Established as the header's statement that not all bits are available; whether the missing bits read zero is not stated."
@@ -163,7 +163,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_WSTAT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7830"
 doc = "The rsvd mask is the members the header's structure names reserved (rsvd1 to rsvd4); the header gives no read or write behaviour for them, so the mask is the header's naming, graded established as a header fact only."
 rsvd = 0xfffffffeff00fd80
@@ -183,7 +183,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x4001
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_WCR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7860"
 doc = "The rsvd mask is the structure's rsvd and rsvd1 members; header naming only."
 rsvd = 0xffffffffff801fe0
@@ -203,7 +203,7 @@ width = 64
 grade = "established"
 from = "census: 6 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IOWA (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7908"
 doc = "The rsvd mask is the structure's rsvd and rsvd1 members; header naming only."
 rsvd = 0xffffffffffff00fe
@@ -219,7 +219,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IIWA (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7938"
 doc = "The rsvd mask is the structure's rsvd and rsvd1 members; header naming only."
 rsvd = 0xffffffffffff00fe
@@ -235,7 +235,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed)"
 reset = 0x3fc03ff000a
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILCSR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7998"
 doc = "The rsvd mask is the structure's rsvd, rsvd2, rsvd3 and rsvd4 members (the two bits at 7:6 are named rsvd1 and described as the data ready offset, so they are a field here); header naming only."
 rsvd = 0xfffffc00fc00c200
@@ -257,7 +257,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines (rw); census: 3 sites, 2 routines (rw, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILLR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd79b0"
 doc = "The rsvd mask is the structure's rsvd member (bits 63:32); header naming only."
 rsvd = 0xffffffff00000000
@@ -273,7 +273,7 @@ width = 64
 grade = "established"
 from = "census: 12 sites, 5 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IIDSR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd79c8"
 
 [registers.iio_iidsr.fields]
@@ -338,7 +338,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBLS0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e00"
 
 [registers.iio_ibls_0.fields]
@@ -353,7 +353,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBCT0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e48"
 
 [registers.iio_ibct_0.fields]
@@ -368,7 +368,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 3 sites, 1 routines (rw, indexed)"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBLS1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e90"
 
 [registers.iio_ibls_1.fields]
@@ -383,7 +383,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBCT1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ed8"
 
 [registers.iio_ibct_1.fields]
@@ -398,7 +398,7 @@ width = 64
 grade = "established"
 from = "census: 6 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICMR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d70"
 
 [registers.iio_icmr.fields]
@@ -418,7 +418,7 @@ width = 64
 grade = "established"
 from = "census: 7 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICCR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d88"
 doc = "The header gives the commands as values already in place (0x100, 0x200, 0x400, 0x800) next to a command mask of 0xff at shift 7, which disagree; they are recorded here as single bits, graded inferred."
 
@@ -436,7 +436,7 @@ width = 64
 grade = "established"
 from = "census: 8 sites, 3 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IFDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d40"
 doc = "The rsvd mask is the structure's rsvd and rsvd1 members; header naming only."
 rsvd = 0xffffffffffff8080
@@ -452,7 +452,7 @@ width = 64
 grade = "established"
 from = "census: 5 sites, 2 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IPDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d10"
 
 [registers.iio_ipdr.fields]
@@ -465,7 +465,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 1 routines"
 reset = 0x0
-reset_grade = "established"
+reset_grade = "software expectation"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d28"
 
 [registers.iio_icdr.fields]

@@ -1,7 +1,7 @@
 // @generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 eceb1a0d2a98d3713d25f22f528dc41dafdfdd03aaa6df14e2b546e4055474b9
+// input sha256 9da6c44dbc3f0ca7e44a3c2b4b233f858736c7741e3f3706f6a8656498a5ec6b
 // Hub block transfer engine registers and control bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
