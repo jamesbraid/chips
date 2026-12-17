@@ -110,7 +110,7 @@ order of `uart_init` with one difference: the interrupt-enable index receives 0 
 with level 4 and the interrupt routine, prints a diagnostic on failure and in either case calls `uart_intr_enable` with 1.
 `brl1_intrd` ends by calling `intr_unblock_bit` with that CPU and 4. Level 4 is bit 4 of the pending register at
 `+0x800098`: the IRIX Hub source numbers pending-register bit 0 as interrupt level 0 and hardwires bit 4 as the UART
-interrupt (established for the Hub, IRIX source; the register offsets 0x90 and 0x98 match the Bedrock register table in the
+interrupt (software expectation for the Hub, IRIX source; the register offsets 0x90 and 0x98 match the Bedrock register table in the
 IP35 PROM, [bedrock registers](../bedrock/registers.md), so that Bedrock has the same hardwired bit is inferred). The two
 registers are the node-indexed alias (`+0x1800000` plus the register offset,
 [bedrock views of one register](../bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents))

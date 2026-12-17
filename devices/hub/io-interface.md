@@ -73,11 +73,11 @@ identification read, `IIO_WCR` low four bits, direct connect, base widget number
   answers little-window 0 (offset 4, 32-bit read, the part number in bits 27:12) because a direct-connect widget always
   answers at widget number 0 whatever its own number. If the part is a Bridge, the base widget number is the low four bits of
   the **Bridge's own widget control register** (offset 0x24, 32-bit read, `WIDGET_WIDGET_ID`) at widget 0. If the part is a
-  Crossbow the base number is fixed at 0. Any other part panics. **Established** (IRIX source and the 6.5.30 Bridge reading).
+  Crossbow the base number is fixed at 0. Any other part panics. **Software expectation** (IRIX source and the 6.5.30 Bridge reading).
 - **No Hub register reports it.** The Hub's own widget control (`0x400020`, `IIO_WCR`) low four bits are the Hub's own widget
   number, that is the port it occupies (`hub_widget_id`), not the neighbour's. Bit 17 of the same register says the neighbour
   is a Bridge with no crossbar: the kernel then programs processor request buffer 0 (the entry for widget 0) for a Bridge,
-  and otherwise for a crossbar (credit 3 for a direct connect, 1 for a crossbar). **Established** (IRIX source; kernel
+  and otherwise for a crossbar (credit 3 for a direct connect, 1 for a crossbar). **Software expectation** (IRIX source; kernel
   routine read on [the Hub page](README.md)). So the answer to "which Hub register reports the connected widget" is none:
   read the Bridge's widget control through widget 0.
 - Link up is bit 13 of `0x400128` (`IIO_LLP_CSR_IS_UP`); the kernel checks it before reading the widget identification.
