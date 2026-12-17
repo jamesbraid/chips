@@ -34,7 +34,7 @@ Sources, each cited where used:
 | PCI ids | `1000:0050` (LSI Logic, "SAS1064 PCI-X Fusion-MPT SAS") | established for the name (`pci.ids`); software expectation for the match (`mptsas_pci_table`, `mptsas.c@c339f4010dea`) |
 | Present on a real 330 | one IOC, bus `0000:01`, device 1, function 0, INTA, driver line "LSISAS1064" | observed (the 330 console) |
 | Ports | `NumberOfPorts = 1` in IOCFacts; four phys (SAS IO Unit page 0 `NumPhys`) | observed for the port count; established that the part is a four-port controller and the 1068 an eight-port one (`p.vi@DB15-000333-02`); how many phys the 330 board wires out is unknown |
-| Firmware | runs from the chip's own non-volatile store; the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag | software expectation; the console shows no firmware error, which does not rule out a silent host-side step, so the flag being clear is inferred |
+| Firmware | the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag. Where the 330's firmware is held (the chip's own flash, or loaded by the node board) is unknown | software expectation for what the driver does; the console shows no firmware error, which does not rule out a silent host-side step, so the flag being clear is inferred; unknown for where the code lives |
 | Firmware version | `FWVersion.Word = 0x00040200` (major 0, minor 4, unit 2, dev 0) | observed |
 | Request queue depth | `MaxQ=203` | observed; `GlobalCredits = 203` inferred |
 | Chip revision (PCI revision id) | not known | unknown |
@@ -88,7 +88,8 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   returns "not mine" when the read gives `0xffffffff` (`mpt_interrupt`, `mptbase.c`). So an empty reply FIFO must read
   all ones. Software expectation.
 - PCI-X: Linux does nothing with it for this part (no capability lookup, no PCI-X register access; `mpt_attach` touches config byte
-  `0x6a` only for the FC929X, FC919X and 53C1030). The PROM's driver does read PCI-X status, at fixed offset `0x6c`; see
+  `0x6a` only for the FC929X, FC919X and 53C1030). The PROM's driver does read a PCI-X status dword, at fixed config offset `0x6c`
+  (the status register of a PCI-X capability it assumes at `0x68`; the `0x68` is inferred, `0x6c` is what the code reads); see
   [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md#1-the-pci-configuration-test). Software expectation.
 - Bus-master enable: the driver calls `pci_set_master` only after the IOC reported READY and facts were read.
 
@@ -129,8 +130,10 @@ Software expectation.
 5. `request_irq`, `pci_set_master`.
 6. Allocation of the reply frames (`reply_depth` of them, `0x50` bytes each) and post each address to `ReplyFifo`.
 7. `IOCInit` over the handshake, then `PortEnable` over the handshake. `PortEnable` may take a long time: the driver
-   waits up to 300 seconds for a SAS part. Then Doorbell must read `0x20000000` (operational); the driver loops `60 * HZ`
-   times on `msleep(1)` (the source comment says 60 seconds; each sleep lasts at least a jiffy, so it is not shorter).
+   waits up to 300 seconds for a SAS part. Then Doorbell must read `0x20000000` (operational). The driver polls it once per
+   `msleep(1)` for `60 * HZ` less one passes, so the bound is about 60 seconds of wall time, not less (each sleep lasts
+   at least a jiffy). If the bound runs out, the loop's own timeout message is unreachable and bring-up goes on without an
+   error here; the failure shows later, when a config request or `mptsas_probe` sees a state other than operational.
 8. `EventNotification` over the handshake (only if `IOCFacts.EventState` is 0).
 9. Config pages through the message queue: IOC page 1, IO Unit page 2 and Manufacturing page 0 (all optional, below),
    and IOC pages 2 and 3 only for a firmware that reports integrated RAID.
@@ -206,9 +209,10 @@ three-dword request; the reply is a plain default reply and the driver ignores i
 - The driver never loads a firmware file. The only firmware transfers are `mpt_do_upload` (read the IOC's image into
   host memory) and `mpt_downloadboot` (write it back after a diagnostic reset), and both run only when IOCFacts sets
   `MPI_IOCFACTS_FLAGS_FW_DOWNLOAD_BOOT` (`0x01`). That flag marks a chip that has no firmware store of its own and
-  boots from host-held code. For a 1064 that boots from its own flash, the flag is clear, `ioc->upload_fw` is 0,
+  boots from host-held code. For a chip that boots from its own flash, the flag is clear, `ioc->upload_fw` is 0,
   `FWImageSize` is never used, and after a diagnostic reset the driver only waits up to 60 seconds for the doorbell to
-  read READY (`mpt_diag_reset`, `mptbase.c`, line 3958). Software expectation.
+  read READY (`mpt_diag_reset`, `mptbase.c`, line 3958). Software expectation. The chip is not shown to boot from its own
+  flash, only that the driver does not supply code.
 - The 330 console shows the capability line and then a working host, with no firmware message. That is weak
   evidence: a successful upload or download is silent at the default log level, and the 3.02.18 driver is not held, so
   inferred only. Whether the chip has a flash part of its own, or the node board loads it, is
@@ -291,7 +295,7 @@ conditions in order are in [section 2 of the driver page](../../software/firmwar
 | Item | What the PROM needs | Rating |
 |---|---|---|
 | Binding | vendor `1000`, device `0050` (also `54 56 58 5a 5c 5e 62`), any revision, no class-code test | software expectation |
-| PCI configuration test (`drvdiag`, standard type) | diagnostic only, result dropped. Reads fixed offsets: dword `0x6c` bit 17 set (a PCI-X status at `0x68` with 133 MHz capable), dword `0x54` zero, subsystem vendor `0x1000`, latency timer at least `0x40`, class `0x010000`, header type 0, interrupt pin 1, min grant `0x40`, max latency `0x0a`. Never walks the capability list | software expectation; offsets `0x68` and `0x50` for the capabilities are inferred |
+| PCI configuration test (`drvdiag`, standard type) | diagnostic only, result dropped. Reads fixed offsets: dword `0x6c` bit 17 set (the status dword, at +4 of a PCI-X capability inferred at `0x68`; bit 17 is the 133 MHz capable bit), dword `0x54` zero, subsystem vendor `0x1000`, latency timer at least `0x40`, class `0x010000`, header type 0, interrupt pin 1, min grant `0x40`, max latency `0x0a`. Never walks the capability list | software expectation; offsets `0x68` and `0x50` for the capabilities are inferred |
 | IOC Page 0 *TotalNVStore* (offset 4) | non-zero, or the PROM never reads BIOS Page 1 | software expectation |
 | BIOS Page 1 *NumberOfDevices* (offset `0x14`, config type 2 number 1) | a total cap: the PROM refuses a child once the count it has published through the controller (raised after each successful publish) reaches this, so it must be at least the number of disks wanted; the default leaves 0, so with 0 it publishes none | software expectation |
 | BIOS Page 1 *IOCSettings* (offset 8), and the pages read with it | bit 4 (BIOS support) set, or the PROM enumerates nothing; IO Unit pages 1 and 2 and SAS IO Unit page 2 answered as well, or one failure logs message 9 and restores the defaults, and *NumberOfDevices* goes back to 0. After a good read the PROM also writes IO Unit Page 2 back with Action 4 and ignores the status | software expectation |
@@ -353,14 +357,22 @@ so no swap arises there (inferred).
 ## Error behaviour
 
 The Doorbell IOC state `0x40000000` is the fault state, with a fault code in bits 15:0; the driver resets the adapter
-when it reads it (software expectation, Bring-up step 2). SCSI and task-management failures arrive as address replies
-with an IOC status and sense data (see "SCSI and task management"). The hardware's fault causes are unknown.
+when it reads it (software expectation, Bring-up step 2). No driver path decodes the code: `MakeIocReady`, the fault
+poll (`mpt_fault_reset_work`) and `mpt_halt_firmware` only print the low 16 bits as four hex digits, then reset (or, for
+`mpt_halt_firmware`, panic). LSI's `mpi.h` defines eight codes in a product-independent range (`0x8000` to `0xffff`):
+`0x8111` request-message PCI parity error, `0x8112` request-message PCI bus fault, `0x8113` and `0x8114` the same for the
+reply message, `0x8115` and `0x8116` for data send, `0x8117` and `0x8118` for data receive. Software expectation (the
+header's names; no manual says when the chip raises them). Codes outside that list are product-specific and unknown. A model
+that never faults needs none; one that injects a fault can use these. SCSI and task-management failures are not faults: they
+arrive as address replies with an IOC status and sense data (see "SCSI and task management"). With the module parameter `mpt_fwfault_debug` set, a
+command timeout or reset makes the driver write `0xc0ffee00` to Doorbell (when the state is not fault) and panic; what the chip
+does with that write is unknown.
 
 ## Timing and ordering
 
 The ordering is the bring-up list above: handshake requests only while the doorbell is idle, replies returned to
 `ReplyFifo` before the IOC is initialised, `PortEnable` before the operational state. The waits the driver allows (up
-to 300 seconds for `PortEnable`, 60 seconds of 1 ms sleeps for the operational state) are driver bounds, not hardware
+to 300 seconds for `PortEnable`, about 60 seconds of `msleep(1)` polls for the operational state, see bring-up step 7) are driver bounds, not hardware
 timings (software expectation).
 
 ## Revision differences
