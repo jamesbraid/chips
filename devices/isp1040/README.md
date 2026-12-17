@@ -457,15 +457,20 @@ Checklist: complete
 
 - The reset value of every register.
 - Whether the firmware retries a selection by itself under a non-zero retry count, and how many attempts
-  a count gives.
+  a count gives. The answer is inside the QLogic RISC firmware the drivers download, and that code is in a
+  processor instruction set the repository's tools do not disassemble; it would be settled by decoding that
+  image or by a SCSI bus trace of a failed selection with a non-zero count.
 - Whether the firmware holds bus activity, or delays a command issued meanwhile, for the bus-reset delay
   (the unit, seconds, is what the drivers request, software expectation for IRIX).
 - The chip's selection timeout when it is never programmed.
 - What the firmware does with the reset-delay opcode `0x3a` (the operand layout is from IRIX's kernel
-  driver).
+  driver). The same route settles it: decode the downloaded firmware, or trace the bus after a reset with a
+  non-zero delay.
 - What header flags real firmware puts in a good response entry besides zero. The sources give only the error
-  mask the PROM tests; the printed `0x3` is explained under "Flags byte" above (inferred).
-- The chip's own bus order for DMA. The byte-lane rules for the host side belong with the Bridge pages;
+  mask the PROM tests; the printed `0x3` is explained under "Flags byte" above (inferred). Settled by
+  dumping response entries from a real controller or by decoding the firmware.
+- The chip's own bus order for DMA. Settled by an ISP1040 manual, or by a DMA of a known pattern through a
+  Bridge whose swap setting is known. The byte-lane rules for the host side belong with the Bridge pages;
   the PROM-side expectation is in "DMA addresses and byte order" above, from source, not from a shipped
   image's trace.
 - Interrupt-status bits beyond the two named under [Interrupts](#interrupts).
