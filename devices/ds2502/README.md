@@ -7,7 +7,7 @@ The Maxim DS2502 is a 1-Wire add-only memory: a factory-lasered 64-bit ROM (fami
 address from a firmware variable, and two sources tie a one-wire identity part to the O2's I/O ASIC. Which part a
 physical O2 carries, and what it holds, is not settled. The part's full memory map, command opcodes, CRC rules and timing are in `devices/ds2502/registers.toml`, and the
 generated reference is `devices/ds2502/registers.md` and `generated/qemu/ds2502.h`. The MACE register bits that drive and sample
-its line are in `devices/mace/registers-extra.toml` and on [the MACE chip page](../mace/README.md). The firmware's use of the part is
+its line (`nic_deassert` and `nic_data` in the miscellaneous control register at `0x310008`) are in [the MACE ISA register reference](../mace_isa/registers.md) and on [the MACE chip page](../mace/README.md). The firmware's use of the part is
 in [the PROM environment page](../../platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established). This
 page holds what those units do not.
 
@@ -52,7 +52,7 @@ code, six serial bytes, CRC-8), the 128-byte data field (four 32-byte pages at `
 eight-byte status field and the one-byte scratchpad. The three-byte command frame carries a 16-bit address, low byte first. For
 Write Memory the part keeps only the low seven bits and forces the upper nine to zero before it computes the echoed CRC-8 (datasheet
 page 11), so an address above `0x007f` folds into the memory and the master's CRC no longer matches. The datasheet says this under
-Write Memory only; it does not say the read commands or the status field fold the same way.
+Write Memory only; it does not say the read commands or the status field fold the same way (the QEMU model folds the read commands and not the status field).
 
 - **Status byte 0.** Bits 3:0 are the write-protect bits of pages 3:0, bits 7:4 a bitmap of used pages that Figure 5 labels reserved
   for TMEX (the datasheet gives them no behaviour).
@@ -106,13 +106,15 @@ Write Status are datasheet-only.
 - **Memory commands** (after a ROM selection).
   - Read Memory (`0xf0`): two address bytes, low byte first. The part returns a CRC-8 over the command and address,
     then data up to address `0x007f`. A data CRC follows only when the master reads through the last byte. After that
-    the part sends ones until a reset.
+    the part sends ones until a reset (datasheet page 10).
   - Read Data with CRC (`0xc3`): a CRC after each 32-byte page, computed over the bytes read from that page (from the requested offset for the first page), then the next page. After the last page's CRC the part
-    sends ones until a reset.
+    sends ones until a reset (datasheet page 11). The datasheet gives no continuation past the last page: the QEMU model's default keeps
+    emitting per-page CRCs over `0xff` data beyond `0x007f` and stops only in its opt-in strict diagnostic, so the default departs from the datasheet.
   - Read Status (`0xaa`): a CRC over the command and address, then the status bytes through byte 7 and a CRC over
     those bytes. Ones follow until a reset.
   - Write Memory (`0x0f`) and Write Status (`0x55`) program the part. Programming takes a 12 V pulse of at least 10 mA
-    for 480 us on the bus, and it is outside the read-only contract here.
+    for 480 us on the bus, and it is outside the read-only contract here. The QEMU model also refuses both: it logs an
+    unimplemented-operation message and does not emulate programming, so a model part is read-only.
 - **CRC checks are the master's job.** The part does not stop a sequence when the master's CRC disagrees. A master
   that ignores a bad CRC carries on with bad data.
 
@@ -126,6 +128,8 @@ Write Status are datasheet-only.
   factory-programmed; would be settled by a part measurement (hardware residue, needs agreement first).
 - Unknown: address folding outside Write Memory. The datasheet says an address above `0x7f` loses its nine top bits and the echoed CRC then disagrees, under Write Memory only (page 11); it
   does not say the read commands fold the same way or what an out-of-range Read Status or Write Status address does; would be settled by a part measurement (hardware residue, needs agreement first).
+- Model note: the QEMU model masks the start address of Read Memory and Read Data with CRC to seven bits, as the datasheet says for Write Memory; for the read commands that is an approximation, not a datasheet fact. For Read Status
+  the model keeps the address as sent and has no defined answer past `0x0007`.
 - Unknown: what a Read Memory, Read Data with CRC or Read Status command returns when its starting address lies outside data `0x0000` to
   `0x007f` or status `0x0000` to `0x0007`. The datasheet locates the data and status bytes there but its read prose does not say; would be
   settled by a part measurement (hardware residue, needs agreement first).
