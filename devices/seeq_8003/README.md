@@ -175,7 +175,9 @@ discard). For a good frame received with the IRIX enables the trailing byte is t
 good frame; bit 4 end of frame set, **inferred** from the data sheet's "any type of frame except overflow"; bit 7
 **inferred** clear, because the status was new when HPC3 copied it). Unconfirmed against any capture.
 
-Receive command (register 6, write) bits 5 to 0 enable the interrupts named above, and bits 7:6 set the match
+Receive command (register 6, write) bits 5 to 0 enable the interrupts named above, each at the position of its receive
+status bit (bit 0 overflow, 1 CRC, 2 dribble, 3 short frame, 4 end of frame, 5 good frame; the status figure shows bit 6 unused;
+**established**, 8003 data sheet p. 4-6, command and status figures), so a model may AND the command with the status byte. Bits 7:6 set the match
 mode: 00 receiver off, 01 all frames, 10 station and broadcast, 11 station, broadcast and all multicast
 (**established**, 8003 data sheet pp. 4-6, 4-7). The IRIX driver ends with bit 0 set too, so the overflow
 interrupt is enabled in practice.
@@ -187,9 +189,9 @@ collision the chip sends jam, asserts TxRET, which clears its FIFO, and backs of
 exponential of up to 2^10 slot times of 51.2 µs. After 16 collisions it sets the 16-collision and collision
 bits. On underflow it stops and sets the underflow bit. Status is loaded after every attempt. The transmit FIFO is also 16 bytes deep (data book application brief, p. 8-23, as under Receive), so the host or DMA engine must supply a byte at least every 800 ns on average, no more than 12.8 us when the FIFO is full-to-empty.
 
-Transmit command (register 7, write) bits 3 to 0 enable interrupts on underflow, collision, 16 collisions and
-success, in the order the data sheet lists them. Transmit status (register 7, read) reports the same four
-bits, with old/new in bit 7: set on each read and on reset, cleared when new status is loaded at the end of
+Transmit command (register 7, write) bits 3 to 0 enable interrupts on underflow (bit 0), collision (bit 1), 16 collisions (bit 2) and
+success (bit 3); bits 7:4 are shown as zero (**established**, 8003 data sheet p. 4-5, figure; Linux's driver names the same four bit values). Transmit status (register 7, read) reports the same four
+bits at the same positions, with old/new in bit 7 and bits 6:4 shown as unused (p. 4-6; the 80C03 adds late collision at bit 4, inferred from Linux): set on each read and on reset, cleared when new status is loaded at the end of
 every attempt. Reading it clears the transmit interrupt (**established**, pp. 4-5, 4-6).
 
 HPC3 restarts a frame from its 80-byte buffer on an early collision and treats a later one as a late collision
@@ -219,9 +221,14 @@ significant and byte 7 the most significant (inferred, NetBSD header).
 ## Algorithms
 
 The multicast filter is a hash over eight bytes, enabled by control bit 3 (inferred, NetBSD header and IRIX
-use). Which hash function selects the bit is not given by any held source: the Linux and BSD drivers never use the
-filter and the 80C03 data sheet is not held. Unknown; would be settled by the 80C03 data sheet or by reading the
-IRIX driver's multicast routine in `if_ec2.o`.
+use). The IRIX driver computes the filter bit for an address as the top six bits of a reflected CRC-32 (polynomial
+`0xedb88320`, register started at all ones, no final inversion) run over the six destination address bytes, so the index is 0 to 63; bit
+*n* goes in filter byte *n* >> 3 at bit position *n* & 7, filter bytes 0 to 5 are written to bank 1 registers 0 to 5 and bytes 6 and 7 to bank 2
+registers 0 and 1 (**software expectation**, IRIX 6.5.7 source for the driver; the chip must agree with the driver, but no held
+document states the chip's own hash, so that is not established). The Linux and BSD drivers never use the filter and the 80C03 data sheet is not held; it, or a board test
+that sets one filter bit and sends frames to addresses whose hashes differ, would settle the chip's own function. A model that
+ignores the hash and accepts only station, broadcast and all-multicast frames is an approximation: it drops multicast frames IRIX asked for,
+and a test that joins a group and sends to it would discriminate.
 
 ## Revision differences
 
@@ -297,7 +304,7 @@ bits 5 to 1, transmit bits 3 to 0; HPC3 spec p. 15), by enabling the overflow in
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [How the drivers program it](#how-the-drivers-program-it) |
 | pixel formats and arithmetic | Not applicable: a network controller carries no pixel data |
-| algorithms | Unknown: the multicast hash function is in no held source; would be settled by the 80C03 data sheet or the IRIX multicast routine in `if_ec2.o` |
+| algorithms | The multicast hash is the IRIX driver's CRC-based function (software expectation; the chip's own function is unknown, see [Algorithms](#algorithms)) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
@@ -313,6 +320,7 @@ Checklist: complete
 These are also listed in [open questions](../../questions/README.md).
 
 - **The 80C03 data sheet.** It is not held. Route: a copy of the data sheet, or a board's part marking.
+- **The chip's own multicast hash.** The IRIX driver's function is above; the chip's is not stated by any held document. Route: the 80C03 data sheet, or a board test with one filter bit set.
 - **Bank 2 register 2 encoding in the chip.** What IRIX writes is decoded above. Which unit the high nibble counts is
   inferred from the tunable's range. Routes tried: the 80C03 data sheet (not held), the three public drivers, the IRIX
   driver and its master and tuning files. Software-only end state unless the data sheet turns up.
