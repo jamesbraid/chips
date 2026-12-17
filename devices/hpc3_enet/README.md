@@ -21,7 +21,8 @@ board.
 - **HPC3 Chip Specification**, revision 1.4, 22 January 1993, 65 pages. Printed page numbers match the PDF
   page numbers. Cited as "HPC3 spec p. N".
 - **Linux** mainline, commit `db2ddb871435`: `drivers/net/ethernet/seeq/sgiseeq.c` and `sgiseeq.h`,
-  `arch/mips/include/asm/sgi/hpc3.h`, `ioc.h` and `ip22.h`.
+  `arch/mips/include/asm/sgi/hpc3.h`, `ioc.h` and `ip22.h`. The [SEEQ page](../seeq_8003/README.md) reads the same driver at the repository's
+  pinned revision (`c339f4010dea`); the two revisions were not diffed, and every Linux statement on this page rests on `db2ddb871435`.
 - **NetBSD**, commit `07004b2a9dac`: `sys/arch/sgimips/hpc/if_sq.c`, `sqvar.h`, `hpcreg.h` and `hpc.c`;
   `sys/dev/ic/seeq8003reg.h`.
 - **OpenBSD**, branch `origin/sgi-is-alive-at-7.9`, file blob `157006abbdf7`: `sys/arch/sgi/hpc/if_sq.c`.
@@ -47,7 +48,9 @@ board.
   except receive buffer overflow (HPC3 spec p. 41).
 - **Inferred:** the output is a level, held until cleared. The specification describes a status bit that
   stays readable until written, and every driver clears it at the top of its handler and then scans the
-  rings instead of counting interrupts.
+  rings instead of counting interrupts. Route to settle it: read the reset register's bit 1 after a completion
+  while the interrupt line is still asserted (and again after the clear) on a board, or find a specification
+  revision with the pin's timing; it is listed under Unknowns.
 - **Inferred:** a completion that lands after the clear raises the interrupt again, even if the handler
   already reaped that frame. A completion that lands between the status read and the clear is cleared with
   the rest; every driver tolerates that, because it scans the rings after clearing.
@@ -396,6 +399,8 @@ Each item says what would settle it. Also listed in [open questions](../../quest
 - **Width of the transmit done-bit write.** Whether the write is a 16-bit store or a read-modify-write. Routes tried:
   the HPC3 specification (p. 13), Linux and the two BSD drivers, the IRIX 6.5.22 driver's descriptor handling; none
   distinguishes the two (above).
+- **Interrupt output level or pulse.** Whether the output is held until cleared (inferred above). Route: the read of the
+  reset register and the interrupt line during a completion on a board, or a specification revision with the pin timing.
 - **IRIX 6.5.22 driver.** The 6.5.22 IP22 object `if_ec2.o` is now held and its SEEQ programming is read (see the
   [SEEQ sheet](../seeq_8003/README.md)); its transmit and receive descriptor code has not been compared with the base
   release. Route: read `if_ecintr` and the descriptor routines against the base release.
