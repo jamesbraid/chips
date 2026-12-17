@@ -82,8 +82,10 @@ The same sentence appears in the NEC instruction manual's TLBWI and TLBWR text w
 
 ## Conflicting entries and TLBR
 
-- A TLB write that presents an entry matching more than one existing entry sets Status.TS, and "any TLB entries that allow multiple matches, even in the Wired area, are invalidated before the new entry can be written", so there is no multiple-match exception or shutdown (R10000 manual, "Avoiding TLB Conflict", chapter 16, printed p. 330). Established for the R10000.
-- The manual does not say how an entry is invalidated or what a TLBR of an invalidated entry returns. In particular it does not say whether the stale PageMask of the dropped entry is kept. **Unknown**, settled by a TLBR of an entry after a conflicting TLBWI on a part, or by an errata note. The R10000 errata for revisions 2.3 to 2.5 and for manual versions 1.0 and 1.1 were read and do not mention it; errata for later revisions are not held.
+- A TLB write that presents an entry matching more than one existing entry sets Status.TS, and "any TLB entries that allow multiple matches, even in the Wired area, are invalidated before the new entry can be written", so there is no multiple-match exception or shutdown (R10000 manual, "Avoiding TLB Conflict", chapter 16, printed p. 330, and the Status diagnostic field text, printed p. 249). TS is "updated for each TLB write", can be read and written by software, and is cleared by writing a zero to it; Reset, Soft Reset and NMI also clear it (same printed p. 249; the R4400's TS was read-only). Established for the R10000.
+- What counts as a match is not spelled out as a rule. Reading it from the lookup rules (see [Lookup and page sizes](#lookup-and-page-sizes)): two entries clash when the virtual page numbers are equal under the wider of the two page masks, and either the ASIDs are equal or at least one entry has G set. Inferred: the manual only says "matches more than one virtual page entry", and which mask applies when the sizes differ is not stated. Whether an entry that is already invalid (V clear in both halves) is dropped, and so still sets TS, is also not stated. Unknown, settled by a TLBWI of an overlapping entry over an invalid one on a part, then reading Status.TS.
+- IRIX only names the TS bit and prints it in its Status register decode tables. Nothing in the kernel or stand-alone code clears it or branches on it. Software expectation (IRIX source): software has no handling that depends on TS.
+- The manual does not say how an entry is invalidated or what a TLBR of an invalidated entry returns. TLBR's pseudocode loads PageMask, EntryHi and both EntryLo registers from the stored entry, so the plain reading is that PageMask is whatever the entry held (inferred: nothing says invalidation rewrites it). What EntryHi and EntryLo read back is **unknown**, settled by a TLBR of an entry after a conflicting TLBWI on a part, or by an errata note. An emulator has to choose a value; reading back zero for EntryHi and both EntryLo registers while keeping the entry's PageMask is an approximation with no hardware evidence behind it. The R10000 errata for revisions 2.3 to 2.5 and for manual versions 1.0 and 1.1 were read and do not mention it; errata for later revisions are not held.
 - TLBR returns PageMask, EntryHi with the mask bits cleared (`EntryHi and not PageMask`), and both EntryLo registers with the G bit in each (R10000 manual section 14.35, printed p. 298). Established.
 
 ## Questions this page answers
@@ -153,9 +155,9 @@ The R10000 picks refill or XTLB refill by the address region and the matching KX
 ## Error behaviour
 
 - A conflicting TLB write sets Status.TS and silently drops the clashing entries; there is no TLB shutdown. See [Conflicting entries and TLBR](#conflicting-entries-and-tlbr).
-- TLBWI with Index above the number of entries is invalid and its result unspecified. Established (printed p. 299).
+- TLBWI with Index above the number of entries is invalid and its result unspecified. Established (printed p. 299). The TLBR and TLBWI pseudocode take Index bits 5:0 only (printed pp. 298 to 299), and Index is a six-bit field, so on a 64-entry part every value the field can hold is in range; reading the entry as Index modulo 64 is the plain reading of the pseudocode (inferred). A part with an index above its entry count is not documented: unknown, and an emulator wrapping the value is making an approximation.
 - PageMask outside the seven legal values leaves translation undefined. Established (printed p. 242).
-- What a TLBR returns for an entry dropped for a conflict is unknown (see below).
+- What a TLBR returns for an entry dropped for a conflict is unknown (see [Conflicting entries and TLBR](#conflicting-entries-and-tlbr)).
 
 ## Revision differences
 
@@ -180,7 +182,7 @@ See [Revision differences](#revision-differences) for the instruction-TLB erratu
 ## Unknown, and what would settle it
 
 - FrameMask bits 31:16 and the reset value on the R12000A, R14000 and R16000. A manual, or a write-then-read test after cold reset.
-- The contents of an invalidated entry on TLBR (PageMask and EntryHi). A TLBR after a conflicting write on a part. The R10000 errata through revision 2.5 and the manual were searched and are silent.
+- The EntryHi and EntryLo read back from a conflict-invalidated entry, whether its PageMask survives, and whether an already-invalid entry that overlaps a new one is dropped and sets TS. A TLBR (and a Status read) after a conflicting write on a part. The R10000 errata through revision 2.5 and the manual were searched and are silent.
 - The IP35 kernel's page-table entry layout (which bits its software flags use). Reading the IP35 kernel's entry-building routines.
 
 ## Behaviour checklist
