@@ -78,8 +78,14 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
   through standard or PS/2 mode before another mode (p. 42, Table 14). Established for the part.
 - The IRIX sequence on the IOC3 boards (probe ECR, program it, arm the IOC3 DMA contexts) is read on [the `ecplp` page](../ecplp/README.md#bring-up-sequence);
   software expectation, not a measurement of this part.
-- Unknown: the firmware's own initialisation of this part on Fuel or Origin 200; would be settled by a read of the PROM
-  image for the parallel-port base and mode writes, not yet done.
+- What the IRIX attach routine does (software expectation, `ecpplp.o` of the IP35 kernel objects, `plpattach` and `plpopen`, read with the
+  [IOC3 pages](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources)): it asks whether the board's IOC3 enables subdevice 6, maps the first `0x20180` bytes of the IOC3 window, reads ECR and requires FIFO empty set and FIFO full clear, writes
+  ECR `0x34` (bidirectional mode `001`, the fault and service interrupts disabled) and checks that FIFO empty still reads 1, then writes ECR `0x54` (parallel FIFO mode `010`, still no DMA, fault and service interrupts disabled) and connects its handler to the IOC3
+  interrupt sources in mask `0x3c0000`. It never selects ECP mode (`011`). DMA is only ever armed toward the peripheral: before it IRIX clears DCR bit 5 (forward direction) and
+  the IOC3 DMA direction bit. The object also has negotiation routines (`plp_negotiate`, `plp_revtofwd`) whose reverse-direction reads, if any, were not read for this page (unknown).
+- Reverse transfers (the part, established; the model, approximation): in ECP reverse mode the peripheral's bytes enter the 16-byte FIFO, with run-length expansion (p. 42), and the host reads them out by FIFO access or DMA.
+  The QEMU model has no peripheral behind the port, so a reverse transfer stays armed and nothing arrives. No held software exercises it.
+- Unknown: the firmware's own initialisation of this part on Fuel or Origin 200. A string search of the IP35 PROM image (`ip35prom.img`; whether it is the Fuel's build was not checked) finds no parallel-port or printer text, which does not show that the PROM leaves the port alone; would be settled by a disassembly of the PROM for accesses at IOC3 offsets `0x20150` to `0x2015a`, not yet done.
 
 ## Interrupts and DMA
 
@@ -87,9 +93,10 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
   ECP mode, and ECR service-interrupt and DMA behaviour. These are TI facts.
 - CNFGB reports IRQ7 and DMA channel 3. That is the part's own report of its selection. It does not
   establish which IOC3 input or DMA channel Fuel connects.
-- The Fuel IOC3 input, the board IRQ routing and the assertion path through any bridge are **unknown**.
-- Whether the part's DMA request and acknowledge lines reach the board, and how IOC3 would carry a
-  transfer, are **unknown**. No Fuel DMA address, descriptor, translation or byte-swap rule is established.
+- What the IRIX driver arms (software expectation, IP35 `ecpplp.o`; see the [IOC3 interrupt table](../ioc3/interrupts.md) for the bit ratings): it connects `plpintr` to IOC3 shared-interrupt-status bits 18 to 21, which are the parallel pass-through (18), DMA context A done (19), context B done (20) and a PCI error on the port's DMA (21), and calls the IOC3 interrupt-register write routine for the pass-through bit (the IOC3 interrupt notes have the sequence). That the pass-through bit follows the part's service interrupt, which ECR bit 2 gates, is inferred. The DMA is not a channel of the part or an ISA channel: IRIX fills the two IOC3 parallel DMA contexts at `0x80` to `0x98` and starts them with bit 31 of the control word at `0x8c`, setting ECR bit 3 (DMA enable) and clearing ECR bit 2 on the part ([IOC3 parallel DMA registers](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources)). CNFGB's "DMA 3" and "IRQ7" are the part's report and no held software acts on them.
+- The IOC3's interrupt polarity for this path: the driver writes no polarity control. It only clears the status bits by writing the IOC3 status register `0x1c`, so the level that reaches the pass-through bit and the polarity of the service interrupt on the board are fixed by the IOC3 and the board and are **unknown**; would be settled by the IOC3 specification or a Fuel schematic. The QEMU model asserts service at terminal count and clears it on an ECR write; no measured level backs that (approximation).
+- The Fuel IOC3 input to the Bridge, the board IRQ routing beyond the IOC3 and the assertion path through any bridge are **unknown** (the IOC3's PCI interrupt pin per board is on the [IOC3 board table](../ioc3/README.md#board-wiring)).
+- Whether the part's DMA request and acknowledge lines reach the IOC3 is **unknown**; the IRIX transfer path does not need them if the IOC3 contexts feed the FIFO through the super-I/O bus (inferred). No Fuel DMA address, descriptor, translation or byte-swap rule is established beyond the IOC3 page.
 
 ## Byte order
 
@@ -134,6 +141,7 @@ Not applicable to the part: the registers are single bytes. How IOC3 swaps the D
 
 - The TI datasheet does not establish the Fuel address decode, the IOC3 connection, the interrupt wiring or
   the DMA wiring. These are **unknown**.
+- Port base: IRIX does not use a PC I/O base such as 378h. It reaches the part inside the IOC3's window at data `0x20150`, status `0x20151`, control `0x20152`, FIFO `0x20158`, CNFGB `0x20159` and ECR `0x2015a` (IRIX numbering; the IOC3 pages give the byte-order rule), so the datasheet's PPCS offsets 0 to 2 are at `0x20150` to `0x20152` and its ECPCS offsets 0 to 2 at `0x20158` to `0x2015a` (software expectation, IP35 `ecpplp.o`). The PROM's use of the port is unknown (above).
 - The Fuel guide's rear-panel description calls one port an "L1 diagnostic port" (printed p. 6) and
   another a USB-B maintenance port (printed p. 130). It does not say whether these are one connector or
   two. Which of them carries this part is **unknown**.
