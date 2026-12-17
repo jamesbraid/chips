@@ -47,7 +47,7 @@ reaches it (HPC3 spec p. 52).
 |---|---|
 | DMA interrupt status (`0x1fbb0000`, read only) | bits 7:0 PBUS channels 0 to 7, bit 8 SCSI 0, bit 9 SCSI 1; reading has no effect. The register cannot be read whole: bits 4:0 read correctly at `0x1fbb0000` and bits 9:5 at `0x1fbb000c`; all other bits of both reads are indeterminate. The Ethernet interrupt is not in it |
 | GIO64 misc (`0x1fbb0004`) | bit 0 `en_real_time`: real-time channels stay on the bus while the external timeout asks them off; bit 1 `des_endian`: descriptors are little-endian when 1. Reset values are not stated |
-| bus error (`0x1fbb0010`, cleared by a read) | bits 7:0 byte-lane parity result (0 is good); bit 8 PIO or DMA (0 is a PIO cycle); bits 18:9 for a DMA error carry the channel that was transferring (one bit set; the text maps the ten bits onto channels 11:0 without saying how), for a PIO error they are address bits 22:11 |
+| bus error (`0x1fbb0010`, cleared by a read) | bits 7:0 byte-lane parity result (0 is good); bit 8 PIO or DMA (0 is a PIO cycle); bits 18:9 for a DMA error carry the channel that was transferring (one bit set), for a PIO error they are address bits 22:11. The text says the ten bits "represent channels 11:0 respectively", which does not fit ten bits to twelve channels, so which bit is which channel is **unknown**; IRIX names the field `parity_id` and prints it undecoded, and Linux and NetBSD do not read it. A later specification revision, or a deliberately induced DMA parity error per channel on a board, would settle it |
 | EEPROM data (`0x1fbb0008`) | five bits: `pre` 0, `cs` 1, `clk` 2, `dato` 3, `dati` 4 (read only); software generates the 93CS56 waveforms bit by bit (spec p. 55, section 2.7 p. 32) |
 
 **SCSI channel registers** (HPC3 spec pp. 46-51, **established**; one block per channel):
@@ -96,9 +96,13 @@ The Ethernet-only registers at `0x1fb98000`, `0x1fb9a000` and `0x1fb9a004` that 
   sets the data-size bit of PBUS PIO window 6's configuration (the 16-bit register window that holds the system ID and board status words),
   and reads both halves of the DMA interrupt status in its DMA interrupt handler. On a board with a second HPC3 it writes that chip's PBUS
   window 0 configuration, its interrupt configuration and the Ethernet misc register (value 1 resets that Ethernet).
-- **Unknown**: the values the IP22 PROM writes to every PBUS and HPC3 register before memory set-up. The routines are named in
-  [prom-memory-bringup](../../platforms/ip22/prom-memory-bringup.md) (`0xbfc00964` and the three after it in the IP22 image) but their stores
-  are not tabulated. Route: read those routines from the 5.3 PROM images and tabulate each store.
+- **Software expectation** (IP22 5.3 Rev E PROM, `0xbfc00964` to `0xbfc00e08`, all four routines read in full; they run once, after the RPSS wait and before memory sizing; word stores unless stated):
+  - `0xbfc00964`: GIO64 misc (`0x1fbb0004`) read, `des_endian` cleared, `en_real_time` set. Then it tests bit 7 of the word at `0x1fbd9900` (the IRIX header names it the 33 MHz GIO flag) and picks the timing words by it. Both SCSI PIO configurations (`0x1fb91014`, `0x1fb93014`) get `0x42cd` (flag set) or `0x4288`. `cfgpio` 4, 5, 0, 1, 2, 3 get `0x4e27`, `0x44e27`, `0x48a45`, `0x88e47`, `0x11289`, `0xc4a25`, and `cfgpio` 6 gets `0x988d` (flag set) or `0x946d`. `cfgdma` 1 to 4 (`0x1fbdc200`, `0x1fbdc400`, `0x1fbdc600`, `0x1fbdc800`) all get `0x08248844`. It also stores `0x17` to the front-panel word `0x1fbd9870`.
+  - `0xbfc00b2c`: skipped when bit 15 of the word at `0x1fbd8020` is set. Otherwise stores to PIO window 0 (`0x1fbd8010` `0x18`; `0x1fbd8040` `0x10a`, `0x1fbd8030` `0x1304`, poll `0x1fbd8010` bit 0 clear; `0x1fbd8040` 1, `0x1fbd8030` `0x2104`, poll; `0x1fbd8040` 1, `0x1fbd8050` `0xffff`, `0x1fbd8030` `0x2108`, poll), then to window 1 (`0x1fbd84a0` 4, `0x1fbd84a8` to `0x1fbd8500` zero, `0x1fbd848c` 9, `0x1fbd8484` 0, `0x1fbd8488` `0x83`). Windows 0 and 1 are the audio chip's control and AES receiver blocks ([hal2](../hal2/README.md)), so these are not HPC3 registers.
+  - `0xbfc00d4c`: zero to both SCSI channel controls (`0x1fb91004`, `0x1fb93004`), which clears `ch_reset`; then on each WD33C93 (`0x1fbc0003`/`0x1fbc0007`, `0x1fbc8003`/`0x1fbc8007`) a byte store of `0x17` to the address port, a read and a zero store at the data port.
+  - `0xbfc00cb4`: on the interrupt controller block (`0x1fbd9880` when bit 5 of the system ID word at `0x1fbd9858` is set, else `0x1fbd9000`): byte `0x1e` to `+0x1f`, zero to `+7`, `+0xf`, `+0x17`, `+0x1b`; when bit 5 is clear also `0x02`, `0x42`, `0x82` to `+0x3f` and `3` to `+0x23`. Then `0x30` to `0x1fbd9878` and `3` to `0x1fbd9850`.
+  - A later routine (`0xbfc00ab4`, called from the start-up path at `0xbfc006dc`) writes 1 to the Ethernet reset word `0x1fb95014` and `0x20` to each PBUS channel's control register (`0x1fb81000` to `0x1fb8f000`, stride `0x2000`; a write with `ch_act_ld` set and `ch_act` clear stops every channel).
+  What each value does to the chip is the register description above; why the PROM picks these values is not in any held source (**unknown**; the HPC3 specification does not recommend timing values).
 
 ## Interrupts
 
@@ -111,8 +115,9 @@ The Ethernet-only registers at `0x1fb98000`, `0x1fb9a000` and `0x1fb9a004` that 
   read, and there is no bit saying HPC3 caused the interrupt (spec p. 59), so software must service HPC3 last when the pin is shared.
 - **Where it goes on an Indy or Indigo2**: the shared DMA interrupt is local 1 bit 4, the Ethernet interrupt local 0 bit 3, and the two SCSI
   controllers local 0 bits 1 and 2 ([int2](../int2/README.md#int2-and-int3)). IP22 board code reports an HPC3 bus error in bit `0x10` of the
-  register at `0x1fbd9900` ([gio-graphics-slots](../../platforms/ip22/gio-graphics-slots.md)). **Inferred** for the SCSI bits (Linux and NetBSD
-  tables, not read from the interrupt controller's specification).
+  register at `0x1fbd9900` ([gio-graphics-slots](../../platforms/ip22/gio-graphics-slots.md)). **Software expectation** for all of these routes: the IRIX
+  board header names local 0 bit 1 and bit 2 the two SCSI controllers' interrupts, bit 3 Ethernet, and local 1 bit 4 the HPC3 DMA interrupt, and Linux and NetBSD
+  agree. No held interrupt-controller specification states the wiring.
 - **Software expectation**: IRIX's DMA interrupt handler reads `0x1fbb0000` and `0x1fbb000c`, takes bits 4:0 of the first and bits
   9:5 of the second, and calls the handler of each set bit in order.
 
@@ -162,7 +167,7 @@ Boot-PROM reads return bits, not bytes, so one image runs under either order.
 - **Established** (HPC3 spec p. 10): HPC3 has a one-entry PIO write queue. For on-chip ports, writes and reads complete in arrival order. For
   an external device, a read waits for earlier writes to the same device only; order across different external devices, or between an
   external device and an on-chip port, is not kept.
-- **Established** (spec pp. 2, 11): HPC3 is serviced on the GIO64 bus about every 30 microseconds (spec p. 2), runs the bus at up to 33 MHz (the SCSI text also gives 25 MHz), and cannot be
+- **Established** (spec pp. 2, 11): HPC3 is serviced on the GIO64 bus about every 30 microseconds (spec p. 2), runs the bus at up to 33 MHz (spec p. 10); the Ethernet and SCSI rate examples (pp. 13 and 19) quote both 25 MHz and 33 MHz `gio_clk`, so the part is meant to run at either and 33 MHz is the maximum, not a second authority. It cannot be
   preempted through the GIO64 protocol; the external `gio_timeout_n` input makes it release the bus after the current transfer unless a
   real-time channel is waiting and `en_real_time` is set (spec p. 11).
 - **Established** (spec p. 24): PBUS PIO and DMA alternate for the bus; real-time DMA channels are not preempted, general channels are preempted at any
@@ -175,9 +180,9 @@ Boot-PROM reads return bits, not bytes, so one image runs under either order.
 
 - **Established** (MC spec, in [mc](../mc/README.md)): the MC treats HPC1.5 and HPC3 as different I/O controllers (`hpc_fx` clear for HPC3, 64-bit
   HPC bit on); HPC1.5 has a fixed-endian DMA order set to the CPU's.
-- **Inferred**: the register at `0x1fbd9858` that IRIX calls the system ID carries a chip revision in bits 7:5 (the kernel tests for the value
-  `0x20`, which its header names IOC1), a board revision in bits 4:1, and bit 0 which tells the Indigo2 (1) from the
-  Indy (0). It is a register of the interrupt-controller part on the PBUS, not of HPC3 itself; no register reports the HPC3 silicon revision.
+- **Software expectation** (IRIX board header): the register at `0x1fbd9858` that IRIX calls the system ID carries a chip revision in bits 7:5 (mask `0xe0`;
+  the value `0x20` is named IOC1, the combined interrupt, serial and keyboard part that carries INT3 in place of INT2), a board revision in bits 4:1, and bit 0 which tells the Indigo2 (1) from the
+  Indy (0). The IP22 kernel and the PROM test the chip field to pick the interrupt controller base. It is a register of that part on the PBUS, not of HPC3 itself; **inferred** that no register reports the HPC3 silicon revision.
 - **Unknown**: whether silicon revisions of HPC3 differ in behaviour, and which of the spec's misfeatures a later part fixed; the held
   specification is one revision and lists none as fixed. It would be settled by a later specification revision or an errata notice (none is
   held; the Library has no other HPC3 document).
@@ -202,7 +207,7 @@ All **established** from the specification's own list (HPC3 spec pp. 10, 37, 59)
    descriptor with a byte count of 0 at the end of every receive chain.
 2. **The DMA interrupt status reads in two pieces.** Read bits 4:0 at `0x1fbb0000` and bits 9:5 at `0x1fbb000c` (above). The misfeature list
    gives different addresses and a 5:0 and 9:6 split, which contradicts the register description and what IRIX does; the register description
-   and IRIX agree and are used here (**inferred** that the misfeature list is a typo).
+   and IRIX agree and are used here. That the misfeature list is a typo is **inferred**: it names one address for both pieces (`0x1fb80000`, which is PBUS channel 0's buffer pointer), so it cannot be a usable description. A hardware read of `0x1fbb0000` and `0x1fbb000c` with known channels pending would settle it.
 3. **Descriptor pointers read wrong after a PIO write.** A read of `cbp` or `nbdp` of any channel must follow a read of another HPC3 register,
    back to back with no interrupt between.
 4. **No bit tells whether HPC3 raised the bus-error interrupt.** Service HPC3 last on a shared line.
@@ -224,8 +229,8 @@ All **established** from the specification's own list (HPC3 spec pp. 10, 37, 59)
   ([hal2](../hal2/README.md#where-it-sits)).
 - **Established** (spec p. 54): `prom_swap` is read from the `pbus_dma_tc` pin at reset, and the board should pull that pin low. Whether
   Indy and Indigo2 boards do is **unknown**; a schematic would settle it.
-- **Unknown**: which board circuit `gen_out` drives on an Indy or Indigo2, and which PBUS DMA channels besides 0 to 3 are wired. They would be
-  settled by a board schematic (not held) or by the stores of the PROM routines named above.
+- **Unknown**: which board circuit `gen_out` drives on an Indy or Indigo2, and which PBUS DMA channels besides 0 to 3 are wired. None of the PROM routines above
+  stores to `gen_out`, and their `cfgdma` writes to channels 1 to 4 reuse the audio value, so they say nothing about wiring. A board schematic (not held) would settle both.
 
 ## Behaviour checklist
 
