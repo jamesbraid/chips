@@ -206,7 +206,7 @@ parameter table above was right; the one refinement is that the go bit is taken 
   diagnostic checks that the output amplitude is proportional to the value (its test divides the measured mean square by the volume squared and accepts a fixed band), with 128 the
   nominal value and the test dividing the sine for values above it to avoid clipping. So the law is **linear in the value**, 8 bits wide; whether the converter is a
   multiplying DAC (the source calls them "MDAC") with 128 as unity is **inferred**. The PROM's chime volume is the same value (default 128 in 4.0.5D, 80 in 4.0.5G).
-  The mapping from the client's decibel gain to this value is computed at run time by the IRIX kernel from tables built at attach time and was not extracted.
+  The mapping from the client's decibel gain to this value is computed at run time by the IRIX kernel from tables built at attach time and was not extracted. The [hollywood-dsp page](../../devices/hollywood-dsp/README.md) gives the host gain parameters but no dB law, so the dB-to-value map stays unknown.
 - **Parts** other than the AD7118 are not named in any held software or header. The digital interface is called an "AES transceiver" by the PROM source; the diagnostics' comment
   on the channel-status check refers to a "3436 doc" without naming the part. **Unknown.**
 
