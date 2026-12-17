@@ -86,7 +86,9 @@ chip is **unknown** here.
 Port `n` (0 to 3) sits at BAR 0 offset `0x200 * (n + 1)`, so `0x200`, `0x400`, `0x600` and `0x800`. The stride is
 the driver's constant `VSC_SATA_PORT_OFFSET`. The block's extent is **unknown**; the driver uses no register above `0x108`. The Altix firmware does: it writes
 `0x4000` to offset `0x140` of each of the four blocks (see [the base I/O page](../../platforms/sn2/altix-350-base-io.md#per-device-initialisation)),
-and Linux has no name for that register.
+and Linux has no name for that register. What is known of it: one 32-bit store of the constant `0x4000` (bit 14 alone) per port, made by the Altix PROM when it sizes and enables each
+PCI device, after BAR 0 is assigned and before any driver runs, for every Vitesse chip it finds (not under the simulator); no read-back is recorded. Its function is **unknown**: Linux `sata_vsc` is the only driver held for the chip (a search of the NetBSD tree found none) and does not name it, and no register list is held. A Vitesse data sheet, the Intel 31244 documentation for the interface-compatible part, or a read of `+0x140`
+on an IO10 before and after the PROM's store would settle it.
 
 Inside a port block (driver probe `vsc_sata_setup_port`, offsets from the block base):
 
@@ -194,16 +196,3 @@ Source key: [linux] is `sata_vsc.c` (v2.6.18 and the current tree read for this 
 Not applicable (pixel formats and arithmetic): a SATA host controller moves sectors unmodified and has no pixel data.
 
 Checklist: complete
-
-## Review
-
-Independent review, 2026-11-21, by a reviewer who wrote none of these pages. Reviewed chips commits bff4d94, b2e30a2 and 80f1819.
-
-Checked against Linux v2.6.18 `drivers/scsi/sata_vsc.c` and `include/linux/pci_ids.h`.
-
-- Offsets, port stride, interrupt status and mask bytes, bit names, the cache-line and `0x98` writes, the 32-bit DMA mask,
-  `IRQF_SHARED`, the Intel table row: confirmed.
-- **Fixed.** Line ranges: the probe runs lines 336 to 443 and the `0x98` write is at line 427, not 402.
-- **Fixed.** The page says the driver uses nothing above `0x108`; the Altix firmware writes `0x4000` to `+0x140` of each port
-  block, so that is now stated and linked.
-- **Fixed.** Labels moved to the three-rating set of chips AGENTS.md. Driver-derived register behaviour is inferred.
