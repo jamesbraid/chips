@@ -50,7 +50,7 @@ faces and the error command word are answered in [routing-and-diagnostics.md](ro
   set (PCI mode, see the status register below): a Bridge part that reports GIO mode is refused. It forms
   `revision | (part << 4)` and keeps it in record +120. It stores type 1 at record +114 when the part is `0xd002`
   with manufacturer 36, otherwise type 0, and stores the count of internal address-translation entries at record
-  +112: 128 for type 0 and 1024 for type 1. Later steps compare record +120 with `0xc0022`, `0xc0023` and `0xc0024`
+  +112: 128 for type 0 and 1024 for type 1. The count follows the part number alone, never the revision. The held XBridge specification (rev 0.5) describes revision A with 512 entries (see [the family page](family.md#xbridge)); on a revision A part entries 512 to 1023 may not exist, though IRIX zeroes them (unknown; the Origin 300's `hinv` shows revision 2, and writing then reading back entry 512 would settle it for a given part). Later steps compare record +120 with `0xc0022`, `0xc0023` and `0xc0024`
   (Bridge revisions 2, 3 and 4 in the public naming); every XBridge compares above all three.
 
 ## Register conventions (established)
@@ -58,7 +58,7 @@ faces and the error command word are answered in [routing-and-diagnostics.md](ro
 - **Slots.** The registers sit in 8-byte slots. Every Bridge-family routine reads and writes a slot as **one 32-bit
   word at slot +4** (`lw`/`sw`; the data is in the low word of the big-endian doubleword). The census records the slot
   address with `halves` 4. The only 64-bit accesses are the two translation arrays (`ld`/`sd`). PIC and TIOCP differ
-  (64-bit at the slot address). The IP30 PROM, the only PROM with resolved accesses, uses 32-bit `lw`/`sw` at slot +4
+  (64-bit at the slot address). A routine that takes a 64-bit value for a slot (the interrupt enable and reset setters) stores only its low word on a Bridge or XBridge: the chip-type test in `pcireg_intr_enable_set` sends types 0 and 1 to one `sw` at slot +4 (`0x10c`) and types 2 and 3 to an `sd` at the slot (software expectation, read in full in the 6.5.30 IP27 kernel). The IP30 PROM, the only PROM with resolved accesses, uses 32-bit `lw`/`sw` at slot +4
   as well.
 - **Indexed families.** The accessors bound-check their index: 8 interrupt pins, 8 devices and 8 write-buffer slots
   (a compare against 8), 2 response-buffer registers, and for the internal translation entries `index < 129` on type 0
@@ -90,7 +90,7 @@ pointer (`0xc00000000007f0cc` in the IP27 `unix`). The interrupt address registe
 doubleword at `0x130` + 8n on PIC and TIOCP (`ld` at `0xc000000000084f10`). Software expectation for the instructions; which chip
 each path serves is the dispatch described above. In both layouts the register is one slot.
 
-Totals over the **41 rows** below (families count once each; a row graded for some fields and inferred for the rest counts under its first grade): **17 software expectation, 23 inferred, 1 unknown.**
+Totals over the **41 rows** below (families count once each; a row graded for some fields and inferred for the rest counts under its first grade): **20 software expectation, 20 inferred, 1 established.** The established row is test pin control (`0x70`), whose layout is printed in the two specifications; no software uses it.
 
 ### Widget block (the registers every XIO widget carries, offsets 0x0 to 0x70)
 
@@ -110,7 +110,7 @@ Totals over the **41 rows** below (families count once each; a row graded for so
 | `0x58` | auxiliary error command word | r | both | `pcireg_linkside_err_get`; PROM error dump | read; the PROM prints it under "Aux error command word" | inferred |
 | `0x60` | response buffer error, upper | r | both | `pcireg_resp_err_buf_get`, `pcireg_resp_err_dev_get`, `pcireg_resp_err_get` | bits 19:16 returned as a buffer number (shift 16, mask `0xf`), bits 22:20 as a device number (shift 20, mask 7), bits 15:0 are address bits 47:32 | software expectation |
 | `0x68` | response buffer error, lower | r | both | `pcireg_resp_err_addr_get` | address bits 31:0 | software expectation |
-| `0x70` | test pin control | rw | both | none | no shipped routine touches it. The published Bridge ASIC specification (rev 4.0, 3/27/97, section 3.2.15, table 20) gives bits 11:8 as test data out and four 2-bit pin-function selects at 7:6, 5:4, 3:2 and 1:0, all resetting to 0; the Xbridge ASIC specification (rev 0.5, section 6.2.15, table 51) widens it to eight selects and an 8-bit data field at 23:16. Which pins a board routes out is not stated | established (layout, from the two specifications), unknown (use: no software depends on it; settled by the census, which finds no access at 0x70 in any scanned image, and by the specifications, which describe it as a selector for test pin outputs) |
+| `0x70` | test pin control | rw | both | none | no shipped routine touches it. The published Bridge ASIC specification (rev 4.0, 3/27/97, section 3.2.15, table 20) gives bits 11:8 as test data out and four 2-bit pin-function selects at 7:6, 5:4, 3:2 and 1:0, all printing 0 in the specification's reset-value column (Table 20, printed p. 27, read from the page image); the Xbridge ASIC specification (rev 0.5, section 6.2.15, table 51) widens it to eight selects and an 8-bit data field at 23:16. Which pins a board routes out is not stated | established (layout, from the two specifications), unknown (use: no software depends on it; settled by the census, which finds no access at 0x70 in any scanned image, and by the specifications, which describe it as a selector for test pin outputs) |
 
 ### Bridge block (offsets 0x80 to 0x298)
 
@@ -125,7 +125,7 @@ Totals over the **41 rows** below (families count once each; a row graded for so
 | `0xd0` | PCI bus error address, upper | r | both | `pcireg_pci_bus_addr_get`, `pcibr_error_extract`; PROM error dump | the two are returned as one 64-bit address, `0xd0` word shifted left 32 over the `0xd8` word, without a mask in the accessor (Bridge and XBridge read each as a 32-bit word at +4; the PIC layout reads `0xd8` as one doubleword); the width of the upper field is not shown by the accessor | inferred |
 | `0xd8` | PCI bus error address, lower | r | both | as `0xd0` | as `0xd0` | inferred |
 | `0x100` | interrupt status | r | both | `pcibr_error_intr_handler`, `pcibr_force_interrupt`, IP30 PROM (three routines) | read; the handler tests bits 31:8 as errors and bits 7:0 are the pin inputs; the IP30 PROM tests mask `0x40` (name `PWR_SWITCH/6` in its table) and mask `0x20` (`PASSWD/5`) | software expectation |
-| `0x108` | interrupt enable | rw | both | `xbridge_attach`, `pcibr_detach`, `pcibr_intr_connect`, `pcibr_intr_disconnect` | attach reads the register and ORs in a 64-bit literal (`0x00003eff7ffffe00`, low word bits 30:9, no bit is cleared afterwards) in one 64-bit store; detach writes 0; connect and disconnect set and clear a pin bit | software expectation |
+| `0x108` | interrupt enable | rw | both | `xbridge_attach`, `pcibr_detach`, `pcibr_intr_connect`, `pcibr_intr_disconnect` | attach reads the register and ORs in a 64-bit literal (`0x00003eff7ffffe00`, low word bits 30:9, no bit is cleared afterwards); on a Bridge or XBridge only the low word is stored, as one 32-bit write at `0x10c`, and bits 32 to 45 of the literal belong to the PIC path; detach writes 0; connect and disconnect set and clear a pin bit | software expectation |
 | `0x110` | interrupt reset | w | both | `xbridge_attach`, `pcibr_error_cleanup`, `pcibr_dmard_error` | attach writes `0x7f`; the cleanup passes the 64-bit constant `0x3cff00000041`, of which the 32-bit store keeps `0x41`; `pcibr_dmard_error` writes `0x10`; one more routine writes `0x40` | software expectation |
 | `0x118` | interrupt mode | rw | both | `xbridge_attach` | attach writes 0; set and clear accessors exist | inferred |
 | `0x120` | interrupt device | rw | both | `xbridge_attach`, `pcibr_intr_alloc`, `pcibr_intr_free` | attach writes `0xffffffff`; `pcibr_intr_alloc` clears three bits and sets them to the device number, per pin (pin `p` at bits `3p+2:3p`, the loop in `pcibr_intr_alloc` runs pins 0 to 7); free clears with mask 7 | software expectation for the field layout and use (`pcibr_intr_alloc` read in full), unknown for why attach writes all ones |
@@ -150,10 +150,19 @@ Totals over the **41 rows** below (families count once each; a row graded for so
 
 ### Not reached by any shipped routine or public driver (unknown)
 
-- XBridge registers between `0x2a0` and `0x10000`: the census reaches nothing there, and the public OpenBSD and Linux
-  headers name nothing there either. Whether the XBridge has registers at `0x300` to `0x5f8` is **unknown** (valid end
-  state: no routine or public driver depends on it; the routes tried are the two kernels, the IP35 objects, the PROMs
-  and the public headers).
+- XBridge registers between `0x2a0` and `0x10000`: no routine in the two kernels, the IP35 objects or the PROMs reaches them, and
+  the public OpenBSD and Linux headers name nothing there. The held XBridge rev 0.5 specification (address map, PDF pages 124 to 131,
+  and the PCI Bridge subsection of its transcription) does define two groups. Offsets `0x2a0` to `0x2f8` are undefined. Established
+  as what the specification prints; its marks are UNVERIFIED, since no public header names them:
+  - Buffer address match, `0x300` to `0x3f8`: sixteen buffers, buffer n's upper-address match register at `0x300 + 0x10n` and
+    its lower-address match at `0x308 + 0x10n`, both read only.
+  - Buffer performance, `0x400` to `0x5f8`: for each even-numbered buffer 2n a group of eight read/write registers at
+    `0x400 + 0x40n`: flush count with data touch (+0x00), flush count without data touch (+0x08), request-in-flight count
+    (+0x10), prefetch request count (+0x18), total PCI retry count (+0x20), maximum PCI retry count (+0x28), maximum latency
+    count (+0x30) and clear all (+0x38). The map ends at `0x5f8`, the clear-all register of buffer 14.
+
+  `0x600` to `0xffff` is not in the map (inferred undefined). The counters' units and what clear-all does are not stated beyond the
+  names: unknown, and no shipped software reads them.
 - The interrupt-acknowledge window at `0x30000` and the flash window at `0xc00000`: no resolved access.
 
 ## Software expectation sequences
@@ -187,7 +196,10 @@ Totals over the **41 rows** below (families count once each; a row graded for so
   `pcireg_intr_addr_addr_set`.
 - **Interrupt enable and disable (software expectation, `pcibr_intr_connect`, `pcibr_intr_disconnect`).** Connect sets the pin's
   bit in interrupt enable, then reads the target flush register; disconnect clears the bit, then reads the flush
-  register.
+  register. What the chip does when the enabled pin is already asserted is not stated: the specification describes a packet when a pin
+  goes active and, with `INT_MODE`, a clear packet when it deasserts, and says the status bit shows the pin whether or not it is
+  enabled (unknown). Enabling a pin that a device is holding, and watching the Hub's pending bit, would settle it on a real
+  Bridge. OpenBSD re-raises when the status bit is still set after its handler, so it does not depend on the answer.
 - **Slot reset (software expectation, `pcibr_reset` at `0xc000000000074688`).** It saves the slot's PCI configuration, clears
   the control bit `1 << (24 + slot)`, delays through `nano_delay` with a 1,000,000 ns interval, sets the bit, delays
   again, then writes the configuration back. The bit's polarity (set means the pin is released) is inferred from the
@@ -444,7 +456,7 @@ same doubleword over a 32-bit bus is two phases, `ABCD` at PCI address 0 and `EF
 as the low dword (lanes 31:0, PCI address 0) is `EFGH` in a 64-bit phase and `ABCD` in a 32-bit phase pair: with swap clear, a 64-bit phase **exchanges the two 32-bit halves
 relative to the 32-bit rule**, and keeps lane positions. With swap set the two agree: table 72 reverses all eight bytes (`HGFEDCBA`), so the dword at PCI address 0 is `DCBA`, the same
 as the 32-bit tables give. The tables are titled for the Crosstalk-to-PCI direction; the swap bits' text ("exchanges data per Appendix A", for `SWAP_DIRECT`, `SWAP_PMU` and `DEV_SWAP`) applies
-the same lane rules to DMA, which is inferred for the direction. The consequence is that one swap rule cannot serve both widths: a model must treat a 64-bit
+the same lane rules to DMA, which is inferred for the direction; a PCI master writing a known doubleword into memory with the swap bits clear and then set, read back by the CPU, would settle it. The consequence is that one swap rule cannot serve both widths: a model must treat a 64-bit
 data phase as lane-preserving (halves exchanged against the 32-bit rule when swap is clear) and a 32-bit phase as a per-word reversal. Whether a given card issues 64-bit
 phases is its own (REQ64) behaviour and not settled here. The permutation for every width and swap setting, and the programming each driver uses, is in [byte-order.md](byte-order.md).
 
@@ -484,8 +496,9 @@ only.** Alloc, in order: flag `0x40` and `try_set_device` accepting means an A64
 (0x731b8 to 0x731dc), so ATE is reached only when `0x1` is clear. An ATE map's base is `0x40000000 + (first entry << 14)`,
 with `0x20000000` ORed in for flag `0x1000` (0x7332c) or the slot's bit (0x73358) and cleared for flag `0x2000` (0x73370).
 Addr: an A64 map returns attribute bits | `widget << 60` | low 48 bits, masked by a global constant only when flag `0x80000` is
-set (the `and` and `movz` at 0x738a8; the review reading of that test is the opposite, this one follows the `movz` operand
-order); an A32 map returns 0 for an address below the base or whose end passes base + 0x80000000, else
+set. The 6.5.30 IP27 kernel's `pcibr_dmamap_addr` (`0xc00000000006bae8`) ANDs the flags with `0x80000`, computes both the masked and the
+unmasked value, and `movz s1,t8,t3` at `0xc00000000006bb7c` keeps the unmasked one when that AND is zero, so the mask applies only
+with the flag set (software expectation, read in full); an A32 map returns 0 for an address below the base or whose end passes base + 0x80000000, else
 `0x80000000 + (address - base)`; an ATE map writes entries (`ate_write`). So a mapped request that is not marked fixed never uses
 the direct window, and one that is cannot reach past it.
 
@@ -496,9 +509,8 @@ the direct window, and one that is cannot reach past it.
   0x864), which adds `0x20000000` to an address below `0x4000`, returns an address at or above `0x20000000` unchanged and
   maps the range between through a widget translation. So translating physical 0 gives `0x20000000`, the value
   `pcibr_directmap_init` compares with (the 6.5.30 `IP30/unix` pinned in this repository: compare at 0xa8000000200439c4,
-  function 0xa800000020043974; the 6.5.30 miniroot `unix.IP30` addresses given by the independent review are 0x2003bef4,
-  compare at 0x2003bf44, and not re-read here). Add-512-MB is set, offset 0, base `0x20000000`. `pcibr_dmatrans_addr`
-  (0xa800000020045968 in the same kernel; 0x2003dee8 in the miniroot kernel) has one extra test the IP27 build lacks: address
+  function 0xa800000020043974; in the 6.5.30 miniroot `unix.IP30` the function is at 0x2003bef4 with the compare at 0x2003bf44). Add-512-MB is set, offset 0, base `0x20000000`. `pcibr_dmatrans_addr`
+  (0xa800000020045968 in the same kernel; 0x2003dee8 in the miniroot kernel, where the sum is compared with `0x80000000` at 0x2003e068 to 0x2003e07c) has one extra test the IP27 build lacks: address
   plus size below `0x80000000` (0xa800000020045aec; 0x2003e068 to 0x2003e07c), so the A32 view reaches physical
   `0x20000000` to just under `0x80000000`, not the 2 GiB the window nominally spans. Software expectation for the code in the
   6.5.22, 6.5.23 and 6.5.30 objects; why the IP30 build has the test is not known.
@@ -542,8 +554,8 @@ or above base + 2 GiB gets the A64 form or a failed call.
 direct-map address. None of the paths above does: they return the A64 form, a zero-extended A32 value, or 0. The caller does
 not make one either: in the IP27 `divo.a` of the 29 builds from 6.5.2 to 6.5.30 (6.5.11m DIVO 2.4, `divo.a` sha256 prefix
 `48c7a193`, `divo_dma.o` `fb93a9d9`; the 6.5.23 build `d3588c60`) the page address is formed with `lwu` and `dsll` and the result
-stored with `sd`, so no held DIVO build produces it (the 29-build survey is the independent review's; I re-read only the
-6.5.11m `divo_dma.o` loop). See [the question on pages above 2 GiB](../../questions/README.md).
+stored with `sd`, so no held DIVO build produces it (the survey covered 29 builds; only the 6.5.11m `divo_dma.o` loop was
+read instruction by instruction). See [the question on pages above 2 GiB](../../questions/README.md).
 
 ## Routines in the IP30 and IP27 kernels
 
@@ -607,7 +619,7 @@ The routines of the IP27 kernel that serve the same family are in [software/kern
   copies the 4 KB header and checks the magic at `0x40` ("Magic number is not valid." otherwise). Established (code read in
   full). The PROM reads `0x0000`/`0x0000` from a plain read-only image, so the window needs a programmable part.
 - Device(x) window base reset: the specification gives no reset value for DEV_OFF (bits 11:0) ("see the address mapping chapter";
-  Table 36 area). The PROM expectation `0x18001000` and `0x18001002 + i` is software expectation (recorded elsewhere on this page).
+  Table 36 area). The IP27 PROM's `bridge_sanity` expects device 0 at `0x18001000`, device 1 at `0x18001002` and device `i` at `0x18001002 + i` for i = 2 to 7, `0x18001004` to `0x18001009` (software expectation; [routing-and-diagnostics.md](routing-and-diagnostics.md#interrupts) and [byte-order.md](byte-order.md)). The windows lie end to end from PCI address zero in 1 MB steps.
   After firmware runs, an Octane2 reads slots 4 to 7 as `0x1800_1006` to `0x1800_1009` (observed; whether firmware wrote them is
   unknown). The IP35 PROM's `bridge_sanity` on an XBridge head expects `0x1800_1002` and `0x1800_1004` to `0x1800_1009` and reads
   `0x1800_1000` from each (boot archive `firmware.boot.2026-09-10T16:41:23+00:00`, lines 45 to 51). That these are devices 1 to 7 in
@@ -627,7 +639,7 @@ The routines of the IP27 kernel that serve the same family are in [software/kern
   the IOC3 in slot 4 loads the IOC3's configuration header at offset 0 as 64 bits and expects the value to equal the two 32-bit
   words, identity word in the upper half and command/status in the lower. Inferred: the head splits an 8-byte configuration read
   into two 4-byte accesses, lower address first into the upper half; the same split for a write is inferred by analogy and no
-  consumer issues one. Unknown whether the chip issues two PCI configuration cycles or one 64-bit cycle.
+  consumer issues one. Unknown whether the chip issues two PCI configuration cycles or one 64-bit cycle; a PCI bus capture during an uncached 64-bit load from a device's configuration slot (`0x20000 + 0x1000 * device`) would settle it.
 - XBridge interrupt-acknowledge slot `0x3_0000`: the slot is eight bytes (Bridge specification rev 4.0 map, p. 55). `0x3_0008` to
   `0x7_ffff` is in no map entry, so it is an invalid address (inferred from the map plus the undefined-address rule, p. 123). The
   special-cycle generation the mapping chapter lists for the first 2 MB (p. 176) has no map entry. The PCI command table marks Special
@@ -635,13 +647,14 @@ The routines of the IP27 kernel that serve the same family are in [software/kern
   for systems with an interrupt controller: a host write generates the interrupt-acknowledge command and a read returns the eight-bit
   value the controller supplies (p. 201). The software-notes appendix lists the slot as a word read (Table 134, p. 253). Established
   (specification). Unknown: which access starts the cycle, and what a no-responder cycle returns (the specification states only the
-  master-abort rule for any bridge-originated cycle, p. 198). Linux mainline names the slot (`bridge.h` lines 228 to 234 and 372);
+  master-abort rule for any bridge-originated cycle, p. 198). A 32-bit read and then a 32-bit write of `0x30000` on a Bridge with no
+  interrupt controller on its bus, read back through INT_STATUS (master time-out, bit 11) and the value the read returns, would settle both. Linux mainline names the slot (`bridge.h` lines 228 to 234 and 372);
   OpenBSD does not; neither driver uses it.
 
 ## Open
 
 See questions/README.md: the units and layout of
-the response buffer registers; whether any XBridge register lies above `0x298`; the PROMs that reach the chip through
+the response buffer registers; what the XBridge buffer match and buffer performance registers at `0x300` to `0x5f8` count; the PROMs that reach the chip through
 a run-time window.
 
 ## Used by
@@ -657,7 +670,7 @@ a run-time window.
 | Section | Answer |
 |---|---|
 | register map | [Register inventory](README.md#register-inventory) (census), [registers.md](registers.md#registers), and the held Bridge specification rev 4.0 address map ([bridge-asic-specification-rev4.0.registers.md](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#register-address-map-table-6-pdf-pages-3032-printed-1618), printed pp. 16-18). |
-| reset values | Bridge: the held specification rev 4.0 prints a per-field reset value for most registers ([control register](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-control-register-table-11-pdf-pages-3537-printed-2123), printed pp. 21-23; [status](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-status-register-table-8-pdf-page-34-printed-20)); the transcription marks them UNVERIFIED because only one source (the page image) records them. Software never reads a reset value ([Reset expectations](README.md#reset-expectations)); the XBridge rev 0.5 transcription covers only XBridge-only fields. |
+| reset values | Bridge: the held specification rev 4.0 prints a per-field reset value for most registers ([control register](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-control-register-table-11-pdf-pages-3537-printed-2123), printed pp. 21-23; [status](../../references/documents/specs/bridge-asic-specification-rev4.0.registers.md#bridge-status-register-table-8-pdf-page-34-printed-20)); the transcription marks them UNVERIFIED because only one source (the page image) records them, so this page rates them as what the specification prints (established as a reading of one document, never a hardware read). Software never reads a reset value ([Reset expectations](README.md#reset-expectations)); the XBridge rev 0.5 transcription covers only XBridge-only fields. |
 | bring-up sequence | [Established sequences](README.md#software-expectation-sequences) (what IRIX writes at attach, software expectation) and [PROM expectations](routing-and-diagnostics.md#what-the-firmware-diagnostic-expects-ip27-prom-bridge_sanity). |
 | interrupts | [Interrupts](routing-and-diagnostics.md#interrupts) (pin mapping, status, enable, destination) and [interrupt delivery as Crosstalk writes](family.md#interrupt-delivery-as-crosstalk-writes). |
 | DMA and descriptor formats | [How IRIX picks a DMA translation](README.md#how-irix-6523-picks-a-dma-translation), [translation entries](routing-and-diagnostics.md#translation-entries), [DMA address formation](routing-and-diagnostics.md#dma-address-formation-as-the-prom-and-irix-see-it) and [DMA windows](family.md#dma-windows). |
