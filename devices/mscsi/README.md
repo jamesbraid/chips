@@ -10,8 +10,8 @@ revisions and placements, what IRIX prints for it and what is unknown.
 Also searched as: MSCSI, MSCSI B, 030-0872, 030-1243, 030-1281, "four-channel SCSI XIO board", GIGAchannel SCSI,
 KLTYPE_MSCSI, QL1040B board.
 
-Status: draft, imported from published sources. The IRIX kernel strings are read as strings only; the routine that
-prints them was not read, so the bus-type rows below are software expectations.
+Status: draft, imported from published sources. The routine behind the `Probing MSCSI` messages was read in the public
+IRIX 6.5.7 source (see Bus type per channel); the shipped 6.5.30 kernel's copy of it was read as strings only.
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual states it; **observed** means a real listing
 shows it; **software expectation** means a routine read in full states it; **inferred** means a reasoned reading, including what a kernel string or a driver implies; **unknown**
@@ -25,15 +25,15 @@ means no held source settles it.
 | Part `030-0872-004` is the PCA MSCSI, and part `030-1243-001` is the PCA MSCSI B | established | SGI HMM-408-B, *Origin2000/Onyx2 Illustrated Parts Catalog*, printed and PDF page 33, "XIO Options" |
 | Part `030-1281-001` is also an MSCSI board part | observed | Origin 200 GIGAchannel `hinv -vm` on the Higher Intellect wiki's Origin 200 page, board at `io2` |
 | The PROM types all three part prefixes `0x22` (`KLTYPE_MSCSI`) | software expectation | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board), prefixes `030-0872-`, `030-1243-` and `030-1281-` |
-| Revisions seen: `030-1243-001` rev F, rev G and rev M; `030-1281-001` rev D | observed | the wiki's Origin 200 `hinv -vm` (rev F, rev D); a December 2001 comp.sys.sgi.hardware owner's inventory (rev G); a two-module Origin 200 `hinv -vm` posted to the Nekochan forum on 9 September 2016, thread 16731033 (rev M) |
+| Revisions seen: `030-1243-001` rev F, rev G and rev M; `030-1281-001` rev D | observed (rev F, rev D, rev M); recorded, not re-read (rev G) | the wiki's Origin 200 `hinv -vm` (rev F at `io4`, rev D at `io2`) and an Origin 2000 owner's `hinv -vm` (rev M at `io4` and `io6`), both retained and re-read. A two-module Origin 200 `hinv -vm` posted to the Nekochan forum on 9 September 2016 (thread 16731033, rev M) and a December 2001 comp.sys.sgi.hardware owner's inventory (rev G) are recorded in the provenance log; no copy is retained, so rev G rests on that record alone |
 | Four SCSI controllers at PCI devices 0, 1, 2 and 3 | observed | the Origin 2000 PROM `hinv -v` above, and the wiki's Origin 200 listing |
 
 ## Placement and printed names
 
 | Property | Grade | Evidence |
 |---|---|---|
-| `hinv` prints `Origin MSCSI board, module N slot M: Revision R` | observed | the wiki's Origin 200 listing (`module 1 slot N`, revision 3); the 2016 Origin 200 listing (`module 2 slot 5`, revision 4) |
-| Origin 200 GIGAchannel placements: `io2` and `io4` in one module; `io5` and `io6` in a two-module system | observed | the two listings above |
+| `hinv` prints `Origin MSCSI board, module N slot M: Revision R` | observed | the wiki's Origin 200 listing (slots 2 and 4, revision 3, parts rev D and rev F); the Origin 2000 owner's listing (slots 4 and 6, revision 4, both parts rev M). The 2016 two-module Origin 200 listing (`module 2 slot 5`, revision 4) is recorded, not retained |
+| Origin 200 GIGAchannel placements: `io2` and `io4` in one module | observed | the wiki listing. The `io5` and `io6` placements in a two-module system are from the 2016 thread, recorded and not retained |
 | Origin 2000 placement: `MSCSI IO Board, Module 1, Slot io7` | observed | the Origin 2000 PROM `hinv -v` in the Nekochan thread "Origin is sick", thread 16727716 |
 
 ## Bridge revision on the board
@@ -41,21 +41,25 @@ means no held source settles it.
 | Fact | Value | Grade and evidence |
 |---|---|---|
 | Bridge revision on the Origin 2000 board | Revision 3 | observed: the same listing prints `ASIC BRIDGE Rev 3, (widget 14)` |
-| Bridge revision on the rev M boards | Revision 4 | software expectation for the reading, observed for the number. The 2016 listing prints `Revision 4` on the board line. IRIX 6.5.5 source (`xwidget_inventory_add`, called from the widget walk in `io_init_xswitch_widgets`) builds each I/O board's inventory entry with the revision field of the board's own widget identification word, which for an MSCSI is its Bridge, so the number is the Bridge revision. That `hinv` prints that field as "Revision" on the board line was not read, and the board line does not name the Bridge, so no Bridge line on that board checks it |
+| Bridge revision on the rev M boards | Revision 4 | software expectation for the reading, observed for the number. The Origin 2000 owner's listing prints `Revision 4` on the board line of both rev M boards (the 2016 Origin 200 listing is recorded as doing the same). IRIX 6.5.5 source (`xwidget_inventory_add`, called from the widget walk in `io_init_xswitch_widgets`) builds each I/O board's inventory entry with the revision field of the board's own widget identification word, which for an MSCSI is its Bridge, so the number is the Bridge revision. That `hinv` prints that field as "Revision" on the board line was not read, and the board line does not name the Bridge, so no Bridge line on that board checks it |
 | The wiki's Origin 200 boards | Revision 3 on the board line | software expectation as the Bridge revision, on the same reading. No Bridge line for those boards is quoted |
 
 ## Controller labels
 
-The Origin 2000 listing prints each controller as `adapter PCI-SCSI Rev 5`. [The ISP1040 page](../isp1040/README.md) explains
-that the revision label on SGI inventory output names a version, not the PCI revision byte, so this label is not
-read as that byte here. What each controller's revision byte is: **unknown**.
+The Origin 2000 PROM listing prints each controller as `adapter PCI-SCSI Rev 5`. The PROM's I/O discovery records, for each
+QLogic function it finds, the low byte of the configuration doubleword at offset 8 (the PCI revision ID) as the
+component's revision, and the PROM `hinv` prints that byte in hex after `Rev` (established, public IRIX 6.5.7 source for the
+IP27 PROM; the shipped 6.156 PROM was not compared). So each controller's PCI revision byte is 5. This is the PROM
+line, not the OS `hinv` label `QL1040B (rev. 2)` that [the ISP1040 page](../isp1040/README.md#identity-and-revision) discusses, which names a
+version. The two agree with that page's identification of PCI revision 5 as the 1040B version 2.
 
 ## Bus type per channel
 
 | Fact | Value | Grade and evidence |
 |---|---|---|
-| IRIX's `Probing MSCSI/A` and `Probing MSCSI/B` messages name an internal single-ended bus on channel 0 and external buses that are single-ended or differential | software expectation | inferred. Five messages in the IRIX 6.5.30 IP27 kernel name these buses. The routine that prints them was not found or read, so the mapping of channels to bus types is not established |
-| At least two of the MSCSI controllers are differential | inferred | The 2016 Origin 200 listing prints nine of its fifteen QL1040B controllers as differential. At most seven of the fifteen sit off the MSCSI boards (two on the IP29, four in the cabinet's PCI openings, one PCI card on the IP29 Bridge). Nine differential less at most seven leaves at least two on the MSCSI boards. The count is from the listing as the source record gives it, not re-read here |
+| IRIX's `Probing MSCSI/A` and `Probing MSCSI/B` messages name an internal single-ended bus on channel 0 and external buses that are single-ended or differential | established for the public IRIX 6.5.7 source; software expectation for 6.5.30 (its strings match, the routine was not re-read) | The QLogic SCSI driver's attach path identifies an MSCSI from the board's NIC string prefix (`030-0872-` MSCSI A, `030-1243-` MSCSI B, `030-1281-` MSCSI B for Octane). Only controller 0, found by its PIO window (the window base's bits 23:20 equal 2), is probed twice, and only on a board in the first XIO slot (its GPIO3 sense clear): external bus first, then the internal single-ended bus when no disks answer. In other slots only controller 0 has its mode pins set before a single probe; controllers 1 to 3 are probed as they come |
+| IRIX learns whether a controller's bus is differential from the chip itself, for every controller | established for the public IRIX 6.5.7 source | The inventory path records the sensed value for each controller, which `hinv` prints as `single ended` or `differential`; the probe path also uses it on MSCSI B and Octane-MSCSI boards. The sense pauses the ISP1040's RISC, switches the register bank with bit 3 of bus configuration 1, and reads bit `0x0200` of the register at `0xf6`: set means differential. On those boards the result selects the external-bus pin setting (differential: GPIO1 and GPIO0, single-ended: GPIO0). MSCSI A is never sensed in the probe and always gets GPIO1 and GPIO0 |
+| At least two of the MSCSI controllers are differential | inferred | The wiki's one-module Origin 200 listing prints nine of its fifteen QL1040B controllers as differential. At most seven of the fifteen sit off the MSCSI boards (two on the IP29, four in the cabinet's PCI openings, one PCI card on the IP29 Bridge). Nine differential less at most seven leaves at least two on the MSCSI boards. Both counts were re-read in the retained copy |
 | The BaseIO's own two SCSI controllers are single-ended | observed | [the BaseIO page](../baseio/README.md#pci-placement-on-a-baseio-g), from an owner's listing. This is a different board and is not evidence for the MSCSI |
 
 ## Where each behaviour lives
@@ -69,7 +73,7 @@ The board has no register set of its own: its programmable parts are the Bridge 
 - **Interrupts:** each controller raises its PCI interrupt through the Bridge, described on
   [the ISP1040 interrupt section](../isp1040/README.md#interrupts). Each controller's INTA goes to the Bridge pin
   matching its device number, the Bridge's ordinary per-slot rule (inferred: the same rule as the BaseIO and IP29
-  ISP1040s; no held source describes other wiring; QEMU `mscsi` manual page). The per-slot enable words are unknown.
+  ISP1040s; no held source describes other wiring; the QEMU manual page `docs/system/mips/sgi/hardware/mscsi.rst` on the `sgi-origami` branch states the same rule for the model). The per-slot enable words are unknown.
 - **Error behaviour, errata, software expectations:** the controller's, in the same ISP1040 page.
 
 ## Revisions
@@ -87,17 +91,15 @@ see Unknown.
 
 ## Unknown
 
-- Which of the four controllers on a given MSCSI is differential, and how IRIX learns that. A capture of one MSCSI
-  with its controllers' bus types, or the IRIX routine behind the `Probing MSCSI` messages read in full, would settle it.
+- Which of the four controllers on a given MSCSI is differential. IRIX reads it from each controller's own differential sense bit (see Bus type per channel), so it is a property of the fitted board and cabling; the board schematic, or an `hinv` that lists the four `Integral SCSI controller` lines of a single MSCSI, would settle it.
 - Whether the number on the board line is the Bridge's revision on the rev M and wiki boards. A Bridge line from one
   of those boards would settle it.
-- What the `Rev 5` label means on the controllers. The PCI revision byte of each controller on a real MSCSI is not held.
 - The slot rules and per-slot enable words of the MSCSI, and a confirmation of the inferred per-slot interrupt wiring. No source held here gives them. They belong
   on a board page that holds the IRIX board routine, which this checkout does not have.
 
 ## Sources
 
-Verification note: the parts catalog page and the Origin 2000 listing in Nekochan thread 16727716 were re-read in their retained copies and match. The Higher Intellect wiki page, thread 16731033 and the 2001 Usenet inventory were not reachable when this page was checked, so the Origin 200 rows, the revision list and the differential-bus count that rest on them are unverified.
+Verification note: the parts catalog page, the Origin 2000 listing in Nekochan thread 16727716, the Higher Intellect wiki page and the Origin 2000 owner's listing (mimgfx) were re-read in their retained copies and match the rows above. The wiki listing's fifteen controllers (nine differential) split as eight on its two MSCSI boards, four on a PCI XIO board and three on the base I/O, which supports the differential-count row. Thread 16731033 and the 2001 Usenet inventory have no retained copy here; only their provenance records exist, so rows resting on them alone are marked recorded, not re-read.
 
 - SGI HMM-408-B, *Origin2000/Onyx2 Illustrated Parts Catalog*, printed and PDF page 33, "XIO Options".
 - Real listings, each a public `hinv` output:
