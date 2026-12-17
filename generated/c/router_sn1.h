@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b70f66625e769d9712121c425a33c1e848b0297d809537cea42eec8674d89524 */
+/* input sha256 c9ec96db7b76977c2e346eb6ba24175b09cc247b427454f9c878185e6fdebd02 */
 /* SN1 network router: port block, local routing table and remote reset mask
  * (public header positions) */
 #ifndef ROUTER_SN1_GEN_H
@@ -17,7 +17,7 @@
  * the bit but not what a reset does with it. The kernel code that reads it is
  * in the router census.
  */
-/* reset_mask: rw64, reset unknown; Linux 2.5.40 ia64 SN router header
+/* reset_mask: rw64, reset unknown; Linux v2.5.0 ia64 SN router header
  * (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT,
  * RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) */
 #define ROUTER_SN1_RESET_MASK_OFFSET                 0x18u /* established */
@@ -28,7 +28,7 @@
  * one per link. The header gives no meaning for a field value, and the 4-bit
  * stride leaves bits 31 to 63 unnamed. Reset unknown.
  */
-/* local_table: rw64, reset unknown; Linux 2.5.40 ia64 SN router header
+/* local_table: rw64, reset unknown; Linux v2.5.0 ia64 SN router header
  * (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT,
  * RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) */
 #define ROUTER_SN1_LOCAL_TABLE_OFFSET                0x200u /* established */

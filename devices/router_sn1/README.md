@@ -1,6 +1,6 @@
 # SN1 network router: port block, local routing table and remote reset mask
 
-Port-relative positions from the public Linux 2.5.40 SN router header: the port block base, the 128-entry local routing
+Port-relative positions from the public Linux v2.5.0 SN router header: the port block base, the 128-entry local routing
 table, the global and meta table positions and the remote reset mask. Positions are the header's (established as header
 positions); what the hardware does with a table value is not stated by the header.
 
