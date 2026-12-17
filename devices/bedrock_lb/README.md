@@ -117,7 +117,7 @@ operation finishes.
   write id (39:32), request id (50:40) and busy (63). The header's type values are 0 read, 1 write, 2 undefined and
   3 exchange. It says the IP35 does not support exchange, because scratch registers do locks directly.
 - Route, data, return route and read data are 64-bit registers. The header gives no field layout for the route.
-- Status: type or error (2:0), address, write id, request id, source (61:51), overrun (62) and valid (63). Bit 2 set
+- Status: type or error (2:0), address, write id, request id, source (61:51; contents unknown, no shipped software reads it), overrun (62) and valid (63). Bit 2 set
   means error, and the codes are 4 address, 5 command, 6 protection and 7 unknown.
 - The header says software clears the status before it launches a request. An error reply leaves the fields alone. A
   reply that arrives while valid is already set sets overrun and leaves the rest alone. Otherwise the block loads the
@@ -231,8 +231,12 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly, except where
   operation).
 - The status-clear register is read-to-clear: inferred from the PROM reading it before every launch and never writing it,
   with the Origin 200 sibling in mainline `sn0/hubni.h` line 41.
-- Unknown: the return-route value, the source field at 61:51, a nonzero route on a direct pair, launch with no link, and
-  the reset values of busy and valid.
+- The reply checks never use the return route or the source field. Both PROM primitives (`0x1fc163a4`, `0x1fc1663c`) and the IRIX 6.5.30 kernel's
+  `vector_read_node` (`kernel.o` `0x6db4`) and `vector_write_node` (`0x6b4c`) test only the valid bit (63), overrun (62), the type in bits 2:0, the
+  request id (50:40), the write id (39:32) and the address (23:3) of the status, and none loads the return-route register (`0x60c028`); its only access is
+  a store of zero during initialisation. So no shipped software depends on the return route or on status bits 61:51, and their contents are unknown;
+  a Bedrock specification or a vector read on a cabled pair would settle them (software expectation for the checks).
+- Unknown: a nonzero route on a direct pair, launch with no link, and the reset values of busy and valid.
 
 ## Node number assignment as the PROM does it
 
@@ -284,8 +288,12 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
 ## Real-time clock use and header cites
 
 - The PROM starts the clock at `0x1fc6b600` (called from `0x1fc00a2c`) with use-internal, global-clock-enable and a
-  computed maximum count. The tick is (max count + 1) x 10 ns at 200 MHz, inferred from
-  `counter * (((control & 0x3ff0) >> 3) + 2) / 200` at `0x1fc6b73c`. No public tree reads the real-time local control or
+  computed maximum count. The tick is (max count + 1) x 10 ns, inferred from
+  `counter * (((control & 0x3ff0) >> 3) + 2) / 200` at `0x1fc6b73c`: that is 2 x (max count + 1) cycles of a 200 MHz clock, and 200 MHz is the
+  Bedrock clock the PROM prints ("Configured bedrock clock", and "Bedrock freq : 200 MHz" in published captures) and divides by the real-time
+  frequency to get the count above. The IRIX 6.5.30 kernel reads the same field and computes the tick as `10 * (max count + 1)` nanoseconds
+  (`init_timebase` `0x27864`, `nanotime` `0x292ec`), which agrees. Inferred for the identity of the header's "system clock" input with that
+  clock; software expectation for the arithmetic. No public tree reads the real-time local control or
   filter registers. IP27 PROM Technical Reference 108-0170-001 p. 50 names the PI real-time local control only as a POD
   debugger register.
 - Public Linux 2.5.40 `hublb.h` lines: error bits 563-569, mask clear 624-632, hdr1 686-699, hdr2 753-755, data 789-821,
@@ -327,8 +335,13 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   modules and only later hooked up a router); there the BASEIO PROM's `hinv -v` prints nasid 0 for both Bedrocks while listing
   processors 4 to 7 on 001c02, unexplained (a print artefact is plausible but not shown). An OpenBSD-list capture of another
   pair (two Origin 300 systems and a NUMA cable, no router in its inventory) prints nasid 0 on 001c01 and nasid 1 on 001c02.
-- Clock control (software expectation, seen on another emulator, IRIX 6.5.30 kernel): the kernel writes `0x4f0` and
-  `0x1000004f1` to the real-time clock control register.
+- Clock control (software expectation, IP35 PROM 6.210 disassembly): the PROM's clock start at `0x1fc6b600` first stores
+  `0x100000000` (use-internal, clock off), zeroes the processor interface's real-time counter, then stores
+  `(freq_hub / freq_rtc / 2 - 1) << 4 | 0x100000001`, where the two frequencies are the doublewords at `+0x78` (hub) and `+0x80` (real-time) of the boot window (loads at `0x1fc6b64c`
+  and `0x1fc6b650`; the layout matches the SN1 configuration header's `ip27config`, whose hub and real-time frequency members sit 24 and 32 bytes into the block).
+  With the 200 MHz Bedrock clock the PROM prints and the 1,250 kHz real-time frequency the configuration header names, the division gives 79, so the
+  word is `0x1000004f1`. The routines at `0x1fc6b68c` and `0x1fc6b6b4` clear and set bit 0 of the register. The IRIX 6.5.30 kernel
+  only reads the register (every kernel site in the access census is a load); no shipped writer of the bare `0x4f0` was found.
 
 ## Open questions and the test that settles each
 
