@@ -19,7 +19,7 @@ here because every question below has a software or document route that has not 
 | 11 | Whether `libDlVideoDeviceXthd` of Flame 9.0 and 7.6 OCT2 opens the same Video Library device as Inferno's `XTHD` class | read `libDlVideoDeviceXthd` and `libDlVideoDeviceVl` from the open call down; both are on Flame media the Discreet application notes have seen | software now |
 | 12 | The reason the DM2 driver kept the HD I/O names (`xthd_`, `XTHD_GIF_*`) | no shipped file says; a driver for the older board would show whether the code is shared | missing source |
 | 13 | What the guide's UST and MSC statement means for a model (software-maintained pairs valid during a transfer) | none beyond the driver; record as a model-author choice until the driver is held | missing source |
-| 14 | Whether the Linux klconfig and OpenBSD tables carry any widget identity for the component type | read the public Linux and OpenBSD headers at a named commit; this repository has not re-read them | software now |
+| 14 | Whether the Linux klconfig and OpenBSD tables carry any widget identity for the component type | answered in the [identity table](README.md#2-identity-as-the-software-prints-it): the Linux 5.3 header gives the board type and structure numbers but no widget part or manufacturer number; the OpenBSD and NetBSD trees were not available to read, so only the Linux half is answered | partly answered |
 
 Tried and empty: a string search of the held IRIX trees (6.5.22 and 6.5.30 for IP27, IP30, IP32 and IP35, and the graphics releases)
 for `XT-HDIO`, `xt-hd`, `XTHD_`, `xthd_` and `HDTV1` finds the line in `sbin/hinv` and nothing else; `hinv` is the positive control for
