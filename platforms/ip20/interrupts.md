@@ -26,7 +26,7 @@ From the IRIX `kernel.o` dispatch table (see the INT2 page). Cause bits are numb
 | 1 | `0x02` | LIO_CENTR | HPC1 parallel port channel | the parallel control register bit `PAR_CTRL_CLRINT` (HPC1 `+0xb4`, bit 1) | inferred: `hpcplp.o plpinit` registers a handler; the vector number was not read; the clearing register is from the header |
 | 2 | `0x04` | LIO_SCSI | HPC1 SCSI channel / WD33C93 | the WD33C93 and HPC1 channel | established (`wd93_init`, vector 2) |
 | 3 | `0x08` | LIO_ENET | Seeq 8003 through HPC1 (the integral Ethernet) | HPC1 | established (`if_ec2.o ec_init`, vector 3) |
-| 4 | `0x10` | LIO_GDMA | graphics DMA done (MC virtual DMA) | MC register `+0x164` | established: `vdma.o MCIntClr` clears the source with a null vector and an MC `+0x164` write |
+| 4 | `0x10` | LIO_GDMA | graphics DMA done (MC virtual DMA; the memory controller's DMA-complete source, see [devices/mc](../../devices/mc/README.md)) | MC register `+0x164` | established: `vdma.o MCIntClr` clears the source with a null vector and an MC `+0x164` write |
 | 5 | `0x20` | LIO_DUART | serial controllers, ORed (three controller pairs on HPC1 `+0xd00`) | the serial controller | established (`zduart.o du_init`, vector 5; PROM polls this bit for console input) |
 | 6 | `0x40` | LIO_GIO_1 | GIO bus interrupt line 1, shared by all slots (the GIO Ethernet driver uses it); the header also says geometry engine or second HPC1 | the GIO device | established; `setgiovector` line 1, shared handler at `0x2bd8` |
 | 7 | `0x80` | LIO_VME0 | VME interrupt group 0, gated by the VME 0 mask at `0x1fb801d7` | the VME device | established for the name and mask; no VME driver in the IP20 objects |
