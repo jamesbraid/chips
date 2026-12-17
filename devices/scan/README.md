@@ -26,8 +26,7 @@ contract.
   `smpl_jtagio.o` (`simp_jtag_open`, `_close`, `_reset`, `_scan_ir`, `_scan_dr`, `_sel_sic`, `simp_process_scancmd`,
   `scancmd_to_irtr`), and `IRouterInitID`, `IRouterWritePacket`, `IRouterReadPacket`, `add_frame`, `IRouterFreePacket`,
   `IRouterMakeBlankPacket` and `get_frame_base` of `irouter.o`.
-- Read but not decoded to the last field: `IRouterMakePacket` and `IRouterExtract`. The framing they build and take apart is
-  recorded from the writer and reader, which are read in full; the node fields they fill are inferred.
+- `IRouterMakePacket` and `IRouterExtract` are read in full too; the packet node fields are in [iRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader).
 - No routine other than `router_acquire_port_info` calls `read_rr_reg` in the kernel object (the symbol search found two
   calls, both in it). `simp_jtag_reset`, `_scan_ir`, `_scan_dr` and `_sel_sic` are exported but have no caller in the held
   objects; their protocol is read, their use is not known.
@@ -78,7 +77,7 @@ selector, a3 a pointer for two doublewords, a4 a buffer for an error message.
    cleared; word 3 set to 197.
 2. One input word is stored on the stack: the selector shifted left by one. The routine stores nothing else in the input
    buffer, yet `simp_process_scancmd` reads `ceil(197/32) = 7` words from it, so words 1 to 6 are whatever the stack held
-   (read from the instructions: one `sw` to the buffer, no clear).
+   (read from the instructions: one `sw` to the buffer, no clear); the L1's `0x88` arm uses only word 0 (see the routine at `0xffe7296c`), so they do not reach the chain.
 3. The packed position `a1` is rewritten before it is used (next table), and the call is
    `simp_process_scancmd(address, record, input, output at stack+1024, errbuf)`.
 4. On success `extract_mux_data(out, reply)` gathers 128 bits from the reply: bit `i` of the result (`i` from 0) is source bit
@@ -121,13 +120,35 @@ of local tasks (the table `packet_deliver` indexes for tasks 1 to 24); the other
   clear it instead logs "Error initializing scan", clears bits 15:8 of that first word, which is the field the kernel reads as
   the reply status, and again sends no reply.)
 - When a mode word at `0x3000007c` equals 2 it byte-swaps the first four words (the 16-byte request header) of the block in
-  place before and after processing; the routine that does the work is at `0xffe7296c` (not read).
+  place before and after processing; the routine that does the work is at `0xffe7296c` (read, next subsection).
 - Replies through `response_send` with one argument of type 1, a pointer to the same block and the same length, so the reply
   payload is the request block modified in place. Failure to send logs "Error sending Scan packet response".
 
 That grades the role of task 15 as **software expectation**: it is a scan service, named so by its own queue and task strings and by the
-message text that calls the function set boundary scan. The data format beyond the bit 31 flag and the header swap, what
-`0xffe7296c` shifts and into which chain, and how the kernel's 197-bit command maps to it are **unknown**. Settling test: read the routine at `0xffe7296c` and its callers in the L1 firmware image with `hostfacts.py --flat` and follow the 197-bit buffer from the caller to the shift loop; the chain's own wiring is not in software, so the mapping to physical chains stays unknown beyond that.
+message text that calls the function set boundary scan.
+
+### The routine at `0xffe7296c` (software expectation, firmware 1.44.0 package 1, read in full)
+
+It has two callers: the task loop above (`0xffe71ad8`) and the handler of general request `0x0011`, "scan record" (`0xffe12c3c`), which builds its own
+command with operation `0x88`, length 197 bits and a counter 0 to 7 (bit-reversed) as the payload word, calls the routine for each value and returns 64 bytes.
+
+- With the one-time initialisation flag at `0x30000044` clear it clears the status byte and returns 0. Otherwise it calls an installed check hook (RAM word `0x30000050`)
+  with the top two bytes of header word 1 (zero as the kernel sends them; nothing in the held objects stores that word) and refuses, status 0, when the hook returns nonzero.
+- It dispatches on the operation byte, bits 31:24 of header word 0 minus `0x80`, through a 20-entry table at `0xffe72a60`: `0x80` to `0xffe72a88`, `0x81` `0xffe72aba`,
+  `0x82` `0xffe72aec`, `0x83` `0xffe72cc4`, `0x84` `0xffe72ef6`, `0x85` `0xffe73094`, `0x86` `0xffe731a0`, `0x87` `0xffe73296`, `0x88` `0xffe73316`, `0x89` `0xffe72b22`,
+  `0x91` `0xffe72b8a`, `0x92` `0xffe72e04`, `0x93` `0xffe73324`; `0x8a` to `0x90` and anything above `0x93` copy the message "Invalid command specified in scan packet." into the error buffer and fail.
+  The kernel sends `0x80`, `0x83`, `0x84` and `0x88` only; the arms of the other operations were not read.
+- Header word 2 bit 29 selects byte-swapping of the payload words on the way in and out (the field the kernel's `l3_bigend` sets, above) and bit 27 and bit 31 are passed on as flags.
+- On exit it stores 1 in bits 15:8 of header word 0 on success and 0 on failure, and the reply carries the same block, so the kernel's status byte is that result.
+- Operation `0x88` (the kernel's `read_rr_reg`) runs a routine whose failure texts all begin `Read_Router_Hist:` (`scan_init failed`, `reset failed`, `Illegal brick type`, `jmstr_scan IR failed`,
+  `jmstr_scan DR failed`). It reads the brick-type character: type `R` (router) runs a chain initialisation (`0xffe74324`) and then four shifts through the L1's scan shifter
+  (`0xffe761b8`; the TMS strings of [L1 scan-interface notes in sysco](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l1/scan-interface.md) apply): an instruction scan of 5 bits (`0x48000000`),
+  a data scan of 6 bits taken from payload word 0, an instruction scan of 5 bits (`0xc8000000`), and a data scan of 197 bits with zeros shifted in. The 197 captured bits become seven payload words.
+  Type `6` calls an installed hook (RAM word `0x30001fe0`) first and fails with `scan_init failed` when it returns nonzero, else runs the same scans; any other type fails with `Illegal brick type`. Only payload word 0 of the kernel's seven input words is used (read from the stores).
+
+So the kernel's selector is a 6-bit value shifted in between two instruction scans, and the 197 bits that come out are the captured data of the router's scan chain.
+Inferred: the routine's own name, `Read_Router_Hist`, suggests the selector picks a router history or port-information word. What the selector chooses inside the router,
+and the wiring of the chain to physical pins, stay unknown; a router scan description or a read on a router brick would settle them. The other operations' arms and the check hook's body are not read.
 
 ## Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (software expectation)
 
@@ -143,15 +164,18 @@ message text that calls the function set boundary scan. The data format beyond t
   record) and calls `IRouterMakePacket` with the tag `0xabcd`. It finds the node's L1 handle (the node halfword indexes the
   kernel's `nasid_to_compact_node` halfword array through a pointer slot in `.srdata`; it reads a pointer from the absolute address
   `0xffffffffffffc400`, follows it to an array of pointers, indexes that with the compact node, reads the doubleword at +0x8620 of the
-  record found and adds 40 to get the handle. What those structures are is unknown) and calls `sc_open(handle, 0x0ffff000)`. The source address `0x0ffff000` is the same
+  record found and adds 40 to get the handle. The shape matches the public source's per-node data: the address is the private data page
+  (`0xffffffffffffc000`, established, IRIX source) plus 0x400, whose pointer is the node-data pointer; the first member of the node data
+  is the array of node-data pointers indexed by compact node, and the node data holds a pointer to its module, whose controller
+  record is the system-controller handle (inferred: the shape of the macros and structures, the offsets +0x400, +0x8620 and +40 were not checked against an IP35 build) and calls `sc_open(handle, 0x0ffff000)`. The source address `0x0ffff000` is the same
   "local" address the L1 command path uses ([../l1/README.md](../l1/README.md)). `sc_open`'s return value is the subchannel
   for every later send and receive. It sends with `IRouterWritePacket`, frees the packet, reads the reply with
   `IRouterReadPacket`, closes the channel, and accepts the reply only if the halfword at node +50 is `0xabcd` and the byte at +48 is 1.
   `IRouterExtract` copies the payload back into the record. A failure at any step returns 0 with no message here.
 - After a successful round trip `simp_process_scancmd` takes bits 15:8 of the reply's first word. **Zero is an error:** the
   message is "Unable to process packet; L1 system controller error." followed by "Confirm brick is connected and is powered
-  up." and "RJ45 scan cable and ITP must be unplugged from brick." (the last names a physical scan connector that must be free,
-  so the L1 shares the chain with an external probe). A transfer failure gives "IRouter packet send failed, or bad response packet."
+  up." and "RJ45 scan cable and ITP must be unplugged from brick." (the last names a physical scan connector that must be free;
+  that the L1 shares the chain with an external probe is inferred from this message alone, and a board schematic of a router brick would settle it). A transfer failure gives "IRouter packet send failed, or bad response packet."
   Any nonzero status byte is success; its other values are unused here. On success the payload words are copied to the output buffer
   unchanged, and the return is 1.
 
@@ -169,13 +193,28 @@ message text that calls the function set boundary scan. The data format beyond t
 | 7, 8 | the data length of the whole packet, big-endian (as sent in every first-of-packet frame; a continuation frame carries zero here) | software expectation |
 | 9 on | data | software expectation |
 
-The receiver, `IRouterReadPacket`, calls `sc_recv_intr` with the constant 4,000,000 (`0x3d0900`) as its time-out argument (unit
-unknown) and reads the 16 bits at offsets 4 and 5 as `0x3001`, `0x3002` or `0x3003`. For 1 and 2 it takes the length and, for 1, the
+The receiver, `IRouterReadPacket`, calls `sc_recv_intr` with the constant 4,000,000 (`0x3d0900`) as its time-out argument, in microseconds (`sc_recv_intr` splits it into seconds and nanoseconds by dividing by 1,000,000 and multiplying the remainder by 1,000, then waits with a timed wait; established, read in full), so 4 seconds, and reads the 16 bits at offsets 4 and 5 as `0x3001`, `0x3002` or `0x3003`. For 1 and 2 it takes the length and, for 1, the
 packet count; a first-of-packet frame that arrives while the previous packet still has bytes outstanding is an error, as is a data
 frame longer than the bytes outstanding, a type other than these three and a failed receive (return -1). It allocates a 1056-byte node
 (`kmem_zalloc(1056)`) for each packet and chains them; success returns 0. `IRouterMakePacket` also
-allocates 1056-byte nodes (a 32-byte header and room for the 1024-byte payload) and records the tag at +50, the descriptor count at +48
-and the destination address word at +40 (inferred from the stores; the routine is not decoded to the last field).
+allocates 1056-byte nodes and fills them as follows (software expectation, from the stores of both routines; the meaning of each field is inferred from how the reader and `IRouterExtract` use it):
+
+| node offset | content |
+|---|---|
+| +0 | pointer to the next frame node (a packet is a chain of nodes; `get_frame_base` walks it) |
+| +8 | halfword set to 1 on the head node; no reader found |
+| +10 | halfword: the number of frames in the packet |
+| +32 | halfword: bytes in the packet minus 4 (the 24-byte header, the descriptor table and the data, less 4) |
+| +36, +49 | low and high byte of the caller's 16-bit sequence value (the halfword at +6 of its ID record); `scancmd_to_irtr` writes the reply's value back to that halfword |
+| +37 | frame number, counting down, with bit 7 set on the head |
+| +38, +39 | the caller's fourth argument (0 here) and the byte at +4 of its ID record |
+| +40 | the destination address word (from the pointer the caller passes) |
+| +48 | the descriptor count |
+| +50 | the tag (`0xabcd` here) |
+| +52 on | descriptor table, 8 bytes each: type byte (+52), frame number (+53), length halfword (+54) and offset word (+56) |
+
+`IRouterExtract(packet, descriptors, count)` walks the same table and copies each described run out of the frame it names, spilling into the next frame when a run
+crosses one, into the pointer at +8 of the caller's 16-byte descriptor of that index (type byte 0 entries are skipped).
 
 ## Objects (software expectation, every routine read)
 
@@ -207,16 +246,17 @@ and the destination address word at +40 (inferred from the stores; the routine i
 ## L2 and the rack controller image
 
 The L2 is named by an address-type constant in the public header and by no routine in the held kernels. The held file
-`mmscfw.bin` is not host-visible hardware: it is a 32-bit x86 VxWorks image (strings: `Wind River Systems` copyright, a
-`vxworks` boot line, `ffsc` target name) for a rack-level controller it calls the MMSC, with an address daemon that assigns rack IDs, a console and
-command interpreter whose help text lists commands to show and set the rack ID, count racks, rescan modules, list
-partitions, restart the controller, read its logs and set serial-port parameters, and a message pipe whose name contains "L2". It reaches the host only over serial ports and an Ethernet link, so it has no register map for software to depend on.
-Inferred from strings only; the image's code was not disassembled, and whether it is the L2 or a sibling product is unknown.
+`mmscfw.bin` (IRIX 6.5.30, 1,023,075 bytes, sha256 prefix `6c3db7ff`, firmware 2.3) is not an Origin 3000 L2: it is the MMSC, the multi-module
+system controller of Origin 2000 and Onyx2 racks (also called the full-feature system controller; strings: `Wind River Systems` copyright, a `vxworks` boot line for a
+`pc486` target, `ffsc` target name). It is an x86 a.out with a symbol table and has been read routine by routine in sysco (`software/firmware/mmsc/`, `software/firmware/controllers.md`;
+established there). It has an address daemon that assigns rack IDs, a console and command interpreter, and a message pipe. The Origin 3000 L2 is a different board: a PowerPC MPC860 running
+embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host only over serial ports and an Ethernet link, so it has no register map for software to depend on.
 
 ## Open
 
-See [../../docs/open-questions.md](../../questions/README.md): the meaning of the selector, the scan-chain
-state codes, the work done at L1 `0xffe7296c`, and the L2 controller.
+The open items are in [questions/README.md](../../questions/README.md): the meaning of the selector, the scan-chain
+state codes, and the L2 controller. What the selector chooses inside the router, the physical chain wiring and the reset and idle values of the chain are unknown;
+a router scan description (boundary-scan file or datasheet) or a read on a live router brick would settle them, and a read needs the repository owner's approval.
 
 ## Behaviour checklist
 
@@ -229,12 +269,12 @@ state codes, the work done at L1 `0xffe7296c`, and the L2 controller.
 | DMA and descriptor formats | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (frame header, packet count, 1056-byte nodes) and [the command record](#the-command-record) |
 | byte order | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (header byte order flag and the bit reversal of payload words) and [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (big-endian length) |
 | error behaviour | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (the error messages and when a zero status byte is an error) |
-| timing and ordering | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (receive time-out argument 4,000,000, unit unknown, and frame ordering rules) |
-| revision differences | [The L1 end of the scan command, firmware 1.44.0](#the-l1-end-of-the-scan-command-task-15-software-expectation-firmware-1440); other L1 firmware and IRIX builds were not read, which is Unknown and would be settled by reading those images with the same method |
+| timing and ordering | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (receive time-out argument 4,000,000 microseconds and frame ordering rules) |
+| revision differences | [The L1 end of the scan command, firmware 1.44.0](#the-l1-end-of-the-scan-command-task-15-software-expectation-firmware-1440); sysco's routine comparison pairs the scan operation dispatcher across the L1 package 1 builds: `0xffe70fc8` in 1.24.8 (2268 bytes), `0xffe720a0` in 1.32.15 (2396 bytes) and `0xffe7296c` in 1.44.0 (3366 bytes), each step changed (similarity 0.61 and 0.64), and no change from 1.44.0 to 1.48.1 (software expectation, sysco `generated/version-diffs/l1-routines.tsv`, pairing inferred). What the earlier builds changed was not read, so whether the kernel's `0x88` command behaves the same on them is unknown; reading the older dispatchers would settle it |
 | software expectations | [Call chain](#call-chain-software-expectation) and [objects](#objects-software-expectation-every-routine-read) |
 | pixel formats and arithmetic | Not applicable: the tunnel carries scan-chain bits of a router and no pixel data |
 | algorithms | [Packed position to address](#packed-position-to-address-software-expectation-arithmetic-inferred-reading) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) |
 | errata and driver workarounds | The one caution recorded (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation); the objects read in full and the Linux headers name no other erratum. |
-| board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (the L1 shares the scan chain with an RJ45 probe connector) and the L1 link in [the L1 page](../l1/README.md) |
+| board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (the L1 may share the scan chain with an RJ45 probe connector: inferred from an error message, see there) and the L1 link in [the L1 page](../l1/README.md) |
 
 Checklist: complete
