@@ -10,7 +10,7 @@ is [devices/uv_gru](../../devices/uv_gru/README.md) and the broadcast assist uni
 Grades follow [AGENTS.md](../../AGENTS.md). Almost everything here is **established** as a definition in SGI-written
 Linux platform code: v5.4 for UV1 to UV4 (the last tree that still carries the UV1 to UV3 broadcast assist registers)
 and v6.6 for UV4 and UV5. Source is cited as `v5.4:path` or `v6.6:path`. The held checkouts are `references/code/linux-5.3`
-(pin `4d856f72c10e`) and `references/code/linux` (pin `c339f4010dea`). Their `uv_mmrs.h` is byte-identical to v5.4's and v6.6's,
+(pin `4d856f72c10e`) and `references/code/linux` (pin `c339f4010dea`, a v6.6-era header tree; the UV5 map is read from it). Their `uv_mmrs.h` is byte-identical to v5.4's and v6.6's,
 as is `uv_hub.h` at the 5.3 pin (the linux pin differs from v6.6 by one comment typo) and `bios.h` (one array declaration differs from v6.6),
 so register offsets, field positions and window constants hold at the pins. The other files cited by tag (`x2apic_uv_x.c`, `uv_nmi.c`,
 `tlb_uv.c`, `bios_uv.c`, the GRU driver) were not re-read at the pins; the first four differ between tag and pin. **Nothing was read from a UV binary, and no UV
@@ -143,8 +143,9 @@ was read, so no Ghidra work applies.
 - Added the NUMAlink 5 rate line from the manual.
 
 **Findings not fixed.**
-- The BAU header words say bytes 0x30 to 0x37 as established, but open question 3 says the layout order is unresolved
-  (the struct puts the header first). The offset in the word docs should be read as the header comment's claim.
+- Settled after this review: the BAU descriptor's header is at bytes 0x20 to 0x2f and its payload at 0x30 to 0x3f, the
+  driver's struct order (software expectation; [devices/uv_bau](../../devices/uv_bau/README.md#message-formats)). The
+  driver's comments say the reverse; the hub side is still unconfirmed.
 - The BAU register file lacks the UV1 header, the payload words and the queue entry; these are fully defined in
   `uv_bau.h` and could be added.
 - The GRU driver's ia64 branch hard-codes a window base marked as a placeholder; the page does not mention it.
