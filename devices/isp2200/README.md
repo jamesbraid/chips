@@ -212,7 +212,7 @@ belong to the Fibre Channel service, not to the host interface. This page decode
 
 ### Fibre Channel and recovery commands the drivers send
 
-The opcodes below are named by the pinned drivers (a name in two or three drivers is a software expectation, one driver is inferred). Operands and replies are not decoded here except where this page does so (`0x22`, `0x29`, `0x32`, `0x39`, `0x52`, `0x6b`).
+The opcodes below are named by the pinned drivers (a name in two or three drivers is a software expectation, one driver is inferred). Operands and replies are decoded only for `0x20`, `0x22`, `0x29`, `0x32`, `0x38`, `0x39`, `0x52`, `0x64`, `0x69`, `0x6b`, `0x6c` and `0x7e`: the first group below the table, the IRIX ones under the shipped-binary evidence.
 
 | Opcode | Command | Named by |
 |---|---|---|
@@ -245,8 +245,59 @@ The opcodes below are named by the pinned drivers (a name in two or three driver
 | `0x74` | login loop port | Linux, OpenBSD |
 | `0x75` | get port and node name list | Linux, OpenBSD |
 | `0x7C` | get port ID list | Linux |
+| `0x7E` | LUN reset | Linux, NetBSD, OpenBSD |
 
 `0x40` and `0x41` mean something else in NetBSD, which defines them for its parallel-SCSI parts, and NetBSD uses `0x52` as the 64-bit request-queue initialization on those parts. Linux names `0x47` a different command on later chips (D-Port diagnostics); on this part the Fibre Channel meaning above is the one the three drivers share. The abort and reset commands are the error-recovery commands; their operands were not read for this page. Linux calls Get Resource Counts (`0x42`) after Execute and ignores a failure, as the page already says.
+
+### Operands and replies of the loop commands
+
+Software expectation unless marked: Linux `qla2xxx`, OpenBSD `qla` and NetBSD `isp` as pinned above, plus the Linux register of firmware
+state codes. None of this is a firmware document, and what real firmware returns beyond what a driver tests is unknown.
+
+- **Loop IDs.** `0x00` to `0x7D` are local loop ports (Linux's last local loop ID is `0x7D`). `0x7E` is the fabric loop port, `0x7F` the
+  fabric controller, `0x80` the simple name server (NetBSD names the same `0x80`) and `0x81` upward fabric ports; Linux's last ID on a
+  2200 is `0xFE`. The 2200 commands carry the ID in the high byte of mailbox 1.
+- **Get adapter loop ID (`0x20`).** Input is mailbox 0 only. Reply: mailbox 1 the adapter's own loop ID, mailbox 2 the AL_PA in the low
+  byte and the area in the high byte, mailbox 3 the domain in the low byte, mailbox 6 the topology, mailbox 7 the switch capabilities
+  (Linux; NetBSD reads mailboxes 1, 2, 3 and 6). Topology codes (OpenBSD): 0 loop (NL_Port), 1 FL_Port, 2 N_Port, 3 F_Port, 4 N_Port
+  with no target. Not ready: Linux treats status `0x4005` (command error) with mailbox 1 equal to `7` as "loop is in a transition
+  state" and tries again later, so that pair is the not-ready answer. Inferred: one consumer, and no source says firmware returns it.
+- **Get retry count and delay (`0x22`).** Mailbox 1 is the retry count and mailbox 2 the retry delay; IRIX copies both back unchanged
+  into `0x32` (see the IRIX paragraph below). Mailbox 3 is read only by Linux, which calls it a time "in 100 ms" units, halves it to a
+  Fibre Channel R_A_TOV and divides by ten for seconds; it keeps its own larger retry and timeout values over these. Inferred (one
+  driver); the unit and the halving are Linux's reading, and nothing says what real firmware returns. NetBSD's table reads mailboxes 0
+  to 2 only.
+- **Set firmware options (`0x38`).** Mailboxes 1 to 3 in, mailbox 0 out; Linux also sends mailbox 12 as zero ("undocumented, but used"
+  in its own comment) and mailboxes 10 and 11 on this class of part. Mailbox 1 bits that both Linux and OpenBSD name: bit 0 asynchronous
+  event on LIP F8, **bit 1 asynchronous event on every LIP reset (`0x8013`)**, bit 7 on loop initialisation error, bit 11 on login
+  reject. OpenBSD sends `0x0883` (those four) with mailboxes 2 and 3 zero after INIT FIRMWARE and aborts attach if it fails. Mailbox 3
+  bit 0 enables emergency IOCBs and bit 1 the random-error event (Linux and OpenBSD). Whether the firmware posts `0x8013` without
+  bit 1 set is unknown; the drivers set it whenever they want the event.
+- **Get firmware state (`0x69`).** Reply in mailbox 1: 0 configuration wait, 1 wait for AL_PA, 2 wait for login, 3 ready, 4 loss of
+  sync, 5 error, 6 reinitialise, 7 non-participating (Linux and NetBSD list the same eight values). Linux reads only mailbox 1 on this
+  part. The PROM and IRIX send it too; the order the states follow during loop initialisation is unknown.
+- **Get port database (`0x64`).** Input: mailbox 1 loop ID in the high byte, 64-bit host address in mailboxes 2, 3, 6 and 7. The
+  entry is 128 bytes (Linux); the three drivers agree on this layout, little-endian except the names and PRLI words:
+
+  | Offset | Size | Field |
+  |---|---|---|
+  | 2 | 1 | master state; 6 means logged in (Linux, NetBSD) |
+  | 3 | 1 | slave state; Linux accepts either of the two states being 6 |
+  | 4 | 4 | hard address word: Linux names byte 6 the hard address and bytes 4, 5 and 7 reserved; OpenBSD and NetBSD name the four bytes as one field. Three drivers declare it and none reads it, so the hard address is byte 6 by Linux's naming and the same four bytes in the other two |
+  | 8 | 4 | port ID: byte 8 domain, byte 9 unused, byte 10 AL_PA, byte 11 area (Linux and NetBSD agree; OpenBSD reads two 16-bit words at 8 and 10) |
+  | 12 | 8 | node name, big-endian byte array |
+  | 20 | 8 | port name, big-endian byte array |
+  | 76, 78 | 2, 2 | PRLI service parameter words 0 and 3, big-endian; bit 4 of the first byte of word 3 (byte 78) is the target role (Linux `BIT_4`, OpenBSD `0x0010` in a little-endian word) |
+  | 80 | 2 | loop ID |
+
+  The rest of the entry (throttle, counts, queue pointers, sequence tracking) is named by the drivers and read by none on this part.
+- **LIP reset (`0x6C`).** Linux sends mailbox 1 `0xFF00` (loop ID `0xFF` in the high byte: every port), mailbox 2 the loop reset delay
+  and mailbox 3 zero; NetBSD's table takes mailboxes 0 to 3 and returns mailbox 0 only. The delay's unit is not stated (Linux passes
+  its own tunable). That a single loop ID in the high byte resets only that port is not shown by any driver here.
+- **LUN reset (`0x7E`).** Linux sends mailbox 1 the loop ID in the high byte, mailbox 2 the LUN and mailbox 3 zero, reads mailbox 0 only,
+  and follows it with a marker entry for that ID and LUN. NetBSD sends the same operands from its task-management path (inputs
+  mailboxes 0 to 3, output mailbox 0) and also issues a marker; OpenBSD only defines the opcode. Whether the firmware itself cancels
+  commands outstanding to that LUN, or leaves it to the marker, is unknown.
 
 ## Firmware download
 
@@ -309,7 +360,7 @@ The extra firmware options word (offset 64):
 The special options word (offset 68) has bit names in Linux (read transfer-ready, soft ID only, FCP response payload,
 out-of-order handling, LED mode and others) that NetBSD does not give; they are not decoded here.
 
-Reading of the stock PROM's options word (`0x6502`, README line 397; arithmetic on the table above, inferred): bit 1
+Reading of the stock PROM's options word (`0x6502`, from the stock PROM's initialisation control block under the 64-bit data path paragraph of the shipped-binary evidence; arithmetic on the table above, inferred): bit 1
 (fairness), bit 8 (PDB change notify), bit 10 (descending loop ID search), bit 13 (full login after LIP) and bit 14
 (node name option) are set. Fast post (bit 3), hard loop ID (bit 0) and the extended ICB bit (bit 15) are clear.
 
@@ -502,9 +553,11 @@ The contents of the I-brick card's own NVRAM are unknown. No public source recor
 Read from `qlfc.o` (member of `qlfc.a` in the IRIX 6.5.30 IP35 kernel objects, sha256 prefix `1036068d`); the driver's own
 function names are used. Software expectation for what the code does, unless marked.
 
-- **Register access.** The NVRAM port is touched as a halfword at `0x0c`, which is the public offset `0x0e` with bit 1 flipped (the
-  same halfword-lane image as the SCSI adapter driver's offsets, see [PIC facts](../pic/facts-outside-census.md)). Inferred for the
-  lane rule.
+- **Register access.** The NVRAM port is touched as a halfword at `0x0c` (read in `read_nvram`, `nv_write` and `nv_deselect`;
+  established), which is the public offset `0x0e` with bit 1 flipped. That every register the shipped drivers name sits at the chip
+  offset with bit 1 flipped is established (see the register-offset paragraph under the shipped-binary evidence). Why, a halfword swap
+  inside each 32-bit lane of a big-endian host's window as for the SCSI adapter driver's offsets (see
+  [PIC facts](../pic/facts-outside-census.md)), is inferred.
 - **Reading it** (`read_nvram`, `nvram_rd`). One word is an 11-bit command (`0x600` OR the word index: start bit, read opcode `10`,
   eight address bits), then 16 clocks sampling register bit 3, with writes of 2 and 3 as the clock and select pattern. `nvram_rd`
   reads 128 words (256 bytes) into the controller record. Where the device id read from the controller is `0x2312` and the PCI
@@ -548,11 +601,11 @@ disks behind it. It does not name the slot, the interrupt route or the bridge's 
 Those are in the I-brick contract, not here.
 
 The QLA2200 board family has 128 KiB of RAM and 256 bytes of NVRAM, and uses interrupt line A on a PC slot. The
-installation guide is about PC boards, so those figures describe the family, not the I-brick card.
+installation guide is about PC boards, so those figures describe the family, not the I-brick card. The I-brick card's RAM extent is unknown; the QEMU model maps the family's figure (64K 16-bit words) as an approximation until a read of the card's RAM or its board documentation settles it.
 
 ## Byte order
 
-Software expectation, from the three public drivers. The register window is 16-bit little-endian registers. Every 16-, 32- and 64-bit field of the initialization control block and of request and response entries is little-endian, and segment addresses in the 64-bit entry forms are 64-bit little-endian. Port and node names in the control block and the port database are byte arrays, written in wire order and marked big-endian by Linux. The adapter reads and writes host memory as a PCI bus master, so the host bridge's windows and swap rules apply; the chip's own placement of bytes inside a data phase is a board matter and is not stated by any source. IRIX's driver reaches a register at the public offset with bit 1 flipped (NVRAM at `0x0c` for `0x0e`), the halfword-lane view of a big-endian host ([NVRAM read path](#what-irixs-fibre-channel-driver-does-with-it); inferred for the lane rule).
+Software expectation, from the three public drivers. The register window is 16-bit little-endian registers. Every 16-, 32- and 64-bit field of the initialization control block and of request and response entries is little-endian, and segment addresses in the 64-bit entry forms are 64-bit little-endian. Port and node names in the control block and the port database are byte arrays, written in wire order and marked big-endian by Linux. The adapter reads and writes host memory as a PCI bus master, so the host bridge's windows and swap rules apply; the chip's own placement of bytes inside a data phase is a board matter and is not stated by any source. IRIX's driver reaches a register at the public offset with bit 1 flipped (NVRAM at `0x0c` for `0x0e`; established as a fact about the driver's constants), the halfword-lane view of a big-endian host ([NVRAM read path](#what-irixs-fibre-channel-driver-does-with-it); the lane cause is inferred).
 
 ## Revision differences
 
@@ -574,9 +627,9 @@ guest behaviour and not hardware. No QLogic firmware interface document is held;
 `irix-artifacts` and `irix-extracts` (2026-10-31) for the interface, the commands by name and number and the chip found only project research.
 That is a scoped negative, not a Library-wide one.
 
-**Register offsets in the shipped drivers.** The shipped drivers use the chip offsets XOR 2, because the bus window swaps the halves of each 32-bit
-word; interrupt control `0x08`, interrupt status `0x0a`, semaphore `0x0c`, NVRAM `0x0e`, mailbox 0 at `0x10` and HCCR at `0xc0` all come out of the
-same XOR in both shipped drivers (established). The offsets on this page are chip offsets.
+**Register offsets in the shipped drivers.** The shipped drivers use the chip offsets XOR 2; interrupt control `0x08`, interrupt status `0x0a`, semaphore `0x0c`, NVRAM `0x0e`, mailbox 0 at `0x10` and HCCR at `0xc0` all come out of the
+same XOR in both shipped drivers (established: the constants as read, each register identified by the function the driver gives it; the NVRAM access was re-read in the IRIX object). The reason, that the bus window swaps the halves of each 32-bit
+word, is inferred: no document states it. The offsets on this page are chip offsets.
 
 **HCCR bit 7 and `0x6000`.** The stock Origin 3000 PROM polls bit 7 of HCCR for clear without ever writing `0x6000` (1000 reads of `0x0080` before each
 of three diagnostics in a traced model run), and Linux `qlogicfc` also waits only for bit 7 to clear (`qlogicfc.c:2113-2160`). So the drivers expect bit 7
@@ -609,7 +662,7 @@ block parses correctly (version 1, rings 16 and 16, options `0x6502`, frame `0x0
 reversal. The slot wiring has no held document and the bridge specification was not used. Unknown whether real silicon places 64-bit-address reads with the bridge
 swap bit clear this way; the data-phase width and byte placement in the I-brick slot are unresolved.
 
-**NVRAM port and read sequence (established: both shipped drivers and Linux agree).** Register `0x0e`: bit 0 serial clock, bit 1 chip select, bit 2 data into
+**NVRAM port and read sequence (established for the bit sequence: both shipped drivers and Linux agree; the shipped drivers reach the port at `0x0c`, the chip's `0x0e` under the bit-1 flip above).** Register `0x0e`: bit 0 serial clock, bit 1 chip select, bit 2 data into
 the EEPROM, bit 3 data out of the EEPROM; neither shipped driver sets or polls bits 14 or 15. Per 16-bit word (the shipped drivers pause 50 microseconds before each
 register write, which is not part of the contract): eleven command bits most significant first of `0x600 | A` (start bit 1, read opcode `10`, address bits A7 to A0),
 each bit D written as `(D << 2) | 2`, `(D << 2) | 3`, `(D << 2) | 2`; then sixteen data bits, most significant first, each as write 3, read the register and take
@@ -666,7 +719,7 @@ signature at byte 60 (Linux) or the response-in pointer (OpenBSD, NetBSD). Linux
 Linux's no-image fallback differs from OpenBSD's: firmware options `0xA006` against `0x0107`, additional options `0x3020` against 0, retry count and delay 8 and 1 against 3 and 5, link-down
 timeout 60 against 0, port-down retry count 8 against 0, reset delay 5 against 0, the full-login LIP bit set against clear, maximum LUNs 8 against 0 (Linux then ORs further bits and forces the
 2200 response-accumulation bits). Linux's loop-up handler selects 1 Gbit/s without reading a speed field (`qla_isr.c:1462-1466`). Class code is not specified and no consumer branches on it
-(Fibre Channel class `0x0c04` is the natural value). Linux's default firmware transfer size for the 2100 and 2200 is `0x1FFFF` bytes (`qla_mbx.c:1145`). The hard address in the port database is byte 6 in Linux and a 4-byte word at offset 4 in OpenBSD (software expectation; the rest of the port database layout is not covered on this page).
+(Fibre Channel class `0x0c04` is the natural value). Linux's default firmware transfer size for the 2100 and 2200 is `0x1FFFF` bytes (`qla_mbx.c:1145`). The port database layout is under the loop-command operands above.
 
 **Asynchronous event codes (Linux `qla_def.h:1151-1195`, OpenBSD `qlareg.h`).** `0x8001` reset, `0x8002` system error, `0x8003` and `0x8004` request or response transfer error,
 `0x8005` request queue wake-up, `0x8010` LIP occurred, `0x8011` loop up, `0x8012` loop down, `0x8013` LIP reset, `0x8014` port database change, `0x8015` RSCN, `0x8016` LIP F8, `0x8017` loop
@@ -796,11 +849,11 @@ Checklist: complete
   writes mailbox 4 does while the ring is not empty.
 - Whether mailboxes 8 to 23 do anything beyond the extended RAM load.
 - Which commands the RISC accepts before firmware runs, the exact checksum algorithm and region, whether execute needs
-  a prior verify, and the RAM extent.
+  a prior verify, and the RAM extent (a read-RAM-word or dump-RAM command at high addresses on the I-brick card would settle the extent).
 - The meaning of the state and status flag bits, the status continuation capacity, and the per-condition completion
   codes.
 - The ring minimum and maximum lengths, ring-full behaviour, and whether the part writes response entries under a set
-  interrupt. The maximum number of outstanding commands is not stated.
+  interrupt. The maximum number of outstanding commands is not stated; the firmware-status reply (`0x1f`, mailbox 2) on a real part, or a QLogic firmware interface document, would settle it.
 - Whether the fitted part is a 2200A, which mailbox 7 would show if it were.
 - Whether the target and LUN layout is the one the firmware uses, and which firmware release reports which attributes.
 - The I-brick card's NVRAM words, its subsystem IDs and its firmware source.
@@ -811,7 +864,7 @@ kind of reset, or a capture of ring traffic and mailbox commands interleaved.
 
 ## Out of scope
 
-- Fibre Channel loop initialisation, AL_PA assignment, logins, the fabric and name server, the port database, link
+- Fibre Channel loop initialisation, AL_PA assignment, logins, the fabric and name server, the rest of the port database, link
   status, and anything behind a loop handle.
 - Response batching, fast post, target mode and immediate notify, IP over Fibre Channel, and the 2300 layouts.
 - The flash BIOS, the expansion ROM, the frame-buffer and FPM banks, GPIO LEDs, parity and breakpoint diagnostics, and
