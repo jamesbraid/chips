@@ -271,7 +271,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":496,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":497,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#md-error-latches","grade":"named-only","row":498,"section":"MD error latches","state":"To do"}
+{"doc":"devices/bedrock/README.md#what-sets-each-bit-and-what-is-latched","grade":"named-only","row":498,"section":"What sets each bit and what is latched","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":499,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":501,"section":"NI: network interface","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":502,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -335,7 +335,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":560,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":561,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":562,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":563,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bedrock/README.md#what-sets-each-bit-and-what-is-latched","grade":"named-only","row":563,"section":"What sets each bit and what is latched","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":564,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":567,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":568,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -641,7 +641,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1039,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1040,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":1043,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":1044,"section":"Interrupts to the processor","state":"To do"}
+{"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"understood","row":1044,"section":"Interrupts to the processor","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1045,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1046,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1047,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -2673,7 +2673,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":7280,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":7288,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":7291,"section":"Window and how it is reached","state":"To do"}
-{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":7292,"section":"Short answers","state":"To do"}
+{"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":7292,"section":"Real-time clock use and header cites","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":7296,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":7303,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":7305,"section":"Access sequences","state":"To do"}
@@ -5718,7 +5718,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18995,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":18996,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18997,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18998,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bedrock/README.md#what-sets-each-bit-and-what-is-latched","grade":"named-only","row":18998,"section":"What sets each bit and what is latched","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18999,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19002,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19003,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -6650,7 +6650,7 @@
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":23997,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":24019,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":24022,"section":"Window and how it is reached","state":"To do"}
-{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":24023,"section":"Short answers","state":"To do"}
+{"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":24023,"section":"Real-time clock use and header cites","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":24027,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":24034,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":24036,"section":"Access sequences","state":"To do"}
@@ -9889,7 +9889,7 @@
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":37753,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":37810,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":37813,"section":"Window and how it is reached","state":"To do"}
-{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":37814,"section":"Short answers","state":"To do"}
+{"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":37814,"section":"Real-time clock use and header cites","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":37818,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":37825,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":37827,"section":"Access sequences","state":"To do"}
@@ -13167,7 +13167,7 @@
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":54268,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":54290,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":54293,"section":"Window and how it is reached","state":"To do"}
-{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":54294,"section":"Short answers","state":"To do"}
+{"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":54294,"section":"Real-time clock use and header cites","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":54298,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":54305,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":54307,"section":"Access sequences","state":"To do"}
@@ -16777,7 +16777,7 @@
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":70783,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":70807,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":70810,"section":"Window and how it is reached","state":"To do"}
-{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":70811,"section":"Short answers","state":"To do"}
+{"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":70811,"section":"Real-time clock use and header cites","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":70816,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":70823,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":70825,"section":"Access sequences","state":"To do"}
@@ -19087,7 +19087,7 @@
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83025,"section":"The command record","state":"To do"}
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83026,"section":"The command record","state":"To do"}
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":83027,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation","grade":"located","row":83028,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (software expectation)","state":"Partial"}
+{"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation","grade":"understood","row":83028,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (software expectation)","state":"Done"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":83071,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":83072,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":83076,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
@@ -19237,7 +19237,7 @@
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83573,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83576,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83581,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
-{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83582,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":83582,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83583,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83585,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83586,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
@@ -19459,7 +19459,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83870,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":83871,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83872,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83873,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/bedrock/README.md#what-sets-each-bit-and-what-is-latched","grade":"named-only","row":83873,"section":"What sets each bit and what is latched","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83874,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83877,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83878,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -20499,7 +20499,7 @@
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":88823,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":88845,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":88848,"section":"Window and how it is reached","state":"To do"}
-{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":88849,"section":"Short answers","state":"To do"}
+{"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":88849,"section":"Real-time clock use and header cites","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":88853,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":88860,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":88862,"section":"Access sequences","state":"To do"}

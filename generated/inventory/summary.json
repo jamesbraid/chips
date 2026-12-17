@@ -67336,7 +67336,7 @@
       "table": "binaries",
       "templated": 4,
       "to_do": 2727,
-      "understood_distinct": 627,
+      "understood_distinct": 628,
       "understood_with_open": 0
     },
     {
@@ -67412,7 +67412,7 @@
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 84,
-      "understood_with_open": 2,
+      "understood_with_open": 3,
       "unresolved_sites": 23
     },
     {
