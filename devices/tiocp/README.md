@@ -92,6 +92,7 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
 - **Reads with an expected value (software expectation, driver expectations).** The target flush register (`+0x50`) must read zero; the provider panics on
   any other value after every translation-entry update, as its way of waiting for the stores to complete. The per-device write request flush
   register (`+0x240` and up) is documented as reading zero; its value is discarded, the read itself is the effect.
+- **Errors (software expectation for the software side; unknown for the bridge).** Linux requests the shared bridge-error vector `0x33`; its handler makes one firmware call (`SN_SAL_IOIF_ERROR_INTERRUPT`) with the persistent segment and bus numbers and panics on a negative result. The SHub 2 firmware's own handler reads `cp_int_status` (`+0x100`) and reports bits 8 to 63 by name, for example PCI-to-Crosstalk read request timeout, PCI retry count exhausted, device-select timeout and parity errors ([PROM error path](prom-attach.md#the-error-path-in-1054-software-expectation)). So a model learns of a PCI-X or crossbar error through `cp_int_status` and the error interrupt. What the bridge does to the failing transaction (the data a failed read returns, whether a write is dropped, which of the capture registers `cp_err_lower`, `cp_err_cmdword`, `cp_pci_err_lower` and `cp_aux_err` it fills) is **unknown**: neither the header nor the firmware strings say, and a TIOCP register specification or the 5.04 firmware's error decoder, which formats those registers, would settle it.
 - **Reset values: unknown for every register.** No source read states one. The provider writes the interrupt address, enable and force
   registers and the control page-size bit at attach, which shows nothing about reset state.
 - **Field names exist in a shipped binary, positions not read.** The SAL runtime in the 4.43 and 5.04 PROM images carries a TIOCP attach routine
@@ -110,7 +111,7 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
 Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.6.14, v2.6.18 and v2.6.33).
 
 - The routine runs after a programmed-I/O read to a device behind a bridge. For a TIO node (odd NASID) it reads the **TIO's own** node
-  identification register, not the bridge's `+0x0`, takes revision from bits 31:28, and **returns at once when the revision is 1**. On any other
+  identification register (`node_id`, node offset `0x90060e80` in the TIO's local block, reached through the TIO MMR accessor; [TIO registers](../tio/registers.md)), not the bridge's `+0x0`. The load is 64 bits wide and the kernel keeps the low 32, so revision is bits 31:28 of that word, and **returns at once when the revision is 1**. On any other
   revision it reads the per-device write request flush register for the device's slot (`slot - 1`). On a SHub node (PIC) it uses the forced-interrupt
   loop instead.
 - So on revision 1 the kernel gives the programmed-I/O read no ordering against earlier DMA at all. The kernel's comment calls it a bring-up
@@ -131,6 +132,10 @@ Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.
   The routine accepts all board values, so it does not show that a TIOCP sits only on those boards, and the page makes no claim about IX- or PX-bricks. No guide read names the
   product, so the board and Altix model lists stay **unknown**. The routine `tiocp_attach` itself was not found by the Ghidra analysis and is unread (its name is a string).
 
+## Posted writes and DMA completion
+
+The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush posted DMA, only an interrupt does) are written for the SHub plus PCI-X bridge subsystem as a whole ([SHub page](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides)); they name no bridge. For a TIOCP the kernel uses the same write barrier, but replaces the PIC's forced-interrupt flush with a read of the per-device write-request flush register ([Revision 1](#revision-1-and-the-flush-read)). That the TIOCP posts writes and DMA the way the guides describe is inferred from that use; the PIC's own forced-interrupt rules do not carry over, and the TIOCP's ordering on revision 1 is unknown.
+
 ## Open
 
 - Which Altix model carries a TIOCP. The Altix PROM handles one (its widget-to-bus routine is read; boards stay unknown); IRIX does not. A published hardware
@@ -140,35 +145,7 @@ Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.
 
 ## Review
 
-Independent review on 2026-11-14 by a reviewer who did not write these pages. Revisions: chips commits 4924130..b536f7d, read at main 15a5a4e484. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md` (SGI's Linux platform code ranks first for this generation, and a fact it defines is `established` as a software definition). Sources: the Linux v5.3 files the page cites, fetched singly from the tagged tree (`drivers/misc/ioc4.c` and `include/linux/ioc4.h` at v4.19, where they still exist).
-
-**Reviewed commits.** b536f7d (tiocp), including its one-line change to `coverage.md`.
-
-**Checked.** All 35 registers of `registers-extra.toml` against `struct tiocp`: offset, count and stride, exact (including the debug control registers 0x700 to 0x730, the manual-parity copy at 0x14000 and the read response RAM at 0x1c000, 0x1d000 and 0x1e000 with 512 entries). All 12 constants against `tiocp.h` and `pcibr_provider.h`. Every offset in the README's name paragraph against the struct, the PIC and TIOCP differences (seven type-0 windows from 0x21000, device windows 2n or n + 2, command type in bits 61:60, 54-bit interrupt address mask, no link-layer register), and the PV907516 read-ordering description against `sn_dma_flush`.
-
-**Findings.**
-- Judgement, left: the PV907516 constant and the page say the kernel must not read the per-device flush register on revision 1. The header comment says "do not write", the code skips a *read*, and the page already notes that what the hardware does on revision 1 is unknown. Read this as the kernel's behaviour, not a hardware rule.
-- Judgement, left: the one-line change in `coverage.md` says the v5.3 `tiocp.h` and provider files "have the same layout" as the 2.6.33-era files read before. I confirmed the v5.3 layout and offsets against the census; I did not have the 2.6.33 tree and cannot confirm the equality claim itself. It changes the page's statement of what was read, not a register fact.
-- The earlier TIOCP content (census registers, inferred grades) is unchanged apart from added citations and the two appended "Open" sentences.
-
-**Cleared scope.** The extra unit's registers and constants and the README's Altix section. Not cleared: the coverage statement above, TIOCP revision behaviour, and which product carries a TIOCP.
-
-## Review (field layouts, revision 1 flush, product mapping)
-
-Independent review on 2026-11-15 of commits 6ba01ce, 883d61c and fdb0b0c (read at main 6843841) by a reviewer who did not write them. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md`.
-
-**How.** Linux v5.3 `tiocp.h`, `pcibr_provider.h`, `pcibus_provider_defs.h`, `pcibr_dma.c`, `pcibr_provider.c`, `pcibr_reg.c`, `pcibr_ate.c`, `pic.h`, `xwidgetdev.h`, `tioca.h` and `tioce.h` were fetched singly and every word, field, mask, shift and provider claim of the extra unit and the new sections compared with them; the `sn_dma_flush` revision test was also read at v2.6.14, v2.6.18 and v2.6.33. In the 10.54 SHub 1 image (SAL 5.04), Ghidra (`--ghidra-export --sn2-prom`) was re-run on `0xffab3f40` and `0xffb47210`; the name pool was checked by a byte scan of the 5.04 and 4.43 images (a string count, not code reading). More than 40 facts checked.
-
-**Confirmed.** Widget id split (31:28, 27:12, 11:1); interrupt address mask (54 bits, PIC 48); command type bits 61:60 with values 1 and 3; all six 64-bit attributes at bits 59 to 54 and which the kernel sets or clears (prefetch cleared in PCI-X, virtual for function other than 0 in PCI mode, bar for consistent mappings); translation entry bits 0 to 4 and shift 12, PIO set with MSI only on the TIOCP; 32-bit mapped base `0x40000000`, swap bit 29 from device bit 19, direct base `0x80000000`, PCI-X refusals (direct window on both chips, entries on the PIC only); control bit 21 set or cleared by kernel page size; device flags tested from the firmware-supplied copy; the target flush read must be zero and panics otherwise, after every entry update; per-device flush read discarded; `sn_dma_flush` returns at once for revision 1 of the TIO node id, otherwise reads `cp_wr_req_buf[slot - 1]`, same test in all four trees; ASIC type numbers 2 and 3 with the "must agree with prom" comment; TIOCA `0xe020` and TIOCE `0xce00`. Ghidra: `0xffab3f40` returns type 3 for `0xe000` and `0xe010` and type 2 for `0xd102` and `0xd112`, manufacturer 36, so the corrected PROM page is right. `0xffb47210` special-cases values 123, 102 and 108 and otherwise adds twice the slab. Name pool: 178 `TIO_CP_` names in each image, every field name the page lists present and grouped under the registers the page says. Names `tiocp_attach`, `tiocp_error_intr_handler` and `tiocp_widget_to_bus` are strings in both images.
-
-**Mechanical fixes.** (1) The board paragraph claimed a TIOCP sits on the Opus TIO brick and on-board I/O boards and that IX and PX bricks keep PICs. The Ghidra reading shows the routine accepts every board value and special-cases only those three for the base number, so it does not select boards; the PIC attach routine's accepted types were not read. Narrowed to unknown with a weak inference, here and in `questions/README.md` and the Open list. (2) `INT_PIN_BITS` said the status register shares the enable register's layout; no code tests status bits, so the doc now says enable register established, status likely the same (inferred). (3) The intro said the PROMs carry an attach routine; only its name is a string, so it now names the widget-to-bus routine that was read. (4) The "No part number" bullet still said inferred; it now points at the classifier reading.
-
-**Findings not fixed.**
-- Judgement: the board value `0xffb47210` reads (record +0x104) is called L1 module type by the page; the error text calls it the ioboard and the match to the brick-name table is by number only. Left as the weak inference above.
-- Judgement: `ATE.pio` and `bar` names are expanded from the PIC page, not the TIOCP header; the header gives only the constants.
-- The grouping of field names under registers comes from pool order; positions remain unknown, as the page says.
-
-**Cleared scope.** The extra unit's new words, the revision 1 flush section, the part-number paragraph, the PROM page corrections and the field-name list. Not cleared: board and Altix model mapping, and any hardware statement about revision 1.
+Two independent reviews (2026-11-14 and 2026-11-15) compared the extra unit's 35 registers and 12 constants with `struct tiocp` and the provider headers, every word, field, mask and shift of the provider sections, and the PV907516 test in four kernel trees (the 2.6.33-era files were not available to the first reviewer, so the claim that they match v5.3 rests on the earlier reading). They re-ran the decompiler on the 5.04 image's bridge classifier (`0xffab3f40`: type 3 for parts `0xe000` and `0xe010`) and widget-to-bus routine (`0xffb47210`), and counted 178 `TIO_CP_` names in each of the 4.43 and 5.04 images. Findings are resolved above: the board paragraph is narrowed to unknown, the interrupt-status layout is stated as the enable register's, and the intro names only the routine that was read. Left as judgements: the kernel skips a flush read on revision 1 while the header comment says "do not write", so read it as the kernel's behaviour; the `ATE.pio` and `bar` names come from the PIC page; the field-name grouping under registers follows pool order. Not cleared: board and Altix model mapping, field positions, any hardware statement about revision 1, and the sections added since the reviews (the TIO register address, errors, posted writes).
 
 ## Behaviour checklist
 
@@ -180,8 +157,8 @@ Independent review on 2026-11-15 of commits 6ba01ce, 883d61c and fdb0b0c (read a
 | interrupts | [Interrupt word layouts](registers-extra.md#word-int_pin_bits), [TIO interrupt allocation](../tio/README.md#interrupts-software-expectation-unless-marked) and [the PROM error path](prom-attach.md#the-error-path-in-1054-software-expectation) |
 | DMA and descriptor formats | [Translation entry layout](registers-extra.md#word-ate), [64-bit direct DMA address](registers-extra.md#word-pci64_dma_addr) and [32-bit mapped address](registers-extra.md#word-pci32_mapped_addr) |
 | byte order | [Field layouts](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names): swap bit of the mapped address, device swap-direction bit; which swaps the PROM sets is in [PROM attach](prom-attach.md#tiocp_attach-0xff569f40-software-expectation) |
-| error behaviour | [PROM error path](prom-attach.md#the-error-path-in-1054-software-expectation) and [reads with an expected value](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) (target flush must read zero) |
-| timing and ordering | [Revision 1 and the flush read](README.md#revision-1-and-the-flush-read) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| error behaviour | [Errors](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) (what Linux and the firmware do; what the bridge does to a failing transaction is unknown), [PROM error path](prom-attach.md#the-error-path-in-1054-software-expectation) and [reads with an expected value](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) (target flush must read zero) |
+| timing and ordering | [Revision 1 and the flush read](README.md#revision-1-and-the-flush-read) and [posted writes and DMA completion for a TIOCP](README.md#posted-writes-and-dma-completion) |
 | revision differences | [Where the shared code says the TIOCP differs from the PIC](coverage.md#two-places-where-the-shared-code-says-the-tiocp-differs-from-pic-both-software-expectation) and [revision 1](README.md#revision-1-and-the-flush-read) |
 | software expectations | [Storage contract: SHub 2 PROM and Linux](storage-contract.md#2-linux) and [what a model must return to the PROM](prom-attach.md#what-a-model-must-return) |
 | pixel formats and arithmetic | Not applicable: the bridge moves PCI-X cycles as bytes and has no pixel interpretation |
