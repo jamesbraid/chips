@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9 -->
+<!-- input sha256 7dbf603bcbeefa3ccb4db0d934e4c584e769c83c78a90ee7a33be91f51c1f5af -->
 
 # IOC3 registers outside the census
 
@@ -25,6 +25,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `km_rx_mouse` | 0xa4 | r | 32 |  |  | unknown | established |  |
 | `km_tx_kbd` | 0xa8 | w | 32 |  |  | unknown | established |  |
 | `km_tx_mouse` | 0xac | w | 32 |  |  | unknown | established |  |
+| `port_ctl_a` | 0xb8 | rw | 32 |  |  | unknown | established | census: 113 sites in 16 routines reach 0xb8, as word loads and stores and as an address taken (hence a constant in the census unit) |
 
 ### Register `one_wire_ctl`
 
@@ -58,6 +59,10 @@ The 32-bit microlan control register the shipped IRIX one-wire access routine dr
 ### Register `km_tx_kbd`
 
 ### Register `km_tx_mouse`
+
+### Register `port_ctl_a`
+
+Serial port A control register; port B repeats it at 0xd4. The shipped IRIX stores `0x80000000` to reset the port, `0x10180` as the record's control word, and sets the pause bit `0x20000000` and polls the pause-state bit `0x40000000`. Field positions are in the PORT_CTL constants.
 
 ## Words
 

@@ -129,7 +129,7 @@ position) and `EMAR_H` (bytes 4 and 5). **Established**, driver source.
 
 ## Bring-up order (established, IRIX 6.5.7 source; the 6.5.30 object's stores agree wherever the chip page lists them)
 
-1. Reset: write `rst` alone to `EMCR`, read it back, poll `arb_diag_idle` (bit 21) for up to two seconds, write 0 to
+1. Reset: write `rst` alone to `EMCR`, read it back, poll `arb_diag_idle` (bit 21) with a one-microsecond delay per try, bounded by a wall-clock limit of about two seconds in the 6.5.7 source and by 1,000,000 tries (about one second) in the shipped 6.5.30 object, then write 0 to
    `EMCR`, then write 0 to `ETCIR`, `ERCIR`, `ETPIR`, `ERPIR`. The driver says the last four stores follow an erratum in the
    4.4 specification.
 2. Program `ETCSR` (inter-frame gaps for the duplex in use), `ERSR` (random seed), `ERBAR`, `ERCSR`, `ERTR`, `EMAR_L` then

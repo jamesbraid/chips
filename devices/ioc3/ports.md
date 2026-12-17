@@ -136,7 +136,7 @@ objects, and neither Linux nor OpenBSD drives the IOC3 parallel port.
 | `0x20152` | control (PC layout) | bit 0 nStrobe, 1 nAutoFeed, 2 nInit, 3 nSelectIn, 5 direction (set reads from the peripheral) |
 | `0x20158` | FIFO, or configuration A in configuration mode | |
 | `0x20159` | configuration B | |
-| `0x2015a` | extended control (ECR) | bit 0 FIFO empty, bit 1 FIFO full, bit 2 service interrupt control, bit 3 DMA enable, bit 4 nFault interrupt control, bits 7:5 mode; reads `0x01` out of reset |
+| `0x2015a` | extended control (ECR) | bit 0 FIFO empty, bit 1 FIFO full, bit 2 service interrupt control, bit 3 DMA enable, bit 4 nFault interrupt control, bits 7:5 mode; reads `0x01` with the FIFO empty (**inferred**: the PC-standard layout and Linux's presence check, which wants low bits `01`). Its reset value is **unknown**, like every other SuperIO register's (the chip page's reset section) |
 
 - **Modes (ECR bits 7:5, standard ECP encoding).** `000` SPP, `001` PS/2, `010` compatibility FIFO (value `0x40`, the IRIX driver's default), `011` ECP (`0x60`), `100` EPP, `101` vendor, `110` test
   (`0xc0`), `111` configuration (Linux `parport_pc.c`). The IRIX driver reaches ECP only after IEEE-1284 negotiation (extensibility request on the data register, nAutoFeed, nSelectIn and nStrobe

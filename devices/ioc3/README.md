@@ -24,7 +24,7 @@ later chip of the same family, is in [../ioc4/README.md](../ioc4/README.md).
   each record as a base (the record's own fields are not registers; `record_skip_above` in the config drops them) and
   follows the pointer fields the attach routines store: `ioc3_attach` (returns 0 or -1) keeps the window pointer at record +24 and the
   configuration-space pointer at +16, and the serial, Ethernet and keyboard objects keep their own copies. The census
-  reaches **56 register rows from 637 access sites** (the three builds summed). Configuration-space rows appear at
+  reaches **65 register rows from 760 access sites** (the three builds summed; [census.md](census/census.md) has the current figures). Configuration-space rows appear at
   `0x200000` plus the configuration offset.
 - Read by hand below because the scan does not follow them: the keyboard and mouse data registers (`pckm_pollcmd` picks
   one of four offsets by port and the scan loses the join), the parallel-port registers (`ecpplp.o` adds the `0x20000`
@@ -43,8 +43,8 @@ later chip of the same family, is in [../ioc4/README.md](../ioc4/README.md).
 ## Unresolved window-pointer sites (triaged)
 
 The scan lists each call that passes the window pointer in an argument register when the callee is not seeded
-(`unresolved.tsv`, summed into [census.md](census/census.md)). The report's "124 distinct sites" counts rows, one per
-argument register that still holds the pointer. The calls are 98: 43 in IP27, 12 in IP30 and 43 in IP35. Each callee
+(`unresolved.tsv`, summed into [census.md](census/census.md)). The report's "151 rows" counts one per
+argument register that still holds the pointer. The calls are 119 distinct ones (the figure in the census report; its per-build split is not kept). Each callee
 below was read in the IP27 build (the kernel `unix`, or the `nic.o` object for the two `nic_` routines), and in the IP30
 build where the same routine exists. The IP35 builds have no kernel in the tree, so a routine named only there rests on
 the IP27 body and is inferred.
@@ -99,7 +99,7 @@ driver source or the shipped objects and PROM diagnostic source; **software expe
 **Keyboard and mouse**
 
 - **How the Octane PROM decides there is no PS/2 keyboard.** It reads each port's data register for a valid power-on result (`0xaa` pass, `0xfc` fail), and if none is there sends the ID command (`0xf2`) and polls up to 25 times at 1 ms for acknowledge (`0xfa`), `0xab`, then the keyboard ID (`0x83` or `0x47`). A port that answers nothing is empty; no status bit or self-test result is consulted beyond that data. If no keyboard is found and the console is graphics, the power-on diagnostic fails ("Keyboard diagnostic *FAILED*" and "Diagnostics failed. [Press any key to continue.]", which waits on the console input) unless the environment variable `nogfxkbd` is `1`, which makes the PROM treat the first port as a keyboard so the test passes; `diagmode=dc` continues without waiting; a console set to serial skips the keyboard failure. **Software expectation** (PROM source), and so a real Octane does not fall back to serial on its own with graphics fitted.
-- **A fresh clock chip.** On the Origin 200/2000 the time chip is on the byte-bus select 0 (an M48T35 or DS1386, not a DS1687; see [DS1286 and DS1386](../ds1286/README.md)).
+- **A fresh clock chip.** On the Origin 200/2000 the time chip is on the byte-bus select 0 (an M48T35 or a DS1386, told apart at run time by IRIX and the PROM, not a DS1687; see [DS1286 and DS1386](../ds1286/README.md)). OpenBSD's "DS1742W" label for what it finds there names a driver, not a part. The Octane's clock is a DS1687 (the DS1685 die in a package with crystal and cell, one register set; [DS1685](../ds1685/README.md)).
 
 **IO7.** IO7 carries an IOC3: the I/O diagnostics guide (108-0264-004, printed page 2-5) says the IO7 test "verifies all of the IO7 hardware that is embedded on the motherboard of an I brick (IOC3, USB, and IEEE 1394 [FireWire] components)" and section 1 "verifies the IOC3 hardware ... SSRAM, parity on SSRAM, PHY, and external loopback"; its option table lists "test the IOC3 hardware (slot 0)". Figure 3-12 of the Technical Configuration Owner's Guide (007-4311-002) names no chip. **Established** for the guide text. See [the IP35 clock page](../../platforms/ip35/prom-tod-clock.md).
 
@@ -138,7 +138,7 @@ is of the role, with the evidence in the row.
 | cfg `0xc` | latency timer word | 4 | w | `ioc3_attach` stores the whole word: `0xff00` on IP27 and IP35, `0x2800` on IP30 | established |
 | cfg `0x40`, `0x44` | error address, low and high | 4 | rw, r | `ioc3_error_handler` reads both, tests bit 0 of `0x40` (valid) and selects among 13 cases by bits 4:1 through a jump table, then stores the constant 1 to `0x40`; the cases are not read | inferred |
 | `0x1c` | interrupt status | 4 | rw | `ioc3_attach` writes all ones; `ioc3_pending_intrs` reads it; `ioc3_serial_intr` reads it and writes handled bits back | established |
-| `0x20` | interrupt enable set | 4 | w | `ioc3_write_ireg` (below) | established |
+| `0x20` | interrupt enable set | 4 | rw | `ioc3_write_ireg` stores it on every build; the IP30 build's `ioc3_pending_intrs` also loads it (a census load site, routine not read in full), and the Linux interrupt handler reads it, so a read returns the enabled set (software expectation) | established (store); inferred (read) |
 | `0x24` | interrupt enable clear | 4 | w | `ioc3_write_ireg` (below) | established |
 | `0x28` | control | 4 | rw | `ioc3_attach` writes `0x7ae5e`; `hardware_init` polls bit 22 and bits 21:19 | inferred |
 | `0x2c` | external interrupt output | 4 | w | `eiattach` writes 0 | inferred |
@@ -152,7 +152,7 @@ is of the role, with the evidence in the row.
 | `0xa0`, `0xa4` | keyboard, mouse receive | 4 | r | `pckm_pollcmd` reads one by port and tests bits 31:29 | established |
 | `0xa8`, `0xac` | keyboard, mouse transmit | 4 | w | `pckm_pollcmd` writes the command byte to one by port | established |
 | `0xb0`, `0xb4` | serial ring base, high, low | 4 | w | `hardware_init` | established |
-| `0xb8` to `0xcc` | port A control, TX producer, TX consumer, RX producer, RX consumer, RX timer | 4 | rw | `sio_ioc3.o` (below); port B repeats 0x1c higher | established |
+| `0xb8` to `0xcc` | port A control, TX producer, TX consumer, RX producer, RX consumer, RX timer | 4 | rw | `sio_ioc3.o` (below); port B repeats 0x1c higher. The census unit carries `0xb8` only as a constant (its sites mix address-taken and word accesses), so the control register is a register in [registers-extra.toml](registers-extra.toml) (`port_ctl_a`) | established |
 | `0xd0` | port A shadow | 4 | rw | `set_DTRRTS`, `ioc3_query_DCD`, `ioc3_query_CTS` | inferred |
 | `0xf0` to `0x150` | Ethernet (25 registers) | 4 | rw | `if_ef.o`: graded one by one in "Ethernet" | 19 established, 5 inferred, 1 unknown |
 | `0x20151`, `0x20152` | parallel-port status and control | 1 | r, rw | `ecpplp.o` | inferred |
@@ -291,7 +291,7 @@ and agree.
 The driver holds the register block base `0xf0` (record +816) and the chip window (+920).
 
 - **Reset** (`ef_ioc3reset` `0x1bec`, read in full): store `0x80000000` to `0xf0` and poll bit 21 until set (1,000,000 tries at one
-  microsecond); then store 0 to `0xf0`, `0x130`, `0x10c`, `0x134` and `0x110`. Established.
+  microsecond in this object, about one second; the 6.5.7 source bounds the same poll by a wall-clock limit of about two seconds, see [ethernet.md](ethernet.md#bring-up-order-established-irix-657-source-the-6530-objects-stores-agree-wherever-the-chip-page-lists-them)); then store 0 to `0xf0`, `0x130`, `0x10c`, `0x134` and `0x110`. Established.
 - **Setup** (`ef_ioc3init` `0xba8`, read in full): `0x118` takes three table bytes at bit offsets 0, 8 and 16; `0x11c` takes a
   microsecond clock value; `0x108` takes `0x1000000`; `0xfc` takes the buffer count divided by a tunable, masked `0x1ff`; `0x114`
   takes 0; the station address goes to `0x13c` (four low bytes) and then `0x138` (two high bytes); the hash filter to `0x144` and
@@ -570,7 +570,7 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   (read). A guest that wants IRIX's way must therefore use the ring registers, not the pass-through bit.
 - **Acknowledge rules.** Latched sources clear when software writes a one to their status bit. The level-following
   bits do not: a port's 16550 pass-through (bits 6 and 15) and the parallel pass-through (bit 18) follow their
-  sub-block, so a write to them does nothing. The transmit-ring-empty bits (0 and 9) are levels too. **Inferred.**
+  sub-block, so a write to them does nothing. The transmit-ring-empty bits (0 and 9) and the receive high-water bits (2 and 11) are levels too; whether the receive-ring-full bits (1 and 10) are levels or latches is unknown ([interrupts.md](interrupts.md) has the per-bit table). **Inferred.**
   The level mask comes from the public Linux header; the parallel driver's acknowledge order is the other evidence.
 - **Interrupt-output register `0x2c`.** Bits 15:0 hold a count, bits 18:16 the mode and bit 30 a diagnostic mode.
   Bit 31 reads back the output state. Bit 20 of the pin-control register routes this output to GPIO pin 0. The modes
@@ -601,8 +601,7 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   board, so this column does not show the parallel port. **Inferred** (read from the driver, not from the
   hardware). IRIX does not use these identities.
 - **Octane lightbar, system-board IOC3 only (`0xc304`).** Pin 0 drives the white lamps and pin 1 the red fault lamp,
-  active high. The red polarity was observed on an owner's Octane2 (written 1 and lit, written 0 and dark; **owner-reported**, one
-  machine, 2026-10-28; no capture is archived in this repository, so by the repository's evidence rule this is a claim, not an observation, until a console transcript of the PROM-monitor pin writes is stored with the evidence). The white polarity is unmeasured (a lit or dark observation while writing pin 0 on a classic Octane or Octane2 with working white lamps would settle it); the owner's white lamps are
+  active high. The red polarity is **inferred**: an owner reported it on one Octane2 (written 1 and lit, written 0 and dark; 2026-10-28), but no capture is archived in this repository, so by the repository's evidence rule it is a claim, not an observation, until a console transcript of the PROM-monitor pin writes is stored with the evidence. The registers-extra constant carries the same grade. The white polarity is unmeasured (a lit or dark observation while writing pin 0 on a classic Octane or Octane2 with working white lamps would settle it); the owner's white lamps are
   presumed burned out. On that machine the PROM menu left pin register 1 at 0, pin register 0 at 1 and pins 0 and 1 read as outputs; the red lamp was briefly
   lit at power-on (seen, no register read). The front-plane LED assignments are community-sourced only. Pins 0 and 1 are outputs. The interrupt-output
   route to pin 0 was off in that capture, so how the two interact is unknown.
@@ -630,7 +629,7 @@ older `ioc3-eth.c` copies that were not compared line by line.
 | MII | busy `0x800`, read trigger `0x400`, phy at bit 5 | same in both | agree |
 | Ethernet setup | `0xfc` threshold, `0x108` = `0x1000000`, `0x114` = 0, bit 0 of `0x12c` set | Linux: threshold 15, barrier `0x100 << 16` (equal to `0x1000000`), `ertr` 0, ring size bit 0 | agree on `0x108`, `0x114`; the threshold is a tunable here |
 | `emcr` start | `0xac` (field 8:3 = `0x15`, padding enable) plus duplex and promiscuous | Linux: `(RX_OFFSET / 2) << 3` plus DMA and MAC enables and padding | the receive-offset field differs by design; `ef_ioc3init` sets neither DMA nor MAC enable (a later routine does; not read) |
-| inter-frame gaps `0x118` | from a table whose values are 21/21/21 full duplex and 21/11/17 half (shipped tunable file) | Linux 21/21/21 full duplex, 17/11/21 half | agree field for field |
+| inter-frame gaps `0x118` | from a table whose values are 21/21/21 full duplex and 21/11/17 half (shipped tunable file) | Linux 21/21/21 full duplex, 17/11/21 half, written second gap first: IPGR2 17, IPGR1 11, IPGT 21 | agree field for field once the order is matched (IRIX lists IPGT, IPGR1, IPGR2 from bit 0 up: 21/11/17, word `0x00110b15`) |
 | one-wire `0x30` | `(pulse << 10) | (sample << 2)`, done bit 1, data bit 0; 6/110, 80/30, 520/65 | OpenBSD `iocow_pulse` identical, 6/110 for a 1 and 80/30 for a 0 | agree |
 | parallel port | reads `0x20151`, read-modify-writes `0x20152` | Linux header names `0x20151` control and `0x20152` status | **agree after the exclusive-or with 3**: IRIX status `0x20151` is Linux `0x20152`, IRIX control `0x20152` is Linux `0x20151` |
 | enable polling | low bits polled while bit 27 or 28 is enabled | no equivalent | IRIX-only; reason unknown |
@@ -675,7 +674,7 @@ One 32-bit PCI memory base address (config `0x10`, 1 MB) covers every window; of
 |---|---|
 | `0x00000` to `0x001ff` | main block, 32-bit registers: interrupts `0x1c` to `0x24`, control `0x28`, interrupt output `0x2c`, one-wire `0x30`, GPIO `0x34` to `0x7c`, parallel DMA `0x80` to `0x98`, keyboard and mouse `0x9c` to `0xac`, serial `0xb0` to `0xec`, Ethernet `0xf0` to `0x150` |
 | `0x04000`, `0x08000`, `0x0c000` | 16 KB alias pages for user mapping: the interrupt-output register alone, serial port A's seven registers, serial port B's; same order and 4-byte stride as the main block, so port A runs `0x8000` to `0x8018`; transmit consume, receive produce and the shadow are read-only through the alias (the IRIX header marks them so) |
-| `0x20000` to `0x201ff` | SuperIO window, byte-wide: UART configuration `0x20141`, keyboard configuration `0x20142`, parallel registers `0x20150` upward, a clock register file at `0x20168` that no guest uses, UART B at `0x20170`, UART A at `0x20178` (IRIX numbering; Linux's byte offsets are these exclusive-or 3) |
+| `0x20000` to `0x201ff` | SuperIO window, byte-wide: UART configuration `0x20141`, keyboard configuration `0x20142`, parallel registers `0x20150` upward, a real-time-clock address and data byte pair at `0x20168` and `0x20169` (the names the IRIX header gives; Linux's header puts them at `0x2016b` and `0x2016a`) that no shipped IRIX routine reaches and no census site touches, so their role is a header name only (inferred), UART B at `0x20170`, UART A at `0x20178` (IRIX numbering; Linux's byte offsets are these exclusive-or 3) |
 | `0x40000` to `0x7ffff` | Ethernet buffer RAM for diagnostics: 256 KB of address space, 128 KB of 16-bit RAM (see "Error behaviour") |
 | `0x80000`, `0xa0000`, `0xc0000`, `0xe0000` | byte-bus device selects 0 to 3, byte-wide; select 0 is the Origin 200 clock, 1 and 2 the Octane clock's address and data ports |
 
@@ -695,7 +694,7 @@ Minimum for a console: the command word, `0x28`, the pin registers and one byte-
 ## Interrupts
 
 - **Two outputs.** The Ethernet block has its own status and enable pair (`0xf4`, `0xf8`) and its own PCI line, A. The rest of the chip shares one status register `0x1c` and enable pair `0x20`/`0x24` and uses a second line; the status register has no Ethernet bit. IRIX picks the Bridge input for that second line, one of the two inputs B and A the board can wire it to, by the rule in [boards.md](boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses); OpenBSD maps Ethernet to pin A and the SuperIO line to D for an on-board chip. **Software expectation.**
-- **Level.** A line is asserted while status AND enable is non-zero. The shipped IRIX (with the polling workaround built in) computes that AND from `0x1c` and its own shadow of the enabled bits and never reads `0x20`. The source's other branch reads `0x1c` and `0x20`, and its register header names both enable words as readable by kernel code, so `0x20` reads back the enabled set (software expectation from the unshipped branch, not from a shipped read); what `0x24` returns on a read is unknown, settled by a read on hardware.
+- **Level.** A line is asserted while status AND enable is non-zero. The IP27 and IP35 builds of IRIX (with the polling workaround built in) compute that AND from `0x1c` and their own shadow of the enabled bits and do not read `0x20`. The IP30 build's pending routine has a load of `0x20` (census site; the routine was not read in full), the source's other branch reads `0x1c` and `0x20`, and its register header names both enable words as readable by kernel code, so `0x20` reads back the enabled set (software expectation); what `0x24` returns on a read is unknown, settled by a read on hardware.
 - **Sources of `0x1c`**, per port (A at bits 0 to 8, B at 9 to 17): transmit ring empty, receive ring full, receive high-water, receive timer expired, carrier-detect change, clear-to-send change, 16550 pass-through (bits 6, 15), explicit transmit completion, DMA PCI error. Then parallel pass-through 18, parallel contexts A and B 19 and 20, parallel PCI error 21, keyboard and mouse 22, real-time output pulse 27 and input pulse 28. The board test of the Origin 300 expects the receive-timer source at bit 3 (port A) or 12 (port B) once the timer has run out (software expectation).
 - **Acknowledge.** See "Acknowledge rules" under "Hardware-side facts", and [interrupts.md](interrupts.md) for the evidence, the per-bit table with ratings and OpenBSD's service sequence. Receive high-water (bits 2, 11) is also level-following in effect: IRIX 6.5.30's ring console enables it, never writes it back, and a model that latched it stormed, so the bit falls when software consumes entries below the mark (**inferred** from that run on an emulated machine).
 - **Ethernet sources** (`0xf4`, bit meanings in [ethernet.md](ethernet.md#mac-control-and-interrupt-bits)): bits 0 to 5 receive timer, receive threshold, receive overflow, receive buffer overflow, receive memory error, receive parity error; bit 16 transmit empty; bits 17 to 26 retry limit, excessive deferral, late collision, giant frame, transmit buffer underflow, explicit completion, collision-counter wrap, deferral-counter wrap, transmit memory error, transmit parity error. IRIX enables all but bit 16 (`0x7fe003f`), takes `0xf4` as write-one-to-clear and writes back the whole word it read. Linux enables the receive timer and no other receive source, so a receive delivery must raise the timer source.
@@ -802,7 +801,7 @@ Which functions each board enables and where the SuperIO interrupt lands: [board
 | pin | use | boards |
 |---|---|---|
 | 0 | interrupt-output route (pin control bit 20); white lamps on Octane (active high, Linux) | Origin base I/O; Octane system board |
-| 1 | external interrupt input, edge (`eiattach`); red fault lamp on Octane (active high, **observed** on one Octane2) | Origin base I/O; Octane |
+| 1 | external interrupt input, edge (`eiattach`); red fault lamp on Octane (active high; **inferred**: owner-reported on one Octane2, not archived, see the lightbar bullet) | Origin base I/O; Octane |
 | 2, 3 | Octane board inputs: both read high in the owner's Octane2 capture (pin data `0x12d`, **observed**); OpenBSD defines pin 2 as 1 on an Octane and 0 on an Octane2, which the capture contradicts for the Octane2 | Octane system board |
 | 5 | Ethernet PHY reset (low 10 microseconds, high, 500 microseconds) | Origin base I/O |
 | 6, 7 | serial transceiver mode select, RS-232 or RS-422: pin 7 port A, pin 6 port B in the IRIX and Linux headers (OpenBSD dissents) | Origin base I/O |
@@ -930,7 +929,7 @@ The datasheet these sections draw on is the project's own earlier working note, 
   control drives RTS while the receive side has room, or this part routes loopback differently; the test cannot tell them apart (mechanism unknown; the level is a software expectation).
 - **Byte-wide access and byte-bus clocks.** The SuperIO window and the four byte-bus selects are byte-wide; no guest issues a wider access and no source says what the chip does with one. The Origin 200's
   Timekeeper at select 0 is a flat 32 KB window (the published block diagram labels it TOD / 32KB NVRAM); OpenBSD labels what it finds there a DS1742W, and the Origin 300 shows the same
-  label with the exact IP45 package and capacity unknown. The Octane's DS1687 uses select 1 as the address port and select 2 as the data port. The diagram routes that board's 1 MB flash to the Bridge,
+  label with the exact IP45 package and capacity unknown. The Octane's DS1687 (the same register set as the DS1685 die) uses select 1 as the address port and select 2 as the data port. The diagram routes that board's 1 MB flash to the Bridge,
   not the IOC3's byte bus.
 - **PCI configuration reads under Linux.** For a Bridge-attached IOC3, Linux's Bridge host driver answers configuration reads itself: a synthetic subsystem identity at `0x2c` chosen per slot from a table
   selected by the board part number read off the Bridge's own one-wire line, a manufactured interrupt pin at `0x3c`, the chip's real registers for `0x00` to `0x10` and `0x40` to `0x44`, and zero

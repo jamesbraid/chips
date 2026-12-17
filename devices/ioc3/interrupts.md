@@ -27,10 +27,10 @@ the physical wiring stays **unknown**, as boards.md records.
 
 Each output is a level. The SuperIO output asserts while any bit is set in both the status register and the enable mask and
 drops when the intersection empties, so it follows every write to either register and every event that sets or clears a
-status bit (the shipped IRIX ANDs `0x1c` with its own shadow of the enabled bits; the source's other branch ANDs it with a read of `0x20`; software expectation).
+status bit (the IP27 and IP35 builds of IRIX AND `0x1c` with their own shadow of the enabled bits; the IP30 build and the source's other branch AND it with a read of `0x20`; software expectation).
 
-The two enable addresses are one mask behind two aliases: write-one-to-set at `0x20`, write-one-to-clear at `0x24`. IRIX proves
-the set address reads back the live mask. No source reads the clear address for its value, so what it returns is **unknown**;
+The two enable addresses are one mask behind two aliases: write-one-to-set at `0x20`, write-one-to-clear at `0x24`. IRIX (the IP30 build's pending routine and the source's other branch) and Linux read
+the set address, so it reads back the live mask (software expectation). No source reads the clear address for its value, so what it returns is **unknown**;
 it would be settled by a read on hardware. The pin-control set and clear pair (`0x34`, `0x38`) is the same shape and no
 driver reads either for its value either: OpenBSD reads the set address once, straight after writing the MicroLAN enable
 bit, and discards the result (`ioc.c` lines 193-195), which reads as a flush of a posted write (inferred). Returning the live

@@ -1,7 +1,7 @@
 // @generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9
+// input sha256 7dbf603bcbeefa3ccb4db0d934e4c584e769c83c78a90ee7a33be91f51c1f5af
 // IOC3 registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -106,6 +106,11 @@ pub mod km_tx_kbd {
 pub mod km_tx_mouse {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xac;
+}
+/// Serial port A control register; port B repeats it at 0xd4. The shipped IRIX stores `0x80000000` to reset the port, `0x10180` as the record's control w (established)
+pub mod port_ctl_a {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xb8;
 }
 /// Buffer RAM index ebir (0x124): internal produce and consume positions of the transmit and receive buffers. (inferred)
 pub mod ebir_format {
