@@ -4,8 +4,11 @@ Also called: the IP35 node controller, the Origin 3000, Origin 300/350, Onyx 350
 controller), the Origin 2000 Hub's successor; the NUMAlink 3 node chip. Its units are PI (processor interface), MD (memory
 and directory), II (I/O interface), NI (network interface), LB (local block) and XB (internal crossbar).
 
-Mode: **no-spec** (no specification is held for Bedrock; the system-architecture document that was reviewed has no
-register content). Evidence: the IP35 kernel object `kernel.o` and the IP35 boot-directory objects named below,
+Mode: **no-spec** (no register specification is held for Bedrock; the one architecture document held, SGI's *Origin 3000
+System Architecture*, 108-0240-002, calls the chip the hub (p. 2-2), lists its six units and ports (pp. 2-10 to 2-17:
+two processor interfaces PI_0 and PI_1, each serving the one or two processors of a PIMM, so two or four processors per
+node; the crossbar; memory and directory; the NUMAlink 3 network interface; the Crosstown2 I/O interface; the local block)
+and has no register content; established for those statements). Evidence: the IP35 kernel object `kernel.o` and the IP35 boot-directory objects named below,
 IRIX 6.5.30. The IP35 CPU PROM image is in the census since the 2026-11-10 rerun (see "What the PROM adds" below).
 Census: [census/](census/census.md).
 Start-up of several processors by the IP35 PROM (presence bits, rendezvous waits, memory configuration): [platforms/ip35/ip35-prom-mp-presence-poll.md](../../platforms/ip35/ip35-prom-mp-presence-poll.md).
@@ -32,7 +35,7 @@ the literal plus the displacement of the load or store; a second window with lit
 (next paragraph).
 **The `window-18` space (IP35 `hubspc.o`, `nic.o`).** The node address map in the system headers shipped with IRIX 6.5.30 (read for facts, nothing copied) lays out the uncached window with the 0x90 top byte, per node, in 128 MB
 pieces for the layout this build matches: the position-independent memory alias at +0x0, the local register space at
-+0x10000000, the local boot space at +0x18000000 (the local node's boot PROM and the other devices on the node's directory bus; two PROMs at a 32 MB stride), and for another node `n` the remote register space at +0x30000000 and its boot
++0x10000000, the local boot space at +0x18000000 (the local node's boot PROM and the other devices on the node's directory bus; two PROM positions at a 32 MB stride, see the boot flash paragraph below), and for another node `n` the remote register space at +0x30000000 and its boot
 space at +0x38000000, all under the node's address bits. So `window-18` is the local boot space (software expectation from the
 header; that the IP35 objects follow its second, wider layout rather than the first is inferred from the literal values: the
 same code reads +0x10000000 offsets in the IP27 `hubspc.o` and `nic.o`, which the header's first layout puts at the start of the
@@ -51,6 +54,27 @@ read in full:
 `per_hub_init`'s store of 15 at `0x9000000030000000` plus the node bits plus `8 * slice + 192` is in the remote register
 space of the header (+0x30000000): a register at offset 0xc0 to 0xd8 of the node's registers, reached through the remote
 alias (software expectation from the header; the register's role is not read).
+
+**The boot flash behind the boot space.** The details and sources are in [platforms/ip35/boot-flash.md](../../platforms/ip35/boot-flash.md); the
+facts a model needs are these.
+- Parts: a 16 MB logical flash made of two 8 MB parts, reached through the local and remote boot spaces (US patent 6,751,698 B1;
+  established). The header's second PROM position on a 32 MB boundary agrees (software expectation). Which part sits at
+  which position, the part number and each part's capacity: **unknown**; no shipped binary reads an id (PROM 6.210 flasher, kernel
+  `cfi_probe`), and the PROM only requires a CFI query answer of at least 2 MB per part. Settled by: a photograph of the markings
+  or a board specification.
+- Command set (established, PROM 6.210 flasher `0x1fc1ef10` and its helpers): CFI query, AMD/Fujitsu command set, 16-bit capable, at most
+  four erase regions, unlock addresses `0x555` and `0x2aa`.
+- Store form (established, PROM 6.210 `0x1fc132b8` for commands and `0x1fc128a8` to `0x1fc128f4` for programming): each command or data
+  cycle is one 64-bit store of a zero-extended 16-bit value at boot-space base plus four times the byte offset of the word. Programming
+  a word is `0xaa` to `0x555`, `0x55` to `0x2aa`, `0xa0` to `0x555`, then the data word; the PROM then reads the word's low byte until it equals
+  the written byte, re-reads once when bit `0x20` is set, and fails (-2) if it still differs (`0x1fc12f1c`). A buffered form (`0xaa`, `0x55`,
+  `0x25` and the count minus one at the sector, the words, `0x29` at the sector; `0x1fc12c00` to `0x1fc12ca4`) also exists; which routine runs
+  for which CFI answer was not traced (inferred: the buffer-size field).
+- The two positions hold independent command state, because the PROM queries position 1 while running from position 0 (software
+  expectation; see the boot-flash page). Whether the local and remote boot spaces share one state is **unknown**: no source says.
+- What an absent part answers: **unknown**. The PROM's probe treats any answer without the `QRY` signature as "unknown manufacture/device
+  code" (-6); that a missing part answers something other than `QRY` is inferred only. Settled by: a read of an empty position on
+  hardware, or a board specification.
 
 That 0x92... is the node-local register space and that the low 24 bits are the register offset: inferred from the
 clustering (no named source). Many accesses add a node index (`ld` of the literal, `daddu` with a
@@ -82,7 +106,7 @@ inferred from the prefixes of the routine names that touch it (`hub_`, `hubii_`/
 | `+0x1000078` | 8 | r | 1 | `nic_get_phase_bits` |  | unknown unless the names say: see the entry |
 | `+0x1000090` | 8 | w | 7 | `sub_20ee0`, `sub_200f0`, `sub_20250`, `sub_20710`, `sub_20884`, `sub_20988` | store const 0x40 (1 sites); store const 0x64 (1 sites); store const 0x6b (1 sites); store const 0x7 (1 sites) | unknown unless the names say: see the entry |
 | `+0x1000098` | 8 | r | 9 | `sub_200f0`, `sub_20ee0`, `sub_20250`, `sub_20710`, `sub_20884`, `sub_20988` |  | unknown unless the names say: see the entry |
-| `+0x10000a0` | 4,8 | r | 6 | `cpuprom_detailed_inventory_info_add`, `prom_has_vga_support`, `sub_20250`, `chkdebug` |  | unknown unless the names say: see the entry |
+| `+0x10000a0` | 8 | r | 5 | `sub_20250`, `chkdebug`, `prom_c00000001fc04474` |  | unknown unless the names say: see the entry |
 | `+0x1000118` | 8 | w | 2 | `startkgclock`, `prof_intr` |  | unknown unless the names say: see the entry |
 | `+0x1000120` to `+0x1000128` (2 slots) | 8 | w | 2 | `acktmoclock` |  | unknown unless the names say: see the entry |
 | `+0x1000130` to `+0x1000138` (2 slots) | 8 | w | 2 | `ackkgclock` |  | unknown unless the names say: see the entry |
@@ -235,8 +259,10 @@ The same register can appear under three offsets, and none of them is a conflict
   register is listed 0x800000 above its local-alias offset and the `+0x1000000` base is not shown. Software expectation for the
   window literals and the shift (`check_ni_errors_nasid` in the IP35 `unix`, `0xc000000000058ba4`); the equivalence of
   the two alias offsets is inferred from the two pairs of accesses below.
-- **Network-interface error word.** `0xe80100` in `bedrock.h` (`+0x1e80100` here, rw) is the word a document that names
-  the hub register offset calls `0x680100`. `check_ni_errors_nasid` reads it at `0xc000000000058bc4`, reads the clear
+- **Network-interface error word.** Hub offset `0x680100` is NI_PORT_ERRORS in the public SN1 register header `hubni.h`
+  (Linux v2.5.40, the name as in the walk table below; the submodule is not initialised in this clone, so the name is
+  inferred here). The kernel reaches it through the node-indexed alias, which is `0xe80100` in `bedrock.h` (`+0x1e80100`
+  here, rw); `0x680100` in `bedrock.h` would be its local alias. `check_ni_errors_nasid` reads it at `0xc000000000058bc4`, reads the clear
   word `0x680120` (`0xe80120` in `bedrock.h`) and stores zero to it at `0xc000000000058bfc`, `0xc000000000058c8c` and
   `0xc000000000058e54`. Nothing in the kernel stores to the local alias of that word (`0x680100` in `bedrock.h`), so the
   header has no row there. The three words at `0x680108`, `0x680110` and `0x680118` of the local alias are read directly
@@ -249,10 +275,10 @@ The same register can appear under three offsets, and none of them is a conflict
   bits 52:24 against a literal mask (`.lit8` words `0x001fffffff000000` and `0x000fffffff000000` are both present; which one this
   routine loads was not resolved).
   - Error bits 52:24 all clear, port status bits 1:0 zero: the routine goes to a separate path that reads reset enable (`+0x680010`).
-    It is not taken on a one-node machine whose port status reads 1.
+    It is not taken when port status bits 1:0 read 1.
   - Error bits 52:24 all clear, port status bits 1:0 not zero: it reads processor-interface pending 1 (`+0xa0`) and acts only when
-    bit 39 or bit 40 is set (the broadcast-error pair); otherwise it returns 0 and prints nothing. A failed widget read on a one-node
-    machine therefore leaves no message from this check.
+    bit 39 or bit 40 is set (the broadcast-error pair); otherwise it returns 0 and prints nothing. A failed widget read with port status bits 1:0 not zero
+    therefore leaves no message from this check.
   - Some error bit 52:24 set: it asks the partition-id routine. A positive partition number writes zero to port errors, runs the
     port-down reset helper, reads the clear word `+0x680120` and returns 0 without printing. With no partition (zero or negative),
     bit 52 (link reset received) set and reset enable (`+0x680010`) reading 0, it prints through `cmn_err` at level 21 the line
@@ -260,8 +286,10 @@ The same register can appear under three offsets, and none of them is a conflict
     prints "Fatal NUMAlink error" (level 20) with one line per set error field and takes the fatal path.
   So the NOTICE text comes from this check, not from a processor-interface or I/O-interface error record, and only when error bit 52 is set, the partition ID is zero or negative (`<= 0`) and reset enable (`+0x680010`) reads 0. Which error record real
   silicon latches for a read that no widget answers is **unknown**: no shipped code depends on it. Port errors 0 and port status 1
-  (bit 0 set, bit 1 clear) on an uncabled one-node machine are **inferred** from a published one-node Fuel console whose installation
-  kernel took a read bus error with none of these messages (an older kernel than 6.5.30). With port status bit 1 clear the clock-tick
+  (bit 0 set, bit 1 clear) on an uncabled one-node machine are **unknown**. An earlier reading took them from a one-node Fuel console whose
+  installation kernel took a read bus error with none of these messages, but no held capture shows that (the cached Fuel
+  console pages show a PROM bus-error dump and a normal IRIX boot only), so it cannot be cited. A held console of an
+  IP35 kernel taking a bus error on a one-node machine, or a read of `+0x680000` and `+0x680100` on one, would settle it. With port status bit 1 clear the clock-tick
   statistics read of `+0x680120` is skipped; the boot-time reads of `+0x680120` discard their value, so the reset values of
   `+0x680100` and `+0x680120` are not constrained by boot (the statistics paths were not re-read in this pass; inferred).
 - **Migration threshold.** `0xfc0040` in `bedrock.h` is `+0x1fc0040`, which by the alias rule above is hub register offset
@@ -478,7 +506,8 @@ local alias (`+0x1000000`, II at `+0x1400000`) and at a node-indexed alias (`+0x
 `hub_error_init`, `hub_error_clear` and `save_hub_err` visit a second PI register file at `+0x200000` above the
 first (software expectation: the 0x200000 addend is in each routine). That there are two PIs, each with a CPU A and a CPU B
 side, is software expectation by the table strings ("Processor interface 0", "Processor interface 1", "CPU A", "CPU B") and
-by the `BEDROCK PI %d ... %c` print formats. All registers are read and written as 64-bit doublewords.
+by the `BEDROCK PI %d ... %c` print formats. The kernel and PROM read and write every register here as a 64-bit doubleword (the 4-byte reads at `+0xa0` and `+0x9c` are
+boot-space words, see the `window-18` space); consumers that split a register into 32-bit halves are under Byte order.
 
 ### Graded register table
 
@@ -597,13 +626,23 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
    paths. Its continuation into `hub_ioerror_handler` is inferred: the table targets are not dumped, and the routine
    has no direct call to that name.
    Which CRB error code a refused write to a nonexistent widget, to a protected region or to a full request buffer
-   produces: unknown.
+   produces: unknown; the kernel only decodes the code, it never selects one. Settled by: a Bedrock I/O-interface specification,
+   or, on a node controller, one guarded write to each of the three targets followed by a read of CRB entry A bits 54:52
+   (`+0x400 + 0x20i`); a physical test, so it needs the owner's agreement.
 5. **Protected-region replies.** The strings "Protection error response" and "Vector response timeout" are not Bedrock
    error texts: they are entries of the table of return-code texts for the router vector routines (return codes -6 and -7;
    see the Hub page, "The texts for the vector routines' return codes"; software expectation). The kernel also prints protection-index,
-   protection-value and protection-rights ECC fields in its memory/directory error decode (strings only; those routines were
-   not read). Which of the status 0 types a protection violation of memory sets, and whether it is the same as the poisoned
-   access violation (type 4) or the access error (type 0): unknown.
+   protection-value and protection-rights ECC fields in its memory/directory error decode: directory error register bits 54:52
+   (bad protection index), 51:48 (bad protection value) and 60 and 62 (correctable and uncorrectable protection rights ECC),
+   from the print strings (strings only; `show_hub_md_err` was not read). Those name a damaged protection entry, not a denied access.
+   Which of the status 0 types a protection violation of memory sets, and whether it is the poisoned access violation (type 4)
+   or the access error (type 0): **unknown**. IRIX does not rely on it. Its cached-read bus-error handler (`kernel.o`
+   `handle_cac_buserr`, `0x1d8b0`, read in full; case table of eight entries by type, with type 2 calling the memory error
+   log) checks page privileges (`error_check_memory_access`, `0x1c738`: page present, then `memory_write_accessible` or
+   `memory_read_accessible`, giving the "No write privileges" and "No read privileges" warnings) only when no matching spool
+   record exists, and it never asks which type a privilege denial would have latched (software expectation). Settled by: a
+   Bedrock memory/directory or processor-interface specification, or a guarded load and store to a page with those
+   privileges removed, then a read of status 0 bits 2:0; a physical test.
 
 ### Interrupts
 
@@ -613,7 +652,14 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
   all 35 bits there).
 - **II error interrupt.** `hubii_eint_init` reserves a level at run time (`intr_heuristic`, name "HUB IO error
   interrupt"), connects `hubii_eint_handler` and stores level, PI side, node and bit 24 in `+0x138`. The level
-  number is chosen at run time: unknown from the object. The handler reads status (`+0x8`) first: bit 32 set means
+  number is chosen at run time, but its rule is read. `hubii_eint_init` (`kernel.o` `0x17f08`, read in full) calls
+  `intr_heuristic` with no device descriptor, "any bit" (-1) and the error-interrupt flag (4), then stores the returned level
+  with its low seven bits in `+0x138` bits 6:0. The reserving routine (`0x1eea8`, read in full) takes the lowest level not yet
+  reserved in the second pending bank (base 64) when the flag is set. The shipped table of fixed levels (`hardwired_intr`,
+  `.data` `0x1e98`, 25 entries) reserves bank-1 levels 102 to 106, 118 to 127 and none below 102, so the first free level is
+  64 on a node where no earlier error-interrupt reservation took it (software expectation for the rule; the value 64 is
+  inferred, since the order of other reservations on a booted node was not traced). The IRIX 6.5.7 SN0 source makes the same
+  call. To settle the value: the stored `+0x138` bits 6:0 or the kernel's interrupt map on a booted node. The handler reads status (`+0x8`) first: bit 32 set means
   the link failed (reason from bits 9, 5, 4 or from `+0x1e8`), otherwise it processes the CRB and PRB entries, writes
   `0xffffff` to `+0x1f8` and clears bit 28 of `+0x138`.
 - **Network interface error interrupt.** `hubni_eint_init` connects the handler with vector 126 (software expectation: the
@@ -880,23 +926,52 @@ Evidence and the PROM routines in full: [config-write-timing.md](../hub/config-w
 **Where reset values come from.** The shipped Origin 350 PROM 6.210 carries a table of every Bedrock register's fields with a system reset
 initial value per field (its entries start at image offset `0x15ede8`; the `reset_from` of each register names its entry). A register gets a
 reset in the units only when every non-reserved field has a value in that table, it is readable and no placeholder mode stands in for a real
-one; reserved fields read as zero. That gives 262 Bedrock registers an **software expectation** reset: 46 in the shared unit, 63 in the processor
+one; reserved fields read as zero. That gives 262 Bedrock registers a reset rated **software expectation** (the shipped PROM states the value; that the silicon holds it is inferred, below): 46 in the shared unit, 63 in the processor
 interface, 40 in the memory/directory unit, 36 in the I/O interface, 35 in the crossbar interface, 31 in the local block and 11 in the network
-interface (the extracted values are kept in the repository's Bedrock reset-value table). The table's layout is the vendor's register-description format, which has no
+interface (the extracted values and the entry each came from are kept in `tools/configs/bedrock-resets.json`, and each register's `reset_from` in
+the units' `registers.toml`). The table's layout is the vendor's register-description format, which has no
 public counterpart for the Bedrock, so no second source confirms the values; the Hub's table, which the public IRIX tree does state, matches the
 Origin 2000 PROM image. The registers that stay **unknown** are write-only triggers (NMI, inter-processor interrupt and pending-set registers),
 the error status and spool registers whose fields lack a value in the table, the performance and debug-select registers, and the spurious
 message and test registers; the `per_hub_init` and `hub_error_init` stores (above) state what the driver sets, not what the chip powers up with.
 Whether the table's value is what the silicon holds after a real reset is **inferred**, not measured.
 
+**Which set a model takes.** The QEMU manual page for the Bedrock (`docs/system/mips/sgi/hardware/bedrock.rst`) says the public headers give
+almost no reset values and rates most of the model's *approximation*; it cites the PROM table for only a few individual registers and, for the processor interface, says the header states no reset value. The table is the better basis wherever
+it has a value: a model resets each of these 262 registers to the table value and keeps its own choice, rated *approximation*, only for the
+registers the table leaves unknown. The table value is a firmware-supplied expectation, not a silicon read, so a measurement overrides it. Example of a
+difference: PI `+0x38` (request-buffer scale factor) is `0x64` in the table; the model resets it to 0.
+
 **What would settle the rest.** Settling test: in the IP35 PROM image (unpack it with `retools/tools/prom/promkit unpack`), list each routine that loads a Bedrock
-register before any store to the same register in the same routine, using `hostfacts.py` on the unpacked segments; a first load
-before a write is the only software-visible trace of a reset value. A register with no such load ends as unknown with no software
-dependency. A hardware reference or a read on a node controller before the PROM runs would settle the rest.
+register before any store to the same register in the same routine; a first load before a write is the only software-visible trace
+of a reset value. A register with no such load ends as unknown with no software dependency. Run so far on the census sites
+(`census/census-sites.tsv`, ordered by address inside each PROM pseudo-function, so a branch or loop can reorder real execution) and
+only for the 46 table-valued registers of the shared unit: the PROM reaches 20 of them, and for 15 a PROM routine's first access is a load:
+`+0x20`, `+0x40`, `+0x98`, `+0xa0`, `+0x420`, `+0x30100`, `+0x400128`, `+0x600000`, `+0x604200`, `+0x608008`, `+0x608010`, `+0x7a0000`,
+`+0x7a0008`, `+0x7c0018` and `+0x7e0018` (bits 23:0 of the window address). These are candidates only: six of them are identity or
+live-status registers whose load returns state, not a reset value (`+0x20`, `+0x40`, `+0x98`, `+0xa0`, `+0x600000`,
+`+0x30100`), and none of the 15 has yet been traced to a decision the PROM takes on the value. A candidate that is traced becomes
+**inferred** for that register; until then every table value is a software expectation. The other five (`+0x108`, `+0x400110`,
+`+0x4001f8`, `+0x608000`, `+0x790010`) have no PROM load before a store, and the remaining 26 have no PROM access: no PROM dependency.
+The other units' registers (PI, MD, II, XB, LB, NI) were not run. A hardware reference or a read on a node controller before the PROM
+runs would settle the rest.
 
 ## Open
 
-See questions/README.md: block boundaries, indexed families, the PROM window base, the `window-18` space, and the error-register questions listed there (what a refused widget read latches, the clear semantics of the status registers, the error spool entry layout, the protection-reply types, the interrupt level numbers).
+Each item has its entry in [questions/README.md](../../questions/README.md). All need a Bedrock register specification or a hardware
+read unless a route is named.
+
+- Block boundaries and indexed families: that the unit labels in the walk table are the hardware's blocks, and the node or block index
+  many accesses add (the scan does not follow it). Route: read the index arithmetic of the indexed sites; then a specification.
+- Boot-space words `+0x78`, `+0xa0` and `+0xa4` (see the `window-18` space): who writes them and what `+0xa0` and `+0xa4` hold.
+  Route: a PROM or node-board routine that stores them, not yet found.
+- Refused widget read: which error record the silicon latches for a read no widget answers (see the error registers).
+- Error status clear: what a second error does to a status word whose valid bit is still set beyond the overrun bit, and whether a
+  read of a clear address has any effect.
+- Pending bits 29 to 34: what raises them beyond their names.
+- Protection violations: the status 0 type or CRB error code a memory or widget protection violation produces (see "What sets each bit").
+- Error spool: that the hardware writes the entries (inferred), and the entry layout beyond the kernel's printer.
+- Performance registers (`+0x40200` to `+0x40210`, `+0x50200` to `+0x50210`): fields and reset values.
 
 ## Unit pages and answers
 
