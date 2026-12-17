@@ -38,8 +38,14 @@ controller and has no register page of its own; its identity, drivers and what i
 - The IRIX driver header names the same silicon (PCI revision 5) a 1040B version 2, OpenBSD's table calls it an ISP1040C and the
   hardware inventory prints `QL1040B (rev. 2)`; three names for one part. The parenthesised "rev. 2" is the sub-version letter, not the PCI
   revision byte: reporting PCI revision 2 would present a plain ISP1040 to OpenBSD, which sets the 60 MHz clock from revision 2 up, so
-  the misnaming would not fail loudly. The revision encoding (PCI configuration byte 5, chip register 6) is unverified against hardware
+  the misnaming would not fail loudly. The PCI revision ID (PCI configuration offset 8) is unverified against hardware
   (software expectation, IRIX 6.5.30 `sys/ql.h` and 6.5.7 `ql.c`; OpenBSD table; no programming manual for this part is held).
+- **Two revision fields, one name each.** The *PCI revision ID* is the byte in PCI configuration space that IRIX and OpenBSD read. The
+  *hardware revision* is the low four bits of the chip's own bus configuration 0 register (offset `0x04`), which Linux reads. The three
+  drivers' part tables line up exactly one apart: Linux's hardware-revision values 1 to 6 are the ISP1020, 1020A, 1040, 1040A, 1040B and
+  1040C, and OpenBSD's PCI revision IDs 0 to 5 name the same six parts in the same order, so the hardware revision is the PCI revision ID plus one.
+  Inferred: no source states the relation, and IRIX's own table uses the PCI revision ID with different part names (`1040BV2` at 5, where
+  OpenBSD says 1040C). The model's bus configuration 0 read, PCI revision plus one, is consistent with this.
 
 - Software expectation (IRIX 6.5.30 object and IRIX 6.5.7 source, the driver's init sequence, [completions.md](completions.md#init-sequence)): the IRIX driver sends the set-clock-rate command with 60 for this PCI identification whatever the revision byte is. OpenBSD's `qlw` instead sets 60 MHz only from PCI revision 2 up. The two rules give the same answer on a revision 5 part, so the firmware sees 60 either way on this machine. Inferred: a revision byte below 2 would be the only case where they differ. The unconditional reading is as an earlier datasheet reported it and was not re-read for this page.
 - Linux reads the hardware revision field of configuration register 0 only to decide the FIFO
@@ -163,6 +169,19 @@ source.
   (`ql_service_interrupt`). So the PROM expects `0x5555` back from mailbox 5 before queue set-up and the
   producer count afterwards: a model must keep both behaviours on that one register. Software
   expectation; hardware reset behaviour of the register is unknown.
+- **Register names for the queue pointers.** This page numbers registers by the chip's own layout: mailbox *n* is at `0x70 + 2n`. The
+  Octane PROM's 16-bit accesses reach each register at the offset with bit 1 flipped (see the Octane bullet under bus resets), so the
+  same register has two numbers:
+
+  | Register | This page's offset | Octane PROM's offset | Use |
+  |---|---|---|---|
+  | mailbox 0 | `0x70` | `0x72` | command opcode and completion status |
+  | mailbox 1 | `0x72` | `0x70` | first operand |
+  | mailbox 4 | `0x78` | `0x7a` | request queue in-pointer, written by the driver after queuing entries |
+  | mailbox 5 | `0x7a` | `0x78` | response queue in-pointer, read in the interrupt routine; the driver writes its out-pointer back to it |
+
+  The Octane paragraph's "request pointer at `0x7a`, response pointer at `0x78`" is therefore mailbox 4 and mailbox 5, as the Linux
+  driver and the IRIX standalone driver use them. Software expectation (IRIX standalone driver, Linux `qla1280.c`).
 
 ## DMA addresses and byte order
 
@@ -303,7 +322,7 @@ Marks: established means a standard or vendor document states it; inferred follo
   same (established for the NVRAM setting; that the mailbox value triggers the same hold is inferred, since the mailbox parameter shares its
   name and value). The command completes promptly (inferred: OpenBSD allows it 400 ms and NetBSD 100 ms yet both pass 3 s or more). No
   end-of-delay event exists among the asynchronous codes the drivers handle (`0x8001` to `0x8004`, `0x8020`, `0x8021`; inferred). Unknown:
-  whether a driver-issued `0x0018` posts `0x8001`; whether a command issued during the hold is held, refused or failed; and whether the
+  whether a driver-issued `0x0018` posts `0x8001`; whether a command issued during the hold is held, refused or failed (a QLogic programming manual or a bus trace of a command sent during the delay would settle it; the QEMU model holds such a command until the delay ends, which is one reading of the unknown; the hold is per bus there, and the one-bus ISP1040 makes that moot); and whether the
   firmware sends a reset completion (`0x0004`) for a command in selection or not yet started. The drivers establish only that they
   handle a reset completion. SCSI-2 recommends at most 250 ms from a hard reset until a target can answer selection (clause 5.7) and
   requires no initiator wait.
