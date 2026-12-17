@@ -1,11 +1,11 @@
 <!-- generated from devices/uv_bau/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 abb16c8c54f7a55e15b0797861016843cbb3aba061a1ce70a2c0e3a3504bb8f4 -->
+<!-- input sha256 7b784fec6a468f4ab8f5bf817006cf071c564c28281bd0f3d53d082224c26387 -->
 
 # UV broadcast assist unit (BAU): descriptor, payload queue and constants
 
-The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is inferred.
+The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is software expectation.
 
 Unit `uv_bau`, macro prefix `UV_BAU`.
 Default source: Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL).
@@ -29,7 +29,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Word `DESC_HDR_HI`
 
-High dword of the UV2 and UV3 message header, bit positions counted from the dword (header bit minus 64).
+High dword of the UV2 and UV3 message header at descriptor bytes 0x28 to 0x2f (the 16-byte header starts at 0x20: the driver's struct places it after the 32-byte distribution vector), bit positions counted from the dword (header bit minus 64).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ High dword of the UV2 and UV3 message header, bit positions counted from the dwo
 
 ### Word `DESC_HDR_LO`
 
-Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload.
+Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27 and the high dword DESC_HDR_HI at 0x28 to 0x2f: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -162,7 +162,7 @@ Destination queue entry, bytes 16 to 23.
 | `UV2_DESC_DEST_PUT_ERR` | 0x7 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | UV2 descriptor state: destination side put failed. |
 | `UV2_DESC_DEST_STRONG_NACK` | 0x5 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | UV2 descriptor state: destination rejected the interrupt. |
 | `UV2_DESC_DEST_TIMEOUT` | 0x4 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | UV2 descriptor state: software ack timeout at the destination. |
-| `UV2_DESC_IDLE` | 0x0 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | UV2 and later: status from the three status registers combined as error, busy, aux error: idle. |
+| `UV2_DESC_IDLE` | 0x0 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | UV2 and later: status code with bit 2 error, bit 1 busy, bit 0 aux error (the driver shifts the two status-register bits left by one and ORs the aux bit from status register 2 on UV4 only): idle. |
 | `UV2_DESC_SOURCE_TIMEOUT` | 0x6 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | UV2 descriptor state: source side timeout. |
 | `UV2_ENDPOINT_COMMAND` | 0x28 | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | Command code of the endpoint interrupt message on UV2 and later. |
 | `UV2_SOFT_ACK_PERIOD` | 0xf | established | Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL) | Soft ack timeout period the driver programs on UV2 and UV3. |

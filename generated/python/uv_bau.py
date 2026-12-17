@@ -1,7 +1,7 @@
 """generated from devices/uv_bau/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 abb16c8c54f7a55e15b0797861016843cbb3aba061a1ce70a2c0e3a3504bb8f4
+input sha256 7b784fec6a468f4ab8f5bf817006cf071c564c28281bd0f3d53d082224c26387
 UV broadcast assist unit (BAU): descriptor, payload queue and constants"""
 
 UNIT = 'uv_bau'

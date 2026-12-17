@@ -1,13 +1,13 @@
 // @generated from devices/uv_bau/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 abb16c8c54f7a55e15b0797861016843cbb3aba061a1ce70a2c0e3a3504bb8f4
+// input sha256 7b784fec6a468f4ab8f5bf817006cf071c564c28281bd0f3d53d082224c26387
 // UV broadcast assist unit (BAU): descriptor, payload queue and constants
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// High dword of the UV2 and UV3 message header, bit positions counted from the dword (header bit minus 64). (established)
+/// High dword of the UV2 and UV3 message header at descriptor bytes 0x28 to 0x2f (the 16-byte header starts at 0x20: the driver's struct places it after  (established)
 pub mod desc_hdr_hi {
     pub const WIDTH: u32 = 64;
     pub mod command { // bits 63:56, established
@@ -61,7 +61,7 @@ pub mod desc_hdr_hi {
         }
     }
 }
-/// Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27: the message header follows the 32-byte distribution vector and precedes th (established)
+/// Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27 and the high dword DESC_HDR_HI at 0x28 to 0x2f: the message header follows  (established)
 pub mod desc_hdr_lo {
     pub const WIDTH: u32 = 64;
     pub mod swack_flag { // bits 52:52, established

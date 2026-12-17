@@ -1,7 +1,7 @@
 unit = "uv_bau"
 prefix = "UV_BAU"
 title = "UV broadcast assist unit (BAU): descriptor, payload queue and constants"
-doc = "The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is inferred."
+doc = "The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is software expectation."
 from = "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
 public_from = ["Linux v5.3 SGI UV"]
 
@@ -28,7 +28,7 @@ DS_IDLE = { value = 0, grade = "established", doc = "UV1 two-bit descriptor stat
 DS_ACTIVE = { value = 1, grade = "established", doc = "UV1 descriptor status: active." }
 DS_DESTINATION_TIMEOUT = { value = 2, grade = "established", doc = "UV1 descriptor status: destination timeout." }
 DS_SOURCE_TIMEOUT = { value = 3, grade = "established", doc = "UV1 descriptor status: source timeout." }
-UV2_DESC_IDLE = { value = 0, grade = "established", doc = "UV2 and later: status from the three status registers combined as error, busy, aux error: idle." }
+UV2_DESC_IDLE = { value = 0, grade = "established", doc = "UV2 and later: status code with bit 2 error, bit 1 busy, bit 0 aux error (the driver shifts the two status-register bits left by one and ORs the aux bit from status register 2 on UV4 only): idle." }
 UV2_DESC_BUSY = { value = 2, grade = "established", doc = "UV2 descriptor state: busy." }
 UV2_DESC_DEST_TIMEOUT = { value = 4, grade = "established", doc = "UV2 descriptor state: software ack timeout at the destination." }
 UV2_DESC_DEST_STRONG_NACK = { value = 5, grade = "established", doc = "UV2 descriptor state: destination rejected the interrupt." }
@@ -40,7 +40,7 @@ UV2_SOFT_ACK_PERIOD = { value = 15, grade = "established", doc = "Soft ack timeo
 [words.DESC_HDR_LO]
 width = 64
 grade = "established"
-doc = "Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload."
+doc = "Low dword of the UV2 and UV3 message header (descriptor bytes 0x20 to 0x27 and the high dword DESC_HDR_HI at 0x28 to 0x2f: the message header follows the 32-byte distribution vector and precedes the payload, in the driver's struct order). Only fields the driver sets or reads are listed; the rest are reserved or payload."
 [words.DESC_HDR_LO.fields]
 base_dest_nasid = { bits = [14, 0], grade = "established", doc = "Nasid of the first destination in the distribution vector." }
 dest_subnodeid = { bits = [19, 15], grade = "established", doc = "Must be 0x10, the local block." }
@@ -52,7 +52,7 @@ swack_flag = { bits = [52, 52], grade = "established", doc = "Destination interr
 [words.DESC_HDR_HI]
 width = 64
 grade = "established"
-doc = "High dword of the UV2 and UV3 message header, bit positions counted from the dword (header bit minus 64)."
+doc = "High dword of the UV2 and UV3 message header at descriptor bytes 0x28 to 0x2f (the 16-byte header starts at 0x20: the driver's struct places it after the 32-byte distribution vector), bit positions counted from the dword (header bit minus 64)."
 [words.DESC_HDR_HI.fields]
 fairness = { bits = [13, 11], grade = "established", doc = "Usually zero." }
 sequence = { bits = [29, 14], grade = "established", doc = "Message sequence number." }

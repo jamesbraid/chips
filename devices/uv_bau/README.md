@@ -6,8 +6,8 @@ The BAU sends one message to many hubs at once and tracks acknowledgements. Linu
 to the processors of other blades. Registers sit in the hub maps ([uv1](../uv1/README.md) to [uv4](../uv4/README.md);
 names starting `lb_bau_` and `bau_`); [registers.toml](registers.toml) here holds the descriptor and queue layouts and
 constants. Source: Linux v5.3 `arch/x86/include/asm/uv/uv_bau.h` and `arch/x86/platform/uv/tlb_uv.c` (GPL, SGI-written;
-only v5.3 was read, and the driver is absent from later kernels). Every `linux-5.3` citation on this page is the same tree. Grades are **established** for what the driver programs and **inferred** where a position
-follows from bitfield order. UV5 has no BAU registers in the header.
+only v5.3 was read). The driver was removed in Linux 5.10 (commit `39297dde7390`, "x86/platform/uv: Remove UV BAU TLB Shootdown Handler", 2020-10-07; the v5.10 tag has no `tlb_uv.c`), so later kernels carry no BAU code. Every `linux-5.3` citation on this page is the same tree.
+Grades: the values and bit positions the driver defines are **established** as the driver's definitions (as in [registers.toml](registers.toml)); a position that follows only from bitfield order is **inferred**; the sequences and role text on this page are **software expectation** (what the driver does, not a hardware requirement). UV5 has no BAU registers in the header.
 
 ## Registers the driver touches
 
@@ -34,8 +34,12 @@ follows from bitfield order. UV5 has no BAU registers in the header.
 3. Initialise: write 1 shl 63 to activation control on every hub, and 1 to `bau_data_broadcast` on UV2 and later.
 4. Send: set bits of the destination vector (bit *n* is node base plus 2n), message type regular, sequence number;
    write push plus the per-cpu set index to activation control (local window); poll the two status bits for the set
-   (idle, busy, destination timeout, strong nack, source timeout, put error); retry as message type retry, falling
+   (idle, busy, destination timeout, strong nack, source timeout, put error; see below); retry as message type retry, falling
    back to IPIs on repeated timeouts.
+   Status decode on UV2 and later: the 3-bit code is error (bit 2), busy (bit 1), aux error (bit 0), values 0, 2, 4, 5, 6, 7 (`UV2_DESC_*`).
+   UV2 and UV3 read only the two bits per descriptor in status registers 0 and 1 (low bit busy, high bit error) and leave the aux bit
+   zero, so a strong nack reads as a destination timeout and a put error as a source timeout; UV4 also reads the descriptor's
+   bit in status register 2 for the aux bit (`read_status`, linux-5.3 `tlb_uv.c`). The UV1 codes (`DS_*`) are the two bits as read.
 5. Receive: the destination hub writes the message into its queue with the software-ack vector in byte 15 and raises the
    configured interrupt; the handler flushes the TLB per message, clears the matching ack bits through the alias and
    advances through the queue.
@@ -52,7 +56,7 @@ the driver's bit comments and bitfield order (linux-5.3 `uv_bau.h`).
 
 Distribution vector, 32 bytes: one bit per destination, even node ids from the base.
 
-**Header, UV2 and UV3 form:** [registers.toml](registers.toml) (`DESC_HDR_LO`, `DESC_HDR_HI`).
+**Header, UV2 and UV3 form:** [registers.toml](registers.toml) (`DESC_HDR_LO` at descriptor byte 0x20, `DESC_HDR_HI` at 0x28).
 
 **Header, UV1 form** (`DESC_HDR_UV1_LO`, `DESC_HDR_UV1_HI`), header bit numbers:
 
@@ -78,7 +82,7 @@ Distribution vector, 32 bytes: one bit per destination, even node ids from the b
 | 106 | chaining | next descriptor is part of this activation |
 | 127:107 | reserved | must be zero |
 
-The 24 bits 81:58 of the UV1 header (bits 28:21 on UV2 and UV3: replied_to at 21, msg_type 24:22, canceled 25,
+The 24 bits 81:58 of the UV1 header (bits 44:21 on UV2 and UV3: replied_to at 21, msg_type 24:22, canceled 25,
 unused 44:26) are copied in order into queue bytes 12 to 14, eight bits per byte, lowest bit first; the UV1 sequence
 (bits 56:41, and 93:78 on UV2 and UV3) goes to queue bytes 16 and 17. The copy rule is the driver's own comment on the
 queue entry struct, not a hub reference (inferred). The prose block above that struct gives the UV2 sequence as "bits
