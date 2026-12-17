@@ -72,6 +72,10 @@ unit had one fitted. The listing shows no function at slot 4. The [IOC3 page](..
 the chip's own functions behind each slot.
 The `hinv -v` lines print each function's PCI adapter vendor and device in decimal: vendor 4215, device 4128 for the SCSI controllers (`0x1077:0x1020`, the QLogic ISP10x0 family), vendor 4265 device 3 for the IOC3s (`0x10a9:0x0003`) and vendor 4265 device 5 for RAD1 (`0x10a9:0x0005`). The second listing in the owner's thread covers only this board's Bridge and shows no other function, so the five slots above are the whole of it (established, [4]).
 
+## PCI placement on the plain BaseIO
+
+No `hinv -v` of a plain BaseIO is held, so its placement is inferred from the shared base board: the BaseIO-G is the plain board's base design plus the MediaIO daughtercard [1], so the base functions sit where the BaseIO-G table above puts them. The two QLogic SCSI controllers are at Bridge PCI devices 0 and 1 and the board IOC3 is at device 2; devices 4, 6 and 7 carry no function, because those slots are the genlock position, the MediaIO IOC3 and RAD1, none of which the plain board has (inferred). The IOC3 at device 2 is also what IRIX's standard-board subdevice word assumes ([Subdevice enable word](#subdevice-enable-word-irix), software expectation). A PCI configuration dump or an IRIX `hinv -v` from a plain BaseIO (part 030-1124) would settle it.
+
 ## Chips on the board
 
 These come from published photographs of two MediaIO-bearing units and one base board [7]. Chip markings
@@ -220,7 +224,16 @@ Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the I
 ## Panel connectors
 
 These are the connectors of the BaseIO-G panel, as the Onyx2 Deskside owner's guide [2] and the theory manual [1] list them.
-The plain BaseIO's panel is described only in part; its details are not in the sources reviewed.
+The plain BaseIO's panel, from the Origin2000 Deskside Owner's Guide [13] (Figure 2-12 and Table 2-3, printed pages 26 and 27, and the serial port figure on page 47), has these connectors and no others (established, from the figure and the table):
+
+| Connector | Count and kind | Driven by | Grade |
+|---|---|---|---|
+| 10/100 Ethernet | one RJ-45 jack, with two activity LEDs on the jack and four LEDs above it (SCSI activity, 100 Mb/s, duplex, link) | Board IOC3 | established ([13]); chip inferred |
+| Serial | two 9-pin D-shell ports, RS-232 or RS-422: `tty_1`, marked Console, and `tty_2`, the additional serial port | Board IOC3 UART | established ([13]) |
+| SCSI, external | one 68-pin, single-ended, Ultra SCSI or SCSI-2 | one of the two SCSI controllers | established ([13]) |
+| Real-time interrupt in and out | two jacks, labelled Interrupt in and Interrupt out | Bridge, see Interrupt paths | established ([13]) |
+
+The plain panel shows no keyboard, mouse or parallel connector, which agrees with [3]. The guide's table prints only the Ethernet, serial and SCSI connectors and calls the serial connector a 9-pin DIN; the figure shows 9-pin D-shell connectors, which is what this page records.
 
 | Connector | Count and kind | Driven by | Grade |
 |---|---|---|---|
@@ -312,6 +325,9 @@ Both SCSI controllers report single-ended, as noted above.
 
 [12] Public Usenet post on comp.sys.sgi.graphics, July 1998, message `<35AB0320.794B@kyb.tuebingen.mpg.de>`,
      an owner's report of keyboard and mouse pairs on two BaseIO assemblies.
+
+[13] Silicon Graphics, *Origin2000 Deskside Owner's Guide*, document 007-3453-002. The BaseIO panel figure and
+     connector table (printed pages 26 and 27) and the serial port figure (page 47).
 
 ## Behaviour checklist
 
