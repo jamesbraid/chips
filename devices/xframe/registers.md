@@ -1,7 +1,7 @@
 <!-- generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 57698b164c3e91e1a35b7cb4d20727ca0b92f9af43e174b8201b44f958e23bea -->
+<!-- input sha256 d82c327efd3b764e2088fa78c81716f3a42cf8b238ec371c207f650d7dae77c8 -->
 
 # Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 
@@ -16,7 +16,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `ADAPTER_STATUS_OFFSET` | 0x108 | inferred | Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c) | Offset of the 64-bit adapter status. The two fault bits below are in its upper half, the 32-bit word at 0x10c, where the IRIX link-start poll tests them (mask 0x3000000 on that word). |
+| `ADAPTER_STATUS_OFFSET` | 0x108 | inferred | Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c) | Offset of the 64-bit adapter status. Low half (bits 31:0) at 0x108, high half (bits 63:32) at 0x10c, the word order the IRIX driver uses for its other 64-bit registers. The two fault bits below are in the high half, where the IRIX link-start poll tests them (mask 0x3000000 on the word at 0x10c). Whether the card presents the halves in that order is unknown. |
 | `ADAPTER_STATUS_RMAC_LOCAL_FAULT` | 0x100000000000000 | inferred | OpenBSD xge driver (RMAC_LOCAL_FAULT); Linux s2io driver (s2BIT(7)) | Local-fault bit of the adapter status word, bit 56. The link is up when this bit and the remote-fault bit are both clear. |
 | `ADAPTER_STATUS_RMAC_REMOTE_FAULT` | 0x200000000000000 | inferred | OpenBSD xge driver (RMAC_REMOTE_FAULT); Linux s2io driver (s2BIT(6)) | Remote-fault bit of the adapter status word, bit 57. The link is up when this bit and the local-fault bit are both clear. |
 | `DESCRIPTOR_PAGE_BYTES` | 0x1000 | inferred | Linux s2io driver (descriptor pages) | Size of one descriptor page. Pages chain to the next page by a physical pointer. |

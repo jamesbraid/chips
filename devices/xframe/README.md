@@ -18,13 +18,13 @@ A software expectation is not a measurement. Where the held sources disagree, or
 - The card is universal-voltage and PCI 2.3 compatible, so it can sit in a 5 V slot and negotiate conventional PCI (established for the universal 3.3 V and 5 V signalling and PCI 2.3 compliance by the guide, printed p. 2; the PCI-X negotiation is inferred from the drivers).
 - The guide (007-4669-003, printed p. 1) lists these supported systems: Altix XE, Altix 4700, 450, 3000 and 350, Prism, Origin 350, Onyx 4 and 350, Origin 3000 with an IX or PX brick, Onyx 3000 and Tezro (established). Origin 200 and Origin 2000 are not on the list (established as an absence from that list).
 - No IRIX source for the xg driver is held. The IRIX source trees held (6.5.5 and 6.5.7, 1999 and 2000) predate the card by years (the guide's first revision is dated May 2004 by one earlier record; not re-checked against the guide's front matter), and a name search finds no xg, Xframe or Neterion driver in them. So the contract cannot rest on IRIX source; it rests on the public drivers, the guide, and the driver object (software expectation, from the object's disassembly).
-- The SGI card's subsystem device ID is not established by any held source (unknown).
+- The SGI card's subsystem device ID is not established by a capture. The IRIX xg driver object's probe table has two entries, each with vendor `0x17d5` and the subsystem pair `0x10a9`, `0x8020` stored after the device ID: device `0x5731` and device `0x5831` (software expectation, from the table at the start of the object's data section; the routine that registers the driver reads only the vendor and device words, so the subsystem pair is the table's entry, inferred to be what the SGI card reports).
 - PCI identity (inferred, from the public drivers; the constants table does not list it). Vendor `0x17d5`, Neterion (formerly S2io). Device `0x5831` is the Xframe I in its single-function form (Linux `PCI_DEVICE_ID_S2IO_UNI`, OpenBSD `PCI_PRODUCT_NETERION_XFRAME`); Linux also matches `0x5731` for the Xframe I's alternate (`WIN`) form. The Xframe II is `0x5832` (`0x5732` alternate). The SGI card's own device ID is not held, so `0x5831` is the expectation for an SGI Xframe I, not a read of one.
 - Subsystem vendor `0x10a9` is SGI's public PCI vendor ID (Linux `PCI_VENDOR_ID_SGI`). That the SGI card reports it as its subsystem vendor, rather than a Neterion ID, is not established by any held source (unknown). A configuration-space dump of the card would settle it.
 
 ## Interrupts
 
-**Delivery.** The OpenBSD driver uses legacy PCI INTx, one line at attach (inferred). The Linux driver supports INTA, MSI and MSI-X and defaults to MSI-X. The `XMSI_ADDRESS` register and its swap-enable bits carry the MSI setup (inferred). Whether MSI reaches the CPU through the Bridge is unknown.
+**Delivery.** The OpenBSD driver uses legacy PCI INTx, one line at attach (inferred). The Linux driver supports INTA, MSI and MSI-X and defaults to MSI-X. The `XMSI_ADDRESS` register and its swap-enable bits carry the MSI setup (inferred). Whether MSI reaches the CPU through the Bridge is unknown: the IRIX driver is not seen to program `XMSI_ADDRESS` for delivery, so a guest run of the card with a Linux kernel that enables MSI on an Origin 350 or Onyx 350, or the Bridge or PIC specification's text on inbound PCI writes, would settle it.
 
 **Level or pulse, and the clear rule.** Whether the card's INTx pin is a level that the card itself drops, or a pulse, is unknown, and the held sources do not measure it. The IRIX driver gives the guest-side sequence (software expectation, from the whole interrupt routine of the 6.5.30 xg object):
 
@@ -52,7 +52,7 @@ The public Linux header gives the general-status roll-up bit for the TXPIC leaf 
 
 The scheduled source does not touch the GPIO link source or the MAC link latch (inferred, from the IRIX driver's behaviour). It therefore keeps the watchdog fed without a carrier change.
 
-**The period.** The IRIX driver computes the timer period at run time from the PCI bus speed. The public header marks the period as to-be-determined. The held sources do not give a value (unknown). The driver needs only an interrupt more often than its watchdog interval (inferred).
+**The period.** The IRIX driver computes the timer period at run time from the PCI bus speed. The public header marks the period as to-be-determined. The held sources do not give a value (unknown). The driver's parameter default is 500000 (see Driver defaults); the routine that writes the period (`xframe_enable_scheduled_interrupt` in the xg object, which writes the 64-bit control at `0x918` as two words with per-variant paths) takes it as an argument, and how that argument becomes the register field was not read. Reading that routine and its caller would settle it without hardware. The driver needs only an interrupt more often than its watchdog interval (inferred).
 
 **Acknowledgement.** The public drivers read `TXPIC_INT_REG` to acknowledge the scheduled source. The IRIX driver reads `GENERAL_INT_STATUS`, then writes `TXPIC_INT_REG` without a read of that register in between (inferred, from the IRIX driver's behaviour). The value is `0x00000000_00200000`: a one in bit 21, the low word at `0x810` and zero at `0x814` (software expectation, from the interrupt routine of the 6.5.30 IP35 kernel, taken when the general status reports the PIC block). A second routine, the driver's alarm and link service, reads `TXPIC_INT_REG` first and, when bit 21 is set, writes the value it read back to `0x810`, then checks the link state.
 
@@ -141,6 +141,8 @@ Card start-up runs the same fixed sequence whatever the media, speed or MTU (sof
 3. An EEPROM-device fix-up through the GPIO control register at `0x9f8`: a series of writes (`0x600000`, `0x606000`, `0x406000`, then `0x6000`) with 1 ms waits.
 4. A XAUI transmit-lane sync through the DTX control register at `0x9e8` and the MDIO control register at `0x9e0`: the same list of lane address and data writes as the Linux driver's DTX setup table (address words `0x8000` to `0x8005` with `0x0515` in the low half, data `0xD93500E4`, `0x001E00E4`, `0xF21000E4`, `0xB20000E4`, `0xF20000E4` with `0xE0` between), then a short MDIO sequence ending in `0xc0010100`, each write followed by a 100 microsecond wait.
 5. Link start: the driver sets the adapter-enable bit and polls the adapter status fault bits (mask `0x3000000` on the word at `0x10c`, the upper half of the status register) in 1 ms steps for a bounded count, waits 0.75 s on success, then enables interrupts (mask `0x7ff`).
+
+Word order on this page: a 64-bit register is two 32-bit words, the low half (bits 31:0) at the register's offset and the high half (bits 63:32) at offset plus 4, the order the IRIX driver uses for its byte-swapper stores at `0x908` and `0x90c`. So the word at `0x10c` holds bits 63:32 of the status at `0x108`, and mask `0x3000000` on it is bits 57 and 56, the two fault bits. Whether the card itself presents the halves in that order is unknown (see Byte order and DMA); a read of `0x108` and `0x10c` with the link up and down would show which word changes.
 
 Steps 3 and 4 are not conditional on the interface state, link state or configuration. The only state-dependent MDIO use is a PMA loopback request, made when the loopback flag is set. The driver polls and busy-waits throughout; the xg object contains no sleep that waits for an interrupt, so a guest that hangs at `ifconfig up` is not waiting for a completion interrupt in this driver. What the card does internally during steps 3 and 4, and whether the fixed 100 microsecond waits are long enough on silicon, is unknown.
 
@@ -267,7 +269,7 @@ Checklist: complete
 
 ## What is unknown
 
-- The subsystem device ID of the SGI card.
+- The subsystem device ID of the SGI card as the card reports it: `0x8020` is only the driver table's value (see Product and PCI). A configuration-space dump of the card would settle it.
 - The level or pulse behaviour of each interrupt status in the silicon, and the clear rule for each.
 - The scheduled source's bit in `TXPIC_INT_REG` (bit 21 is the best reading, from the IRIX acknowledgement) and whether a read clears it.
 - Which of the IRIX driver's three transmit drop counters feeds the output-error figure, what sets the driver's readiness flag, and the half order of the statistics overflow words at `0x218` and `0x260`.
@@ -281,7 +283,7 @@ Checklist: complete
 - The split of the 16 DMA channels between transmit and receive.
 - First-fragment classification and VLAN-tagged frame placement in five-buffer mode.
 - How the card notices a refilled receive descriptor.
-- The multicast mask polarity (Linux's reading is used; OpenBSD's masks fit the opposite one).
+- The multicast mask polarity (Linux's reading is used; OpenBSD's masks fit the opposite one). Settled by the frame-match test under Multicast.
 - The statistics block's unit of the update period, and what flip-enable without swap-enable does to it.
 - Whether the SGI card reports `0x10a9` as its subsystem vendor.
 - The statistics block layout and byte order.

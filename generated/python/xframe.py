@@ -1,7 +1,7 @@
 """generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 57698b164c3e91e1a35b7cb4d20727ca0b92f9af43e174b8201b44f958e23bea
+input sha256 d82c327efd3b764e2088fa78c81716f3a42cf8b238ec371c207f650d7dae77c8
 Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish"""
 
 UNIT = 'xframe'

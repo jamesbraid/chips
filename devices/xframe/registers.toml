@@ -171,7 +171,7 @@ doc = "Bit 21 of the low word of the TXPIC leaf status, the best reading of the 
 value = 0x108
 grade = "inferred"
 from = "Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c)"
-doc = "Offset of the 64-bit adapter status. The two fault bits below are in its upper half, the 32-bit word at 0x10c, where the IRIX link-start poll tests them (mask 0x3000000 on that word)."
+doc = "Offset of the 64-bit adapter status. Low half (bits 31:0) at 0x108, high half (bits 63:32) at 0x10c, the word order the IRIX driver uses for its other 64-bit registers. The two fault bits below are in the high half, where the IRIX link-start poll tests them (mask 0x3000000 on the word at 0x10c). Whether the card presents the halves in that order is unknown."
 
 [constants.GPIO_INT_STATUS_OFFSET]
 value = 0x890
