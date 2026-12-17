@@ -2,7 +2,7 @@
 
 Also known as / searched as: UV5, UV 500, UV500, hub part 0xa171, RH10 address map, `uv_mmrs.h` UV5 section.
 
-Per-generation hub MMR map: part number 0xa171. Uses the RH10 address-map registers (0x470000 group) with wider base fields (bits 51:25); no BAU or GRU register groups appear in the kernel header, and the node id register loses the nodes-per-bit field. The generated map holds only the 25 registers the header defines for it.
+Per-generation hub MMR map: part number 0xa171. Uses the RH10 address-map registers (0x470000 group) with wider base fields (bits 51:25); no BAU or GRU register groups appear in the kernel header, and the node id register loses the nodes-per-bit field. The generated map holds only the 25 registers the header defines for it. They are read from the `references/code/linux` checkout at pin `c339f4010dea` (a v6.6-era header; the linux-5.3 header has no UV5 section).
 
 The map is generated mechanically from SGI's Linux platform header by [tools/uv-import](../../tools/uv-import/parse.py):
 offsets and field positions come from the header's address macros and field masks and are **established** as
