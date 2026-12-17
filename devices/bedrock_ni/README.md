@@ -120,7 +120,7 @@ a read of PI pending 1 bit 62 on hardware before and after the error counts are 
 
 - The poll at the head of discovery is 1 s. The wait-for-peers routine (`0x1fc5f2b8`) is called only by the lead processor
   (`0x1fc60b28`) and calls discovery again on its first iteration (`0x1fc5f3ac`), before it tests the object count (a
-  count under 2 then waits 500,000 us, `0x1fc5f500`). So by reading the code a lone node polls for a second second, and two
+  count under 2 then waits 500,000 us, `0x1fc5f500`). So by reading the code a lone node polls discovery for a second time, and two
   nodes whose PROMs start within about 2 s of each other can still see each other (inferred from the disassembly; not
   executed on hardware). The published emulator boot captures show one `Local hub NUMAlink is down` and `Found 1 objects`
   within a few milliseconds; they are model runs, so they neither confirm nor refute a second pass. Settled by: a timed
@@ -171,7 +171,7 @@ Rating: software expectation unless marked.
   message; no held console trace contains that, so the remark is unverified (unknown). Inferred from the Tezro text alone: status bits 1:0 read 1 in that state.
 - Port reset: OpenBSD writes `0x05` (local plus link reset) to every other node and then its own (`ip27_machdep.c`
   706-729); the Itanium code defines `0x06` (`ip37.c` 42-47). The Origin 200 used bit 0 local, bit 1 link and bit 7
-  port, so the meanings moved. Both consumers write reset enable (`hubni_next.h` line 143) = 1 before the reset register.
+  port, so the meanings moved. For the Bedrock the route is the shipped Bedrock code: the IP35 PROM and the IRIX 6.5.30 IP35 restart path both write `0x6` (port reset, bit 1, and local reset, bit 2; see the PROM section below), which is the encoding the page's bit list uses; OpenBSD's `0x05` sets link reset and local reset by the same bit list. Which of the two the hardware needs for a node restart is unknown; a port-reset trace on a cabled pair would settle it. Both consumers write reset enable (`hubni_next.h` line 143) = 1 before the reset register.
 - Port error clear: the header comment and the register name conflict. The consumers read it to clear (Itanium
   `huberror.c` line 89, `hubcounters.c` 146-219; IRIX reads it to "zero the counts" and in its error reset), so
   read-to-clear is a software expectation from consumer use, not header text (details under Errors above).
@@ -184,8 +184,7 @@ Rating: software expectation unless marked.
   crossbar is unknown. Settled by: a PROM-console widget listing from an Origin 350 with the part numbers beside the
   port numbers, or the Linux widget table.
 - PI pending 1 bit 62 sits on the level-3 line in bank 1, and the remap register moves bits 31:0 only.
-- Reset labels: the toml's port-parameter reset is the header macro (`0x7a3ff1bf0`), labelled as a PROM-table reset, but the
-  PROM writes `0xffffffffa3ff1990` after reset, differing in burst only. Treat both as PROM-left state, not chip reset.
+- Reset labels: the toml's port-parameter reset (`0x7a3ff1bf0`) is the PROM 6.210 register table's value, and it equals the header macro. Decoding the table entry's nine field records (flagged resets: virtual-channel error enables `0xf`, first-error enable 1, maximum retry `0x3ff`, null timeout 6, maximum burst `0x3f0`; the rest 0) gives the same word. Software expectation (a firmware table, not a hardware read). The PROM writes `0xffffffffa3ff1990` after reset, differing in burst only. Treat both as PROM-left state, not chip reset.
 
 ## PROM hub-initialisation stores, routing table writes and discovery timing
 
@@ -247,7 +246,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
 ## Which Origin 3200 configurations ship, and where the console goes
 
 Established from the manuals (SGI Origin 3000 Series Technical Configuration Owner's Guide 007-4311-002, January 2001, and
-Owner's Guide 007-4240-002, December 2001) for the statements and section numbers; the printed page numbers were not rechecked
+Owner's Guide 007-4240-002, December 2001) for the statements and section numbers; the printed page numbers were not rechecked (the two guides are catalogued in the Library's technical-publications list, but their PDFs were not found there at this check; opening them settles the page numbers)
 against another copy, so treat them as inferred locators.
 
 - 007-4311-002 section 7.5.1 (pages 74 to 76) lists four Origin 3200 base bundles: a 2-processor C-brick; a single
