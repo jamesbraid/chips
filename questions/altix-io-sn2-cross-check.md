@@ -6,11 +6,11 @@ Each entry: question, routes tried, next route. Route tag in brackets.
 ## PIC 32-bit register writes
 
 [software now] SGI's PIC header says the chip does not accept a write of only bits 31:0 of a 64-bit register
-(erratum PV854697; software always writes all 64 bits). The IP35 PROM's bridge diagnostic and its interrupt-clearing
-routine make 32-bit stores to the low word of PIC registers ([devices/pic/README.md](../devices/pic/README.md)), and the
-Linux flush path stores a 32-bit 1 to a firmware-supplied force address. Either those paths run only on other bridge
-chips or at revisions without the erratum, or the erratum is narrower than the header says. Next: find which
-chip type and revision each PROM routine runs on; the erratum text names no revision.
+(erratum PV854697; software always writes all 64 bits). The IP35 PROM's bridge diagnostic makes 32-bit stores to the low word of PIC registers ([devices/pic/README.md](../devices/pic/README.md)),
+and the Linux flush path stores a 32-bit 1 to a firmware-supplied force address. The PROM's interrupt-clearing routine is settled:
+its 32-bit stores sit on the path for parts other than the PIC, and its PIC path uses 64-bit stores (software expectation).
+Either the diagnostic and the flush store run only on other bridge chips or at revisions without the erratum, or the erratum is
+narrower than the header says. Next: find which chip type and revision the diagnostic runs on; the erratum text names no revision.
 
 ## PIC versus TIO by product
 
@@ -48,7 +48,7 @@ specification, or the SHub2 TIO address macros in a later SGI tree.
 
 [missing source] In the TIOCA header, `ca_agp_dma_addr_extn` has a 16-bit node-id field at bits 35:20 and a one-bit "PIO memory type" at bit 28 inside it, while a
 comment says bits 27:26 are unused. The 48-bit direct AGP path compares the field with the target's upper node bits (at most 64, so seven bits). Either the node-id field
-is narrower than the header says or the PIO memory type bit lives elsewhere. Next: a TIOCA register specification.
+is narrower than the header says or the PIO memory type bit lives elsewhere. The provider's own comment takes the upper node bits from a six-bit field, which favours the narrower node-id field (inferred; [TIOCA page](../devices/tioca/README.md#questions)). Next: a TIOCA register specification.
 
 ## TIOCE M40S window
 
