@@ -1,7 +1,7 @@
 // @generated from devices/tioce/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0cc615a4bad1450adb883c591df11bb0b7f6296679b9cb287f047042f5903be5
+// input sha256 bc3a721d152c1657b1ac06ac7d1f4124adaf80a20422aaa7dc8c98a73396dca7
 // TIOCE (TIO PCI Express bridge), as SGI's Linux Altix platform code defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

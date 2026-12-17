@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0cc615a4bad1450adb883c591df11bb0b7f6296679b9cb287f047042f5903be5 */
+/* input sha256 bc3a721d152c1657b1ac06ac7d1f4124adaf80a20422aaa7dc8c98a73396dca7 */
 /* TIOCE (TIO PCI Express bridge), as SGI's Linux Altix platform code defines it
  */
 #ifndef TIOCE_GEN_H
@@ -106,11 +106,14 @@
  * each port, message slots 0 to 3, power-management events). The provider reads
  * it on revision A before forcing an interrupt. Name and offset are the vendor
  * header's definition (struct member ce_adm_int_status). The header gives no
- * access direction or reset value; access is recorded as unknown. Field layout:
- * the header defines the bit position of every source. Bit 14 is also named as
- * the first message slot. Bits 18 to 21 and above 23 have no definition.
+ * access direction or reset value; access r: the provider only reads it (to
+ * test a source before forcing an interrupt); every write goes through the
+ * alias register (the linux-5.3 provider), so a write to this address is not
+ * shown. Field layout: the header defines the bit position of every source. Bit
+ * 14 is also named as the first message slot. Bits 18 to 21 and above 23 have
+ * no definition.
  */
-/* adm_int_status: unknown64, reset unknown */
+/* adm_int_status: r64, reset unknown */
 #define TIOCE_ADM_INT_STATUS                         0x000058 /* established */
 #define TIOCE_ADM_INT_STATUS_PORT2_PM_PME_MSG_SHIFT  23 /* established */
 #define TIOCE_ADM_INT_STATUS_PORT2_PM_PME_MSG_MASK   0x1ull
@@ -252,11 +255,12 @@
  * clears the bit, so a set bit blocks the source while the destination is
  * rewritten. Name and offset are the vendor header's definition (struct member
  * ce_adm_int_mask). The header gives no access direction or reset value; access
- * is recorded as unknown. Field layout: the header defines these positions for
- * the mask and the status register alike. The provider sets a bit before
- * retargeting a source and clears it afterwards.
+ * rw: the provider reads the register, sets or clears one bit and writes it
+ * back (the linux-5.3 provider). Field layout: the header defines these
+ * positions for the mask and the status register alike. The provider sets a bit
+ * before retargeting a source and clears it afterwards.
  */
-/* adm_int_mask: unknown64, reset unknown */
+/* adm_int_mask: rw64, reset unknown */
 #define TIOCE_ADM_INT_MASK                           0x000068 /* established */
 #define TIOCE_ADM_INT_MASK_PORT2_PM_PME_MSG_SHIFT    23 /* established */
 #define TIOCE_ADM_INT_MASK_PORT2_PM_PME_MSG_MASK     0x1ull
@@ -2561,9 +2565,10 @@
  * 1 GiB-aligned base), reads it back to flush, and refcounts users: a second
  * user needs the same base. Name and offset are the vendor header's definition
  * (struct member ce_ure_dir_map). The header gives no access direction or reset
- * value; access is recorded as unknown.
+ * value; access rw: the provider writes the base and reads it back to flush
+ * (the linux-5.3 provider).
  */
-/* ure_dir_map: unknown64, reset unknown */
+/* ure_dir_map: rw64, reset unknown */
 #define TIOCE_URE_DIR_MAP                            0x00b078 /* established */
 #define TIOCE_URE_DIR_MAP_COUNT                      2
 #define TIOCE_URE_DIR_MAP_STRIDE                     8
@@ -3401,9 +3406,10 @@
  * into it at attach, after setting the interrupt and error summary alias bits,
  * so the value is read and written back unchanged. Name and offset are the
  * vendor header's definition (struct member ce_dre_comp_err_addr). The header
- * gives no access direction or reset value; access is recorded as unknown.
+ * gives no access direction or reset value; access rw: the provider reads it,
+ * ORs in zero and writes it back (the linux-5.3 provider).
  */
-/* dre_comp_err_addr: unknown64, reset unknown */
+/* dre_comp_err_addr: rw64, reset unknown */
 #define TIOCE_DRE_COMP_ERR_ADDR                      0x040078 /* established */
 
 /*

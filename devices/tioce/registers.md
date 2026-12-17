@@ -1,7 +1,7 @@
 <!-- generated from devices/tioce/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0cc615a4bad1450adb883c591df11bb0b7f6296679b9cb287f047042f5903be5 -->
+<!-- input sha256 bc3a721d152c1657b1ac06ac7d1f4124adaf80a20422aaa7dc8c98a73396dca7 -->
 
 # TIOCE (TIO PCI Express bridge), as SGI's Linux Altix platform code defines it
 
@@ -25,9 +25,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `adm_ssp_ure_timeout` | 0x40 | unknown | 64 |  |  | unknown | established |  |
 | `adm_ssp_dre_timeout` | 0x48 | unknown | 64 |  |  | unknown | established |  |
 | `adm_ssp_debug_sel` | 0x50 | unknown | 64 |  |  | unknown | established |  |
-| `adm_int_status` | 0x58 | unknown | 64 |  |  | unknown | established |  |
+| `adm_int_status` | 0x58 | r | 64 |  |  | unknown | established |  |
 | `adm_int_status_alias` | 0x60 | unknown | 64 |  |  | unknown | established |  |
-| `adm_int_mask` | 0x68 | unknown | 64 |  |  | unknown | established |  |
+| `adm_int_mask` | 0x68 | rw | 64 |  |  | unknown | established |  |
 | `adm_int_pending` | 0x70 | unknown | 64 |  |  | unknown | established |  |
 | `adm_force_int` | 0x78 | unknown | 64 |  |  | unknown | established |  |
 | `adm_ure_ups_buf_barrier_flush` | 0x80 | unknown | 64 |  |  | unknown | established |  |
@@ -183,7 +183,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ure_ssp_err_cmd_wrd` | 0xb060 | unknown | 64 |  |  | unknown | established |  |
 | `ure_ssp_err_addr` | 0xb068 | unknown | 64 |  |  | unknown | established |  |
 | `ure_page_map` | 0xb070 | unknown | 64 |  |  | unknown | established |  |
-| `ure_dir_map` | 0xb078 | unknown | 64 | 2 |  | unknown | established |  |
+| `ure_dir_map` | 0xb078 | rw | 64 | 2 |  | unknown | established |  |
 | `ure_pipe_sel1` | 0xb088 | unknown | 64 |  |  | unknown | established |  |
 | `ure_pipe_mask1` | 0xb090 | unknown | 64 |  |  | unknown | established |  |
 | `ure_pipe_sel2` | 0xb098 | unknown | 64 |  |  | unknown | established |  |
@@ -260,7 +260,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `dre_ssp_err_cmd_wrd` | 0x40060 | unknown | 64 |  |  | unknown | established |  |
 | `dre_ssp_err_addr` | 0x40068 | unknown | 64 |  |  | unknown | established |  |
 | `dre_comp_err_cmd_wrd` | 0x40070 | unknown | 64 |  |  | unknown | established |  |
-| `dre_comp_err_addr` | 0x40078 | unknown | 64 |  |  | unknown | established |  |
+| `dre_comp_err_addr` | 0x40078 | rw | 64 |  |  | unknown | established |  |
 | `dre_req_status` | 0x40080 | unknown | 64 |  |  | unknown | established |  |
 | `dre_config1` | 0x40088 | unknown | 64 |  |  | unknown | established |  |
 | `dre_config2` | 0x40090 | unknown | 64 |  |  | unknown | established |  |
@@ -320,7 +320,7 @@ Name and offset are the vendor header's definition (struct member ce_adm_ssp_deb
 
 ### Register `adm_int_status`
 
-Interrupt status. Bit n is the interrupt source named by the header (error, link 1 and 2 errors, PCIe error, hot-plug events per port, INTA to INTD of each port, message slots 0 to 3, power-management events). The provider reads it on revision A before forcing an interrupt. Name and offset are the vendor header's definition (struct member ce_adm_int_status). The header gives no access direction or reset value; access is recorded as unknown. Field layout: the header defines the bit position of every source. Bit 14 is also named as the first message slot. Bits 18 to 21 and above 23 have no definition.
+Interrupt status. Bit n is the interrupt source named by the header (error, link 1 and 2 errors, PCIe error, hot-plug events per port, INTA to INTD of each port, message slots 0 to 3, power-management events). The provider reads it on revision A before forcing an interrupt. Name and offset are the vendor header's definition (struct member ce_adm_int_status). The header gives no access direction or reset value; access r: the provider only reads it (to test a source before forcing an interrupt); every write goes through the alias register (the linux-5.3 provider), so a write to this address is not shown. Field layout: the header defines the bit position of every source. Bit 14 is also named as the first message slot. Bits 18 to 21 and above 23 have no definition.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -374,7 +374,7 @@ Interrupt status alias. The provider sets every bit through it at attach to clea
 
 ### Register `adm_int_mask`
 
-Interrupt mask. The provider sets a source bit, writes its destination, then clears the bit, so a set bit blocks the source while the destination is rewritten. Name and offset are the vendor header's definition (struct member ce_adm_int_mask). The header gives no access direction or reset value; access is recorded as unknown. Field layout: the header defines these positions for the mask and the status register alike. The provider sets a bit before retargeting a source and clears it afterwards.
+Interrupt mask. The provider sets a source bit, writes its destination, then clears the bit, so a set bit blocks the source while the destination is rewritten. Name and offset are the vendor header's definition (struct member ce_adm_int_mask). The header gives no access direction or reset value; access rw: the provider reads the register, sets or clears one bit and writes it back (the linux-5.3 provider). Field layout: the header defines these positions for the mask and the status register alike. The provider sets a bit before retargeting a source and clears it afterwards.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -1482,7 +1482,7 @@ Upstream request engine page size map. The provider clears the page-size field a
 
 ### Register `ure_dir_map`
 
-Upstream request engine direct map, one per port. For 32-bit direct DMA the provider stores the target's coretalk address with the low 30 bits cleared (a 1 GiB-aligned base), reads it back to flush, and refcounts users: a second user needs the same base. Name and offset are the vendor header's definition (struct member ce_ure_dir_map). The header gives no access direction or reset value; access is recorded as unknown.
+Upstream request engine direct map, one per port. For 32-bit direct DMA the provider stores the target's coretalk address with the low 30 bits cleared (a 1 GiB-aligned base), reads it back to flush, and refcounts users: a second user needs the same base. Name and offset are the vendor header's definition (struct member ce_ure_dir_map). The header gives no access direction or reset value; access rw: the provider writes the base and reads it back to flush (the linux-5.3 provider).
 
 Array of 2 registers, stride 8.
 
@@ -1909,7 +1909,7 @@ Name and offset are the vendor header's definition (struct member ce_dre_comp_er
 
 ### Register `dre_comp_err_addr`
 
-Downstream request engine completion error address. The provider ORs zero into it at attach, after setting the interrupt and error summary alias bits, so the value is read and written back unchanged. Name and offset are the vendor header's definition (struct member ce_dre_comp_err_addr). The header gives no access direction or reset value; access is recorded as unknown.
+Downstream request engine completion error address. The provider ORs zero into it at attach, after setting the interrupt and error summary alias bits, so the value is read and written back unchanged. Name and offset are the vendor header's definition (struct member ce_dre_comp_err_addr). The header gives no access direction or reset value; access rw: the provider reads it, ORs in zero and writes it back (the linux-5.3 provider).
 
 ### Register `dre_req_status`
 
