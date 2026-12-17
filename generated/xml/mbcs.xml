@@ -2,7 +2,7 @@
 <!-- generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0847561578f481d3b528ba1836bd648ede84991c3f4dec9b2e42af20cca4328d -->
+<!-- input sha256 c71677629288bbd74b7caba773ba60d0e371ed7c0e746390803cd375a0b9fca4 -->
 <genxml unit="mbcs" prefix="MBCS" title="RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it">
   <doc>Offsets, widths and field positions are the definitions of SGI's Linux FPGA Core Services driver header (v5.3). They describe the Core Services block that SGI's RASC bitstreams contain; other bitstreams on the same port need not have it. The header gives no reset value and no access direction: access is what the driver does (r read, w written, rw read-modify-write or an unused placeholder), reset is unknown throughout. Offsets are from the base of the FPGA port's 256 MiB small window.</doc>
   <struct name="ID" size="8" grade="established" register="yes" offset="0x0" access="r" reset="unknown">
@@ -13,7 +13,7 @@
     <field name="always_one" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="STATUS" size="8" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
-    <doc>Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else.</doc>
+    <doc>Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else. Field names above bit 48 are the header's. The RASC 2.20 design guide's sample test bench instead polls bits 51, 57, 58, 59 and 63 for SRAM bank calibration complete, so the header's names for bits 59:52 and 63 may not describe a 2.20 bitstream; which bitstream revision uses which meaning is unknown.</doc>
     <field name="alg_half_speed_sel" start="63" size="1" type="uint" grade="established"/>
     <field name="pending_int_reqs" start="52" size="8" type="uint" grade="established"/>
     <field name="alg_done" start="48" size="1" type="uint" grade="established"/>
@@ -49,7 +49,7 @@
     <field name="address" start="0" size="56" type="uint" grade="established"/>
   </struct>
   <struct name="CONTROL" size="8" grade="established" register="yes" offset="0x20" access="rw" reset="unknown">
-    <doc>Core control. Every driver access is read, change a bit, write back. The go bits start an engine, the clr bits stop one and clear its status, `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits read back as set is unknown.</doc>
+    <doc>Core control. Every driver access is read, change a bit, write back. The go bits start an engine, the clr bits stop one and clear its status, `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits read back as set is unknown. The RASC 2.20 design guide's sample test bench writes the whole register each time with `cm_id` 3, `credit_limit` 15 and `prescalar_byp` set, adding `rearm_stat_regs` to arm, then one of bit 36, 37 or 38 to start an engine, and bits 39, 40 and 41 together at the end; it never sets `alg_done_clr`.</doc>
     <field name="alg_done_clr" start="51" size="1" type="uint" grade="established"/>
     <field name="alg_sram2_locked" start="50" size="1" type="uint" grade="established"/>
     <field name="alg_sram1_locked" start="49" size="1" type="uint" grade="established"/>
@@ -83,8 +83,8 @@
   <struct name="TARG_FLUSH" size="8" grade="established" register="yes" offset="0x50" access="rw" reset="unknown">
     <doc>Target flush (header name `MBCS_CM_TARG_FL`). The header gives it an offset and a reserved slot but no layout; the driver does not touch it. Access rw is a placeholder.</doc>
   </struct>
-  <struct name="ERR_STATUS" size="8" grade="established" register="yes" offset="0x60" access="r" reset="unknown">
-    <doc>Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`.</doc>
+  <struct name="ERR_STATUS" size="8" grade="established" register="yes" offset="0x60" access="rw" reset="unknown">
+    <doc>Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`. The RASC 2.20 design guide's sample test bench instead clears it by writing zero here and reads it back as zero, so the register is also writable; what a write of a nonzero value does is unknown.</doc>
     <field name="wr_dma_prog_err" start="49" size="1" type="uint" grade="established"/>
     <field name="rd_dma_prog_err" start="48" size="1" type="uint" grade="established"/>
     <field name="int_gen_tnum_tout" start="47" size="1" type="uint" grade="established"/>
@@ -228,7 +228,7 @@
     <field name="dma_ram_addr" start="0" size="21" type="uint" grade="established"/>
   </struct>
   <struct name="RD_DMA_CTRL" size="8" grade="established" register="yes" offset="0x110" access="w" reset="unknown">
-    <doc>Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select.</doc>
+    <doc>Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cache-line memory requests (the design guide's sample test bench shows this). The bench also sets bit 20, which the header leaves reserved; its effect is unknown.</doc>
     <field name="pio_mem_n" start="37" size="1" type="uint" grade="established"/>
     <field name="done_int_en" start="35" size="1" type="uint" grade="established"/>
     <field name="done_amo_en" start="34" size="1" type="uint" grade="established"/>

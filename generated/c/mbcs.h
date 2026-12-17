@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0847561578f481d3b528ba1836bd648ede84991c3f4dec9b2e42af20cca4328d */
+/* input sha256 c71677629288bbd74b7caba773ba60d0e371ed7c0e746390803cd375a0b9fca4 */
 /* RASC Core Services (MBCS): the register block a Core Services FPGA bitstream
  * presents on the TIO FPGA port, as SGI's Linux driver defines it */
 #ifndef MBCS_GEN_H
@@ -36,6 +36,11 @@
 /*
  * Core status. The driver's one interrupt handler reads it and tests the
  * read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else.
+ * Field names above bit 48 are the header's. The RASC 2.20 design guide's
+ * sample test bench instead polls bits 51, 57, 58, 59 and 63 for SRAM bank
+ * calibration complete, so the header's names for bits 59:52 and 63 may not
+ * describe a 2.20 bitstream; which bitstream revision uses which meaning is
+ * unknown.
  */
 /* status: r64, reset unknown */
 #define MBCS_STATUS                                  0x000008 /* established */
@@ -139,7 +144,11 @@
  * Core control. Every driver access is read, change a bit, write back. The go
  * bits start an engine, the clr bits stop one and clear its status,
  * `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits
- * read back as set is unknown.
+ * read back as set is unknown. The RASC 2.20 design guide's sample test bench
+ * writes the whole register each time with `cm_id` 3, `credit_limit` 15 and
+ * `prescalar_byp` set, adding `rearm_stat_regs` to arm, then one of bit 36, 37
+ * or 38 to start an engine, and bits 39, 40 and 41 together at the end; it
+ * never sets `alg_done_clr`.
  */
 /* control: rw64, reset unknown */
 #define MBCS_CONTROL                                 0x000020 /* established */
@@ -238,9 +247,12 @@
 
 /*
  * Error status, one bit per condition. The driver reads it at attach and writes
- * the value it read to `clr_err_stat`.
+ * the value it read to `clr_err_stat`. The RASC 2.20 design guide's sample test
+ * bench instead clears it by writing zero here and reads it back as zero, so
+ * the register is also writable; what a write of a nonzero value does is
+ * unknown.
  */
-/* err_status: r64, reset unknown */
+/* err_status: rw64, reset unknown */
 #define MBCS_ERR_STATUS                              0x000060 /* established */
 #define MBCS_ERR_STATUS_WR_DMA_PROG_ERR_SHIFT        49 /* established */
 #define MBCS_ERR_STATUS_WR_DMA_PROG_ERR_MASK         0x1ull
@@ -661,7 +673,10 @@
 
 /*
  * Read DMA control: length in 128-byte units, completion AMO and interrupt
- * enables, and a peer I/O select.
+ * enables, and a peer I/O select. Bit 37 clear makes the engine issue
+ * full-cache-line memory requests (the design guide's sample test bench shows
+ * this). The bench also sets bit 20, which the header leaves reserved; its
+ * effect is unknown.
  */
 /* rd_dma_ctrl: w64, reset unknown */
 #define MBCS_RD_DMA_CTRL                             0x000110 /* established */

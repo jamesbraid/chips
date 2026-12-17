@@ -27,7 +27,7 @@ offset = 0x8
 access = "r"
 width = 64
 grade = "established"
-doc = "Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else."
+doc = "Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else. Field names above bit 48 are the header's. The RASC 2.20 design guide's sample test bench instead polls bits 51, 57, 58, 59 and 63 for SRAM bank calibration complete, so the header's names for bits 59:52 and 63 may not describe a 2.20 bitstream; which bitstream revision uses which meaning is unknown."
 
 [registers.status.fields]
 pending_reads = { bits = [7, 0], grade = "established" }
@@ -84,7 +84,7 @@ offset = 0x20
 access = "rw"
 width = 64
 grade = "established"
-doc = "Core control. Every driver access is read, change a bit, write back. The go bits start an engine, the clr bits stop one and clear its status, `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits read back as set is unknown."
+doc = "Core control. Every driver access is read, change a bit, write back. The go bits start an engine, the clr bits stop one and clear its status, `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits read back as set is unknown. The RASC 2.20 design guide's sample test bench writes the whole register each time with `cm_id` 3, `credit_limit` 15 and `prescalar_byp` set, adding `rearm_stat_regs` to arm, then one of bit 36, 37 or 38 to start an engine, and bits 39, 40 and 41 together at the end; it never sets `alg_done_clr`."
 
 [registers.control.fields]
 cm_id = { bits = [1, 0], grade = "established" }
@@ -142,10 +142,10 @@ doc = "Target flush (header name `MBCS_CM_TARG_FL`). The header gives it an offs
 
 [registers.err_status]
 offset = 0x60
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
-doc = "Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`."
+doc = "Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`. The RASC 2.20 design guide's sample test bench instead clears it by writing zero here and reads it back as zero, so the register is also writable; what a write of a nonzero value does is unknown."
 
 [registers.err_status.fields]
 ecc_sbe = { bits = [0, 0], grade = "established" }
@@ -324,7 +324,7 @@ offset = 0x110
 access = "w"
 width = 64
 grade = "established"
-doc = "Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select."
+doc = "Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cache-line memory requests (the design guide's sample test bench shows this). The bench also sets bit 20, which the header leaves reserved; its effect is unknown."
 
 [registers.rd_dma_ctrl.fields]
 dma_op_length = { bits = [15, 0], grade = "established" }

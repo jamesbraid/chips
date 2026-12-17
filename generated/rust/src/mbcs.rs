@@ -1,7 +1,7 @@
 // @generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0847561578f481d3b528ba1836bd648ede84991c3f4dec9b2e42af20cca4328d
+// input sha256 c71677629288bbd74b7caba773ba60d0e371ed7c0e746390803cd375a0b9fca4
 // RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -52,7 +52,7 @@ pub mod id {
         }
     }
 }
-/// Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else. (established)
+/// Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else. F (established)
 pub mod status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
@@ -587,7 +587,7 @@ pub mod targ_flush {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
 }
-/// Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`. (established)
+/// Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`. The RASC 2.20 design guide's sample (established)
 pub mod err_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x60;
@@ -1902,7 +1902,7 @@ pub mod rd_dma_loc_addr {
         }
     }
 }
-/// Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. (established)
+/// Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cach (established)
 pub mod rd_dma_ctrl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110;

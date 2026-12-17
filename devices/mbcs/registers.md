@@ -1,7 +1,7 @@
 <!-- generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0847561578f481d3b528ba1836bd648ede84991c3f4dec9b2e42af20cca4328d -->
+<!-- input sha256 c71677629288bbd74b7caba773ba60d0e371ed7c0e746390803cd375a0b9fca4 -->
 
 # RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it
 
@@ -23,7 +23,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `req_timeout` | 0x28 | rw | 64 |  |  | unknown | established |  |
 | `err_int_dest` | 0x38 | rw | 64 |  |  | unknown | established |  |
 | `targ_flush` | 0x50 | rw | 64 |  |  | unknown | established |  |
-| `err_status` | 0x60 | r | 64 |  |  | unknown | established |  |
+| `err_status` | 0x60 | rw | 64 |  |  | unknown | established |  |
 | `clr_err_stat` | 0x68 | w | 64 |  |  | unknown | established |  |
 | `err_int_en` | 0x70 | w | 64 |  |  | unknown | established |  |
 | `rd_dma_sys_addr` | 0x100 | w | 64 |  |  | unknown | established |  |
@@ -56,7 +56,7 @@ Identification word of the core. Its low bits are the same widget identification
 
 ### Register `status`
 
-Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else.
+Core status. The driver's one interrupt handler reads it and tests the read-DMA-done, write-DMA-done and algorithm-done bits; it reads nothing else. Field names above bit 48 are the header's. The RASC 2.20 design guide's sample test bench instead polls bits 51, 57, 58, 59 and 63 for SRAM bank calibration complete, so the header's names for bits 59:52 and 63 may not describe a 2.20 bitstream; which bitstream revision uses which meaning is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Captured address of the first error. The driver does not touch it. Access rw is 
 
 ### Register `control`
 
-Core control. Every driver access is read, change a bit, write back. The go bits start an engine, the clr bits stop one and clear its status, `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits read back as set is unknown.
+Core control. Every driver access is read, change a bit, write back. The go bits start an engine, the clr bits stop one and clear its status, `alg_done_clr` clears the algorithm-done status. Whether the go and clr bits read back as set is unknown. The RASC 2.20 design guide's sample test bench writes the whole register each time with `cm_id` 3, `credit_limit` 15 and `prescalar_byp` set, adding `rearm_stat_regs` to arm, then one of bit 36, 37 or 38 to start an engine, and bits 39, 40 and 41 together at the end; it never sets `alg_done_clr`.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -152,7 +152,7 @@ Target flush (header name `MBCS_CM_TARG_FL`). The header gives it an offset and 
 
 ### Register `err_status`
 
-Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`.
+Error status, one bit per condition. The driver reads it at attach and writes the value it read to `clr_err_stat`. The RASC 2.20 design guide's sample test bench instead clears it by writing zero here and reads it back as zero, so the register is also writable; what a write of a nonzero value does is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -316,7 +316,7 @@ Read DMA local address: a 21-bit offset in a RAM and a 2-bit RAM select.
 
 ### Register `rd_dma_ctrl`
 
-Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select.
+Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cache-line memory requests (the design guide's sample test bench shows this). The bench also sets bit 20, which the header leaves reserved; its effect is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
