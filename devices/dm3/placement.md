@@ -11,7 +11,7 @@ it says so and [questions.md](questions.md) names the smallest read-only test.
 |---|---|---|---|---|
 | Tezro tower, 2 or 4 processors | the interface board's second XIO slot (the first is the VPro graphics board) | 13 | none: a direct XIO widget on the PIC crossbar's port 13 | slot established (GT pp. 29, 38, 42, checked against the PDF); widget 13 observed in one Library capture; "port 13" and "no bridge" inferred |
 | Tezro tower, 1 processor | none: the one-processor interface board has one XIO slot, taken by the VPro board | not applicable | not applicable | established (GT p. 29 note: one XIO slot; p. 42: "2-or 4-processor workstations only") |
-| Tezro rackmount | none named: the rackmount guide's option list has no XIO video board | unknown | unknown | host support established (G3 p. xiii, checked against the techpubs mirror PDF); the slot and widget are unknown |
+| Tezro rackmount | none named: the rackmount guide's PCI board list has no XIO video board | unknown | unknown | host support established (G3 p. xiii, checked against the techpubs mirror PDF); the slot and widget are unknown |
 | Onyx 350 | the special slot on the back of the module's PCI riser, the slot that otherwise holds a graphics or "digital media" board | 12 | none: a direct XIO widget behind the module's PIC | slot established (GO, checked); widget 12 observed in four listings; "no bridge" inferred |
 | Origin 350 | not documented | not documented | not documented | unknown; no capture, no guide text |
 | Origin 3000 and Onyx 3000 | not documented; the DM2/DM3 guide says only that "an SGI field installer" installs it | candidates 8, 9, 12, 13 if it is in an X-brick | an X-brick's XBridge routes it; no PCI bridge | **unknown**; the X-brick candidate is inferred |
@@ -83,8 +83,7 @@ of {graphics board, DM3} per module.
   observed). The driver stores the interrupt target widget in bits 25:22 of the widget control word.
 - **Rackmount.** The DM3 guide says the board "can be installed and used with the SGI Onyx 350 dual-head graphics system and the
   Silicon Graphics Tezro visual (deskside and rackmountable) workstations" (G3 p. xiii; the Important Information box on the same
-  page says the same). Host support is **established**. The rackmount guide's option list (007-4643-003 p. 34, not checked against
-  the PDF) lists DM6, DM8 and DM10 as PCI options and has no XIO video board; the VPro board plugs into the PCI riser (p. 32).
+  page says the same). Host support is **established**. The rackmount guide's PCI board list (007-4643-003, printed p. 34, PDF page 49, checked against the Library copy) is headed "some of the PCI boards that are available" and names DM8, DM10 and DM6 under media boards. It names no XIO video board, but it is a PCI list and not exhaustive, so that is not proof that the rackmount refuses one; the VPro board plugs into the PCI riser (p. 32).
   The slot and widget are **unknown**: the riser has no XIO slot drawn.
 
 ## 3. Onyx 350

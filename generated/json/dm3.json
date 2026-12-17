@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b6c0b4e42808958a3dad794bde3b45b9fd19bef822a2d96df472666ae1274743",
+ "input_sha256": "1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8",
  "schema": "defs-flat/1",
  "source": "devices/dm3/registers.toml",
  "profile": "public",
@@ -722,20 +722,34 @@
   {
    "unit": "dm3",
    "kind": "field",
-   "name": "xg_nic.storage",
-   "hi": 15,
-   "lo": 2,
-   "grade": "established",
-   "from": "shipped diagnostic tables"
+   "name": "xg_nic.pulse",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
   },
   {
    "unit": "dm3",
    "kind": "field",
-   "name": "xg_nic.onewire",
+   "name": "xg_nic.sample",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "dm3",
+   "kind": "field",
+   "name": "xg_nic.done",
    "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "dm3",
+   "kind": "field",
+   "name": "xg_nic.data",
+   "hi": 0,
    "lo": 0,
-   "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "grade": "established"
   },
   {
    "unit": "dm3",

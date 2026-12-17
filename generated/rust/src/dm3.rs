@@ -1,7 +1,7 @@
 // @generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b6c0b4e42808958a3dad794bde3b45b9fd19bef822a2d96df472666ae1274743
+// input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8
 // DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -727,13 +727,13 @@ pub mod xg_mapram_err_addr {
         }
     }
 }
-/// Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established; the bit protocol is not in the d (established)
+/// Board identity one-wire register, read through the shared one-wire accessor. The accessor takes a pulse flag, a sample flag and a delay: it stores the (established)
 pub mod xg_nic {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;
-    pub mod storage { // bits 15:2, established
-        pub const SHIFT: u32 = 2;
-        pub const MASK: u32 = 0x3fff;
+    pub mod pulse { // bits 10:10, established
+        pub const SHIFT: u32 = 10;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -741,9 +741,29 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod onewire { // bits 1:0, inferred
+    pub mod sample { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod done { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod data { // bits 0:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }

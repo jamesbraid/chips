@@ -107,7 +107,7 @@ offset = 0x64
 access = "r"
 width = 32
 grade = "established"
-doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1: the Origin-family and Tezro driver builds refuse to attach otherwise (message `xg not an xtalk video device`), the diagnostic reports a fault, and the Tezro PROM builds a video-board record only for the value 1 (0 is a graphics pipe). The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the table from size code to real size is unknown. The type code indexes a three-string table (order established)."
+doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1: the Origin-family and Tezro driver builds refuse to attach otherwise (message `xg not an xtalk video device`), the diagnostic reports a fault, and the Tezro PROM builds a video-board record only for the value 1 (0 is a graphics pipe). The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the diagnostic decodes the code as 0 = 256K entries, 1 = 32K, 2 = 64K (the accepted value), 3 = 96K, 4 = 128K, 6 = 192K, 5 and 7 invalid (from the diagnostic's `hdtv_xgid`; the kernel's times-32 agrees except for code 0). The type code indexes a three-string table (order established)."
 from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x998"
 fields = { subsystem = { bits = [2, 0], grade = "established" }, mapram_size_code = { bits = [5, 3], grade = "established" }, mapram_type = { bits = [7, 6], grade = "established", enum = "xg_mapram_type" } }
 
@@ -144,8 +144,8 @@ offset = 0x9c
 access = "rw"
 width = 32
 grade = "established"
-doc = "Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established; the bit protocol is not in the driver object (unknown). The diagnostic stores bits 15:2 as plain storage; bits 1:0 are inferred to be the one-wire pulse and sample bits."
-fields = { onewire = { bits = [1, 0], grade = "inferred" }, storage = { bits = [15, 2], grade = "established", from = "shipped diagnostic tables" } }
+doc = "Board identity one-wire register, read through the shared one-wire accessor. The accessor takes a pulse flag, a sample flag and a delay: it stores the pulse flag shifted left 10 ORed with the sample flag shifted left 2, polls bit 1 until it sets, waits the delay, and returns bit 0. Read in full in the Octane2 kernel's copy (shipped kernel object; the routine at `0xa800000020039e3c`); the Origin kernel carries the same symbol, not disassembled. The diagnostic stores bits 15:2 as plain storage (read-back mask 0xfffc). Whether the board honours the delay is not known."
+fields = { data = { bits = [0, 0], grade = "established", from = "shipped Octane2 kernel one-wire accessor" }, done = { bits = [1, 1], grade = "established", from = "shipped Octane2 kernel one-wire accessor" }, sample = { bits = [2, 2], grade = "established", from = "shipped Octane2 kernel one-wire accessor" }, pulse = { bits = [10, 10], grade = "established", from = "shipped Octane2 kernel one-wire accessor" } }
 
 [registers.fpga_prog]
 offset = 0x120000

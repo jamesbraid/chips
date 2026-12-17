@@ -10,7 +10,7 @@ has not seen a binary can model the board. Every fact carries a grade; every gap
 ## Common questions
 
 - **Is the abort store (`shadow | 0x10`) in all three builds?** The abort routine's store is in all three. The second self-abort, inside `xtdigvid_dma` when it leaves with an error and no board-reported cause, is in the IP27 and IP35 builds only; the Octane2 (IP30) build lacks it. [dma.md](dma.md) section 4.
-- **Which Tezro rackmount slot and XIO widget takes a DM3, and does the rackmount accept one?** Host support is established: the DM3 guide names the Tezro "deskside and rackmountable" (printed p. xiii). The slot and widget are **unknown**: the rackmount hardware guide's option list shows DM6, DM8 and DM10 as PCI options and no XIO video board, and its riser has no XIO slot drawn. Settled by the rackmount guide's slot diagram, or a published `hinv` of a rackmount with an `XT-DIGVID` board. [placement.md](placement.md) section 2.
+- **Which Tezro rackmount slot and XIO widget takes a DM3, and does the rackmount accept one?** Host support is established: the DM3 guide names the Tezro "deskside and rackmountable" (printed p. xiii). The slot and widget are **unknown**: the rackmount hardware guide's list of "some of the PCI boards" (checked against the Library copy, printed p. 34) names DM6, DM8 and DM10 and no XIO video board; as a partial PCI list it does not rule one out, and its riser has no XIO slot drawn. Settled by the rackmount guide's slot diagram, or a published `hinv` of a rackmount with an `XT-DIGVID` board. [placement.md](placement.md) section 2.
 
 ## Grades
 
@@ -46,7 +46,7 @@ firmware or driver initialisation is not a reset value.
 | G3 | SGI *DMediaPro DM3 Board User's Guide*, 007-4647-001 (August 2003), cited by printed page | hosts, IRIX release, block diagram, timings, packings, controls, genlock, restrictions |
 | G2 | SGI *DMediaPro DM2/DM3 Board Owner's Guide*, 007-4317-001, cited by printed page | the same architecture described for both boards; Onyx 3000 and Origin 3000 wording |
 | GV | SGI *Video Breakout Box Owner's Guide*, 007-4243-003 and *Flashing the VBOB for Use with HD GVO*, 007-4636-001 | the breakout box side |
-| GT | SGI *Tezro Visual Workstation Hardware User's Guide* (tower), 007-4564-001; (rackmount), 007-4643-003 | slots; tower guide pp. 29, 38, 42 and 43 checked against the techpubs mirror PDF; see [placement.md](placement.md) section 2 |
+| GT | SGI *Tezro Visual Workstation Hardware User's Guide* (tower), 007-4564-001; (rackmount), 007-4643-003 | slots; tower guide pp. 29, 38, 42 and 43 and the rackmount guide's PCI board list (p. 34) checked against the techpubs mirror PDFs; see [placement.md](placement.md) section 2 |
 | GO | SGI *Onyx 350 Visualization System User's Guide*, 007-4632-001 | the riser slot for digital media boards; pages xvii, 6 and 59 checked against the PDF text |
 | K35 | `usr/cpu/sysgen/IP35boot/xtdigvid.o`, sha256 `64c024a59b6b1dd7962af6d7857e83ff93ef29e498816b91c524a4d00fab1976`, of the SGI "DMediaPro DM2 and DM3 Software 1.1.3ml" set. The build used on every IP35 host | the driver that runs on the DM3 |
 | K30, K27 | the same set's `IP30boot` (sha256 `952c3d9ecca0864360619236b807e38c58f5025a90e85745b956ee7a275d772b`) and `IP27boot` (sha256 `138ab5488ed6263b14582c61cf324a79929459ba62f29f92113fed36630f38ae`) objects | what is identical and what differs |
@@ -141,7 +141,7 @@ implementation has to supply (all **software expectation** unless marked):
 
 1. A Crosstalk widget with part `0xc102`, manufacturer 682, a 16 MiB window, the widget words above, a cause word at
    `0x6c` that reads 0, a map RAM that accepts word stores, and `0x64` bits 2:0 equal to 1.
-2. A one-wire identity reader at window offset `0x9c` returning text containing `Name:XT-DIGVID` and a `Part:`
+2. A one-wire identity reader at window offset `0x9c` (bit protocol in [registers.md](registers.md): pulse at bit 10, sample at bit 2, done at bit 1, data at bit 0) returning text containing `Name:XT-DIGVID` and a `Part:`
    field of the form `030-NNNN-00N`.
 3. The GIF configuration port, per-FPGA select, port and ready bits that make every poll of
    [firmware-load.md](firmware-load.md) succeed, and the GIF identification `0x474946` at `0x800084`.
@@ -158,11 +158,12 @@ software constrains it.
 
 | Area | State |
 |---|---|
-| Identity, assemblies, hinv text, widget part and manufacturer | established or observed; widget revision, ID readback unknown |
+| Assemblies and hinv text | established or observed ([placement.md](placement.md)) |
+| Widget part `0xc102` and manufacturer 682 | software expectation: the immediates the driver registers against; the identification register's own readback and its revision are unknown ([questions.md](questions.md) A3) |
 | Placement on Tezro tower | observed widget 13 on the interface board's second XIO port; established that a second XIO slot exists and the DM3 goes there |
 | Placement on Onyx 350 | observed widget 12 behind the module's PIC; the riser slot is established by the guide |
 | Placement on Origin 3000 | **unknown**: no capture, no manual names a brick or slot; one candidate (X-brick) is inferred |
-| Register offsets, widths, access order | software expectation for every register the shipped software touches. [registers.toml](registers.toml) holds 95 registers (90 graded established, 5 inferred), 163 fields (136 established, 23 inferred, 4 unknown), 101 constants (94 established, 7 inferred) and 7 word layouts. A grade there says how the offset, width or formula was read, not that the hardware role is known: the roles of most HDOC, VIF, packer, unpacker and colour-converter control bits are unknown |
+| Register offsets, widths, access order | software expectation for every register the shipped software touches. [registers.toml](registers.toml) holds 95 registers (90 graded established, 5 inferred), 165 fields (139 established, 22 inferred, 4 unknown), 101 constants (94 established, 7 inferred) and 7 word layouts. A grade there says how the offset, width or formula was read, not that the hardware role is known: the roles of most HDOC, VIF, packer, unpacker and colour-converter control bits are unknown |
 | Reset values | unknown, all registers |
 | Hardware behaviour of the video path, FPGA internals, colour-converter maths | unknown |
 | VBOB protocol | host side software expectation; the box's own firmware is not shipped, so replies it generates are unknown |

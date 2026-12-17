@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b6c0b4e42808958a3dad794bde3b45b9fd19bef822a2d96df472666ae1274743 */
+/* input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8 */
 /* DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video
  * board: widget window, XG block, FPGA load, GIF register file and word layouts
  */
@@ -166,9 +166,11 @@
  * builds refuse to attach otherwise (message `xg not an xtalk video device`),
  * the diagnostic reports a fault, and the Tezro PROM builds a video-board
  * record only for the value 1 (0 is a graphics pipe). The map-RAM size code is
- * printed by the kernel as the code times 32 kilobytes; the table from size
- * code to real size is unknown. The type code indexes a three-string table
- * (order established).
+ * printed by the kernel as the code times 32 kilobytes; the diagnostic decodes
+ * the code as 0 = 256K entries, 1 = 32K, 2 = 64K (the accepted value), 3 = 96K,
+ * 4 = 128K, 6 = 192K, 5 and 7 invalid (from the diagnostic's `hdtv_xgid`; the
+ * kernel's times-32 agrees except for code 0). The type code indexes a
+ * three-string table (order established).
  */
 /* xg_config: r32, reset unknown; shipped kernel driver and media library
  * readings; K35 xtdigvid .text 0x998 */
@@ -333,19 +335,29 @@
 
 /*
  * Board identity one-wire register, read through the shared one-wire accessor.
- * The offset and accessor are established; the bit protocol is not in the
- * driver object (unknown). The diagnostic stores bits 15:2 as plain storage;
- * bits 1:0 are inferred to be the one-wire pulse and sample bits.
+ * The accessor takes a pulse flag, a sample flag and a delay: it stores the
+ * pulse flag shifted left 10 ORed with the sample flag shifted left 2, polls
+ * bit 1 until it sets, waits the delay, and returns bit 0. Read in full in the
+ * Octane2 kernel's copy (shipped kernel object; the routine at
+ * `0xa800000020039e3c`); the Origin kernel carries the same symbol, not
+ * disassembled. The diagnostic stores bits 15:2 as plain storage (read-back
+ * mask 0xfffc). Whether the board honours the delay is not known.
  */
 /* xg_nic: rw32, reset unknown; shipped kernel driver and media library readings
  */
 #define DM3_XG_NIC_OFFSET                            0x9cu /* established */
-#define DM3_XG_NIC_STORAGE_SHIFT                     2 /* established */
-#define DM3_XG_NIC_STORAGE_MASK                      0x3fffu
-#define DM3_XG_NIC_STORAGE_INPLACE (DM3_XG_NIC_STORAGE_MASK << DM3_XG_NIC_STORAGE_SHIFT)
-#define DM3_XG_NIC_ONEWIRE_SHIFT                     0 /* inferred */
-#define DM3_XG_NIC_ONEWIRE_MASK                      0x3u
-#define DM3_XG_NIC_ONEWIRE_INPLACE (DM3_XG_NIC_ONEWIRE_MASK << DM3_XG_NIC_ONEWIRE_SHIFT)
+#define DM3_XG_NIC_PULSE_SHIFT                       10 /* established */
+#define DM3_XG_NIC_PULSE_MASK                        0x1u
+#define DM3_XG_NIC_PULSE_INPLACE (DM3_XG_NIC_PULSE_MASK << DM3_XG_NIC_PULSE_SHIFT)
+#define DM3_XG_NIC_SAMPLE_SHIFT                      2 /* established */
+#define DM3_XG_NIC_SAMPLE_MASK                       0x1u
+#define DM3_XG_NIC_SAMPLE_INPLACE (DM3_XG_NIC_SAMPLE_MASK << DM3_XG_NIC_SAMPLE_SHIFT)
+#define DM3_XG_NIC_DONE_SHIFT                        1 /* established */
+#define DM3_XG_NIC_DONE_MASK                         0x1u
+#define DM3_XG_NIC_DONE_INPLACE (DM3_XG_NIC_DONE_MASK << DM3_XG_NIC_DONE_SHIFT)
+#define DM3_XG_NIC_DATA_SHIFT                        0 /* established */
+#define DM3_XG_NIC_DATA_MASK                         0x1u
+#define DM3_XG_NIC_DATA_INPLACE (DM3_XG_NIC_DATA_MASK << DM3_XG_NIC_DATA_SHIFT)
 
 /*
  * GIF FPGA programming and status register. Read layout (this register): DONE

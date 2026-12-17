@@ -2,7 +2,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b6c0b4e42808958a3dad794bde3b45b9fd19bef822a2d96df472666ae1274743 -->
+<!-- input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8 -->
 <genxml unit="dm3" prefix="DM3" title="DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts" from="shipped kernel driver and media library readings">
   <doc>Register and word contract of the DM3 board's 16 MiB widget window, as the shipped kernel driver (the build that runs on Tezro, Onyx 350 and Origin 3000 hosts), the user-space media module and the board's diagnostic use it. The register-touching routines of that driver carry the same hardware constants as the Octane2 build, so one map serves both boards; the differences are listed in the DM3 overview page. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the odd (low) 32-bit word of a slot, at slot base plus 4, so every GIF register here is listed as 0x800000 + R + 4, where R is the register number (the slot offset) that the library and the diagnostic use. The input and output colour-converter blocks have two register layouts, one per FPGA image, and the two are not unified: they live in separate address spaces, dm3_xcc_prog (the images the media module loads) and dm3_xcc_diag (the images only the diagnostic loads). No reset value of any register is known.</doc>
   <space name="dm3_xcc_prog" unit="byte"/>
@@ -66,7 +66,7 @@
     <field name="gv0_vector" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="XG_CONFIG" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x998" register="yes" offset="0x64" access="r" reset="unknown">
-    <doc>XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1: the Origin-family and Tezro driver builds refuse to attach otherwise (message `xg not an xtalk video device`), the diagnostic reports a fault, and the Tezro PROM builds a video-board record only for the value 1 (0 is a graphics pipe). The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the table from size code to real size is unknown. The type code indexes a three-string table (order established).</doc>
+    <doc>XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1: the Origin-family and Tezro driver builds refuse to attach otherwise (message `xg not an xtalk video device`), the diagnostic reports a fault, and the Tezro PROM builds a video-board record only for the value 1 (0 is a graphics pipe). The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the diagnostic decodes the code as 0 = 256K entries, 1 = 32K, 2 = 64K (the accepted value), 3 = 96K, 4 = 128K, 6 = 192K, 5 and 7 invalid (from the diagnostic's `hdtv_xgid`; the kernel's times-32 agrees except for code 0). The type code indexes a three-string table (order established).</doc>
     <field name="mapram_type" start="6" size="2" type="xg_mapram_type" grade="established"/>
     <field name="mapram_size_code" start="3" size="3" type="uint" grade="established"/>
     <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
@@ -124,9 +124,11 @@
     <field name="entry_addr" start="0" size="20" type="uint" grade="established"/>
   </struct>
   <struct name="XG_NIC" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x9c" access="rw" reset="unknown">
-    <doc>Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established; the bit protocol is not in the driver object (unknown). The diagnostic stores bits 15:2 as plain storage; bits 1:0 are inferred to be the one-wire pulse and sample bits.</doc>
-    <field name="storage" start="2" size="14" type="uint" grade="established" from="shipped diagnostic tables"/>
-    <field name="onewire" start="0" size="2" type="uint" grade="inferred"/>
+    <doc>Board identity one-wire register, read through the shared one-wire accessor. The accessor takes a pulse flag, a sample flag and a delay: it stores the pulse flag shifted left 10 ORed with the sample flag shifted left 2, polls bit 1 until it sets, waits the delay, and returns bit 0. Read in full in the Octane2 kernel's copy (shipped kernel object; the routine at `0xa800000020039e3c`); the Origin kernel carries the same symbol, not disassembled. The diagnostic stores bits 15:2 as plain storage (read-back mask 0xfffc). Whether the board honours the delay is not known.</doc>
+    <field name="pulse" start="10" size="1" type="uint" grade="established"/>
+    <field name="sample" start="2" size="1" type="uint" grade="established"/>
+    <field name="done" start="1" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c" register="yes" offset="0x120000" access="rw" reset="unknown">
     <doc>GIF FPGA programming and status register. Read layout (this register): DONE and INIT for each FPGA in adjacent bit pairs. The message calls the GIF INIT bit INIT_L, active low, so it reads 1 when the pin is not asserted. The pairs run in the order GIF, packer, unpacker, input colour converter, output colour converter, VIF, HDOC, CLINK, which is not the order of the library's FPGA numbers. Names are inferred. The write layout is the word FPGA_PROG_WRITE.</doc>
