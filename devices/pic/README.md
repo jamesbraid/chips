@@ -20,7 +20,7 @@ fill for a gap. Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`,
   0xd1021, 0xd1022, 0xd1023, 0xd1121, 0xd1122, 0xd1123). Any other value is not rejected: it only changes the
   revision name in the attach debug message (revisions 1, 2, 3 print `A`, `B`, `C`, anything else prints `unknown`;
   the mapping of the string pointers to those names is inferred from the strings at the offsets the code adds) and
-  attach carries on (audited: every branch rejoins at the same debug call). `pic_init` registers the driver for
+  attach carries on (audited: every branch rejoins at the same debug call). `pic_attach2` examines only bits 31:12; bits 11:1 hold the manufacturer (code `0x24`, so the field reads `0x48`) and bit 0 has no field in the header. The PROM's identification helper requires bit 0 set ("Bad bridge id register value (LSB != 1)"), and real IP35 consoles pass it, so bit 0 reads 1 on a real PIC (software expectation for the PROM's requirement; inferred for the hardware, one Tezro capture; [details](facts-outside-census.md)). `pic_init` registers the driver for
   part 0xd102 with manufacturer 36 only.
 - The shared accessor routines in `pcibr.o` (`pcireg_*`) choose among four chips by that halfword at +114
   (0 and 1 are Bridge-family, 2 PIC, 3 a fourth chip TIOCP) and, when given a raw pointer, by the part number in
@@ -567,8 +567,8 @@ entry, 64-bit attribute and window layouts below.
 - **PCI-X mode limits** (S): the PIC cannot page-map 32-bit addresses in PCI-X mode, the direct 32-bit window and prefetch
   are not available there, and a PCI-mode function other than 0 uses the second virtual channel. A bus's mode comes
   from the PROM's description (`pbi_bridge_mode` bit 0), not from a register read by the kernel.
-- **Device numbering is off by one** (S, header comment and `pcibr_dmamap_ate32`): the PIC is PCI device 0 on its bus, so
-  PCI slot n is internal device n minus 1 and configuration window n + 1. Agrees with the four-slot numbering recorded
+- **Device numbering is off by one** (S, header comment and `pcibr_dmamap_ate32`): the driver counts the PIC as PCI device 0 on its bus, so
+  PCI slot n is internal device n minus 1 and configuration window n + 1 (the S rating covers that numbering rule in the driver, not a PIC function answering configuration cycles at device 0: whether it does is **unknown**, and the QEMU manual page treats the identity of device 0 as unresolved). Agrees with the four-slot numbering recorded
   in the identification section. Four devices only (`p_device[4]`).
 - **Interrupt retargeting** (S, `pcibr_target_interrupt`): clear the pin's enable bit, replace the 48-bit address field of
   its per-pin address register (clear the field, then OR the address in), set the enable bit, then force the pin. Forcing is
@@ -591,6 +591,7 @@ entry, 64-bit attribute and window layouts below.
 
 The layouts are in [registers-extra.md](registers-extra.md) as 64-bit words (`ID_REG`, `STATUS_REG`, `CONTROL_REG`,
 `INT_STATUS_REG` and so on), one per register or register family; the table there gives every field, its bits and its grade.
+Twenty registers in that unit carry `rw` only as a placeholder, because the schema takes no "unknown" direction: `wid_err_upper`, `wid_int_upper`, `wid_tst_pin_ctrl`, `pci_err_upper`, the `buf_*` diagnostic registers, `pcix_timeout`, the PCI-X read and write buffer registers and `int_ate_mp`. The IRIX access census holds no PIC-path site at any of their offsets (the Bridge and XBridge rows at `+0x10`, `+0x30` and `+0xd0` are 32-bit accesses on those chips' paths), so no accessor gives a direction (software expectation); the SN2 driver does not touch them either. Their direction is unknown; a PIC specification would settle it.
 Source: the PIC register structures in `include/asm-ia64/sn/pci/pic.h` and the control, interrupt and device masks in
 `include/asm-ia64/sn/pci/bridge.h`, both in the pinned 2.4.37-era tree (SGI platform code, GPL). Under the rule for
 this generation a field the header defines is **software expectation** as a software definition. Three limits on that grade:
@@ -694,7 +695,7 @@ use only (inferred). The `bridge_sanity` part list in [facts-outside-census.md](
 
 ## Reset expectations
 
-Unknown for every register except as stated under "Reset values" above (the interrupt enable is zero by the header; control, request timeout and Device 0 to 3 are **inferred** from the PROM's self-test and the sibling): no routine reads a register before writing it in the attach sequence, apart from
+Unknown for every register except as stated under "Reset values" above (the interrupt enable is zero by the header; control `0x0f00320f`, request timeout `0xfffff` and Device 0 to 3 `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` are **inferred** expectations from the PROM's self-test and the XBridge sibling, not reset values: the basis is in the table under Reset values above, and they fill no register entry): no routine reads a register before writing it in the attach sequence, apart from
 read-modify-write of control and enable (so it expects whatever the hardware presents, and clears or sets
 listed bits). The attach itself writes: `+0x110` 0x7f, `+0x120` 0x6db6db, `+0x118` 0, the banks and entries zero.
 
