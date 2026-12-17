@@ -21,6 +21,10 @@ Source: Atmel, *AT29C040A: 4-megabit (512K x 8), 5-volt only, 256-byte sector Fl
 - The last loaded byte reads back with I/O7 complemented.
 - Repeated reads at a fixed address toggle I/O6 until the cycle completes. The level of the first and last
   toggle is not fixed.
+- The toggle advances with the read cycles, not with time: the toggle-bit waveform note says toggling `OE` or `CE` or both
+  operates it, any address may be used if it does not vary, and `OE` must stay high at least 150 ns (`tOEHP`) between reads
+  (p. 11, notes 1 to 3; established). Each read cycle therefore flips it once. How many flips a multi-byte CPU read causes
+  follows from how MACE splits it into byte cycles (inferred; not stated).
 - Page 3 defines a protected write without the unlock prefix as a polling cycle that changes no array byte.
 
 ## Block protection (established, p. 4)
@@ -37,7 +41,10 @@ Source: Atmel, *AT29C040A: 4-megabit (512K x 8), 5-volt only, 256-byte sector Fl
 
 The datasheet therefore gives no single guaranteed result for a sector that is only partly loaded. A
 measurement on a physical part, or a later revision of the datasheet that resolves the contradiction,
-would settle it.
+would settle it. No O2 software depends on it: the kernel writer and the PROM writer always load all 256
+positions of a sector, and the diagnostic writes a whole sector back (sections below). Anything that models the
+part must pick a value for an unloaded byte; `0xff` is the only one the datasheet writes down (p. 2), and it is a
+choice, not a measured result.
 
 ## Partial loads, repeated bytes and the 10 ms bound
 
@@ -112,8 +119,12 @@ steps at `0x23c8`, also read in full. For one sector:
 - It never writes the `0xaa`, `0x55`, `0xa0` prefix. That agrees with the part's software data protection being off, which the datasheet
   says is the state it ships in (page 3); it is **inferred** that the O2 fitted part is in that state, and a part with protection on would
   ignore these writes.
-- The shipped IP32 flash header gives a 256-byte flash page, a 512 KiB flash and a 16 KiB protected segment at its start. How the
-  16 KiB segment relates to the part's boot block lockout is **unknown**; the kernel routine does not touch the lockout.
+- The shipped IP32 flash header gives a 256-byte flash page, a 512 KiB flash and a 16 KiB protected segment at its start. In the
+  6.5.7 source the protection is a software check: a flash programmer in the O2 PROM source refuses any address below that size, and the
+  programmable area, which holds the environment segment, starts after it (software expectation, own words). No O2 flash code read issues the boot
+  block lockout sequence (the kernel routine, the PROM writer and the diagnostic all use plain program cycles), so nothing read sets the part's own
+  lockout for that segment; whether a fitted part has the lockout set is **unknown**, settled by the identification-mode read at `0x00002` described
+  under [Board wiring](#board-wiring).
 
 The IRIX `flash` and `flashinst` tools on the same media are the Everest and Origin PROM updaters and were not read for the O2.
 
@@ -194,7 +205,9 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 - The datasheet revision held, `0333I-FLASH-05/02`, is the only one. Four speed grades (90, 120, 150, 200 ns), commercial and
   industrial ranges and three packages (PLCC, PDIP, TSOP) differ in access time, standby current and package only (pp. 6 and 13).
   The photographed O2 parts are the 120 ns and 150 ns TSOP grades (p. 13). The datasheet gives one identity pair for all grades (p. 5).
-- A footnote on pp. 5, 6 and 13 says "not recommended for new designs"; the text does not show which grade it marks.
+- The "not recommended for new designs" footnote on pp. 5, 6 and 13 marks the 200 ns grade only (`AT29C040A-20`, shaded in the
+  operating-range table, the AC read table and the ordering table; read from the page images). The 90, 120 and 150 ns grades,
+  including the photographed `-12TC` and `-15TC` parts, are not marked. (established)
 - Unknown: differences between this revision and the earlier datasheets or an older die; would be settled by an earlier Atmel
   datasheet revision or a product change notice, none of which is held.
 
@@ -212,11 +225,19 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
   flash on MACE's ISA side (inferred to be this part; it gives no part number).
 - **Data and address path.** The CPU's 4 MB ROM window at physical `0x1fc00000` reaches the part through MACE's ISA interface. A
   512 KiB part is repeated eight times through the window (MACE section 5.5, p. 133, established; the count is arithmetic).
-  Which of the part's pins MACE drives, and the byte lane, are not in any held source (unknown).
+  The MACE specification's pin list (printed p. 185) has the ISA signals `SD[7:0]`, `SA[20:0]`, `ROMCS_N`, `IORD_N` and `IOWR_N`
+  and no flash-specific read or write strobe. The part's eight data pins can only meet `SD[7:0]`, its 19 address pins fit within `SA[20:0]`,
+  and `ROMCS_N`, `IORD_N` and `IOWR_N` are the only candidates for its `CE`, `OE` and `WE` (inferred; the manual does not say which
+  pin goes where). The part is x8, so the byte lane is the single `SD[7:0]` lane; which `SA` lines reach `A15` to `A18` on a 512 KiB part,
+  and any inversion or buffering, are not in any held source (unknown; settled by a board schematic or continuity record).
+- **Write width.** MACE accepts only single-byte writes to the flash window (MACE p. 133, established), so the part only ever sees one-byte
+  write cycles, and both IRIX writers store bytes (above). What MACE does with a wider CPU store to the window is not stated (unknown; a MACE
+  engineering description would settle it, or a wide store on a real board with the write enable clear, where MACE discards writes, to see whether it also
+  signals an error).
 - **Write enable.** Bit 0 of the MACE miscellaneous control word at physical `0x1f310008` gates every byte write to the part; the other
   bits are NIC and password-clear bits (MACE Table 54, p. 124).
 - **Boot block.** The kernel's 16 KiB protected segment has the position and size of the part's lower boot block (first 16 KiB, p. 4).
-  That the two are the same thing is inferred from size and position.
+  That the two are the same thing is inferred from size and position; the software side of the protection is described under the kernel section.
 - Unknown: the protection and boot block lockout state of a fitted O2 part (the datasheet's factory state is protection off, p. 3, and
   neither IRIX writer uses the prefix, which agrees; lockout is not stated anywhere); would be settled by a read of the part in
   identification mode (locations `0x00002` and `0x7fff2`) on a real board.
@@ -232,7 +253,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | Not applicable: the part has no interrupt or ready pin (pin list, Atmel AT29C040A datasheet 0333I-FLASH-05/02, p. 1, Library `library/cache/asic/at29c040a-datasheet.pdf`: no ready or interrupt pin among the pins); the end of a program cycle is found by polling |
 | DMA and descriptor formats | Not applicable: a byte-wide memory part with no bus master; any DMA to the ROM window is MACE's |
-| byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); the CPU's wider reads are split by MACE ([prom-rom.md](../../platforms/ip32/prom-rom.md#flash-access-established-mace-p-133)) |
+| byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); MACE splits the CPU's wider reads into byte cycles and accepts only single-byte writes (MACE p. 133; [prom-rom.md](../../platforms/ip32/prom-rom.md#flash-access-established-mace-p-133)). What it does with a wider write is unknown ([Board wiring](#board-wiring)) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
