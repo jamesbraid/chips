@@ -55,17 +55,17 @@ Established (datasheet pp. 11 and 17): audio is MSB first. The control frame is 
 
 ## Error behaviour
 
-Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent are inhibited, and the port has no acknowledgement or read path to say so. Click noise occurs at PDN, RSTN and PW edges. Unknown: what a write to 0BH to 1FH does; would be settled by a bench test.
+Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent are inhibited, and the port has no acknowledgement or read path to say so. Click noise occurs at PDN, RSTN and PW edges. Unknown: what a write to 0BH to 1FH does; the datasheet only says not to write them. The QEMU model logs a guest error and drops such a write (approximation, no hardware basis); a bench write to 0BH to 1FH with a read of the analog outputs and DZF would discriminate.
 
 ## Timing and ordering
 
 Established (datasheet p. 6 and pp. 16 and 17): CCLK period at least 200 ns, CSN high at least 150 ns, PDN pulse at least 150 ns; RSTN takes 3 to 4 sample periods to reset internal timing and 2 to 3 to release; ATT transition times above. After RSTN rises DZF falls 4 to 5 LRCK later.
 
-Unknown: whether the RSTN bit in registers 00H, 01H and 02H is one bit or three; the datasheet lists a separate RSTN in each and does not say. The driver writes registers 0 and 2 with RSTN clear (`0x06`, `0x0e`) and register 1 with RSTN set last, and the rate values the driver later writes to register 2 (`14`, `30`, `46`) also have bit 0 clear. Both drivers work on this card, so the three bits are not simply ANDed; whether they alias one bit or only register 1's counts is not stated. Would be settled by a bench test: write each RSTN alone and watch DZF.
+Unknown: whether the RSTN bit in registers 00H, 01H and 02H is one bit or three; the datasheet lists a separate RSTN in each and does not say. The driver writes registers 0 and 2 with RSTN clear (`0x06`, `0x0e`) and register 1 with RSTN set last, and the rate values the driver later writes to register 2 (`14`, `30`, `46`) also have bit 0 clear. If both drivers run correctly on a real board, the three bits are not simply ANDed (inferred; no source held shows either driver working on a DM8 or Revolution board). Whether they alias one bit or only register 1's counts is not stated. Would be settled by a bench test: write each RSTN alone and watch DZF.
 
 ## Revision differences
 
-Unknown: whether other revisions of the AK4355 differ; the only datasheet held is MS0063-E-01 (2002/07). Would be settled by another AKM datasheet revision or the DM8 part marking.
+Unknown: whether other revisions of the AK4355 differ; the only datasheet held is MS0063-E-01 (2002/07) and a Library search found no other AK4355 revision. Would be settled by another AKM datasheet revision (a later one would list changes) or the DM8 part marking.
 
 ## Software expectations
 
