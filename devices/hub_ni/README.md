@@ -181,7 +181,7 @@ the eight ASCII characters `SGIrules` (`0x5347_4972_756c_6573`) unlocks protecti
 register (`0x600400`) is 64 bits, reset all ones, one bit per region. The same password appears in the processor and I/O
 interfaces (the table is the only source for the network-interface copy). Diagnostic parameters (`0x600110`): bit 18
 port-timeout reset has no defined reset state, bit 12 forces eight-bit mode at the next link reset (it does not change a
-running link), bit 6 disables the port, bit 0 sends deliberate data errors, other bits reset 0. Global parameters (58 bits):
+running link), bit 6 disables the port, bit 0 sends deliberate data errors, other bits reset 0. **Scope of bit 0 (software expectation, from the PROM's local diagnostic in the IRIX source):** it corrupts what this Hub transmits. The diagnostic clears the Hub's own port error, toggles the bit, identifies the attached chip with a vector read of its status, then issues one vector write to that chip and expects the receiving port to show a nonzero check-bit or sequence-number count (15:8 or 7:0 of its port error); that is the whole held use. The counts rise on the receiver of a write, so a write is the traffic known to carry the error. Unknown: whether a read request (no data) or this Hub's reply data is also corrupted, and what the Hub does with the bit on its own receive side; a two-node capture with the bit set and each operation in turn would settle it. Global parameters (58 bits):
 max retry 57:48 resets `0x3ff`, tail-timeout wrap 47:32 resets `0xfffe`, credit timeout 19:16 and tail timeout 7:4 reset `0xf`.
 Port parameters (16 bits): null-packet timeout 15:10 resets 6, max burst 9:0 resets `0x3f0`.
 
@@ -207,8 +207,10 @@ a receiver judged the request. Candidate B, better supported, is no response: er
 receiver can render, the valid bit resets 0 and never sets, the guest's launch loop times out (about 1 ms in IRIX, and every
 caller tolerates failure) and no real-hardware transcript held shows the hardware-error dump's vector-status line. The
 request side carries read, write or exchange (two-bit operation field). The router-response source field encoding is
-unresolved. Would be settled by a Hub ASIC document or by running the PROM's vector-read command on a real peerless
+unresolved (the IRIX header calls the field the target, bits 60:51). Would be settled by a Hub ASIC document or by running the PROM's vector-read command on a real peerless
 Origin 200 (a timeout confirms B).
+
+**A vector that runs past a peer Hub.** On a Hub-to-Hub link (a two-module Origin 200) a nonzero route needs a router to carry it beyond the peer, and the link has none, so the peer receives a request it cannot forward. Unknown what the peer answers. An address-error reply (type 4) is the candidate the header names for a request judged and refused; no reply at all is the other. If the reply comes, what its source field holds (the peer's node number, or nothing) is unknown with the field's meaning. A vector read with route 1 launched from one Hub of a two-module Origin 200, reading `NI_VECTOR_STATUS` at once, would settle both.
 
 **Peerless link-down evidence.** The PROM writes protection to 1 at network-interface initialisation, briefly writes all
 ones except bit 0 during node bring-up and then 1 again, and stores `0x2_0000` to the status register (zeroing the
@@ -229,7 +231,7 @@ Hub reset because propagation beyond a module was unreliable; a Hub with protect
 reset, and IRIX reading protection zero with a downed link prints "link reset due to other partition reset". Bits 7 and 0
 reset every node reachable without crossing a fence; the partition tear-down command writes each node in turn because fences
 stop it at partition boundaries; IRIX uses it as the fallback when the module controller's system reset fails (established for
-the encoding and who writes what, effects inferred). Unknown: whether bit 0 resets only this Hub's node or the whole machine.
+the encoding and who writes what, effects inferred). Unknown: whether bit 0 resets only this Hub's node or the whole machine (OpenBSD's write order, other nodes first and itself last with bits 1 and 0, reads as this Hub only: inferred); a two-node capture of a bit 0 write without bit 7 would settle it.
 
 **Link reset (bit 1).** The link layer re-runs its reset handshake with the peer (Spider router paper: peers negotiate
 width at reset, starting narrow to the widest shared width, established; that a software reset re-runs it is inferred). Node
