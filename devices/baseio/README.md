@@ -12,6 +12,13 @@ A BaseIO connects to a Crossbow through a Bridge. A 32-bit PCI bus behind the Br
 SCSI controllers. The BaseIO-G, the Onyx2 variant, adds a MediaIO daughtercard (MIO) with a second IOC3 and a
 RAD1 audio ASIC. The Origin 200 has no BaseIO card: its System Board is integrated, and nothing here applies to it.
 
+Scope: the Origin 2000 and Onyx2 XIO boards, BaseIO (IO6) and BaseIO-G (IO6G). Boards that carry the same IOC3 and ISP1040 parts
+but are not these cards are on other pages: the Origin 200 IP29 system board (part 030-1244-001; its IOC3 interrupt input and
+board record are on the [IOC3 boards page](../ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses)
+and the [Bridge routing page](../bridge/routing-and-diagnostics.md)), the Origin 300 IO-8, the Origin 3000 I-brick IO7 and the Fuel
+base I/O (an IOC3 and other parts behind an XBridge head: [IOC3 boards](../ioc3/boards.md), [IP35 platform](../../platforms/ip35/address-map.md)), and the
+optional XIO boards [MENET](../menet/README.md) and [MSCSI](../mscsi/README.md).
+
 Labels follow [AGENTS.md](../../AGENTS.md): **established** (published manual page, a measurement, or a hardware
 listing printed by a real machine), **inferred** (a reading of a figure, a photograph, a name or a driver's
 expectations), **unknown** (what would settle it is named in the open questions). Facts that come from
@@ -50,6 +57,11 @@ The owner's `hinv -v` output for a BaseIO-G on an Origin 2000 gives the Bridge's
 | 4 | no function listed | none | established ([4]) |
 | 6 | MediaIO IOC3 | `0x10a9:0x0003` | established ([4]) |
 | 7 | RAD1 digital audio ASIC | `0x10a9:0x0005` | established ([4]) |
+
+The "rev. 2" in the SCSI row is IRIX's version name for the chip, not the PCI revision byte: `hinv` does not print the byte, so the
+PCI revision of these two controllers on a BaseIO is unobserved. The IRIX driver header ties a PCI revision 5 part to "1040B version 2", so revision 5 is
+the likely byte (inferred; [ISP1040 page](../isp1040/README.md#identity-and-revision)). The same listing prints no PCI subsystem vendor or
+device for any function, so those ids are unobserved on this board (unknown; a PCI configuration dump of a real board settles it).
 
 RAD1 sits at slot 7 on this listing. The register contract in `devices/rad1/registers.toml` names PCI device 5, but that
 is the device number the IP30 driver registers for its own PCI audio board. It is not a slot number, and this
@@ -101,7 +113,12 @@ The Theory of Operations [1] draws the board's interrupt connections. Reading th
 - On the board, the IOC3 presents its SuperIO sources on PCI interrupt pin D. Which numbered Bridge input standard
   BaseIO wires that pin to is **unknown** from the figure and text. IRIX's interrupt setup uses input 4 for the
   board IOC3 and input 6 for the MediaIO IOC3 [8]. Grade: inferred (kernel disassembly); the pin-to-input wiring
-  itself is not measured.
+  itself is not measured. Linux's Bridge setup overrides the same two inputs to 4 and 6 and uses 3 for the Origin 200 system board
+  ([IOC3 boards page](../ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses)), so two
+  software sources agree; both are software expectations, not a board measurement.
+- The two SCSI controllers' interrupt: the IRIX driver connects only PCI INTA ([ISP1040 page](../isp1040/README.md)), and the Bridge
+  maps line A of slot n to input n, so slots 0 and 1 reach inputs 0 and 1 (software expectation, IRIX source and Linux's default
+  mapping; the board's own wiring is unmeasured). The same rule puts the IOC3's line A (Ethernet) on input 2.
 - A loop-back cable from the output jack to the input jack makes the outgoing pulse reappear on the input side,
   visible on its falling edge. Internal-only use enables the IOC3 output-pulse source and disables the
   external-input source. Grade: inferred (figure and IRIX behavior, [8]).
@@ -218,6 +235,9 @@ The plain BaseIO's panel is described only in part; its details are not in the s
 | BNC, video sync loop-through | two | genlock daughtercard, where fitted | established (connectors, [2]); inferred (the reach to RAD1) |
 | BNC, AES3 digital | two, labelled "Digital" | RAD1 path | established (connectors); inferred (the path) |
 | Real-time interrupt in and out | two 3.5 mm jacks | Bridge; see Interrupt paths | established (connector type) |
+
+The Origin 200 system board's PHY is a National DP83840A at MII address 31 (observed in OpenBSD boot captures, [IOC3 boards page](../ioc3/boards.md#pci-revision-and-the-phy)).
+That the Origin 2000 BaseIO uses the same part or address is unknown; the theory manual's figure names an MC34440 and no capture names the address. A published boot capture of an Origin 2000 BaseIO settles it.
 
 The keyboard and mouse ports are two pairs, with the primary pair on the right of the panel [2]. An IO6G in XIO
 slot 1 supports two keyboard and mouse connections [3]. The MediaIO adds one keyboard port and one mouse port [1].
