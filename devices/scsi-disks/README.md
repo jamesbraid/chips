@@ -1,4 +1,4 @@
-# SGI-branded SCSI disk drives: write-cache default (IBM, Seagate, Quantum OEM parts in Octane, Origin 300, Fuel, O2)
+# SGI-branded SCSI disk drives: write-cache default (one IBM DCHS04Y listing; other OEM parts unknown)
 
 Question answered here: what write-cache setting (the write-cache-enable bit, WCE, in SCSI mode page `0x08`) did the
 SGI-branded OEM drives ship with, and what does IRIX do about it. How the shipped 6.5.30 kernel's disk driver uses cache
@@ -15,9 +15,9 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
   `37F8D2AB.245A6F08@brussels.sgi.com`, from an SGI systems engineer pasting `fx` 6.5 output; a 2001 user listing,
   message-id `3B333158.8060108@brussels.sgi.com`, reads the same). A 2000 post from the same engineer
   (`38C4F0C4.10E17228@brussels.sgi.com`) presents write buffering as an option to turn on with `fx -x`, calling it dangerous for a
-  journalling filesystem. These are one listing of one drive plus statements, not a survey. The quotes come from notes made
-  earlier in this project; the mail archive was not reachable when this page was last checked, so the messages are not re-read
-  here and the default is only as good as those notes. **Inferred** for the shipped default; **unknown** for the specific Octane,
+  journalling filesystem. These are one listing of one drive plus statements, not a survey. The three posts were re-read in the
+  comp.sys.sgi.admin and comp.sys.sgi.hardware mail archives held in `refs/usenet-comp/mbox/` and the quotes match.
+  The default is only as good as that one listing. **Inferred** for the shipped default; **unknown** for the specific Octane,
   Origin 300 and Fuel parts: no listing from one is held, and no OEM drive manual for them is held.
 - **IRIX's disk driver and `fx` never turn it on or off by themselves, and never flush it.** Neither the IRIX 6.5.7 disk driver
   source nor the shipped 6.5.30 driver builds SYNCHRONIZE CACHE, FUA or DPO, or touches page `0x08`. The driver's only mode-page
@@ -46,7 +46,7 @@ Tape drives are on [the tape target page](../scsi-tapes/README.md).
 
 ## How the drive shows up
 
-A published Origin 200 `hinv -mvvv` lists the system disk as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
+The Origin 200 base-I/O `hinv -mvvv` listing printed on [the IP27 tape identity page](../../platforms/ip27/scsi-tape-identity.md) (also in the Library's boot-log index, `docs/library/boot-logs.md`) lists the system disk (ID 1) as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
 same IBM model as the O2 drive in the listing above, so that one listing speaks for the Origin 200's stock disk too (inferred: same model name,
 possibly different firmware).
 
@@ -67,20 +67,15 @@ IRIX source, the `fx` disk utility's SCSI parameter code:
   equal the shipped state. No table of SGI values for any drive, and no per-vendor WCE default, exists in the source. Software
   expectation for the code; the values are unknown from source.
 - **Never sets WCE on its own during label or format.** No path in the code writes the caching page except that editor and the
-  restore-defaults function above. Software expectation, from the IRIX 6.5.7 source (shipped `fx` binary not re-read).
+  restore-defaults function above. Software expectation, from the IRIX 6.5.7 source. The shipped 6.5.30 `fx` (`usr/bin/fx` and `stand/fx`) carries the same "Drive buffered writes %sabled" display string and the "Drive buffered writes" editor prompt, so the display and editor are present in the shipped build; its code paths were not decoded, so that the shipped build writes the page only from the editor and restore-defaults is the source reading carried over.
 
-## What a drive model should do
+## What a drive does with writes
 
-Report WCE=0 and make every write durable before GOOD, unless the model keeps its acknowledged writes safe another way, because
-IRIX has no flush to rely on. WCE=1 is a departure from the shipped state, which only IRIX users who ran `fx -x` and chose
-write buffering ever had. Software expectation for the guest; the drives' own page defaults remain unknown.
-
-The QEMU model (`hw/scsi/scsi-disk.c`) does not follow this. It reports WCE from the block backend's cache mode: WCE=1 when the
-backend's write cache is enabled, which is the default for a plain drive, and WCE=0 only for a write-through backend. A MODE SELECT of
-the caching page changes the backend's mode, and the model implements SYNCHRONIZE CACHE. So a default model disk reports the
-opposite of the inferred shipped state, and an SGI-branded disk model should report WCE=0 by default (backend write-through) unless
-the launcher sets otherwise. IRIX does not act on the bit outside `fx`, so the visible effect is `fx`'s "Drive buffered
-writes" line, not boot behaviour. Listed as a model difference, not a hardware fact.
+IRIX never flushes the drive cache (no SYNCHRONIZE CACHE, FUA or DPO from its own driver, `fx` or shipped commands) and acts on
+WCE only through `fx`. A drive reporting WCE=1 with writes held in cache therefore has no flush point from the guest, so
+WCE=1 is a departure from the shipped state, which only IRIX users who ran `fx -x` and chose write buffering ever had. The
+visible effect of the bit is `fx`'s "Drive buffered writes" line, not boot behaviour. Software expectation for the guest; the
+drives' own page defaults remain unknown. How the emulator's disk model reports the bit is rated in the QEMU manual.
 
 Unknown: the WCE default of the particular Octane, Origin 300 and Fuel OEM drive models, would be settled by an `fx` label, show,
 param listing from a stock disk of each, or the OEM drive manuals.
@@ -121,8 +116,8 @@ None recorded. The two caveats on this page are that IRIX issues no flush (SYNCH
 | interrupts | Not applicable: a SCSI drive signals completion on the bus, and the interrupt belongs to the host adapter |
 | DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page |
 | byte order | Not applicable: the bits this page covers are single bits in one byte |
-| error behaviour | [What a drive model should do](#what-a-drive-model-should-do) |
-| timing and ordering | [What a drive model should do](#what-a-drive-model-should-do) |
+| error behaviour | [What a drive does with writes](#what-a-drive-does-with-writes) |
+| timing and ordering | [What a drive does with writes](#what-a-drive-does-with-writes) |
 | revision differences | Unknown: the WCE default of each OEM drive model and firmware revision. A Library search for the IBM DCHS04Y and Ultrastar, Seagate Cheetah and Barracuda, Quantum Atlas and Fujitsu drive manuals found none; would be settled by an `fx` parameters listing from a stock disk of each model, or an OEM drive manual. The one listing held is under [Short answer](#short-answer) |
 | software expectations | [Short answer](#short-answer) and [What `fx` does with the bit](#what-fx-does-with-the-bit) |
 | pixel formats and arithmetic | Not applicable: a disk drive carries no pixel data |
