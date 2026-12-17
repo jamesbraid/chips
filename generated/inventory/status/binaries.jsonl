@@ -829,7 +829,7 @@
 {"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3350,"section":"Behaviour checklist","state":"Done"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3351,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3352,"section":"What the PROM adds to the census","state":"To do"}
-{"doc":"devices/scan/README.md#l2-and-the-rack-controller-image","grade":"named-only","row":3353,"section":"L2 and the rack controller image","state":"To do"}
+{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3353,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3354,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3355,"section":"CRIME","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":3356,"section":"MACE","state":"To do"}
