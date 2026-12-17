@@ -4,7 +4,7 @@ MACE ISA control block (peripheral controller sub-block 001): the ring base with
 
 Also known as: MACE peripheral controller, MACE ISA interface, the peripheral ring base, MACE interrupt status and mask (`MACE_ISA_INT_STAT`, `perif.ctrl`), O2 LED and flash-write control, the parallel port DMA channel.
 
-Source: published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
+Source: published MACE 2.0 I/O ASIC specification (printed pages 121 to 133, 147, 167, 170 and 179), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
@@ -103,7 +103,14 @@ facts are software expectations from their public source.
   threaded handler clears its bits in the mask and wakes the thread; nothing writes the status (software
   expectation, [the MACE page](../mace/README.md#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_)).
 - IRIX sets the LEDs by clearing or setting the red and green bits of the miscellaneous register; clear lights, set
-  extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md).
+  extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md). The evidence for
+  active low: the standalone PROM's LED-on routine sets both bits and then clears the requested ones, and its LED-off
+  routine sets them; the kernel's `set_leds(0)` sets only the red bit and any other argument clears both, which makes
+  its stated rule (the kernel never lights red alone and never turns the LED off) hold only if clear means lit; the PROM
+  debug-card diagnostics also set a bit to turn that LED off. Against it: the register's header comment in the same
+  source says 1 illuminates, and NetBSD's header comments say the same. The code outweighs the comments, so active
+  low is the better reading (software expectation); which physical colour each bit drives is not stated by any source
+  held (unknown; a photograph of the front LED in a known boot phase would settle it).
 - Linux reads and writes these registers for its interrupt chip and for the audio ring base only (software
   expectation).
 
