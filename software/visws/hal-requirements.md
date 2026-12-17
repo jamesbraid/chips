@@ -582,7 +582,7 @@ of them uncached is part of every requirement that touches a register.
   ([question](../../questions/visws-hal-requirements-open.md#power-button-and-soft-off-without-acpi)).
 - Fact: the PIIX4 power-management block is at `0xf80` (status `+0`, enable `+2`, control `+4`). The SGI HAL clears the status, writes enable
   `0x100` (power button) and control 1. Its handler runs on the vector for ISA IRQ 9 at level `0xb1`, acknowledges and calls the suspend
-  routine, and more than nine errors disable the interrupt and bug-check `0x80`.
+  routine; any error (a spurious or still-set status) bug-checks `0x80`, and the tenth also masks the interrupt first ([devices/cobalt](../../devices/cobalt/README.md)).
 - Fact (Windows 2000 SP4 and XP build 2223): the same handler still powers the machine off inside the interrupt, with no request to the power manager. Both builds also
   register a system power-state handler with `ZwPowerInformation` (level 6, record type 6, no wake) whose body is the suspend routine of HR-PWR-03, so a requested shutdown reaches the
   same code. NT 4.0 has no such registration.
