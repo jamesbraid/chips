@@ -51,7 +51,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 - **Linux.** Selects device 7, writes the base 0xfc0 to 0x60 and 0x61 and 1 to 0x30; selects device 8 the same way with
   0xfc8; writes `fer2` bit 7 (the comment says it enables the GPIO registers); reads the GPIO data byte and keeps seven
   bits as the board revision (below 6 is revision 4, below 12 revision 5, otherwise 6 on a 320; the 540 is always 2). The
-  2.2 kernel also writes the interrupt select of device 6 on a 320 revision 5 board.
+  2.2.0 and 2.4.0 kernels (`traps.c`, `superio_init`) also write 0 (no IRQ line) to the interrupt select of device 6 on a 320 revision 5 board, whose legacy interrupts reach Cobalt directly; their comments call device 5 "not wired up" and device 6 the serial port. The 2.6.23 tree has no such code (software expectation, Linux trees).
 - **HAL.** `Ns307InitChip` reads the GPIO and power management bases back through devices 7 and 8, and the interrupt steering
   routine selects device 0, 5, 6, 3, 4 or 1 and writes bits 0 (level) and 1 (polarity) of the interrupt type register for
   IRQs 1, 3, 4, 6, 7 and 12. It does so only on the no-8259 route table and the 540 revision 0 table.
@@ -74,7 +74,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 ## Clock and straps
 
-Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Linux trees 2.4.37.11, 2.6.23 and 2.6.39.
+Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Linux trees 2.2.0, 2.4.0, 2.4.37.11, 2.6.23 and 2.6.39.
 
 **The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that the earlier reading counted and did not decode). Software expectation (PROM disassembly):
 
@@ -87,13 +87,13 @@ Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll
 | 8 power management | base MSB = `0x0f`, base LSB = `0xc8`, activate | base 0xfc8 |
 | then, through the block just placed | port `0xfc8` = 1 (index), port `0xfc9` = `0x80` | function enable register 2 bit 7 (GPIO enable); function enable register 1 is never written, so it keeps its hard-reset value `0xff` and the clock function stays enabled |
 
-**Clock function (V-122).** The PROM activates the clock logical device at its reset base `0x70` (datasheet p.31 Table 2-14), interrupt 8, and the PROM's own `dumpcmos` command labels the device behind ports `0x70` and `0x71` with the PIIX4's RTCCFG
+**Clock function.** The PROM activates the clock logical device at its reset base `0x70` (datasheet p.31 Table 2-14), interrupt 8, and the PROM's own `dumpcmos` command labels the device behind ports `0x70` and `0x71` with the PIIX4's RTCCFG
 bit 0 clear "307 64 byte CMOS" (`1.1005@0x1101860`, string at `0x1190b9c`) next to "PiiX4 256 byte CMOS" ([PIIX4 page](../piix4/README.md#the-boards-clocks-and-the-8254-which-chip-keeps-time)). Software expectation (PROM strings and code): the board has the Super I/O's
 clock logical device live on the ISA side and the PROM uses 64 bytes of its RAM (a 16-byte tag at bytes `0x30` to `0x3f` and a one-shot marker in bytes `0x2e` and `0x2f`). Neither the HAL (it selects logical devices 0, 5, 6, 3, 4 and 1 only, for interrupt steering) nor
 Linux touches it. Whether it also keeps time, and what drives its clock input and battery: unknown. The keyboard and mouse
-controllers are the part's own (device 0 and 1 are activated and the PIIX4's external keyboard chip select is turned off by the boot block's XBCS write): inferred; the PROM's first port `0x60`/`0x64` access is in the main module's keyboard routine (`1.1005@0x110953b`), after step `0x10`.
+controllers are the part's own (device 0 and 1 are activated and the PIIX4's external keyboard chip select is turned off by the boot block's XBCS write): inferred. Two more readings point the same way: the HAL's no-8259 route table programs the interrupt type of device 0 and device 1 for IRQ 1 and IRQ 12, which only means something if those two lines come from this part, and the NT HAL's reset pulse is a write of `0xfe` to port `0x64` ([nt-hal.md](../../software/visws/nt-hal.md#the-ns87307-super-io-and-the-piix4)). Neither shows a keyboard controller on the PIIX4's chip select, and no held software tells the two apart on the wire, so it stays inferred; the PROM's first port `0x60`/`0x64` access is in the main module's keyboard routine (`1.1005@0x110953b`), after step `0x10`.
 
-**Straps and configuration registers (V-126).** No held software reads the identification register (`0x20`), the two configuration registers (`0x21`, `0x22`) or anything else that would show the CFG0 to CFG3, SELCS or base-address strap levels: the PROM activates devices 0 to 8
+**Straps and configuration registers.** No held software reads the identification register (`0x20`), the two configuration registers (`0x21`, `0x22`) or anything else that would show the CFG0 to CFG3, SELCS or base-address strap levels: the PROM activates devices 0 to 8
 by explicit writes (so the wake-up state of devices 0, 2 and 3 does not matter to it), the HAL reads only the GPIO and power-management bases, and Linux writes the same bases. The clock source (crystal or external clock, and the oscillator behind the RTC) is not selectable by any register
 the software touches. Valid end state for software: no dependency. The strap levels stay unknown without the board schematic or a read of `0x20` to `0x22` on a real board (the PROM monitor's `ioread` could do it, a last-resort read that needs the owner's approval).
 
@@ -114,14 +114,14 @@ the software touches. Valid end state for software: no dependency. The strap lev
   0x07 plus bit 7 when stable, 01 is reserved. The board uses motherboard mode at 0x2e (software expectation), so its
   `sioc2` is 0x03; the other straps are unknown. A soft reset leaves `sioc1` and `sioc2` unchanged. Unknown: the board's
   SELCS, CFG1 and CFG3,2 levels, would be settled by a read of 0x21, 0x22 and the `pmc2` register on a real board (last-resort
-  read, see below).
+  read, see below). An emulator must still pick a `pmc2` value; the QEMU model picks 0x87 (CFG3,2 = 11, multiplier stable) and `sioc1` 0x06, which are approximations for this board, not readings.
 - **The second UART is used.** The PROM's second serial port is the device 5 UART at 0x2f8, IRQ 3 (software expectation).
 - **Identification split (`sid`).** Chip identification in bits 7:5 and revision in 4:0 holds for the PC87307 (Figure 2-1,
   p.34); for the PC97307 the whole byte, 0xcf, is the identification (Figure 2-2).
 - **Printed values.** Table 2-12 prints the keyboard command base low byte as "64", read here as 0x64; the watchdog status text
   in Section 9.1.2 says bit 1 while the register description and bitmap say bit 0 (this unit uses bit 0); the function enable
   register 2 text marks the cleared state of bit 7 as the default while the register table and bitmap reset it to 1 (the
-  sibling PC87317 datasheet resets the same bit to 1); the UART configuration register resets to 0x02 in Sections 2.8.1 and
+  sibling PC87317 datasheet resets the same bit to 1). This unit takes 0xff for the register, as the table does; nothing depends on the choice, because the PROM and Linux both write bit 7 themselves (inferred for bit 7); the UART configuration register resets to 0x02 in Sections 2.8.1 and
   2.9.1 and to 0x00 in the bitmap summary on p.42 (this unit takes 0x02).
 
 ## Unknowns
@@ -129,7 +129,7 @@ the software touches. Valid end state for software: no dependency. The strap lev
 - Unknown: PC87307 or PC97307 on the board; would be settled by a read of the identification register (index 0x20: `0xc0` for the PC87307, `0xcf` for the PC97307, datasheet pp.34 and 35), a last-resort read needing the owner's approval, or a package photograph.
 - Unknown: the strap settings CFG0 (whether devices 0, 2 and 3 wake active), CFG1, CFG3 and CFG2, SELCS; would be settled by a read of 0x21, 0x22 and the `pmc2` register on a real board or the board schematic.
 - Unknown: whether the part's clock keeps time and has a battery, and whether its keyboard controller is the one the board uses (the PROM and the HAL use the PIIX4's clock for the time; see [Clock and straps](#clock-and-straps)); would be settled by a PROM `dumpcmos` capture over several power cycles on a real board and its schematic.
-- Unknown: what the floppy controller's drives are, and which status registers software reads; would be settled by a trace of the floppy driver on a real board, or the VisWS floppy cable's documentation.
+- Floppy registers software reads (software expectation): the PROM's driver uses the digital output (`0x3f2`), main status (`0x3f4`) and data rate (`0x3f7`) registers ([boot-path.md](../../software/visws/boot-path.md)), the order not traced. Linux 2.6.23's floppy driver reads the main status (`0x3f4`), the data FIFO (`0x3f5`) and the digital input register (`0x3f7`, bit 7 is the disk-change line), writes the digital output, data rate select and configuration control registers, and never reads status registers A and B (`0x3f0`, `0x3f1`; it claims `0x3f2` to `0x3f5` and `0x3f7`). It finds the drive types in the clock RAM byte `0x10` (high nibble drive 0), which on this board is the PIIX4's clock (inferred; the 307's own RAM is 64 bytes). Unknown: what drives the board's floppy connector carries; would be settled by a trace of the floppy driver on a real board, or the VisWS floppy cable's documentation.
 - Unknown: what the board connects to the chip selects, the watchdog output and the multiplexed pins; would be settled by the board schematic.
 - Unknown: the wiring of the GPIO pins that carry the board revision, and what the pull-up and output type bits are set to; would be settled by the board schematic or a read of the GPIO configuration registers on a real board.
 
@@ -175,7 +175,7 @@ the software touches. Valid end state for software: no dependency. The strap lev
 ## Errata and driver workarounds
 
 - No errata sheet is held (Library search for the part number finds the datasheet and its PC87317 sibling only). The datasheet's own inconsistencies are listed in [the sources-disagree section](#where-sources-disagree-or-say-more-than-the-datasheet).
-- Driver workarounds (software expectation): the Linux 2.2 kernel writes the interrupt select of the first UART on a 320 revision 5 board (the 2.6 code drops it; see [questions/visws-open.md](../../questions/visws-open.md)); the HAL's no-8259 route table and 540 revision 0 table steer interrupts directly through the interrupt type register (above).
+- Driver workarounds (software expectation): the Linux 2.2.0 and 2.4.0 kernels write the interrupt select of the first UART on a 320 revision 5 board (`traps.c`, `superio_init`; the 2.6.23 code drops it; see [questions/visws-open.md](../../questions/visws-open.md)); the HAL's no-8259 route table and 540 revision 0 table steer interrupts directly through the interrupt type register (above).
 - Unknown: any Super I/O erratum known to National Semiconductor for this part; would be settled by a PC87307 product change notice or errata sheet.
 
 ## Behaviour checklist
