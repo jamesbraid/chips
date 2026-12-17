@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 793ef35ea85ff56712263566a5b84f60700686034734790eb2096a4e6bb8c0ed */
+/* input sha256 6864a21157f4ac6f90959f8212402dca7abcc0cebe3a17a6ca49f3cd1c38b61d */
 /* Analog Devices AD1843 stereo codec: the 29 internal registers */
 #ifndef AD1843_GEN_H
 #define AD1843_GEN_H
@@ -452,7 +452,7 @@
 #define AD1843_CLOCK1_MODE_C1PLLG_SHIFT              13 /* established */
 #define AD1843_CLOCK1_MODE_C1PLLG_MASK               0x1u
 #define AD1843_CLOCK1_MODE_C1PLLG_INPLACE (AD1843_CLOCK1_MODE_C1PLLG_MASK << AD1843_CLOCK1_MODE_C1PLLG_SHIFT)
-#define AD1843_CLOCK1_MODE_C1P200_SHIFT              12 /* established */
+#define AD1843_CLOCK1_MODE_C1P200_SHIFT              12 /* inferred */
 #define AD1843_CLOCK1_MODE_C1P200_MASK               0x1u
 #define AD1843_CLOCK1_MODE_C1P200_INPLACE (AD1843_CLOCK1_MODE_C1P200_MASK << AD1843_CLOCK1_MODE_C1P200_SHIFT)
 #define AD1843_CLOCK1_MODE_C1X8_7_SHIFT              11 /* established */

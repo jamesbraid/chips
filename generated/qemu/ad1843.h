@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 793ef35ea85ff56712263566a5b84f60700686034734790eb2096a4e6bb8c0ed */
+/* input sha256 6864a21157f4ac6f90959f8212402dca7abcc0cebe3a17a6ca49f3cd1c38b61d */
 /* Analog Devices AD1843 stereo codec: the 29 internal registers */
 /* Names are AD1843_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */
@@ -170,7 +170,7 @@ FIELD(AD1843_CLOCK_SELECT, ADLC, 0, 2) /* established */
 FIELD(AD1843_CLOCK1_MODE, C1REF, 15, 1) /* established */
 FIELD(AD1843_CLOCK1_MODE, C1VID, 14, 1) /* established */
 FIELD(AD1843_CLOCK1_MODE, C1PLLG, 13, 1) /* established */
-FIELD(AD1843_CLOCK1_MODE, C1P200, 12, 1) /* established */
+FIELD(AD1843_CLOCK1_MODE, C1P200, 12, 1) /* inferred */
 FIELD(AD1843_CLOCK1_MODE, C1X8_7, 11, 1) /* established */
 FIELD(AD1843_CLOCK1_MODE, C1C128, 10, 1) /* established */
 FIELD(AD1843_CLOCK1_MODE, C1M_7_4, 4, 4) /* established */
