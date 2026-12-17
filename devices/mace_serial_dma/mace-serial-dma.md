@@ -261,7 +261,8 @@ saved control value back (software expectation).
 - The bus is big-endian (established, [mace] 170, section 10.1.1.1). Packed pairs: control bytes in the high 32 bits,
   data bytes in the low 32 bits, so in memory the four control bytes come first (established, [mace] 129; see Packet
   formats).
-- Registers are 64-bit words; pointer fields are in bits 11:5 (established, [mace] 127).
+- Registers are 64-bit words; pointer fields are in bits 11:5 per the page 127 table (established for that table;
+  page 122 lists 11:0, see Pointers and depth and Open questions item 1).
 
 ## Error behaviour
 
@@ -290,8 +291,14 @@ saved control value back (software expectation).
 ## Errata and driver workarounds
 
 - IRIX performs its programmed I/O to these registers through wrappers its source calls a workaround for a CRIME 1.1
-  programmed-I/O read bug and warns not to change (software expectation). The source names the bug only; its nature
-  is not recorded here.
+  programmed-I/O read bug and warns not to change (software expectation). The IRIX source describes the bug as CRIME 1.1
+  issuing bogus (phantom) reads to MACE addresses on its own. The wrappers bracket every read of a MACE or ISA or PCI
+  register with interrupts blocked, a delay before the read (default 5 us) and a delay after it (default 5 us, both
+  kernel tunables), so earlier bogus reads finish first; the delay after is there because back-to-back writes right
+  after a read could hang MACE. The wrappers do not stop the bogus reads, so a register with a read side effect can
+  still be disturbed. Writes are plain stores. The shipped `pcimh.o` wrappers match: spl7, delay, one load, delay,
+  restore. Which CRIME revision an O2 carries is unknown, and the CRIME 1.5 specification held does not list this bug.
+  An emulator with no CRIME 1.1 needs none of it.
 - The specification itself asks software to keep the UART data and line-status interrupts off in DMA mode ([mace]
   129); IRIX complies (software expectation, see the MACE page).
 
@@ -309,8 +316,8 @@ saved control value back (software expectation).
 
 These items are not settled by the pages read for this page:
 
-1. Pointer width: page 122 gives 11:0 and page 127 gives 11:5 (see Pointers
-   and depth).
+1. Pointer width: page 122 gives 11:0 and page 127 gives 11:5. The page 127 field is used (see Pointers
+   and depth); whether bits 4:0 are internal progress that is not visible is unknown.
 2. Whether a software write to an engine-owned pointer is ignored, and what it
    does while DMA runs (the register tables mark it read/write).
 3. Depth at zero and equal pointers, and the unit (blocks or 64-bit words).
