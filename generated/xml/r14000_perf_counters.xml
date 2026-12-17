@@ -2,7 +2,7 @@
 <!-- generated from devices/r14000_perf_counters/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9a06c26730a39179d26059362721b7e0a2c7b0eb4ae2ff566f44e9b817e82ffc -->
+<!-- input sha256 0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3 -->
 <genxml unit="r14000_perf_counters" prefix="R14KPC" title="R14000 CP0 performance counters: selectors, control fields and event numbers">
   <doc>Constants for the performance counters that the MIPS R12000, R14000 and R16000 expose through CP0 register 25: the four control and counter pairs and their selectors, the control field positions, the counter width and overflow bit, and the event numbers SGI's profiling guide names. R14000 claims rest on the public Linux MIPS performance driver and on SGI's guide, so most are inferred. R12000 claims come from the NEC VR10000 Series manual and say so in their text. This unit holds constants only. The reading, the unknowns and what would settle them are in devices/r14000_perf_counters/README.md, generated to devices/r14000_perf_counters/registers.md. Grades: established means a published manual states it; inferred means a public driver or a reasoned reading shows it and no processor manual for the R14000 has been checked; unknown means the field's R14000 behaviour is not established.</doc>
   <constant name="CNT_BITS" value="0x20" grade="inferred"/>
@@ -13,7 +13,7 @@
   <constant name="CTL_EXL" value="0x1" grade="inferred"/>
   <constant name="CTL_IE" value="0x10" grade="inferred"/>
   <constant name="CTL_K" value="0x2" grade="inferred"/>
-  <constant name="CTL_S" value="0x4" grade="unknown"/>
+  <constant name="CTL_S" value="0x4" grade="inferred"/>
   <constant name="CTL_U" value="0x8" grade="inferred"/>
   <constant name="EV_CYCLES" value="0x0" grade="established"/>
   <constant name="EV_DECODED_INSTR" value="0x1" grade="established"/>

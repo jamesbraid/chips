@@ -2,7 +2,7 @@
  * not edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9a06c26730a39179d26059362721b7e0a2c7b0eb4ae2ff566f44e9b817e82ffc */
+/* input sha256 0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3 */
 /* R14000 CP0 performance counters: selectors, control fields and event numbers
  */
 #ifndef R14KPC_GEN_H
@@ -19,7 +19,7 @@
 #define R14KPC_CTL_EXL                               0x1u /* inferred */
 #define R14KPC_CTL_IE                                0x10u /* inferred */
 #define R14KPC_CTL_K                                 0x2u /* inferred */
-#define R14KPC_CTL_S                                 0x4u /* unknown */
+#define R14KPC_CTL_S                                 0x4u /* inferred */
 #define R14KPC_CTL_U                                 0x8u /* inferred */
 #define R14KPC_EV_CYCLES                             0x0u /* established */
 #define R14KPC_EV_DECODED_INSTR                      0x1u /* established */

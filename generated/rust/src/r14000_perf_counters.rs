@@ -1,7 +1,7 @@
 // @generated from devices/r14000_perf_counters/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9a06c26730a39179d26059362721b7e0a2c7b0eb4ae2ff566f44e9b817e82ffc
+// input sha256 0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3
 // R14000 CP0 performance counters: selectors, control fields and event numbers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -15,7 +15,7 @@ pub const CTL_EVENT_SHIFT: u32 = 0x5; // inferred
 pub const CTL_EXL: u32 = 0x1; // inferred
 pub const CTL_IE: u32 = 0x10; // inferred
 pub const CTL_K: u32 = 0x2; // inferred
-pub const CTL_S: u32 = 0x4; // unknown
+pub const CTL_S: u32 = 0x4; // inferred
 pub const CTL_U: u32 = 0x8; // inferred
 pub const EV_CYCLES: u32 = 0x0; // established
 pub const EV_DECODED_INSTR: u32 = 0x1; // established

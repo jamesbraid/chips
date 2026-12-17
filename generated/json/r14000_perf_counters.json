@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9a06c26730a39179d26059362721b7e0a2c7b0eb4ae2ff566f44e9b817e82ffc",
+ "input_sha256": "0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3",
  "schema": "defs-flat/1",
  "source": "devices/r14000_perf_counters/registers.toml",
  "profile": "public",
@@ -76,7 +76,7 @@
    "name": "CTL_S",
    "value": 4,
    "count": 1,
-   "grade": "unknown"
+   "grade": "inferred"
   },
   {
    "unit": "r14000_perf_counters",

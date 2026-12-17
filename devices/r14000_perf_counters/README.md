@@ -38,12 +38,16 @@ The generic Linux header names these bits. The driver sets them, so their use is
 |---|---|---|---|
 | 0 | EXL | count at exception level | inferred |
 | 1 | K | count in kernel mode | inferred |
-| 2 | S | count in supervisor mode | unknown |
+| 2 | S | count in supervisor mode | inferred |
 | 3 | U | count in user mode | inferred |
 | 4 | IE | overflow interrupt enable | inferred |
 | 9:5 | event | five-bit event select | inferred |
 
 The event select is established for the R12000 by NEC's Figure 11-23 and Table 11-27: five bits, 9:5. The R14000 position is inferred from that and from the event numbers below.
+
+The S bit is defined for the R12000 (NEC Table 11-28: S counts with KSU = 1, EXL = 0, ERL = 0; established for the R12000). The Linux driver sets bit 2 in every control write on the R14000 unless the profiling request excludes the hypervisor class, so the R14000 is expected to accept it. Software expectation; inferred for the R14000. Writing it is no proof that the bit sticks or counts.
+
+Which control bits the R14000 stores is unknown: no source states a write mask. The nearest account is the R12000 layout, bits 9:5 event, 4 IE, 3:0 count enables, 16:10 the conditional, trigger and level fields, and bits 31:17 reserved and reading zero except the R12000A syndrome in control 0 (NEC Figure 11-23 and Table 11-27), inferred for the R14000. Settled by an R14000 manual, or by writing all ones to each control register on a part and reading it back before any counting is enabled.
 
 The NEC manual also documents three R12000 fields. The R14000 status of each is unknown:
 
@@ -51,7 +55,7 @@ The NEC manual also documents three R12000 fields. The R14000 status of each is 
 - Trigger, bits 16:15 of control 0.
 - L1 or L2 selector, bit 15 of control 3.
 
-The NEC manual states that ERL disables counting for the R12000. Whether the R14000 does the same is not established, and nor is the precedence between EXL, ERL and the other enables.
+The NEC manual states that ERL disables counting for the R12000, and its Table 11-28 makes EXL count only when ERL is clear. Whether the R14000 does the same is inferred from lineage, with no source for the precedence between EXL, ERL and the other enables beyond that table.
 
 ## Events
 
@@ -154,7 +158,7 @@ Checklist: complete
 
 ## Unknown, and what would settle it
 
-- **R14000 control bits 2 and 3 (S and U) and the exception-level precedence.** Settled by an R14000 processor manual or a measurement that counts with each enable alone while the processor is at each exception level.
+- **Whether the R14000 stores the S and U bits, and the exception-level precedence.** Their use is inferred (see Control fields). Settled by an R14000 processor manual, a control read-back after writing all ones, or a measurement that counts with each enable alone while the processor is at each exception level.
 - **R14000 event availability on each of the four pairs.** SGI's table gives numbers, not a pair matrix. Settled by an R14000 manual's event table, or a counting test on a part for each event on each pair.
 - **R14000 counter width, wrap and overflow persistence.** The driver and the R12000 manual are the only sources. Settled by the R14000 manual or a counter test that runs past 2^32.
 - **R14000 interrupt pin and assertion rules.** The Linux driver does not say. Settled by the R14000 manual's signal description, or an interrupt test on the part with the enable set and clear.

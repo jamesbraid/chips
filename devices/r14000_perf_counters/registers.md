@@ -1,7 +1,7 @@
 <!-- generated from devices/r14000_perf_counters/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9a06c26730a39179d26059362721b7e0a2c7b0eb4ae2ff566f44e9b817e82ffc -->
+<!-- input sha256 0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3 -->
 
 # R14000 CP0 performance counters: selectors, control fields and event numbers
 
@@ -23,7 +23,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `CTL_EXL` | 0x1 | inferred |  | Control bit 0: count while the processor is at exception level. The field name and position come from the generic Linux header and the driver's use of it. The NEC manual gives the R12000 equivalent in the same position; the R14000 is not checked against a processor manual. |
 | `CTL_IE` | 0x10 | inferred |  | Control bit 4: enable the counter's overflow interrupt. The exact rule for when the interrupt asserts or clears is not established. |
 | `CTL_K` | 0x2 | inferred |  | Control bit 1: count in kernel mode, from the generic header and the driver's use of it. |
-| `CTL_S` | 0x4 | unknown |  | Control bit 2: supervisor-mode counting in the generic header. Whether the R14000 implements it, and how it interacts with exception state, is not established. |
+| `CTL_S` | 0x4 | inferred |  | Control bit 2: count in supervisor mode. Defined for the R12000 by NEC (S counts with KSU = 1, EXL = 0, ERL = 0). The Linux driver sets it in every control write on the R14000 by default, so the R14000 is expected to accept it. Whether the bit sticks and its exact interaction with exception state on the R14000 are not established. |
 | `CTL_U` | 0x8 | inferred |  | Control bit 3: count in user mode, from the generic header and the driver's use of it. |
 | `EV_CYCLES` | 0x0 | established |  | Processor clock cycles. SGI's table gives this numbering for the R12000, R14000 and R16000. Availability on each of the four pairs is not established. |
 | `EV_DECODED_INSTR` | 0x1 | established |  | Decoded instructions, from SGI's table. |
