@@ -113,6 +113,11 @@ What the attach routines record about each chip (software expectation, from the 
 | revision gates in attach | `0xc0022`/`0xc0023`/`0xc0024` (revisions 2, 3, 4) | none (every Xbridge compares above all three) | revision 1 special-cased; accepted `0xd102`/`0xd112` at revisions 1, 2, 3 |
 | register access | one 32-bit word at slot +4 | same | 64-bit at the slot address |
 
+The translation-entry counts are what the attach code uses, not a count read from each silicon revision. The attach code gates on revision
+only for the Bridge (revisions 2 to 4) and for the PIC (revision 1), and sets no entry count by revision for the Xbridge: it uses 1024 for every Xbridge
+revision. The Xbridge specification (revision A) describes 512 entries, so whether an early Xbridge revision has only 512 is unknown; see
+[translation RAM by revision](#xbridge) for the evidence and the test that would settle it.
+
 IRIX registers its Bridge-family driver for both `0xd002` (manufacturer 36) and `0xc002` (manufacturer 54); the PIC
 driver registers for `0xd102` with manufacturer 36 only (software expectation, driver initialisation in the IP27 and IP35 objects).
 Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second.
