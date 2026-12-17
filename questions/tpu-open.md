@@ -19,6 +19,5 @@ Status: **unknown** for everything below. Every route here ends in a document or
 - **Register reset values and unexercised bits.** The driver reads nothing before writing; many status and configuration bits are never tested.
 - **The board type code history.** The shipped 6.5.30 header and the IP35 PROM use `KLCLASS_IO2 | 0x2`; the 1999 source and public trees use
   `KLCLASS_IO | 0xB`. Route: a 1999 to 2002 IP27 PROM image, to see which value it stores.
-- **The IP35 hardware-graph name format** for a TPU in an X-brick. Route: decode the name builder in the IP35 driver object.
 - **The Plus revision.** What changed in the second ASIC revision. Route: release notes or hardware documents for it; none held.
 - **Shipments, customers and withdrawal.** Route: SGI order catalogues and price lists of 1999 to 2002, SGI developer newsletter of Q4 1999 (not retrievable).
