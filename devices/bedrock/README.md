@@ -272,8 +272,10 @@ The same register can appear under three offsets, and none of them is a conflict
   that holds the `0xc000000000058ba4` site above) is the kernel's first step on every processor bus error and every
   processor-interface or I/O-interface error interrupt. Read from the object's disassembly; software expectation for the control flow,
   inferred for the machines it matters on. It reads port errors (`+0x680100`) and port status (`+0x680000`) and tests the error
-  bits 52:24 against a literal mask (`.lit8` words `0x001fffffff000000` and `0x000fffffff000000` are both present; which one this
-  routine loads was not resolved).
+  bits 52:24 against the literal mask `0x001fffffff000000`. The object's literal pool holds that word and `0x000fffffff000000`; the
+  load at `0x18a34` (and the repeat at `0x18d34`) takes the first, which the object's global-pointer-relative addressing fixes
+  (the same routine's other literal loads land on the node-indexed network base `0x1e80000` and the three
+  `+0x680108`/`+0x680110`/`+0x680118` words, which fixes the pool base). The second word is loaded by the routine before it.
   - Error bits 52:24 all clear, port status bits 1:0 zero: the routine goes to a separate path that reads reset enable (`+0x680010`).
     It is not taken when port status bits 1:0 read 1.
   - Error bits 52:24 all clear, port status bits 1:0 not zero: it reads processor-interface pending 1 (`+0xa0`) and acts only when
@@ -506,7 +508,7 @@ local alias (`+0x1000000`, II at `+0x1400000`) and at a node-indexed alias (`+0x
 `hub_error_init`, `hub_error_clear` and `save_hub_err` visit a second PI register file at `+0x200000` above the
 first (software expectation: the 0x200000 addend is in each routine). That there are two PIs, each with a CPU A and a CPU B
 side, is software expectation by the table strings ("Processor interface 0", "Processor interface 1", "CPU A", "CPU B") and
-by the `BEDROCK PI %d ... %c` print formats. The kernel and PROM read and write every register here as a 64-bit doubleword (the 4-byte reads at `+0xa0` and `+0x9c` are
+by the `BEDROCK PI %d ... %c` print formats. The kernel and PROM read and write every register here as a 64-bit doubleword (the 4-byte reads at `+0x9c` (the PROM, at `0x1fc00b8c`) and `+0xa0` and `+0xa4` (the kernel's inventory routine and its VGA-support check) are
 boot-space words, see the `window-18` space); consumers that split a register into 32-bit halves are under Byte order.
 
 ### Graded register table
@@ -682,8 +684,9 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
 
 Also searched as: level 126, link reset received, NUMAlink error bit 52, "Detected a link reset due to other partition reset NASID", Origin 350 reset.
 
-- After the notice the handler (the network-interface error check above) writes zero to port errors (`+0x680100`), runs the port-down reset helper
-  and reads the clear word (`+0x680120`) before it returns 0. So software tries to drop the cause once per entry and does not loop; the
+- After the notice the vector 126 handler (`0x18d20`) runs the port-down reset helper and reads the clear word (`+0x680120`) before it returns 0;
+  it does not write port errors (`+0x680100`). The bus-error check (`0x18a24`, above) is the routine that writes zero there. So software tries to
+  drop the cause once per entry and does not loop; the
   handler is entered again only if the hardware raises the interrupt again. Whether the level stays asserted while the error bit stays
   latched, and whether bit 52 latches again, is not shown by any code read. Software expectation for the software steps; **unknown** for the hardware.
 - Whether bit 52 latches when the far side refuses a reset, and whether the far link status drops (port status bits 1:0), is **unknown**: no
@@ -964,7 +967,9 @@ read unless a route is named.
 - Block boundaries and indexed families: that the unit labels in the walk table are the hardware's blocks, and the node or block index
   many accesses add (the scan does not follow it). Route: read the index arithmetic of the indexed sites; then a specification.
 - Boot-space words `+0x78`, `+0xa0` and `+0xa4` (see the `window-18` space): who writes them and what `+0xa0` and `+0xa4` hold.
-  Route: a PROM or node-board routine that stores them, not yet found.
+  The census finds 11 boot-space sites in the held binaries and every one is a load (the PROM reads `+0x78` at `0x1fc6b64c`
+  and `+0x9c` at `0x1fc00b8c`; the kernel reads `+0xa0` and `+0xa4`), so no held routine stores them and the writer is outside
+  the held set. Route: the node-board or system-controller firmware, or a Bedrock specification; neither is held.
 - Refused widget read: which error record the silicon latches for a read no widget answers (see the error registers).
 - Error status clear: what a second error does to a status word whose valid bit is still set beyond the overrun bit, and whether a
   read of a clear address has any effect.

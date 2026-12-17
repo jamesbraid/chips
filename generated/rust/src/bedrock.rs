@@ -1,7 +1,7 @@
 // @generated from devices/bedrock/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 79078529ee64620ab2f48db1267490d7a964dfd3b79ea39d037dc224721f8047
+// input sha256 4bd2d0a92c2bdded9a818fb92c0f8d36ddadbd542dd895cbb45573496dd4b4d6
 // Bedrock (node controller), Origin 3000 family
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
