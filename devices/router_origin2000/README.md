@@ -7,10 +7,10 @@ The router chip is a six-port CrayLink switch (the part SGI's paper calls Spider
 Onyx2 module and, through cables, other modules. Its register offsets and widths are
 in [devices/router_origin2000/registers.md](registers.md), generated from
 [devices/router_origin2000/registers.toml](registers.toml). Field layouts and reset
-values are not in any public source; the layouts the IRIX software uses are in
+values are not in any public source. The reset values the IRIX PROM's register table gives (a firmware table, software expectation, not a hardware read) are in [register-map.md](register-map.md); `registers.md` lists none because its census has no reset source. The three names in `registers.toml`'s alias list (port histogram, port parameters, port reset mask) are per-port registers at `+0x10`, `+0x0` and `+0x18` of each port block; the census table keys them by the same offsets as the global registers, so it carries no separate per-port rows, and the one-wire master is the `0x38` row. The layouts the IRIX software uses are in
 [register-map.md](register-map.md), which also has the routing-table encoding, the fences, the PROM's access
 sequence and the board record. The link layer is
-in [crosstalk-link.md](../crosstalk/README.md), which covers the 128-bit micropacket and its
+in [the crosstalk link page](../crosstalk/README.md), which covers the 128-bit micropacket and its
 LLP rows for the router network.
 
 This page keeps the public facts about the router that the register contract does not

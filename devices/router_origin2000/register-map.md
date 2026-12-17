@@ -895,9 +895,9 @@ the fitted-board identity record records,
 | Group, capability, variety | `0xff` ×6 | established, every captured Router record |
 ## What stays open
 
-- The source encoding in a mapped router vector reply.
-- What the chip answers to a vector access at an unmapped address.
-- Which conditions set the local bad-direction bit, and what happens to a message whose lookup yields an unrouted (`0xf`) or unprogrammed direction, a direction of 0, or a direction above 5.
+- The source encoding in a mapped router vector reply. The Hub's source field is 60:51 in the Linux header and 61:51 in the IRIX table; none of the three kernel vector routines examines it, so neither width is settled by code read so far ([hub_ni](../hub_ni/README.md#open-conflicts-inside-the-public-header)); a Hub ASIC document or a captured reply with a nonzero source would settle it.
+- What the chip answers to a vector access at an unmapped address. A router register document, or a vector read of an unmapped offset on a real router followed by a read of the vector status, would settle it.
+- Which conditions set the local bad-direction bit, and what happens to a message whose lookup yields an unrouted (`0xf`) or unprogrammed direction, a direction of 0, or a direction above 5. Injecting a vector route whose nybble is 0 or above 6 on a real router and reading the status register's error bits afterwards would settle it, or a router register document.
 - The direction of the per-port reset mask (two symmetric readings; the fence section records the working one).
 - What the meta-identifier-valid bit does when clear.
 - The event that samples a message into an age-histogram bucket and the event or clock that samples DAMQ occupancy. The bucket ranges themselves are established.
@@ -911,5 +911,5 @@ the fitted-board identity record records,
 - Which external router peers and optional I/O placements apply to a specific four-node Origin 2000 module installation. Internal router ports and installed Hub and BaseIO widgets are fixed; external cables and optional I/O need an explicit installation selection (SGI 108-0175-001 describes installation choices, not one complete installed system). Public schematics or a firmware inventory tied to the exact enclosure and board revisions would settle it.
 
 - Whether the 50 MHz histogram timebase advances while a link is down or administratively disabled, and what histogram selector 3 does (it is unassigned; the kernel header defines only 0 to 2).
-- Which base-module-only port (1, 6, 7 or 8) an installer occupies first in an Origin 300 NUMAlink-module rack with fewer than eight base modules. The rack's U-position table and the rule that the global master is the lowest base module (007-4498-002) do not state an installation order. A published installation procedure, or a posted PROM or L1 log from a partially populated rack naming its occupied ports, would settle it.
-- Which R-brick port a minimal Origin 3000 set of one C-brick, one R-brick and one I-brick cables the C-brick to. 007-4311-002 and its port class table suggest port 3, matching the C-brick port range and the smallest cited example (8p: C U07 to R U19 port 2), but the cabling guide is marked preliminary and its Table 1-4 destination column contradicts the rest. A verbose Origin 3000 PROM boot naming the populated port for a minimal configuration would settle it.
+
+The Origin 300 and Origin 3000 installation questions that were listed here are on [router_sn1](../router_sn1/README.md) and [router_origin3000_rbrick](../router_origin3000_rbrick/README.md).
