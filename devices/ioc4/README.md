@@ -29,7 +29,7 @@ Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, 
 
 ## Short answers (registers `0x20`, `0x28` and the serial control word)
 
-- **`0x28` is the external interrupt output register** (the IOC4 counterpart of the IOC3's `0x2c`): bits 15:0 pulse interval, 18:16 mode (7 toggle), bit 30 diagnostic, bit 31 output. The kernel only writes 0 to it when it connects the external interrupt handler and never reads it. The IP35 PROM reads it and writes it back with bit 30 cleared during start-up, so the read must complete without a fault; no code checks the value read, so a register that reads as written and keeps bit 30 clear satisfies firmware and IRIX. Modes 0 to 6 and what bit 30 does are unknown. **Inferred** (the layout is the public Linux driver's), **software expectation** for the accesses. See [PROM accesses](#prom-accesses-to-0x20-0x28-0x30-0x34-0x38-software expectation-as-code-roles-inferred).
+- **`0x28` is the external interrupt output register** (the IOC4 counterpart of the IOC3's `0x2c`): bits 15:0 pulse interval, 18:16 mode (7 toggle), bit 30 diagnostic, bit 31 output. The kernel only writes 0 to it when it connects the external interrupt handler and never reads it. The IP35 PROM reads it and writes it back with bit 30 cleared during start-up, so the read must complete without a fault; no code checks the value read, so a register that reads as written and keeps bit 30 clear satisfies firmware and IRIX. Modes 0 to 6 and what bit 30 does are unknown. Bit 31 is the live output level (the public header's name is "current value"; Linux polls it in toggle mode). No software writes it deliberately: IRIX and Linux store values with bit 31 clear, and the PROM writes back what it read, so whether a write to bit 31 is ignored is unknown; a write of 1 with mode 0, then a read, would settle it. **Inferred** (the layout is the public Linux driver's), **software expectation** for the accesses. See [PROM accesses](#prom-accesses-to-0x20-0x28-0x30-0x34-0x38-software-expectation-as-code-roles-inferred).
 - **`0x20` is not read-only.** It is the control register: bits 3:0 (byte-bus strobe width) are read-write, and the firmware and the kernel write `0xf` to it (the PROM also writes 1, then 0, and 8). Bits 9:4 report the requester currently granted the bus and the no-serial-request and no-ATA-request flags; they are status and a write to them has no known effect. The serial reset routine polls bit 7 (no serial request) after a port reset, so the model must set it when no serial engine wants the bus.
 - **Serial control word bit `0x20000` (bit 17) is hardware flow control enable**, not a transceiver mode: the PROM writes `0x100201ff` and `0x000201ff` to all four ports (flow control on, receive high-water mark `0x1ff`, ring DMA enable on in the first and off in the second). **Software expectation** as code; the bit meaning is the public driver's.
 - **"DMA disabled on port 0 with ring work pending"** is a normal transient, not a fault: IRIX (as for the IOC3) stores transmit entries into the ring and advances the producer index with ring DMA enable (bit 28) clear when transmit is disabled, and the PROM clears bit 28 after zeroing the producer and consumer words. Nothing may move until bit 28 is set; the guest sets it when it starts transmit or enables receive. **Software expectation** for the IOC3 driver path (see the [IOC3 page](../ioc3/README.md#short-answers)); the IOC4 driver uses the same ring protocol per the public driver (not re-read for this point).
@@ -83,7 +83,7 @@ constant is itself the fact), **I** inferred, **U** unknown. Widths are 32-bit w
 | `0x24` | miscellaneous control: bits 3:0 PCI bus speed (0 is 33 MHz, 1 is 66 MHz) | 4 | rw | `ioc4_attach` read-modify-write (below) | inferred (role from a shipped development header; see [devices/ioc4/coverage.md](coverage.md)) |
 | `0x28` | external interrupt output control: bits 15:0 count, 18:16 mode (7 is toggle), 30 diag, 31 output value (public Linux layout) | 4 | rw | `ioc4_eiattach` writes 0; the IP35 PROM reads it and writes it back with bit 30 cleared (see "PROM accesses" below) | inferred |
 | `0x30`, `0x34` | GPIO control set, clear | 4 | w | `ioc4_attach` writes `0x30` to `0x30`; `ioc4_eiattach` writes `0x200` or `0xff00` to `0x30` and 2 to `0x34` | inferred |
-| `0x38` | GPIO data | 4 | | no routine touches it. Settling test: the GPIO data register definition and any user of it in the public Linux driver for this chip (not checked out in this repository, see references/documents/INDEX.md); absent a user, the end state is unknown with no software dependency in anything held | unknown |
+| `0x38` | GPIO pin data (SGI Linux `gpdr`: bits 7:0 state of the eight generic pins) | 4 | rw | no IRIX kernel routine touches it; both PROMs write 0 to it before they set the pin directions (see "PROM accesses" below); the public Linux driver declares it and never reads or writes it | software expectation (name and layout, SGI Linux v5.3 `include/linux/ioc4.h`); read and write behaviour unknown |
 | `0x40 + 4n` | GPIO pin n | 4 | w | `ioc4_set_proto` writes 0 or 1 to a pin number kept in the port's record | inferred |
 | `0x100` to `0x11c` | ATA command block, 8 words | 4 | rw | `ide.o` (below), index n at `0x100 + 4n` | inferred |
 | `0x120` | ATA control block | 4 | w | `ide.o` (below) | inferred |
@@ -100,7 +100,7 @@ constant is itself the fact), **I** inferred, **U** unknown. Widths are 32-bit w
 **59 register kinds** (the GPIO pins as one family; the four serial ports' repeats are not counted again; the ATA command
 block counts eight kinds and the DMA block nine): **32 software expectation, 22 inferred, 5 unknown** as graded by the code alone. The coverage pass
 ([devices/ioc4/coverage.md](coverage.md)) moves `0x24` to inferred and the DMA block roles (indices 1, 2, 5, 6, 7, 8) to
-a software expectation from a public driver; the unknowns left are `0x38` (no routine touches it) and DMA indices 0, 3 and 4 (named by the
+a software expectation from a public driver, and `0x38` to a software expectation for its name (SGI's Linux header; the PROMs write it, no IRIX routine does); the unknowns left are DMA indices 0, 3 and 4 (named by the
 public driver as timing and the current memory address, which no IOC4 path reaches).
 
 ### Interrupt registers (`0x8` to `0x1c`): software expectation
@@ -222,6 +222,8 @@ by effect, addresses low 32 bits). Read as instructions, not run.
   (software expectation, from `hardware_init` and `set_baud_ti`), register 7 as IOC3.
 
 ### ATA controller (software expectation offsets; inferred roles)
+
+What a task-file or data read returns with no drive attached is unknown: no IRIX, PROM or public-driver path records one, and no source here says the chip floats the lines to a fixed value. A model that returns a fixed byte for an empty channel is making an approximation. A read of `0x100` to `0x11c` on an IOC4 with nothing on the cable would settle it.
 
 `xide_attach` (`ide.o` `0x264`, read for the IOC4 path) maps four pieces of the window and keeps their pointers in the controller
 record: record +504 for offset `0x0`, 32 bytes (the interrupt block); +480 for offset `0x100`, 32 bytes; +488 for `0x120`, 4 bytes;
@@ -458,7 +460,7 @@ What software does rely on, none of which is a reset value:
 ## Interrupts
 
 The chip has one PCI interrupt pin; ATA, the four serial ports, keyboard and mouse and the external interrupt latch all raise it
-([ata.md](ata.md#4-interrupts)). Register behaviour is under [Interrupt registers](#interrupt-registers-0x8-to-0x1c-software expectation).
+([ata.md](ata.md#4-interrupts)). Register behaviour is under [Interrupt registers](#interrupt-registers-0x8-to-0x1c-software-expectation).
 
 - Sources (software expectation: SGI Linux field names, [linux-driver-notes.md](linux-driver-notes.md#interrupts)): the serial word
   has one byte per port (TX empty, RX full, RX high-water, RX timer, delta DCD, delta CTS, UART pass-through, explicit TX
@@ -488,10 +490,10 @@ measured on silicon. Registers are named as in the [register table](#graded-regi
 4. `0x24`: cleared in bits 3:0 only on revision 79 or later on a bus with speed value 1 ([Control, GPIO and the unnamed `0x24`](#control-gpio-and-the-unnamed-0x24)).
 5. Each serial port: write `0x80000000` to its control register, wait for `0x20` bit 7, write 0, copy the consumer and producer
    words across, program the UART, write the ring base (high word first, then low word ORed with 1), set the receive timer, set
-   ring DMA enable last ([Serial ports](#serial-ports-software expectation-hardware_init-ioc4_serial_attach-ioc4_enable_tx);
+   ring DMA enable last ([Serial ports](#serial-ports-software-expectation-hardware_init-ioc4_serial_attach-ioc4_enable_tx);
    [linux-driver-notes.md](linux-driver-notes.md#serial-ring-dma)).
 6. ATA: the sequences are in [ata.md](ata.md#3-dma-engine). Keyboard and mouse: `0xc00000` to `0x200`
-   ([Keyboard and mouse](#keyboard-and-mouse-software expectation)). External interrupt: `ioc4_eiattach` order under
+   ([Keyboard and mouse](#keyboard-and-mouse-software-expectation)). External interrupt: `ioc4_eiattach` order under
    [Control, GPIO](#control-gpio-and-the-unnamed-0x24).
 - Order inside IRIX `ioc4_attach`, by instruction address of the census sites: revision byte read `0x2b4`, command read `0x368`
   and write-back `0x380`, `0x20` at `0x38c`, `0x30` at `0x398`, status `0x8` at `0x3b0` and `0xc` at `0x3c0`, the `0x24` clear
@@ -538,11 +540,10 @@ measured on silicon. Registers are named as in the [register table](#graded-regi
   listing); Linux names the two bits data-valid and modem-valid and accepts either. Unknown: which status value a real IOC4
   writes for a loopback byte, and whether modem-valid is set on every received byte; a bus capture of the receive ring during
   that diagnostic on hardware would settle it.
-- Unknown: the master-field value for ATA. SGI's Linux header numbers bits 4:1 as 0 and 1 for serial port 0 transmit and receive up
+- Unknown: the master-field value for ATA. Re-read of `xide_intr_clear` (`ide.o` `0x1724` to `0x172c`): it masks the error word with `0x1e` and compares with 8; that compare only selects the "ATA Error (from PCI Regs)" debug line, and the routine then writes `0x146` and acknowledges either way, so which numbering is right changes only a message, not what IRIX does. SGI's Linux header numbers bits 4:1 as 0 and 1 for serial port 0 transmit and receive up
   to 6 and 7 for port 3, and 8 for ATA; in that numbering ATA is `(low & 0x1e) == 0x10` and `(low & 0x1e) == 8` is port 2
   transmit, but the IRIX test compares with 8. The IRIX message also builds the port character from twice the value in bits 4:2,
-  which for ports 0 to 3 gives characters 1, 3, 5 and 7 rather than 1 to 4. Both sources were read; a re-read of
-  `ioc4_dma_error_intr` and `xide_intr_clear` against the mask constants, or a captured error word, would settle it. What the chip does with a second error while the valid bit is set, and how it answers a refused width or an unmapped offset,
+  which for ports 0 to 3 gives characters 1, 3, 5 and 7 rather than 1 to 4. Both routines were re-read against the mask constants and the two numberings still disagree; a captured error word from an IOC4 with a failing ATA DMA would settle which holds. What the chip does with a second error while the valid bit is set, and how it answers a refused width or an unmapped offset,
   settled by hardware tests with a revision-matched IOC4.
 
 ## Timing and ordering
@@ -567,7 +568,7 @@ All software expectations except where stated.
 
 - Revisions seen: `0x4f` (79, a public `lspci` listing) and `0x53` (the OpenBSD Origin 350 report); IRIX compares the revision
   byte with 79, so both pass the `0x24` clear's revision test ([Control, GPIO and the unnamed `0x24`](#control-gpio-and-the-unnamed-0x24)).
-- Linux calls the byte a firmware revision: serial requires 62 or more and the IDE driver 46 or more
+- Linux calls the value a firmware revision: the IDE driver requires 46 or more of the standard revision byte, and the serial driver 62 or more of the halfword it reads at configuration offset 8. That halfword is the revision byte with the programming-interface byte above it, which is zero for class code `0x0b4000`, so both read the same number (inferred)
   ([linux-driver-notes.md](linux-driver-notes.md#arbitration-and-bus-clock)).
 - Unknown: what changed in the silicon between revisions (why the clear needs 79, what differs below 46 or 62); a published
   IOC4 erratum or revision note would settle it ([questions entry](../../questions/README.md): settled-unknown 2026-11-26).
@@ -579,7 +580,7 @@ All software expectations except where stated.
   statements and the M48T35 datasheet reading on [bytebus-clock.md](bytebus-clock.md).
 - IRIX 6.5.30 IP35 objects `ioc4.o`, `sio_ioc4.o`, `ide.o`, `ioc4_pckm.o` and `ioc4_ei.o`: see the register table, the
   [Short answers](#short-answers-registers-0x20-0x28-and-the-serial-control-word) and the sections above.
-- IP35 PROM 6.210: [PROM accesses](#prom-accesses-to-0x20-0x28-0x30-0x34-0x38-software expectation-as-code-roles-inferred);
+- IP35 PROM 6.210: [PROM accesses](#prom-accesses-to-0x20-0x28-0x30-0x34-0x38-software-expectation-as-code-roles-inferred);
   the Altix PROM: [What the Altix PROM does](#what-the-altix-prom-does-to-the-ioc4); the PROM does not touch serial, keyboard,
   ATA or byte-bus registers on Altix.
 - Linux: [linux-driver-notes.md](linux-driver-notes.md), [ata.md](ata.md); OpenBSD: [openbsd.md](openbsd.md); lane
@@ -646,15 +647,14 @@ Unknown: whether an expired receive timer over an empty serial ring raises its i
 
 ## Further serial and keyboard facts from the datasheets
 
-**Receive status values (software expectation).** A received serial entry reads status `0xf0` externally with carrier detect and clear to send asserted, and `0xd0` when
-looped back with the modem outputs the PROM 6.210 diagnostic sets; that diagnostic masks the status to `0xc0`, which both satisfy. Whether modem-valid is set on every
+**Receive status values (inferred).** Adding up the public status-byte names (data valid `0x80`, modem valid `0x40`, DCD `0x20`, CTS `0x10`), a byte received with carrier detect and clear to send asserted would read `0xf0`, and `0xd0` with only clear to send; the PROM 6.210 loopback diagnostic masks the status to `0xc0`, which both satisfy. No source records a value read from a chip, so these are sums of names, not measurements: a bus capture of the receive ring under external and looped-back lines would settle them. Whether modem-valid is set on every
 externally received byte is unknown (no source exercises it); Linux checks carrier-detect transitions on every modem-valid slot, so the reported state must be accurate.
 
-**PS/2 control register status bits.** Control bits 2 to 5, 8, 9, 14 and 15 (mask `0xc33f`) are status. Bits 0, 1, 4, 5, 8 and 9 are status by the public drivers' naming
+**PS/2 control register status bits.** Control bits 0 to 5, 8, 9, 14 and 15 (mask `0xc33f`) are the bits the public names give a status role. Bits 0, 1, 4, 5, 8 and 9 are status by the public drivers' naming
 (write-pending, keyboard and auxiliary data and clock line state: established as names); bits 2 and 3 (line control of the last write) and 14 and 15 (state-machine idle) are
-inferred from Linux's names only, and no driver writes or relies on them. Hardware values on an idle attached device are not known.
+inferred from Linux's names only, and no driver writes or relies on them. Hardware values on an idle attached device are not known, and neither is which of these bits ignore a write; a read of the control word with a keyboard and mouse attached and idle, then with nothing attached, and a write that sets each of them, would settle both.
 
-**Serial timer.** The driver writes reload count `0xfff` to the serial timer register and does not read the current count (software expectation).
+**Serial timer.** The receive timer is the sixth word of each port's block: `0x324` for port 0, then `+0x1c` per port (`0x340`, `0x35c`, `0x378`). Bits 11:0 are the reload count and bits 27:16 the current count, ticking at 16 kHz. IRIX writes `0xa0` (10 ms) at port reset; the public Linux driver writes 160 at initialisation, and when it changes the line timeout it caps the count at `0xfff`, the largest the field holds (software expectation, Linux v5.3 `ioc4_serial.c` and the IRIX `hardware_init`). Neither reads the current count.
 
 ## Behaviour checklist
 
@@ -681,10 +681,12 @@ Checklist: complete
 
 - **`0x24`**: the role is inferred (bus speed field). The IP35 PROM 6.210 makes the same revision 79 and speed field 0 clear, and picks the UART clock
   from the PIC speed field, not from this register ([uart-clock.md](uart-clock.md)). Open: why the clear is gated on revision 79, the reset value and what
-  values above 1 mean.
+  values above 1 mean. IRIX clears only for bus-speed value 1 (conventional 33 MHz PCI) and never writes the word otherwise, so no software
+  reaches a value above 1; a read of `0x24` right after PCI reset on a 33 MHz and a 66 MHz bus, on revisions below and above 79, would settle the reset value and
+  the field.
 - **ATA DMA block**: roles are a software expectation from the Linux driver and the IRIX accesses agree ([devices/ioc4/coverage.md](coverage.md));
   index 8 is the end-of-transfer flag area, not a second table. Open: whether IRIX waits on that area, and the request's list layout.
-- **ATA error line**: the interrupt service is read in full (the `xide_intr_clear` entry above): mask 3 on the other-interrupt word, bit 1 the memory error, and the `(low word & 0x1e) == 8` test only selects a debug line. What is left is that the compare value 8 differs from where the public driver's table puts the ATA master (a field that masks to `0x10`). The two request words at +0xa4 and +0xa8 are the leading and trailing byte counts of a block-size rewrite ([devices/ioc4/coverage.md](coverage.md)).
+- **ATA error line**: the interrupt service is read in full (the `xide_intr_clear` entry above): mask 3 on the other-interrupt word, bit 1 the memory error, and the `(low word & 0x1e) == 8` test only selects a debug line. What is left is that the compare value 8 (which only picks a debug line) differs from where the public driver's table puts the ATA master (a field that masks to `0x10`). The two request words at +0xa4 and +0xa8 are the leading and trailing byte counts of a block-size rewrite ([devices/ioc4/coverage.md](coverage.md)).
 - **Ports 1 to 3 GPIO pins** are 5, 6 and 7 (extracted; devices/ioc4/coverage.md). The other words of the 0x28-byte per-port record (nine words before the pin byte) are not read.
 - **`ioc4_error_handler` and `ioc4_intr`/`ioc4_intrd`** are read for their accesses only.
 - **Interrupt dispatch**: which `sio_ir` and `other_ir` bits each handler claims is not read.
