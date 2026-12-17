@@ -10,9 +10,9 @@ are not memory-mapped devices of their own; the host sees them through three pat
 2. the same kind of UART on the router chip, reached by vector packets (the console path of a router brick);
 3. the IP27 board's I2C master, over which the ELSC takes command packets.
 
-Every fact is read from IRIX 6.5.30 objects: `IP35/usr/cpu/sysgen/IP35boot/l1.o` and `l1_command.o` (relocatable, cited by
-offset), and `IP27/usr/cpu/sysgen/IP27boot/elsc.o` (same). The public Linux header `asm-ia64/sn/ksys/l1.h` (the pinned
-`linux-2.4.37` submodule) was read afterwards for names and conflicts only.
+The register, request-code and ELSC facts on this page are read from IRIX 6.5.30 objects: `IP35/usr/cpu/sysgen/IP35boot/l1.o` and `l1_command.o` (relocatable, cited by
+offset), and `IP27/usr/cpu/sysgen/IP27boot/elsc.o` (same). The public SGI Linux header `asm-ia64/sn/ksys/l1.h` (v2.5.0, history tree snapshot 381ab1f5; sources
+and grades on [host-link.md](host-link.md#sources-and-grades)) was read afterwards for names and conflicts only.
 
 Census: [census/](census/census.md) (`census.tsv`, `census-sites.tsv`, `fields.tsv`, `context.tsv` for the UART window;
 `router-uart-sites.tsv` for the router path; `command-sites.tsv`, `command-values.tsv` for the request codes and
@@ -27,21 +27,22 @@ Census: [census/](census/census.md) (`census.tsv`, `census-sites.tsv`, `fields.t
   controller's registers are reached as a window constant plus a register offset or-ed in, and the stock scan did not follow
   an `ori` on a window pointer. The key is off by default and set only for this chip.
 - The router UART path and the request codes are call-argument censuses (see [../router/README.md](../router/README.md)).
+- The data bytes `0x7e` and `0x44` the census lists for `+0x80` are the frame flag and the console type byte stored by `brl1_send_console_packet`; the other constants in [registers.md](registers.md) are masks whose meaning is read only where this page names it.
 - The L1 packet payloads (what each request returns) are not decoded here: only the codes the host sends.
 - The L2 and the "L3" are named only by address-type constants in the public header; no held IRIX routine addresses them.
   What they are, and how a host reaches them, is on [../l2/README.md](../l2/README.md) and [../l3/README.md](../l3/README.md).
 - The packet header, message body, subchannels and the SN1 IA-64 and SN2 hosts of the same UART are on
   [host-link.md](host-link.md); that page also covers the Linux reading of this register file.
-- Reset values: unknown for every register (no code reads one before writing it).
+- Reset values: unknown for every register. No code relies on a register's value before writing it; the one read-first access, `uart_init` polling line-status bit 6, tests a status bit and is not a power-on default.
 
 ## Node-local UART (IP35, `l1.o`)
 
 The base is the 64-bit literal `0x9000000030000000` plus the node number shifted left 33 (the halfword at +0 of the port
 record, `dsll32` by 1). The scan lists the offsets from that base. Every access is a 64-bit load or store of the low byte
 (`ld`/`sd` with `andi 0xff` after a read), at an 8-byte stride; the bytes behave like a 16550 register file indexed 0 to 5
-(inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip).
+(inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip). IRIX reaches the file only through this node-indexed address. Whether the same offset in the local special-space form (`+0x10000080` in place of `+0x30000080`, an alias a model may choose to decode) also reaches the UART is unknown; no held code uses it, and a read of that offset on a physical Origin 300 or 350 would settle it.
 
-Grades in the tables of this page use the page's six ratings spelled out: **established** means the offset or code, access width and use are read in the cited routine; **inferred** means a role taken from a routine name, from the 16550 hypothesis or from a sibling; "established for the access, inferred for the role" splits the two. **Public-header agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "Established for the code, the header names the role" in the request table means the code is read from the call and the role is the header's.
+Grades in the tables of this page are **established**, **inferred** and **software expectation** (see [AGENTS.md](../../AGENTS.md)): **established** means the offset or code, access width and use are read in the cited routine; **inferred** means a role taken from a routine name, from the 16550 hypothesis or from a sibling; **software expectation** means what the shipped IRIX code or a public header expects, not read from hardware; "established for the access, inferred for the role" splits the two. **Public-header agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "Established for the code, the header names the role" in the request table means the code is read from the call and the role is the header's.
 
 | offset | 16550 role (inferred) | access | what the code does | grade |
 |---|---|---|---|---|
@@ -63,7 +64,7 @@ Grades in the tables of this page use the page's six ratings spelled out: **esta
 
 - `get_L1_baud` (`l1.o` `0x0`, 8 bytes) returns the constant 57600 (`dli 0xe100`). `uart_init` (`0xa8`, 716 bytes, read in
   full) takes the baud as its second argument and divides the constant 12,000,000 (`0xb71b00`) by the baud shifted left 4,
-  which is the 16550 divisor formula for a 12 MHz clock (inferred as the clock, from the constant).
+  which is the 16550 divisor formula for a 12 MHz clock (inferred as the clock, from the constant). The divisor is 13, which is 57,692 baud; the L1's own `uart` command reports that figure for the node-side port (007-3938-006 pp. 110 to 111, quoted from the QEMU manual page and not re-read here, so unconfirmed).
 - `uart_init` order: poll line-status bit 6 (transmitter empty, by the 16550 reading) until it is set or a deadline of 100000
   past the converted real-time counter passes; write `+0x98` = 0x80; write `+0x88` = divisor bits 15:8; write `+0x80` = divisor bits 7:0; write `+0x98` = 3;
   write `+0xa0` = 0x22; write `+0x88` = 1; write `+0x90` = 1, then 7. Ten units of `uart_delay` (a call to `us_delay`)
@@ -120,7 +121,7 @@ of the pending-modify register (0x90) and `PI_INT_PEND0` (0x98); this page keeps
 
 Every request is built by `sc_construct_msg` and sent through `sc_command_kern`. The census reads the request code
 (sixth argument) and task (fifth argument) at each of 29 call sites; the target address at each `sc_open` is
-`0x0ffff000` in 21 calls and `0x4ffff000` in two (the I/O brick path), both resolved. The public header encodes the
+`0x0ffff000` in 21 calls and `0x4ffff000` in two (the I/O brick path). The other seven (`sc_command_interp`, `iobrick_rack_bay_type_get`, `iobrick_sc_version` and the four `peer_iobrick_` routines) pass an address the scan could not resolve. `elsc_display_line`'s request is also computed, as the line number plus 4100. The public header encodes the
 address as type, rack, bay and task fields with type 0 for an L1 and 4 for an attached I/O brick: `0x4ffff000` has type 4,
 and `0x0ffff000` has type 0 with both rack and bay fields set to all ones, which the header calls "local" (inferred).
 All sites use task 6 except `sc_command_interp`, which uses task 3; the header names task 3 the command interpreter and

@@ -45,7 +45,7 @@ Handler `0xffe14464`. Its argument count selects a jump-table case; the no-argum
 
 The source texts already end in a newline, so the output ends in two. A null serial pointer prints as `(null)`: the formatter's `%s` case tests the pointer (`0xffe7b3b8`) and substitutes the string at `0xffe7b8e3`; an empty string stays empty. Accessor 1 returns a 10-bit rack (bits 23:14 of a record word, `0xffe5a142`), accessor 2 a 6-bit slot (low six bits of byte 2 of the record at `[0x30000384]`, `0xffe5a158`), and accessor `0xe` the partition number.
 
-Name table (function `0xffe61018`, index = type byte - `0x23`, 60 entries, read target by target; `0xffe612b6` is the default, which prints the raw type byte with `%c`):
+Name table (function `0xffe61018`, index = type byte - `0x23`, 60 jump-table entries, read target by target). It names 29 types, listed below. Every other index in the range, including `A`, `G`, `I`, `N`, `P`, `R`, `T`, `X`, `1` and `2`, and any type outside it, goes to `0xffe612b6`, which prints the raw type byte with `%c` (format at `0xffe6160f`); so a router (`R`) prints as the letter `R`.
 
 | Type | Char | Name | | Type | Char | Name |
 |---|---|---|---|---|---|---|

@@ -97,7 +97,7 @@ Software expectation at both ends of the link: Linux v2.5.0 `brl1_send` and `brl
 
 | Element | Value |
 |---|---|
-| Frame delimiter | `0x7e` before and after. Several flags in a row are allowed; a flag after a complete frame can also open the next |
+| Frame delimiter | `0x7e` before and after. The Linux v2.5.0 receiver accepts several flags in a row and lets a flag after a complete frame open the next. Whether the IRIX, OpenBSD and Linux IP35 receivers do is not read here (IRIX `brl1_receive` is not in the census); a sender that writes one opening and one closing flag per frame and never shares a flag is safe for all of them, and reading those receive loops would settle it |
 | Escape | `0x7d`; the escaped byte is xored with `0x20`. Only `0x7e` and `0x7d` are escaped on the node link, in the body and in the check bytes |
 | Check | 16-bit reflected CRC, polynomial `0x8408`, initial `0xffff`, table-driven (`crc = (crc >> 8) ^ table[(crc ^ byte) & 0xff]`, first entries `0x0000, 0x1189, 0x2312, 0x329b`), complemented, sent low byte first. The receiver runs the same update over header byte, body and check bytes and expects the residue `0xf0b8` |
 | Covered bytes | the type and subchannel byte and the body, before escaping |

@@ -20146,7 +20146,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"named-only","row":85613,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"named-only","row":85615,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":85625,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/l1/README.md#baud-rate-and-programming-sequence-software-expectation","grade":"understood","row":85626,"section":"Baud rate and programming sequence (software expectation)","state":"Done"}
+{"doc":"devices/l1/README.md#baud-rate-and-programming-sequence-software-expectation","grade":"located","row":85626,"section":"Baud rate and programming sequence (software expectation)","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85627,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85628,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"located","row":85629,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"Partial"}

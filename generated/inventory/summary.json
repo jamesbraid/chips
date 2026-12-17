@@ -55649,18 +55649,18 @@
     },
     {
       "address_unknown": 0,
-      "done": 4,
+      "done": 3,
       "grades": {
-        "located": 57,
+        "located": 58,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 4,
+        "understood": 3,
         "undocumented": 0
       },
       "multi_unit": 0,
       "out_of_scope": 0,
-      "partial": 57,
-      "pct_done": "6.6",
+      "partial": 58,
+      "pct_done": "4.9",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 0,
@@ -55669,7 +55669,7 @@
       "table": "functions in IP35/usr/cpu/sysgen/IP35boot/l1.o",
       "templated": 57,
       "to_do": 0,
-      "understood_distinct": 4,
+      "understood_distinct": 3,
       "understood_with_open": 0
     },
     {
@@ -67345,18 +67345,18 @@
       "audited_real_pct": "85.0",
       "audited_sample": 20,
       "copies": 15953,
-      "copies_done": 1222,
-      "done": 949,
+      "copies_done": 1221,
+      "done": 948,
       "grades": {
-        "located": 2803,
+        "located": 2804,
         "named-only": 1683,
         "no-software-dependency": 0,
-        "understood": 949,
+        "understood": 948,
         "undocumented": 9062
       },
       "multi_unit": 0,
       "out_of_scope": 91457,
-      "partial": 2803,
+      "partial": 2804,
       "pct_done": "6.5",
       "pct_done_copies": "7.7",
       "pct_mentioned": "37.5",
@@ -67367,20 +67367,20 @@
       "table": "functions",
       "templated": 3659,
       "to_do": 10745,
-      "understood_distinct": 939,
+      "understood_distinct": 938,
       "understood_with_open": 188
     },
     {
-      "done": 667,
+      "done": 666,
       "grades": {
-        "located": 1859,
+        "located": 1860,
         "named-only": 140,
         "no-software-dependency": 0,
-        "understood": 667,
+        "understood": 666,
         "undocumented": 8966
       },
       "out_of_scope": 21681,
-      "partial": 1859,
+      "partial": 1860,
       "pct_done": "5.7",
       "pct_mentioned": "22.9",
       "pct_partial_or_done": "21.7",
@@ -67389,7 +67389,7 @@
       "table": "functions (distinct names)",
       "templated": 1818,
       "to_do": 9106,
-      "understood_distinct": 662,
+      "understood_distinct": 661,
       "understood_with_open": 155
     },
     {
