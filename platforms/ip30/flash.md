@@ -104,7 +104,7 @@ The first-stage copy of the same code sits near `0x9fc0eedc`; the main-stage add
   alternate base `0x1fe00000` still recorded. The later PDS work therefore addresses the alternate base after two failed probes. The probe result says what the PROM compares, not
   that a chip is fitted at either address.
 - **Command set.** Every command is a 16-bit store with the command byte repeated in both halves, at the block or word address (Sharp data sheet printed p. 10, command table): `0xffff` read array,
-  `0x9090` identifier, `0x7070` read status, `0x5050` clear status, `0x2020` then `0xd0d0` block erase and confirm, `0x4040` then the data halfword at the target address word write. (`0x7171` is written twice in the status branch, purpose below.) The ready test is bit 7 of the low status byte, and the routine accepts only a status byte of exactly `0x80`; anything else clears the
+  `0x9090` identifier, `0x7070` read status, `0x5050` clear status, `0x2020` then `0xd0d0` block erase and confirm, `0x4040` then the data halfword at the target address word write. (`0x7171` is the extended-status read, `0x71` repeated in both halves; the status branch writes it twice, see below.) The ready test is bit 7 of the low status byte, and the routine accepts only a status byte of exactly `0x80`; anything else clears the
   status register (`0x5050`) and returns an error (`-2` for erase, `-3` for program). The erase and program waits poll a free-running counter against a limit (`0x02faf080` for erase). The routine ends every
   operation with `0xffff`, so the array is readable between operations.
 - **Operation shapes (software expectation, read in the 4.17 listing).** A program pass writes `0x4040` at one fixed command address, then stores the next 16-bit data word at
@@ -114,7 +114,8 @@ The first-stage copy of the same code sits near `0x9fc0eedc`; the main-stage add
   The separate status request (`0x1fc61110`) writes `0x7070` at the base and reads a halfword at byte offset 0; it then writes `0x7171` and reads at byte offset 4, writes `0x7171` again and reads
   at byte offset 2. Each result is masked to its low byte. This is not part of the direct erase or program loops. In x16 word addresses the Sharp part's global status register sits at word 2
   and the block status register at word 1 of each block (`devices/lh28f800su/README.md`, extended status), so the reads at byte offsets 4 and 2 land on those two registers of block 0.
-  Inferred: the listing shows the offsets, the Sharp page gives the register positions, and the routine's own purpose for the call is not stated anywhere.
+  `0x71` is the Sharp command that selects extended-status reads (Sharp data sheet command table), so the routine reads the global status register and then the block status register of block 0
+  (software expectation for the offsets, established for the command's meaning from the data sheet). The only caller found keeps the bytes and tests only the routine's own return code, so what the PROM wants them for is unknown (it does not use them).
 - **Deadlines (software expectation; units inferred).** The program loop forms a deadline of `0x30d4` counter ticks per halfword and the erase `0x02faf080`, both added to the free-running
   counter at physical `0x0ff20000` (HEART `COUNT`, read as a doubleword through `0xffffffffaff20000`, see `devices/heart/README.md`), and polls until the counter passes it or the status
   byte is `0x80`. The tick rate is not measured. If the counter runs at the 12.5 MHz the public OpenBSD HEART driver uses, the program deadline is 12,500 ticks, about 1 ms per halfword,
