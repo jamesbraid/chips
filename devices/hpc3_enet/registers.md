@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893 -->
+<!-- input sha256 00ceb945e3a6cec540172f47ac62a4a4eb7dbe34d33248604732f7c93a5349e9 -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
@@ -51,7 +51,7 @@ Receive next descriptor pointer. Software writes the physical address of the fir
 
 ### Register `rx_bc`
 
-Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written.
+Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written. The specification's field table lists only the count, the interrupt bit and end of chain; whether the register also holds the end-of-packet bit (30) and the ownership bit (14) that the descriptor word has is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -89,7 +89,7 @@ Reset and interrupt control, shared by both Ethernet channels. The specification
 |---|---|---|---|---|---|
 | 2 | `loopback` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Drives the loopback pin of the Manchester encoder. Diagnostic. |
 | 1 | `clrint` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Read: the current state of the Ethernet interrupt. Written one: clears every Ethernet interrupt source except receive buffer overflow. |
-| 0 | `ch_reset` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active. |
+| 0 | `ch_reset` | established |  | HPC3 Chip Specification, revision 1.4, p. 41 | Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active; what a store of the active bit does while it is still set is unknown. |
 
 ### Register `dmacfg`
 
@@ -102,9 +102,9 @@ DMA timing and the SEEQ work-around enables. The timing fields reset to 1111 acc
 | 14 | `fix_eop` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Work-around enable for the end-of-packet fix. |
 | 13 | `fix_rxdc` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Work-around enable for the receive descriptor fix. |
 | 12 | `wr_ctrl` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Write each transmit descriptor's inter-packet gap byte into the SEEQ. |
-| 11:8 | `d3` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D3. |
-| 7:4 | `d2` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D2. |
-| 3:0 | `d1` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D1. The specification says D1 is not implemented and always behaves as 1. |
+| 11:8 | `d3` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D3. Resets to 1111 (spec p. 42). |
+| 7:4 | `d2` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D2. Resets to 1111 with D1 and D3 (spec p. 42). |
+| 3:0 | `d1` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D1. Resets to 1111. The specification says D1 is not implemented and always behaves as 1. |
 
 ### Register `piocfg`
 
@@ -113,13 +113,13 @@ PIO timing to the SEEQ. The timing fields reset to 1111 according to the specifi
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 12 | `fifo_ram_test` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | FIFO RAM test mode. Diagnostic. |
-| 11:8 | `p3` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timing field P3. |
-| 7:4 | `p2` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timing field P2. |
-| 3:0 | `p1` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timing field P1. |
+| 11:8 | `p3` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timing field P3. Resets to 1111 (spec p. 41). |
+| 7:4 | `p2` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timing field P2. Resets to 1111 (spec p. 41). |
+| 3:0 | `p1` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timing field P1. Resets to 1111 (spec p. 41). |
 
 ### Register `tx_cbp`
 
-Transmit current buffer pointer. The specification gives the access as read in one place and read and write in another.
+Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding that it should only be updated through descriptor fetches. The shipped IRIX driver never writes it. The access is therefore unknown; rw is the wider reading.
 
 ### Register `tx_nbdp`
 
@@ -148,7 +148,7 @@ Transmit control and status. The status bits are read only copies of the SEEQ tr
 | 8 | `endian` | established |  | HPC3 Chip Specification, revision 1.4, p. 44 | As for the receive control register. |
 | 7:5 | `status_7_5` | established |  | HPC3 Chip Specification, revision 1.4, p. 44 | Read only. The specification gives this field as a copy of the SEEQ transmit status bit 7; it does not split the three bits. |
 | 4 | `status_4` | established |  | HPC3 Chip Specification, revision 1.4, p. 44 | Read only. Late collision: a collision after the first 80 bytes left the FIFO. |
-| 3:0 | `status` | established |  | HPC3 Chip Specification, revision 1.4, p. 44 | Read only copy of the SEEQ transmit status bits 3 to 0. |
+| 3:0 | `status` | established |  | HPC3 Chip Specification, revision 1.4, p. 44 | Read only copy of the SEEQ transmit status bits 3 to 0: underflow (bit 0), collision (bit 1), sixteen collisions (bit 2) and success (bit 3). |
 
 ### Register `tx_gio`
 

@@ -42,8 +42,15 @@ board.
   collision, sixteen collisions, and transmit underflow (HPC3 spec pp. 15-16, 41).
 - HPC3 polls the SEEQ status when the SEEQ raises its own interrupt, and decides whether to interrupt the
   host (HPC3 spec pp. 15-16).
-- HPC3 has no interrupt delay timer. The specification says it was removed (p. 16), so a receive interrupt
-  follows each frame.
+- HPC3 has no interrupt delay timer. The specification says it was removed (p. 16): the receive interrupt now
+  comes as soon as the frame's last byte is in memory. The interrupt needs the interrupt bit set on that
+  descriptor, with end-of-packet set too (p. 6, p. 16); the specification says to set it in every receive
+  descriptor. A frame stored in a descriptor without it raises no interrupt of its own: only end of chain,
+  SEEQ FIFO overflow or buffer overflow would.
+- The transmit channel raises no interrupt when it stops at end of chain. The specification lists the interrupt bit
+  on the last descriptor of a packet (once the frame has gone without collision) and the three error stops as the
+  only transmit causes (p. 16, established). IRIX sets the interrupt bit on the last descriptor of every packet it
+  queues (software expectation, 6.5.7 source), so no driver separates the two.
 - Reading bit 1 of the reset register gives the interrupt state. Writing the value 2 (bit 1 set) there clears every source
   except receive buffer overflow (HPC3 spec p. 41); the drivers write 2, not 1, because bit 0 is the channel and SEEQ reset.
 - **Inferred:** the output is a level, held until cleared. The specification describes a status bit that
@@ -67,13 +74,19 @@ Driver sequences (software expectation):
 
 - Bit 0 of the reset register resets both channels and the SEEQ, by driving the SEEQ reset pin. It is set
   at power-on (HPC3 spec p. 41).
-- Setting it also clears the active bit of both channels (pp. 14-15). Power-on reset clears the receive
-  active bit.
+- Setting it also clears the active bit of both channels (pp. 14-15). Power-on reset clears the active bit of
+  both channels (pp. 40, 44). A store that sets a channel's active bit while the reset bit is still set has no
+  stated effect; the specification only says the reset bit must be zero first (p. 41), so the result is unknown. A
+  hardware write of the active bit with the reset bit set, read back, would settle it.
 - The driver reset sequence is the same in each source: clear both active bits, write 3 (reset and clear
   interrupt), wait, then write 0. IRIX waits 10 microseconds; Linux and the BSDs wait 20.
-- Reset values of the other registers (HPC3 spec pp. 41-42, established): the DMA and PIO timing fields of `dmacfg` and `piocfg` are `1111`
-  and the channel active bits are 0 after power-on. The rest (the two descriptor pointers, the byte counts, the endian bit, the FIFO pointers, the
-  work-around enables and `dmacfg` bit 12) have no stated reset value (unknown; a hardware read before any write would settle it).
+- Reset values the specification states (established, HPC3 spec pp. 40-42, 44): the reset bit of the reset register is 1 at power-on
+  (`enet_reset` bit 0); both channels' active bits are 0; the DMA timing fields D1 to D3 and the PIO timing fields P1 to P3 (bits 11:0
+  of `dmacfg` and `piocfg`) are `1111`. Every other bit has no stated reset value (unknown): the receive and transmit status copies and
+  receive buffer overflow, both endian bits, the interrupt clear and loopback bits (`enet_reset` bits 2:1), the work-around enables,
+  the timeout field and the write-control bit of `dmacfg`, the FIFO test bit of `piocfg`, both channels' current and next descriptor
+  pointers, byte counts and FIFO pointers, and the two driver-used pointers at `0x18000` and `0x1a000`. The channel mask bits are write only. A hardware read
+  before any write would settle them.
 - NetBSD's register header names bit 3 "clear RBO condition" with a question mark. No other source uses it.
   Unknown; see below.
 
@@ -108,6 +121,8 @@ HPC3 spec pp. 13-16.
    buffer starts on a doubleword boundary.
 3. After the last byte is in memory, HPC3 writes word 1 back so that bits 13 to 0 hold the programmed count
    minus the frame bytes minus 3. The frame length is the programmed count minus the bytes left minus 3.
+   The same write also clears bit 14 (inferred): the specification reserves it, but all four drivers arm it
+   as set and reap a descriptor when it reads clear, which only works if the write-back clears it.
    The specification says "the first word of the DMA descriptor" for this write-back, but its own
    descriptor figure (p. 6) and every driver put the count in word 1. The count is word 1.
 4. If the interrupt bit and end-of-packet are both set, HPC3 raises the Ethernet interrupt once the frame is
@@ -116,7 +131,8 @@ HPC3 spec pp. 13-16.
    the active bit "upon completion of the transfer associated with that descriptor" and raises the interrupt
    (pp. 15-16).
 
-Unknown: whether the write-back stores the whole of word 1 or only its low half. No driver depends on it.
+Unknown: whether the write-back stores the whole of word 1 or only its low half (bits 14 and 13:0 are written under the inference above;
+bit 15 and bits 31:16 are the open part). No driver depends on it.
 IRIX and the BSDs rewrite the whole word when they re-arm and keep the high flags from their own copy.
 
 ### End of ring: stop, not wrap (established)
@@ -168,7 +184,11 @@ and after a SEEQ overflow stop settles it.
   current, not at end of chain (p. 16). IRIX enables the SEEQ overflow interrupt, so this case is reachable
   on IRIX.
 - **Established:** a frame longer than its buffer sets receive buffer overflow and stops the channel with an
-  interrupt (p. 16).
+  interrupt (p. 16). The specification says a buffer should hold a full Ethernet frame plus three extra bytes, the
+  two pad bytes and the status byte (p. 15), and the write-back formula counts those three in the bytes stored. So the
+  programmed count includes them (inferred). Whether overflow is flagged when the frame alone exceeds the count or when frame plus
+  three bytes does is unknown: the specification says only "more than the byte count" (p. 16). Receiving a frame of
+  length count minus 2 and then count minus 3 on a part would settle it.
 - **Inferred, strong:** frames that arrive while the channel is inactive are lost, not held. The SEEQ receive FIFO must be read about every 800 ns on average (the 8003 FIFO is 16 bytes, so 12.8 µs at worst; SEEQ data book p. 8-23). HPC3 resets its own FIFO pointers when
   the channel is set active (p. 13), so nothing buffered before the restart reaches memory. The wire is not
   back-pressured.
@@ -253,6 +273,19 @@ HPC3 spec pp. 13-14, 16. Established unless marked.
   whether it is.
 - A collision before the first 80 bytes leave the FIFO is retried from the FIFO. A later collision, sixteen
   failed attempts, or an underflow stops the channel, sets the status bits and raises the interrupt (pp. 14, 16).
+- After a late collision, sixteen failed attempts or an underflow the channel stops with its active bit clear and an interrupt, and
+  the status copies show the cause (pp. 14, 16). The status copy bits are the SEEQ transmit status bits (underflow bit 0, collision
+  bit 1, sixteen collisions bit 2, success bit 3; [SEEQ sheet](../seeq_8003/README.md), data sheet pp. 4-5 and 4-6), copied into
+  control bits 3:0; late collision is HPC3's own bit 4 and underflow is bit 0. The specification does not say which descriptor is
+  current after the stop or whether the aborted frame gets its done bit. The done bit is written when the SEEQ acknowledges a frame
+  as sent, so an aborted frame most likely does not get it (inferred; the IRIX driver below relies on that).
+- Restart after a transmit stop (software expectation, IRIX 6.5.7 source, its transmit interrupt path). After each interrupt
+  the driver reaps finished frames, then looks at the transmit status. If the channel is stopped and the success bit is clear
+  it counts underflows and late collisions, and for sixteen collisions it reads the pointer at `0x1a000` (the first descriptor of the
+  packet in progress) and rewrites the next descriptor pointer with it, so the failed frame is sent again, up to a tunable number of
+  tries. In every case it then takes the next descriptor pointer, skips descriptors whose done bit is set, and if it reaches a queued
+  descriptor writes that pointer back and sets the transmit active bit. It does not reset the interface. The failed frame is sent
+  again because it has no done bit, which fits the inference above.
 - The end-of-chain sample bit in the transmit count register shows whether HPC3 has already sampled end of chain
   for the frame in progress (p. 43). NetBSD and OpenBSD append to an active chain by clearing end of chain on the
   old last descriptor, and rely on the completion interrupt to restart the channel if they lost the race.
@@ -273,8 +306,11 @@ the IRIX driver uses the same stride (HPC3 spec p. 33 for the address map; the p
 - The specification's address map (p. 33) assigns the 64 KiB block from offset `0x10000` to `0x1ffff` to the HD0,
   HD1 and Ethernet DMA channel registers. It does not list the two extra registers at offsets `0x18000` and
   `0x1a000`. The IRIX receive recovery depends on the first of them, so a decoder must cover it.
-- The FIFO RAM windows at offsets `0x2c000` and `0x2e000` are diagnostic. The sources give no extent for them, and
-  no driver uses them in normal operation.
+- The FIFO RAM windows are diagnostic and no driver uses them in normal operation. The specification's address map (p. 34)
+  gives the receive FIFO window as read only, 8 KiB (`0x2c000` to `0x2dfff` from the HPC3 base) and the transmit FIFO window as
+  write only, 8 KiB (`0x2e000` to `0x2ffff`); what lies behind them is only the 128 byte receive and 160 byte transmit FIFO RAMs
+  (p. 2), so how the window addresses fold onto them is unknown. A model can decode the two 8 KiB ranges and
+  ignore their contents.
 
 ## Software configuration and bring-up
 
@@ -328,8 +364,8 @@ All established (HPC3 spec pp. 14-16, 39-44) unless noted:
 ## Revision differences
 
 - **Software expectation** (public IRIX 6.5.7 Ethernet driver and the HPC1 descriptor layout on the [SEEQ page](../seeq_8003/README.md)): the HPC1-based
-  Ethernet (the Indigo and the HPC1 GIO Ethernet card) uses a different descriptor, with an owner bit at the top of word 0 and the remaining byte count
-  in its low 13 bits, and different register offsets; this page describes the HPC3 form only.
+  Ethernet (the Indigo and the HPC1 GIO Ethernet card) uses a different descriptor, with an owner bit at bit 31 of word 0 (receive; set while the chip owns the buffer) and the remaining byte count
+  in its low 13 bits, an end-of-ring bit at bit 31 of word 1, and different register offsets; this page describes the HPC3 form only.
 - **Unknown**: whether the IRIX 6.5.22 driver, the last for the Indy, differs from the base release read here in its descriptor code. Route: read
   its interrupt routine and descriptor routines against the base release.
 - **Unknown**: any difference between HPC3 silicon revisions in the Ethernet channels; the one specification revision held states none. Route: a
@@ -383,6 +419,14 @@ filter and the multicast hash are in the SEEQ ([seeq_8003](../seeq_8003/README.m
 
 Each item says what would settle it. Also listed in [open questions](../../questions/README.md).
 
+- **Transmit stop state.** Which descriptor is current after a late collision, sixteen-collision or underflow stop, and whether
+  the aborted frame gets its done bit (the done bit is inferred absent). Route: force each stop and read the pointers at
+  `0x1a000` and `0x1a004` and the descriptor's word 1.
+- **Receive overflow limit.** Whether the limit counts the two pad bytes and the status byte, and whether the receive byte-count
+  register holds the end-of-packet (bit 30) and ownership (bit 14) bits the descriptor has; the specification's register
+  table lists only the count, the interrupt bit and end of chain. Route: receive frames of length count minus 2 and count minus 3; read
+  the register during a receive.
+- **Channel-active store during channel reset.** Route: write the active bit with the reset bit set and read it back.
 - **Receive write-back width.** Whether the write-back stores the whole of word 1 or only its low half. Route: a
   hardware read of a descriptor after a frame is stored, with its high bits compared before and after.
 - **Receive current descriptor pointer update rule**, and why IRIX writes it at initialisation. Route: a hardware

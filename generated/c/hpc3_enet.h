@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893 */
+/* input sha256 00ceb945e3a6cec540172f47ac62a4a4eb7dbe34d33248604732f7c93a5349e9 */
 /* SGI HPC3 Ethernet DMA channels (Indy) */
 #ifndef HPC3_ENET_GEN_H
 #define HPC3_ENET_GEN_H
@@ -28,7 +28,10 @@
 
 /*
  * Receive byte count and flags of the current descriptor. The count is read
- * only to the programmed interface; the flags are read and written.
+ * only to the programmed interface; the flags are read and written. The
+ * specification's field table lists only the count, the interrupt bit and end
+ * of chain; whether the register also holds the end-of-packet bit (30) and the
+ * ownership bit (14) that the descriptor word has is unknown.
  */
 /* rx_bc: rw32, space hpc3, reset unknown; HPC3 Chip Specification, revision
  * 1.4, pp. 33 and 39-40 */
@@ -156,8 +159,11 @@
 #define HPC3_ENET_PIOCFG_P1_INPLACE (HPC3_ENET_PIOCFG_P1_MASK << HPC3_ENET_PIOCFG_P1_SHIFT)
 
 /*
- * Transmit current buffer pointer. The specification gives the access as read
- * in one place and read and write in another.
+ * Transmit current buffer pointer. The specification's address map (p. 34)
+ * gives the access as read; its field text (p. 43) says read/write while adding
+ * that it should only be updated through descriptor fetches. The shipped IRIX
+ * driver never writes it. The access is therefore unknown; rw is the wider
+ * reading.
  */
 /* tx_cbp: rw32, space hpc3, reset unknown; HPC3 Chip Specification, revision
  * 1.4, p. 34 (address map, read) and p. 43 (field text, read and write) */

@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893 -->
+<!-- input sha256 00ceb945e3a6cec540172f47ac62a4a4eb7dbe34d33248604732f7c93a5349e9 -->
 <genxml unit="hpc3_enet" prefix="HPC3_ENET" title="SGI HPC3 Ethernet DMA channels (Indy)" from="HPC3 Chip Specification, revision 1.4, 22 January 1993">
   <doc>The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is a software expectation and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such.</doc>
   <space name="hpc3" unit="byte"/>
@@ -13,7 +13,7 @@
     <doc>Receive next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active.</doc>
   </struct>
   <struct name="RX_BC" size="4" grade="established" from="HPC3 Chip Specification, revision 1.4, pp. 33 and 39-40" register="yes" offset="0x15000" access="rw" space="hpc3" reset="unknown">
-    <doc>Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written.</doc>
+    <doc>Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written. The specification's field table lists only the count, the interrupt bit and end of chain; whether the register also holds the end-of-packet bit (30) and the ownership bit (14) that the descriptor word has is unknown.</doc>
     <field name="eox" start="31" size="1" type="uint" grade="established" from="HPC3 Chip Specification, revision 1.4, p. 39"/>
     <field name="xie" start="29" size="1" type="uint" grade="established" from="HPC3 Chip Specification, revision 1.4, p. 39"/>
     <field name="count" start="0" size="14" type="uint" grade="established"/>
@@ -85,7 +85,7 @@
     </test>
   </struct>
   <struct name="TX_CBP" size="4" grade="established" from="HPC3 Chip Specification, revision 1.4, p. 34 (address map, read) and p. 43 (field text, read and write)" register="yes" offset="0x16000" access="rw" space="hpc3" reset="unknown">
-    <doc>Transmit current buffer pointer. The specification gives the access as read in one place and read and write in another.</doc>
+    <doc>Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding that it should only be updated through descriptor fetches. The shipped IRIX driver never writes it. The access is therefore unknown; rw is the wider reading.</doc>
   </struct>
   <struct name="TX_NBDP" size="4" grade="established" from="HPC3 Chip Specification, revision 1.4, pp. 33 and 43" register="yes" offset="0x16004" access="rw" space="hpc3" reset="unknown">
     <doc>Transmit next descriptor pointer. Software writes the physical address of the first descriptor here before it sets the channel active.</doc>

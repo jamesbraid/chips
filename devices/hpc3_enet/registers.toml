@@ -37,7 +37,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "HPC3 Chip Specification, revision 1.4, pp. 33 and 39-40"
-doc = "Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written."
+doc = "Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written. The specification's field table lists only the count, the interrupt bit and end of chain; whether the register also holds the end-of-packet bit (30) and the ownership bit (14) that the descriptor word has is unknown."
 
 [registers.rx_bc.fields]
 count = { bits = [13, 0], grade = "established", doc = "Byte count of the current buffer. HPC3 writes back the bytes left after a frame; the programmed interface reads it." }
@@ -94,7 +94,7 @@ from = "HPC3 Chip Specification, revision 1.4, p. 41"
 doc = "Reset and interrupt control, shared by both Ethernet channels. The specification calls it misc."
 
 [registers.enet_reset.fields]
-ch_reset = { bits = [0, 0], grade = "established", doc = "Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active." }
+ch_reset = { bits = [0, 0], grade = "established", doc = "Resets both Ethernet DMA channels and the SEEQ, by driving the SEEQ reset pin. Set at power-on. It must be zero before either channel is set active; what a store of the active bit does while it is still set is unknown." }
 clrint = { bits = [1, 1], grade = "established", doc = "Read: the current state of the Ethernet interrupt. Written one: clears every Ethernet interrupt source except receive buffer overflow." }
 loopback = { bits = [2, 2], grade = "established", doc = "Drives the loopback pin of the Manchester encoder. Diagnostic." }
 
@@ -109,9 +109,9 @@ from = "HPC3 Chip Specification, revision 1.4, pp. 41-42"
 doc = "DMA timing and the SEEQ work-around enables. The timing fields reset to 1111 according to the specification; the other fields have no stated reset."
 
 [registers.dmacfg.fields]
-d1 = { bits = [3, 0], grade = "established", doc = "Cycle count D1. The specification says D1 is not implemented and always behaves as 1." }
-d2 = { bits = [7, 4], grade = "established", doc = "Cycle count D2." }
-d3 = { bits = [11, 8], grade = "established", doc = "Cycle count D3." }
+d1 = { bits = [3, 0], grade = "established", doc = "Cycle count D1. Resets to 1111. The specification says D1 is not implemented and always behaves as 1." }
+d2 = { bits = [7, 4], grade = "established", doc = "Cycle count D2. Resets to 1111 with D1 and D3 (spec p. 42)." }
+d3 = { bits = [11, 8], grade = "established", doc = "Cycle count D3. Resets to 1111 (spec p. 42)." }
 wr_ctrl = { bits = [12, 12], grade = "established", doc = "Write each transmit descriptor's inter-packet gap byte into the SEEQ." }
 fix_rxdc = { bits = [13, 13], grade = "established", doc = "Work-around enable for the receive descriptor fix." }
 fix_eop = { bits = [14, 14], grade = "established", doc = "Work-around enable for the end-of-packet fix." }
@@ -137,9 +137,9 @@ from = "HPC3 Chip Specification, revision 1.4, pp. 41-42"
 doc = "PIO timing to the SEEQ. The timing fields reset to 1111 according to the specification; the other bits have no stated reset."
 
 [registers.piocfg.fields]
-p1 = { bits = [3, 0], grade = "established", doc = "Timing field P1." }
-p2 = { bits = [7, 4], grade = "established", doc = "Timing field P2." }
-p3 = { bits = [11, 8], grade = "established", doc = "Timing field P3." }
+p1 = { bits = [3, 0], grade = "established", doc = "Timing field P1. Resets to 1111 (spec p. 41)." }
+p2 = { bits = [7, 4], grade = "established", doc = "Timing field P2. Resets to 1111 (spec p. 41)." }
+p3 = { bits = [11, 8], grade = "established", doc = "Timing field P3. Resets to 1111 (spec p. 41)." }
 fifo_ram_test = { bits = [12, 12], grade = "established", doc = "FIFO RAM test mode. Diagnostic." }
 
 [[registers.piocfg.tests]]
@@ -154,7 +154,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "HPC3 Chip Specification, revision 1.4, p. 34 (address map, read) and p. 43 (field text, read and write)"
-doc = "Transmit current buffer pointer. The specification gives the access as read in one place and read and write in another."
+doc = "Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding that it should only be updated through descriptor fetches. The shipped IRIX driver never writes it. The access is therefore unknown; rw is the wider reading."
 
 [registers.tx_nbdp]
 offset = 0x16004
@@ -194,7 +194,7 @@ from = "HPC3 Chip Specification, revision 1.4, p. 44"
 doc = "Transmit control and status. The status bits are read only copies of the SEEQ transmit status."
 
 [registers.tx_cntl.fields]
-status = { bits = [3, 0], grade = "established", doc = "Read only copy of the SEEQ transmit status bits 3 to 0." }
+status = { bits = [3, 0], grade = "established", doc = "Read only copy of the SEEQ transmit status bits 3 to 0: underflow (bit 0), collision (bit 1), sixteen collisions (bit 2) and success (bit 3)." }
 status_4 = { bits = [4, 4], grade = "established", doc = "Read only. Late collision: a collision after the first 80 bytes left the FIFO." }
 status_7_5 = { bits = [7, 5], grade = "established", doc = "Read only. The specification gives this field as a copy of the SEEQ transmit status bit 7; it does not split the three bits." }
 endian = { bits = [8, 8], grade = "established", doc = "As for the receive control register." }

@@ -1,7 +1,7 @@
 // @generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0d450822c2341367fd4eece59fd24a9c96a62d0478452711e52b5e5e24b72893
+// input sha256 00ceb945e3a6cec540172f47ac62a4a4eb7dbe34d33248604732f7c93a5349e9
 // SGI HPC3 Ethernet DMA channels (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -17,7 +17,7 @@ pub mod rx_nbdp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14004;
 }
-/// Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written. (established)
+/// Receive byte count and flags of the current descriptor. The count is read only to the programmed interface; the flags are read and written. The specif (established)
 pub mod rx_bc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x15000;
@@ -302,7 +302,7 @@ pub mod piocfg {
         }
     }
 }
-/// Transmit current buffer pointer. The specification gives the access as read in one place and read and write in another. (established)
+/// Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding (established)
 pub mod tx_cbp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x16000;
