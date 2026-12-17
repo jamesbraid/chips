@@ -66,12 +66,12 @@ Census: [census/](census/) (`census.tsv`, `census-sites.tsv`, `call-sites.tsv`, 
 
 | number | name | access | routines | what the code does | grade |
 |---|---|---|---|---|---|
-| `0x0` | `RR_STATUS_REV_ID` | r | `router_init`, `router_print_state_specific`, `save_router_err`, the routine with no symbol at `0x399c` | `router_init` (`kernel.o` `0x3380`, read in full) reads it into record +16, stores bits 55:52 (shift 52, mask 0xf) in the halfword at +4 of its third argument, compares bits 27:12 with 12311 (0x3017) and, when they differ, prints a level-4 diagnostic, frees the 704-byte record, clears the pointer at +24 of its third argument and carries on; a link-working bit per port is tested at bit 37 + 2(p-1) and sets bit p-1 of the byte at record +8. Header names: input port 55:52, chip id 27:12, link working bit `35 + 2L`. | E |
-| `0x10` | `RR_PROT_CONF` | rw | `router_set_fences` | read, then for each port 1 to 8 the bit p-1 is cleared when the port is absent from the usable-port byte at record +8; written back and the value kept at record +536 (0x218). | E |
-| `0x20` | `RR_GLOBAL_PARMS0` | rw | `router_init` | read into record +512; bit 0 is cleared when the global `craylnk_bypass_disable` is nonzero; then bits 19:16 are replaced by 0xc and bits 8:5 by 0xa (the constants `0xc0000`, `0x140` and the masks `0xf0000`, `0x1e0`); written back. Header fields at those positions: dead-lock timeout (19:16), tail value (8:5), bypass enable (0). | E for the edits, I for the field meaning |
-| `0x28` | `RR_GLOBAL_PARMS1` | rw | `router_init` | read into record +520; bits 31:12 are replaced by 0x40000 (mask `0xffffffff00000fff`, constant `0x40000000`); written back. Header field: tail timeout wrap (31:12). | E for the edit, I for the meaning |
-| `0x200` | `RR_JBUS0(0)` | w | `router_set_leds` | `router_set_leds` (`kernel.o` `0x26cc`, 64 bytes, read in full) writes the byte at record +7 here when it differs from the cached byte at +6, then stores the byte to +6. The role (LED output through the JBUS port) is inferred from the routine name. | E / I |
-| `0x240` to `0x268` | `RR_JBUS1(0)` to `RR_JBUS1(5)` | rw | `rtr_uart_*` of `l1.o` | `l1.o` (`rtr_uart_putc` `0x634`, `rtr_uart_getc` `0x784`, `rtr_uart_init` `0x818`) reads and writes `0x240`, `0x248`, `0x250`, `0x258`, `0x260` and `0x268` as a UART register file, data first and line status last. Inferred: the second bank holds the brick controller's console UART. | E for the access, I for the role |
+| `0x0` | `RR_STATUS_REV_ID` | r | `router_init`, `router_print_state_specific`, `save_router_err`, the routine with no symbol at `0x399c` | `router_init` (`kernel.o` `0x3380`, read in full) reads it into record +16, stores bits 55:52 (shift 52, mask 0xf) in the halfword at +4 of its third argument, compares bits 27:12 with 12311 (0x3017) and, when they differ, prints a level-4 diagnostic, frees the 704-byte record, clears the pointer at +24 of its third argument and carries on; a link-working bit per port is tested at bit 37 + 2(p-1) and sets bit p-1 of the byte at record +8. Header names: input port 55:52, chip id 27:12, link working bit `35 + 2L`. | established |
+| `0x10` | `RR_PROT_CONF` | rw | `router_set_fences` | read, then for each port 1 to 8 the bit p-1 is cleared when the port is absent from the usable-port byte at record +8; written back and the value kept at record +536 (0x218). | established |
+| `0x20` | `RR_GLOBAL_PARMS0` | rw | `router_init` | read into record +512; bit 0 is cleared when the global `craylnk_bypass_disable` is nonzero; then bits 19:16 are replaced by 0xc and bits 8:5 by 0xa (the constants `0xc0000`, `0x140` and the masks `0xf0000`, `0x1e0`); written back. Header fields at those positions: dead-lock timeout (19:16), tail value (8:5), bypass enable (0). | established for the edits, inferred for the field meaning |
+| `0x28` | `RR_GLOBAL_PARMS1` | rw | `router_init` | read into record +520; bits 31:12 are replaced by 0x40000 (mask `0xffffffff00000fff`, constant `0x40000000`); written back. Header field: tail timeout wrap (31:12). | established for the edit, inferred for the meaning |
+| `0x200` | `RR_JBUS0(0)` | w | `router_set_leds` | `router_set_leds` (`kernel.o` `0x26cc`, 64 bytes, read in full) writes the byte at record +7 here when it differs from the cached byte at +6, then stores the byte to +6. The role (LED output through the JBUS port) is inferred from the routine name. | established for the access, inferred for the role |
+| `0x240` to `0x268` | `RR_JBUS1(0)` to `RR_JBUS1(5)` | rw | `rtr_uart_*` of `l1.o` | `l1.o` (`rtr_uart_putc` `0x634`, `rtr_uart_getc` `0x784`, `rtr_uart_init` `0x818`) reads and writes `0x240`, `0x248`, `0x250`, `0x258`, `0x260` and `0x268` as a UART register file, data first and line status last. Inferred: the second bank holds the brick controller's console UART. | established for the access, inferred for the role |
 
 ## Global registers (IP27 build)
 
@@ -79,10 +79,10 @@ Roles and names here are corrected by [the IRIX register description](#ip27-read
 
 | number | name | access | routines | what the code does | grade |
 |---|---|---|---|---|---|
-| `0x0` | `RR_STATUS_REV_ID` (LED write path) | rw | `router_init`, `router_print_state_specific`, the routine with no symbol at `0xc00000000001c63c` | read by the three routines. `router_set_leds` (`IP27/unix` `0xc00000000001b454`, 84 bytes, read in full) writes it with bits 21:16 taken from the low six bits of the byte at record +7 and bits 15:12 kept from the doubleword at record +16 (the last status read). | E |
-| `0x18` | `RR_GLOBAL_PARMS` (the SN1 header calls the offset `RR_GLOBAL_PORT_DEF`) | rw | `router_init`, `router_acquire_info` | read by `router_init`, which tests bits 35:28 (age wrap) against 32, the age-wrap value the kernel wants (`0x20`), then writes it back with a literal-pool mask applied and the constant `0x57f` shifted left 37 or-ed in. That constant is `0xafe` at bit 36: the tail-timeout wrap in bits 47:36 (the field layout is in [the Origin 2000 router register map](../router_origin2000/register-map.md)). `router_acquire_info` writes it twice. | E for the access and the field decode (IRIX register description and kernel source name the same fields and the `0xafe` wrap); I that the literal-pool mask clears exactly bits 47:36 (the mask was not decoded) |
-| `0x38` | `RR_NIC_ULAN` (the Linux header's `RR_DEBUG_ADDR` is another name for the offset) | rw | routine at `0xc00000000001b3a4` | writes a value built from two arguments (shifted by 10 and 2) and the result of `nic_get_phase_bits`, then reads it back until bit 1 (done) is set and returns bit 0 (received data): one bit slot on the one-wire bus to the board's identity chip, pulse width at bits 19:10 and sample point at bits 9:2. | E (IRIX register description) |
-| `0x10` | `RR_PROT_CONF` | rw | `router_set_fences` | same use as IP35: read and written once. | E |
+| `0x0` | `RR_STATUS_REV_ID` (LED write path) | rw | `router_init`, `router_print_state_specific`, the routine with no symbol at `0xc00000000001c63c` | read by the three routines. `router_set_leds` (`IP27/unix` `0xc00000000001b454`, 84 bytes, read in full) writes it with bits 21:16 taken from the low six bits of the byte at record +7 and bits 15:12 kept from the doubleword at record +16 (the last status read). | established |
+| `0x18` | `RR_GLOBAL_PARMS` (the SN1 header calls the offset `RR_GLOBAL_PORT_DEF`) | rw | `router_init`, `router_acquire_info` | read by `router_init`, which tests bits 35:28 (age wrap) against 32, the age-wrap value the kernel wants (`0x20`), then writes it back with a literal-pool mask applied and the constant `0x57f` shifted left 37 or-ed in. That constant is `0xafe` at bit 36: the tail-timeout wrap in bits 47:36 (the field layout is in [the Origin 2000 router register map](../router_origin2000/register-map.md)). `router_acquire_info` writes it twice. | established for the access and the field decode (IRIX register description and kernel source name the same fields and the `0xafe` wrap); inferred that the literal-pool mask clears exactly bits 47:36 (the mask was not decoded) |
+| `0x38` | `RR_NIC_ULAN` (the Linux header's `RR_DEBUG_ADDR` is another name for the offset) | rw | routine at `0xc00000000001b3a4` | writes a value built from two arguments (shifted by 10 and 2) and the result of `nic_get_phase_bits`, then reads it back until bit 1 (done) is set and returns bit 0 (received data): one bit slot on the one-wire bus to the board's identity chip, pulse width at bits 19:10 and sample point at bits 9:2. | established (IRIX register description) |
+| `0x10` | `RR_PROT_CONF` | rw | `router_set_fences` | same use as IP35: read and written once. | established |
 
 ## Per-port registers (offset from the port base)
 
@@ -90,12 +90,12 @@ The IP27 column's roles are corrected by [the IRIX register description](#ip27-r
 
 | offset | name | IP27 | IP35 | what the code does | grade |
 |---|---|---|---|---|---|
-| `+0x0` | `RR_PORT_PARMS` | rw | rw | `router_port_init` clears bits 19:18 (mask `0xc0000`) and sets bit 18 (IP27, constant `0x40000`) or bits 20 and 18 (IP35, constant `0x140000`). `router_port_hist_reselect` clears the same two bits and ors in its third argument shifted left 18. Header fields: 20 histogram enable, 19:18 histogram select (value 1 is link utilisation). | E for the edits, I for the field names |
-| `+0x8` | `RR_STATUS_ERROR` | r | r | the census saw reads only; the register is write-one-to-clear (IP27 register description). Read per port by `router_print_state_specific`, the routine with no symbol at `0xc00000000001c63c` (IP27) or `kernel.o` `0x399c` (IP35, also without a symbol) and by `save_router_err` (IP35, through `vector_read_node`); the value is passed to a printing routine. | E for the access, I for the role |
-| `+0x10` | `RR_HISTOGRAM` (IP27; the IP35 header has no register here) | rw | - | IP27 only: four 16-bit buckets, write-one-to-clear. Written with zero by `router_port_init` and `router_port_hist_reselect` (the histogram reset), read by `router_acquire_port_info` into record +8. | E (IRIX register description and kernel source) |
-| `+0x18` | `RR_RESET_MASK` | rw | rw | `router_set_fences` reads each usable port's word, clears the bit of every port that is not usable and writes it back. | E |
-| `+0x20`, `+0x28` | `RR_HISTOGRAM0`, `RR_HISTOGRAM1` | - | w | IP35 only: both written with zero by `router_port_init` and `router_port_hist_reselect`. | E |
-| `+0x88` | `RR_ERROR_CLEAR` | r | r | read once per port by `router_port_init` (IP27 also by `router_acquire_port_info`), the result kept. | E for the access, I for the role |
+| `+0x0` | `RR_PORT_PARMS` | rw | rw | `router_port_init` clears bits 19:18 (mask `0xc0000`) and sets bit 18 (IP27, constant `0x40000`) or bits 20 and 18 (IP35, constant `0x140000`). `router_port_hist_reselect` clears the same two bits and ors in its third argument shifted left 18. Header fields: 20 histogram enable, 19:18 histogram select (value 1 is link utilisation). | established for the edits, inferred for the field names |
+| `+0x8` | `RR_STATUS_ERROR` | r | r | the census saw reads only; the register is write-one-to-clear (IP27 register description). Read per port by `router_print_state_specific`, the routine with no symbol at `0xc00000000001c63c` (IP27) or `kernel.o` `0x399c` (IP35, also without a symbol) and by `save_router_err` (IP35, through `vector_read_node`); the value is passed to a printing routine. | established for the access, inferred for the role |
+| `+0x10` | `RR_HISTOGRAM` (IP27; the IP35 header has no register here) | rw | - | IP27 only: four 16-bit buckets, write-one-to-clear. Written with zero by `router_port_init` and `router_port_hist_reselect` (the histogram reset), read by `router_acquire_port_info` into record +8. | established (IRIX register description and kernel source) |
+| `+0x18` | `RR_RESET_MASK` | rw | rw | `router_set_fences` reads each usable port's word, clears the bit of every port that is not usable and writes it back. | established |
+| `+0x20`, `+0x28` | `RR_HISTOGRAM0`, `RR_HISTOGRAM1` | - | w | IP35 only: both written with zero by `router_port_init` and `router_port_hist_reselect`. | established |
+| `+0x88` | `RR_ERROR_CLEAR` | r | r | read once per port by `router_port_init` (IP27 also by `router_acquire_port_info`), the result kept. | established for the access, inferred for the role |
 
 ## IP27 reading superseded by the vector register table
 
@@ -132,18 +132,18 @@ Linux v2.5.0, and they match; the other macros were not compared. The machine-re
 
 - **Port block (E).** The header computes the base of link `L` (1 to 8) as `((L+1) & 0xe) << 15 | ((L+1) & 1) << 11`,
   the same expression the IP35 census inferred from the kernel.
-- **Local routing table (E for positions, U for meaning).** At the port base plus `0x200`, 128 entries of 8 bytes,
+- **Local routing table (established for positions, unknown for meaning).** At the port base plus `0x200`, 128 entries of 8 bytes,
   entry `x` at `+8x`. Each entry holds eight 3-bit fields; field `L` sits at bits `4(L-1)+2` down to `4(L-1)`, so
   field 1 is bits 2:0 and field 8 is bits 30:28. The header gives no meaning for a field value, and bits 31 to 63
   have no name.
-- **Global routing table (E for the PROM's use, U for the header).** At the port base plus `0x100`. The header names
+- **Global routing table (established for the PROM's use, unknown for the header).** At the port base plus `0x100`. The header names
   the base but gives neither an entry count nor an entry layout. The IP35 PROM 6.210 writes 16 words at
   `P(L)+0x100+8i`, one per destination meta number (destination node number >> 7), each a single 0 to 15 value in its
   low bits, for each of the eight links ([platforms/ip35/metarouter-route-and-roles.md](../../platforms/ip35/metarouter-route-and-roles.md#router-table-distribution-e)).
   Size 16 and the 8-byte stride are therefore a software expectation. The IP35 kernel never reaches it (below).
 - **Meta routing table (U).** 16 entries (E), with no offset in the header. It has the global table's entry count;
   inferred to be the same table (both are indexed by the destination's upper bits), not established.
-- **Remote reset mask (E for the bit, U for reset).** At the port base plus `0x18`. Bit `L-1` is the reset-allowed bit
+- **Remote reset mask (established for the bit, unknown for the reset).** At the port base plus `0x18`. Bit `L-1` is the reset-allowed bit
   for link `L`. This is the register the IP35 kernel's `router_set_fences` writes, above.
 - **Turn arithmetic (E as arithmetic).** `RR_TURN` and `RR_DISTANCE` count clockwise turns over the eight ports. They
   are software helpers. The header does not say that the table fields hold turn counts.
