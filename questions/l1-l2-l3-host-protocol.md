@@ -21,8 +21,10 @@ and [devices/l3/README.md](../devices/l3/README.md).
    the task-3 texts `version`, `p <partition> rst` and `p <partition> pwr d` to `0x1ffff003`, and a ColdFire `O` L1 with no L2
    answers a routing error (status 8). What remains is user space's use of the kernel's controller pipe and the C-brick (`5`)
    L1's handling of the same word. See sysco `software/firmware/l2/altix-l2-model.md`.
-6. **L2 console baud.** *[route: software now]* 115 kbaud in the guide, `0x9600` in the L2 boot stage's board block.
-   Next: the L2 kernel's serial driver divisor setup and the `l2term` console program.
+6. **L2 console baud.** *[route: hardware residue]* Settled as software expectation: the second stage and the daemon use
+   38,400 (the board block's `0x9600` is that rate in hexadecimal digits; [L2 page](../devices/l2/README.md#hardware-and-firmware-as-shipped-quoted-from-sysco)),
+   against 115 kbaud in the Altix 3000 guide. Open: the first stage's own rate (its divisor computes to zero) and whether
+   the hardware runs 115 kbaud. Next: a capture from a real L2 console.
 7. **Altix 4700 controller traffic on NUMAlink 4.** *[route: missing source]* The guide says enclosures talk over
    NUMAlink with low-voltage differential signalling. Next: an Altix 4700 hardware guide that names the controller pair
    in the cable and an L1 image for that product, neither held.
