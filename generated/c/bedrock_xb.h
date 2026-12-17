@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ed209e81bcd3b4c09ee365d6ba1890e8b0e7509d8b2d283d8968ad81ab13d230 */
+/* input sha256 8d261e9092a8367811917b82bf46a319314ea063d72eda69f3e9ee050b655ea2 */
 /* Bedrock internal crossbar (XB) registers outside the census */
 #ifndef BEDROCK_GEN_H
 #define BEDROCK_GEN_H
@@ -256,12 +256,25 @@
 
 /*
  * Error record for the memory output queue that carries miscellaneous traffic
- * to LB, NI and II. The header gives no field layout for it.
+ * to LB, NI and II. The header gives no field layout for it; the PROM register
+ * table gives it the field list of xb_mp0_error.
  */
 /* xb_mmq_error: rw64, reset 0x0; Linux 2.5.40 public SN1 crossbar register
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_MMQ_ERROR                         0x700050 /* inferred */
+/* software expectation */
+#define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_SHIFT      12
+#define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_MASK       0x3ull
+#define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_INPLACE (BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_MASK << BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_SHIFT         8
+#define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_MASK          0x3ull
+#define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_INPLACE (BEDROCK_XB_MMQ_ERROR_UNDERFLOW_MASK << BEDROCK_XB_MMQ_ERROR_UNDERFLOW_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_MMQ_ERROR_OVERFLOW_SHIFT          4
+#define BEDROCK_XB_MMQ_ERROR_OVERFLOW_MASK           0x3ull
+#define BEDROCK_XB_MMQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_MMQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_MMQ_ERROR_OVERFLOW_SHIFT)
 
 /*
  * Error record for the memory input queue. The header says further errors of
@@ -294,30 +307,63 @@
 #define BEDROCK_XB_NOQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_NOQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_NOQ_ERROR_OVERFLOW_SHIFT)
 
 /*
- * Error record for the NI input queue. The header gives no field layout for it.
+ * Error record for the NI input queue. The header gives no field layout for it;
+ * the PROM register table gives it the field list of xb_piq0_error.
  */
 /* xb_niq_error: rw64, reset 0x0; Linux 2.5.40 public SN1 crossbar register
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_NIQ_ERROR                         0x700068 /* inferred */
+/* software expectation */
+#define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT  4
+#define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_MASK   0x3ull
+#define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_INPLACE (BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_MASK << BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_NIQ_ERROR_OVERFLOW_SHIFT          0
+#define BEDROCK_XB_NIQ_ERROR_OVERFLOW_MASK           0x3ull
+#define BEDROCK_XB_NIQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_NIQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_NIQ_ERROR_OVERFLOW_SHIFT)
 
 /*
  * Error record for the I/O output queue. The header gives no field layout for
- * it.
+ * it; the PROM register table gives it the field list of xb_poq0_error.
  */
 /* xb_ioq_error: rw64, reset 0x0; Linux 2.5.40 public SN1 crossbar register
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_IOQ_ERROR                         0x700070 /* inferred */
+/* software expectation */
+#define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_SHIFT      12
+#define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_MASK       0x3ull
+#define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_INPLACE (BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_MASK << BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_SHIFT         8
+#define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_MASK          0x3ull
+#define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_INPLACE (BEDROCK_XB_IOQ_ERROR_UNDERFLOW_MASK << BEDROCK_XB_IOQ_ERROR_UNDERFLOW_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_IOQ_ERROR_OVERFLOW_SHIFT          4
+#define BEDROCK_XB_IOQ_ERROR_OVERFLOW_MASK           0x3ull
+#define BEDROCK_XB_IOQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_IOQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_IOQ_ERROR_OVERFLOW_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_SHIFT      0
+#define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_MASK       0x3ull
+#define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_INPLACE (BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_MASK << BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_SHIFT)
 
 /*
  * Error record for the I/O input queue. The header gives no field layout for
- * it.
+ * it; the PROM register table gives it the field list of xb_piq0_error.
  */
 /* xb_iiq_error: rw64, reset 0x0; Linux 2.5.40 public SN1 crossbar register
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_IIQ_ERROR                         0x700078 /* inferred */
+/* software expectation */
+#define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT  4
+#define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_MASK   0x3ull
+#define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_INPLACE (BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_MASK << BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT)
+/* software expectation */
+#define BEDROCK_XB_IIQ_ERROR_OVERFLOW_SHIFT          0
+#define BEDROCK_XB_IIQ_ERROR_OVERFLOW_MASK           0x3ull
+#define BEDROCK_XB_IIQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_IIQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_IIQ_ERROR_OVERFLOW_SHIFT)
 
 /*
  * Error record for the LB output queue.

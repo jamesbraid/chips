@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ed209e81bcd3b4c09ee365d6ba1890e8b0e7509d8b2d283d8968ad81ab13d230 -->
+<!-- input sha256 8d261e9092a8367811917b82bf46a319314ea063d72eda69f3e9ee050b655ea2 -->
 
 # Bedrock internal crossbar (XB) registers outside the census
 
@@ -167,7 +167,13 @@ Error record for the memory-to-PI1 output queue. The header gives no field layou
 
 ### Register `xb_mmq_error`
 
-Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it.
+Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it; the PROM register table gives it the field list of xb_mp0_error.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 13:12 | `tail_timeout` | software expectation |  |  |  |
+| 9:8 | `underflow` | software expectation |  |  |  |
+| 5:4 | `overflow` | software expectation |  |  |  |
 
 ### Register `xb_miq_error`
 
@@ -189,15 +195,32 @@ Error record for the NI output queue. The header defines three separate 4-bit co
 
 ### Register `xb_niq_error`
 
-Error record for the NI input queue. The header gives no field layout for it.
+Error record for the NI input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5:4 | `deadlock_timeout` | software expectation |  |  |  |
+| 1:0 | `overflow` | software expectation |  |  |  |
 
 ### Register `xb_ioq_error`
 
-Error record for the I/O output queue. The header gives no field layout for it.
+Error record for the I/O output queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_poq0_error.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 13:12 | `tail_timeout` | software expectation |  |  |  |
+| 9:8 | `underflow` | software expectation |  |  |  |
+| 5:4 | `overflow` | software expectation |  |  |  |
+| 1:0 | `invalid_xsel` | software expectation |  |  |  |
 
 ### Register `xb_iiq_error`
 
-Error record for the I/O input queue. The header gives no field layout for it.
+Error record for the I/O input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5:4 | `deadlock_timeout` | software expectation |  |  |  |
+| 1:0 | `overflow` | software expectation |  |  |  |
 
 ### Register `xb_loq_error`
 

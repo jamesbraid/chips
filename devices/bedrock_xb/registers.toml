@@ -184,7 +184,13 @@ grade = "inferred"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry XB_MMQ_ERROR at image offset 0x161830 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it."
+doc = "Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it; the PROM register table gives it the field list of xb_mp0_error."
+rsvd = 0xffffffffffffcccf
+
+[registers.xb_mmq_error.fields]
+overflow = { bits = [5, 4], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_MMQ_ERROR: the entry shares the field list of XB_MP0_ERROR (layout decoded from the image)" }
+underflow = { bits = [9, 8], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_MMQ_ERROR: the entry shares the field list of XB_MP0_ERROR (layout decoded from the image)" }
+tail_timeout = { bits = [13, 12], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_MMQ_ERROR: the entry shares the field list of XB_MP0_ERROR (layout decoded from the image)" }
 
 [registers.xb_miq_error]
 offset = 0x700058
@@ -222,7 +228,12 @@ grade = "inferred"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry XB_NIQ_ERROR at image offset 0x161878 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Error record for the NI input queue. The header gives no field layout for it."
+doc = "Error record for the NI input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error."
+rsvd = 0xffffffffffffffcc
+
+[registers.xb_niq_error.fields]
+overflow = { bits = [1, 0], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_NIQ_ERROR: the entry shares the field list of XB_PIQ0_ERROR (layout decoded from the image)" }
+deadlock_timeout = { bits = [5, 4], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_NIQ_ERROR: the entry shares the field list of XB_PIQ0_ERROR (layout decoded from the image)" }
 
 [registers.xb_ioq_error]
 offset = 0x700070
@@ -232,7 +243,14 @@ grade = "inferred"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry XB_IOQ_ERROR at image offset 0x161890 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Error record for the I/O output queue. The header gives no field layout for it."
+doc = "Error record for the I/O output queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_poq0_error."
+rsvd = 0xffffffffffffcccc
+
+[registers.xb_ioq_error.fields]
+invalid_xsel = { bits = [1, 0], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_IOQ_ERROR: the entry shares the field list of XB_POQ0_ERROR (layout decoded from the image)" }
+overflow = { bits = [5, 4], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_IOQ_ERROR: the entry shares the field list of XB_POQ0_ERROR (layout decoded from the image)" }
+underflow = { bits = [9, 8], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_IOQ_ERROR: the entry shares the field list of XB_POQ0_ERROR (layout decoded from the image)" }
+tail_timeout = { bits = [13, 12], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_IOQ_ERROR: the entry shares the field list of XB_POQ0_ERROR (layout decoded from the image)" }
 
 [registers.xb_iiq_error]
 offset = 0x700078
@@ -242,7 +260,12 @@ grade = "inferred"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry XB_IIQ_ERROR at image offset 0x1618a8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Error record for the I/O input queue. The header gives no field layout for it."
+doc = "Error record for the I/O input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error."
+rsvd = 0xffffffffffffffcc
+
+[registers.xb_iiq_error.fields]
+overflow = { bits = [1, 0], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_IIQ_ERROR: the entry shares the field list of XB_PIQ0_ERROR (layout decoded from the image)" }
+deadlock_timeout = { bits = [5, 4], grade = "software expectation", from = "IP35 PROM 6.210 register table, entry XB_IIQ_ERROR: the entry shares the field list of XB_PIQ0_ERROR (layout decoded from the image)" }
 
 [registers.xb_loq_error]
 offset = 0x700080

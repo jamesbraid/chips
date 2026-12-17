@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ed209e81bcd3b4c09ee365d6ba1890e8b0e7509d8b2d283d8968ad81ab13d230
+// input sha256 8d261e9092a8367811917b82bf46a319314ea063d72eda69f3e9ee050b655ea2
 // Bedrock internal crossbar (XB) registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -554,10 +554,40 @@ pub mod xb_mp1_error {
         }
     }
 }
-/// Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it. (inferred)
+/// Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it; the PROM regist (inferred)
 pub mod xb_mmq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700050;
+    pub mod tail_timeout { // bits 13:12, software expectation
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod underflow { // bits 9:8, software expectation
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod overflow { // bits 5:4, software expectation
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Error record for the memory input queue. The header says further errors of this queue are logged in the memory unit's input error registers. (inferred)
 pub mod xb_miq_error {
@@ -609,20 +639,100 @@ pub mod xb_noq_error {
         }
     }
 }
-/// Error record for the NI input queue. The header gives no field layout for it. (inferred)
+/// Error record for the NI input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error. (inferred)
 pub mod xb_niq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700068;
+    pub mod deadlock_timeout { // bits 5:4, software expectation
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod overflow { // bits 1:0, software expectation
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// Error record for the I/O output queue. The header gives no field layout for it. (inferred)
+/// Error record for the I/O output queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_poq0_error. (inferred)
 pub mod xb_ioq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700070;
+    pub mod tail_timeout { // bits 13:12, software expectation
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod underflow { // bits 9:8, software expectation
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod overflow { // bits 5:4, software expectation
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod invalid_xsel { // bits 1:0, software expectation
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// Error record for the I/O input queue. The header gives no field layout for it. (inferred)
+/// Error record for the I/O input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error. (inferred)
 pub mod xb_iiq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700078;
+    pub mod deadlock_timeout { // bits 5:4, software expectation
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod overflow { // bits 1:0, software expectation
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Error record for the LB output queue. (inferred)
 pub mod xb_loq_error {

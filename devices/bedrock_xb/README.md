@@ -54,11 +54,20 @@ The source field names the record that captured the error. The companion header 
 codes, one per queue record, named after the records. They run from `0xf` for the PI0 output record down to `0x2` for the
 LB input record, in the order of the records' addresses: the record at `0x700020 + 8n` has code `0xf - n`. Inferred: the
 code-to-record pairing rests on the names matching. Values `0x0` and `0x1` are not assigned. The type and channel fields have no
-encodings in the header.
+encodings in the header. The IP35 kernel's crossbar error printer (`show_hub_xb_err`, `kernel.o` `0x164b0`, read in full) gives the
+source codes the same names (`0x2` LIQ up to `0xf` POQ0, `0x0` and `0x1` "Unknown") and decodes the type field (bits 3:0) as `1` invalid
+select, `2` overflow, `3` underflow, `4` deadlock timeout, `5` tail timeout, and `0` and `6` to `15` as "Unknown"; the order matches the
+error records' field names. It prints the channel field (bits 7:4) as a bare number with no names, so the channel encoding stays
+unknown. It skips the whole report when the valid bit (bit 12) is clear. Software expectation (the kernel's own tables), not a
+hardware read.
 
 Both processor interfaces take the interrupt: the header says one interrupt reaches PI0 and PI1, and the
 [processor interface page](../bedrock_pi/README.md) lists bit 54 of pending bank 1 as the crossbar error bit, which the header says only
-reflects other logic. Inferred: one node-wide line fans out to both interfaces' bit 54. The 2.5.40 tree has no consumer code for the crossbar, so the routing is the header's statement only.
+reflects other logic. Inferred: one node-wide line fans out to both interfaces' bit 54. The 2.5.40 tree has no consumer code for the crossbar, so the routing is the header's statement only. The IP35 kernel object
+names pending bank 1 level 118 (bit 54) "Local XBar Error" in its fixed-level table, but no interrupt handler for that level was
+found in it: the crossbar registers are saved and printed by the general error-spool path (`save_hub_xb_error` at `0x13ab0`, called from
+`save_hub_err`, and `show_hub_xb_err`, called from `show_hub_err`). Software expectation for the name and the absence of a connect call in this
+object; whether the shipped kernel connects a handler some other way is not shown.
 
 Whether a write of zero to an error record (or of bits outside its defined fields) counts as an error and latches
 the first-error register is unknown: the header says a write to "any" error record sets it and gives no mask rule.
@@ -155,11 +164,17 @@ that reserved bits read zero or that every defined bit is writable.
   input `0x11` (overflow bit 0, deadlock timeout bit 4). The PI1 and second memory-to-PI records take the PI0 layouts by
   name only.
 - Seven registers have no structure in the header: `0x700030`, `0x700038`, `0x700048`, `0x700050`, `0x700068`,
-  `0x700070` and `0x700078` (header lines 1260-1273 list them without a union). The toml applies the sibling layouts
-  (outbound queue 0, inbound queue 0, message port 0) to the PI1 ones. That is a sibling inference. Unknown: their
-  field layout; would be settled by a Bedrock crossbar specification or a probe that writes ones and reads back.
+  `0x700070` and `0x700078` (header lines 1260-1273 list them without a union). The IP35 PROM register table (6.210, entries from image
+  offset `0x1617a0`; layout decoded from the image, the same decode that reproduces every reset in the toml) gives all seven a field list,
+  and each is the list of a sibling: `0x700030` (PI1 output) and `0x700070` (I/O output) use the PI0 output list (invalid select 1:0,
+  overflow 5:4, underflow 9:8, tail timeout 13:12); `0x700038` (PI1 input), `0x700068` (NI input) and `0x700078` (I/O input) use the PI0 input
+  list (overflow 1:0, deadlock timeout 5:4); `0x700048` (memory-to-PI1) and `0x700050` (memory output) use the memory-to-PI0 list
+  (overflow 5:4, underflow 9:8, tail timeout 13:12; bits 3:0 are a flagged reserved field with reset 0). Software expectation (firmware table).
+  The table's reserved field above the PI0 output list starts at bit 20, so bits 19:14 belong to no field; the memory-to-PI0 list reserves 63:14.
+  Whether bits 19:14 exist in the silicon is unknown. The toml now carries these lists for all seven; a probe that writes ones and reads back
+  on a node controller would settle which bits are writable.
 - First-error register (`0x700090`): the latched record persists until the specific queue error register is cleared and
-  then the first-error register is cleared (header lines 760-784). Type and channel encodings are not given (unknown).
+  then the first-error register is cleared (header lines 760-784). The type encoding is in the kernel's table (see First error); the channel encoding is unknown.
   No consumer was found that handles the case where both PIs receive the error successfully (inferred from that absence).
 - Reset grades: the PROM register table gives resets for most of these registers (the toml carries them). The table has the
   layout of IRIX's hwreg tables: each field has a "set upon reset" flag and a "system reset initial value", and a register's
