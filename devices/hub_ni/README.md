@@ -97,11 +97,11 @@ link down and reading `NI_VECTOR_STATUS` at once.
 These are recorded in the unit rather than resolved.
 
 - **Null-packet timeout.** The header gives this field a shift of 10 and a mask of six bits at bit 16.
-  The shift and the software default put it at 15:10, which is the position used here, graded inferred.
+  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (software expectation). No shipped routine of the IP27 kernel or the IP27 PROM reaches `NI_PORT_PARMS` (no census row in either image), so no code settles the width against the header's bit-16 mask; a Hub document would.
 - **Vector parameters, access identifier.** The header's mask covers 49:40. Another source places the
-  top bit at 50. This unit follows the header.
+  top bit at 50. This unit follows the header. The three identifiers the 6.5.30 kernel writes (123, 456 and 789) all fit in ten bits, and its reply check masks the status identifier with `0x3ff`, so shipped software never uses bit 50 of either word (software expectation, `vector_write_node`, `vector_read_node` and `vector_exch_node` in [the Hub page](../hub/README.md)); it cannot tell 49:40 from 50:40.
 - **Vector status, source field.** The header's mask covers 60:51. Another source gives it one more
-  bit. This unit follows the header.
+  bit. This unit follows the header. None of the three vector routines examines the source field (they check the identifier, the write id and the address only), so the held kernel cannot tell 60:51 from 61:51; a Hub document or a captured reply with a nonzero source would.
 - **Credit-timeout comment.** The header's comment on the credit-timeout field repeats the comment on
   the field above it. The name used here is the mask's own name.
 - **Stability.** The header says every register in it is subject to change until tapeout. The
@@ -323,7 +323,7 @@ Checklist: complete
   `mgras_attach` is a separate consumer that reads the register directly on the master node.
 - **Vector status field widths.** The IRIX register table gives the status source and access-identifier fields as 61:51 and 50:40, and the
   vector parameters' access identifier as 50:40; the Linux header's masks cover 60:51 and 49:40 in both. The extra bit has read zero in every
-  vector operation traced on the model, so the difference changes no observed value.
+  vector operation traced on the model, so the difference changes no observed value. Access types for the vector registers match what the 6.5.30 kernel does: it stores `0x600200`, `0x600208` and `0x600210` (write), stores a poison value to `0x600310` and reads it back (read-write), and reads `0x600300` and `0x600380` (read); the table's access types for the protection registers and `NI_PORT_PARMS` cannot be checked this way because no shipped code touches them.
 - **Ageing registers.** Eight registers at `0x600500` to `0x600538`, 12 bits each (virtual channel 11:10, congestion control 9:8, age 7:0),
   one pair per requester class (each processor, the block-transfer engine, the I/O interface), with separate memory and programmed-access
   entries (inferred from the header's names).
