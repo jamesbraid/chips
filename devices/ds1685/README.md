@@ -52,11 +52,17 @@ NetBSD driver facts were not individually reopened.
 - **Established**: the sealed DS1687 carries the crystal and cell; the die is the same (Maxim, as quoted).
 - **Inferred**: the part sits on the Octane and Octane2 system board behind the IOC3's byte bus. Linux
   adds the clock as a cell of the IOC3 driver, and OpenBSD's power driver matches the Octane.
-- **Unknown**: how far up its byte-bus span each select answers, and how the Bridge's byte-lane
-  correction maps a driver's address onto the part. The sources report that a driver's access lands
-  three bytes above the address it names. That was not checked here. See the open questions.
-- **Inferred**: on the O2 the same part is directly mapped through MACE, with a register step of 0x100.
-  That path is covered in [coverage-mace.md](../mace/coverage.md) and the MACE README, not here.
+- **Software expectation**: the IRIX header calls the parts' decode chip-select only ("hardware checks only the
+  chip select; any address within range is ok"). The two selects sit at IOC3 byte-bus offsets `0xa0000` (index
+  port) and `0xc0000` (data port), `0x20000` apart (IRIX header; Linux uses the same offsets). IRIX stores
+  and loads the bare select address. OpenBSD's Bridge byte accessor exclusive-ors every byte address with 3, so
+  its access lands at select + 3, which is the "three bytes up" the sources mention; both reach the part
+  because the select alone decides. **Unknown**: the true width of one select's decode window (a schematic or
+  an IOC3 byte-bus description would settle it) and whether the IOC3 forwards wider accesses.
+- **Software expectation**: on the O2 the same part is directly mapped through MACE, one register per 0x100
+  bytes in byte lane 7 (IRIX 6.5.30 and Linux both address it that way). That the part is a DS1685-family
+  die is **inferred** from the register set. The path is covered in [coverage-mace.md](../mace/coverage.md) and
+  the MACE README, not here.
 
 ## Banks and the update cycle
 
@@ -151,13 +157,25 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   (`0Ah`) as the bank select, and the datasheet confirms it (DV0, pages 11 and 18). Read that way, IP30
   writes Register A = `30h` (bank 1 and oscillator enable) in both routines and never writes it again, so it
   leaves bank 1 selected. IP32 `rtodc` sets bit 4 (`0x12a7c`) and does not clear it. IP32 `wtodc` clears bit
-  4 through the helper at `0x12e48`, which also clears bit 1 of `0Eh`. On the DS1685, `0Eh` is
-  the first of the 50 user RAM bytes that both banks share (datasheet page 18), so that second write is a
-  RAM-byte update there; what it stores on the O2 is not traced.
+  4 through the helper at `0x12e48`, which then clears bit 0 (mask `01h`) of `0Eh`. On the DS1685, `0Eh` is
+  the first of the 50 user RAM bytes that both banks share (datasheet page 18), so that is a RAM-byte update.
+  Bit 0 of `0Eh` is IRIX's bad-clock flag: `0x12dd8` clears the bank bit and sets it when the boot-time check
+  finds the clock behind the file-system time or before a fixed date, `0x12e48` clears it once the time has been
+  rewritten, and `0x12ebc` (called from `inittodr`) returns it so the kernel can warn that the date needs
+  resetting. The other seven bits of `0Eh` are untouched by these three routines, which read and write
+  the byte at high interrupt priority. **Software expectation**
+  (6.5.30 `kernel.o`, read in full; the flag's name and purpose also read in IRIX source).
 - **Inferred.** IP32 is a DS1685-family part. The register set (`0Ah`, `0Bh`, century at `48h`, BCD
   mode) and the Linux IP32 platform data together support it. The part's own identity was not probed.
-- **Unknown.** The IP32 register-access routine (`0x129e8`) was read for its address map and its
-  bank-select writes. Its handling of errors was not traced.
+- **Software expectation.** The IP32 time read/write routine (`0x129e8`, read in full) checks nothing: it
+  has no status test and no retry, and the read path does not look at UIP or the increment bit. Its first call
+  runs a one-time setup (`0x121f4`: Register B to BCD, 24-hour, no periodic, alarm or update-ended
+  interrupt; bank 1; wake-up and kickstart flags cleared; PRS and KSE set in `4Bh` with E32K, RCE and WIE
+  cleared; rate select cleared and bank 0 selected; and bit 8 of the MACE ISA interrupt mask set). A read then sets SET, selects bank 1, reads
+  `00h`, `02h`, `04h` (masked `3Fh`), `07h` (`3Fh`), `08h` (`1Fh`), `09h`, `06h` (`07h`) and `48h`, and clears SET. A write
+  sets DV1 and DV0, clears DV2, sets SET, writes the same eight bytes, then clears SET. There is no read-back
+  check, so a part that ignores writes would go unnoticed except by the next `inittodr`, which re-reads the
+  day of the week and rewrites it if it differs from the computed one. Bank 1 stays selected after a read.
 
 ## Interrupts
 
@@ -172,12 +190,22 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   interrupt pin 6 and the IOC3 on pin 4. Slot 6 is a lookup key and no PCI slot is populated.
 - **Software expectation, OpenBSD**: the Octane Bridge's interrupt pin 6 is the power-switch signal, wired to a HEART
   interrupt bit ([bridge-family.md](../bridge/family.md), item 7). That agrees with Linux's pin 6 and suggests
-  the power path runs pin 6 to HEART. Neither source says the clock drives the pin.
+  the power path runs pin 6 to HEART. Neither of these two says the clock drives the pin; the IRIX bullet below is the nearest evidence.
 - **Inferred, OpenBSD**: the power button reaches the kernel through HEART's power interrupt, not through
   the clock. Its handler clears the HEART condition first and then reads the clock's kickstart flag.
-- **Reading**: both kernels agree that the clock records the event and differ on which line carries it.
-  A clock output that nothing unmasks is invisible, so OpenBSD's behaviour does not show the clock's
-  line is absent.
+- **Software expectation, IRIX (IP30)**: the kernel names Bridge interrupt pin 6 the soft power switch and pin 7
+  the AC-fail line, and gives pin 6 its own HEART vector and a power handler. It installs no other handler for
+  a clock interrupt. The handler acknowledges the event by writing zero to Extended Control 4A with the
+  oscillator on, which clears the kickstart, wake-up and RAM-clear flags. So IRIX treats pin 6 as the clock's
+  kickstart output, which agrees with Linux's pin 6 and with OpenBSD's power-button path. **Inferred**: that the
+  clock's IRQ pin is what drives pin 6. IRIX never states the wire, and a board schematic would settle it.
+- **Established** (MACE specification pages 121, 125 and 133, as read on [the IP32 platform page](../../platforms/ip32/mace-base.md#rtc-frontend)):
+  on the O2 the calendar clock's interrupt is MACE ISA status bit 8 (mask `0x100`). **Software expectation**:
+  IRIX installs its power handler on that bit. The handler checks the clock's interrupt flag, selects bank 1
+  and clears the low three bits of 4Ah, the same acknowledgement the Octane uses.
+- **Reading**: the kernels agree that the clock records the event. Linux and IRIX put it on Bridge pin 6, and
+  OpenBSD reads it through HEART's power bit, which IRIX wires to the same pin. A clock output that nothing
+  unmasks is invisible, so OpenBSD's behaviour does not show the clock's line is absent.
 
 ## Power, kickstart, wake-up and RAM clear
 
@@ -249,8 +277,11 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 - **Established** (pages 22 and 23): the SMI recovery stack at 0x4E and 0x4F is a PC BIOS recovery aid. The
   chip pushes every latched register address into a four-deep stack, and only the third and fourth entries
   (RTC ADDRESS-2 and -3) are readable, one byte each: bit 7 is DV0 and bits 6:0 are the address. No driver
-  consulted reads it. Its use on an Octane is unknown, and the datasheet does not say whether the two bytes
-  can be written.
+  consulted reads it. **Software expectation**: neither the IRIX kernel nor the IRIX standalone PROM library names
+  a register at 4Eh or 4Fh (their clock macros cover only the time, alarm, control, century, extended-control and
+  extended-RAM registers), and a search of the shipped Octane PROM image for those two index values finds no store
+  of either to the clock's index port. So an Octane's software does not use the stack. The PROM image was
+  searched by literal, not traced in full. The datasheet does not say whether the two bytes can be written.
 
 ## Parts this page does not cover
 
@@ -260,17 +291,18 @@ power-cycle counters, and the Linux driver selects between them at compile time.
 ## Reset values
 
 **Established** (datasheet pages 5, 8 and 9): the state of the registers is not defined when power is first applied ("unless otherwise specified", table 2A note 1),
-except that applying VCC sets DV1 (oscillator on) and E32K (page 5), and the oscillator enable bit is set on power-up if it was off (page 8); the part is reachable after tREC, 150 ms typical. The model byte at
+except that applying VCC sets DV1 (oscillator on) and E32K (page 5), and the oscillator enable bit is set on power-up if it was off (page 8); the part is reachable after tREC, 150 ms typical.
+**Established** (pages 19 and 20): PAB (bit 3 of `4Ah`) is cleared to 0 automatically only on a successful power-on that a wake-up or kickstart started; a power-up by other means gives it no stated value.
+The QEMU model clears PAB on every reset, which is an **approximation** of that case. The model byte at
 `40h` reads `71h` and the reserved bank-1 locations read zero. Registers C and D read zero in their unused bits (page 13). There is no reset pin; RCLR is only a RAM-clear input.
-**Unknown:** the value of DV0 (bank), the control bits and the 242 RAM bytes after a first power-up; would be settled by a measured power-up read or firmware that relies on a state before its
+**Unknown:** the value of DV0 (bank), the other control bits (PAB included, after a power-up that no wake-up or kickstart caused) and the 242 RAM bytes after a first power-up; would be settled by a measured power-up read or firmware that relies on a state before its
 first write. A guest must therefore select the bank itself, as Linux does in probe step 1 and OpenBSD in every clock routine.
 
 ## Byte order and the byte bus
 
 **Established** (datasheet pages 9 and 18): every register is eight bits, so no field spans a byte; the century and year are separate bytes and the calendar format (binary or BCD)
-is the DM bit. **Software expectation:** the Octane reaches the part through two byte ports on the IOC3 byte bus (an index port and a data port), and Linux and OpenBSD report
-that a driver's byte lands three bytes above the address it names (not re-checked here); the O2 reaches it through a MACE window one byte every 0x100, byte lane 7 of
-a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 select answers across its whole span is **unknown** (open question 1).
+is the DM bit. **Software expectation:** the Octane reaches the part through two byte ports on the IOC3 byte bus (an index port and a data port), and OpenBSD's byte accessor (exclusive-or with 3, read in source) moves a driver's byte three bytes above the address it names, while IRIX and Linux use the bare select address; the O2 reaches it through a MACE window one byte every 0x100, byte lane 7 of
+a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 select answers across its whole span is **unknown**, but the IRIX header says only the chip select is decoded, so any address inside a select reaches the part (open question 1).
 
 ## Error behaviour
 
@@ -285,8 +317,8 @@ a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 sel
 ## Timing and ordering
 
 **Established:** the countdown chain updates the time once per second, 500 ms after the oscillator is enabled with DV2 clear (page 11); UIP is high shortly before an update and the
-time is stable for at least 244 microseconds after UIP reads 0 (page 11); SET inhibits the update (page 12); tREC after power-up is 150 ms and the RAM-clear lock-out is the same tREC
-(pages 5, 20 and 29). **Software expectation:** the order is SET first, bank switch second, INCR poll third, data fourth, then restore bank and clear SET (Linux), or poll UIP in bank 1
+time is stable for at least 244 microseconds after UIP reads 0 (page 11); SET inhibits the update (page 12); tREC after power-up is 150 ms in the typical column of the timing table (pages 5 and 29) and the RAM-clear lock-out is "a minimum recovery time" tREC (page 20); whether 150 ms is a minimum
+or a typical value is open (question 9). **Software expectation:** the order is SET first, bank switch second, INCR poll third, data fourth, then restore bank and clear SET (Linux), or poll UIP in bank 1
 with no SET on the read path (OpenBSD); both are listed in "Banks and the update cycle" and "Driver probe (Linux, in order)". The bank bit must be written in the same register
 access that preserves the other Register A bits.
 
@@ -305,25 +337,35 @@ errata note for the DS1685, which no held document supplies.
 
 ## Board wiring
 
-Octane and Octane2 (IP30): behind the IOC3 byte bus, two selects; the interrupt route to the Bridge (pin 6 per Linux, HEART per OpenBSD) is open ("Interrupts", open question 2); KS is the power
+Octane and Octane2 (IP30): behind the IOC3 byte bus, two selects; the interrupt route to the Bridge is pin 6 (Linux and IRIX; the wire itself is open, "Interrupts", open question 2); KS is the power
 button on the evidence of two kernels ("Power, kickstart, wake-up and RAM clear"). O2 (IP32): the part sits in the MACE external ISA block at `0x3a0000`, one register per 256 bytes, and
-the calendar clock raises MACE ISA interrupt bit 8 ([MACE page](../mace/README.md)); the interrupt wiring above MACE is on [the IP32 platform page](../../platforms/ip32/mace-base.md).
+the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE specification, "Interrupts"; [MACE page](../mace/README.md)); the interrupt wiring above MACE is on [the IP32 platform page](../../platforms/ip32/mace-base.md).
 
 ## Open questions
 
-1. **Byte-bus span and the byte-lane correction.** Does each select answer across its whole span, and how does
-   the Bridge's byte-lane correction place a driver's access on the part? The sources report a three-byte
-   offset from the address a driver names; that was not checked here. Settled by the IOC3's byte-bus description
-   or a trace of an Octane's firmware reaching the part.
+1. **Byte-bus span.** The three-byte offset is answered ("Placement": OpenBSD's exclusive-or 3, which the IRIX
+   header's chip-select-only decode makes harmless). Still open: how wide one select's decode window is, since
+   the selects are `0x20000` apart and the part decodes only the select. Settled by the IOC3's byte-bus
+   description or a board schematic.
 2. **The Bridge interrupt route.** Linux puts the clock on Bridge pin 6, and OpenBSD takes the power event from
-   HEART. Whether the clock's own line reaches pin 6, or pin 6 is the power switch alone, is unsettled. Settled
-   by a board schematic or by firmware seen programming the Bridge.
+   HEART. IRIX handles pin 6 as the clock's kickstart signal and acknowledges it in the clock
+   ("Interrupts"). Whether the clock's IRQ pin or only its KS-driven PWR path reaches pin 6 is unsettled.
+   Settled by a board schematic.
 3. **The CRC polynomial.** The datasheet gives none. Settled by a Dallas or Maxim note on the 64-bit serial
    number, or by firmware that checks the bytes.
-4. **Firmware use of the 242 bytes.** Settled by reading the bytes from an Octane firmware image, or by a
-   capture of the PROM's use of them. It matters once a PROM reads them.
+4. **Firmware use of the 242 bytes.** Answered in outline. The IRIX standalone PROM library and kernel treat the
+   242 bytes as one table of firmware variables (checksum, layout revision, console selection, baud rates, boot
+   and diagnostic flags, a password key and others) addressed by a logical offset n from 0. Offsets 0 to 113 are
+   registers `0Eh` + n, read through bank 0 (the 50 shared bytes and the 64 bank-0-only bytes). Offsets 114 to 241
+   go through the extended-RAM ports: the address port gets `(0Eh + n) & 7Fh`, so the 128 extended bytes are
+   covered in order from address 0. The library reads every byte once into a memory copy and serves later
+   reads from it. The Ethernet address is not read from these bytes (the PROM takes it from the one-wire
+   part). **Software expectation** (IRIX source and its nvram header, read in own words; the PROM image was not
+   decoded variable by variable). The per-variable table is not reproduced here. A byte-for-byte reading of a
+   real Octane's bytes would settle what a particular machine holds.
 5. **Power-up and reset contents.** The datasheet says the register state is undefined at power-up except that
-   DV1 and E32K are set when VCC is applied and PAB clears on a successful wake-up or kickstart power-on. DV0
+   DV1 and E32K are set when VCC is applied, and PAB clears only on a successful wake-up or kickstart power-on
+   ("Reset values"). DV0
    (the bank bit) and the other register bits have no stated value, so the unit lists no reset values apart from
    the model byte and the reserved locations. Settled by a measured power-up read, or a firmware path that relies
    on a state before its first write.
@@ -334,7 +376,12 @@ the calendar clock raises MACE ISA interrupt bit 8 ([MACE page](../mace/README.m
    reads back, and whether the SMI stack bytes are writable, are not stated either. Settled by a part read or
    a later datasheet revision.
 
-8. **Which day-of-week value is Sunday.** The datasheet gives 01 to 07 only; NetBSD's header says 1 is Sunday. Settled by firmware that sets the day, or a measured read after a known set.
+8. **Which day-of-week value is Sunday.** The datasheet gives 01 to 07 only, so the part itself has no
+   notion of Sunday: it counts 1 to 7 and wraps, from whatever software loaded. IRIX on both machines writes 1
+   for Sunday (**software expectation**: 6.5.30 `wtodc` on IP30 at `0x88b0` to `0x88cc` computes
+   `(days since 1 January 1970 + 4) mod 7 + 1`, and the IP32 helper at `0x131d8` returns the same numbering, because
+   1 January 1970 was a Thursday and comes out as 5), and NetBSD's header agrees. Nothing here is a read from a
+   part.
 9. **Whether tREC is a minimum or a typical.** Page 20 calls it the minimum recovery time, but the power-up tables (page 29) list 150 ms in the typical column and leave the minimum empty, for both the 5 V and 3 V parts. Settled by the DS17x85 sheet's wording for the same figure, or a part measurement.
 
 ## Not carried here
