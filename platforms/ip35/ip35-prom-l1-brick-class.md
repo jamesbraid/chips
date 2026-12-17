@@ -65,7 +65,7 @@ Tezro with 1.0 GHz R16000 processors under PROM 6.210, posted to a public IRIX f
    Workstation." on a four-processor, 16 MB-cache, 1.0 GHz Tezro tower. Under the classifier of item 1 that is type
    `0x39`. **Inferred**, because the capture is a console, not an L1 reply, and the banner's derivation from the
    class was not traced; no capture of the reply bytes exists. The same corpus holds an Onyx 350 graphics-module
-   capture that prints "8-brick attached to module 001c01" and the graphics-blade banner, which fits type `0x38`, and
+   capture that prints "8-brick attached to module 001c01" and the graphics-blade banner, which fits type `0x38` (the [DM3 page](../../devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it) maps the same character to class 2), and
    an Origin 300 capture that prints "4-brick", the Origin 300 type. No retained capture of an Origin 350 module shows the
    line (so type `0x37` for it is unconfirmed here; sysco derives it from the controller's board-name test).
 
