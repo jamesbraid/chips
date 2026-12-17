@@ -12,6 +12,10 @@ state, routing-table encoding, fences, errors and the PROM's bring-up, and [the 
 how a vector access reaches each register. This page is the register unit's front page; the rows below send each
 question to the page that answers it.
 
+## Open: minimal cabling
+
+Which R-brick port a minimal Origin 3000 set of one C-brick, one R-brick and one I-brick cables the C-brick to is unknown. 007-4311-002 and its port class table suggest port 3, matching the C-brick port range and the smallest cited example (8p: C U07 to R U19 port 2), but the cabling guide is marked preliminary and its Table 1-4 destination column contradicts the rest. A verbose Origin 3000 PROM boot naming the populated port for a minimal configuration would settle it.
+
 ## Behaviour checklist
 
 | Section | Answer |
