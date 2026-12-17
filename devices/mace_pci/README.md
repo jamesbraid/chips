@@ -29,7 +29,7 @@ Source for every row: MACE I/O ASIC Specification, chip revision 2.0, July 16 19
 | Register | Reset | Rating |
 |---|---|---|
 | error address | 0 | established |
-| error flags | bits 1 and 2 (fast back-to-back, DEVSEL medium) read 1, so the table gives `0x6`; the register summary on page 162 says 0 | established for the table, conflicting with the summary: the bit-3:2 placement also disagrees with the public Linux header (bits 7:6), see [the register conflicts](../../questions/mace-register-conflicts.md). A test must not assert the whole word |
+| error flags | bits 1 and 2 (fast back-to-back, DEVSEL medium) read 1, so the table gives `0x6`; the register summary on page 162 says 0 | established for the table, conflicting with the summary: the bit-3:2 placement also disagrees with the public Linux header (bits 7:6), see [the register conflicts](../../questions/mace-register-conflicts.md). Use `0x6` for the whole word (inferred: the bit-level table is more specific than the summary, and bits 0 to 3 are read-only status). Because of that conflict and the DEVSEL placement, a test should assert only the bits it needs, not the whole word |
 | control | 0: every interrupt enable, parity, SERR, arbiter and parking bit clear | established |
 | flush / revision | the table gives 0 for the register but a read returns the bridge revision (0 on MACE 1.0, 1 on MACE 2.0): the value read is never a reset value | established |
 | CONFIG_ADDRESS, CONFIG_DATA | 0 in table 82; the specification says nothing else | established for the table, no measured value |
@@ -78,6 +78,10 @@ Arbitration. Five external masters. The default is round robin for all; control 
 - Byte placement, what is known: the O2 driver guide (007-3443-002, printed pages 379 and 380) says the O2 PCI adapter does not respond to REQ64#, describes a 64-bit logical transfer as two 32-bit data phases, and says swapping acts on 64-bit units (software expectation; the guide gives one numeric full-unit write example, restated on [the platform page](../../platforms/ip32/mace-base.md#bus-master-memory-windows)). Revision 0 can store bad data for a 64-bit native-view write with disabled byte lanes (printed page 167). No printed page gives a per-byte map for short, unaligned or disabled-lane transfers in either direction; a published PCI-to-CRIME lane diagram or a byte-addressed bus-master capture would settle it.
 - Software expectation for CPU access to a device's memory BAR: OpenBSD reaches the high PCI memory window with `o ^ 3` for bytes, `o ^ 2` for halfwords and `o` for words (`macepcibrvar.h`, `macepcibridge.c`), and Linux applies the same `^ 3` adjustment to byte accessors and none to words (`mangle-port.h`, `io.h`, `ops-mace.c`; the configuration-data adjustment there does not by itself establish memory-BAR placement). The specification does not state this mapping for the revision-1 bridge, whether both CPU windows share it, or which revision an O2 carries (page 165; the revision-0 PCI I/O subword erratum on page 167 does not bear on device memory).
 
+
+### Where the QEMU model approximates
+
+The model is not a hardware statement on three points. It presents the lower 1 GiB PCI window as a byte-identity alias, and swaps bytes only when the option `pci-native-word-swap` or the storage diagnostic is set; the specification says the lower view is byte swapped and the upper native (established), so the identity default is an approximation. The published example above (a bus-master write of `0x0807060504030201` through a swapped address lands in memory as `0x0102030405060708`) tells the two apart. It refuses writes to control bits 9, 11, 12 to 14 and 16 to 23, which the specification makes read/write (established), because it has no arbiter levels, read-ahead or buffer invalidation behind them; a guest that sets them gets an error response the chip would not give. And it refuses base address register writes of configuration functions other than the onboard SCSI controllers and the option card, where the chip master aborts a write to an absent function and drops the data (inferred from the PCI rule above). The test that tells each from hardware is the write or access named in its sentence.
 
 ## CPU windows onto PCI
 
@@ -139,7 +143,7 @@ The error flags and the address register, what sets them and what each interrupt
 
 Software expectation: IRIX treats a master abort on configuration as the normal outcome of an empty slot and drops it without a message; it reads an all-ones configuration word as "no device".
 
-Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2.
+Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2. PCI 2.1 has a master-aborted read return all ones, and the IRIX all-ones "no device" test relies on that (software expectation), so a model should return all ones until a read says otherwise (inferred).
 
 Unknown: what a second error does to the captured address; would be settled by two deliberate master aborts with a read between on real hardware. No shipped software depends on it.
 
