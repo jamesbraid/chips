@@ -1,13 +1,13 @@
 """generated from devices/router_origin2000/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 55acab457ef018bc4853a2b04d093f28069ad2bb79ae1b72e1c51ad76c5c6feb
+input sha256 bc9107e7457a268c437566bd553ab07fe48fcf33c69945df8d1e3b069c86d33d
 network router as the Origin 2000 kernel reaches it (register numbers of a vector access)"""
 
 UNIT = 'router_origin2000'
-REGISTERS = {'status_rev_id_led_write_path': {'offset': 0, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port_status_error': {'offset': 8, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'prot_conf': {'offset': 16, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'global_port_def': {'offset': 24, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'nic_access': {'offset': 56, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port_error_clear': {'offset': 136, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'status_rev_id_led_write_path': {'offset': 0, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port_status_error': {'offset': 8, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'prot_conf': {'offset': 16, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'global_parms': {'offset': 24, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'nic_ulan': {'offset': 56, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'port_error_clear': {'offset': 136, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
 WORDS = {}
-FIELDS = {'status_rev_id_led_write_path': {}, 'port_status_error': {}, 'prot_conf': {}, 'global_port_def': {}, 'nic_access': {}, 'port_error_clear': {}}
+FIELDS = {'status_rev_id_led_write_path': {}, 'port_status_error': {}, 'prot_conf': {}, 'global_parms': {}, 'nic_ulan': {}, 'port_error_clear': {}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {}

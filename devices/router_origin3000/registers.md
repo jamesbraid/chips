@@ -1,14 +1,14 @@
 <!-- generated from devices/router_origin3000/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f05ec3257a5dd901126db53badb95885bd988bb22c6f7690f241e3c347fa3a6a -->
+<!-- input sha256 e89a45e27d1353319d13a4c59a2ad9f5f8dd0ad13bf978c2b9432fc7a871f28a -->
 
 # network router as the Origin 3000 kernel reaches it (register numbers of a vector access)
 
 Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown throughout.
 
 Unit `router_origin3000`, macro prefix `ROUTER_ORIGIN3000`.
-Default source: census: loads and stores in the shipped binaries; names from the register names of the public Linux router header, matched by offset (comparison names: the offsets, widths and roles were read from the shipped routines first).
+Default source: census: loads and stores in the shipped binaries; names from the register names of the public Linux router header, matched by offset, except for three Origin 2000 names taken from the IRIX register description (global parameters, one-wire master, per-port histogram); the offsets, widths and roles were read from the shipped routines first.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 

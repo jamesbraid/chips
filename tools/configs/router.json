@@ -81,11 +81,11 @@
    "ip27": {
     "0x0": "STATUS_REV_ID (LED write path)",
     "0x10": "PROT_CONF",
-    "0x18": "GLOBAL_PORT_DEF",
-    "0x38": "NIC_ACCESS",
+    "0x18": "GLOBAL_PARMS",
+    "0x38": "NIC_ULAN",
     "0x0@idx": "PORT_PARMS",
     "0x8@idx": "PORT_STATUS_ERROR",
-    "0x10@idx": "PORT_COUNTER",
+    "0x10@idx": "PORT_HISTOGRAM",
     "0x18@idx": "PORT_RESET_MASK",
     "0x88@idx": "PORT_ERROR_CLEAR"
    }
@@ -159,5 +159,5 @@
    }
   ]
  },
- "name_source": "the register names of the public Linux router header, matched by offset (comparison names: the offsets, widths and roles were read from the shipped routines first)"
+ "name_source": "the register names of the public Linux router header, matched by offset, except for three Origin 2000 names taken from the IRIX register description (global parameters, one-wire master, per-port histogram); the offsets, widths and roles were read from the shipped routines first"
 }

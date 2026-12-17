@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 55acab457ef018bc4853a2b04d093f28069ad2bb79ae1b72e1c51ad76c5c6feb */
+/* input sha256 bc9107e7457a268c437566bd553ab07fe48fcf33c69945df8d1e3b069c86d33d */
 /* network router as the Origin 2000 kernel reaches it (register numbers of a
  * vector access) */
 #ifndef ROUTER_ORIGIN2000_GEN_H
@@ -22,11 +22,11 @@
 /* prot_conf: rw64, reset unknown; census: 2 sites, 1 routines */
 #define ROUTER_ORIGIN2000_PROT_CONF                  0x000010 /* established */
 
-/* global_port_def: rw64, reset unknown; census: 4 sites, 2 routines */
-#define ROUTER_ORIGIN2000_GLOBAL_PORT_DEF            0x000018 /* established */
+/* global_parms: rw64, reset unknown; census: 4 sites, 2 routines */
+#define ROUTER_ORIGIN2000_GLOBAL_PARMS               0x000018 /* established */
 
-/* nic_access: rw64, reset unknown; census: 3 sites, 1 routines */
-#define ROUTER_ORIGIN2000_NIC_ACCESS                 0x000038 /* established */
+/* nic_ulan: rw64, reset unknown; census: 3 sites, 1 routines */
+#define ROUTER_ORIGIN2000_NIC_ULAN                   0x000038 /* established */
 
 /* port_error_clear: r64, reset unknown; census: 2 sites, 2 routines */
 #define ROUTER_ORIGIN2000_PORT_ERROR_CLEAR           0x000088 /* established */

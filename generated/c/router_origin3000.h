@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f05ec3257a5dd901126db53badb95885bd988bb22c6f7690f241e3c347fa3a6a */
+/* input sha256 e89a45e27d1353319d13a4c59a2ad9f5f8dd0ad13bf978c2b9432fc7a871f28a */
 /* network router as the Origin 3000 kernel reaches it (register numbers of a
  * vector access) */
 #ifndef ROUTER_ORIGIN3000_GEN_H
