@@ -80,7 +80,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   union gives only nine bits for the same field. Nothing public writes it, so the field's width is unknown. A write
   through the local alias does nothing.
 - The stock PROM sets the outbound and inbound widget masks to enable widget 0 and widgets 8 to F (disassembly). It
-  does not write the device error mask, as far as the disassembly reaches. The disassembly does not decode a
+  does not write the inbound device error mask, as far as the disassembly reaches. The disassembly does not decode a
   compressed PROM segment, so a store there is not ruled out.
 - IRIX never writes local access protection or the inbound mask. It saves the outbound mask, writes zero, programs
   the PIO request buffers and restores the saved value (disassembly). Unregistering a PCI device clears its device
@@ -88,9 +88,9 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 - Inbound requests from a widget pass only when the widget's inbound bit and the requesting device's bit are both
   set. The header defines a device as an individual DMA master hosted by a widget. A request that carries no device
   number has no source for that bit. The header says its device fields assume a transaction number of 0 to 7, the Bridge-centric
-  case. The inbound device mask (`+0x400120`) is eight bytes, one per widget 8 to F with widget 8 in the low byte (established, header layout).
+  case. The inbound device error mask (`+0x400120`, the `II_IIDEM` table entry) is eight bytes, one per widget 8 to F with widget 8 in the low byte (established, header layout).
   IRIX 6.5.30's `hub_widgetdev_enable` (kernel `0x38c8c`) sets bit `(widget - 8) * 8 + device` of that word, taking the device number from its
-  caller, which is the PCI device number as the PCI layer passes it (the callers were not traced; software expectation). The Bridge
+  caller, which is the PCI device number as the PCI layer passes it (the callers were traced: no object of the 6.5.30 IP35 boot set other than the Crosstalk layer's wrapper and the kernel's provider table names the routine, so the PCI layer's call, if any, goes through a function pointer and the caller is not found; software expectation). The Bridge
   puts that same device number in the low three bits of a write's transaction number (0x10 plus device for PCI writes, 0x18 plus device for interrupt
   writes, next item), so the II most likely selects the bit with transaction number bits 2:0 for those requests (inferred). What the II
   does with a read request, whose transaction number is a response buffer number, or with a non-Bridge widget is unknown; a Bedrock specification or a
@@ -114,7 +114,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   port number, which the PROM reads from widget control bits 3:0. Those words say which links are alive, not what a processor store addressed to the
   hub's own widget number does, so the question stays unknown (software expectation for the scan, unknown for the hardware).
 - What a refused inbound request produces (an error response, a discard, or an interrupt) is unknown.
-- Device error mask: the header says its bits are set by writing one. IRIX clears a device by writing back the old
+- Inbound device error mask (`+0x400120`): the header says its bits are set by writing one. IRIX clears a device by writing back the old
   value with that device's bit cleared. Under write-one-to-set that write clears nothing. Which behaviour the hardware has is unknown. A read of the mask after the same write on an
   Origin 300 would settle it.
 - The misc error mask (`0x4001e8`) is write-one-to-set in the header. The companion header calls bits 0, 4 and 8
@@ -170,13 +170,14 @@ register that firmware provably never wrote.
 |---|---|---|
 | local access protection | `0x0fffffffffffffff` | software expectation (PROM 6.210 register table); the header says only that every region is permitted |
 | scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
-| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred; `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see the review below) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
+| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred (but an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see the review below) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
 | widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master |
-| link control and status | `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350 | observed: a PROM line printed early in boot; the word was read after the PROM had run, so it is not a reset value |
 | outbound widget access, inbound widget access | 0 and 0 | software expectation (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
-| device error mask | all ones | software expectation (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
+| inbound device error mask (`+0x400120`) | all ones | software expectation (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
 | miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | inferred from the register description and a later chip's recovery write; no source states it |
 | translation entries | unknown | a fresh entry reading widget 0 is a model choice |
+
+Link control and status is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (observed, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
 
 Settled by: a read of the three registers before the PROM's first store, or a Bedrock specification. (The table gives the values the PROM expects; it is not a read of the chip.)
 
@@ -321,15 +322,15 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
   cache-coherency test, that PIO and BTE accesses "are not implemented yet". It gives vocabulary, not behaviour.
 - Which processor line each IO-8 interrupt bit reaches is unobserved. OpenBSD reports each IO-8 device's interrupt on the
   bridge pin numbered as its PCI device and allocates Bedrock bank-0 bits 62 down to 59 for them in attach order. Unknown:
-  the processor line behind each bit; the interrupt-chain work would settle it.
+  the processor line behind each bit. Bank 0 as a whole is inferred to drive the processor's level-2 line and bank 1 its level-3 line ([bedrock_pi](../bedrock_pi/README.md#what-is-unknown)), so there is no per-bit line to find; what stays unknown is which device raises each bit, which a read of the pending register with one IO-8 device interrupting on a node controller would settle.
 
 ## Open questions and the test that settles each
 
 | Question | What would settle it |
 |---|---|
 | Whether busy is visible after a start, and engine throughput | A busy read after a start and a timed transfer on an Origin 300 |
-| Whether the device error mask clears by write-one-to-set or by write-back | A read of the mask after the same write on an Origin 300 |
-| Reset values of the misc error mask and the device error mask | A read of both after PROM hand-off on an Origin 300 |
+| Whether the inbound device error mask clears by write-one-to-set or by write-back | A read of the mask after the same write on an Origin 300 |
+| Reset values of the misc error mask and the inbound device error mask | A read of both after PROM hand-off on an Origin 300 |
 | Direct-connect (widget control bit 17): whether anything sets it | PROM 6.210 has no store to widget control (below), so only a run-time-built address, a path not decoded or the module controller could; a read of the register after PROM hand-off on an Origin 300 would settle it |
 | Whether a PIO aimed at the Bedrock's own crossbar port reaches the Bedrock | An Origin 300 console log showing which port OpenBSD attached at the hub, or the II specification; the PROM's port records do not say (below) |
 | Link status field values, and bit 14 | A link-status print with the brick off, or the II specification's status-field text |
