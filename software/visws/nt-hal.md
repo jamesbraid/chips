@@ -169,7 +169,7 @@ interrupt-type register (index `0x71`): bit 0 is set when the interrupt mode arg
 polarity argument is nonzero (established for the write and for the polarity argument: it is the floppy-inversion output of `HalpGetIntrDataByVector`, set only for IRQ 6 on a middle-generation board whose IRQ 6 row is not an 8259 row, that is under `INTRROUTE=NO8259`). The PIIX4 PM block is at `0x0f80`
 (status `+0`, enable `+2`, control `+4`). The soft-power interrupt handler (`HalpInitSoftPower`, installed on the vector the HAL assigns to ISA IRQ 9)
 clears the PM status, enables the power-button interrupt (`0x100`) and arms the control register; the handler suspends
-the machine on a power-button event and bug-checks with `0x80` after repeated errors. `HalpPwrMgmtSuspend` ends by writing `0x2000` (the
+the machine on a power-button event and bug-checks with `0x80` on any error (the tenth also masks the interrupt first; [devices/cobalt](../../devices/cobalt/README.md)). `HalpPwrMgmtSuspend` ends by writing `0x2000` (the
 suspend-enable bit, type 0) to the PM control register at `0xf84`; before that, if a CMOS byte test passes, it sets or clears bit 0 of
 I/O port `0xfb5` (set below board revision `0x20`; what that port is was not identified). Reboot is a write of `0x06` to I/O
 port `0xcf9` except on the earliest boards (320 generations below revision 12, and the 540 revision 0), where bit 0 of
@@ -582,8 +582,8 @@ breaks into the debugger; it does not power off. The ports `0xff0` to `0xff3` be
 raises bit 2 is unknown ([questions](../../questions/visws-hal-open.md)). The soft-power path is separate: `pm_init_intr` clears the PM
 status (`0xf80`), writes enable (`0xf82`) = `0x100` (power button) and control (`0xf84`) = 1; `pm_intr_handler` (on the vector for ISA
 IRQ 9, level `0xb1`) acknowledges and calls `HalpPwrMgmtSuspend`, which writes CMOS `0x61` and reads `0x60`, if that reads `I` sets or
-clears bit 0 of port `0xfb5` (set below board revision `0x20`), and writes `0x2000` to `0xf84` (suspend-enable, type 0). More than nine
-errors disable the interrupt and bug-check `0x80`.
+clears bit 0 of port `0xfb5` (set below board revision `0x20`), and writes `0x2000` to `0xf84` (suspend-enable, type 0). Each error
+prints the PM registers and bug-checks `0x80`; the tenth also masks the interrupt first.
 
 **`HalpInitializePCIBridge` (`0x8001d350`).** A standard PCI-to-PCI bridge set-up, written through the parent bus handler's
 configuration-write routine as one 64-byte image: primary, secondary and subordinate bus numbers at `+0x18` to `+0x1a`
