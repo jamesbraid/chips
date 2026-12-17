@@ -7,7 +7,9 @@ exist in a releasable form ([sources](../../references/visws-sources.md)). Every
 platform code for the Visual Workstation 320 and 540 (kernel 2.2 to 3.14). For this machine that code ranks as the
 vendor's software source: what it defines is a **software expectation**, never a measurement. What
 it only implies is **inferred**; the rest is **unknown**. The platform is in [platforms/visws](../../platforms/visws/README.md);
-this page covers the system side of the chip. Registers: [registers.md](registers.md) (the CPU block, timer and interrupt controller; the memory controller is its own unit, [cobalt_mc](../cobalt_mc/README.md)).
+this page covers the system side of the chip. Grades: in [registers.md](registers.md), *established* means the shipped HAL
+programs the item the same way Linux does (what software does is read in full), and *inferred* marks a meaning taken from use.
+On this page *software expectation* names the same facts as to the chip: what software relies on, not what the silicon does. Registers: [registers.md](registers.md) (the CPU block, timer and interrupt controller; the memory controller is its own unit, [cobalt_mc](../cobalt_mc/README.md)).
 
 The chip also holds the 3D rendering engine and the video-out DMA to the Arsenic chip; those are the graphics pages'
 business and nothing below describes them beyond the interrupt lines they use.
@@ -192,6 +194,8 @@ The frame buffer is the top 8 MB of memory that the kernel reserves from its own
 | Interrupt controller reset state and enable default | The HAL does not depend on it (it masks all 30 entries at start-up); a boot log line `Cobalt APIC enabled: ID reg` on a real machine, or the specification |
 | Meaning of the identification field | The HAL and the firmware both write 4 into bits 27:24 when they read zero, and the HAL's NMI entry uses logical destination mode with a processor bit in the high word (software expectation for the HAL); what the field means is unknown: the specification or a boot log |
 | Whether the timer's pending bit self-clears (also what a write of the reload register does to a running count, and the real count rate) | A real machine running 2.6 with a status read in the handler; a read of `+0x38` twice a known time apart; the specification. The shipped code settles what software expects, not the hardware ([timer section](#timer-rate-reload-on-write-and-the-pending-bit)) |
+| What a cache operation does (the request, address and busy registers at CPU `+0x40`, `+0x48`, `+0x50`) and which one raises status bit 0 | Inferred only: the HAL calls them from its buffer-flush routines around DMA and sets bit 18 for invalidate, so a write-back of the line range, with invalidate, is the likely effect. Whether it acts on the processors' caches through the bus or on a chip-side cache, how long busy stays set, and what raises the interrupt are unknown: the specification, or a timed read of `+0x50` after a request on a real machine |
+| Whether the controller spaces two deliveries of one line, or merges a second rise that arrives soon after the first | No code reads or depends on it; the reported power-button repeat spacing (row below) is the only hint. The specification, or a bus-analyser capture of one line pulsed at short intervals |
 | Bus-error and cache interrupt sources on line 28 | The HAL's timer handler treats status bit 0 as an unexpected cache-operation interrupt and bit 1 as the timer; further sources: the specification |
 | Revision register values and meaning | Boot logs from real boxes (the kernel prints the value) |
 | Whether the timer queues periods missed while its interrupt is held off or acknowledged late, or folds them into one pending bit | Not shown by any code ([lost tick](#timer-rate-reload-on-write-and-the-pending-bit)); the specification, or a read of `+0x38` against the tick count on a real machine with the line masked for several periods |
@@ -219,7 +223,10 @@ with each register before and after it first writes it.
   extended CMOS without branching on it (`test+0x514a`). Equality tests with two values bound nothing for any other board, and the
   recorded difference is never acted on in the code read, so the claim that bits 31:8 are zero and bits 7:4 are `0xa` is
   **inferred** only, from the self-test's choice of that expression and the `Cobalt:a4` text a real machine reports. The low
-  nibble is not constrained: `0xa4` is not excluded.
+  nibble is not constrained: `0xa4` is not excluded. The NT graphics miniport also reads the revision and refuses the part when the
+  low nibble is 0 or 8, and names the rest "A0" to "AF" by that nibble ([graphics overview](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/README.md#physical-map-graphics-related-windows-only);
+  inferred): the two reduced revisions are the ones without graphics, and any other low nibble is a full part. What would settle
+  the values a machine really reads: a boot log line from a real box.
 - **Extents.** The HAL and the PROM map each block as one page (HAL: page-table entries cache-disabled and write-through).
   The highest offsets used are `+0xffc` in the interrupt block, `+0x50` in the CPU block (cache-operation busy) and `+0xc8` in
   the memory block. The non-Lite bank registers are `+0x50 + 8*i` for i from 0 to 15, so the last is at `+0xc8` (the PROM's loop
