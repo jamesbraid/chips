@@ -59,7 +59,7 @@ Code 0 is reserved in both fields and codes 13 to 15 in EC. Before the mode load
 - **Reset value.** The Cold Reset exception text says Config is initialised with the boot mode bits. DC and IC read the hardwired 011, and the reserved bits read zero. Established (pp. 256 and 336). So the reset value is whatever the board drives: the page cannot give one number, and no board's strap network is documented (see [Board wiring](#where-the-mode-word-comes-from-by-board)).
 - **Soft reset.** The mode bits are not reloaded and Config is kept (CP0 registers are preserved). Established (p. 163). A cold reset is needed to change them.
 - **Initial state of other registers.** After a cold reset every register not in the exception's list is undefined and software must write each general register before reading it (pp. 160 and 336).
-- **Write rule.** The manual names bit 24 (R12000) as read-only and the cache size fields as hardwired. No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
+- **Write rule.** The manual names bit 24 (R12000) as read-only and the cache size fields as hardwired. No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The only field any shipped or public software is seen to write is K0: the IRIX source, the O2 PROM and Linux all rewrite it, so K0 is writable in practice (software expectation). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
 
 ## Bring-up
 
@@ -98,7 +98,7 @@ The IP27 flash holds the mode word inside an 80-byte configuration record laid o
 ## Revision differences
 
 - R10000 and R12000: the same fields; bit 24 is reserved on the R10000 and DSD on the R12000. Established.
-- R14000: whether bit 24 is DSD, the write mask and the soft-reset behaviour are unknown ([R14000 unknowns](../r14000/README.md#unknown-and-what-would-settle-it)).
+- R14000: whether bit 24 is DSD, the write mask and the soft-reset behaviour are unknown (no R14000 manual is in the Library, searched by title on 2026-12-17; the nearest source is the R12000 text above, so DSD on the R14000 is inferred at best) ([R14000 unknowns](../r14000/README.md#unknown-and-what-would-settle-it)).
 - R16000: no manual held; the layout is assumed unchanged, inferred.
 
 ## Unknown, and what would settle it
