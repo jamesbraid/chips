@@ -179,7 +179,7 @@ No other revision-dependent behaviour is named.
 No register of the TIO's local block (LB) is named by any Linux file read except `node_id`, the TIO's own identification word. The SHub 2 PROM's accesses to the local block
 are mapped in [prom-access.md](prom-access.md) (offsets and roles; roles are mostly inferred). The TIO's own interrupt routing, link
 layer, error registers, memory-mapped counters and the ICE chiplet beyond the three registers above are **unknown**; the route is a TIO
-register specification or the controller firmware's register tables (sysco holds readings of the latter).
+register specification or the controller firmware's register tables (sysco holds readings of the latter). The L1 firmware strings of IRIX 6.5.29 (`l1.bin`) were searched for the ICE, XN, NPA, WRC, RRC, FRZ and PMI unit names and hold none of them (only brick-name strings such as "Opus TIO"), so the hardware meaning of each ICE and XN bit stays unknown until a TIO register specification is found.
 
 ## Review
 
