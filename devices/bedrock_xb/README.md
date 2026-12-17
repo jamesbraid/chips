@@ -50,12 +50,19 @@ valid bit is clear. The header says a set valid bit interrupts both processor in
 interrupt persists until the error record that captured the error is cleared, and then the first-error register
 is cleared, in that order. The register is not writable, but it is set whenever software writes any error record.
 
-The source field names the record that captured the error. The header gives 14 source codes, from `0xf` for the
-PI0 output record down to `0x2` for the LB input record. Values `0x0` and `0x1` are not assigned. The type and
-channel fields have no encodings in the header.
+The source field names the record that captured the error. The companion header (`hubxb_next.h`) gives 14 source
+codes, one per queue record, named after the records. They run from `0xf` for the PI0 output record down to `0x2` for the
+LB input record, in the order of the records' addresses: the record at `0x700020 + 8n` has code `0xf - n`. Inferred: the
+code-to-record pairing rests on the names matching. Values `0x0` and `0x1` are not assigned. The type and channel fields have no
+encodings in the header.
 
-Both processor interfaces take the interrupt. The 2.5.40 tree has no consumer code for the crossbar, so the routing
-is the header's statement only.
+Both processor interfaces take the interrupt: the header says one interrupt reaches PI0 and PI1, and the
+[processor interface page](../bedrock_pi/README.md) lists bit 54 of pending bank 1 as the crossbar error bit, which the header says only
+reflects other logic. Inferred: one node-wide line fans out to both interfaces' bit 54. The 2.5.40 tree has no consumer code for the crossbar, so the routing is the header's statement only.
+
+Whether a write of zero to an error record (or of bits outside its defined fields) counts as an error and latches
+the first-error register is unknown: the header says a write to "any" error record sets it and gives no mask rule.
+A write of zero to PI0 output followed by a read of the first-error register would settle it.
 
 ## Control registers
 
@@ -91,12 +98,16 @@ clear register with an error latched.
 ## Reset values
 
 The header defines two constants for the parameters register, named as the reset defaults and the active defaults.
-They are what software writes, so they are inferred as software values. They are not measured reset values. The
-reset default decodes to bypass on, age period 2, and deadlock and tail periods with only the top bit of their 20-bit
-fields set. The active default sets all 20 bits of the deadlock period. Whether firmware writes the active value is
-**unknown**.
+The reset default decodes to bypass on, age period 2, and deadlock and tail periods with only the top bit of their
+20-bit fields set. The active default sets all 20 bits of the deadlock period. Whether firmware writes the active value
+is **unknown**.
 
-Every other register's reset value is **unknown**. A value read after firmware initialisation is not a reset value.
+The IP35 PROM 6.210 register table states a reset for each register that has flagged fields (see Reset grades below).
+Software expectation, not a hardware read: parameters `0x0008_0000_8000_0021`, the same word as the header's reset
+default; I/O queue arbitration trigger `0x5`; slow grant, spew control, the 14 error records, the 14 clear registers, the
+first-error register and the data debug select all zero. The arbitration debug select has no stated reset, so its reset
+is **unknown**, and so is the hardware reset of every register (a firmware table is not a hardware read). A value read
+after firmware initialisation is not a reset value. The per-register values are in [registers.toml](registers.toml).
 
 ## What no source here states
 
@@ -136,6 +147,13 @@ that reserved bits read zero or that every defined bit is writable.
 - `xb_debug_data_ctl` (`0x700098`): `0xffff`. Bits 13:0 select one of 14 observation points (selecting several gives
   undefined output), bit 14 selects source-field observation, bit 15 selects low-data observation.
 - `xb_debug_arb_ctl` (`0x7000a0`): `0x7`. The header does not give the output formats.
+- Queue error records with a header structure, defined-field masks (the other seven read as unstructured; inferred, as
+  for every register here): PI0 output `0x3333` (2-bit invalid select, overflow, underflow and tail timeout at bits 1:0, 5:4,
+  9:8, 13:12); PI0 input `0x33` (overflow 1:0, deadlock timeout 5:4); memory-to-PI0 output `0x3330` (overflow, underflow and
+  tail timeout, no invalid select); memory input `0xf0` (deadlock timeout 7:4); NI output `0xfff0` (overflow 7:4, underflow
+  11:8, tail timeout 15:12); LB output `0x3303` (invalid select 1:0, underflow 9:8, tail timeout 13:12, no overflow); LB
+  input `0x11` (overflow bit 0, deadlock timeout bit 4). The PI1 and second memory-to-PI records take the PI0 layouts by
+  name only.
 - Seven registers have no structure in the header: `0x700030`, `0x700038`, `0x700048`, `0x700050`, `0x700068`,
   `0x700070` and `0x700078` (header lines 1260-1273 list them without a union). The toml applies the sibling layouts
   (outbound queue 0, inbound queue 0, message port 0) to the PI1 ones. That is a sibling inference. Unknown: their
