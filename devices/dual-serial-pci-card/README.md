@@ -10,7 +10,8 @@ Status: draft, imported from published sources, then re-checked in a verificatio
 `pci_ioc3_sio_vmc` calls `ioc3_subdev_enables` with `0x30`, `ioc3_init` registers it through `nic_vmc_add` for the strings
 `030-1657-` and `030-1664-`, and `ioc3_intb_needed` returns true only when the enable word has a bit in `0xfa`. OpenBSD's
 `ioc.c` entry (lines 235 to 240) matches. The PROM routines at `0x1fc3f410`, `0x1fc41e5c`, `0x1fc374bc`, `0x1fc27bdc`,
-`0x1fc27ae0` and `0x1fc3f1a8` and the line-B reading in `ioc3_attach` were not re-read, so their rows are unverified.
+`0x1fc27ae0` and `0x1fc3f1a8` (IP27 PROM 6.156, unpacked payload loaded at `0x1fc00000`) and the line-B choice in `ioc3_attach` were
+re-read in a later pass and match the rows below.
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual, a real listing, a photograph or a stock list states the fact; a routine read in full or a driver's behaviour is a **software expectation**; **inferred** means a reasoned reading or a public driver's expectation; **unknown**
 means no held source settles it.
@@ -21,7 +22,8 @@ means no held source settles it.
 |---|---|---|
 | IRIX enables serial A and B and nothing else: subdevice word `0x30` for prefixes `030-1657-` and `030-1664-` | software expectation | `pci_ioc3_sio_vmc`, registered by `ioc3_init` in IRIX 6.5.30 IP27 `ioc3.o`; see [the IOC3 page](../ioc3/README.md) |
 | OpenBSD enables the same two ports for the same prefixes | inferred | OpenBSD `sys/arch/sgi/pci/ioc.c` entry for `030-1657-` and `030-1664-`; a public driver's expectation |
-| The interrupt line is B (line 2) of the card's slot when the chip has no Ethernet and its own record holds either prefix. Any other chip without Ethernet takes line A | software expectation | `ioc3_attach`; the rule is stated on [the IOC3 page](../ioc3/README.md) |
+| OpenBSD takes the card's SuperIO interrupt on line A, not B: a chip with no Ethernet maps pin A, and the serial ports are then put in pass-through for the generic 16550 driver. IRIX 6.5.30 takes line B for the same card, so the two disagree. No capture says which line the card's board actually drives | inferred (OpenBSD), software expectation (IRIX); which is right is unknown | OpenBSD `ioc.c` attach (interrupt pin choice after the subdevice mask); IRIX line choice in the next row |
+| The interrupt line is B (line 2) of the card's slot when the chip has no Ethernet and its own record holds either prefix. Any other chip without Ethernet takes line A | software expectation | `ioc3_attach` (6.5.30 IP27 `ioc3.o`, re-read: the line is B when the chip's own record holds either prefix, otherwise A unless Ethernet is enabled; the 6.5.7 source has only the Ethernet rule, so the record test is new in the shipped binary); the rule is stated on [the IOC3 page](../ioc3/README.md) |
 | Line B reaches Bridge pin `slot ^ 4` | software expectation (IRIX's `pcibr_intr_bits`), as [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md) records. The card's own wiring is unknown | the Bridge's line-B rule |
 | The PROM recognises the card by its prefix alone. Its record is found by a substring search of the formatted record text | software expectation | the PROM routine at image address `0x1fc3f410`, which enables the chip's one-wire port, reads its record and searches it for either prefix (the search itself is at `0x1fc41e5c`) |
 | The PROM never picks the card as its console IOC3 | software expectation | the console-IOC3 search at `0x1fc374bc` skips the card's set-up path at `0x1fc27bdc`. Another caller skips the IOC3 set-up at `0x1fc27ae0`, and a third leaves the chip out of the IOC3 components it builds at `0x1fc3f1a8` |
@@ -69,7 +71,7 @@ card-level facts above ([Facts](#facts)).
 | software expectations | [Facts](#facts) |
 | pixel formats and arithmetic | Not applicable: a serial-only card has no pixel data |
 | algorithms | Not applicable: the card computes nothing beyond the IOC3's serial engines, whose baud-rate arithmetic is on the IOC3 page |
-| errata and driver workarounds | Unknown: none documented for the card; would be settled by the IRIX and OpenBSD IOC3 serial attach code for the `030-1657-` entry, which was read for the enable word only (see [Facts](#facts)) |
+| errata and driver workarounds | Unknown: no card-specific errata or workaround is documented, and which interrupt line the board drives; would be settled by an interrupt trace or a `hinv -mv` listing from a real card. **Software expectation**: the `030-1657-` string occurs only in `ioc3.o` of the IRIX 6.5.30 IP27, IP30 and IP35 kernel sets (so no serial driver tests for the card) and only in OpenBSD's `ioc.c`; the attach code in both gives the card an enable word and an interrupt line and nothing else, and the two disagree on the line (IRIX B, OpenBSD A; see [Facts](#facts)) |
 | board wiring | Unknown: the traces from the IOC3 to the UART and connectors, the line B interrupt wiring and the use of the unpopulated header; would be settled by a continuity check on a real card. The photographed parts chain (IOC3, TL16PIR552 UART, Sipex transceivers, connectors) is in [Facts](#facts); see also [Unknown](#unknown) |
 
 Checklist: complete
