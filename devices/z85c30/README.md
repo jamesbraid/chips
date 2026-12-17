@@ -39,9 +39,11 @@ channel's control port. Read register 3 (interrupt pending) is channel A's only 
 
 The four bus ports are single bytes in the least significant lane of four consecutive 4-byte words, in the order channel B control, channel B
 data, channel A control, channel A data, so a big-endian CPU addresses a chip's block at offsets 3, 7, 0xb and 0xf. Every shipped access is a
-byte load or store (`lbu`/`sb` through the port pointers). For QEMU's existing `escc` model this means a register shift of 2 and
-the default (non-swapped) channel order, where channel select is address bit 3 with B at the low address: B control at `0x03` falls on
-address bit 2 clear, bit 3 clear, and a byte access at offset 3 decodes as offset 0 because the model ignores address bits 1:0.
+byte load or store (`lbu`/`sb` through the port pointers). The QEMU model, the Rust `z85c30` device described in `docs/system/mips/sgi/hardware/z85c30.rst` on the
+`sgi-origami` branch of the QEMU repository, decodes a 16-byte block as the four ports of the list above: it answers only byte lane 3 of each 4-byte
+slot (address bits 1:0 equal to 3), takes channel A from address bit 3 (B at the low addresses) and data against control from address bit 2. Anything else in the block reads zero and
+drops a write with a one-time log (an approximation; what the board does for the other three lanes is unknown). Which address bits the board
+wires to the chip's A/B and D/C pins is read from the order of the ports, not from a schematic (inferred).
 
 ## Indy and Indigo2 (IP22 and IP24)
 
@@ -118,6 +120,10 @@ WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
 
 Unknown: the WR14 loopback and echo points marked unknown above; would be settled by the Zilog user manual (not held in the Library) or a bare-metal test on a real chip.
 
+**What an emulator has to provide.** Local loopback (WR14 bit 4) is the only mode a held program sets: the `ide.IP20` diagnostic below, in asynchronous mode. No held program sets auto echo (WR14 bit 3), so an
+emulator that leaves it out breaks no software found here (the search above covers IRIX 6.5.22 IP22 `zduart.o`, the stock PROMs and `ide.IP20`; not the IP28 PROM or user programs). The QEMU model implements local loopback in asynchronous mode only and leaves
+auto echo out, which matches that use; the echo rules above are the chip's, kept for a model that wants the whole part.
+
 ### Who uses it
 
 Searched for pointer-14 stores (`li 14` and the control-port byte store that follows) and for every WR14 value written, then read each hit.
@@ -163,6 +169,7 @@ in the order the PROM and IRIX exercise them:
 | WR9 `0xc0`, WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12 `0x0a`, WR13 `0`, WR14 `1` | the Indigo PROM's console bring-up (`0xbfc023e0`, [IP20 serial page](../../platforms/ip20/serial.md#console-bring-up-in-the-prom-established); the 0 is write register 13's, the PROM never writes 0 to WR14); afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
 | WR12 time constant 10 | about 9562 baud with a 3.672 MHz generator source and x16 clock |
 | WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection, **inferred** path) |
+| WR15 written, then RR15 | reads the WR15 value with bits 0 and 2 as zero: Figure 20 (page 40) shows those two bits as 0 and bits 1, 3, 4, 5, 6 and 7 as the zero count, DCD, sync/hunt, CTS, transmit underrun and break interrupt enables (established for the figure; the QEMU model masks a WR15 read-back with `0xfa`). The FIFO text on page 29 says bit 2 of RR15 reports the SDLC FIFO enable, which the figure does not show; the part is never put in SDLC mode here, so both readings give 0 (no held software reads RR15) |
 | WR15 `0x81` (`0x09` on the mouse channel), WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper, **inferred**; the data sheet does not name the read register) |
 | WR9 `0xc0` then WR5 `0x00` on the third chip's channel A (`0x1fb80d2b`) | the only direct accesses to that chip in the R3000-board PROM (Rev C `0xbfc02a00` to `0xbfc02a4c`); the PROM also stores a pointer to it in RAM at `0xbfc215d8`, and no reader of that pointer was traced; WR5 `0x02` (RTS only) after WR9 `0xc0` on the first chip's channel A (`0x1fb80d0b`), and, when bit 15 of the word at `0xbfbd0000` is set, an earlier WR5 `0x6a` there (pointer at `0xbfc00588`, value at `0xbfc00590`) |
 | pointer 8 then a byte, both to the control port | the byte is transmitted as a data-port write is (PROM early console, **established**: data sheet programming text, page 32) |
@@ -177,7 +184,7 @@ transmit buffer reads empty once the transmitter is enabled (the PROM's console 
 enabling it; **inferred** from that loop). What the specification does state: RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part, without naming them (page 2); the SDLC FIFO enable, write register 15 bit 2, is zero after reset or power-on, which makes the part Z8530-compatible (page 29; **established**); the wait/request outputs reset to the wait function (pin description). The write register 9 reset field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named but no table says which bits each reset clears, so every other reset value stays unknown. The status FIFO pointer logic is cleared by a channel or power-on reset (page 29), and WR9 `0xc0` is a force-hardware-reset
 (Figure 17, page 37).
 Unknown: every other register's value after a hardware or channel reset; would be settled by the Zilog user manual (not held in the Library) or a read of
-the chip before its first write on a board, which needs the repository owner's approval.
+the chip before its first write on a board, which needs the repository owner's approval. The QEMU model assumes all zeros: a write to WR9 with `0xc0` clears every register of both channels and the shared ones, and `0x40` or `0x80` clears every write register of that one channel and leaves WR2 and WR9 alone (an approximation, with no source behind the zero; the only value this page establishes is WR15 bit 2). Only two assumptions matter to shipped software: the pointer is clear and the transmit buffer reads empty once the transmitter is enabled (above).
 
 ## Revision differences
 
@@ -228,8 +235,7 @@ interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach an
   diagnostic's pass test, `RR1 & 0x70 == 0`, is exactly the parity, overrun and framing bits (software expectation).
 - Framing and overrun errors are buffered with the character they hit, and a framing error adds half a bit time before the search for the next start bit
   (page 23). Break is detected at both its start and its end (page 22) and raises an external/status interrupt (page 20). Established.
-- Unknown: what the Indigo and Indy drivers do on an overrun beyond the status read; would be settled by tracing `du_handle_intr`'s special-receive branch in
-  `zduart.o`, not yet done.
+- On a receiver overrun the IRIX driver does nothing special in the interrupt path beyond one step (software expectation). In the IP12 `zduart.o` (the R3000 Indigo; the IP20 object is not held in this checkout and was not compared, so that it matches is inferred) the routine `mips_du_getchar` at `0x10002be4`, which the receive routine `du_rx` calls, reads RR0, and when bit 0 says a character is waiting reads RR1; if any of the parity, overrun or framing bits (mask `0x70`) is set it stores the error-reset command `0x30` to WR0 at once, then reads the data port and returns the RR1 bits above the character (disassembly, that routine read in full). What the receive routine then does with the bits is from the public IRIX 6.5.5 serial driver source (own words; the object's `du_rx` was not read in full): an overrun is counted in a per-port counter, and unless the line has input-parity-ignore set the character is kept as received, so an overrun alone never turns it into a NUL byte (only a parity or framing error does, and only with input-parity checking on). The interrupt handler has no special-receive branch of its own: the receive-pending bit of RR3 calls the same routine for every receive cause. A model that latches overrun in RR1 until the error-reset command is therefore enough.
 
 ## Timing and ordering
 
