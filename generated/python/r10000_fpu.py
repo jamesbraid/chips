@@ -1,8 +1,8 @@
 """generated from devices/r10000_fpu/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 399d5864bd8ab57cf0af5f0672967bab876bf144d91fa10aca3b39b899e52250
-R10000 family floating-point control register cause bits"""
+input sha256 0eb8df2d49de84f3256f34ac030b2591ff1ffce3fe3694c30515373b78198591
+R10000 family floating-point control register (FCSR) fields"""
 
 UNIT = 'r10000_fpu'
 REGISTERS = {}
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'FCSR_CAUSE_E_BIT': {'value': 17, 'count': 1, 'stride': 1}, 'FCSR_CAUSE_E_MASK': {'value': 131072, 'count': 1, 'stride': 1}}
+CONSTANTS = {'FCSR_CAUSE_E_BIT': {'value': 17, 'count': 1, 'stride': 1}, 'FCSR_CAUSE_E_MASK': {'value': 131072, 'count': 1, 'stride': 1}, 'FCSR_CAUSE_MASK': {'value': 258048, 'count': 1, 'stride': 1}, 'FCSR_ENABLE_MASK': {'value': 3968, 'count': 1, 'stride': 1}, 'FCSR_FLAG_MASK': {'value': 124, 'count': 1, 'stride': 1}, 'FCSR_FS_BIT': {'value': 24, 'count': 1, 'stride': 1}, 'FCSR_FS_MASK': {'value': 16777216, 'count': 1, 'stride': 1}, 'FCSR_RM_MASK': {'value': 3, 'count': 1, 'stride': 1}, 'FCSR_UNIMPL_MASK': {'value': 8126464, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

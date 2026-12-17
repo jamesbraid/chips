@@ -2,9 +2,16 @@
 <!-- generated from devices/r10000_fpu/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 399d5864bd8ab57cf0af5f0672967bab876bf144d91fa10aca3b39b899e52250 -->
-<genxml unit="r10000_fpu" prefix="R10K" title="R10000 family floating-point control register cause bits">
-  <doc>Constants for the floating-point control register (FCSR, the NEC manual's FSR) of the MIPS R10000 family, for the Cause E bit that reports an unimplemented operation. The FS and rounding fields are not here: their bit positions were not read for this unit. This unit holds constants only; the rule that sets E is in devices/r10000_fpu/README.md. Grades: established means the processor manual states it; inferred means a reasoned reading of the manual; unknown items are listed in the page.</doc>
+<!-- input sha256 0eb8df2d49de84f3256f34ac030b2591ff1ffce3fe3694c30515373b78198591 -->
+<genxml unit="r10000_fpu" prefix="R10K" title="R10000 family floating-point control register (FCSR) fields">
+  <doc>Constants for the floating-point control register (FCSR, the NEC manual's FSR, control register 31) of the MIPS R10000 family: the flush-to-zero FS bit, the Cause, Enable and Flag fields, the rounding mode and the unimplemented bits. The rules that set Cause E, and the denormal and conversion rules, are in devices/r10000_fpu/README.md. Grades: established means the processor manual states it; inferred means a reasoned reading of the manual; unknown items are listed in the page.</doc>
   <constant name="FCSR_CAUSE_E_BIT" value="0x11" grade="established"/>
   <constant name="FCSR_CAUSE_E_MASK" value="0x20000" grade="established"/>
+  <constant name="FCSR_CAUSE_MASK" value="0x3f000" grade="established"/>
+  <constant name="FCSR_ENABLE_MASK" value="0xf80" grade="established"/>
+  <constant name="FCSR_FLAG_MASK" value="0x7c" grade="established"/>
+  <constant name="FCSR_FS_BIT" value="0x18" grade="established"/>
+  <constant name="FCSR_FS_MASK" value="0x1000000" grade="established"/>
+  <constant name="FCSR_RM_MASK" value="0x3" grade="established"/>
+  <constant name="FCSR_UNIMPL_MASK" value="0x7c0000" grade="established"/>
 </genxml>

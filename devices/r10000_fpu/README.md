@@ -1,6 +1,6 @@
 # R10000 family floating-point denormal inputs
 
-This page covers the R10000 family floating-point unit's rule for an arithmetic instruction with a denormalized operand while the flush-to-zero bit (FS) of the floating-point control register is clear, the Cause E bit that reports the trap, the R12000 rules with FS set, the conversion-to-long range, and what is unknown for the R16000. The constant for the Cause E bit is in [devices/r10000_fpu/registers.toml](registers.toml), generated to [devices/r10000_fpu/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
+This page covers the R10000 family floating-point unit's rule for an arithmetic instruction with a denormalized operand while the flush-to-zero bit (FS) of the floating-point control register is clear, the Cause E bit that reports the trap, the R12000 rules with FS set, the conversion-to-long range, and what is unknown for the R16000. The FCSR field masks, including Cause E, are in [devices/r10000_fpu/registers.toml](registers.toml), generated to [devices/r10000_fpu/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
 
 Also searched as: FCSR, FSR, floating-point control register 31, CP1 control register, flush to zero, FS bit, unimplemented operation, denormal trap, FPE exception, softfp, CVT.L, subnormal.
 
@@ -23,17 +23,21 @@ Every fact below marked established is stated by the manual named with it. Cause
 - E is bit 17. It has no enable bit and is always enabled, so an operation that sets E always takes the exception. Established (NEC UM pp. 282-284).
 - Every other cause bit has an enable bit and a flag bit. Established (NEC UM p. 283).
 - The flag bits are sticky and are not changed by an instruction that takes an exception. Established (NEC UM pp. 283-284).
+- A CTC1 that sets a Cause bit together with its Enable bit writes the register and then takes the exception; the CTC1 is aborted and does not graduate, although it changed the register. Established (NEC UM p. 284; R10000 manual p. 311).
 - This bullet is the rule for a denormalized result that an operation produces, not for an input (inputs are in the next section). FS set to 0 makes such a result raise Unimplemented Operation. FS set to 1 replaces the result with zero and flags nothing. Established (NEC UM p. 282). The R12000 keeps this result rule unchanged (see "A denormal produced by an operation" below).
 
 ## Denormalized inputs
 
 - The R10000 takes Unimplemented Operation when an arithmetic instruction receives a denormalized input. The manual gives NaN inputs the same treatment. Established (NEC UM p. 349). The manual presents the R12000's suppression of this trap, with FS set, as the change; so the R10000 takes the trap whatever FS says (inferred: the manual does not say it for FS set in so many words). IRIX's software floating-point emulator, which handles the trap, flushes a denormal input to zero and sets Inexact when FS is set in the saved control register, the result the R12000 gives in hardware (software expectation, IRIX source).
 - The R12000 with FS clear behaves as the R10000. Established (NEC UM p. 349).
+- With FS set the R10000 does not flush the denormal input of ABS, NEG or a compare: the manual lists their flushing as an R12000 change "different from the behavior of the R8000, R4400 and R10000" (NEC UM p. 349). Established by that contrast. ABS and NEG are arithmetic instructions, so a NaN operand signals Invalid Operation (NEC instruction manual, ABS.fmt and NEG.fmt). Established. Whether a denormal input to them traps with FS clear is in the unknowns.
+- The architecture leaves denormal-input handling with FS set implementation specific: zero may be used in place of the denormal (NEC instruction manual p. 233). Established.
 - The manual applies the input rule to arithmetic instructions in general and names add, subtract, multiply-add, convert, divide, square root, reciprocal and reciprocal square root, which it says follow the R12000 behaviour "in all respects"; with FS clear the R12000 is "exactly as in R10000" (NEC UM p. 349). So the trap on a denormal input holds for every instruction in that list, and no per-operation exception is given. Established (NEC UM p. 349). FP-to-integer and FP-to-FP converts are in the list; ABS, NEG and compare are covered in the unknowns below.
 - A rejected instruction does not store its result, and its flag bits do not change. Established (NEC UM p. 284).
 - A denormalized result with FS clear takes the same Unimplemented Operation path as a denormalized input. Established (NEC UM p. 282).
 - MOV and conditional MOV take no exception for denormal or NaN inputs, with either FS value. Established (NEC UM p. 349; the R10000 manual p. 313 says the same, "consistent with the R4400"). The wording on p. 283, that these instructions can set Unimplemented Operation in Cause, does not conflict: the R10000 manual p. 313 limits it to a move with an illegal format, and moves change no other Cause bit. Established (R10000 manual p. 313).
-- The R12000 with FS set replaces a denormal input with zero before the operation, and the operation then behaves as it would with a zero input. The Inexact bit is set unless the other operand fixes the result. Established (NEC UM p. 349).
+- The R12000 with FS set replaces a denormal input with zero before the operation, and the operation then behaves as it would with a zero input: a trap the zero would cause (a divide by zero, for example) is taken. The Inexact bit is set unless the other operand fixes the result. Established (NEC UM p. 349).
+- Signalling NaNs are handled as on the R10000 whatever FS says; only quiet NaNs and denormals change on input. Established (NEC UM p. 349).
 
 ## R12000 with FS set, other operations
 
@@ -52,8 +56,8 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 - The NEC manual keeps the trap for unrepresentable conversions but gives no bit count. Established (NEC UM p. 350). The R12000 bound is unknown.
 - The R14000 and R16000 bounds are unknown.
 
-- The architecture leaves denormal-input handling with FS set implementation specific (NEC *VR5000, VR10000 Instruction User's Manual* U12754EJ1V0UMJ1 p. 233). Established.
 - Architecturally CVT.L of an infinity, a NaN or a value rounding outside -2^63 to 2^63 - 1 is Invalid with default result 2^63 - 1, and Unimplemented Operation exists so hardware can leave operations to software (same manual, pp. 241, 269). The R4400 converted up to 53 bits, and on the R10000 a back-conversion from a 51-bit long no longer traps (R10000 manual v2.0 p. 312). Established.
+- The R10000 clears the upper 32 bits of the destination of single-precision and 32-bit fixed-format results, including MOV.S and the conditional moves MOVT.S, MOVF.S, MOVZ.S and MOVN.S even when the condition is false; the R4400 and R4200 keep them (R10000 manual p. 313). Established for the R10000; the R12000 appendix lists no change (inferred, from absence).
 - The IRIX 6.5.30 IP35 emulator's FS-set path replaces a denormal source with a signed zero and sets Cause and Flags to `0x1004` (Inexact); with Invalid disabled its long conversion stores the default 2^63 - 1. Software expectation.
 
 ## R16000 (inferred)
@@ -67,7 +71,7 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 
 ## Unknown, and what would settle it
 
-- **ABS, NEG and compare with FS clear.** The NEC manual says that with FS set the R12000 flushes denormal inputs to these "just as the arithmetic operations do", unlike the R10000 and earlier, and that FS clear gives R10000 behaviour (p. 349). Neither it nor the R10000 manual (chapter 15) nor the NEC instruction manual says whether the R10000 traps on a denormal input to them or passes it through. The IRIX emulator handles all three, but it is general and does not show which inputs the hardware sends it. Settled by a trap test of ABS, NEG and compare with a denormal input and FS clear on an R10000 or R12000.
+- **ABS, NEG and compare with FS clear.** The NEC manual says that with FS set the R12000 flushes denormal inputs to these "just as the arithmetic operations do", unlike the R10000 and earlier, and that FS clear gives R10000 behaviour (p. 349); so the R10000 does not flush them with FS set (see Denormalized inputs). Neither it nor the R10000 manual (chapter 15) nor the NEC instruction manual says whether the R10000 traps on a denormal input to them or passes it through. The IRIX emulator handles all three, but it is general and does not show which inputs the hardware sends it. Settled by a trap test of ABS, NEG and compare with a denormal input and FS clear on an R10000 or R12000.
 - **Cause-bit exclusivity.** Whether any other cause bit is set on the trap. Settled by reading FCSR at the exception handler on a real part.
 - **Physical capture.** No FCSR capture for this rule exists in this repository. The manual states the family rule. A capture from an R10000 or R12000 would show what the part does under a single denormal input with FS clear.
 - **Revision-specific behavior.** The R10000 silicon errata for revisions 2.3 to 2.5 (ten items, dated 18 July 1996) and the manual errata for versions 1.0 and 1.1 were read: none concerns denormal handling, FS or the FCSR, and the only CVT.L item is the 51-bit correction above. No R12000, R14000 or R16000 errata sheet is held (Library searched by title on 2026-12-17). Whether a later stepping or another part changed these rules is unknown; an errata or specification-update sheet for those parts would settle it.
