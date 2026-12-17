@@ -2,8 +2,9 @@
 
 Router register fields and link addresses that shipped firmware and the kernel use but the census of the router's vector
 accesses does not give: the status word's link-state fields, the protection configuration, the position pins, scratch 3
-and its set-if-zero alias, and the per-link error and reset-mask registers for links 1 to 8. Each is a software expectation
-read from shipped code or the public header, not a hardware measurement.
+and its set-if-zero alias, and the per-link error and reset-mask registers for links 1 to 8. Each register item is a
+software expectation read from shipped code or the public Linux router header, not a hardware measurement; the constants
+at the end of the register unit come from published manuals and carry their own ratings.
 
 Also called: the R-brick router vector space, `RBRICK_ROUTER` registers, router part `0x3017`.
 
@@ -15,6 +16,14 @@ question to the page that answers it.
 ## Open: minimal cabling
 
 Which R-brick port a minimal Origin 3000 set of one C-brick, one R-brick and one I-brick cables the C-brick to is unknown. 007-4311-002 and its port class table suggest port 3, matching the C-brick port range and the smallest cited example (8p: C U07 to R U19 port 2), but the cabling guide is marked preliminary and its Table 1-4 destination column contradicts the rest. A verbose Origin 3000 PROM boot naming the populated port for a minimal configuration would settle it.
+
+## Routing-table shape
+
+The architecture manual describes a 16-entry local table and a 32-entry remote table (`ROUTER_LOCAL_TABLE_ENTRIES`,
+`ROUTER_REMOTE_TABLE_ENTRIES`). The public header and the IP35 PROM instead use 128 local and 16 global entries per link
+([the SN1 router page](../router_sn1/README.md), [the PROM's table fill](../../platforms/ip35/metarouter-route-and-roles.md)).
+The PROM shows what it programs, not what the silicon decodes. A register specification or a readback of entries 16 to
+127 on a real R-brick router would settle it.
 
 ## Behaviour checklist
 

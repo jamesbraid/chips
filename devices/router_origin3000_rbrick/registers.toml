@@ -17,11 +17,14 @@ access = "r"
 width = 64
 space = "vector"
 grade = "inferred"
-doc = "Status word. The kernel refuses a chip whose part field is not the router part, reads the revision from the top nibble, and treats a port as active when its link-working bit is set. Each link has a two-bit state. The census names the same word as the status and revision register."
+doc = "Status word. The kernel refuses a chip whose part field is not the router part, stores the top nibble (the arrival port of the vector request) and treats a port as active when its link-working bit is set. Each link has a two-bit state. The census names the same word as the status and revision register. Reset unknown."
 
 [registers.status.fields]
-rev = { bits = [31, 28], grade = "inferred", doc = "Chip revision, as the kernel reports it." }
+inport = { bits = [55, 52], grade = "established", doc = "Port the vector request arrived on, set by the chip per request (public header: input port). The kernel's router initialisation stores it. The earlier router's source stores the same field at bits 48:46." }
+local_errors = { bits = [35, 32], grade = "inferred", doc = "The chip's own errors: 32 tail error, 33 bad vector, 34 stuck bit, 35 single-bit error (public header). The kernel's state dump prints these four bits; nothing acts on them." }
+rev = { bits = [31, 28], grade = "inferred", doc = "Chip revision (public header). The earlier router's inventory code in the public IRIX source reads the revision from its own field, and a published Origin 300 inventory prints Revision 1; no routine read in the Origin 3000 kernel shows which bits it reads for it." }
 chip = { bits = [27, 12], grade = "inferred", doc = "Chip part field. The kernel accepts only the router part." }
+mfg_id = { bits = [11, 1], grade = "unknown", doc = "Manufacturer identifier (public header name). Its value is not given by any held source; a status read of a real router would settle it." }
 link1_state = { bits = [37, 36], grade = "inferred", enum = "link_state", doc = "Two-bit state of link 1: its reset-failed bit is the low bit and its link-working bit the high bit." }
 link2_state = { bits = [39, 38], grade = "inferred", enum = "link_state", doc = "Two-bit state of link 2." }
 link3_state = { bits = [41, 40], grade = "inferred", enum = "link_state", doc = "Two-bit state of link 3." }
@@ -37,11 +40,15 @@ access = "r"
 width = 64
 space = "vector"
 grade = "inferred"
-doc = "Position word that discovery reads to classify a router. A clear bit marks a metarouter or a repeat router. The census does not name this offset."
+doc = "JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits may be set by the board and not the chip."
 
 [registers.position.fields]
-meta_flag = { bits = [20, 20], grade = "inferred", doc = "Clear for a metarouter." }
-repeater_flag = { bits = [21, 21], grade = "inferred", doc = "Clear for a repeat router. Discovery inverts both bits before it tests them." }
+meta_flag = { bits = [20, 20], grade = "inferred", doc = "Discovery inverts bits 21:20 and keeps them as its MetaRouter flag (this bit) and repeat-router flag (bit 21), so a clear bit sets the flag. Which pattern a real MetaRouter or repeat router reads is unknown; 10 and 00 follow only if the L1 role nibble 0xe and 0xc drives bit n to bit 20+n, which would make a repeat router clear both bits." }
+repeater_flag = { bits = [21, 21], grade = "inferred", doc = "Repeat-router flag, inverted as above. Bits 23:22 of the position field are shifted in and dropped by the PROM." }
+pos_unused = { bits = [23, 22], grade = "inferred", doc = "Upper two of the four router position bits (public header). The PROM does not use them." }
+read_strobe = { bits = [19, 16], grade = "inferred", doc = "Read-data strobe count (public header). No held code reads it." }
+oe_we_hold = { bits = [15, 8], grade = "inferred", doc = "Output-enable and write-enable hold time (public header). No held code reads it." }
+addr_set_hold = { bits = [7, 0], grade = "inferred", doc = "Address set and hold time (public header). No held code reads it." }
 
 [registers.prot_conf]
 offset = 0x10
@@ -49,12 +56,12 @@ access = "rw"
 width = 64
 space = "vector"
 grade = "inferred"
-doc = "Protection configuration. Each low bit lets a reset arriving on that link through. The census gives the access and offset of the same word; the field names come from the public header. Reset value unknown."
+doc = "Protection configuration. Each low bit lets a reset arriving on that link through. The census gives the access and offset of the same word; the field names come from the public header. Reset value unknown. A diagnostic for the Origin 300 router expects an all-ones write to read back 0x3fff, which is the 14 named bits (see the SN1 router page)."
 
 [registers.prot_conf.fields]
 reset_ok = { bits = [7, 0], grade = "inferred", doc = "One permit bit per link, bit n-1 for link n. A clear bit blocks a reset arriving on that link." }
-meta_id = { bits = [11, 8], grade = "inferred", doc = "Meta identifier. Its use is not read." }
-force_local = { bits = [12, 12], grade = "inferred", doc = "Force-local flag. Its effect is not read." }
+meta_id = { bits = [11, 8], grade = "inferred", doc = "Meta identifier. The PROM writes the router's number shifted right by 7 here, and its table fill compares destinations against it; what the chip does with it is not read." }
+force_local = { bits = [12, 12], grade = "inferred", doc = "Force-local flag. The PROM sets it on a router with a non-Meta router neighbour whose number differs above bit 6, and its table fill then uses the local table for every destination; the chip's own effect is not read." }
 dir_compare_off = { bits = [13, 13], grade = "inferred", doc = "Disables the directory compare. Its effect is not read." }
 
 [registers.reset_mask_link1]
@@ -151,14 +158,16 @@ access = "r"
 width = 64
 space = "vector"
 grade = "inferred"
-doc = "Error status of link 1. The layout is the one the public header gives and the firmware's error decoder prints. The order of the three low flags is not given."
+doc = "Error status of link 1. The layout is the public header's, and the firmware's error decoder prints the same seven flags in the same order. Bits 31:0 hold two 4-bit timeout fields and the retry, check-bit and sequence-number counts; they are on the SN1 router page, not repeated here. Reset and the effect of a read are unknown."
 
 [registers.error_link1.fields]
 power_not_ok = { bits = [38, 38], grade = "inferred", doc = "The far end reports no power." }
 deadlock = { bits = [37, 37], grade = "inferred", doc = "Output port deadlocked." }
 warm_reset_rx = { bits = [36, 36], grade = "inferred", doc = "A warm reset was received on this link." }
 link_reset_rx = { bits = [35, 35], grade = "inferred", doc = "A link reset was received on this link." }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown", doc = "Three flags for retry timeout, receiver overflow and illegal port. The decoder lists them in that order, but which bit is which is not settled." }
+retry_timeout = { bits = [34, 34], grade = "inferred", doc = "Sender shut down after reaching the retry limit. Header position; the firmware's decoder prints it in the same order." }
+fifo_overflow = { bits = [33, 33], grade = "inferred", doc = "Receiver FIFO overflow. Header position; the earlier router's register description in the public IRIX source has the same bit." }
+illegal_port = { bits = [32, 32], grade = "inferred", doc = "Packet received for an illegal port. Same position in the earlier router's description." }
 
 [registers.error_link2]
 offset = 0x10808
@@ -173,7 +182,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.error_link3]
 offset = 0x20008
@@ -188,7 +199,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.error_link4]
 offset = 0x20808
@@ -203,7 +216,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.error_link5]
 offset = 0x30008
@@ -218,7 +233,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.error_link6]
 offset = 0x30808
@@ -233,7 +250,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.error_link7]
 offset = 0x40008
@@ -248,7 +267,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.error_link8]
 offset = 0x40808
@@ -263,7 +284,9 @@ power_not_ok = { bits = [38, 38], grade = "inferred" }
 deadlock = { bits = [37, 37], grade = "inferred" }
 warm_reset_rx = { bits = [36, 36], grade = "inferred" }
 link_reset_rx = { bits = [35, 35], grade = "inferred" }
-retry_rx_illegal = { bits = [34, 32], grade = "unknown" }
+retry_timeout = { bits = [34, 34], grade = "inferred" }
+fifo_overflow = { bits = [33, 33], grade = "inferred" }
+illegal_port = { bits = [32, 32], grade = "inferred" }
 
 [registers.scratch3]
 offset = 0x118
@@ -295,8 +318,8 @@ ROUTER_USB_PORT_FIRST = { value = 2, grade = "established", from = "SGI Origin 3
 ROUTER_USB_PORT_LAST = { value = 5, grade = "established", from = "SGI Origin 3000 Series Technical Configuration Owner's Guide, 007-4311-002, p. 36", doc = "Last rear port that carries the USB signals to a C-brick's L1." }
 ROUTER_DEST_IDS = { value = 512, grade = "established", from = "SGI Origin 3000 System Architecture, 108-0240-002, pp. 2-18 to 2-22", doc = "Destination IDs the header's destination field can name." }
 ROUTER_VCS_PER_PORT = { value = 4, grade = "established", from = "SGI Origin 3000 System Architecture, 108-0240-002, pp. 2-18 to 2-22", doc = "Virtual channels per port. Requests use channels 0 and 1, responses 2 and 3." }
-ROUTER_LOCAL_TABLE_ENTRIES = { value = 16, grade = "established", from = "SGI Origin 3000 System Architecture, 108-0240-002, p. 2-22", doc = "Entries in the local routing table, indexed by the low four bits of the destination." }
-ROUTER_REMOTE_TABLE_ENTRIES = { value = 32, grade = "established", from = "SGI Origin 3000 System Architecture, 108-0240-002, p. 2-22", doc = "Entries in the remote routing table, indexed by the upper five bits of the destination." }
+ROUTER_LOCAL_TABLE_ENTRIES = { value = 16, grade = "established", from = "SGI Origin 3000 System Architecture, 108-0240-002, p. 2-22", doc = "Entries in the local routing table, indexed by the low four bits of the destination, as the manual describes it. The public header and the Origin 3000 PROM instead use 128 local entries per link (see the SN1 router page); which shape the silicon decodes is unknown." }
+ROUTER_REMOTE_TABLE_ENTRIES = { value = 32, grade = "established", from = "SGI Origin 3000 System Architecture, 108-0240-002, p. 2-22", doc = "Entries in the remote routing table, indexed by the upper five bits of the destination, as the manual describes it. The public header and the Origin 3000 PROM use 16 global entries per link; see the local table above." }
 L1_SETTING_ROUTER_TYPE = { value = 0x3c, grade = "inferred", from = "shipped firmware reading of the L1 persistent settings", doc = "Persistent L1 setting that holds the router type. The type sits in the upper nibble of the setting." }
 L1_ROUTER_TYPE_ORDINARY = { value = 0xf, grade = "inferred", from = "shipped firmware reading of the L1 persistent settings", doc = "Router-type nibble for an ordinary router." }
 L1_ROUTER_TYPE_META = { value = 0xe, grade = "inferred", from = "shipped firmware reading of the L1 persistent settings", doc = "Router-type nibble for a metarouter." }

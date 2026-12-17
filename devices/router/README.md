@@ -1,7 +1,7 @@
 # Router (SN0 and SN1 network router)
 
 Also called: the CrayLink router, NUMAlink router, Origin 2000 and Onyx2 router (`ROUTER-IR1`), Star Router, Null Router,
-MetaRouter, the Origin 3000 R-brick router chip (part field `0x3012`/`0x3017` in its status word), `RR_` registers.
+MetaRouter, the Origin 3000 R-brick router chip (part field `0x3017` in its status word; `0x3012` is the node chip), `RR_` registers.
 
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). The router is the crossbar chip
 between node controllers in the Origin 200/2000-class and Origin 3000-class machines. It has no memory window. Software

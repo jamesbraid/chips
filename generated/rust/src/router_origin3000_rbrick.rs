@@ -1,7 +1,7 @@
 // @generated from devices/router_origin3000_rbrick/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5be86454e6c098bd3031660190833330588ae9a2328ee39958e21d60c7e0f456
+// input sha256 64adb18cacb5ce6f730cc5e05bd53ec00d4df8d2003d43cf90c79caa1e078f00
 // Origin 3000 R-brick router registers outside the census (vector space)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -44,10 +44,20 @@ pub mod enums {
     }
 }
 
-/// Status word. The kernel refuses a chip whose part field is not the router part, reads the revision from the top nibble, and treats a port as active wh (inferred)
+/// Status word. The kernel refuses a chip whose part field is not the router part, stores the top nibble (the arrival port of the vector request) and tre (inferred)
 pub mod status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x0;
+    pub mod inport { // bits 55:52, established
+        pub const SHIFT: u32 = 52;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod link8_state { // bits 51:50, inferred
         pub const SHIFT: u32 = 50;
         pub const MASK: u64 = 0x3;
@@ -144,6 +154,16 @@ pub mod status {
         #[allow(unused_imports)]
         pub use super::super::enums::link_state::Value;
     }
+    pub mod local_errors { // bits 35:32, inferred
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod rev { // bits 31:28, inferred
         pub const SHIFT: u32 = 28;
         pub const MASK: u64 = 0xf;
@@ -157,6 +177,16 @@ pub mod status {
     pub mod chip { // bits 27:12, inferred
         pub const SHIFT: u32 = 12;
         pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod mfg_id { // bits 11:1, unknown
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u64 = 0x7ff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -210,10 +240,20 @@ pub mod prot_conf {
         }
     }
 }
-/// Position word that discovery reads to classify a router. A clear bit marks a metarouter or a repeat router. The census does not name this offset. (inferred)
+/// JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this o (inferred)
 pub mod position {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
+    pub mod pos_unused { // bits 23:22, inferred
+        pub const SHIFT: u32 = 22;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod repeater_flag { // bits 21:21, inferred
         pub const SHIFT: u32 = 21;
         pub const MASK: u64 = 0x1;
@@ -227,6 +267,36 @@ pub mod position {
     pub mod meta_flag { // bits 20:20, inferred
         pub const SHIFT: u32 = 20;
         pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod read_strobe { // bits 19:16, inferred
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod oe_we_hold { // bits 15:8, inferred
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod addr_set_hold { // bits 7:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -265,7 +335,7 @@ pub mod scratch3_setzero {
         }
     }
 }
-/// Error status of link 1. The layout is the one the public header gives and the firmware's error decoder prints. The order of the three low flags is not (inferred)
+/// Error status of link 1. The layout is the public header's, and the firmware's error decoder prints the same seven flags in the same order. Bits 31:0 h (inferred)
 pub mod error_link1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10008;
@@ -309,9 +379,29 @@ pub mod error_link1 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -379,9 +469,29 @@ pub mod error_link2 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -449,9 +559,29 @@ pub mod error_link3 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -519,9 +649,29 @@ pub mod error_link4 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -589,9 +739,29 @@ pub mod error_link5 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -659,9 +829,29 @@ pub mod error_link6 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -729,9 +919,29 @@ pub mod error_link7 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -799,9 +1009,29 @@ pub mod error_link8 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod retry_rx_illegal { // bits 34:32, unknown
+    pub mod retry_timeout { // bits 34:34, inferred
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_overflow { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod illegal_port { // bits 32:32, inferred
         pub const SHIFT: u32 = 32;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }

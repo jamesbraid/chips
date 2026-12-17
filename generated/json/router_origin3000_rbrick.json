@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5be86454e6c098bd3031660190833330588ae9a2328ee39958e21d60c7e0f456",
+ "input_sha256": "64adb18cacb5ce6f730cc5e05bd53ec00d4df8d2003d43cf90c79caa1e078f00",
  "schema": "defs-flat/1",
  "source": "devices/router_origin3000_rbrick/registers.toml",
  "profile": "public",
@@ -18,6 +18,15 @@
    "space": "vector",
    "reset": "unknown",
    "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "status.inport",
+   "hi": 55,
+   "lo": 52,
+   "grade": "established",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -351,6 +360,15 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
+   "name": "status.local_errors",
+   "hi": 35,
+   "lo": 32,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
    "name": "status.rev",
    "hi": 31,
    "lo": 28,
@@ -364,6 +382,15 @@
    "hi": 27,
    "lo": 12,
    "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "status.mfg_id",
+   "hi": 11,
+   "lo": 1,
+   "grade": "unknown",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -433,6 +460,15 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
+   "name": "position.pos_unused",
+   "hi": 23,
+   "lo": 22,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
    "name": "position.repeater_flag",
    "hi": 21,
    "lo": 21,
@@ -445,6 +481,33 @@
    "name": "position.meta_flag",
    "hi": 20,
    "lo": 20,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "position.read_strobe",
+   "hi": 19,
+   "lo": 16,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "position.oe_we_hold",
+   "hi": 15,
+   "lo": 8,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "position.addr_set_hold",
+   "hi": 7,
+   "lo": 0,
    "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
@@ -547,10 +610,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link1.retry_rx_illegal",
+   "name": "error_link1.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link1.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link1.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -629,10 +710,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link2.retry_rx_illegal",
+   "name": "error_link2.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link2.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link2.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -711,10 +810,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link3.retry_rx_illegal",
+   "name": "error_link3.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link3.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link3.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -793,10 +910,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link4.retry_rx_illegal",
+   "name": "error_link4.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link4.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link4.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -875,10 +1010,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link5.retry_rx_illegal",
+   "name": "error_link5.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link5.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link5.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -957,10 +1110,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link6.retry_rx_illegal",
+   "name": "error_link6.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link6.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link6.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -1039,10 +1210,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link7.retry_rx_illegal",
+   "name": "error_link7.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link7.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link7.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
@@ -1121,10 +1310,28 @@
   {
    "unit": "router_origin3000_rbrick",
    "kind": "field",
-   "name": "error_link8.retry_rx_illegal",
+   "name": "error_link8.retry_timeout",
    "hi": 34,
+   "lo": 34,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link8.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
+  },
+  {
+   "unit": "router_origin3000_rbrick",
+   "kind": "field",
+   "name": "error_link8.illegal_port",
+   "hi": 32,
    "lo": 32,
-   "grade": "unknown",
+   "grade": "inferred",
    "from": "shipped kernel and firmware readings; names from the public Linux SN1 router header"
   },
   {
