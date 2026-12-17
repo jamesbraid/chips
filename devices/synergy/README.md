@@ -3,8 +3,10 @@
 Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent), the
 Itanium bus bridge; the SN1 IA-64 node's front-side-bus controller with a 64 MB L4 (bridge cache). Its Linux register prefix is `SYN`.
 
-The L4 size is a software expectation with one source: the kernel's cache flush routine models 64 MB in 8 ways of 512-byte
-blocks, and the SN1 simulator configuration names a 64 MB 8-way cache. Whether silicon matched is unknown; a Synergy
+The L4 size is a software expectation with two sources from the same vendor tree: the kernel's cache flush routine models
+64 MB in 8 ways of 512-byte blocks, and the simulator launch script in the fake PROM directory (`runsim`) sets the Synergy
+cache type to `syn_cac_64m_8w` (64 MB, 8 ways; the script has no block size) and turns the L4 uncached-snoop option off.
+Whether silicon matched is unknown; a Synergy
 specification would settle it.
 
 Mode: **no-spec**. No Synergy specification is held. Register facts are from SGI's own Linux platform code for the SN1 IA-64
@@ -85,8 +87,11 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
   hardware would settle it.
 - PIO write barrier: after a read of the Bedrock revision register, the kernel polls `0x330` (Synergy 0) or `0x338`
   (Synergy 1) until it is nonzero, sleeping 5 microseconds per pass. Which register serves which Synergy is stated in the
-  kernel code; the comment says it waits for the write status to clear, so the polarity is unsettled (see the platform
-  page). A Synergy specification, or a hardware read of the two registers around a write known to be outstanding, would settle it.
+  kernel code. The loop exits on nonzero (software expectation). The comment's "clear" most likely means the pending-write
+  state has cleared, which makes nonzero the done state: the SN2 kernel's identical loop polls a SHub write-status register
+  whose top bit is "no pending writes or errors" (inferred, by analogy; SHub is a different chip). The bit layout of
+  `0x330` and `0x338` is unknown; a Synergy specification, or a hardware read of the two registers around a write known to
+  be outstanding, would settle it.
 - The patent says uncached writes to the system are acknowledged on completion, accelerated (write-combining) uncached
   writes at once, and all uncached operations to the network leave in FIFO order; invalidates and interventions arrive in
   FIFO order. Rating: inferred for Synergy (as above).
