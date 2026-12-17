@@ -369,8 +369,8 @@ and the offset travels unchanged. A host reaches widget space differently:
 
 Every widget begins its space with a block that lets firmware identify and configure
 whatever is plugged in. Slots are 8 bytes; the 32-bit register is in the low half
-(software adds 4). Offsets `0x00` to `0x58` are shared in role by the Crossbow, Bridge,
-Xbridge, PIC, HEART, Hub and Bedrock; everything above is chip-specific. Dual-sourced
+(software adds 4). Offsets `0x00` to `0x50` are shared in role by the Crossbow, Bridge,
+Xbridge, PIC, HEART, Hub and Bedrock; slot `0x58` and everything above is chip-specific. Dual-sourced
 between the Bridge and Crossbow register tables (*spec*), Linux `xwidget.h`, OpenBSD
 `widget.h` and the shipped binaries; individual rows carry the caveat in the last column.
 
@@ -385,7 +385,7 @@ between the Bridge and Crossbow register tables (*spec*), Linux `xwidget.h`, Ope
 | `0x40` | Error command word | writable on the Crossbow to re-arm capture |
 | `0x48` | LLP configuration | |
 | `0x50` | Target flush (the read is the operation) | on the Crossbow this slot is the read-and-clear alias of widget-0 status |
-| `0x58` | Auxiliary error command word | on the Crossbow this slot is the arbitration reload |
+| `0x58` | Auxiliary error command word (Bridge, Xbridge and PIC only; not a common register) | the Crossbow's slot is the arbitration reload, the TPU's holds its number-in-a-can in the low half at `0x5c` ([TPU page](../tpu/README.md)), and the HEART widget face has no name for it |
 
 **Field layout of the shared registers.** The IRIX widget header (IRIX source, the generic
 Crosstalk widget register definitions) names each slot by its 32-bit half, so its
@@ -413,7 +413,7 @@ subset (the Hub and Bedrock have no `0x28` register, the Crossbow reuses `0x20`)
 The one-wire board-identity part ("number in a can", NIC) is **not** at a common
 offset: Bridge `0xb0` (inert on Xbridge, which moves it to widget 0 slot `0x70`; PIC `0xb0`
 may instead be an ATE parity-error register: unknown), Crossbow `0x70` (non-functional per
-its errata), the Kona graphics widget `0x98`/`0x9c`, MardiGras graphics `0x011098`.
+its errata), the TPU `0x5c` (software expectation, its shipped header), the Kona graphics widget `0x98`/`0x9c`, MardiGras graphics `0x011098`.
 
 **Identification words** (revision field varies; part and manufacturer from the shipped
 6.5.30 headers, OpenBSD tables and census, [interconnect-naming.md](../../references/interconnect-naming.md)
@@ -616,7 +616,7 @@ KTOWN, and the letters in HQ4, XG and TIO, stand for is unknown.
   7:0 and set/clear in bit 8.
 - Routing by destination widget number with no translation, and the illegal-destination
   and alive-link-failure handling.
-- The common block roles at `0x00`-`0x58`, the part and manufacturer table, the switch
+- The common block roles at `0x00`-`0x50`, the part and manufacturer table, the switch
   family and where each part is found, the three host ends' windows, landing registers
   and timeout registers, and the Bridge, Xbridge and PIC split.
 - Crosstown, KTOWN, Ktown2 and Xtown2 as XIO over a cable, and their one-wire identities.
