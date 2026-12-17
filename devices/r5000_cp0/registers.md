@@ -1,7 +1,7 @@
 <!-- generated from devices/r5000_cp0/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 021e568c104a9997a871e052a887e1d132d5510744be3cf244635ebb929b3485 -->
+<!-- input sha256 9396b76ee314aa2ec1e37b00c22174a8fe7ba36f70975b73dbb1a84511660333 -->
 
 # MIPS R5000 CP0 Config, Status, PageMask and LLAddr field positions, and FCR31 flags
 
@@ -42,7 +42,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `R5KCFG_SC_MASK` | 0x20000 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) | Mask for Config bit 17, SC. |
 | `R5KCFG_SE_MASK` | 0x1000 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) | Config bit 12, SE, the software secondary-cache enable. Its reset value is not defined by the manual. |
 | `R5KCFG_SS_MASK` | 0x300000 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) and mode word (pages 296-297) | Mask for the SS field, bits 21:20 of Config. |
-| `R5KCFG_SS_SHIFT` | 0x14 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) and mode word (pages 296-297) | Lowest bit of the two-bit SS field, bits 21:20, the secondary cache size. Codes 0, 1 and 2 are 512 KiB, 1 MiB and 2 MiB. Code 3 is unresolved, see devices/r5000/README.md. |
+| `R5KCFG_SS_SHIFT` | 0x14 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, Config register (pages 129-131) and mode word (pages 296-297) | Lowest bit of the two-bit SS field, bits 21:20, the secondary cache size. Codes 0, 1 and 2 are 512 KiB, 1 MiB and 2 MiB. Code 3 reads None in the manual's Config table but is reserved in its mode word; what the part does with it is unknown, see devices/r5000/README.md. |
 | `R5KFCR_CAUSE_MASK` | 0x3f000 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5) | Mask for the Cause field, bits 17:12 of FCR31. |
 | `R5KFCR_CAUSE_SHIFT` | 0xc | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5) | Lowest bit of the six-bit Cause field, bits 17:12. |
 | `R5KFCR_CC0_MASK` | 0x800000 | established | NEC VR5000/VR5000A 64-/32-bit Microprocessor User's Manual, U11761EJ6V0UM00, sixth edition, April 2001, FCR31 (pages 188-189, Figures 8-4 and 8-5) | FCR31 bit 23, condition bit CC0. |

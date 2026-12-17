@@ -58,6 +58,7 @@ The other TLB-related registers (manual printed pp. 119-125 and 140-141), establ
 | EntryLo0 (2), EntryLo1 (3) | bits 31:30 zero, PFN 29:6, C 5:3, D 2, V 1, G 0 | bits 63:30 zero, then the same fields |
 | Context (4) | PTEBase 31:23, BadVPN2 22:4, bits 3:0 zero | PTEBase 63:23, BadVPN2 22:4, bits 3:0 zero |
 | BadVAddr (8) | read-only, 32-bit address | read-only, 64-bit address |
+| XContext (20) | not used | PTEBase 63:33, R 32:31 (virtual address bits 63:62), BadVPN2 30:4 (virtual address bits 39:13), bits 3:0 zero |
 | EntryHi (10) | VPN2 31:13, bits 12:8 zero, ASID 7:0 | R 63:62, fill 61:40, VPN2 39:13, bits 12:8 zero, ASID 7:0 |
 
 - Random also reloads to 47 when Wired is written (manual p. 125).
@@ -99,9 +100,9 @@ The manual's Config fields, with bits and meaning. Each field is in [devices/r50
 | 2:0 | K0 | kseg0 cache algorithm. Software controlled. Reset value undefined. |
 
 - The mode word maps its secondary-presence bit to SC and its two size bits to SS. Established (manual pages 296–297).
-- Bits 31 and 3 read as zero in the manual's diagram. The prose calls bits 3:0 software controlled, while the diagram gives only K0 bits 2:0. Unknown: whether bit 3 is software writable.
+- Bits 31 and 3 read as zero in the manual's diagram. The prose calls bits 3:0 software controlled, yet the same paragraph lists bits 11:3 as hardware-set and read-only, and the diagram gives only K0 bits 2:0. So the manual states both for bit 3. Unknown: whether bit 3 is software writable; a write-then-read of Config bit 3 on a part would settle it.
 - There is no Config1 register on this part: the manual's CP0 register figure (Figure 6-7, printed p. 118) has Config only, at register 16, with no select field. Config1 is a later architecture register. Inferred from the figure.
-- SS code 3 reads "None" in the manual's Config table (Table 6-12, printed p. 130: 00 512 KB, 01 1 MB, 10 2 MB, 11 None), and the mode word leaves that code reserved. So code 3 means no secondary cache as the Config table has it (established for the table); what the part does when the stream asks for it is unknown and settled by a processor whose stream sets SS to 3. Codes 0 to 2 are not affected.
+- SS code 3 reads "None" in the manual's Config table (Table 6-12, printed p. 130: 00 512 KB, 01 1 MB, 10 2 MB, 11 None), and the mode word leaves that code reserved. So code 3 means no secondary cache as the Config table has it (established for the table); what the part does when the stream asks for it is unknown and settled by a processor whose stream sets SS to 3. Codes 0 to 2 are not affected. The IRIX size formula under [Software expectations](#software-expectations) would read code 3 with SC clear as 4 MiB, a size the manual never gives.
 
 ## Status
 
@@ -160,7 +161,7 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 
 - Primary instruction and data caches: 32 KiB each, two-way, 32-byte lines, 512 sets each. Established (manual and overview).
 - Both primary caches are indexed with a virtual address and checked with a physical tag. A primary tag holds physical address bits 35:12 as `PTag` (24 bits), with even parity over the tag and a two-bit `PState`. Each 64-bit data doubleword carries 8 even-parity bits (`DataP`). The data cache can run write-back or write-through. Established (VR5000/VR5000A manual U11761EJ6V0UM, printed pp. 228 and 229, Figures 12-3 and 12-4). This differs from the R10000 in line size (the R10000's instruction lines are 64 bytes, [R10000 cache page](../../platforms/ip32/cpu-cache.md#primary-caches)), so R10000 line, index and secondary rules do not carry over to an R5000 module.
-- The optional external secondary cache is direct-mapped, has an 8-word (32-byte) line and is 512 KiB, 1 MiB or 2 MiB. It is described as indexed with a virtual address and checked with a physical tag. Its tag word holds `VIdx` (the virtual index of the associated primary line, virtual address bits 14:12), a 3-bit `SState` and `STag` (physical address bits 35:17); each doubleword carries 8 even-parity bits. Established (printed p. 230, Figure 12-5). The "virtually indexed" wording is the statement the bullet above on the physical-versus-virtual secondary index is the one the Unknown bullet below calls conflicting; this one adds the tag layout and does not settle it.
+- The optional external secondary cache is direct-mapped, has an 8-word (32-byte) line and is 512 KiB, 1 MiB or 2 MiB. It is described as indexed with a virtual address and checked with a physical tag. Its tag word holds `VIdx` (the virtual index of the associated primary line, virtual address bits 14:12), a 3-bit `SState` and `STag` (physical address bits 35:17); each doubleword carries 8 even-parity bits. Established (printed p. 230, Figure 12-5). The "virtually indexed" wording is one side of the physical-versus-virtual index question in the Unknown bullet below; the tag layout does not settle it.
 - Primary Index operations take the set from virtual address bits 13:5 and the way from bit 14. Established (manual pages 72–74).
 - The secondary cache is direct-mapped, with 32-byte lines and the sizes in the Config table above. Established (manual).
 - The NEC manual describes only a write-through secondary cache: chapter 13 calls it "a unified, write-through secondary cache" (printed p. 231), and a secondary write is a block write to both the cache and the external agent (section 16.1.2, printed p. 285). Established for the VR5000. The MIPS overview ("Secondary Cache Support", page 7) says the secondary interface supports both write-through and write-back transfer protocols. That describes the MIPS part, so a write-back secondary is not established for the VR5000.

@@ -1,7 +1,7 @@
 // @generated from devices/r5000_cp0/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 021e568c104a9997a871e052a887e1d132d5510744be3cf244635ebb929b3485
+// input sha256 9396b76ee314aa2ec1e37b00c22174a8fe7ba36f70975b73dbb1a84511660333
 // MIPS R5000 CP0 Config, Status, PageMask and LLAddr field positions, and FCR31 flags
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
