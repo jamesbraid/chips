@@ -1,7 +1,7 @@
 <!-- generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a01e9e338822f729011daeeb677b3ea260de5b12fad2106d6d9a590292a71676 -->
+<!-- input sha256 57698b164c3e91e1a35b7cb4d20727ca0b92f9af43e174b8201b44f958e23bea -->
 
 # Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 
@@ -16,21 +16,30 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
+| `ADAPTER_STATUS_OFFSET` | 0x108 | inferred | Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c) | Offset of the 64-bit adapter status. The two fault bits below are in its upper half, the 32-bit word at 0x10c, where the IRIX link-start poll tests them (mask 0x3000000 on that word). |
 | `ADAPTER_STATUS_RMAC_LOCAL_FAULT` | 0x100000000000000 | inferred | OpenBSD xge driver (RMAC_LOCAL_FAULT); Linux s2io driver (s2BIT(7)) | Local-fault bit of the adapter status word, bit 56. The link is up when this bit and the remote-fault bit are both clear. |
 | `ADAPTER_STATUS_RMAC_REMOTE_FAULT` | 0x200000000000000 | inferred | OpenBSD xge driver (RMAC_REMOTE_FAULT); Linux s2io driver (s2BIT(6)) | Remote-fault bit of the adapter status word, bit 57. The link is up when this bit and the local-fault bit are both clear. |
 | `DESCRIPTOR_PAGE_BYTES` | 0x1000 | inferred | Linux s2io driver (descriptor pages) | Size of one descriptor page. Pages chain to the next page by a physical pointer. |
 | `DMA_CHANNELS` | 0x10 | established |  | Total DMA channels the guide gives: 16, eight for reading and eight for writing. The guide says reading and writing, not transmit and receive, so how the channels map onto the card's transmit and receive paths is unknown. |
 | `DTX_CONTROL_OFFSET` | 0x9e8 | established | IRIX xg driver object (card initialisation, disassembly); Linux s2io driver | DTX control, written in the fixed XAUI transmit-lane setup sequence at every card start. |
-| `GENERAL_INT_MASK_ENABLE` | 0x0 | inferred | Linux s2io driver (general interrupt mask enable value) | Value that enables a GENERAL interrupt mask word. The public driver writes zero to enable. The offset of the general mask is not in the held sources. |
+| `GENERAL_INT_MASK_ENABLE` | 0x0 | inferred | Linux s2io driver (general interrupt mask enable value) | Value that enables a GENERAL interrupt mask word. The public driver writes zero to enable. The general mask is at GENERAL_INT_MASK_OFFSET. |
 | `GENERAL_INT_MASK_OFFSET` | 0x8 | established | IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver | Offset of the general interrupt mask. The IRIX driver writes all ones on interrupt entry and zero at exit. |
 | `GENERAL_INT_STATUS_OFFSET` | 0x0 | established | IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver | Offset of the general interrupt status. The IRIX interrupt routine reads it first and treats zero as not this card's interrupt. |
 | `GPIO_CONTROL_OFFSET` | 0x9f8 | established | IRIX xg driver object (card initialisation, disassembly); Linux s2io driver | GPIO control, written at every card start (0x600000, 0x606000, 0x406000, 0x6000) with 1 ms waits. |
+| `GPIO_INT_MASK_OFFSET` | 0x898 | inferred | Linux s2io driver (gpio_int_mask) | Offset of the GPIO interrupt mask, the same bit layout as the GPIO interrupt status. |
+| `GPIO_INT_STATUS_OFFSET` | 0x890 | inferred | Linux s2io driver (gpio_int_reg) | Offset of the GPIO interrupt status. Link-down is bit 62 (s2BIT(1)) and link-up bit 61 (s2BIT(2)). No IRIX access to this word was found, so the layout is not checked against the IRIX driver. |
+| `MAC_ADDR_TABLE_ENTRIES` | 0x40 | inferred | Linux s2io driver (S2IO_XENA_MAX_MC_ADDRESSES) | Receive MAC-address match table entries on the Xframe I (256 on the Xframe II). Linux uses entries 0 to 15 for unicast addresses and 16 to 63 for multicast, all-multicast in the last. |
 | `MAC_LINK_UTIL_OFFSET` | 0x2170 | established | IRIX xg driver object (card initialisation and utilisation setup, disassembly) | MAC link-utilisation control. The IRIX driver writes 0xa00000 at card initialisation and the receive and transmit sample-period codes later. The meaning of the period codes is unknown. |
 | `MAC_RMAC_ERR_REG_OFFSET` | 0x2028 | inferred | OpenBSD xge driver (MAC error register and its acknowledgement) | Offset of the MAC-block error register. Bit 32 is the link-state-change latch. |
 | `MAC_RMAC_LINK_STATE_CHANGE` | 0x100000000 | inferred | OpenBSD xge driver (MAC error register and its acknowledgement) | Link-state-change latch, bit 32 of the MAC error register. The OpenBSD driver acknowledges it by writing one to the bit. |
 | `MDIO_CONTROL_OFFSET` | 0x9e0 | established | IRIX xg driver object (card initialisation, disassembly); Linux s2io driver | MDIO control, written in the fixed start-up sequence ending in 0xc0010100, and used for the PMA loopback request. |
+| `PCI_DEVICE_XFRAME_I` | 0x5831 | inferred | Linux s2io driver (PCI_DEVICE_ID_S2IO_UNI); OpenBSD xge driver | PCI device ID of the Xframe I in its single-function form. Linux also matches 0x5731 for the alternate form. |
+| `PCI_DEVICE_XFRAME_II` | 0x5832 | inferred | Linux s2io driver | PCI device ID of the Xframe II (0x5732 for the alternate form). |
+| `PCI_VENDOR_NETERION` | 0x17d5 | inferred | Linux s2io driver; OpenBSD xge driver | PCI vendor ID of Neterion (formerly S2io). The SGI card's own device ID is not held; 0x5831 (Xframe I) is the expectation. |
+| `PIC_INT_GPIO` | 0x800000000000000 | inferred | Linux s2io driver (PIC_INT_GPIO) | GPIO roll-up bit in the PIC interrupt status and mask words, bit 59 (s2BIT(4)). |
 | `PIC_INT_MASK_OFFSET` | 0x808 | inferred | Linux s2io driver; IRIX xg driver object (disassembly) | Offset of the PIC interrupt mask. Clearing the TXPIC roll-up bit unmasks the scheduled-interrupt source. |
-| `PIC_INT_TX` | 0x8000000000000000 | inferred | Linux s2io driver (PIC_INT_TX) | TXPIC roll-up bit in the PIC interrupt status and mask words, bit 63 (s2BIT(0)). The offset of the status word is not in the held sources. |
+| `PIC_INT_STATUS_OFFSET` | 0x800 | inferred | Linux s2io driver (register block); OpenBSD xge driver | Offset of the PIC interrupt status, 8 bytes before the mask. The IRIX driver is seen to access the mask, not the status word. |
+| `PIC_INT_TX` | 0x8000000000000000 | inferred | Linux s2io driver (PIC_INT_TX) | TXPIC roll-up bit in the PIC interrupt status and mask words, bit 63 (s2BIT(0)). The status word is at PIC_INT_STATUS_OFFSET. |
 | `RING_MODE_1` | 0x0 | inferred | Linux s2io driver (ring mode values) | Ring-mode field value for one-buffer receive descriptors in the receive ring control register. |
 | `RING_MODE_3` | 0x1 | inferred | Linux s2io driver (ring mode values) | Ring-mode field value for the three-buffer receive descriptor form. The IRIX driver does not select it for jumbo frames. |
 | `RING_MODE_5` | 0x2 | inferred | Linux s2io driver (ring mode values) | Ring-mode field value for five-buffer receive descriptors. The IRIX driver selects it when the MTU is set to jumbo size. |
@@ -46,10 +55,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `RX_TRAFFIC_INT_OFFSET` | 0x8f0 | established | IRIX xg driver object (interrupt routine, disassembly) | Receive traffic interrupt status. The IRIX driver acknowledges by writing ones back. |
 | `SCHEDULED_INT_CTRL_OFFSET` | 0x918 | inferred | Linux s2io driver (scheduled_int_ctrl); IRIX xg driver object (disassembly) | Offset of the scheduled-interrupt timer control. The IRIX driver arms it during card initialization, and the public driver names it the same way. |
 | `SCHED_INT_CTRL_TIMER_EN` | 0x8000000000000000 | inferred | Linux s2io driver (SCHED_INT_CTRL_TIMER_EN) | Timer enable. Bit 63, which the public header writes as s2BIT(0). The header's own s2BIT numbering puts bit n at 1 << (63 - n), which the OpenBSD fault-bit values below confirm. |
+| `STAT_ADDR_OFFSET` | 0x9d8 | inferred | Linux s2io driver (stat_addr); IRIX xg driver object (card initialisation, low word at 0x9d8, high word at 0x9dc) | Offset of the 64-bit host bus address the card writes the statistics block to. |
+| `STAT_CFG_OFFSET` | 0x9d0 | inferred | Linux s2io driver (stat_cfg) | Offset of the statistics DMA control: bit 63 enables updates, bit 62 makes the update a single pass, and the low 32 bits are the update period in clicks. The IRIX driver writes enable plus a period, or 0xc000000000000001 for a one-off refresh. What a click is in time is unknown. |
 | `SWAPPER_CTRL_HIGH_OFFSET` | 0x90c | established | IRIX xg driver object (disassembly) | Offset of the high word of the byte-swapper control that the IRIX driver writes at bring-up. |
 | `SWAPPER_CTRL_HIGH_VALUE` | 0xffffeaff | established | IRIX xg driver object (disassembly) | Value the IRIX driver writes to the high word of the byte-swapper control. |
 | `SWAPPER_CTRL_LOW_OFFSET` | 0x908 | established | IRIX xg driver object (disassembly) | Offset of the low word of the byte-swapper control that the IRIX driver writes at bring-up. The held sources do not say whether this offset is relative to the card's register base or absolute. |
 | `SWAPPER_CTRL_LOW_VALUE` | 0xabffbfff | established | IRIX xg driver object (disassembly) | Value the IRIX driver writes to the low word of the byte-swapper control after first writing all ones to both halves. |
+| `SWAPPER_STATS_FE` | 0x8000 | inferred | Linux s2io driver; OpenBSD xge driver | Statistics-block flip enable in the byte-swapper control, bit 15. The IRIX value sets it; STATS_SE (bit 14, 0x4000) is clear in the IRIX value. What flip-enable alone does is unknown. |
 | `TXD_CTRL1_BUFFER0_SIZE_MASK` | 0xffff | inferred | Linux s2io driver (TXD_BUFFER0_SIZE, a 16-bit field at bits 48 to 63 of the header numbering, v6.12) | Buffer 0 length, the low 16 bits of transmit control word 1. |
 | `TXD_CTRL1_GATHER_FIRST` | 0x20000000000 | inferred | Linux s2io driver (TXD_GATHER_CODE_FIRST, bit 22 of the header numbering, v6.12); a captured IRIX control word | First-of-gather-list flag of transmit control word 1, bit 41. |
 | `TXD_CTRL1_GATHER_LAST` | 0x10000000000 | inferred | Linux s2io driver (TXD_GATHER_CODE_LAST, bit 23 of the header numbering, v6.12); a captured IRIX control word | Last-of-gather-list flag of transmit control word 1, bit 40. A single-segment frame carries both flags. |
@@ -57,6 +69,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `TXD_WORDS` | 0x4 | inferred | Linux s2io driver (transmit descriptor layout) | 64-bit words in a transmit descriptor: control word 1 (which holds the ownership bit), control word 2, the buffer address, and the host control word. |
 | `TXPIC_INT_MASK_OFFSET` | 0x818 | inferred | Linux s2io driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf mask. The IRIX driver clears it at bring-up to unmask the scheduled-interrupt source. |
 | `TXPIC_INT_REG_OFFSET` | 0x810 | inferred | Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly) | Offset of the TXPIC leaf status. The scheduled-interrupt source is reported here. The public drivers read it to acknowledge the source, and the IRIX driver writes it instead. The device's own acknowledgement rule is open; see the prose page. |
+| `TXPIC_INT_SCHEDULED` | 0x200000 | inferred | IRIX xg driver object (interrupt and alarm routines, disassembly) | Bit 21 of the low word of the TXPIC leaf status, the best reading of the scheduled-timer source: the IRIX driver acknowledges it by writing this value to the leaf status, so write-one-to-clear is the software expectation. No public header names the bit. Whether a read also clears it is unknown. |
 | `TX_TRAFFIC_INT_OFFSET` | 0x8e0 | established | IRIX xg driver object (interrupt routine, disassembly) | Transmit traffic interrupt status. The IRIX driver acknowledges by writing ones back. |
 | `WATCHDOG_CHECK_SECONDS` | 0x1 | inferred | IRIX xg driver object (disassembly) | Interval at which the IRIX driver's watchdog checks the idle count. |
 | `WATCHDOG_RESET_COUNT` | 0xf | inferred | IRIX xg driver object (disassembly) | Idle count at which the IRIX driver resets the card. The driver clears the count on every interrupt entry, so the reset fires after about fifteen seconds with no interrupt of any kind. |

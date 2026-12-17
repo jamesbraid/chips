@@ -2,9 +2,10 @@
 <!-- generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a01e9e338822f729011daeeb677b3ea260de5b12fad2106d6d9a590292a71676 -->
+<!-- input sha256 57698b164c3e91e1a35b7cb4d20727ca0b92f9af43e174b8201b44f958e23bea -->
 <genxml unit="xframe" prefix="XFRAME" title="Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish" from="Linux s2io driver">
   <doc>The Neterion (formerly S2io) Xframe 10-gigabit Ethernet controller on the SGI 10-Gigabit Ethernet card. Grades say how each item was derived: established means the IRIX xg driver object states it on disassembly, or the card manual gives it; inferred means a software expectation taken from a public Linux or OpenBSD driver, from the IRIX driver's behaviour, or from a card manual value the manual does not put in a register table; unknown means no held source settles the value. The offsets here are the register names the public drivers use, so they are software expectations of the card, not measured silicon behaviour. Reset values are not held anywhere in these sources, so each register's reset is unknown. The prose page holds the interrupt chain, link state, receive path and open questions.</doc>
+  <constant name="ADAPTER_STATUS_OFFSET" value="0x108" grade="inferred" from="Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c)"/>
   <constant name="ADAPTER_STATUS_RMAC_LOCAL_FAULT" value="0x100000000000000" grade="inferred" from="OpenBSD xge driver (RMAC_LOCAL_FAULT); Linux s2io driver (s2BIT(7))"/>
   <constant name="ADAPTER_STATUS_RMAC_REMOTE_FAULT" value="0x200000000000000" grade="inferred" from="OpenBSD xge driver (RMAC_REMOTE_FAULT); Linux s2io driver (s2BIT(6))"/>
   <constant name="DESCRIPTOR_PAGE_BYTES" value="0x1000" grade="inferred" from="Linux s2io driver (descriptor pages)"/>
@@ -14,11 +15,19 @@
   <constant name="GENERAL_INT_MASK_OFFSET" value="0x8" grade="established" from="IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver"/>
   <constant name="GENERAL_INT_STATUS_OFFSET" value="0x0" grade="established" from="IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver"/>
   <constant name="GPIO_CONTROL_OFFSET" value="0x9f8" grade="established" from="IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"/>
+  <constant name="GPIO_INT_MASK_OFFSET" value="0x898" grade="inferred" from="Linux s2io driver (gpio_int_mask)"/>
+  <constant name="GPIO_INT_STATUS_OFFSET" value="0x890" grade="inferred" from="Linux s2io driver (gpio_int_reg)"/>
+  <constant name="MAC_ADDR_TABLE_ENTRIES" value="0x40" grade="inferred" from="Linux s2io driver (S2IO_XENA_MAX_MC_ADDRESSES)"/>
   <constant name="MAC_LINK_UTIL_OFFSET" value="0x2170" grade="established" from="IRIX xg driver object (card initialisation and utilisation setup, disassembly)"/>
   <constant name="MAC_RMAC_ERR_REG_OFFSET" value="0x2028" grade="inferred" from="OpenBSD xge driver (MAC error register and its acknowledgement)"/>
   <constant name="MAC_RMAC_LINK_STATE_CHANGE" value="0x100000000" grade="inferred" from="OpenBSD xge driver (MAC error register and its acknowledgement)"/>
   <constant name="MDIO_CONTROL_OFFSET" value="0x9e0" grade="established" from="IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"/>
+  <constant name="PCI_DEVICE_XFRAME_I" value="0x5831" grade="inferred" from="Linux s2io driver (PCI_DEVICE_ID_S2IO_UNI); OpenBSD xge driver"/>
+  <constant name="PCI_DEVICE_XFRAME_II" value="0x5832" grade="inferred" from="Linux s2io driver"/>
+  <constant name="PCI_VENDOR_NETERION" value="0x17d5" grade="inferred" from="Linux s2io driver; OpenBSD xge driver"/>
+  <constant name="PIC_INT_GPIO" value="0x800000000000000" grade="inferred" from="Linux s2io driver (PIC_INT_GPIO)"/>
   <constant name="PIC_INT_MASK_OFFSET" value="0x808" grade="inferred" from="Linux s2io driver; IRIX xg driver object (disassembly)"/>
+  <constant name="PIC_INT_STATUS_OFFSET" value="0x800" grade="inferred" from="Linux s2io driver (register block); OpenBSD xge driver"/>
   <constant name="PIC_INT_TX" value="0x8000000000000000" grade="inferred" from="Linux s2io driver (PIC_INT_TX)"/>
   <constant name="RING_MODE_1" value="0x0" grade="inferred" from="Linux s2io driver (ring mode values)"/>
   <constant name="RING_MODE_3" value="0x1" grade="inferred" from="Linux s2io driver (ring mode values)"/>
@@ -35,10 +44,13 @@
   <constant name="RX_TRAFFIC_INT_OFFSET" value="0x8f0" grade="established" from="IRIX xg driver object (interrupt routine, disassembly)"/>
   <constant name="SCHEDULED_INT_CTRL_OFFSET" value="0x918" grade="inferred" from="Linux s2io driver (scheduled_int_ctrl); IRIX xg driver object (disassembly)"/>
   <constant name="SCHED_INT_CTRL_TIMER_EN" value="0x8000000000000000" grade="inferred" from="Linux s2io driver (SCHED_INT_CTRL_TIMER_EN)"/>
+  <constant name="STAT_ADDR_OFFSET" value="0x9d8" grade="inferred" from="Linux s2io driver (stat_addr); IRIX xg driver object (card initialisation, low word at 0x9d8, high word at 0x9dc)"/>
+  <constant name="STAT_CFG_OFFSET" value="0x9d0" grade="inferred" from="Linux s2io driver (stat_cfg)"/>
   <constant name="SWAPPER_CTRL_HIGH_OFFSET" value="0x90c" grade="established" from="IRIX xg driver object (disassembly)"/>
   <constant name="SWAPPER_CTRL_HIGH_VALUE" value="0xffffeaff" grade="established" from="IRIX xg driver object (disassembly)"/>
   <constant name="SWAPPER_CTRL_LOW_OFFSET" value="0x908" grade="established" from="IRIX xg driver object (disassembly)"/>
   <constant name="SWAPPER_CTRL_LOW_VALUE" value="0xabffbfff" grade="established" from="IRIX xg driver object (disassembly)"/>
+  <constant name="SWAPPER_STATS_FE" value="0x8000" grade="inferred" from="Linux s2io driver; OpenBSD xge driver"/>
   <constant name="TXD_CTRL1_BUFFER0_SIZE_MASK" value="0xffff" grade="inferred" from="Linux s2io driver (TXD_BUFFER0_SIZE, a 16-bit field at bits 48 to 63 of the header numbering, v6.12)"/>
   <constant name="TXD_CTRL1_GATHER_FIRST" value="0x20000000000" grade="inferred" from="Linux s2io driver (TXD_GATHER_CODE_FIRST, bit 22 of the header numbering, v6.12); a captured IRIX control word"/>
   <constant name="TXD_CTRL1_GATHER_LAST" value="0x10000000000" grade="inferred" from="Linux s2io driver (TXD_GATHER_CODE_LAST, bit 23 of the header numbering, v6.12); a captured IRIX control word"/>
@@ -46,6 +58,7 @@
   <constant name="TXD_WORDS" value="0x4" grade="inferred" from="Linux s2io driver (transmit descriptor layout)"/>
   <constant name="TXPIC_INT_MASK_OFFSET" value="0x818" grade="inferred" from="Linux s2io driver; IRIX xg driver object (disassembly)"/>
   <constant name="TXPIC_INT_REG_OFFSET" value="0x810" grade="inferred" from="Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly)"/>
+  <constant name="TXPIC_INT_SCHEDULED" value="0x200000" grade="inferred" from="IRIX xg driver object (interrupt and alarm routines, disassembly)"/>
   <constant name="TX_TRAFFIC_INT_OFFSET" value="0x8e0" grade="established" from="IRIX xg driver object (interrupt routine, disassembly)"/>
   <constant name="WATCHDOG_CHECK_SECONDS" value="0x1" grade="inferred" from="IRIX xg driver object (disassembly)"/>
   <constant name="WATCHDOG_RESET_COUNT" value="0xf" grade="inferred" from="IRIX xg driver object (disassembly)"/>

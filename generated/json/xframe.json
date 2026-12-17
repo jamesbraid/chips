@@ -1,11 +1,20 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "a01e9e338822f729011daeeb677b3ea260de5b12fad2106d6d9a590292a71676",
+ "input_sha256": "57698b164c3e91e1a35b7cb4d20727ca0b92f9af43e174b8201b44f958e23bea",
  "schema": "defs-flat/1",
  "source": "devices/xframe/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "ADAPTER_STATUS_OFFSET",
+   "value": 264,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c)"
+  },
   {
    "unit": "xframe",
    "kind": "constant",
@@ -89,6 +98,33 @@
   {
    "unit": "xframe",
    "kind": "constant",
+   "name": "GPIO_INT_MASK_OFFSET",
+   "value": 2200,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (gpio_int_mask)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "GPIO_INT_STATUS_OFFSET",
+   "value": 2192,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (gpio_int_reg)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "MAC_ADDR_TABLE_ENTRIES",
+   "value": 64,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (S2IO_XENA_MAX_MC_ADDRESSES)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
    "name": "MAC_LINK_UTIL_OFFSET",
    "value": 8560,
    "count": 1,
@@ -125,11 +161,56 @@
   {
    "unit": "xframe",
    "kind": "constant",
+   "name": "PCI_DEVICE_XFRAME_I",
+   "value": 22577,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (PCI_DEVICE_ID_S2IO_UNI); OpenBSD xge driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "PCI_DEVICE_XFRAME_II",
+   "value": 22578,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "PCI_VENDOR_NETERION",
+   "value": 6101,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver; OpenBSD xge driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "PIC_INT_GPIO",
+   "value": 576460752303423488,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (PIC_INT_GPIO)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
    "name": "PIC_INT_MASK_OFFSET",
    "value": 2056,
    "count": 1,
    "grade": "inferred",
    "from": "Linux s2io driver; IRIX xg driver object (disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "PIC_INT_STATUS_OFFSET",
+   "value": 2048,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (register block); OpenBSD xge driver"
   },
   {
    "unit": "xframe",
@@ -278,6 +359,24 @@
   {
    "unit": "xframe",
    "kind": "constant",
+   "name": "STAT_ADDR_OFFSET",
+   "value": 2520,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (stat_addr); IRIX xg driver object (card initialisation, low word at 0x9d8, high word at 0x9dc)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "STAT_CFG_OFFSET",
+   "value": 2512,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver (stat_cfg)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
    "name": "SWAPPER_CTRL_HIGH_OFFSET",
    "value": 2316,
    "count": 1,
@@ -310,6 +409,15 @@
    "count": 1,
    "grade": "established",
    "from": "IRIX xg driver object (disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "SWAPPER_STATS_FE",
+   "value": 32768,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Linux s2io driver; OpenBSD xge driver"
   },
   {
    "unit": "xframe",
@@ -373,6 +481,15 @@
    "count": 1,
    "grade": "inferred",
    "from": "Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "TXPIC_INT_SCHEDULED",
+   "value": 2097152,
+   "count": 1,
+   "grade": "inferred",
+   "from": "IRIX xg driver object (interrupt and alarm routines, disassembly)"
   },
   {
    "unit": "xframe",

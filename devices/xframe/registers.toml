@@ -30,7 +30,7 @@ doc = "Offset of the PIC interrupt mask. Clearing the TXPIC roll-up bit unmasks 
 value = 0x8000000000000000
 grade = "inferred"
 from = "Linux s2io driver (PIC_INT_TX)"
-doc = "TXPIC roll-up bit in the PIC interrupt status and mask words, bit 63 (s2BIT(0)). The offset of the status word is not in the held sources."
+doc = "TXPIC roll-up bit in the PIC interrupt status and mask words, bit 63 (s2BIT(0)). The status word is at PIC_INT_STATUS_OFFSET."
 
 [constants.TXPIC_INT_REG_OFFSET]
 value = 0x810
@@ -48,7 +48,7 @@ doc = "Offset of the TXPIC leaf mask. The IRIX driver clears it at bring-up to u
 value = 0
 grade = "inferred"
 from = "Linux s2io driver (general interrupt mask enable value)"
-doc = "Value that enables a GENERAL interrupt mask word. The public driver writes zero to enable. The offset of the general mask is not in the held sources."
+doc = "Value that enables a GENERAL interrupt mask word. The public driver writes zero to enable. The general mask is at GENERAL_INT_MASK_OFFSET."
 
 [constants.WATCHDOG_RESET_COUNT]
 value = 15
@@ -148,6 +148,84 @@ value = 0x9f8
 grade = "established"
 from = "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
 doc = "GPIO control, written at every card start (0x600000, 0x606000, 0x406000, 0x6000) with 1 ms waits."
+
+[constants.PIC_INT_STATUS_OFFSET]
+value = 0x800
+grade = "inferred"
+from = "Linux s2io driver (register block); OpenBSD xge driver"
+doc = "Offset of the PIC interrupt status, 8 bytes before the mask. The IRIX driver is seen to access the mask, not the status word."
+
+[constants.PIC_INT_GPIO]
+value = 0x800000000000000
+grade = "inferred"
+from = "Linux s2io driver (PIC_INT_GPIO)"
+doc = "GPIO roll-up bit in the PIC interrupt status and mask words, bit 59 (s2BIT(4))."
+
+[constants.TXPIC_INT_SCHEDULED]
+value = 0x200000
+grade = "inferred"
+from = "IRIX xg driver object (interrupt and alarm routines, disassembly)"
+doc = "Bit 21 of the low word of the TXPIC leaf status, the best reading of the scheduled-timer source: the IRIX driver acknowledges it by writing this value to the leaf status, so write-one-to-clear is the software expectation. No public header names the bit. Whether a read also clears it is unknown."
+
+[constants.ADAPTER_STATUS_OFFSET]
+value = 0x108
+grade = "inferred"
+from = "Linux s2io driver (register block); OpenBSD xge driver; IRIX xg driver object (start and stop routines read the words at 0x108 and 0x10c)"
+doc = "Offset of the 64-bit adapter status. The two fault bits below are in its upper half, the 32-bit word at 0x10c, where the IRIX link-start poll tests them (mask 0x3000000 on that word)."
+
+[constants.GPIO_INT_STATUS_OFFSET]
+value = 0x890
+grade = "inferred"
+from = "Linux s2io driver (gpio_int_reg)"
+doc = "Offset of the GPIO interrupt status. Link-down is bit 62 (s2BIT(1)) and link-up bit 61 (s2BIT(2)). No IRIX access to this word was found, so the layout is not checked against the IRIX driver."
+
+[constants.GPIO_INT_MASK_OFFSET]
+value = 0x898
+grade = "inferred"
+from = "Linux s2io driver (gpio_int_mask)"
+doc = "Offset of the GPIO interrupt mask, the same bit layout as the GPIO interrupt status."
+
+[constants.STAT_CFG_OFFSET]
+value = 0x9d0
+grade = "inferred"
+from = "Linux s2io driver (stat_cfg)"
+doc = "Offset of the statistics DMA control: bit 63 enables updates, bit 62 makes the update a single pass, and the low 32 bits are the update period in clicks. The IRIX driver writes enable plus a period, or 0xc000000000000001 for a one-off refresh. What a click is in time is unknown."
+
+[constants.STAT_ADDR_OFFSET]
+value = 0x9d8
+grade = "inferred"
+from = "Linux s2io driver (stat_addr); IRIX xg driver object (card initialisation, low word at 0x9d8, high word at 0x9dc)"
+doc = "Offset of the 64-bit host bus address the card writes the statistics block to."
+
+[constants.SWAPPER_STATS_FE]
+value = 0x8000
+grade = "inferred"
+from = "Linux s2io driver; OpenBSD xge driver"
+doc = "Statistics-block flip enable in the byte-swapper control, bit 15. The IRIX value sets it; STATS_SE (bit 14, 0x4000) is clear in the IRIX value. What flip-enable alone does is unknown."
+
+[constants.PCI_VENDOR_NETERION]
+value = 0x17d5
+grade = "inferred"
+from = "Linux s2io driver; OpenBSD xge driver"
+doc = "PCI vendor ID of Neterion (formerly S2io). The SGI card's own device ID is not held; 0x5831 (Xframe I) is the expectation."
+
+[constants.PCI_DEVICE_XFRAME_I]
+value = 0x5831
+grade = "inferred"
+from = "Linux s2io driver (PCI_DEVICE_ID_S2IO_UNI); OpenBSD xge driver"
+doc = "PCI device ID of the Xframe I in its single-function form. Linux also matches 0x5731 for the alternate form."
+
+[constants.PCI_DEVICE_XFRAME_II]
+value = 0x5832
+grade = "inferred"
+from = "Linux s2io driver"
+doc = "PCI device ID of the Xframe II (0x5732 for the alternate form)."
+
+[constants.MAC_ADDR_TABLE_ENTRIES]
+value = 64
+grade = "inferred"
+from = "Linux s2io driver (S2IO_XENA_MAX_MC_ADDRESSES)"
+doc = "Receive MAC-address match table entries on the Xframe I (256 on the Xframe II). Linux uses entries 0 to 15 for unicast addresses and 16 to 63 for multicast, all-multicast in the last."
 
 # Byte order. The IRIX driver's own writes; the card's reading of them is a software
 # expectation (see the prose page).
