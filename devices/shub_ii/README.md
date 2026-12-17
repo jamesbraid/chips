@@ -14,7 +14,7 @@ family (`arch/ia64/include/asm/sn/shubio.h` in Linux v5.3, GPL) and the kernel c
 driver header from the vendor, so the offsets and field positions are **established** as definitions. The public IRIX
 tree has no SHub 1 header (its I/O interface header is the earlier Origin 2000 hub's, searched), so the
 confirm-against-IRIX step of the evidence order cannot be taken here. The SAL 5.04 PROM's own error-decoder name table
-independently lists all 166 header offsets (and one the header lacks, `0x400028`, whose role is unknown), and the PROM's accesses agree with the header's field positions for the 60
+independently lists all 166 header offsets (and one the header lacks, `0x400028`, which the PROM's table names `II_NOT_DONE`, with a single field `NOT_DONE_YET`; nothing else is known of its role, see [What the kernel actually uses](#what-the-kernel-actually-uses)), and the PROM's accesses agree with the header's field positions for the 60
 registers it touches (software expectation; [PROM II setup](#prom-ii-setup-on-the-main_three-path)). Role text paraphrases
 the header's comments and is **inferred**. Reset values are **unknown**: the header states none.
 
@@ -31,7 +31,7 @@ interrupt) touch fifteen of them (counting each CRB column once), and only on SH
 
 Everything else in the block is the II's configuration the PROM sets before the kernel runs: widget protection, the
 big-window translation table, link control, PIO request buffers and the like. A synthetic firmware that never
-programs them can leave them at zero for a kernel that never reads them. A read of any of the 166 defined registers
+programs them can leave them at zero for a kernel that never reads them; zero is a choice for a model (an approximation), not a known reset value, because reset values are unknown. The register at `0x400028`, which the header does not define, is named `II_NOT_DONE` (one field, `NOT_DONE_YET`) in the PROM's error-decoder table: each row of that table at `0xffc075b8` in the SAL 5.04 image is a 4-byte name offset, two 16-bit numbers (a running index, the field count) and the 8-byte register offset, and the pool of names starts at `0xffc08068`. Read from the image bytes; the role is **unknown** beyond the name. A read of any of the 166 defined registers
 must complete (software expectation: the PROM reads many of them before writing). What the hardware does for a read of an
 offset in the block that the header does not define (an error response, a machine check or zero) is unknown; no access
 listed on this page is to one, and a SHub specification or a read on real hardware would settle it.
@@ -102,8 +102,11 @@ the entry holds an error the hardware wants software to handle; the 3-bit code i
 selects the error. Software clears the mark bit, then frees the entry through the deallocation register. The header
 states that the hardware never clears the mark bit itself.
 
-The header names four of the 15 as "partial cache" CRBs and notes that the first of them is now tunable, so which four
-they are is unknown.
+The header names four of the 15 as "partial cache" CRBs and notes that the first of them is now tunable. Its comment records
+the earlier fixed value of that first entry as 12, so the four would be entries 12 to 15; only entries 0 to 14 exist, so one
+of the four is outside the table or the count is off by one (inferred; the Origin 2000 Hub header in the public IRIX
+tree carries the same comment, with a separate count of 12 ordinary entries). Which four are partial cache on a running
+SHub is **unknown**: the tunable's value is set by software outside the files read.
 
 ## How the Itanium sees widget registers
 
