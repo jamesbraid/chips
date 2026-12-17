@@ -161,7 +161,7 @@ is of the role, with the evidence in the row.
 | `0x2017f` | UART A register 7 | 1 | w | `set_baud_ti` stores a computed value | inferred |
 
 **64 register kinds** (the parallel-port DMA words count as one family, the GPIO pins as one family): **45 established, 15
-inferred, 4 unknown** as graded by the code alone; the coverage pass ([devices/ioc3/coverage.md](coverage.md)) moves the parallel-port DMA family and `0x2015a` out of unknown. The unknowns left are `0x3c` and `0x124`.
+inferred, 4 unknown** as graded by the code alone; the coverage pass ([devices/ioc3/coverage.md](coverage.md)) moves the parallel-port DMA family and `0x2015a` out of unknown. The unknowns left are `0x3c` and the role of `0x124`. [registers.toml](registers.toml) and [registers.md](registers.md) are generated from the census and grade every block established because a load or store in a shipped routine reaches that offset with that width (their header says so); that is a grade of the access, not of the register's role, which the counts here rate. So `0x28` (`sio_cr`) and `0x2c` (`int_out`) are established in the toml for the access and inferred here for the role, and `0x124` (EBIR) is established in the toml from three census sites (a register dump read, and the diagnostic's save, field test and restore) while its role beyond the diagnostic's field layout (bits 4:0, 12:8, 22:14 and 31:23) is unknown.
 
 ### Interrupt registers (`0x1c`, `0x20`, `0x24`): established
 
@@ -314,12 +314,10 @@ The driver holds the register block base `0xf0` (record +816) and the chip windo
 - **Run time** (offsets are from the register block, `0xf0`): `ef_intr` (`0x1e14`) reads block +0x4 and stores the same value back; `ef_fill` (`0x1964`) stores `index << 3` to block +0x20;
   `ef_transmit` (`0x2868`, returns 0, 7, 127 or 132) stores `index << 7` to block +0x44; `ef_reclaim` (`0x904`) reads block +0x40 and shifts it right 7; `ef_getcdc`
   (`0x1de8`) splits block +0x30 into its low and high 16 bits.
-- **Buffer RAM** (`ssram_discovery` `0x790`): ORs `0x1200` into `0xf0`, writes the patterns `0x5555` and `0xaaaa` to two words
-  of the buffer-RAM window (offset `0x40000`, mapped 128 KB), reads them back and records the result. Established for the
-  accesses; the meaning of bits 12 and 9 is inferred.
+- **Buffer RAM** (`ssram_discovery` `0x790`, `if_ef.o`, read in full): `if_efattach` maps it separately from the register window, with `pciio_piotrans_addr` on space 8 at offset `0x40000`, length `0x20000` (call at `0x420`; the attach mapping of `0x20180` bytes in `ioc3_attach` covers registers only, so it does not reach this RAM), and passes that pointer in. The routine ORs `0x1200` into `0xf0`, writes `0x5555` at the start of the RAM and `0xaaaa` `0x20000` bytes further on (offset `0x60000`, past the mapped length), and reads both back. If both read back it records `0x1200` in the driver's record (`+976`); if either fails it records `0x200` and clears bit 12 (`0x1000`) of `0xf0` again. Established for the accesses and the two outcomes; the meaning of bits 12 and 9 is inferred (bit 12 stays set only when the upper test word reads back, so it looks like an enable for the upper half of a larger RAM).
 - Grades: established `0xf0`, `0xf8`, `0xfc`, `0x100`, `0x104`, `0x110`, `0x118`, `0x120`, `0x128`, `0x12c`, `0x130`, `0x134`, `0x138`, `0x13c`,
   `0x140`, `0x144`, `0x148`, `0x14c`, `0x150`. inferred `0xf4` (acknowledge by write: from the read-back pattern), `0x108`, `0x10c`
-  (stored 0 at reset only), `0x114`, `0x11c`. unknown `0x124` (read only by the register dump routine).
+  (stored 0 at reset only), `0x114`, `0x11c`. unknown `0x124` for its role (the access is established: read by the register dump routine and saved, tested and restored by the diagnostic; see the note under the register count).
 
 ### One-wire port (`0x30`, established: `nic_access_mcr32`)
 
@@ -527,7 +525,7 @@ slots of `.srdata` are `spl7`, `ioc3_poll`, the `.rodata` base, `pci_ioc3_enet_v
   clears bit `a1` of the same mask with the same pair and the same 32-bit shift. Established.
 - `ioc3_intb_needed` (`IP27/usr/cpu/sysgen/IP27boot/ioc3.o` at 0x13e4, 60 bytes)
   returns 1 when `ioc3_subdev_ptr` (create 0) finds no mask, and otherwise 1 when the mask ANDed with `0xfa` is nonzero and
-  0 when it is zero. Only bit 0 and bit 2 of the mask lie outside `0xfa`, and `ioc3_attach` skips the interrupt allocation
+  0 when it is zero. The test is `(64-bit mask & 0xfa) != 0` (a 16-bit unsigned immediate, `andi` at 0x1400), so bits 1 and 3 to 7 count and bit 0, bit 2 and every bit from 8 up do not; the enable routine sets bit `1 << a1` of the doubleword, so a caller passing a function number of 8 or more would never need the second pin by this test (the shipped callers use 0 to 7, inferred from the board table). `ioc3_attach` skips the interrupt allocation
   when this returns 0. Established. Inferred: the `intb` in its symbol means the second interrupt pin, so a board whose
   enabled functions are only 0 and 2 would not need it.
 - `ioc3_mem_ptr` (`IP27/usr/cpu/sysgen/IP27boot/ioc3.o` at 0x1420, 8 bytes)
@@ -560,8 +558,7 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   shared keyboard and mouse. Bit 27 is the real-time output pulse and bit 28 the real-time input pulse. The bit
   names are in `SIO_IR_SRC_*`. **Inferred.**
 - **Arming one UART alone (16550 mode).** The Linux multifunction driver does the following for each port, and the Linux 8250 driver then treats the port as a plain 16550A: clear the DMA-enable bit
-  (`0x10000000`, bit 28) in the port's serial control register (`0xb8` for A, `0xd4` for B), wait about 1 ms for the mode switch, drive the RS-232/RS-422 select pins 6 and 7 low (after setting them as outputs through the GPIO control-set register `0x34`; Linux's
-  comments give pin 6 to port A and pin 7 to port B, the opposite of the order in the GPIO bullet below, which follows IRIX's `ioc3_set_proto`), and enable the port's pass-through source with a write of its bit to the interrupt-enable-set register `0x20` (bit 6 for
+  (`0x10000000`, bit 28) in the port's serial control register (`0xb8` for A, `0xd4` for B), wait about 1 ms for the mode switch, drive the RS-232/RS-422 select pins 6 and 7 low (after setting them as outputs through the GPIO control-set register `0x34`; pin 6 selects port B and pin 7 port A, the order in the GPIO bullet below: it follows IRIX's `ioc3_set_proto` and the Linux v6.1 header constants `GPPR_UARTB_MODESEL_PIN` (6) and `GPPR_UARTA_MODESEL_PIN` (7); OpenBSD's header dissents. An earlier note that a Linux comment gives the opposite order was not found in the v6.1 tree and is dropped), and enable the port's pass-through source with a write of its bit to the interrupt-enable-set register `0x20` (bit 6 for
   port A, bit 15 for port B). The two bits are level sources that follow the 16550's interrupt output, so there is no acknowledge write; masking is a write of the bit to `0x24`. The interrupt handler reads the
   pending word `0x1c` and the enable word `0x20` and takes their AND, which implies `0x20` reads back the enabled set. The UART registers are the byte-wide block at `0x20178` (A) and `0x20170` (B) with the
   `^ 3` lane rule, and the clock is 22 MHz / 3. **Inferred**: Linux `drivers/mfd/ioc3.c`, `drivers/tty/serial/8250/8250_ioc3.c` and `arch/mips/include/asm/sn/ioc3.h` (db2ddb87), a driver's expectation and not a measurement.
@@ -604,8 +601,8 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   board, so this column does not show the parallel port. **Inferred** (read from the driver, not from the
   hardware). IRIX does not use these identities.
 - **Octane lightbar, system-board IOC3 only (`0xc304`).** Pin 0 drives the white lamps and pin 1 the red fault lamp,
-  active high. The red polarity was observed on an owner's Octane2 (written 1 and lit, written 0 and dark; **observed**, one
-  machine, 2026-10-28; the capture is not archived in this repository). The white polarity is unmeasured (a lit or dark observation while writing pin 0 on a classic Octane or Octane2 with working white lamps would settle it); the owner's white lamps are
+  active high. The red polarity was observed on an owner's Octane2 (written 1 and lit, written 0 and dark; **owner-reported**, one
+  machine, 2026-10-28; no capture is archived in this repository, so by the repository's evidence rule this is a claim, not an observation, until a console transcript of the PROM-monitor pin writes is stored with the evidence). The white polarity is unmeasured (a lit or dark observation while writing pin 0 on a classic Octane or Octane2 with working white lamps would settle it); the owner's white lamps are
   presumed burned out. On that machine the PROM menu left pin register 1 at 0, pin register 0 at 1 and pins 0 and 1 read as outputs; the red lamp was briefly
   lit at power-on (seen, no register read). The front-plane LED assignments are community-sourced only. Pins 0 and 1 are outputs. The interrupt-output
   route to pin 0 was off in that capture, so how the two interact is unknown.
@@ -697,7 +694,7 @@ Minimum for a console: the command word, `0x28`, the pin registers and one byte-
 
 ## Interrupts
 
-- **Two outputs.** The Ethernet block has its own status and enable pair (`0xf4`, `0xf8`) and its own PCI line, A. The rest of the chip shares one status register `0x1c` and enable pair `0x20`/`0x24` and uses a second line; the status register has no Ethernet bit. IRIX picks the second line (B or A) by the rule in [boards.md](boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses); OpenBSD maps Ethernet to pin A and the SuperIO line to D for an on-board chip. **Software expectation.**
+- **Two outputs.** The Ethernet block has its own status and enable pair (`0xf4`, `0xf8`) and its own PCI line, A. The rest of the chip shares one status register `0x1c` and enable pair `0x20`/`0x24` and uses a second line; the status register has no Ethernet bit. IRIX picks the Bridge input for that second line, one of the two inputs B and A the board can wire it to, by the rule in [boards.md](boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses); OpenBSD maps Ethernet to pin A and the SuperIO line to D for an on-board chip. **Software expectation.**
 - **Level.** A line is asserted while status AND enable is non-zero. The shipped IRIX (with the polling workaround built in) computes that AND from `0x1c` and its own shadow of the enabled bits and never reads `0x20`. The source's other branch reads `0x1c` and `0x20`, and its register header names both enable words as readable by kernel code, so `0x20` reads back the enabled set (software expectation from the unshipped branch, not from a shipped read); what `0x24` returns on a read is unknown, settled by a read on hardware.
 - **Sources of `0x1c`**, per port (A at bits 0 to 8, B at 9 to 17): transmit ring empty, receive ring full, receive high-water, receive timer expired, carrier-detect change, clear-to-send change, 16550 pass-through (bits 6, 15), explicit transmit completion, DMA PCI error. Then parallel pass-through 18, parallel contexts A and B 19 and 20, parallel PCI error 21, keyboard and mouse 22, real-time output pulse 27 and input pulse 28. The board test of the Origin 300 expects the receive-timer source at bit 3 (port A) or 12 (port B) once the timer has run out (software expectation).
 - **Acknowledge.** See "Acknowledge rules" under "Hardware-side facts", and [interrupts.md](interrupts.md) for the evidence, the per-bit table with ratings and OpenBSD's service sequence. Receive high-water (bits 2, 11) is also level-following in effect: IRIX 6.5.30's ring console enables it, never writes it back, and a model that latched it stormed, so the bit falls when software consumes entries below the mark (**inferred** from that run on an emulated machine).
@@ -875,6 +872,10 @@ what the diagnostic demands, read from its disassembly and source line reference
 Items settled by the coverage pass are in [devices/ioc3/coverage.md](coverage.md): the byte lane, the inter-frame
 gap values, the parallel-port DMA registers `0x80` to `0x98` and the error address decode.
 
+Where an item below says it would be settled by the IOC3 specification: no revision of that specification is held (Library text and artifact searches found none), so that route is unavailable here until a copy is acquired. The other route named beside it (a read or timing test on a real part, or a traced guest run) is the one that exists; an item that names only the specification is unsettleable from the material held.
+
+- **Sub-word access to the register file and the byte windows.** Every census access to the word registers is a 32-bit load or store, and every access to the byte-wide windows (UART, parallel, keyboard, clock and the four byte-bus selects) is a byte load or store, in the three IRIX driver builds read here (the public Linux and OpenBSD drivers were not checked line by line for this). No held software gives a byte or halfword access to a word register, or a word access to a byte window, so what the chip does for either (lane selection, merge, error) is unknown. A read-only test on a part, with a byte load of a status word and a word load of a UART register, would settle it.
+
 Bit fields and layouts added later are on three pages: [ethernet.md](ethernet.md) (transmit descriptor, receive buffer header and
 status, MAC control and interrupt bits, multicast hash, bring-up order), [boards.md](boards.md) (subdevice masks,
 SuperIO interrupt input, PCI revision and PHY by board, configuration space) and [ports.md](ports.md) (serial receive timer, PS/2
@@ -898,7 +899,9 @@ is generated from the binaries alone; the field tables are the words in [registe
   At boot `ioconfig` walks the hardware graph and treats each serial port vertex as one controller. It looks the vertex's `/hw` path up in `/etc/ioconfig.conf`; a path already listed keeps its number. A new path takes one more than the highest number already listed against a path with a `tty` component, never below 3, and is appended to the file. So the numbers follow hardware-graph walk order on the first boot after a board appears, then stay with the path. Which board a given number lands on therefore depends on that walk order and on what the file already held, which no source here fixes (**unknown**): `/etc/ioconfig.conf` and `ls -l /dev/ttyd*` from a system with an MIO or MENET/MSER board would settle it. Also unsettled: which of the two IOC3s on
   an IO6G bridge serves `tty3` and `tty4`; a `hinv -v` with hardware-graph paths from an Onyx2 with an MIO would settle it, and the same file's rows would too. In the held public inventories of boards with an MIO (about ten) the serial ports print as bare `tty` lines with no graph path, so none of them settles it. A public Fuel write-up that edits `/etc/ioconfig.conf` to renumber ports agrees with the persistence described above.
 
-## More from the reviewed IOC3 datasheet (software expectation unless marked)
+## More from the project's reviewed IOC3 datasheet (software expectation unless marked)
+
+The datasheet these sections draw on is the project's own earlier working note, not a published specification, so the mode above stays no-spec. Each statement names its basis (a shipped object and address, a public driver, or a published document by number); a statement that names none is inferred.
 
 - **The Ethernet MAC is not a catalogue part.** No IOC3 driver in IRIX, Linux or OpenBSD mentions SEEQ, and the register set and descriptor formats match no
   catalogue part; the SEEQ 8003 belongs to Indy and Indigo2 behind the HPC bus with a different driver. OpenBSD's `if_iec.c` says it is heavily based on `if_mec.c`,
