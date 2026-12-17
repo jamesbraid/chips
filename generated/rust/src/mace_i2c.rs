@@ -1,7 +1,7 @@
 // @generated from devices/mace_i2c/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3b0a5de56c66b907b033f332096149efe6ab0ff7c4098390af5f550e21080df6
+// input sha256 a073898659f89ab816f5dbdab5d4d67313821235b728ae06bb045b533c6ef944
 // O2 MACE two-wire (I2C) bus interface
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
