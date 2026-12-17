@@ -39,8 +39,9 @@ Sources, each cited where used:
 | Drive | one ATAPI DVD-ROM, primary master (`hda: MATSHITADVD-ROM SR-8178`) | observed |
 | DMA | bus-master DMA, 32-bit PRD table; the driver restricts DMA to 32 bits | software expectation |
 | Class code, prog-if value | the 330's real values were not printed. The console fixes one thing: at enumeration the controller was not "IDE class with a compatibility-mode bit" (below). A model should report class `0x0101` with prog-if bits 0 and 2 set, bit 7 for bus-master; `pata_sil680` needs those to take its interrupt from the PCI line instead of IRQs 14 and 15 | software expectation for the model value; Unknown: the real prog-if byte and the other class bytes, would be settled by `lspci -nnvv` of a 330 |
-| Subsystem ids, BAR sizes | not seen | unknown |
-| Bus-master status bit 2 (INT) | set when the drive's interrupt arrives at the end of a DMA transfer; cleared by writing 1; a read has no side effect | software expectation (both drivers); the chip's own rule is unknown |
+| Subsystem ids | not seen on the 330. The SiI0680A resets to subsystem vendor `1095`, subsystem id `0680`, which an external flash or EEPROM, or a write after config `0x40` bit 0 is set, can replace (data sheet 9.1.11 and 9.1.15, pp. 52 and 54) | established for the SiI0680A at revision 01; inferred for the 330 (the board's memory device, if any, is unknown) |
+| BAR sizes | BARs 0 to 4 are I/O of 8, 4, 8, 4 and 16 bytes (the data sheet's BAR 0 and 2 decode bits 31:3, BAR 1 and 3 bits 31:2, BAR 4 bits 31:4); BAR 5 is memory with bits 7:0 hardwired zero, so at least 256 bytes; its exact size is not stated | established for the SiI0680A (9.1.5 to 9.1.10, pp. 50 to 52); inferred for the 330; BAR 5's exact size unknown |
+| Bus-master status bit 2 (INT) | while a DMA command runs (command bit 0 set) it is a latch: set when the drive's interrupt arrives, cleared by writing 1, not cleared by a read. Otherwise it follows the drive's interrupt line | established for the SiI0680A (9.7.1, pp. 71 to 72); software expectation for the latch use (both drivers) |
 
 ## What the real 330 showed
 
@@ -66,7 +67,8 @@ Reading it against the driver:
   (`init_chipset_siimage`, `drivers/ide/siimage.c@4d856f72c10e`, line 460; the same in `sil680_init_chip`,
   `pata_sil680.c@c339f4010dea`, line 255).
 - "BASE CLOCK == 133" is the clock field printed after the driver tried to force 133 MHz (below). Whether the chip
-  came up at 100 MHz and accepted the switch, or came up at 133, is not shown.
+  came up at 100 MHz and accepted the switch, or came up at 133, is not shown by the console; the SiI0680A resets to 100 MHz
+  (see Reset values).
 - "100% native mode" is printed by the generic PCI IDE setup only when all of these hold: the controller was already
   enabled (the driver did not have to configure it), `dev->irq` is non-zero, and the class code the kernel read at
   enumeration is **not** "IDE (`0x0101`) with a compatibility-mode bit". That is, either the class is not `0x0101` at
@@ -87,8 +89,10 @@ Reading it against the driver:
 
 - Vendor `0x1095`, device `0x0680`. Software expectation: the sole table row of both drivers. Established name:
   `pci.ids` lists `1095` as "Silicon Image, Inc. (Was: CMD Technology Inc)" and `0680` as "PCI0680 Ultra ATA-133 Host
-  Controller" with one subsystem entry `1095:0680` "SiI 0680 ATA/133 Controller". Whether the 330's part carries that
-  subsystem id is unknown.
+  Controller" with one subsystem entry `1095:0680` "SiI 0680 ATA/133 Controller". The SiI0680A data sheet resets the subsystem ids to `1095:0680`, replaceable from an external flash or EEPROM or by a write
+  after config `0x40` bit 0 is set (9.1.11 and 9.1.15, pp. 52 and 54). A model with no better evidence should present
+  `1095:0680`, not zero (inferred for the 330, whose board memory device is unknown). Whether the 330's part carries that
+  id is unknown.
 - The drivers bind by vendor and device id, not class, but both look at the class afterwards. `pata_sil680` reaches
   `ata_pci_sff_activate_host`: if the class is `0x0101` (IDE) it reads the programming interface byte, and unless both
   channels have their native bit set (bit 0 for channel 0, bit 2 for channel 1) it runs in "legacy mode" and asks for
@@ -112,8 +116,13 @@ Reading it against the driver:
 - BAR 0 and 1: channel 0 task file (8 bytes) and control (4 bytes, address + 2), BAR 2 and 3: channel 1, BAR 4:
   bus-master DMA registers (16 bytes; 8 per channel). These are the standard native PCI IDE BARs, I/O space. BAR 5 is
   a memory BAR. The 330 console proves BAR 5 exists and is decoded as memory; its size is not printed. The old driver
-  touches BAR 5 offsets up to `0xf4`, so it is at least `0x100` bytes (inferred from the offsets used). Real sizes:
-  **unknown**.
+  touches BAR 5 offsets up to `0xf4`, so it is at least `0x100` bytes (inferred from the offsets used); the data sheet
+  hardwires BAR 5 bits 7:0 to zero, so also at least 256 bytes (9.1.10, p. 52), and it enables BAR 5 only when the
+  `BA5_EN` pin is high. Real size: **unknown**.
+- A model with only BARs 0 to 4 (the QEMU model's current scope; BAR 5 is its not-yet-built stage 2c) serves `pata_sil680`
+  and the stock PROM's driver. The old IDE driver maps BAR 5 only if config `0x8a` bit 0 is set or BAR 5 is non-zero, and
+  otherwise runs on the I/O ports of BARs 0 to 4 (`siimage_init_one`, `siimage.c@4d856f72c10e`); the 330 used BAR 5, a
+  model without it is a stated departure, not a hardware fact. Software expectation.
 - On SN2 a device's BARs are handed to the kernel by the PROM as mapped addresses (`sn_io_slot_fixup`,
   `arch/ia64/sn/kernel/io_init.c@4d856f72c10e`, line 178 onward; the size is the span the PCI probe found). A model
   therefore needs working BAR sizing for the BARs a driver uses. Whether the 330 PROM assigns I/O BARs 0 to 4 is
@@ -125,7 +134,8 @@ Reading it against the driver:
 
 Offsets from `pata_sil680.c@c339f4010dea` (`sil680_init_chip`, `sil680_set_piomode`, `sil680_set_dmamode`,
 `sil680_cable_detect`, `sil680_sff_irq_check`) and, for BAR 5 aliases, `drivers/ide/siimage.c@4d856f72c10e`. Software
-expectation throughout. The driver reads back what it writes, so a model needs real storage for each.
+expectation throughout. The driver reads back `0x8a`, the mode bytes, the `0xa0` word and the multiword and UDMA words
+(read-modify-write; the `0xa0` word's bit 9 is the only bit it changes), so a model needs real storage for those.
 
 | Config offset | Channel | Use |
 |---|---|---|
@@ -133,7 +143,7 @@ expectation throughout. The driver reads back what it writes, so a model needs r
 | `0x80`, `0x84` | 0, 1 | mode mask: a 2-bit field per device at bit `4 * devno`: 1 PIO with IORDY, 2 multiword DMA, 3 UDMA, 0 PIO without IORDY. Written 0 at init. |
 | `0x8a` | both | bit 0 BA5 enable (BAR 5 usable); bits 5:4 clock: `00` 100 MHz, `01` 133 MHz, `10` PCI clock x2, `11` disabled. Init: `00` is changed to `01` by writing `0x10` ORed in; `11` is changed by clearing bit 5. `10` and `01` are left. Read after the write to pick UDMA limits; if the field still reads `11` after that write, `pata_sil680` fails the probe with `-ENODEV`, so a model must let the write take. |
 | `0xa0`, `0xb0` | 0, 1 | bit 0: 80-conductor cable detected (read). The same word's bit `0x0200` is IORDY enable, set or cleared by `set_piomode`. |
-| `0xa1`, `0xb1` | 0, 1 | written `0x72` at init. Read: **bit 3 is the interrupt-pending flag** that `sil680_sff_irq_check` uses on every interrupt (`val & 0x08`). |
+| `0xa1`, `0xb1` | 0, 1 | written `0x72` at init (bits 6, 5, 1 stored, bit 4 write-one-clear, others read-only; see the data sheet list below). Read: **bit 3 is the interrupt-pending flag** that `sil680_sff_irq_check` uses on every interrupt (`val & 0x08`). |
 | `0xa2`, `0xb2` | 0, 1 | task file timing, word: `0x328a` at init, then the value for the lower PIO mode of the two devices: `0x328a`, `0x2283`, `0x1281`, `0x10c3`, `0x10c1` by mode 0 to 4 (the mode 2 value differs from the data timing word's `0x1104`) |
 | `0xa4`/`0xa6`, `0xb4`/`0xb6` | device 0 / 1 | data (PIO) timing word per device; `0x62dd` at init, `0x328a`, `0x2283`, `0x1104`, `0x10c3` or `0x10c1` by PIO mode 0 to 4 |
 | `0xa8`/`0xaa`, `0xb8`/`0xba` | device 0 / 1 | multiword DMA timing; `0x4392` at init, `0x2208`, `0x10c2` or `0x10c1` by mode 0 to 2, `0x10c1` when the device uses UDMA |
@@ -145,11 +155,29 @@ UDMA timing values written into the low six bits, by UDMA mode 0 to 6: 133 MHz c
 A model that ignores the timing contents must still keep them and hand back what was written, as the driver does
 read-modify-write on the UDMA word.
 
+Which bits store, from the SiI0680A data sheet (9.1.23, 9.1.31 to 9.1.38, 9.7.33 to 9.7.38; pp. 57, 59 to 62, 89 to 94;
+established for revision 01, inferred for the 330's revision 2). Channel 1 repeats channel 0 at `+0x10`:
+
+- `0xa0` (byte): bit 0 cable (read-only), bit 1 buffered-command-active (read-only), bit 2 channel reset and bit 3 channel
+  tri-state (read-write), bits 7:4 read 0.
+- `0xa1` (byte): bit 7 reads 0; bit 6 watchdog interrupt enable and bit 5 watchdog enable are stored; bit 4 is the
+  watchdog-timeout latch, cleared by writing 1; bit 3 is the drive's interrupt line as it is now (read-only, so a write
+  has no effect); bit 2 is the virtual-DMA interrupt (read-only); bit 1 is IORDY monitoring (stored); bit 0 reads 0 by the
+  field text, although the register's reset value sets it (see below). The driver's `0x72` therefore reads back as
+  `0x62`, with bit 3 added while the drive's interrupt is pending and bit 4 if the watchdog timed out.
+- `0xa2`, `0xa3` (task file timing word): all 16 bits stored.
+- `0xa4` to `0xaf`, `0xb4` to `0xbf` (PIO, multiword DMA timing): all 32 bits of each dword stored. The UDMA timing dword
+  (`0xac`, `0xbc`) stores everything except bits 24:23 and 8:7, which read 0 (bits 22 and 6 are labelled reserved but
+  read-write).
+- `0x80`, `0x84`: only the two 2-bit mode fields at bits 5:4 and 1:0 are stored; the rest read 0.
+
 In the old driver's memory-mapped path the same registers sit in BAR 5 at the offsets
 `siimage_selreg` and `siimage_seldev` compute: base `0xa0 + r` for channel 0 and `0xe0 + r` for channel 1, the
 clock byte at `0x4a`, the mode mask at `0xb4` and `0xf4`, and the interrupt-pending byte likewise. Initialisation
 writes the same constants (`0x72`, `0x328a`, `0x62dd62dd`, `0x43924392`, `0x40094009`). Whether every config
-register has a BAR 5 alias is not known; only the ones listed above are used. Software expectation.
+register has a BAR 5 alias: the data sheet gives each of `0x80` to `0xbf` one (`0x80` at `0xb4`, `0x84` at `0xf4`, `0x88` at
+`0x48`, `0x90` to `0x9c` at `0x50` to `0x5c`, channel 0 `0xa0` to `0xac` at the same offsets, channel 1 `0xb0` to `0xbc` at
+`0xe0` to `0xec`; 9.1.23 to 9.1.38). Established for the SiI0680A; the old driver uses only the ones listed above.
 
 ## Task file, bus-master DMA, interrupts
 
@@ -167,8 +195,8 @@ register has a BAR 5 alias is not known; only the ones listed above are used. So
   claimed the interrupt. For a running DMA command the driver reads the bus-master status register
   (`ata_bmdma_port_intr`) and looks at bit 2.
 - Bus-master status register, per channel (`0x02` and `0x0a` of BAR 4): bit 0 active, bit 1 error, bit 2 interrupt,
-  bits 5 and 6 drive 0 and 1 DMA capable (plain read and write), bit 7 unused. Observed in the drivers' use, not in a
-  data sheet:
+  bits 5 and 6 drive 0 and 1 DMA capable (plain read and write), bit 7 unused. The points below are what the drivers rely on,
+  checked against the SiI0680A data sheet where it is cited:
   - **Set on completion.** A DMA command in its last state is only completed when bit 2 reads set. If it reads clear
     the handler treats the interrupt as not its own, the command stays pending, and the command times out. The old
     driver's `ide_dma_end` is stricter: after a good transfer it expects active clear, error clear and interrupt set,
@@ -179,14 +207,23 @@ register has a BAR 5 alias is not known; only the ones listed above are used. So
     value straight back (`ata_bmdma_irq_clear`), and the old driver writes the value ORed with `6`, clearing the error
     and interrupt bits together. Writing 1 to bit 1 or 2 clears it; writing 0 leaves it; bits 5 and 6 keep what was
     written, which is why the write-back is safe.
+  - **Outside DMA it is the line.** While the command register's start bit (bit 0) is clear, bit 2 reflects the channel's
+    interrupt line instead of latching, so it rises and falls with the drive's interrupt request and a write of 1 has
+    nothing to clear; only during DMA must software write 1 (data sheet 9.7.1, pp. 71 to 72; established for the
+   SiI0680A).
   - **A read does not clear it.** The handler reads the register more than once in one interrupt (the status read, then
     the write-back's read). A model that cleared on read would lose the interrupt between them.
   - **The drive's own interrupt line is separate.** Reading the task file status register (not the alternate
     status) clears the drive's INTRQ (`ata_sff_irq_status`); libata does that and the bus-master clear in the same
-    handler, so the line drops either way. Whether the SiI680 also drops bit 2 or `0xa1` bit 3 when the task file status
-    is read is **Unknown**, would be settled by the Silicon Image data sheet or a register trace of a real part. A model
-    that drives the PCI line from the drive's INTRQ latch (and the `0xa1`/`0xb1` bit 3 from the same latch), and bit 2
-    as a separate latch cleared only by write-one, satisfies both drivers.
+    handler, so the line drops either way. The data sheet says to read the device status through the task file to clear
+    the drive's interrupt, then write 1 to bus-master status bit 2 to clear the latched interrupt status, and that
+    clearing the interrupt does not clear bit 2 (9.7.1 and the read-command sequence in the programming chapter; pp. 71 to 72
+    and 112). Config `0xa1` bit 3 is the interrupt pin's live state (9.7.33, p. 89), so it drops with the drive's
+    request. So: the status read drops `0xa1` bit 3 and the PCI line, and leaves a latched bit 2 set during DMA (established
+    for the SiI0680A); outside DMA bit 2 follows the line and drops too. Whether the 330's revision 2 part behaves the same
+    is **unknown**, as is the effect of the interrupt-block bits (`0x8a` bits 7:6) on bit 3: would be settled by a register
+    trace of a real part. A model that drives the PCI line and `0xa1`/`0xb1` bit 3 from the drive's INTRQ, and bit 2 as
+    a latch cleared by write-one while DMA runs and as the line otherwise, satisfies both drivers and the data sheet.
   - The old driver on the 330 used the same bit: for a controller without SATA registers its DMA interrupt test, in
     both port and memory mode, reduces to bus-master status bit 2 (`siimage_mmio_dma_test_irq`; the 2.6.8 code
     `siimage_io_ide_dma_test_irq` reads the same bit and ignores the config-space bit).
@@ -235,8 +272,7 @@ SiI0680A at chip revision `01`; inferred for the 330's revision 2 part.
   revision hardwired `01h`; BAR 0 to 4 `0x0000_0001` (I/O space), BAR 5 `0x0000_0000` and only enabled when the `BA5_EN`
   input is one (memory space, bits 7:0 hardwired zero, so at least 256 bytes); subsystem `0680h` with vendor `1095h`,
   loadable from the external memory or programmable through configuration register `40h` bit 0; capabilities pointer
-  `60h`; the writable configuration bits reset to zero on PCI reset (section 9.1, pp. 48 to 53, and the PCI interface
-  chapter).
+  `60h`; the configuration timing, mode and system registers reset as listed under "Reset values" (section 9.1, pp. 48 to 62).
 - **BAR layout:** BAR 0 and 2 are the channel 0 and channel 1 task-file I/O bases (8 bytes), BAR 1 and 3 the control
   and alternate-status bases (aligned 4 bytes), BAR 4 the 16-byte bus-master base, and BAR 5 the memory space for
   "Silicon Image driver specific functions" (section 9.1.5 to 9.1.10, pp. 50 to 52).
@@ -260,7 +296,21 @@ touches" and "Task file, bus-master DMA, interrupts". This repository holds no `
 
 ## Reset values
 
-See the second bullet under Data sheet facts. The chip's own revision-2 reset values are not held.
+See the second bullet under Data sheet facts for the identification registers. The driver-visible configuration registers
+reset as follows (data sheet, established for revision 01; the 330's revision 2 is not described):
+
+| Register | Reset |
+|---|---|
+| `0x80`, `0x84` | `0x22` (both devices in "normal DMA" mode) |
+| `0x88` | `0`; bit 16 (`0x8a` bit 0, BA5 enable) reflects the `BA5_EN` pin and clock select (`0x8a` bits 5:4) is `00`, 100 MHz |
+| `0xa0`, `0xb0` | `0x6515_0100`: timing word `0x6515`, byte `0xa1` bit 0 set. The same register's field text says bits 8:4 read 0, so the sheet disagrees with itself on that bit; unknown which holds. `0xa0` bit 0 follows the cable pin and `0xa1` bit 3 the drive's interrupt line, both idle (0) at reset |
+| `0xa4`, `0xb4` | `0x62dd_62dd` |
+| `0xa8`, `0xb8` | `0x4392_4392` |
+| `0xac`, `0xbc` | `0x4009_4009` |
+
+The pending bit (`0xa1` and `0xb1` bit 3) is not a stored bit: it is the drive's interrupt line, so it is 0 after reset when the
+drive's interrupt request is idle (inferred from the sheet's "real-time status" wording). The driver's own init values (`0x328a`, `0x62dd62dd`, and so
+on) are written over these.
 
 ## Bring-up sequence
 
@@ -331,11 +381,10 @@ Checklist: complete
 
 | What | What would settle it |
 |---|---|
-| Real prog-if byte and whether the class is `0x0101` on the 330 (two cases fit the console, above; the SiI0680A data sheet's default is `010185h`, inferred to carry over), subsystem ids | `lspci -nnvv` of a 330 |
-| Whether the SiI680 drops bus-master status bit 2 or `0xa1` bit 3 when the task file status is read | the data sheet, or a register trace of a real part |
-| BAR sizes, whether I/O BARs 0 to 4 are assigned by the PROM | the same `lspci -vv`; `/proc/ioports` of a 330 |
-| Whether the chip comes up at 100 MHz or 133 MHz, and the cable-detect bit | the debug lines `sil680: BA5_EN = ... clock = ...` that `pata_sil680` prints at debug level; `hdparm -I` |
+| Real prog-if byte and whether the class is `0x0101` on the 330 (two cases fit the console, above; the SiI0680A data sheet's default is `010185h`, inferred to carry over), subsystem ids (data sheet default `1095:0680`, replaceable from the board's flash or EEPROM) | `lspci -nnvv` of a 330 |
+| Whether the 330's revision 2 part drops `0xa1` bit 3 and bus-master bit 2 on a task file status read as the SiI0680A data sheet says (bit 3 yes; bit 2 only outside DMA), and what the interrupt-block bits (`0x8a` bits 7:6) do to bit 3 | a register trace of a real part |
+| BAR 5's exact size (at least 256 bytes), whether I/O BARs 0 to 4 are assigned by the PROM | the same `lspci -vv`; `/proc/ioports` of a 330 |
+| Whether the 330's part comes up at 100 MHz (the SiI0680A data sheet's reset, which fits the console), and the cable-detect bit | the debug lines `sil680: BA5_EN = ... clock = ...` that `pata_sil680` prints at debug level; `hdparm -I` |
 | DMA mode of the DVD-ROM, whether the secondary channel has a device | the rest of the same boot log; `dmesg` of a 330 |
-| Whether config registers `0xa0` to `0xbf` have BAR 5 aliases beyond those the old driver uses | the Silicon Image data sheet |
 
 Not yet independently reviewed.
