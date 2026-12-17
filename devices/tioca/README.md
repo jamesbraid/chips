@@ -36,7 +36,7 @@ Names this page answers to: Prism AGP bridge, `ca_int_dest` (the registers are `
 
 | window | meaning |
 |---|---|
-| PCI `0xC0000000` and up | the 32-bit PCI window; split in the provider into direct (size 0, unusable because only 1 GiB of bus space is not PIO and the low 32 bits of the coretalk address come straight from the bus address) and GART-mapped |
+| PCI `0xC0000000` and up | the 32-bit PCI window; split in the provider into direct (size 0, so unused) and GART-mapped. Direct is unusable because a 32-bit direct DMA copies all 32 bus address bits into the low 32 bits of the coretalk address, while only bus addresses `0xC0000000` to `0xFFFFFFFF` are free of PIO. A target in host memory therefore needs its own low 32 bits in that same 1 GiB range, so in the header's words there is no direct 32-bit DMA below 3 GB. Coretalk address bits 38:32 come from a register (the header's comment, dated 2003-11-24; software expectation) |
 | `0x80000000` to `0xBFFFFFFF` | graphics aperture (GART-mapped, owned by the AGP driver) |
 | `0xC0000000` to `0xFFFFFFFF` | PCI GART-mapped window; with the graphics window, the whole aperture of 2 GiB |
 | `0x40000000` and up, to 48 bits | AGP 48-bit direct window: node id, chiplet id and node offset taken straight from the bus address |
