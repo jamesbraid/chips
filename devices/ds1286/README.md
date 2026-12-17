@@ -9,6 +9,8 @@ the calendar year when it reads and writes the chip, and whether a century or a 
 Also called: Dallas Watchdog Timekeeper, "the Indy clock", "the Indigo2 clock", "the IP22 RTC", "the TOD chip", "the battery NVRAM clock". The DS1386 is a different, larger part with the same register layout; see
 [Revisions and board variants](#revisions-and-board-variants).
 
+The first sections describe the IP22 and IP28 DS1286; the next section covers the Origin 200/2000 DS1386 and M48T35, which have their own year rules.
+
 Labels follow the repository's rules. **Established** means a data sheet page states it. **Software
 expectation** means what a shipped binary, the public IRIX source or a public driver does. **Inferred**
 means a reasoned reading. **Unknown** means the sources do not settle it, with the route that would. Only the data sheet sections
@@ -243,7 +245,7 @@ reset-loop guard in battery RAM ("Battery RAM use"). The year details are in "Th
 
 **Software expectation** (IRIX 6.5.7 board code and IP22 PROM assembly): user RAM byte 0 bit 0 is the "clock date invalid" flag the kernel sets on
 a lost battery or a file-system time ahead of the clock and clears on a successful write; user RAM byte 2 is the PROM's "reset in progress" flag
-that stops the R4400 workaround reset from looping. On boards without the 93CS56 EEPROM the PROM environment also lives in the battery RAM (the DS1386 path on the
+that stops the R4400 workaround reset from looping. The 6.5.7 source agrees with the PROM reading: its header names byte 0 bit 0 the invalid flag, byte 1 the IP26 secondary-cache size record and byte 2 a "resetting the system" marker, so the 5.3 PROM and the 6.5.7 source use the bytes the same way (software expectation). On boards without the 93CS56 EEPROM the PROM environment also lives in the battery RAM (the DS1386 path on the
 [IP22 PROM environment page](../../platforms/ip22/prom-environment.md)).
 
 ## Revisions and board variants
@@ -262,7 +264,7 @@ inference); would be settled by an IP22 or IP24 schematic.
 
 1. **The gp word that IP22 `wtodc` subtracts.** Settled for the 6.5.22 object (above), and the 6.5.7 source initialises it to 1940 and sets it to 1970 only in the miniroot
    (software expectation, source). The 6.5-base object itself is not available to re-read here, so for that build the value rests on the source and on its read side; it is inferred.
-   Reading `wtodc` in the 6.5-base `IP22boot` kernel object would settle it.
+   The 6.5-base `IP22boot` kernel object is not in the checkout's `root/` tree, so this stays inferred until that object is read: `wtodc` there would settle it.
 2. **Register names.** Settled by the data sheet register map above; the routines' offsets match it.
 3. **Control bit 7 at `0x2c`.** Settled: it is TE, the transfer enable (data sheet page 5). IRIX clears it to freeze the
    external registers and sets it to release them.
