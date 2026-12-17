@@ -56,7 +56,9 @@ Sources:
   puts a packaged image within the device.
 - The photographs do not show whether U203's address, chip-enable, output-enable or write-enable pins reach
   MACE's flash interface. That connection is inferred and needs a schematic or a continuity record for the board
-  revision.
+  revision. The MACE side (a Flash-ROM of 512 KiB to 2 MiB on the external ISA bus, write enable in the miscellaneous
+  register) is in [the MACE ISA page](../../devices/mace_isa/README.md#board-wiring); the MACE specification has a pin table (cited
+  for another pin on [the MACE base page](mace-base.md#pci-reset)), but the pages here have not read it for the flash pins, and it names no board net.
 - The BaseIO board's AM29LV800B in [baseio.md](../../devices/baseio/README.md) is a different board and is not this part.
 - Other O2 revisions, the fitted parts' initial protection and boot-block lock states, and the offset of a
   programmed image are unknown. They are listed in [open-questions.md](../../questions/README.md).
