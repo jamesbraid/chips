@@ -235,13 +235,15 @@ and four 5-bit timing fields 53:34. The bank index is address bits 31:29, a 512 
 header's N mode and eight in M mode.
 
 - **Bank enable.** There is no enable bit: code 0 is "empty". The header marks only codes 0 (empty), 4 (64 MB), 5 (128 MB) and
-  7 (512 MB) as valid in this register, and 3 (32 MB) as broken in the first Hub. The IP27 PROM refuses 256 MB banks (code 6):
-  the text "256 MB dimm banks not allowed on IP27 node boards" is at 0x1fc5f381, 0x1fc63790 and 0x1fc637f9, and it also carries
+  7 (512 MB) as valid in this register, and 3 (32 MB) as broken in the first Hub. The IP27 PROM does not refuse 256 MB banks (code 6)
+  by board type: it disables one only on a 180 or 195 MHz node, and a held 270 MHz Origin 200 reports 256 MB banks enabled
+  ([Hub memory and directory](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)).
+  The text "256 MB dimm banks not allowed on IP27 node boards" is at 0x1fc5f381, 0x1fc63790 and 0x1fc637f9, and the PROM also carries
   "Disabling memory bank %d in module %d slot %d" (0x1fc5f3e8) and the `DisableMemMask` variable (0x1fc5e5a8). **E** for the
-  strings; **I** that disabling writes code 0 and that the refusal matches the header's list of valid codes. The routine that probes
+  strings; **I** that disabling writes code 0 and that the clock rule is what the strings guard. The routine that probes
   DIMM sizes and writes the codes is `mdir_config` (`0x1fc566c8`), read in [prom-memory-sizing.md](ip27/prom-memory-sizing.md): it
   prints "Bank %d: %s MB (%s)" (`0x1fc62cd0`; the code reaches it through the pool base, so no word in the segment points at it) and
-  writes the codes after probing the back door. The refusal text for 256 MB banks and the "Disabling memory bank" path were not traced. **U.**
+  writes the codes after probing the back door. The "Disabling memory bank" path itself was not traced here. **U.**
 - **Size.** A bank's code gives how much of its 512 MB window is populated, in 4 MB steps (`MD_SIZE_BYTES`: 4 MB shifted left by
   the code). **E** for the header formula, **I** for "this is what decides which addresses answer". A smaller bank sits at the
   base of its window: the public Linux `slot_psize_compute` gives a bank of 128 MB or less memory in the first of its four
@@ -270,8 +272,9 @@ header's N mode and eight in M mode.
 - **Timing (53:34).** The PROM writes the flash timing fields (0x1fc1c428 to 0x1fc1c460, from variables) and so does IRIX
   `cpuprom_map` only when a program maps the PROM space ([run-time decode changes](../devices/hub/runtime-address-decode-changes.md)).
   These change how fast the flash answers, not what answers. **E.**
-- **Reset value.** U. The header's `MMC_RESET_DEFAULTS` (all bank codes 7, premium directory and ignore ECC set) is a value
-  software writes, not a read from hardware.
+- **Reset value.** Not read from hardware. The IRIX register description table gives `0x001e7fbc3fffffff` (all bank codes 7,
+  premium directory and ignore ECC set, flash timings 7 and 15), which the header's `MMC_RESET_DEFAULTS` agrees with; software
+  expectation, graded inferred on [the Hub memory page](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated).
 
 The Bedrock counterpart (per-bank enables, one size code per bank pair, the same XOR with the select) is in
 [prom-md-config.md](ip35/prom-md-config.md) and [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md).
