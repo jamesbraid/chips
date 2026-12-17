@@ -104,7 +104,7 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 ## Delivery and vectors
 
 - A secondary-cache error is reported by the Cache Error exception, not by an interrupt line. With Status.BEV clear the vector is `0xa0000100` (or `0xffffffffa0000100` in 64-bit mode); with BEV set it is `0xbfc00300`. Established (printed p. 332, Table 17-1).
-- The processor also drives two output pins: SysCorErr* for a corrected error and SysUncErr* for an uncorrectable tag error, each for one SysClk cycle. Whether a board wires them to anything is in the board's own page. Established for the pins (printed pp. 176 to 179).
+- The processor also drives two output pins: SysCorErr* for a corrected error and SysUncErr* for an uncorrectable tag error, each for one SysClk cycle. Where each board routes them is in [Board wiring](#board-wiring): O2 SysCorErr* reaches CRIME; every other board is unknown. Established for the pins (printed pp. 176 to 179).
 - CacheErr bit 29 (EW, a second error from the same source) is cleared by a cold reset; bit 28 (EE) is the primary-data tag-on-inconsistent-block and system-interface data-on-exclusive-line flag. Unit select value `11` marks a system-interface error, which carries SysAD, SysCmd and SysResp error bits in 25:23 instead of the secondary fields. Software expectation (IRIX names for the fields); the manual page for the register is the reference.
 - Cache errors are imprecise. The processor records the next ungraduated instruction in ErrorEPC, not the faulting access. Established (printed p. 171).
 
