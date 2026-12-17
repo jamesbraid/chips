@@ -134,16 +134,25 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   (established, [mace] 65).
 - A playback word has the same sample positions. Bits 39:32 and 7:0 are ignored
   (established, [mace] 65).
-- Clipping: each 24-bit sample is reduced to 16 bits. The published test
-  compares bit 31 with bits 30:24. When they disagree, the 16-bit output is all
-  ones (established, [mace] 65, section 3.5.2.1). The test is not an ordinary
-  signed-overflow check. The rule is reproduced as printed. Whether silicon
-  behaves this way for every input is unknown.
+- Clipping applies to playback only: each 24-bit sample read from a ring is
+  clipped to 16 bits on the way to the codec; capture words carry the sign
+  extension and have no clip step. The 24-bit sample is bits 31:8 of the right
+  slot. The published test compares bit 31 with bits 30:24, and when they
+  disagree the 16-bit output is all ones (established, [mace] 65, sections 3.5.2
+  and 3.5.2.1). The text names only the right slot's bits; the left slot
+  (bits 63:40, test bit 63 against 62:56) is the same rule at the same offset
+  (inferred). The test is not an ordinary signed-overflow check. The rule is
+  reproduced as printed. Whether silicon behaves this way for every input is
+  unknown. The codec's own 16-bit saturation in its mixer is a separate
+  codec behaviour, not this rule.
 
 ## Serial link
 
 - The codec is the bus master. It supplies SCLK and SDFS, and MACE does not
   generate them (established, [mace] 61 diagram and [ad1843] bus-master pages).
+  Master mode is selected by tying the codec's BM pin high; low makes it a slave
+  ([ad1843] 10, pin table). So the O2 board ties BM high (inferred from the
+  specification's diagram; the strap itself is on the board schematic, not held).
 - Each serial slot is 16 bits, most significant bit first. SCLK is 12.288 MHz
   after reset and 16.384 MHz when register 26 bit 7 (SCF) is set
   (established, [ad1843] serial pages).
@@ -375,8 +384,11 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   established.
 - Gain changes on a DAC take effect at a zero crossing or after a timeout when
   the timing bit is 0, and at the register write when it is 1 (established,
-  [ad1843] register 8). The timeout is 384 conversion samples in one passage and
-  10 to 12 ms in another, and the sources do not reconcile them (unknown).
+  [ad1843] register 8). The timeout is 384 conversion samples in one passage
+  (8 ms at 48 kHz, 48 ms at 8 kHz) and 10 to 12 ms in the register text; the two agree only
+  near a 32 to 38 kHz rate and the sources do not reconcile them (unknown).
+  Settled by: timing a gain step on a real O2 with an input that never crosses zero,
+  at two sample rates.
 - DAC mix mode combines the two DAC contributions into one stream before
   conversion. Changing the mode needs both DACs off (established, [ad1843]
   register 25 and the constraints text).
@@ -560,6 +572,7 @@ to 170 us after reset release and replace it 380 to 480 us later.
 
 - Which MACE channel label is printed correctly (see Controller).
 - Whether an engine-owned pointer ignores software writes while DMA runs.
+  Settled by: writing the engine-owned pointer while DMA runs and reading it back, on a real O2.
 - The DAC gain-change timeout: 384 conversion samples or 10 to 12 ms.
 - The internal rate as a multiple of the reference (512 times, or the explicit
   conditions).
