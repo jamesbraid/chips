@@ -75,7 +75,7 @@ io_protection_enable = { bits = [45, 45], grade = "established", doc = "I/O prot
 ignore_io_protection = { bits = [46, 46], grade = "established", doc = "Ignore I/O protection." }
 ignore_cpu_protection = { bits = [47, 47], grade = "established", doc = "Ignore CPU protection." }
 timing_low = { bits = [53, 48], grade = "established", doc = "Timing field, low group." }
-timing_high = { bits = [58, 56], grade = "established", doc = "Timing field, high group. The companion header calls it write-only with a default of 7; that claim is inferred from the partly carried-over companion." }
+timing_high = { bits = [58, 56], grade = "inferred", doc = "Timing field, high group. The position is in the register header's field list; the write-only claim and the default of 7 come from the companion header, which is partly carried over from an earlier machine, so they are inferred. What a read of these bits returns is unknown; a readback after a write would settle it." }
 rcd_rp_config = { bits = [61, 60], grade = "established", doc = "Register-control and row-precharge configuration bits. The header gives no encoding." }
 
 [registers.misc_error0]

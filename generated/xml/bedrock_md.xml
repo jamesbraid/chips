@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5ab763a1dbf1570b7df1888172fc665b0fd53a8e4cc99dde24ccac8e3ba965af -->
+<!-- input sha256 aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef -->
 <genxml unit="bedrock_md" prefix="BEDROCK_MD" title="Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers" from="Linux 2.5.40 SN1 memory-directory register header">
   <doc>The memory and directory unit starts 7.5 MiB into the node's register space and holds the registers from the current-cell vector through the debug selector. Field positions, access widths and reset statements come from the public Linux 2.5.40 SN1 memory-directory header and its companion, so they are established as header facts. Where the companion header is marked as partly carried over from an earlier machine, its claims are graded inferred. Behaviour the header gives only in comments is graded as the comment's own claim, and behaviour it leaves open is unknown. No Bedrock specification is held, so no reset value is established where the header is silent. Diagnostic and PROM code tables are software expectations and graded inferred.</doc>
   <enum name="dir_format">
@@ -33,7 +33,7 @@
   <struct name="MEMORY_CONFIG" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x780008" access="rw" reset="unknown">
     <doc>Memory configuration. Each DIMM position d has a byte at bits 8d+7 to 8d holding two bank enables, a DRAM width bit and a size code. Addresses beyond a configured size return errors. The header says software must ask the system controller whether a DIMM is x4 or x8/x16 before it sets the width. The header says the register survives a soft reset. Reset unknown.</doc>
     <field name="rcd_rp_config" start="60" size="2" type="uint" grade="established"/>
-    <field name="timing_high" start="56" size="3" type="uint" grade="established"/>
+    <field name="timing_high" start="56" size="3" type="uint" grade="inferred"/>
     <field name="timing_low" start="48" size="6" type="uint" grade="established"/>
     <field name="ignore_cpu_protection" start="47" size="1" type="uint" grade="established"/>
     <field name="ignore_io_protection" start="46" size="1" type="uint" grade="established"/>

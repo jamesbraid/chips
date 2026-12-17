@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5ab763a1dbf1570b7df1888172fc665b0fd53a8e4cc99dde24ccac8e3ba965af",
+ "input_sha256": "aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef",
  "schema": "defs-flat/1",
  "source": "devices/bedrock_md/registers.toml",
  "profile": "public",
@@ -58,7 +58,7 @@
    "name": "memory_config.timing_high",
    "hi": 58,
    "lo": 56,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux 2.5.40 SN1 memory-directory register header"
   },
   {

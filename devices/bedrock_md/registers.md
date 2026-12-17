@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5ab763a1dbf1570b7df1888172fc665b0fd53a8e4cc99dde24ccac8e3ba965af -->
+<!-- input sha256 aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef -->
 
 # Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers
 
@@ -77,7 +77,7 @@ Memory configuration. Each DIMM position d has a byte at bits 8d+7 to 8d holding
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 61:60 | `rcd_rp_config` | established |  | Linux 2.5.40 SN1 memory-directory register header | Register-control and row-precharge configuration bits. The header gives no encoding. |
-| 58:56 | `timing_high` | established |  | Linux 2.5.40 SN1 memory-directory register header | Timing field, high group. The companion header calls it write-only with a default of 7; that claim is inferred from the partly carried-over companion. |
+| 58:56 | `timing_high` | inferred |  | Linux 2.5.40 SN1 memory-directory register header | Timing field, high group. The position is in the register header's field list; the write-only claim and the default of 7 come from the companion header, which is partly carried over from an earlier machine, so they are inferred. What a read of these bits returns is unknown; a readback after a write would settle it. |
 | 53:48 | `timing_low` | established |  | Linux 2.5.40 SN1 memory-directory register header | Timing field, low group. |
 | 47 | `ignore_cpu_protection` | established |  | Linux 2.5.40 SN1 memory-directory register header | Ignore CPU protection. |
 | 46 | `ignore_io_protection` | established |  | Linux 2.5.40 SN1 memory-directory register header | Ignore I/O protection. |
