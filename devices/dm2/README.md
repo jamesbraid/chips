@@ -98,7 +98,7 @@ window base.
 The remaining GIF registers (raster start addresses, vid_control, vid_control2, the ixcc and oxcc
 colour-matrix registers the ML module programs, CLINK registers, LUT download) are named by strings
 (`start_addr1`, `start_addr2`, `vid_control`, `vid_control2`, "Failed to program ixcc coefhi register", "Failed to
-program clink_pgen_lo") but their offsets live in code that was not decompiled (section 9).
+program clink_pgen_lo") but their offsets are listed in [gif-registers.md](gif-registers.md) section 8 (most from the library and diagnostic, which were read after this table was first written).
 
 ## 3. Interrupts (DM2)
 
@@ -121,7 +121,7 @@ program clink_pgen_lo") but their offsets live in code that was not decompiled (
 ## 4. DMA (DM2)
 
 Established from `xtdigvid_init_board`, `xtdigvid_init_gif`, the idbg dump routine and the strings of the DMA and interrupt code; the
-bodies of `xtdigvid_dma` and the video interrupt service are not read (section 9).
+bodies of `xtdigvid_dma` and the video interrupt service are read in [dma.md](dma.md) (its section 9 lists what remains).
 
 - **E.** Two independent pipes, one for each direction; the driver's idbg dump labels pipe 1 "in" and pipe 0 "out"; each has its own state
   record of 0xa368 bytes, four DMA slots (`dma_desc[0..3]`, 0x60 bytes each), one 16 MiB `xtalk_dmamap` per slot, and a
@@ -178,7 +178,7 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
   pairs and poll DONE (bit 0) for up to ten tries, 20 units apart ("DONE timed out"). Then `verify_gif_loaded` reads bit 0.
 - **How, the other seven.** CLINK, HDOC, OXCC, UNPACKER, VIF, PACKER and IXCC are configured **through the GIF**: write the control word at
   `0x80000c` with bit 7 set (and cleared), wait, poll `0x800004` for the value `0x80`, and send bytes to `0x880004`; status words are compared with per-FPGA masks held in
-  the table `xthd_fpga_info` (eight records of 28 bytes: a pointer to the name, a kind 0, 1 or 2, a byte count, and mask words). The table's contents were not dumped (**U**, small).
+  the table `xthd_fpga_info` (eight records of 28 bytes: a pointer to the name, a kind 0, 1 or 2, a byte count, and mask words). The table is dumped in [fpga-load.md](fpga-load.md) section 1 (record layout and per-FPGA values).
 - **Good and bad streams.** The library judges a GIF load only from two bits of `0x120000`: after the last byte INIT (bit 1) must still read 1, and after ten more clock pairs DONE (bit 0) must read 1 within ten reads. INIT reading 0 at that point, or DONE staying 0, is the bad-stream result ("INIT_L is active", "DONE timed out"). That a corrupt stream is what drives INIT low is the usual Xilinx convention (**I**, not checked against the part's documents); the GIF returns nothing else, so a model decides success by those two bits.
 - **Failure shape.** Every failure prints "[xt-digvid] Failed to load <name> FPGA with image <file>" and the open fails; a missing or bad file prints "no FPGA file" or "bad FPGA file". With the kernel side, `init_gif` fails attach with "GIF FPGA not loaded" or "invalid GIF version".
 - **Audit of a boot.** The GIF image must therefore be loadable before the version word at `0x800084` can read "GIF"; everything after that depends on the other seven loads
@@ -212,23 +212,25 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
 
 ## 9. Unknowns, sized, and what settles each (DM2)
 
+The DMA start path, the `xthd_fpga_info` table, the VBOB message set, the GIF register slots and the NIC accessor were
+unknown when this page was first written and have since been read. The rows below are what is left; each sub-page owns the detail.
+
 | Unknown | Size | What settles it |
 |---|---|---|
-| Bodies of the DMA start path and the video interrupt service (they are inside one 97,484-byte symbol, `xtdigvid_dma`, which also covers three unnamed static routines) | about 97 KB of code, plus 23,240 bytes in `xtdigvid_ioctl` (whose jump table the decompiler lost) | split the symbol at its internal call targets and read it with the disassembler; the ioctl dispatch by its case table. Software route, same object |
-| GIF registers outside those listed in section 2 (start addresses, vid_control words, CLINK, colour-matrix and LUT registers) | about 20 offsets located so far in a 16 MiB window; the library names about 20 more registers by message | the ML module's per-register programming routines (about 15 functions in `libdigvid.so`) and the diagnostic programs (`xtdigvidtst`, `dv_*`) |
-| Status entry layout beyond the flag word | 0x80 bytes per entry, two words known (counter, flags; flag bit order is read, [interrupts-status.md](interrupts-status.md) section 6) | nothing in shipped software reads bytes 0x08 to 0x7f; a capture of ring memory would show what the board writes |
-| `xthd_fpga_info` records (masks, sizes, order) | 8 records, 224 bytes | dump the table from the library data section |
-| VBOB message formats and replies | about 12 message kinds in 24-byte frames; the reply side is not read | the library's `xhd*` functions and the `vbob_config` tool |
+| Rest of the DMA start path and the video interrupt service: the 97,484-byte symbol `xtdigvid_dma` is split by its log blocks and read, and the remaining questions are in [dma.md](dma.md) section 9 (meaning of `pipe+0x838` words, the `interleaved`, `ffmode` and `progressive` branches, the 16 KiB alignment) | a handful of fields | software route: `xtdigvid_configure_raster` and the ML module's raster and buffer set-up in `libdigvid.so` |
+| `xtdigvid_ioctl` dispatch (23,240 bytes whose jump table the decompiler lost) | one routine | read it by its case table; the `0x7601` read path is the open item in [the register page](gif-registers.md) section 8 |
+| GIF register slots | about 100 slots, about 55 with a decoded software formula or written constant ([gif-registers.md](gif-registers.md) section 8) | the rest have a name and a read/write mask from the diagnostic and no software use; only the Owner's Guide block descriptions or the bitstream would give their meaning |
+| Status entry layout beyond the flag word | 0x80 bytes per entry, two words known (counter, flags; flag bit order is read, [interrupts-status.md](interrupts-status.md) section 6) | nothing in shipped software reads bytes 0x08 to 0x7f; a capture of ring memory would show what the board writes (hardware route) |
+| VBOB replies: the request side is read ([vbob.md](vbob.md) sections 2 and 4: about 12 message kinds in 24-byte frames and what the host does with each reply byte); what a real box sends is not | the box's reply bytes | `vbob_config` and `vbob_flash` may exercise the info reply (kind 12); otherwise a capture on a live box. The model's replies are the implementer's choice |
 | XG revision, widget ID register readback, reset values, what bit 5 of status means | a handful of words | no shipped software reads them. Settled only by a capture of a board's status and ID words, which is a physical test and needs the agreement procedure in the repository rules; or recorded as "chosen by the implementer" |
 | FPGA parts, bitstream internals | 8 bitstreams | not needed to model software-visible behaviour; settled by reading the bitstream headers only if a model wanted to run them |
-| Video timing, UST generation, LUT behaviour, packing and colour-space maths | n/a (data path) | a model that does not run the FPGAs must implement the packings and conversions the ML module selects; the packings, their selection and Flame's default are in the [pixel-format note](pixel-formats.md), the colour-space maths is still open |
+| Colour-space maths and Flame's defaults | n/a (data path) | the packings, their selection and the open items with their routes are in the [pixel-format note](pixel-formats.md) section 6 (the configuration reader's defaults in the Flame executable, and the HD I/O figures in the DM2 guide appendix if held in another edition); the converter's matrix and LUT programming is in [gif-registers.md](gif-registers.md) |
 
 ## 10. Verdict: is a model reachable from what the shipped software reveals?
 
 **DM2 on Octane2: yes, at the level of the contract software relies on, and no physical hardware is needed to learn it.** Established: the widget identity, the NIC check, the 16 MiB window,
 the XG control/interrupt/error contract, the map-RAM page table, the GIF identity and its programming handshake, the seven-FPGA download path, the two-pipe status-ring and interrupt
-structure, and the shape of the VBOB control channel. What is not yet known is bounded and sits in code already in hand (sections 4 and 9: the DMA start and interrupt routines, about 120 KB
-of object code, and about 15 library functions). Nothing on the DM2 board runs on a CPU: its "firmware" is FPGA configuration that the software downloads and never
+structure, and the shape of the VBOB control channel. What is not yet known is bounded and sits in code already in hand (section 9 and [dma.md](dma.md) section 9: a few fields of the DMA start path and the ioctl dispatch). Nothing on the DM2 board runs on a CPU: its "firmware" is FPGA configuration that the software downloads and never
 interprets, so an implementation has no firmware to source. The VBOB box does have a CPU (a bootloader is shipped, its operating code is not); the model stops at the XIO side with a virtual VBOB endpoint (section 7), so that CPU is out of scope and the box's replies are chosen by the implementer, not measured. Two things remain beyond software evidence: the widget revision and reset values, and the VBOB-side behaviour beyond the messages the library sends. Both are decisions for the implementer
 (documented as chosen, not as measured).
 

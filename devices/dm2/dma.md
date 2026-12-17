@@ -207,4 +207,4 @@ Hardware error causes reach the XG error handler instead (scoping page, section 
 | Whether the IP30 build's missing abort store is deliberate | the diagnostics programs, or a boot of both drivers; no shipped text states it |
 | 16 KiB alignment of user buffers, and whether a full 1024-page slot is ever used | the ML module's buffer allocation in `libdigvid.so` |
 | Timer tick unit of the 200 passed to `fast_itimeout` | the kernel's timer API, not shipped with the driver; or the timeout's observed duration |
-| Map RAM size against the used index range | the register at `0x64`, not decoded |
+| Map RAM size against the used index range | the register at `0x64`: bits 5:3 give the size, decoded in [gif-registers.md](gif-registers.md) (row `0x64`); a real board's value is not known |
