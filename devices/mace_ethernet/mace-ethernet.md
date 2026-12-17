@@ -212,12 +212,12 @@ what the chip does. No capture is used.
   two more bytes of padding sit before the packet (established, [mace] 73 and 80).
 - A status vector holds the length in bits 15:0, status flags, a 5-bit sequence
   number, a 16-bit partial checksum and a set bit 63 (established, [mace] 81).
-- The page does not say whether the length includes the four-byte check
-  sequence. The checksum does include it, so it is in the summed bytes (see
-  below). Whether the check sequence is counted in the length is unknown.
-  Linux and OpenBSD both subtract four bytes from the length before passing a
-  packet up, which suggests the length includes the check sequence (software
-  expectation, inferred; `meth.c` and `if_mec.c` receive paths).
+- The specification does not say whether the length includes the four-byte check
+  sequence; the checksum does include it (see below). Linux, OpenBSD and NetBSD
+  all subtract four bytes from the length before passing a packet up, so the
+  length includes the check sequence (software expectation, inferred; `meth.c`
+  and `if_mec.c` receive paths). The datasheet's "established" for this is not
+  supported by the specification text.
 - The sequence number tells software whether a cluster holds more than one
   packet. It can be compared between consecutive clusters, or against the value
   in interrupt status (established, [mace] 81 and 72).
@@ -231,8 +231,11 @@ what the chip does. No capture is used.
 - Linux and OpenBSD define the checksum field but do not read it (software
   expectation, inferred; `meth.h` status structure, `MEC_RXSTAT_CKSUM` in
   `if_mec.c`).
-- The byte pairing into 16-bit words is not stated. Whether odd-length frames
-  pad the last byte into the high half is unknown (unknown).
+- The specification does not state the byte pairing into 16-bit words. NetBSD's
+  consumer implies network-order adjacent bytes, with an odd last byte in bits
+  15:8 (inferred; see the evidence section below). The silicon's pairing is not
+  confirmed: a received frame of known bytes and its status checksum on a part
+  would settle it.
 
 ## Receive gathering
 
@@ -395,7 +398,7 @@ The specification publishes 64-bit programmed I/O only. The accesses below are w
 
 ## Station-address byte order: what software writes
 
-The specification's filter prose compares the first destination byte received from the wire with station bits 7:0 and then successive bytes with higher octets ([mace] 77). IRIX (the standalone and kernel code, the PROM setup and the 6.5.30 kernel object), Linux and OpenBSD all instead build a 64-bit value of two zero bytes followed by the six station bytes, so on the big-endian CPU the first address byte lands in bits 47:40 (software expectation). No source records a station-register write together with a received unicast frame, so which comparison order the chip applies, or whether the published prose uses a different bit numbering, is **unknown**. A readback of the register does not settle it; writing an asymmetric address in the software-packed form and injecting one frame for that address and one for its byte-reversed twin on a part would.
+The specification's filter prose compares the first destination byte received from the wire with station bits 7:0 and then successive bytes with higher octets ([mace] 77). IRIX (the standalone and kernel code, the PROM setup and the 6.5.30 kernel object), Linux and OpenBSD all instead build a 64-bit value of two zero bytes followed by the six station bytes, so on the big-endian CPU the first address byte lands in bits 47:40 (software expectation). No source records a station-register write together with a received unicast frame, so which comparison order the chip applies, or whether the published prose uses a different bit numbering, is **unknown**. Until it is settled, a model should compare in the driver order (first octet at bits 47:40), since every software write uses it (software expectation). A readback of the register does not settle it; writing an asymmetric address in the software-packed form and injecting one frame for that address and one for its byte-reversed twin on a part would.
 
 ## DMA addresses and the CRIME window
 
@@ -524,14 +527,14 @@ sixteen receive buffers after their stop and reset sequences. Packet data starts
 immediately before it, and status is the first doubleword of the first 256-byte bucket (MACE pp. 80 to 81; established). Whether the length in status
 includes the four-byte FCS: the O2 Ethernet datasheet calls it established (pp. 80 to 81), but the specification text read here (section 4.5.5) says only
 that the length "records the true length of the packet in bytes", and section 4.5.3 says software subtracts unwanted header bytes and the CRC from the
-checksum. Nothing there states the FCS is in the length, so this page's earlier "does not say, inferred from drivers" stands and the datasheet's
+checksum. Nothing there states the FCS is in the length, so the length rating is inferred from the drivers (software expectation) and the datasheet's
 "established" is not supported by the text.
 
 **Receive checksum.** NetBSD consumes the partial checksum: it subtracts network-order Ethernet header words and subtracts the CRC with a different
 byte arrangement when the frame length is odd (`if_mec.c:1746-1835`). The checksum field is named but not read by Linux (`meth.h:67-87`) or OpenBSD
 (`if_mec.c:201-220`). From NetBSD's consumer the pairing is network-order adjacent 16-bit words, with an odd last byte contributing in bits 15:8 and
 the low byte zero, and the sum covers the Ethernet bytes followed by the four FCS bytes, uncomplemented with carry folded (inferred); this refines the
-earlier "unknown" for byte pairing and odd-length handling.
+earlier "unknown" for byte pairing and odd-length handling; the rating is inferred.
 
 **Station address and interrupt route.** Linux (`ip32-setup.c:80-84`, `meth.c:99-110, 825-840`) and OpenBSD (`machdep.c:210-225`, `if_mec.c:420-430,
 663-687`) put the first octet in bits 47:40, while MACE p. 77 puts the first wire octet at bits 7:0 (conflict, already noted above, now with the
@@ -561,7 +564,8 @@ refilling to equality without write-one-to-clear and reading status on hardware.
 - Unknown: the receive DMA memory-error event. The specification gives a
   transmit memory-error flag and a receive FIFO overflow flag, but no receive
   memory-error flag.
-- Unknown: the DMA reset control that the pointer section refers to.
+- Unknown: the DMA reset that the specification's transmit pointer text (printed page 74) says clears the read pointer. The DMA control table lists
+  no such bit. Settled by: reading the transmit read alias after an isolated MAC core reset pulse, and after each DMA control write, on a part.
 - Unknown: whether a physical capture matches the packet mapping above. No
   capture of this register is in the repository.
 - Unknown: whether the DMA enable bits read back as zero after a fatal stop, and
