@@ -69,6 +69,11 @@ from = "DP83843 revision B datasheet, loopback register, PDF pp. 59-62 (printed 
 doc = "Loopback register. Reset zero is the value in the nominal table for copper, nibble-mode straps. Bits 13 to 7 are bypass bits that the datasheet marks strap-dependent, so the reset of those bits on a board depends on its straps; the board's straps are unverified. Bit 6 is a digital loopback selection that the register table marks reserved and read only, which conflicts with a prose section on the same bit; it has no field here."
 
 [registers.lbr.fields]
+bp_stretch = { bits = [14, 14], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 21", doc = "Bypass LED stretching: one makes the LEDs follow the internal value. Reset zero." }
+bp_4b5b = { bits = [13, 13], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 21", doc = "Bypass 4B5B encoding and 5B4B decoding. Latched from the SYMBOL strap at reset; software may write it afterwards." }
+bp_scr = { bits = [12, 12], grade = "established", from = "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21, and PHYCTRL bit 5, PDF p. 63 (printed p. 62)", doc = "Bypass scrambler and descrambler. Latched from the SYMBOL or FXEN strap at reset. While PHYCTRL FX_EN is set the part drives it internally." }
+bp_rx = { bits = [11, 11], grade = "established", from = "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21", doc = "Bypass the receive functions (descrambler and symbol decoding). Latched from the SYMBOL strap at reset." }
+bp_tx = { bits = [10, 10], grade = "established", from = "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21", doc = "Bypass the transmit functions (symbol encoder and scrambler). Latched from the SYMBOL strap at reset." }
 tw_loopback = { bits = [5, 5], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21", doc = "Twisted-pair (Twister) loopback enable. The datasheet says BMCR loopback sets it automatically." }
 endec_10_loopback = { bits = [4, 4], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21", doc = "10 Mb/s ENDEC loopback enable. The datasheet says BMCR loopback sets it automatically." }
 data_path_100 = { bits = [9, 7], grade = "established", from = "DP83843 revision B datasheet, PDF p. 34 (printed p. 33)", doc = "100 Mb/s data-path selection. Within the strap-dependent range 13 to 7. The datasheet says writing BMCR loopback returns this field to normal operation." }
@@ -86,3 +91,60 @@ doc = "10BASE-T status and control. Reset zero is the nominal-table value for co
 
 [registers.btscr.fields]
 full_duplex_or_repeater_readback = { bits = [7, 7], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21", doc = "Reads as one in full-duplex or repeater mode, per the datasheet. The datasheet text consulted does not give its value in other modes." }
+aui_tpi = { bits = [13, 13], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "Current TREX operating mode chosen by the autoswitch function: one for AUI, zero for TPI. Read only." }
+rx_serial = { bits = [12, 12], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "10BASE-T receive serial mode (one) or nibble mode (zero). Latched from the SERIAL10 strap at reset; software may write it afterwards. Serial mode is not supported at 100 Mb/s." }
+tx_serial = { bits = [11, 11], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "10BASE-T transmit serial mode (one) or nibble mode (zero). Latched from the SERIAL10 strap at reset; software may write it afterwards." }
+pol_ds = { bits = [10, 10], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "Polarity detection and correction disable. Reset zero." }
+autosw_en = { bits = [9, 9], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "AUI or TPI autoswitch enable. The datasheet says to keep autonegotiation off when it is on. Reset zero." }
+lp_ds = { bits = [8, 8], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "Link pulse disable: one ignores received link pulses and forces a good link. Reset zero." }
+ls_sel = { bits = [6, 6], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "Low squelch threshold select for long cables. Reset zero." }
+aui_sel = { bits = [5, 5], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "AUI interface select (one) or TPI (zero). Reset zero." }
+jab_ds = { bits = [4, 4], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "Jabber disable, effective in 10BASE-T full duplex or TREX loopback. Reset zero." }
+thin_sel = { bits = [3, 3], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "Drives the THIN pin as a general purpose select. Reset zero." }
+rx_filt_ds = { bits = [2, 2], grade = "established", from = "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22", doc = "TPI receive filter disable. Reset zero." }
+
+[registers.pcsr]
+offset = 0x16
+space = "mii"
+access = "rw"
+width = 16
+reset = "unknown"
+grade = "established"
+from = "DP83843 revision B datasheet, 100 Mb/s PCS configuration and status register, PDF pp. 57-59 (printed pp. 56-58), Table 20; register number from Table 5, PDF p. 46 (printed p. 45)"
+doc = "100 Mb/s PCS configuration and status. Every bit resets to zero except FEFI_EN (bit 14) and CIM_DIS (bit 5), which are latched from straps, and the read-only CIM_STATUS (bit 4), which reads zero. CIM_DIS latches the complement of the THIN/REPEATER strap, so a node strap gives one and the register reads 0x0020 (inferred: the board's strap is not held). The register is the PCS block of the 100 Mb/s path; none of it is needed for the MII management traffic a driver does."
+
+[registers.pcsr.fields]
+single_sd = { bits = [15, 15], grade = "established", from = "DP83843 revision B datasheet, PDF p. 57 (printed p. 56), Table 20", doc = "Single-ended signal detect enable. Reset zero." }
+fefi_en = { bits = [14, 14], grade = "established", from = "DP83843 revision B datasheet, PDF p. 57 (printed p. 56), Table 20", doc = "Far end fault indication mode, latched from a strap at reset. Read only and forced to zero while BMCR autonegotiation enable is set, and read only and forced to one while PHYCTRL FX_EN is set." }
+descr_to_rst = { bits = [13, 13], grade = "established", from = "DP83843 revision B datasheet, PDF p. 57 (printed p. 56), Table 20", doc = "Reset the descrambler time-out counter. Reset zero." }
+descr_to_sel = { bits = [12, 12], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "Descrambler time-out select: one is 2 ms, zero is 722 microseconds. Reset zero." }
+descr_to_dis = { bits = [11, 11], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "Descrambler time-out disable. Reset zero." }
+ld_scr_sd = { bits = [10, 10], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "Load the scrambler seed continuously. Reset zero." }
+tx_quiet = { bits = [9, 9], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "100 Mb/s transmit true quiet mode. Reset zero." }
+tx_pattern = { bits = [8, 7], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "100 Mb/s transmit test pattern: 0 normal, 1 FEFI pattern, 2 a 1.28 microsecond period pattern, 3 a 160 ns period pattern. Reset zero." }
+f_link_100 = { bits = [6, 6], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "Force a good 100 Mb/s link, a diagnostic. Reset zero." }
+cim_dis = { bits = [5, 5], grade = "established", from = "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20", doc = "Carrier integrity monitor disable: one for node or switch operation, zero for repeater operation. Latched at reset as the complement of the THIN/REPEATER strap; software may write it afterwards." }
+cim_status = { bits = [4, 4], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20", doc = "Carrier integrity monitor status: one for an unstable link. Read only, reset zero." }
+code_err = { bits = [3, 3], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20", doc = "Selects the RXD code reported with RX_ER for code errors: 5h when one, 6h when zero. Reset zero." }
+pme_err = { bits = [2, 2], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20", doc = "Selects the RXD code reported with RX_ER for premature end errors: 4h when one, 6h when zero. Reset zero." }
+link_err = { bits = [1, 1], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20", doc = "One reports link errors as 3h on RXD with RX_ER set. Reset zero." }
+pkt_err = { bits = [0, 0], grade = "established", from = "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20", doc = "One reports packet errors (722 microsecond time-out) as 2h on RXD with RX_ER set. Reset zero." }
+
+[registers.phyctrl]
+offset = 0x19
+space = "mii"
+access = "rw"
+width = 16
+reset = "unknown"
+grade = "established"
+from = "DP83843 revision B datasheet, PHY control register, PDF pp. 62-63 (printed pp. 61-62), Table 23; register number from Table 5, PDF p. 46 (printed p. 45)"
+doc = "PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (observed, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held)."
+
+[registers.phyctrl.fields]
+tw_eqsel = { bits = [13, 12], grade = "established", from = "DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23", doc = "TWISTER equalization select: 3 off, 2 on, 1 adaptive, 0 full adaptive. Reset zero." }
+tw_blw_ds = { bits = [11, 11], grade = "established", from = "DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23", doc = "TWISTER baseline wander feedback disable. Reset zero." }
+repeater = { bits = [9, 9], grade = "established", from = "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23", doc = "Repeater mode (one) or node mode (zero), latched from the REPEATER strap at reset. In repeater mode CRS follows receive activity only and the 10BASE-T heartbeat disable reads one." }
+led_txrx_mode = { bits = [8, 7], grade = "established", from = "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23", doc = "LED_TX and LED_RX function select. Value 3 makes LED_TX the interrupt output (active high); 2 shows carrier integrity status on LED_TX and the interrupt is active high; 1 shows carrier integrity status on LED_TX; 0 is normal. Reset zero." }
+led_dup_mode = { bits = [6, 6], grade = "established", from = "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23", doc = "LED_FDPOL function: one shows polarity reversal in 10BASE-T and full duplex in 100BASE-TX; zero shows full duplex in every mode. Reset zero." }
+fx_en = { bits = [5, 5], grade = "established", from = "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23", doc = "Fibre mode enable, latched from the FX_EN strap at reset and writable afterwards. While set, autonegotiation must be off and FEFI_EN and BP_SCR are driven internally." }
+phyaddr = { bits = [4, 0], grade = "established", from = "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23", doc = "PHY address, latched from the PHYAD pins at reset. A latched address of 0 sets BMCR isolate, but writing zero here later does not. That a software write here moves the address the part answers at is inferred: the datasheet marks the field read-write without stating the effect." }

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "8d5ca437e90248734cb54e922a124cf2ba5d1c698e8782ae4e9c09b4cb04c693",
+ "input_sha256": "5d32b53aec2a75177c3dd81a29087235da1e50cdb6303e242f0e4f25927d9d4b",
  "schema": "defs-flat/1",
  "source": "devices/dp83843/registers.toml",
  "profile": "public",
@@ -159,6 +159,155 @@
   {
    "unit": "dp83843",
    "kind": "register",
+   "name": "pcsr",
+   "offset": 22,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, 100 Mb/s PCS configuration and status register, PDF pp. 57-59 (printed pp. 56-58), Table 20; register number from Table 5, PDF p. 46 (printed p. 45)"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.single_sd",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 57 (printed p. 56), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.fefi_en",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 57 (printed p. 56), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.descr_to_rst",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 57 (printed p. 56), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.descr_to_sel",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.descr_to_dis",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.ld_scr_sd",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.tx_quiet",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.tx_pattern",
+   "hi": 8,
+   "lo": 7,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.f_link_100",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.cim_dis",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 58 (printed p. 57), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.cim_status",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.code_err",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.pme_err",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.link_err",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "pcsr.pkt_err",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 20"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "register",
    "name": "lbr",
    "offset": 23,
    "access": "rw",
@@ -169,6 +318,51 @@
    "reset": 0,
    "grade": "established",
    "from": "DP83843 revision B datasheet, loopback register, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "lbr.bp_stretch",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 21"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "lbr.bp_4b5b",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 59 (printed p. 58), Table 21"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "lbr.bp_scr",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21, and PHYCTRL bit 5, PDF p. 63 (printed p. 62)"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "lbr.bp_rx",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "lbr.bp_tx",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21"
   },
   {
    "unit": "dp83843",
@@ -214,11 +408,187 @@
   {
    "unit": "dp83843",
    "kind": "field",
+   "name": "btscr.aui_tpi",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.rx_serial",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.tx_serial",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.pol_ds",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.autosw_en",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.lp_ds",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
    "name": "btscr.full_duplex_or_repeater_readback",
    "hi": 7,
    "lo": 7,
    "grade": "established",
    "from": "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.ls_sel",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.aui_sel",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.jab_ds",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.thin_sel",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "btscr.rx_filt_ds",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "register",
+   "name": "phyctrl",
+   "offset": 25,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PHY control register, PDF pp. 62-63 (printed pp. 61-62), Table 23; register number from Table 5, PDF p. 46 (printed p. 45)"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.tw_eqsel",
+   "hi": 13,
+   "lo": 12,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.tw_blw_ds",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.repeater",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.led_txrx_mode",
+   "hi": 8,
+   "lo": 7,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.led_dup_mode",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.fx_en",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23"
+  },
+  {
+   "unit": "dp83843",
+   "kind": "field",
+   "name": "phyctrl.phyaddr",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23"
   }
  ]
 }

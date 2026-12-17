@@ -105,7 +105,8 @@ The DP83843 datasheet describes the restart in these terms. Each is established 
   The datasheet does not give their readback then. Route: an LBR readback on a physical part
   after a loopback write of one and then of zero.
 - **Unknown:** whether BMCR loopback cancels a pending restart request. The datasheet does not
-  say.
+  say. Route: write BMCR restart, then BMCR loopback within the break-link interval, and read BMCR and
+  BMSR across the next 4 seconds on a physical part.
 - **Conflict:** the prose on the LBR register describes a bit 6 digital loopback selection that
   clears on a write. Table 21 marks bit 6 reserved and read only. Neither reading is settled by the
   datasheet text consulted, so bit 6 has no field in `devices/dp83843/registers.toml`.
@@ -135,12 +136,38 @@ for the addresses themselves, settled by one read of register 8 on a physical pa
   define whether bit 9 reads back one, or whether negotiation completes, in that state. Route: a
   BMSR and BMCR readback on a physical part after a restart with power down set.
 
-## Strap-dependent bits and the mode readback
+## Registers 16h to 19h, strap bits and the mode readback
 
-- LBR bits 13 to 7 are bypass bits, and 10BTSCR bits 12 and 11 are serial bits. The datasheet
-  marks all of them strap-dependent (established). The board's straps are not verified, so
-  their reset values on the Origin 300 are unknown.
-- 10BTSCR bit 7 reads one in full-duplex or repeater mode (established, Table 21).
+Fields, access and reset values of the four registers are in `registers.toml`; this section holds what does not fit a
+field.
+
+- **PCSR (16h).** Table 20 (PDF pp. 57 to 59, printed pp. 56 to 58; established). All bits are read-write except
+  CIM_STATUS (bit 4, read only) and FEFI_EN (bit 14), which reads zero and ignores writes while BMCR bit 12 is set
+  and reads one and ignores writes while PHYCTRL bit 5 (FX_EN) is set. Bits 14 and 5 are the strap-latched bits;
+  CIM_DIS (bit 5) latches the complement of the THIN/REPEATER strap. For a node strap the register resets to
+  `0x0020` (inferred: this board's strap is not held). The register holds descrambler, transmit-test and
+  error-code controls for the 100 Mb/s path; a driver that only does MII management never touches it.
+- **LBR (17h).** Bit 14 (BP_STRETCH, bypass of LED stretching) is the one bit above the bypass range; bits 13 to 10
+  are bypass bits and bits 9 to 7 the 100 Mb/s data-path control (established, Table 21). Bit 12 is driven internally
+  while PHYCTRL bit 5 is set.
+- **10BTSCR (18h).** Bits 15, 14 and 13 are read only; bits 12 and 11 are the serial-mode straps; bit 9 enables
+  AUI/TPI autoswitch and bit 5 selects AUI (established, Table 22, PDF pp. 61 to 62).
+- **PHYCTRL (19h).** Bits 4 to 0 hold the PHY address latched from the PHYAD pins, bit 9 the repeater strap and
+  bit 5 the fibre strap (established, Table 23, PDF pp. 62 to 63). A latched address of zero sets BMCR isolate;
+  writing zero to the field afterwards does not. Whether the part moves to the newly written address on the MII is
+  inferred from the field being read-write (the datasheet states no effect); a read of 19h on the board would settle
+  it.
+- LBR bits 13 to 7, 10BTSCR bits 12 and 11, PHYCTRL bits 9 and 5 and PCSR bits 14 and 5 are the strap-latched bits
+  (established). The board's straps are not verified, so their reset values on the Origin 300 are unknown.
+- **What the part does with them set.** The datasheet defines each as a mode change and never says the link goes
+  down: 4B5B or scrambler bypass moves symbols or unscrambled data to the MII; the serial bits select 10 Mb/s serial
+  MII (not supported at 100 Mb/s); repeater makes CRS follow receive activity only; fibre mode needs autonegotiation
+  off; AUI selection and autoswitch choose the AUI port (all established). What BMSR link status reads in those modes
+  is not stated: unknown; a read of BMSR and PHYSTS on a part with each strap set would settle it. The QEMU model
+  reports the link down whenever any of the bypass, serial, autoswitch, AUI, repeater or fibre bits is set, because it
+  models none of those modes. That is an approximation, not part behaviour. No Origin software is known to set any of
+  them.
+- 10BTSCR bit 7 reads one in full-duplex or repeater mode (established, Table 22).
 
 ## Reset values
 
@@ -292,9 +319,16 @@ What the base I/O PROM expects of the PHY. Every item is a software expectation:
 
 Software reset by BMCR bit 15, a wait of at least 500 microseconds, then autonegotiation by BMCR bits 12 and 9,
 reading BMSR bit 5 and bit 2 for completion and link (established, datasheets for both parts; DP83840A
-section 3.10.3 and DP83843 Table 6). The Origin 200 firmware reads the status registers before it writes
-BMCR and expects the no-link bench state, which is why the emulated link comes up only on the first
-configuring write (software expectation, from the Origin 200 power-on diagnostic).
+section 3.10.3 and DP83843 Table 6). On the parts the link comes up when a partner answers; with no cable it stays
+down, and reading BMSR starts nothing (the datasheet gives a status read only the latched-low link clear, and the
+remote-fault clear, BMSR bit 4, Table 7). The Origin 200 power-on diagnostic reads the status registers before it writes
+BMCR and expects the no-link state (software expectation, from the Origin 200 power-on diagnostic).
+
+The QEMU model has no cable, so it invents link in two ways the parts do not have: a BMSR read with
+autonegotiation enabled starts a 2 second timer after which link reads up, and a BMCR write that neither isolates nor
+restarts negotiation brings link up at once. Both are approximations that keep the diagnostic's no-link read and still
+let a Linux driver see a link; they are not part behaviour. On the DP83843 a restart request instead runs the timed
+break-link and negotiation sequence in Autonegotiation restart.
 
 ## Timing and ordering
 
