@@ -30,7 +30,7 @@ Facts in this page are the manual's or the overview's unless marked otherwise. A
 - The physical address space is 36 bits. Extended user addressing covers 40 bits. With extended addressing off, the 32-bit segment and privilege view applies. Privileged and unmapped segment encodings follow the manual's chapter 6, not a blanket mask. Established (manual).
 - The manual's feature list gives a 200 MHz core for the µPD30500-200 (250 MHz for the 30500A-250) and an external bus up to 100 MHz (printed page 2). Established (manual). That is the processor's interface limit, not an O2 bus clock.
 - The overview says multiprocessor hooks exist (eight external signals), but the first production version lacks that support (page 7, "Scaleable for Multiple Processors"). Established for the overview only; the NEC manual does not mention it.
-- The manual's EC field gives processor-to-system divisors of codes 0 to 6 as 2 to 8. The overview describes multipliers of 2, 3 and 4. The two sources do not agree on the later ratios, so only the manual's table is recorded as its own claim. Unknown for ratios above 4 until a source settles them.
+- The manual's EC field gives processor-to-system divisors of codes 0 to 6 as 2 to 8. The overview describes multipliers of 2, 3 and 4. The manual's Table 6-12 (printed p. 130) lists all seven codes explicitly, so the divisors 2 to 8 are established for the NEC part; the overview is an older, shorter description that stops at 4 and contradicts nothing. What the board's strap puts in the stream for a given clock ratio is a separate matter and is not in either source.
 
 ## Joint TLB
 
@@ -101,7 +101,7 @@ The manual's Config fields, with bits and meaning. Each field is in [devices/r50
 - The mode word maps its secondary-presence bit to SC and its two size bits to SS. Established (manual pages 296–297).
 - Bits 31 and 3 read as zero in the manual's diagram. The prose calls bits 3:0 software controlled, while the diagram gives only K0 bits 2:0. Unknown: whether bit 3 is software writable.
 - There is no Config1 register on this part: the manual's CP0 register figure (Figure 6-7, printed p. 118) has Config only, at register 16, with no select field. Config1 is a later architecture register. Inferred from the figure.
-- SS code 3 is listed as "none" in the register table, and the mode word leaves that code reserved. Unknown for code 3. Codes 0 to 2 are not affected.
+- SS code 3 reads "None" in the manual's Config table (Table 6-12, printed p. 130: 00 512 KB, 01 1 MB, 10 2 MB, 11 None), and the mode word leaves that code reserved. So code 3 means no secondary cache as the Config table has it (established for the table); what the part does when the stream asks for it is unknown and settled by a processor whose stream sets SS to 3. Codes 0 to 2 are not affected.
 
 ## Status
 
@@ -154,7 +154,7 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
   - CEIL.W, CVT.W, FLOOR.W, ROUND.W or TRUNC.W with an output above 2^31-1 or below -2^31;
   - CVT.D or CVT.S from a 64-bit integer above 2^52-1 or below -2^52;
   - a MIPS IV floating-point instruction with XX clear in user mode.
-  The manual calls use of the exception for these conditions optional. The FS text in chapter 8 (Table 8-3) names the underflow and invalid-operation enables, while section 9.4.5 names underflow and inexact. Unknown which holds, settled by a flushed-denormal test with each enable set. Unknown too: rounding of results that do not trap, which needs the instruction pages of the FPU chapters read one by one.
+  The manual calls use of the exception for these conditions optional. The FS text in chapter 8 (Table 8-3 and the FS subsection, printed pp. 189-190) names the underflow and "illegal" (invalid-operation) enables, while section 9.4.5 (printed p. 211) names underflow and inexact. Both passages were re-read: 9.4.5 is the architecture's generic underflow text (it speaks of what the MIPS architecture requires), and Table 8-3 is the one written for the VR5000, so Table 8-3 is the likelier rule (inferred), but neither passage resolves the other. Unknown which holds, settled by a flushed-denormal test with each enable set. Unknown too: rounding of results that do not trap, which needs the instruction pages of the FPU chapters read one by one.
 
 ## Caches
 
@@ -168,7 +168,7 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 - The 128-line page invalidate covers 4 KiB, 128 lines of 32 bytes, and needs alignment. Established.
 - Secondary Index Store Tag takes its tag from the effective address. The primary tag operations do not. Established (manual CACHE table).
 - Unsupported combinations, uncached operands and absent-secondary operations are undefined in the manual. Unknown in every case.
-- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver uses physical indexing, a software expectation. A test with two virtual aliases of one physical line, differing above the page offset, would settle it.
+- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver treats it as physically indexed (`sc-r5k.c` says so in the comment on its page-invalidate routine, at the pinned commit), a software expectation. A test with two virtual aliases of one physical line, differing above the page offset, would settle it.
 
 ## Boot-mode stream
 
@@ -263,7 +263,7 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
 
 ## Software expectations
 
-- **IRIX kernel (6.5.7 source, read for this page; software expectation).** The kernel treats implementation `0x23` as the R5000 line, and sizes the secondary cache from Config as 512 KiB shifted left by SS when SC is clear, no secondary cache when SC is set. It carries two R5000 workarounds. One emulates the long-integer to floating-point conversions in software through the reserved-instruction trap, and runs only when PRId shows implementation `0x23` and major revision 1, so it matches the IDT item 11 revision split. The other is a user TLB-refill handler that executes a TLB probe before writing the entry and falls back to the general exception path when the probe finds a match, so a handler that would otherwise write a duplicate entry does not. The kernel's generic start-up enables that handler for `0x23` unconditionally. The probe matches the IDT item 4 workaround, which is an inference.
+- **IRIX kernel (6.5.7 source, read for this page; software expectation).** The kernel treats implementation `0x23` as the R5000 line, and sizes the secondary cache from Config as 512 KiB shifted left by SS when SC is clear, no secondary cache when SC is set. It carries two R5000 workarounds. One emulates the long-integer to floating-point conversions in software through the reserved-instruction trap, and runs only when PRId shows implementation `0x23` and major revision 1, so it matches the IDT item 11 revision split. The other is a user TLB-refill handler that executes a TLB probe before writing the entry and falls back to the general exception path when the probe finds a match, so a handler that would otherwise write a duplicate entry does not. The kernel's generic start-up enables that handler for `0x23` unconditionally. The probe matches the mechanism of the IDT item 4 workaround (probe in the refill handler, treat a hit as an invalid exception); the source builds that handler under a flag named for a BadVAddr work-around and never names the IDT erratum, and the IDT sheet does not mention BadVAddr, so that it is the item 4 fix remains an inference.
 - **O2 PROM:** see [the PROM's use of Config](../../platforms/ip32/prom-r5000.md#where-the-prom-writes-config). It forces K0 to 3, clears SE before cache work, and treats Count as half the pipeline clock.
 - **Public drivers (software expectation):** Linux and OpenBSD read the Config fields at the positions in the table above, size the primary caches as 4 KiB shifted left by IC and DC, and the secondary as 512 KiB shifted left by SS (`arch/mips/mm/c-r4k.c`, `sc-r5k.c`; `cache_r5k.c`).
 
@@ -294,7 +294,7 @@ Checklist: complete
 - **Silicon errata for the observed revision.** The NEC manual's Appendix F restrictions are on this page. The separate silicon errata the manual's history refers to were not located, and the IDT errata cover another vendor's part. Settled by that errata publication with a revision map to PRId.
 - **Secondary index addressing.** The manual's own pages disagree and the Linux driver assumes physical. Settled by a test with two virtual aliases of one physical line, or by a documented capture of an index operation on a known address.
 - **Config bit 3 and the K0 field.** Settled by the manual's own correction or a reviewed diagram.
-- **SS code 3 and the EC ratios above 4.** Settled by the owning register table or the processor's clock documentation.
+- **What the part does when the stream sets SS to 3.** The Config table gives "None"; the stream table reserves the code. Settled by a part whose stream asks for it, or the processor clock documentation.
 - **What XX clear does to the integer MIPS IV instructions, and the order of refusal against translation on the NEC part.** The floating-point case is answered under Status. Settled by a user-mode test on a part.
 - **Rounding of FP results that do not trap, and which enable the FS flush honours.** The trapping cases are listed under FCR31 and the FPU. Settled by the manual's per-instruction pages and a flushed-denormal test on a part.
 - **Per-instruction MIPS IV conformance beyond the exception rules above.** Settled by the manual's per-instruction pages read one by one, or by running a MIPS IV instruction test on a part.
