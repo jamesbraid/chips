@@ -51,7 +51,7 @@ The mode word is read at reset. Only its low 25 bits are copied into CP0 Config 
 ### HSTL output mode, bits 30:29
 
 - The field is two bits wide, at bits 30:29. Established (Table C-3, printed p. 358).
-- Each code picks an HSTL level for the system interface outputs and one for the secondary cache interface outputs. The codes are 00 = HSTL 1 for both, 01 = HSTL 1 for the system interface and HSTL 2 for the secondary cache, 10 = HSTL 2 for the system interface and HSTL 1 for the secondary cache, 11 = HSTL 2 for both. Established (Table C-3).
+- Bit 30 gives the HSTL class of the system interface output pins and bit 29 that of the secondary cache interface pins, 0 for HSTL 1 and 1 for HSTL 2. Established (Table 8-1 footnote, printed p. 183). On the R12000 the same bits are ODrainSys (bit 30, push-pull or open drain) and reserved (bit 29). So each code picks an HSTL level for the system interface outputs and one for the secondary cache interface outputs. The codes are 00 = HSTL 1 for both, 01 = HSTL 1 for the system interface and HSTL 2 for the secondary cache, 10 = HSTL 2 for the system interface and HSTL 1 for the secondary cache, 11 = HSTL 2 for both. Established (Table C-3).
 
 ## Syndrome register in CP0 register 25
 
@@ -120,7 +120,7 @@ Config BE (bit 15) selects big-endian operation from the boot mode, and the narr
 
 ## Error behaviour
 
-- A cache error graduates no further instructions until it is taken ("graduation inhibited on a cache error"). Established (NEC UM4 pp. 349 to 354, Appendix B.5 to B.19).
+- When a cache error is detected, all instruction graduation is inhibited from the following cycle, and the exception follows soon after. Established (NEC UM4 Appendix B.18, printed p. 353). The R10000 text has no such rule.
 - Error detection and correction are as the [secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md) describes; the A part additionally latches the syndrome of the most recent secondary-data error ([below](#syndrome-register-in-cp0-register-25)).
 
 ## Floating-point arithmetic

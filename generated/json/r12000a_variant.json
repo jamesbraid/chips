@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "019c253194952249dda2835ac68a2da35d33264a94d145f92e77c60fe0e8a304",
+ "input_sha256": "c4b007be4e9baa3f3428941511c1893fb2c949de4acb2e3f39df87323a6755fd",
  "schema": "defs-flat/1",
  "source": "devices/r12000a_variant/registers.toml",
  "profile": "public",
@@ -12,7 +12,8 @@
    "name": "MODE_HSTL_MASK",
    "value": 1610612736,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 358, Table C-3"
   },
   {
    "unit": "r12000a_variant",
@@ -20,7 +21,8 @@
    "name": "MODE_HSTL_SHIFT",
    "value": 29,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 358, Table C-3"
   },
   {
    "unit": "r12000a_variant",
@@ -28,7 +30,8 @@
    "name": "MODE_SCCLKDIV_MASK",
    "value": 3670016,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-2"
   },
   {
    "unit": "r12000a_variant",
@@ -36,7 +39,8 @@
    "name": "MODE_SCCLKDIV_SHIFT",
    "value": 19,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-2"
   },
   {
    "unit": "r12000a_variant",
@@ -44,7 +48,8 @@
    "name": "MODE_SCCLKDIV_TEST_CODE",
    "value": 7,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-2"
   },
   {
    "unit": "r12000a_variant",
@@ -52,7 +57,8 @@
    "name": "MODE_SYSCLKDIV_CODE_A_ONLY",
    "value": 12,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-1"
   },
   {
    "unit": "r12000a_variant",
@@ -60,7 +66,8 @@
    "name": "MODE_SYSCLKDIV_MASK",
    "value": 7680,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-1"
   },
   {
    "unit": "r12000a_variant",
@@ -68,7 +75,8 @@
    "name": "MODE_SYSCLKDIV_SHIFT",
    "value": 9,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-1"
   },
   {
    "unit": "r12000a_variant",
@@ -76,7 +84,8 @@
    "name": "PERF_CTL0_SYNDROME_MASK",
    "value": 4286578688,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed pages 247 and 358, section C.2"
   },
   {
    "unit": "r12000a_variant",
@@ -84,7 +93,8 @@
    "name": "PERF_CTL0_SYNDROME_SHIFT",
    "value": 23,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed pages 247 and 358, section C.2"
   }
  ]
 }

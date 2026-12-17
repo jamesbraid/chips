@@ -1,7 +1,7 @@
 """generated from devices/r12000a_variant/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 019c253194952249dda2835ac68a2da35d33264a94d145f92e77c60fe0e8a304
+input sha256 c4b007be4e9baa3f3428941511c1893fb2c949de4acb2e3f39df87323a6755fd
 R12000A mode-bit fields and performance control 0 syndrome field"""
 
 UNIT = 'r12000a_variant'
