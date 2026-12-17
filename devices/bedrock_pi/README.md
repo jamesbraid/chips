@@ -110,6 +110,8 @@ so is whether the register is anything but zero in practice; a Bedrock specifica
   has the same layout and checks, and the header does not say why there are two.
 - Bank 0 bit 1 and bit 2 are the graphics interrupts for CPU A and CPU B. Hardware sets them and software clears them.
 - Bank 0 bit 3 is the page migration bit. The header says only one processor per Bedrock should enable it.
+- Bank 0 bit 0 is general (the header gives it no name). Bit 4 is the header's UART bit (`uart_ucntrl`), whose comment
+  describes nothing; see [Ordering and interrupt line behaviour](#ordering-and-interrupt-line-behaviour).
 - Bank 0 bits 5 and 6 come from the CPU-to-CPU pending registers.
 - Bank 0 bits 63 to 7 are general; the header gives them no hardware source, so software chooses which bit means what. Three
   schemes appear and do not run together: the PROM's launch wait uses bits 10 (slot A) and 11 (slot B) of the target's own
@@ -163,7 +165,8 @@ so is whether the register is anything but zero in practice; a Bedrock specifica
 
 ## Graphics credits
 
-Each processor has a graphics page, a credit counter, a bias, an interrupt counter and an interrupt compare. A separate
+Each processor has a graphics page, a credit counter, a bias, an interrupt counter and an interrupt compare (the credit counter
+and bias are 12 bits, the interrupt counter and compare 26 bits, from the header's layout). A separate
 credit mode register switches the counter from counting doublewords to counting transactions. The header gives these
 comments, which describe behaviour and so are graded inferred:
 
@@ -176,6 +179,9 @@ comments, which describe behaviour and so are graded inferred:
   when the credit counter rises above the bias. It counts one per clock while the credit counter is at or below zero.
   The clock rate is not given.
 - The header does not say which pending bit carries the flow-control interrupt, or how long write-ready stays withheld.
+  IRIX attaches its high-water handler to bank 0 bit 1 + slot, the header's graphics interrupt (software expectation, see
+  [IRIX graphics flow control](#irix-graphics-flow-control-interrupt-programming-and-page-migration)), so that is the
+  likely bit; that hardware sets it at the credit crossing is not held.
 - **No read hold (inferred, from absence).** Neither the header's comments nor any shipped code read says that a processor load of
   a credit counter is held or delayed; the comments describe only write-ready being withheld for stores. What a load returns while stores
   are in flight is **unknown**. A model that stalls such a load is a model mechanism, not a hardware fact: label it an approximation
