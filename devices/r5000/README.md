@@ -11,7 +11,10 @@ This is the processor's interface, not an SGI board's. Nothing here was read fro
 - NEC, *VR5000/VR5000A 64-/32-bit Microprocessor User's Manual*, U11761EJ6V0UM00, sixth edition, April 2001. It covers the µPD30500 and µPD30500A. Page numbers below are from that edition. Its facts are established for those parts. Whether a given SGI assembly carries one of them is not established. A legible part marking or a primary fitment record would settle that.
 - MIPS Technologies, *MIPS R5000 Microprocessor Technical Backgrounder*, an undated 13-page overview. Its pages 1 to 9 agree with the manual on the core, cache, TLB, ISA and clock interface facts on this page.
 - *MIPS IV Instruction Set*, revision 3.2, SGI 007-2597-001, September 1995. Only its identity was checked. Per-instruction rounding and exception cases are not taken from it.
+- NEC, *VR5000, VR10000 64-bit Microprocessor Instruction User's Manual*, U12754EJ1V0UMJ1, first edition, August 2000. Used only for the MIPS IV instruction list and each instruction's listed exceptions.
 - One public `hinv` capture of an O2 (R5000 180 MHz): `CPU: MIPS R5000 Processor Chip Revision: 2.1` and `FPU: ... Revision: 1.0`. It prints revision numbers only, so the full PRId and FCR0 words are composed with the manual's implementation byte and graded inferred. The earlier text cited Usenet owner reports with no message identifiers; those could not be found and are not relied on.
+
+The QED RM5271 on the O2's 300 MHz module is on [its own page](../rm5271/README.md). Nothing here carries to it unless that page says so: the QED data sheet gives no CP0 layouts and points to a family manual that is not held.
 
 Facts in this page are the manual's or the overview's unless marked otherwise. An inferred grade means a reported value, not a manual statement.
 
@@ -26,7 +29,7 @@ Facts in this page are the manual's or the overview's unless marked otherwise. A
 - The ISA is MIPS IV, with MIPS I to III compatibility (manual section 6.2.2, printed page 104) and 64-bit integer registers. Established (manual).
 - The physical address space is 36 bits. Extended user addressing covers 40 bits. With extended addressing off, the 32-bit segment and privilege view applies. Privileged and unmapped segment encodings follow the manual's chapter 6, not a blanket mask. Established (manual).
 - The manual's feature list gives a 200 MHz core for the µPD30500-200 (250 MHz for the 30500A-250) and an external bus up to 100 MHz (printed page 2). Established (manual). That is the processor's interface limit, not an O2 bus clock.
-- The overview says multiprocessor hooks exist, but the first production version lacks that support. Overview only; the overview could not be located in our holdings for this verification, so this is unverified.
+- The overview says multiprocessor hooks exist (eight external signals), but the first production version lacks that support (page 7, "Scaleable for Multiple Processors"). Established for the overview only; the NEC manual does not mention it.
 - The manual's EC field gives processor-to-system divisors of codes 0 to 6 as 2 to 8. The overview describes multipliers of 2, 3 and 4. The two sources do not agree on the later ratios, so only the manual's table is recorded as its own claim. Unknown for ratios above 4 until a source settles them.
 
 ## Joint TLB
@@ -46,6 +49,23 @@ Facts in this page are the manual's or the overview's unless marked otherwise. A
 
 - Cold reset sets Wired to zero and Random to 47, the top of the 48-entry range. Established (manual pages 161–163).
 
+The other TLB-related registers (manual printed pp. 119-125 and 140-141), established. Reserved bits read zero and must be written zero.
+
+| Register | 32-bit mode | 64-bit mode |
+|---|---|---|
+| Index (0) | P bit 31 (set when the last TLBP failed), bits 30:6 zero, Index 5:0 | same |
+| Random (1) | read-only, bits 31:6 zero, Random 5:0, from Wired up to 47 | same |
+| EntryLo0 (2), EntryLo1 (3) | bits 31:30 zero, PFN 29:6, C 5:3, D 2, V 1, G 0 | bits 63:30 zero, then the same fields |
+| Context (4) | PTEBase 31:23, BadVPN2 22:4, bits 3:0 zero | PTEBase 63:23, BadVPN2 22:4, bits 3:0 zero |
+| BadVAddr (8) | read-only, 32-bit address | read-only, 64-bit address |
+| EntryHi (10) | VPN2 31:13, bits 12:8 zero, ASID 7:0 | R 63:62, fill 61:40, VPN2 39:13, bits 12:8 zero, ASID 7:0 |
+
+- Random also reloads to 47 when Wired is written (manual p. 125).
+- Context BadVPN2 holds bits 31:13 of the failing address, loaded by hardware on a TLB refill, invalid or modified exception. PTEBase is software's.
+- BadVAddr is loaded by TLB refill, TLB invalid, TLB modified and address error exceptions, not by a bus error.
+- EntryLo C field (Table 6-6, printed p. 123): 0 cacheable non-coherent write-through, no write allocate; 1 the same with write allocate; 2 uncached; 3 cacheable non-coherent; 4 to 7 reserved.
+- The manual has no Watch register pair: its CP0 register figure (Figure 6-7, printed p. 118) lacks registers 18 and 19 and the text never mentions Watch. Inferred from that absence, so whether the part implements them is unknown. The O2 PROM writes zero to both and never reads them on an R5000 (see [the PROM page](../../platforms/ip32/prom-r5000.md#watch-registers-on-the-r5000-route)).
+
 ## Reset entries
 
 - **Cold reset** starts at `0xffffffffbfc00000`, an unmapped, uncached address. It sets ERL and BEV and clears SR. Wired and Random are set as above. Other values are undefined, except the Config fields the manual loads from the boot mode stream. Established (manual pages 161–163).
@@ -53,7 +73,7 @@ Facts in this page are the manual's or the overview's unless marked otherwise. A
 - **NMI** uses the same vector and the same ErrorEPC and Status changes as soft reset. It keeps register contents, and cache and memory state too. Established (manual pages 162–163). The shared vector does not make an NMI a cold reset.
 - A soft reset or NMI changes Status by ORing in ERL, BEV and SR, which is `0x00500004`. No other Status bit changes. Bit 19 is reserved in the manual, which gives it no NMI meaning. Established.
 - A warm entry keeps Config, the general registers, HI and LO, the floating-point registers and FCR31, EPC and Cause, LLAddr, and the TLB. Established as the manual's register retention rule.
-- The reset values of Config K0 (bits 2:0) and SE (bit 12) are undefined in the manual. So are Status bits that no reset entry sets. Established as undefined. Software must write them before relying on them.
+- The reset values of Config K0 (bits 2:0) and SE (bit 12) are undefined in the manual. So are Status bits that no reset entry sets. Established as undefined. Software must write them before relying on them. The PageMask value after reset is not stated either. An emulator has to pick values for all of these, and a pick is an approximation, not a hardware reset value. The manual's own reset pseudo-code (Figure 7-13, printed p. 155) lists a Config word whose fields do not fit 32 bits and do not match the Config figure, so it is not used here.
 
 ## Config
 
@@ -80,14 +100,30 @@ The manual's Config fields, with bits and meaning. Each field is in [devices/r50
 
 - The mode word maps its secondary-presence bit to SC and its two size bits to SS. Established (manual pages 296–297).
 - Bits 31 and 3 read as zero in the manual's diagram. The prose calls bits 3:0 software controlled, while the diagram gives only K0 bits 2:0. Unknown: whether bit 3 is software writable.
+- There is no Config1 register on this part: the manual's CP0 register figure (Figure 6-7, printed p. 118) has Config only, at register 16, with no select field. Config1 is a later architecture register. Inferred from the figure.
 - SS code 3 is listed as "none" in the register table, and the mode word leaves that code reserved. Unknown for code 3. Codes 0 to 2 are not affected.
 
 ## Status
 
 - Implemented fields, with their bits: XX 31, CU2:0 30:28, FR 26, RE 25, BEV 22, SR 20, CE 17, DE 16, IM7:0 15:8, KX 7, SX 6, UX 5, KSU 4:3, ERL 2, EXL 1, IE 0. Their union is `0xf653ffff`. Bits 27, 24:23, 21 and 19:18 are reserved. Established (manual pages 143–146, Tables 7-3 and 7-4).
-- **XX** is the user-mode MIPS IV enable (Table 6-1, printed page 103; section 6.2.3, page 104; Table 7-3, page 144). Page 104 adds that in kernel mode all instructions are always valid, so XX does not disable MIPS IV there. Established. The earlier text said that with XX clear every MIPS IV operation is refused, in both COP1 and COP1X encodings, before operand execution, translation or any operand access. The manual pages read do not say any of that, so it is dropped. Which instructions count as MIPS IV, and the order of that refusal against translation, are unknown.
-- Unknown: the exception type the manual raises for a disabled floating-point operation. The manual establishes that the operation is refused, but does not settle which exception it raises.
+- **XX** is the user-mode MIPS IV enable (Table 6-1, printed page 103; section 6.2.3, page 104; Table 7-3, page 144). Page 104 adds that in kernel mode all instructions are always valid, so XX does not disable MIPS IV there. Established.
+- The MIPS IV additions are the ones in the manual's Table 3-3 (printed pp. 65-66): BC1F, BC1T, BC1FL and BC1TL and C.cond.fmt with a condition code, LWXC1, LDXC1, SWXC1 and SDXC1, MADD, MSUB, NMADD and NMSUB, MOVF, MOVT, MOVN and MOVZ with their .fmt forms, RECIP and RSQRT, and PREF and PREFX (no-ops on this part, footnote a). Established.
+- With XX clear in user mode, a MIPS IV floating-point instruction raises the Unimplemented Operation exception: Cause E set in FCR31, the FPE exception code, and the kernel emulates the instruction (manual section 9.4.6, printed p. 212, and section 7.3.17). Established. The IDT errata (items 2 and 6) say the same for LWXC1, LDXC1, SWXC1 and SDXC1.
+- Order against translation: on the first IDT silicon those four indexed accesses could raise TLB and address errors before the refusal, and the errata fix that in revision 2. So the refusal comes first on revision 2 and later of the IDT part (established for that part). The NEC manual does not say, so it is unknown for the NEC part.
+- The manual does not say what XX clear does to the integer MIPS IV instructions (MOVN, MOVZ, MOVF, MOVT). The NEC instruction manual lists Reserved Instruction among their exceptions (MOVN, printed p. 135), which is the plain reading of a refusal (inferred). A user-mode MOVN with XX clear, run on a part, would settle it.
 - IM1 and IM0 are the software interrupts. IM7 to IM2 are the six external inputs. Established.
+
+## WAIT
+
+WAIT enters standby mode (COP0 instruction, function `0x20`; manual printed p. 84, chapter 18 pp. 303-304). Established. It takes a Coprocessor Unusable exception when CP0 is not usable. If the SysAD bus is idle when WAIT finishes its last pipeline stage, the pipeline clock stops; otherwise WAIT is a no-op. Any of `Int*[5:0]`, `NMI*`, `Reset*`, `ExtRqst*`, `ColdReset*` or the internal timer interrupt ends standby, and the manual attaches no condition on Status IE or IM to that wake-up, so a masked interrupt still wakes the processor. Established as the manual's text; the masked case is the plain reading (inferred). Standby is not a state software can read.
+
+## Cause, EPC, Count and Compare layouts
+
+Established (manual printed pp. 142-149).
+
+- **Cause (13):** BD bit 31 (exception in a branch delay slot), CE bits 29:28 (coprocessor number on a Coprocessor Unusable exception), IP7:IP0 bits 15:8, ExcCode bits 6:2, every other bit zero. Only IP1:IP0 are writable, as the software interrupt requests. ExcCode: 0 Int, 1 Mod, 2 TLBL, 3 TLBS, 4 AdEL, 5 AdES, 6 IBE, 7 DBE, 8 Sys, 9 Bp, 10 RI, 11 CpU, 12 Ov, 13 Tr, 15 FPE; 14 and 16 to 31 are reserved.
+- **EPC (14):** read/write, holds the restart address, or the preceding branch or jump when BD is set. The processor does not write EPC while Status EXL is set. 32 or 64 bits wide with the addressing mode.
+- **Count (9)** and **Compare (11):** 32-bit. Compare is write-only in normal use (readable for diagnostics), and a write clears the timer interrupt (see Count and Compare below).
 
 ## ErrorEPC
 
@@ -109,21 +145,30 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 - The FPU has single and double IEEE operations, FR-dependent register views, rounding control, condition codes, flags, enables and causes. Established (manual chapters 8 and 9).
 - FS: with FS set and the underflow and invalid-operation enables clear, a denormalised result is flushed instead of raising Unimplemented Operation; the flushed value is zero or the minimum normalised value, chosen by rounding mode (manual Table 8-4). A MADD, MSUB, NMADD or NMSUB whose intermediate multiply result is denormalised raises Unimplemented Operation whatever FS says. Established (manual Table 8-3 and the Control/Status FS description, printed pp. 188-190).
 - An Unimplemented Operation sets Cause bit E in FCR31 and uses the common vector with the FPE exception code; the manual tells the kernel to emulate the instruction. Established (manual sections 7.3.17 and 9.4.6).
-- The manual documents an unimplemented-operation exception for certain computations and conversions, and for the exceptional multiplication part of multiply-add operations. Established that the class exists (manual page 211). Unknown: which individual cases raise it, which needs the per-instruction source.
+- Operations that raise Unimplemented Operation, all established (manual section 9.4.6, printed pp. 211-212; the trap cannot be disabled and the operands are left unchanged):
+  - a denormalised or quiet NaN operand of a computational or convert instruction (compares and moves do not trap);
+  - a denormalised result, or underflow, when the underflow or inexact enable is set or FS is clear;
+  - a reserved opcode, an unimplemented format, or an operation invalid for its format such as CVT.S.S;
+  - MADD, MSUB, NMADD or NMSUB whose multiply part overflows, underflows or is denormalised;
+  - CEIL.L, CVT.L, FLOOR.L, ROUND.L or TRUNC.L with an output above 2^53-1 or below -2^53;
+  - CEIL.W, CVT.W, FLOOR.W, ROUND.W or TRUNC.W with an output above 2^31-1 or below -2^31;
+  - CVT.D or CVT.S from a 64-bit integer above 2^52-1 or below -2^52;
+  - a MIPS IV floating-point instruction with XX clear in user mode.
+  The manual calls use of the exception for these conditions optional. The FS text in chapter 8 (Table 8-3) names the underflow and invalid-operation enables, while section 9.4.5 names underflow and inexact. Unknown which holds, settled by a flushed-denormal test with each enable set. Unknown too: rounding of results that do not trap, which needs the instruction pages of the FPU chapters read one by one.
 
 ## Caches
 
 - Primary instruction and data caches: 32 KiB each, two-way, 32-byte lines, 512 sets each. Established (manual and overview).
 - Both primary caches are indexed with a virtual address and checked with a physical tag. A primary tag holds physical address bits 35:12 as `PTag` (24 bits), with even parity over the tag and a two-bit `PState`. Each 64-bit data doubleword carries 8 even-parity bits (`DataP`). The data cache can run write-back or write-through. Established (VR5000/VR5000A manual U11761EJ6V0UM, printed pp. 228 and 229, Figures 12-3 and 12-4). This differs from the R10000 in line size (the R10000's instruction lines are 64 bytes, [R10000 cache page](../../platforms/ip32/cpu-cache.md#primary-caches)), so R10000 line, index and secondary rules do not carry over to an R5000 module.
-- The optional external secondary cache is direct-mapped, has an 8-word (32-byte) line and is 512 KiB, 1 MiB or 2 MiB. It is described as indexed with a virtual address and checked with a physical tag. Its tag word holds `VIdx` (the virtual index of the associated primary line, virtual address bits 14:12), a 3-bit `SState` and `STag` (physical address bits 35:17); each doubleword carries 8 even-parity bits. Established (printed p. 230, Figure 12-5). The "virtually indexed" wording is the statement the bullet above on the physical-versus-virtual secondary index calls conflicting; this one adds the tag layout and does not settle it.
+- The optional external secondary cache is direct-mapped, has an 8-word (32-byte) line and is 512 KiB, 1 MiB or 2 MiB. It is described as indexed with a virtual address and checked with a physical tag. Its tag word holds `VIdx` (the virtual index of the associated primary line, virtual address bits 14:12), a 3-bit `SState` and `STag` (physical address bits 35:17); each doubleword carries 8 even-parity bits. Established (printed p. 230, Figure 12-5). The "virtually indexed" wording is the statement the bullet above on the physical-versus-virtual secondary index is the one the Unknown bullet below calls conflicting; this one adds the tag layout and does not settle it.
 - Primary Index operations take the set from virtual address bits 13:5 and the way from bit 14. Established (manual pages 72–74).
 - The secondary cache is direct-mapped, with 32-byte lines and the sizes in the Config table above. Established (manual).
-- The secondary cache can run write-through or write-back. The manual has a secondary cache write-through protocol (section 16.5, printed page 285); the overview's page 7 statement could not be re-read.
-- The CACHE table includes primary index invalidate and writeback-invalidate, index load and store of the tag, create-dirty-exclusive, hit invalidate and writeback, instruction fill, secondary flash invalidate, secondary tag operations, and a 128-line page invalidate. Established (manual CACHE table; the packet did not record its page).
+- The NEC manual describes only a write-through secondary cache: chapter 13 calls it "a unified, write-through secondary cache" (printed p. 231), and a secondary write is a block write to both the cache and the external agent (section 16.1.2, printed p. 285). Established for the VR5000. The MIPS overview ("Secondary Cache Support", page 7) says the secondary interface supports both write-through and write-back transfer protocols. That describes the MIPS part, so a write-back secondary is not established for the VR5000.
+- The CACHE table includes primary index invalidate and writeback-invalidate, index load and store of the tag, create-dirty-exclusive, hit invalidate and writeback, instruction fill, secondary flash invalidate, secondary tag operations, and a 128-line page invalidate. Established (manual CACHE table, printed pp. 72-74).
 - The 128-line page invalidate covers 4 KiB, 128 lines of 32 bytes, and needs alignment. Established.
 - Secondary Index Store Tag takes its tag from the effective address. The primary tag operations do not. Established (manual CACHE table).
 - Unsupported combinations, uncached operands and absent-secondary operations are undefined in the manual. Unknown in every case.
-- Unknown: whether the secondary index uses physical or virtual address bits. Manual pages 72–74 describe a physical index. Page 230 calls the secondary cache virtually indexed. The public Linux cache driver uses physical indexing, which is a software expectation, not a manual statement. The sources conflict.
+- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver uses physical indexing, a software expectation. A test with two virtual aliases of one physical line, differing above the page offset, would settle it.
 
 ## Boot-mode stream
 
@@ -206,13 +251,13 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
 
 - The manual's Appendix D lists VR5000 against VR5000A: 150/180/200 MHz against 250/266 MHz, multipliers 2 to 8 against 2 to 8 with 2.5 at a 100 MHz SysClock, a 3.3 V supply against a 2.4 to 2.6 V core, and a 223-pin PGA or 272-pin BGA against 272-pin BGA. Established (printed p. 318).
 - **Restrictions in the NEC manual (Appendix F, printed pp. 321-322), established for the VR5000:** a load-linked that hits the data TLB leaves the virtual address in LLAddr, not the physical address (this conflicts with the LLAddr description above, so the description holds only for loads that miss the data TLB); CacheErr bit 2 reads zero; the NMI cancellation described under [Interrupts](#interrupts-and-the-interrupt-register); and an LL or LLD to a 64-bit kernel `xkphys` address issues an uncached read, so a dirty line is ignored and the program must write the line back first (`CACHE Hit_Writeback_D` then `LL`).
-- **IDT79R5000 errata, revision 1.2, July 1996, pp. 1-2.** Established for the IDT part. Carried from an earlier reading and not re-read for this page. Whether the NEC part has the same errata is unknown, and the errata does not say whether its "Rev 2" is PRId major revision 2.
+- **IDT79R5000 errata, revision 1.2, July 1996, pp. 1-2.** Established for the IDT part; each item below was checked against the errata sheet. Whether the NEC part has the same errata is unknown, and the errata does not say whether its "Rev 2" is PRId major revision 2.
   - Items 1 and 5: a load-linked that hits the data TLB leaves the virtual address in LLAddr. Not to be fixed. This is the same restriction as the NEC manual's first.
   - Item 4: at the last instruction of a page, a load or store whose target has a matching invalid JTLB entry and whose next page is unmapped takes a TLB refill instead of an invalid exception. Workaround: probe for a matching entry in the refill handler and treat a hit as an invalid exception. Fixed in Rev 2.
   - Items 2 and 6: with MIPS IV disabled in user mode, indexed floating-point loads and stores can raise TLB and address errors although they are refused with the unimplemented exception. Fixed in Rev 2.
   - Items 3 and 7: CacheErr bit 2 always reads zero. Not fixed.
   - Item 8: the integer multiplier needs stream bit 37 set. Fixed in Rev 2 (compare the stream table above, which says bit 37 must be set on revision 2.x or lower of the NEC part).
-  - Items 9 and 10: bus and secondary-cache hang or tag-lookup errors. Fixed in Rev 2.
+  - Item 9: with an instruction-cache miss pending, an external write on SysAD can give false instruction-tag parity errors or a hang. Item 10: after a bus error on an uncached reference with the secondary cache enabled, the next secondary access does its tag lookup wrongly. Both fixed in Rev 2.
   - Item 11: long-integer to floating-point conversion fails to trap for some magnitudes above 2^52. Fixed in Rev 2.
 - The observed O2 part has PRId revision 2.1, so a revision-1.x-only workaround does not apply to it by the IRIX test described below.
 
@@ -247,12 +292,12 @@ Checklist: complete
 
 - **Which NEC part an SGI assembly carries.** A legible part marking or a primary fitment record. The manual covers the µPD30500 and µPD30500A only.
 - **Silicon errata for the observed revision.** The NEC manual's Appendix F restrictions are on this page. The separate silicon errata the manual's history refers to were not located, and the IDT errata cover another vendor's part. Settled by that errata publication with a revision map to PRId.
-- **Secondary index addressing.** The manual's own pages and the Linux driver disagree. Settled by a manual statement that resolves the conflict, or a documented capture of an index operation on a known address.
+- **Secondary index addressing.** The manual's own pages disagree and the Linux driver assumes physical. Settled by a test with two virtual aliases of one physical line, or by a documented capture of an index operation on a known address.
 - **Config bit 3 and the K0 field.** Settled by the manual's own correction or a reviewed diagram.
 - **SS code 3 and the EC ratios above 4.** Settled by the owning register table or the processor's clock documentation.
-- **The exception raised for a disabled floating-point operation (XX clear in user mode).** Settled by the manual's exception table for that case.
-- **Which FP operations raise the unimplemented exception, and the exact per-instruction rounding and exception cases.** Settled by the per-instruction source and the applicable errata.
-- **Full MIPS IV instruction conformance.** Needs the instruction reference's per-instruction text, which the packet did not read.
+- **What XX clear does to the integer MIPS IV instructions, and the order of refusal against translation on the NEC part.** The floating-point case is answered under Status. Settled by a user-mode test on a part.
+- **Rounding of FP results that do not trap, and which enable the FS flush honours.** The trapping cases are listed under FCR31 and the FPU. Settled by the manual's per-instruction pages and a flushed-denormal test on a part.
+- **Per-instruction MIPS IV conformance beyond the exception rules above.** Settled by the manual's per-instruction pages read one by one, or by running a MIPS IV instruction test on a part.
 - **Reset values of K0, SE and the Status bits that no reset entry sets.** Undefined in the manual. Settled only by a raw read after cold reset, before firmware runs, on a part with a known marking.
 - **Cache diagnostic operations and secondary-cache error behaviour.** CacheErr, ECC and the Cache Error exception are under [Error behaviour](#error-behaviour). The behaviour of the diagnostic CACHE operations on a real part, and what the secondary cache does on a parity error, are not covered. Settled by a diagnostic capture on a part, or by the secondary-cache chapters of the manual read in full.
 - **Which Count rate an O2 uses.** The rate is stream bit 18 and is not in Config. The O2 PROM and IRIX assume half rate (software expectation, see [Software expectations](#software-expectations)). Settled by a measured Count against a known clock, or the module's stream.
