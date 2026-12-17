@@ -21984,7 +21984,7 @@
 {"doc":"platforms/ip32/prom-firmware-memory.md#assertion-and-panic-established-for-the-strings-and-the-flow-read","grade":"named-only","row":106932,"section":"Assertion and panic (established for the strings and the flow read)","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":106935,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hpc3/README.md#register-map","grade":"named-only","row":106937,"section":"Register map","state":"To do"}
-{"doc":"generated/c/bedrock_md.h:755","grade":"named-only","row":106940,"section":"","state":"To do"}
+{"doc":"generated/c/bedrock_md.h:918","grade":"named-only","row":106940,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":106941,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":106942,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":106949,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}

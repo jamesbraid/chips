@@ -30,7 +30,7 @@ SCRUB_BACKDOOR_EIGHTHS = { value = 4, grade = "established", doc = "The ECC scru
 PAGE_COUNTER_OFFSET = { value = 8, grade = "established", doc = "Offset of the page-counter entry from the directory word, per the public SN1 address header. The counter's fields are not given." }
 PROTECTION_ENTRY_OFFSET = { value = 0x408, grade = "established", doc = "Offset of the protection entry from the directory base, per the public SN1 address header. Its meaning is not given." }
 REFRESH_CYCLES_PER_4096 = { value = 3125, grade = "established", doc = "Threshold in Bedrock clocks that the header's comment gives for 4096 refreshes per 64 ms. The header gives this as the comment's own arithmetic." }
-REFRESH_INTERVAL_BOOK_NS = { value = 8000, grade = "established", doc = "The Origin 3000 architecture book says the interface refreshes the DIMMs about every 8 microseconds. This disagrees with the 3125-cycle threshold, which is about 15.6 microseconds at 200 MHz. The clock rate is inferred, and the conflict is unresolved." }
+REFRESH_INTERVAL_BOOK_NS = { value = 8000, grade = "established", doc = "The Origin 3000 architecture book says the interface refreshes the DIMMs about every 8 microseconds. The header's 3125-cycle threshold is 15.6 microseconds at the 200 MHz clock the PROM reports, which is 64 ms over 4096 refreshes; 8 microseconds is 64 ms over 8192. Inferred: the two figures are for DRAM parts with 4096 and 8192 refreshes per window, and the PROM writes the 8 microsecond value normally and doubles it for smaller DIMMs." }
 INTR_CORRECTABLE_MEM_BIT = { value = 61, grade = "established", doc = "Level-1 interrupt bit that the public interrupt tables give for a correctable memory or directory error. The line that raises it on Bedrock is inferred." }
 INTR_UNCORRECTABLE_MEM_BIT = { value = 24, grade = "established", doc = "Error-interrupt pending bit that the processor-interface header assigns to memory and directory errors (the header comment says it must be cleared in the MD unit). The line that raises it on Bedrock is inferred." }
 PTR_NODE_SHIFT = { value = 3, grade = "established", doc = "A directory pointer carries the node number above three device bits." }
@@ -86,7 +86,21 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MISC0_ERROR at image offset 0x15f670 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Miscellaneous error word 0: message header fields and two-bit error flags. The field positions are not summarised here."
+doc = "Miscellaneous error word 0: the message header of the error and two-bit error flags. For each two-bit flag the header says the low bit means additional information was captured (bits 51:0 then describe the message) and the high bit means overrun. Field positions are from the public header's layout."
+
+[registers.misc_error0.fields]
+command = { bits = [6, 0], grade = "established", doc = "Message command." }
+source = { bits = [18, 8], grade = "established", doc = "Message source." }
+suppl = { bits = [30, 20], grade = "established", doc = "Message supplemental field." }
+virtual_channel = { bits = [33, 32], grade = "established", doc = "Virtual channel of the message." }
+tail = { bits = [36, 36], grade = "established", doc = "Tail flag of the message." }
+ill_revision = { bits = [63, 62], grade = "established", doc = "Illegal-revision flag pair: bit 62 additional information captured, bit 63 overrun." }
+ill_msg = { bits = [61, 60], grade = "established", doc = "Illegal-message flag pair, bit order as ill_revision." }
+long_pack = { bits = [59, 58], grade = "established", doc = "Long-packet flag pair, bit order as ill_revision." }
+short_pack = { bits = [57, 56], grade = "established", doc = "Short-packet flag pair, bit order as ill_revision." }
+missing_dv = { bits = [55, 54], grade = "established", doc = "Missing-data-valid flag pair, bit order as ill_revision." }
+bad_partial_data = { bits = [53, 52], grade = "established", doc = "Bad-partial-data flag pair, bit order as ill_revision." }
+xb_error = { bits = [51, 48], grade = "established", doc = "Four-bit crossbar error field. The header gives no encoding." }
 
 [registers.misc_error1]
 offset = 0x780048
@@ -96,7 +110,17 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MISC1_ERROR at image offset 0x15f688 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Miscellaneous error word 1: a 38-bit address and the same style of flags. The field positions are not summarised here."
+doc = "Miscellaneous error word 1: the 38-bit address of the message that word 0 describes, and the same flag pairs at the same positions (the header repeats them so the two words can be read in sequence without missing an error)."
+
+[registers.misc_error1.fields]
+address = { bits = [40, 3], grade = "established", doc = "Address of the message captured in word 0." }
+ill_revision = { bits = [63, 62], grade = "established", doc = "Illegal-revision flag pair: bit 62 additional information captured, bit 63 overrun." }
+ill_msg = { bits = [61, 60], grade = "established", doc = "Illegal-message flag pair, bit order as ill_revision." }
+long_pack = { bits = [59, 58], grade = "established", doc = "Long-packet flag pair, bit order as ill_revision." }
+short_pack = { bits = [57, 56], grade = "established", doc = "Short-packet flag pair, bit order as ill_revision." }
+missing_dv = { bits = [55, 54], grade = "established", doc = "Missing-data-valid flag pair, bit order as ill_revision." }
+bad_partial_data = { bits = [53, 52], grade = "established", doc = "Bad-partial-data flag pair, bit order as ill_revision." }
+xb_error = { bits = [51, 48], grade = "established", doc = "Four-bit crossbar error field. The header gives no encoding." }
 
 [registers.misc_error1_clr]
 offset = 0x780058
@@ -106,7 +130,17 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MISC1_ERROR_CLR at image offset 0x15f6a0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Clear alias of miscellaneous error word 1. The header names it a clear register without saying whether a read or a write clears it. The one consumer reads and discards the value. The clearing mechanism is unknown."
+doc = "Clear alias of miscellaneous error word 1, with the same layout. The header names it a clear register without saying whether a read or a write clears it. The one consumer reads and discards the value. The clearing mechanism is unknown."
+
+[registers.misc_error1_clr.fields]
+address = { bits = [40, 3], grade = "established", doc = "Address of the message captured in word 0." }
+ill_revision = { bits = [63, 62], grade = "established", doc = "Illegal-revision flag pair: bit 62 additional information captured, bit 63 overrun." }
+ill_msg = { bits = [61, 60], grade = "established", doc = "Illegal-message flag pair, bit order as ill_revision." }
+long_pack = { bits = [59, 58], grade = "established", doc = "Long-packet flag pair, bit order as ill_revision." }
+short_pack = { bits = [57, 56], grade = "established", doc = "Short-packet flag pair, bit order as ill_revision." }
+missing_dv = { bits = [55, 54], grade = "established", doc = "Missing-data-valid flag pair, bit order as ill_revision." }
+bad_partial_data = { bits = [53, 52], grade = "established", doc = "Bad-partial-data flag pair, bit order as ill_revision." }
+xb_error = { bits = [51, 48], grade = "established", doc = "Four-bit crossbar error field. The header gives no encoding." }
 
 [registers.outgoing_reply_queue_size]
 offset = 0x780060
@@ -453,7 +487,20 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_PROTOCOL_ERROR at image offset 0x15f880 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Protocol error record: directory state and format, pointer, message type, initiator, valid and overrun. The field positions are not summarised here."
+doc = "Protocol error record: the first request that found no valid protocol table entry. Field names and positions are from the public header; the header gives no description beyond the names."
+
+[registers.protocol_error.fields]
+overrun = { bits = [0, 0], grade = "established", doc = "Overrun flag. The header gives no more than the name." }
+pointer_me = { bits = [1, 1], grade = "established", doc = "Pointer-me flag. The header gives no more than the name." }
+address = { bits = [32, 3], grade = "established", doc = "Address field." }
+ptr1_btmbits = { bits = [36, 34], grade = "established", doc = "Bottom bits of the first pointer." }
+dir_format = { bits = [38, 37], grade = "established", doc = "Directory format field." }
+dir_state = { bits = [41, 39], grade = "established", doc = "Directory state field." }
+priority = { bits = [42, 42], grade = "established", doc = "Priority bit." }
+access = { bits = [43, 43], grade = "established", doc = "Access flag. The header gives no more than the name." }
+msg_type = { bits = [51, 44], grade = "established", doc = "Message type field." }
+initiator = { bits = [62, 52], grade = "established", doc = "Initiator field." }
+valid = { bits = [63, 63], grade = "established", doc = "Valid flag. The header gives no more than the name." }
 
 [registers.protocol_error_clr]
 offset = 0x7c0028
@@ -463,7 +510,20 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_PROTOCOL_ERR_CLR at image offset 0x15f898 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Clear alias of the protocol error record. The mechanism is not stated."
+doc = "Clear alias of the protocol error record, with the same layout. The mechanism is not stated."
+
+[registers.protocol_error_clr.fields]
+overrun = { bits = [0, 0], grade = "established", doc = "Overrun flag. The header gives no more than the name." }
+pointer_me = { bits = [1, 1], grade = "established", doc = "Pointer-me flag. The header gives no more than the name." }
+address = { bits = [32, 3], grade = "established", doc = "Address field." }
+ptr1_btmbits = { bits = [36, 34], grade = "established", doc = "Bottom bits of the first pointer." }
+dir_format = { bits = [38, 37], grade = "established", doc = "Directory format field." }
+dir_state = { bits = [41, 39], grade = "established", doc = "Directory state field." }
+priority = { bits = [42, 42], grade = "established", doc = "Priority bit." }
+access = { bits = [43, 43], grade = "established", doc = "Access flag. The header gives no more than the name." }
+msg_type = { bits = [51, 44], grade = "established", doc = "Message type field." }
+initiator = { bits = [62, 52], grade = "established", doc = "Initiator field." }
+valid = { bits = [63, 63], grade = "established", doc = "Valid flag. The header gives no more than the name." }
 
 [registers.mig_candidate]
 offset = 0x7c0030
@@ -473,7 +533,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MIG_CANDIDATE at image offset 0x15f8b0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Page-migration candidate. On overrun the newest candidate replaces the earlier one. The clear operation is not established by the header's repeated text. No shipped IRIX Origin 300/350 kernel accesses this register."
+doc = "Page-migration candidate. On overrun the newest candidate replaces the earlier one. The clear operation is not established by the header's repeated text. The earlier shipped IRIX kernels never read this base register (see the page's migration section); the access census of the shipped images lists no access to it."
 
 [registers.mig_candidate.fields]
 page_address = { bits = [20, 0], grade = "established", doc = "Page address." }
@@ -491,7 +551,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MIG_CANDIDATE_CLR at image offset 0x15f8c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Clear alias of the migration candidate. Software reads only this alias and never the base register. That reading removes the candidate is inferred; the header does not say so. No shipped IRIX Origin 300/350 kernel accesses this register."
+doc = "Clear alias of the migration candidate. Software reads only this alias and never the base register. That reading removes the candidate is inferred; the header does not say so. The earlier shipped IRIX kernels read it (see the page's migration section; function addresses were not recorded), but the access census of the shipped images lists no access to it. Disassembling the earlier kernels' migration handler for loads of this offset would settle the difference."
 
 [registers.mig_candidate_clr.fields]
 page_address = { bits = [20, 0], grade = "established", doc = "Page address." }
@@ -526,7 +586,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MIG_VALUE_THRESH at image offset 0x15f8f8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Page-migration value threshold. Software writes it with bit 63 set and the local interrupt enable and action fields clear. Whether bits 18 to 15 are ignored is unknown. No shipped IRIX Origin 300/350 kernel accesses this register."
+doc = "Page-migration value threshold. Software writes it with bit 63 set and the local interrupt enable and action fields clear. Whether bits 18 to 15 are ignored is unknown. The earlier shipped IRIX kernels write it (see the page's migration section), but the access census of the shipped images lists no access to it; the census-versus-reading difference is the same as for the clear alias."
 
 [registers.mig_value_thresh.fields]
 threshold = { bits = [14, 0], grade = "established", doc = "Threshold." }
@@ -597,13 +657,13 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MEM_ERROR at image offset 0x15f970 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Memory error record: an address, a syndrome and a valid and overrun flag pair for each of three kinds. The address and syndrome belong to the earliest error of the highest priority: uncorrectable read above uncorrectable write above correctable read. Bit 63 is set when uncorrectable errors reached different cache lines. The header's flag summary gives the order of each pair's bits only in one place, so the pair order is inferred."
+doc = "Memory error record: an address, a syndrome and a valid and overrun flag pair for each of three kinds. The address and syndrome belong to the earliest error of the highest priority: uncorrectable read above uncorrectable write above correctable read. Bit 63 is set when uncorrectable errors reached different cache lines. The header's description gives the order of each pair: bit 0 valid, bit 1 overrun."
 
 [registers.mem_error.fields]
 differing_address = { bits = [63, 63], grade = "established", doc = "Uncorrectable errors reached different cache lines." }
-read_uncorrectable_flags = { bits = [61, 60], grade = "inferred", doc = "Overrun and valid flags for the read-uncorrectable kind, in that order (61 overrun, 60 valid). The order is inferred from the register line; the memory diagnostic's own wait names bits 54 to 52 for the read-correctable kind, which conflicts with the summary." }
-write_uncorrectable_flags = { bits = [57, 56], grade = "inferred", doc = "Overrun and valid flags for the write-uncorrectable kind. The order is inferred as for the read kind. No consumer produces this kind." }
-read_correctable_flags = { bits = [53, 52], grade = "inferred", doc = "Overrun and valid flags for the read-correctable kind. The order is inferred as for the read-uncorrectable kind." }
+read_uncorrectable_flags = { bits = [61, 60], grade = "established", doc = "Flag pair for the read-uncorrectable kind: bit 60 valid, bit 61 overrun. The header's description states the order (bit 0 of each pair is valid, bit 1 overrun)." }
+write_uncorrectable_flags = { bits = [57, 56], grade = "established", doc = "Flag pair for the write-uncorrectable kind: bit 56 valid, bit 57 overrun. No consumer produces this kind." }
+read_correctable_flags = { bits = [53, 52], grade = "established", doc = "Flag pair for the read-correctable kind: bit 52 valid, bit 53 overrun. The header leaves bits 55:54 reserved; the memory diagnostic's wait on bits 54:52 reads one reserved bit more than the pair." }
 syndrome = { bits = [47, 40], grade = "established", doc = "Eight-bit syndrome of the latched error." }
 address = { bits = [32, 3], grade = "established", doc = "Thirty-bit doubleword address of the latched error, with the low three bits dropped." }
 

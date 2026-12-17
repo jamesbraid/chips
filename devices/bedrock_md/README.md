@@ -105,8 +105,10 @@ loads and stores. The formulas are established as header facts. What the carrier
   gives its address and says that counter and protection entries use four interleaves at a 16-byte stride. It
   gives no counter fields, increment or saturation rules, and no alias rule. Its contents are unknown.
 - **Protection entry.** The protection accessor adds 0x408 to the seven-eighths base. It selects one entry per
-  16 KiB page, using bits 8:7 of the physical address for one of four interleaves. The header gives no meaning for
-  the entry's bits, so access enforcement is unknown.
+  16 KiB page, using bits 8:7 of the physical address for one of four interleaves. The SN1 header gives no meaning for
+  the entry's bits, so access enforcement is unknown. The IRIX page-migration code places per-page reference counts
+  and a migration mode in the protection entry ([Page migration](#page-migration)); whether the page counter entry
+  above is separate storage from it is unknown (a hardware read of both after remote accesses would settle it).
 - **Memory ECC entry.** Five eighths of the node space holds one check byte per doubleword:
   `(pa & NASID_MASK) | 5/8 * 8 GiB | (((pa >> 3) & 0x3fffffff) ^ 7)`. The halfword form uses `^ 6` and covers two
   bytes. The header states the formula only.
@@ -123,6 +125,11 @@ Directory word formats (both flavors use bits 1:0 for the format):
   pointer in bits 15:8, and in a premium word bits 24:22 extend the pointer to bits 10:8. A pointer carries its node
   above three device bits. Device bit 1 marks an I/O owner. A processor's slice is device bit 0 plus device bit 2
   shifted down one, so slices 0 to 3 are device values 0, 1, 4 and 5.
+- A pointer word also carries a priority field (7:5), a local-protection bit, a critical-word offset (premium 42:40,
+  standard 26:24) and a second pointer (premium 47:43 and 56:54, standard 31:27); the local-protection bit is 38 in a
+  premium word and 22 in a standard one (public header, established for the positions). The header gives no meaning for
+  the priority, critical-word and second-pointer fields and the `ndir` diagnostic checks none of them, so their
+  contents are unknown; a Bedrock specification would settle them.
 - Shared-fine format: first tag in bits 4:2 (premium adds 23:22) and first vector in bits 15:8 (premium adds 31:24).
   A vector bit stands for one processor interface, not one processor. That reading is inferred from the
   diagnostics that exercise the format.
@@ -159,8 +166,9 @@ Origin 2000 Hub paper and from the processor side.
 The memory error register holds an address, an eight-bit syndrome and a valid and overrun flag pair for each of
 three kinds. The kinds are read correctable, write uncorrectable and read uncorrectable. The address and syndrome
 belong to the earliest error of the highest priority. A kind's overrun is set when its address could not be
-recorded. Bit 63 is set when uncorrectable errors reached different cache lines. The header's summary gives the
-order of each pair's bits in one place only, so the pair order in the defs file is inferred. The directory error
+recorded. Bit 63 is set when uncorrectable errors reached different cache lines. The header's description puts
+the valid bit at bit 0 of each pair and the overrun bit at bit 1, so the pairs are 53:52, 57:56 and 61:60 with valid
+below overrun. The directory error
 record follows the same rule. Its valid bits are explicit in the header: 63 uncorrectable, 62 double-bit
 protection, 61 correctable and 60 correctable protection, with the overrun bits 59 to 56 in the same order.
 
@@ -262,12 +270,14 @@ Whether our emulation model implements the counters is a statement about the mod
 ## Refresh
 
 The header gives the threshold as 3125 Bedrock clocks, which is 4096 refreshes per 64 ms (15.6 microseconds each).
-The Origin 3000 architecture book says the interface refreshes about every 8 microseconds. The two disagree, and
-the clock rate that would reconcile them is inferred. The conflict is unresolved. Refresh progression is not a
-property the header describes beyond the threshold and the enable bit.
+The Origin 3000 architecture book says the interface refreshes about every 8 microseconds. At the 200 MHz clock the PROM
+prints these are not a clock-rate disagreement: 3125 clocks is 64 ms over 4096 refreshes, 8 microseconds is 64 ms over 8192.
+Inferred: they belong to DRAM parts with 4096 and 8192 refreshes per window. Refresh progression is not a property the header
+describes beyond the threshold and the enable bit.
 The stock PROM writes `7810 * clock / 1e9` (7.81 us, 1562 at 200 MHz) with bit 63, and doubles it to 15.62 us (3125 at 200 MHz)
 for smaller DIMMs (see [memory bring-up](../../platforms/ip35/prom-memory-bringup.md)), so both the book's roughly 8 us
-figure and the header's 3125-clock figure appear in firmware; which is the hardware's own default is still unknown.
+figure and the header's 3125-clock figure appear in firmware. Which DIMMs need which is inferred from that choice; a
+refresh-rate figure from a DIMM data sheet at each size, or a measurement of refresh traffic, would settle it.
 
 ## Bring-up and software expectations
 
@@ -336,7 +346,10 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
   1106-1132); whether a window write drives them is unknown, and the Origin 200 OpenBSD LED write does not transfer.
   Software expectation. Would be settled by a PROM trace of window writes plus reads of `0x7a0010` to `0x7a0028`.
 - Registers: `misc_error1` (`0x780048`) holds a 38-bit address plus flags (header 700-743); `misc_error0` (`0x780040`)
-  holds message header fields and 2-bit error flags (640-654). Position tables are still unavailable. In each memory
+  holds message header fields and 2-bit error flags (640-654); both layouts are now in `registers.toml` (word 0 holds
+  command, source, supplemental, virtual channel and tail at 6:0, 18:8, 30:20, 33:32 and 36; word 1 holds the address
+  at 40:3; both end in the same crossbar-error field at 51:48 and six flag pairs at 63:52, the low bit of a pair meaning
+  information captured and the high bit overrun). In each memory
   configuration lane, bit 2 (bits 2, 10, 18, 26) is not a defined field and the PROM decode ignores bits 3:2
   (established from the header field list and the PROM decode). The refresh-control header constant `0x800`, which it
   calls the reset default, agrees with the PROM register table value; the enable bit 63 is 0.
@@ -452,7 +465,8 @@ indices 16 to 21; memory: 72 distinct odd-weight columns, XOR `0xff`).
   polling process `0x10006c50`), software expectation: write the doubleword uncached, force the check byte through the
   five-eighths backdoor and read back uncached. A data bit is expected corrected; a check bit leaves the word unchanged.
   Before each read of the error register it blocks in monitor call `0x18` with arguments `0x7e`, 1 (`0x10006e60`), then
-  requires a nonzero read-correctable field (bits 54:52 per the diagnostic; the header summary says 53:52). Bits 47:40
+  requires a nonzero read-correctable field (bits 54:52 per the diagnostic; the header's pair is 53:52 with 55:54 reserved,
+  so the diagnostic reads one reserved bit more). Bits 47:40
   must equal the forced entry and bits 32:3 the doubleword's physical address in place. After a correcting read the check
   byte reads back as the code's byte for the corrected word. Forced even-weight syndromes must make the uncached read take
   a bus error (handler installed for signal 10 at `0x100079d0`; handler `0x10009070` clears PI pending bits 20 and 21 and
@@ -500,9 +514,8 @@ indices 16 to 21; memory: 72 distinct odd-weight columns, XOR `0xff`).
 - Error priority (header): uncorrectable above protection above correctable; the diagnostic exercises only the two
   directory kinds. A region's cell bit also gates the local and remote register windows; the header attributes region size
   to the NI while the local block's revision register holds it (header lines 321-354), already in `registers.toml`.
-- Conflict recorded: the memory-error pair bit order. The register table puts overrun then valid (bits 61/60, 57/56,
-  53/52), and the diagnostic waits on bits 54:52, whereas the earlier datasheet narrative put valid at 52, 56, 60 and
-  overrun at 53, 57, 61. Inferred; unresolved. Keep the toml's `inferred` grade.
+- Memory-error pair bit order: valid at 52, 56 and 60, overrun at 53, 57 and 61, as the header's description states
+  (established); the diagnostic's wait on bits 54:52 includes the reserved bit 54 and is not a different assignment.
 
 ## Fetch-and-op word forms, self-test and directory protocol as the diagnostics use them
 
@@ -614,17 +627,18 @@ The stored values and sequence are established as what the software does; the ha
 
 ## Known gaps and what would settle them
 
-- Field positions of the miscellaneous error words and the protocol error record. Route: the header's field
-  tables for those registers, read in full.
-- Reset values of every register except the header's statements above. Route: a Bedrock specification or a read of
-  a running machine after firmware hand-off, with the explicit agreement that physical tests need.
-- The width conflict in the issue-block debug selector. Route: the header's endian layouts against its prose.
-- The order of the valid and overrun bits within each memory error flag pair, and the bits 54 to 52 that the
-  diagnostic waits on. Route: the header's flag summary, read against the diagnostic.
-- Whether the page counter at the `+8` offset counts, and what the protection entry's bits mean. Route: a
-  hardware counter specification or a matching-revision measurement.
-- Refresh interval: the 3125-cycle threshold against the book's 8 microseconds. Route: the Bedrock clock rate from
-  a specification, or a measurement of refresh traffic.
+- Meaning of the miscellaneous error and protocol error record fields. Positions are in the defs file (from the public
+  header); the header gives names only. Route: a Bedrock specification, or an injected error read back on hardware.
+- Hardware reset values. The PROM register table lists one for each register (a software expectation, never a hardware
+  read); a read of a running machine after firmware hand-off settles only the registers firmware never writes, and
+  physical tests need the repository owner's agreement.
+- The width of the issue-block debug selector: the header's prose says three bits and both of its layouts declare two,
+  so the header cannot settle it. Route: the design specification the header cites (not held), or a readback after writing
+  ones on hardware.
+- Whether the page counter at the `+8` offset counts, whether it is separate storage from the protection entry, and
+  what the protection entry's bits mean. Route: a hardware counter specification or a matching-revision measurement.
+- Refresh interval: which DIMMs need the 7.8 us and which the 15.6 us threshold (inferred above). Route: DIMM data
+  sheets, or a measurement of refresh traffic.
 
 ## Behaviour checklist
 

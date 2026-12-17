@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef */
+/* input sha256 29a1ef8690e800ab8e423bf019fbd746681e7179ee9d29fc239f9defbd1a7329 */
 /* Bedrock memory and directory (MD) registers: field layouts, reset statements,
  * error records and backdoor carriers */
 #ifndef BEDROCK_MD_GEN_H
@@ -182,29 +182,117 @@
 #define BEDROCK_MD_FETCHOP_CACHE_STATUS1_ADDRESS_INPLACE (BEDROCK_MD_FETCHOP_CACHE_STATUS1_ADDRESS_MASK << BEDROCK_MD_FETCHOP_CACHE_STATUS1_ADDRESS_SHIFT)
 
 /*
- * Miscellaneous error word 0: message header fields and two-bit error flags.
- * The field positions are not summarised here.
+ * Miscellaneous error word 0: the message header of the error and two-bit error
+ * flags. For each two-bit flag the header says the low bit means additional
+ * information was captured (bits 51:0 then describe the message) and the high
+ * bit means overrun. Field positions are from the public header's layout.
  */
 /* misc_error0: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
 #define BEDROCK_MD_MISC_ERROR0                       0x780040 /* established */
+#define BEDROCK_MD_MISC_ERROR0_ILL_REVISION_SHIFT    62 /* established */
+#define BEDROCK_MD_MISC_ERROR0_ILL_REVISION_MASK     0x3ull
+#define BEDROCK_MD_MISC_ERROR0_ILL_REVISION_INPLACE (BEDROCK_MD_MISC_ERROR0_ILL_REVISION_MASK << BEDROCK_MD_MISC_ERROR0_ILL_REVISION_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_ILL_MSG_SHIFT         60 /* established */
+#define BEDROCK_MD_MISC_ERROR0_ILL_MSG_MASK          0x3ull
+#define BEDROCK_MD_MISC_ERROR0_ILL_MSG_INPLACE (BEDROCK_MD_MISC_ERROR0_ILL_MSG_MASK << BEDROCK_MD_MISC_ERROR0_ILL_MSG_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_LONG_PACK_SHIFT       58 /* established */
+#define BEDROCK_MD_MISC_ERROR0_LONG_PACK_MASK        0x3ull
+#define BEDROCK_MD_MISC_ERROR0_LONG_PACK_INPLACE (BEDROCK_MD_MISC_ERROR0_LONG_PACK_MASK << BEDROCK_MD_MISC_ERROR0_LONG_PACK_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_SHORT_PACK_SHIFT      56 /* established */
+#define BEDROCK_MD_MISC_ERROR0_SHORT_PACK_MASK       0x3ull
+#define BEDROCK_MD_MISC_ERROR0_SHORT_PACK_INPLACE (BEDROCK_MD_MISC_ERROR0_SHORT_PACK_MASK << BEDROCK_MD_MISC_ERROR0_SHORT_PACK_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_MISSING_DV_SHIFT      54 /* established */
+#define BEDROCK_MD_MISC_ERROR0_MISSING_DV_MASK       0x3ull
+#define BEDROCK_MD_MISC_ERROR0_MISSING_DV_INPLACE (BEDROCK_MD_MISC_ERROR0_MISSING_DV_MASK << BEDROCK_MD_MISC_ERROR0_MISSING_DV_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_BAD_PARTIAL_DATA_SHIFT 52 /* established */
+#define BEDROCK_MD_MISC_ERROR0_BAD_PARTIAL_DATA_MASK 0x3ull
+#define BEDROCK_MD_MISC_ERROR0_BAD_PARTIAL_DATA_INPLACE (BEDROCK_MD_MISC_ERROR0_BAD_PARTIAL_DATA_MASK << BEDROCK_MD_MISC_ERROR0_BAD_PARTIAL_DATA_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_XB_ERROR_SHIFT        48 /* established */
+#define BEDROCK_MD_MISC_ERROR0_XB_ERROR_MASK         0xfull
+#define BEDROCK_MD_MISC_ERROR0_XB_ERROR_INPLACE (BEDROCK_MD_MISC_ERROR0_XB_ERROR_MASK << BEDROCK_MD_MISC_ERROR0_XB_ERROR_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_TAIL_SHIFT            36 /* established */
+#define BEDROCK_MD_MISC_ERROR0_TAIL_MASK             0x1ull
+#define BEDROCK_MD_MISC_ERROR0_TAIL_INPLACE (BEDROCK_MD_MISC_ERROR0_TAIL_MASK << BEDROCK_MD_MISC_ERROR0_TAIL_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_VIRTUAL_CHANNEL_SHIFT 32 /* established */
+#define BEDROCK_MD_MISC_ERROR0_VIRTUAL_CHANNEL_MASK  0x3ull
+#define BEDROCK_MD_MISC_ERROR0_VIRTUAL_CHANNEL_INPLACE (BEDROCK_MD_MISC_ERROR0_VIRTUAL_CHANNEL_MASK << BEDROCK_MD_MISC_ERROR0_VIRTUAL_CHANNEL_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_SUPPL_SHIFT           20 /* established */
+#define BEDROCK_MD_MISC_ERROR0_SUPPL_MASK            0x7ffull
+#define BEDROCK_MD_MISC_ERROR0_SUPPL_INPLACE (BEDROCK_MD_MISC_ERROR0_SUPPL_MASK << BEDROCK_MD_MISC_ERROR0_SUPPL_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_SOURCE_SHIFT          8 /* established */
+#define BEDROCK_MD_MISC_ERROR0_SOURCE_MASK           0x7ffull
+#define BEDROCK_MD_MISC_ERROR0_SOURCE_INPLACE (BEDROCK_MD_MISC_ERROR0_SOURCE_MASK << BEDROCK_MD_MISC_ERROR0_SOURCE_SHIFT)
+#define BEDROCK_MD_MISC_ERROR0_COMMAND_SHIFT         0 /* established */
+#define BEDROCK_MD_MISC_ERROR0_COMMAND_MASK          0x7full
+#define BEDROCK_MD_MISC_ERROR0_COMMAND_INPLACE (BEDROCK_MD_MISC_ERROR0_COMMAND_MASK << BEDROCK_MD_MISC_ERROR0_COMMAND_SHIFT)
 
 /*
- * Miscellaneous error word 1: a 38-bit address and the same style of flags. The
- * field positions are not summarised here.
+ * Miscellaneous error word 1: the 38-bit address of the message that word 0
+ * describes, and the same flag pairs at the same positions (the header repeats
+ * them so the two words can be read in sequence without missing an error).
  */
 /* misc_error1: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
 #define BEDROCK_MD_MISC_ERROR1                       0x780048 /* established */
+#define BEDROCK_MD_MISC_ERROR1_ILL_REVISION_SHIFT    62 /* established */
+#define BEDROCK_MD_MISC_ERROR1_ILL_REVISION_MASK     0x3ull
+#define BEDROCK_MD_MISC_ERROR1_ILL_REVISION_INPLACE (BEDROCK_MD_MISC_ERROR1_ILL_REVISION_MASK << BEDROCK_MD_MISC_ERROR1_ILL_REVISION_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_ILL_MSG_SHIFT         60 /* established */
+#define BEDROCK_MD_MISC_ERROR1_ILL_MSG_MASK          0x3ull
+#define BEDROCK_MD_MISC_ERROR1_ILL_MSG_INPLACE (BEDROCK_MD_MISC_ERROR1_ILL_MSG_MASK << BEDROCK_MD_MISC_ERROR1_ILL_MSG_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_LONG_PACK_SHIFT       58 /* established */
+#define BEDROCK_MD_MISC_ERROR1_LONG_PACK_MASK        0x3ull
+#define BEDROCK_MD_MISC_ERROR1_LONG_PACK_INPLACE (BEDROCK_MD_MISC_ERROR1_LONG_PACK_MASK << BEDROCK_MD_MISC_ERROR1_LONG_PACK_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_SHORT_PACK_SHIFT      56 /* established */
+#define BEDROCK_MD_MISC_ERROR1_SHORT_PACK_MASK       0x3ull
+#define BEDROCK_MD_MISC_ERROR1_SHORT_PACK_INPLACE (BEDROCK_MD_MISC_ERROR1_SHORT_PACK_MASK << BEDROCK_MD_MISC_ERROR1_SHORT_PACK_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_MISSING_DV_SHIFT      54 /* established */
+#define BEDROCK_MD_MISC_ERROR1_MISSING_DV_MASK       0x3ull
+#define BEDROCK_MD_MISC_ERROR1_MISSING_DV_INPLACE (BEDROCK_MD_MISC_ERROR1_MISSING_DV_MASK << BEDROCK_MD_MISC_ERROR1_MISSING_DV_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_BAD_PARTIAL_DATA_SHIFT 52 /* established */
+#define BEDROCK_MD_MISC_ERROR1_BAD_PARTIAL_DATA_MASK 0x3ull
+#define BEDROCK_MD_MISC_ERROR1_BAD_PARTIAL_DATA_INPLACE (BEDROCK_MD_MISC_ERROR1_BAD_PARTIAL_DATA_MASK << BEDROCK_MD_MISC_ERROR1_BAD_PARTIAL_DATA_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_XB_ERROR_SHIFT        48 /* established */
+#define BEDROCK_MD_MISC_ERROR1_XB_ERROR_MASK         0xfull
+#define BEDROCK_MD_MISC_ERROR1_XB_ERROR_INPLACE (BEDROCK_MD_MISC_ERROR1_XB_ERROR_MASK << BEDROCK_MD_MISC_ERROR1_XB_ERROR_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_ADDRESS_SHIFT         3 /* established */
+#define BEDROCK_MD_MISC_ERROR1_ADDRESS_MASK          0x3fffffffffull
+#define BEDROCK_MD_MISC_ERROR1_ADDRESS_INPLACE (BEDROCK_MD_MISC_ERROR1_ADDRESS_MASK << BEDROCK_MD_MISC_ERROR1_ADDRESS_SHIFT)
 
 /*
- * Clear alias of miscellaneous error word 1. The header names it a clear
- * register without saying whether a read or a write clears it. The one consumer
- * reads and discards the value. The clearing mechanism is unknown.
+ * Clear alias of miscellaneous error word 1, with the same layout. The header
+ * names it a clear register without saying whether a read or a write clears it.
+ * The one consumer reads and discards the value. The clearing mechanism is
+ * unknown.
  */
 /* misc_error1_clr: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
 #define BEDROCK_MD_MISC_ERROR1_CLR                   0x780058 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_ILL_REVISION_SHIFT 62 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_ILL_REVISION_MASK 0x3ull
+#define BEDROCK_MD_MISC_ERROR1_CLR_ILL_REVISION_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_ILL_REVISION_MASK << BEDROCK_MD_MISC_ERROR1_CLR_ILL_REVISION_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_ILL_MSG_SHIFT     60 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_ILL_MSG_MASK      0x3ull
+#define BEDROCK_MD_MISC_ERROR1_CLR_ILL_MSG_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_ILL_MSG_MASK << BEDROCK_MD_MISC_ERROR1_CLR_ILL_MSG_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_LONG_PACK_SHIFT   58 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_LONG_PACK_MASK    0x3ull
+#define BEDROCK_MD_MISC_ERROR1_CLR_LONG_PACK_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_LONG_PACK_MASK << BEDROCK_MD_MISC_ERROR1_CLR_LONG_PACK_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_SHORT_PACK_SHIFT  56 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_SHORT_PACK_MASK   0x3ull
+#define BEDROCK_MD_MISC_ERROR1_CLR_SHORT_PACK_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_SHORT_PACK_MASK << BEDROCK_MD_MISC_ERROR1_CLR_SHORT_PACK_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_MISSING_DV_SHIFT  54 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_MISSING_DV_MASK   0x3ull
+#define BEDROCK_MD_MISC_ERROR1_CLR_MISSING_DV_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_MISSING_DV_MASK << BEDROCK_MD_MISC_ERROR1_CLR_MISSING_DV_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_BAD_PARTIAL_DATA_SHIFT 52 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_BAD_PARTIAL_DATA_MASK 0x3ull
+#define BEDROCK_MD_MISC_ERROR1_CLR_BAD_PARTIAL_DATA_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_BAD_PARTIAL_DATA_MASK << BEDROCK_MD_MISC_ERROR1_CLR_BAD_PARTIAL_DATA_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_XB_ERROR_SHIFT    48 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_XB_ERROR_MASK     0xfull
+#define BEDROCK_MD_MISC_ERROR1_CLR_XB_ERROR_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_XB_ERROR_MASK << BEDROCK_MD_MISC_ERROR1_CLR_XB_ERROR_SHIFT)
+#define BEDROCK_MD_MISC_ERROR1_CLR_ADDRESS_SHIFT     3 /* established */
+#define BEDROCK_MD_MISC_ERROR1_CLR_ADDRESS_MASK      0x3fffffffffull
+#define BEDROCK_MD_MISC_ERROR1_CLR_ADDRESS_INPLACE (BEDROCK_MD_MISC_ERROR1_CLR_ADDRESS_MASK << BEDROCK_MD_MISC_ERROR1_CLR_ADDRESS_SHIFT)
 
 /*
  * Reply-queue credit sizes, all read-only fields. The header gives 12 header
@@ -573,24 +661,94 @@
 #define BEDROCK_MD_DIR_ERROR_CLR                     0x7c0018 /* established */
 
 /*
- * Protocol error record: directory state and format, pointer, message type,
- * initiator, valid and overrun. The field positions are not summarised here.
+ * Protocol error record: the first request that found no valid protocol table
+ * entry. Field names and positions are from the public header; the header gives
+ * no description beyond the names.
  */
 /* protocol_error: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
 #define BEDROCK_MD_PROTOCOL_ERROR                    0x7c0020 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_VALID_SHIFT        63 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_VALID_MASK         0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_VALID_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_VALID_MASK << BEDROCK_MD_PROTOCOL_ERROR_VALID_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_INITIATOR_SHIFT    52 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_INITIATOR_MASK     0x7ffull
+#define BEDROCK_MD_PROTOCOL_ERROR_INITIATOR_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_INITIATOR_MASK << BEDROCK_MD_PROTOCOL_ERROR_INITIATOR_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_MSG_TYPE_SHIFT     44 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_MSG_TYPE_MASK      0xffull
+#define BEDROCK_MD_PROTOCOL_ERROR_MSG_TYPE_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_MSG_TYPE_MASK << BEDROCK_MD_PROTOCOL_ERROR_MSG_TYPE_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_ACCESS_SHIFT       43 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_ACCESS_MASK        0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_ACCESS_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_ACCESS_MASK << BEDROCK_MD_PROTOCOL_ERROR_ACCESS_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_PRIORITY_SHIFT     42 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_PRIORITY_MASK      0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_PRIORITY_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_PRIORITY_MASK << BEDROCK_MD_PROTOCOL_ERROR_PRIORITY_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_DIR_STATE_SHIFT    39 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_DIR_STATE_MASK     0x7ull
+#define BEDROCK_MD_PROTOCOL_ERROR_DIR_STATE_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_DIR_STATE_MASK << BEDROCK_MD_PROTOCOL_ERROR_DIR_STATE_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_DIR_FORMAT_SHIFT   37 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_DIR_FORMAT_MASK    0x3ull
+#define BEDROCK_MD_PROTOCOL_ERROR_DIR_FORMAT_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_DIR_FORMAT_MASK << BEDROCK_MD_PROTOCOL_ERROR_DIR_FORMAT_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_PTR1_BTMBITS_SHIFT 34 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_PTR1_BTMBITS_MASK  0x7ull
+#define BEDROCK_MD_PROTOCOL_ERROR_PTR1_BTMBITS_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_PTR1_BTMBITS_MASK << BEDROCK_MD_PROTOCOL_ERROR_PTR1_BTMBITS_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_ADDRESS_SHIFT      3 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_ADDRESS_MASK       0x3fffffffull
+#define BEDROCK_MD_PROTOCOL_ERROR_ADDRESS_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_ADDRESS_MASK << BEDROCK_MD_PROTOCOL_ERROR_ADDRESS_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_POINTER_ME_SHIFT   1 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_POINTER_ME_MASK    0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_POINTER_ME_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_POINTER_ME_MASK << BEDROCK_MD_PROTOCOL_ERROR_POINTER_ME_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_OVERRUN_SHIFT      0 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_OVERRUN_MASK       0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_OVERRUN_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_OVERRUN_MASK << BEDROCK_MD_PROTOCOL_ERROR_OVERRUN_SHIFT)
 
 /*
- * Clear alias of the protocol error record. The mechanism is not stated.
+ * Clear alias of the protocol error record, with the same layout. The mechanism
+ * is not stated.
  */
 /* protocol_error_clr: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory
  * register header */
 #define BEDROCK_MD_PROTOCOL_ERROR_CLR                0x7c0028 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_VALID_SHIFT    63 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_VALID_MASK     0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_VALID_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_VALID_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_VALID_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_INITIATOR_SHIFT 52 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_INITIATOR_MASK 0x7ffull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_INITIATOR_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_INITIATOR_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_INITIATOR_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_MSG_TYPE_SHIFT 44 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_MSG_TYPE_MASK  0xffull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_MSG_TYPE_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_MSG_TYPE_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_MSG_TYPE_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_ACCESS_SHIFT   43 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_ACCESS_MASK    0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_ACCESS_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_ACCESS_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_ACCESS_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_PRIORITY_SHIFT 42 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_PRIORITY_MASK  0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_PRIORITY_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_PRIORITY_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_PRIORITY_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_STATE_SHIFT 39 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_STATE_MASK 0x7ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_STATE_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_STATE_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_STATE_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_FORMAT_SHIFT 37 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_FORMAT_MASK 0x3ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_FORMAT_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_FORMAT_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_DIR_FORMAT_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_PTR1_BTMBITS_SHIFT 34 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_PTR1_BTMBITS_MASK 0x7ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_PTR1_BTMBITS_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_PTR1_BTMBITS_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_PTR1_BTMBITS_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_ADDRESS_SHIFT  3 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_ADDRESS_MASK   0x3fffffffull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_ADDRESS_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_ADDRESS_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_ADDRESS_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_POINTER_ME_SHIFT 1 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_POINTER_ME_MASK 0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_POINTER_ME_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_POINTER_ME_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_POINTER_ME_SHIFT)
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_OVERRUN_SHIFT  0 /* established */
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_OVERRUN_MASK   0x1ull
+#define BEDROCK_MD_PROTOCOL_ERROR_CLR_OVERRUN_INPLACE (BEDROCK_MD_PROTOCOL_ERROR_CLR_OVERRUN_MASK << BEDROCK_MD_PROTOCOL_ERROR_CLR_OVERRUN_SHIFT)
 
 /*
  * Page-migration candidate. On overrun the newest candidate replaces the
  * earlier one. The clear operation is not established by the header's repeated
- * text. No shipped IRIX Origin 300/350 kernel accesses this register.
+ * text. The earlier shipped IRIX kernels never read this base register (see the
+ * page's migration section); the access census of the shipped images lists no
+ * access to it.
  */
 /* mig_candidate: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
@@ -617,8 +775,11 @@
 /*
  * Clear alias of the migration candidate. Software reads only this alias and
  * never the base register. That reading removes the candidate is inferred; the
- * header does not say so. No shipped IRIX Origin 300/350 kernel accesses this
- * register.
+ * header does not say so. The earlier shipped IRIX kernels read it (see the
+ * page's migration section; function addresses were not recorded), but the
+ * access census of the shipped images lists no access to it. Disassembling the
+ * earlier kernels' migration handler for loads of this offset would settle the
+ * difference.
  */
 /* mig_candidate_clr: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
@@ -668,8 +829,10 @@
 /*
  * Page-migration value threshold. Software writes it with bit 63 set and the
  * local interrupt enable and action fields clear. Whether bits 18 to 15 are
- * ignored is unknown. No shipped IRIX Origin 300/350 kernel accesses this
- * register.
+ * ignored is unknown. The earlier shipped IRIX kernels write it (see the page's
+ * migration section), but the access census of the shipped images lists no
+ * access to it; the census-versus-reading difference is the same as for the
+ * clear alias.
  */
 /* mig_value_thresh: rw64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */
@@ -749,8 +912,8 @@
  * for each of three kinds. The address and syndrome belong to the earliest
  * error of the highest priority: uncorrectable read above uncorrectable write
  * above correctable read. Bit 63 is set when uncorrectable errors reached
- * different cache lines. The header's flag summary gives the order of each
- * pair's bits only in one place, so the pair order is inferred.
+ * different cache lines. The header's description gives the order of each pair:
+ * bit 0 valid, bit 1 overrun.
  */
 /* mem_error: r64, reset 0x0; Linux 2.5.40 SN1 memory-directory register header
  */
@@ -758,13 +921,14 @@
 #define BEDROCK_MD_MEM_ERROR_DIFFERING_ADDRESS_SHIFT 63 /* established */
 #define BEDROCK_MD_MEM_ERROR_DIFFERING_ADDRESS_MASK  0x1ull
 #define BEDROCK_MD_MEM_ERROR_DIFFERING_ADDRESS_INPLACE (BEDROCK_MD_MEM_ERROR_DIFFERING_ADDRESS_MASK << BEDROCK_MD_MEM_ERROR_DIFFERING_ADDRESS_SHIFT)
-#define BEDROCK_MD_MEM_ERROR_READ_UNCORRECTABLE_FLAGS_SHIFT 60 /* inferred */
+#define BEDROCK_MD_MEM_ERROR_READ_UNCORRECTABLE_FLAGS_SHIFT 60 /* established */
 #define BEDROCK_MD_MEM_ERROR_READ_UNCORRECTABLE_FLAGS_MASK 0x3ull
 #define BEDROCK_MD_MEM_ERROR_READ_UNCORRECTABLE_FLAGS_INPLACE (BEDROCK_MD_MEM_ERROR_READ_UNCORRECTABLE_FLAGS_MASK << BEDROCK_MD_MEM_ERROR_READ_UNCORRECTABLE_FLAGS_SHIFT)
-#define BEDROCK_MD_MEM_ERROR_WRITE_UNCORRECTABLE_FLAGS_SHIFT 56 /* inferred */
+/* established */
+#define BEDROCK_MD_MEM_ERROR_WRITE_UNCORRECTABLE_FLAGS_SHIFT 56
 #define BEDROCK_MD_MEM_ERROR_WRITE_UNCORRECTABLE_FLAGS_MASK 0x3ull
 #define BEDROCK_MD_MEM_ERROR_WRITE_UNCORRECTABLE_FLAGS_INPLACE (BEDROCK_MD_MEM_ERROR_WRITE_UNCORRECTABLE_FLAGS_MASK << BEDROCK_MD_MEM_ERROR_WRITE_UNCORRECTABLE_FLAGS_SHIFT)
-#define BEDROCK_MD_MEM_ERROR_READ_CORRECTABLE_FLAGS_SHIFT 52 /* inferred */
+#define BEDROCK_MD_MEM_ERROR_READ_CORRECTABLE_FLAGS_SHIFT 52 /* established */
 #define BEDROCK_MD_MEM_ERROR_READ_CORRECTABLE_FLAGS_MASK 0x3ull
 #define BEDROCK_MD_MEM_ERROR_READ_CORRECTABLE_FLAGS_INPLACE (BEDROCK_MD_MEM_ERROR_READ_CORRECTABLE_FLAGS_MASK << BEDROCK_MD_MEM_ERROR_READ_CORRECTABLE_FLAGS_SHIFT)
 #define BEDROCK_MD_MEM_ERROR_SYNDROME_SHIFT          40 /* established */

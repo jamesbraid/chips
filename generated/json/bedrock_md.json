@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef",
+ "input_sha256": "29a1ef8690e800ab8e423bf019fbd746681e7179ee9d29fc239f9defbd1a7329",
  "schema": "defs-flat/1",
  "source": "devices/bedrock_md/registers.toml",
  "profile": "public",
@@ -568,6 +568,114 @@
   },
   {
    "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.ill_revision",
+   "hi": 63,
+   "lo": 62,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.ill_msg",
+   "hi": 61,
+   "lo": 60,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.long_pack",
+   "hi": 59,
+   "lo": 58,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.short_pack",
+   "hi": 57,
+   "lo": 56,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.missing_dv",
+   "hi": 55,
+   "lo": 54,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.bad_partial_data",
+   "hi": 53,
+   "lo": 52,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.xb_error",
+   "hi": 51,
+   "lo": 48,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.tail",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.virtual_channel",
+   "hi": 33,
+   "lo": 32,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.suppl",
+   "hi": 30,
+   "lo": 20,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.source",
+   "hi": 18,
+   "lo": 8,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error0.command",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
    "kind": "register",
    "name": "misc_error1",
    "offset": 7864392,
@@ -582,6 +690,78 @@
   },
   {
    "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.ill_revision",
+   "hi": 63,
+   "lo": 62,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.ill_msg",
+   "hi": 61,
+   "lo": 60,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.long_pack",
+   "hi": 59,
+   "lo": 58,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.short_pack",
+   "hi": 57,
+   "lo": 56,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.missing_dv",
+   "hi": 55,
+   "lo": 54,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.bad_partial_data",
+   "hi": 53,
+   "lo": 52,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.xb_error",
+   "hi": 51,
+   "lo": 48,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1.address",
+   "hi": 40,
+   "lo": 3,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
    "kind": "register",
    "name": "misc_error1_clr",
    "offset": 7864408,
@@ -591,6 +771,78 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.ill_revision",
+   "hi": 63,
+   "lo": 62,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.ill_msg",
+   "hi": 61,
+   "lo": 60,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.long_pack",
+   "hi": 59,
+   "lo": 58,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.short_pack",
+   "hi": 57,
+   "lo": 56,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.missing_dv",
+   "hi": 55,
+   "lo": 54,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.bad_partial_data",
+   "hi": 53,
+   "lo": 52,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.xb_error",
+   "hi": 51,
+   "lo": 48,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "misc_error1_clr.address",
+   "hi": 40,
+   "lo": 3,
    "grade": "established",
    "from": "Linux 2.5.40 SN1 memory-directory register header"
   },
@@ -1461,6 +1713,105 @@
   },
   {
    "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.initiator",
+   "hi": 62,
+   "lo": 52,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.msg_type",
+   "hi": 51,
+   "lo": 44,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.access",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.priority",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.dir_state",
+   "hi": 41,
+   "lo": 39,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.dir_format",
+   "hi": 38,
+   "lo": 37,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.ptr1_btmbits",
+   "hi": 36,
+   "lo": 34,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.address",
+   "hi": 32,
+   "lo": 3,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.pointer_me",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error.overrun",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
    "kind": "register",
    "name": "protocol_error_clr",
    "offset": 8126504,
@@ -1470,6 +1821,105 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.initiator",
+   "hi": 62,
+   "lo": 52,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.msg_type",
+   "hi": 51,
+   "lo": 44,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.access",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.priority",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.dir_state",
+   "hi": 41,
+   "lo": 39,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.dir_format",
+   "hi": 38,
+   "lo": 37,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.ptr1_btmbits",
+   "hi": 36,
+   "lo": 34,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.address",
+   "hi": 32,
+   "lo": 3,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.pointer_me",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Linux 2.5.40 SN1 memory-directory register header"
+  },
+  {
+   "unit": "bedrock_md",
+   "kind": "field",
+   "name": "protocol_error_clr.overrun",
+   "hi": 0,
+   "lo": 0,
    "grade": "established",
    "from": "Linux 2.5.40 SN1 memory-directory register header"
   },
@@ -1857,7 +2307,7 @@
    "name": "mem_error.read_uncorrectable_flags",
    "hi": 61,
    "lo": 60,
-   "grade": "inferred",
+   "grade": "established",
    "from": "Linux 2.5.40 SN1 memory-directory register header"
   },
   {
@@ -1866,7 +2316,7 @@
    "name": "mem_error.write_uncorrectable_flags",
    "hi": 57,
    "lo": 56,
-   "grade": "inferred",
+   "grade": "established",
    "from": "Linux 2.5.40 SN1 memory-directory register header"
   },
   {
@@ -1875,7 +2325,7 @@
    "name": "mem_error.read_correctable_flags",
    "hi": 53,
    "lo": 52,
-   "grade": "inferred",
+   "grade": "established",
    "from": "Linux 2.5.40 SN1 memory-directory register header"
   },
   {

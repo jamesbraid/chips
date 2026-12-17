@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef -->
+<!-- input sha256 29a1ef8690e800ab8e423bf019fbd746681e7179ee9d29fc239f9defbd1a7329 -->
 <genxml unit="bedrock_md" prefix="BEDROCK_MD" title="Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers" from="Linux 2.5.40 SN1 memory-directory register header">
   <doc>The memory and directory unit starts 7.5 MiB into the node's register space and holds the registers from the current-cell vector through the debug selector. Field positions, access widths and reset statements come from the public Linux 2.5.40 SN1 memory-directory header and its companion, so they are established as header facts. Where the companion header is marked as partly carried over from an earlier machine, its claims are graded inferred. Behaviour the header gives only in comments is graded as the comment's own claim, and behaviour it leaves open is unknown. No Bedrock specification is held, so no reset value is established where the header is silent. Diagnostic and PROM code tables are software expectations and graded inferred.</doc>
   <enum name="dir_format">
@@ -75,13 +75,41 @@
     <field name="address" start="6" size="27" type="uint" grade="established"/>
   </struct>
   <struct name="MISC_ERROR0" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x780040" access="r" reset="0x0">
-    <doc>Miscellaneous error word 0: message header fields and two-bit error flags. The field positions are not summarised here.</doc>
+    <doc>Miscellaneous error word 0: the message header of the error and two-bit error flags. For each two-bit flag the header says the low bit means additional information was captured (bits 51:0 then describe the message) and the high bit means overrun. Field positions are from the public header's layout.</doc>
+    <field name="ill_revision" start="62" size="2" type="uint" grade="established"/>
+    <field name="ill_msg" start="60" size="2" type="uint" grade="established"/>
+    <field name="long_pack" start="58" size="2" type="uint" grade="established"/>
+    <field name="short_pack" start="56" size="2" type="uint" grade="established"/>
+    <field name="missing_dv" start="54" size="2" type="uint" grade="established"/>
+    <field name="bad_partial_data" start="52" size="2" type="uint" grade="established"/>
+    <field name="xb_error" start="48" size="4" type="uint" grade="established"/>
+    <field name="tail" start="36" size="1" type="uint" grade="established"/>
+    <field name="virtual_channel" start="32" size="2" type="uint" grade="established"/>
+    <field name="suppl" start="20" size="11" type="uint" grade="established"/>
+    <field name="source" start="8" size="11" type="uint" grade="established"/>
+    <field name="command" start="0" size="7" type="uint" grade="established"/>
   </struct>
   <struct name="MISC_ERROR1" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x780048" access="r" reset="0x0">
-    <doc>Miscellaneous error word 1: a 38-bit address and the same style of flags. The field positions are not summarised here.</doc>
+    <doc>Miscellaneous error word 1: the 38-bit address of the message that word 0 describes, and the same flag pairs at the same positions (the header repeats them so the two words can be read in sequence without missing an error).</doc>
+    <field name="ill_revision" start="62" size="2" type="uint" grade="established"/>
+    <field name="ill_msg" start="60" size="2" type="uint" grade="established"/>
+    <field name="long_pack" start="58" size="2" type="uint" grade="established"/>
+    <field name="short_pack" start="56" size="2" type="uint" grade="established"/>
+    <field name="missing_dv" start="54" size="2" type="uint" grade="established"/>
+    <field name="bad_partial_data" start="52" size="2" type="uint" grade="established"/>
+    <field name="xb_error" start="48" size="4" type="uint" grade="established"/>
+    <field name="address" start="3" size="38" type="uint" grade="established"/>
   </struct>
   <struct name="MISC_ERROR1_CLR" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x780058" access="r" reset="0x0">
-    <doc>Clear alias of miscellaneous error word 1. The header names it a clear register without saying whether a read or a write clears it. The one consumer reads and discards the value. The clearing mechanism is unknown.</doc>
+    <doc>Clear alias of miscellaneous error word 1, with the same layout. The header names it a clear register without saying whether a read or a write clears it. The one consumer reads and discards the value. The clearing mechanism is unknown.</doc>
+    <field name="ill_revision" start="62" size="2" type="uint" grade="established"/>
+    <field name="ill_msg" start="60" size="2" type="uint" grade="established"/>
+    <field name="long_pack" start="58" size="2" type="uint" grade="established"/>
+    <field name="short_pack" start="56" size="2" type="uint" grade="established"/>
+    <field name="missing_dv" start="54" size="2" type="uint" grade="established"/>
+    <field name="bad_partial_data" start="52" size="2" type="uint" grade="established"/>
+    <field name="xb_error" start="48" size="4" type="uint" grade="established"/>
+    <field name="address" start="3" size="38" type="uint" grade="established"/>
   </struct>
   <struct name="OUTGOING_REPLY_QUEUE_SIZE" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x780060" access="rw" reset="0x1818180c0c0c00">
     <doc>Reply-queue credit sizes, all read-only fields. The header gives 12 header entries and 24 data entries as the defaults for each queue. A write resets the credit counters to these defaults. The shipped Origin 350 PROM register table holds 0x12 in the header fields and 0x24 in the data fields, which do not fit four and five bits as hex and equal 12 and 24 read as decimal, so the table does not settle the value.</doc>
@@ -206,13 +234,35 @@
     <doc>Clear alias of the directory error record. The header repeats the base register's text and names no mechanism. Read-to-clear is the consumer's expectation, not a stated rule.</doc>
   </struct>
   <struct name="PROTOCOL_ERROR" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x7c0020" access="r" reset="0x0">
-    <doc>Protocol error record: directory state and format, pointer, message type, initiator, valid and overrun. The field positions are not summarised here.</doc>
+    <doc>Protocol error record: the first request that found no valid protocol table entry. Field names and positions are from the public header; the header gives no description beyond the names.</doc>
+    <field name="valid" start="63" size="1" type="uint" grade="established"/>
+    <field name="initiator" start="52" size="11" type="uint" grade="established"/>
+    <field name="msg_type" start="44" size="8" type="uint" grade="established"/>
+    <field name="access" start="43" size="1" type="uint" grade="established"/>
+    <field name="priority" start="42" size="1" type="uint" grade="established"/>
+    <field name="dir_state" start="39" size="3" type="uint" grade="established"/>
+    <field name="dir_format" start="37" size="2" type="uint" grade="established"/>
+    <field name="ptr1_btmbits" start="34" size="3" type="uint" grade="established"/>
+    <field name="address" start="3" size="30" type="uint" grade="established"/>
+    <field name="pointer_me" start="1" size="1" type="uint" grade="established"/>
+    <field name="overrun" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="PROTOCOL_ERROR_CLR" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x7c0028" access="r" reset="0x0">
-    <doc>Clear alias of the protocol error record. The mechanism is not stated.</doc>
+    <doc>Clear alias of the protocol error record, with the same layout. The mechanism is not stated.</doc>
+    <field name="valid" start="63" size="1" type="uint" grade="established"/>
+    <field name="initiator" start="52" size="11" type="uint" grade="established"/>
+    <field name="msg_type" start="44" size="8" type="uint" grade="established"/>
+    <field name="access" start="43" size="1" type="uint" grade="established"/>
+    <field name="priority" start="42" size="1" type="uint" grade="established"/>
+    <field name="dir_state" start="39" size="3" type="uint" grade="established"/>
+    <field name="dir_format" start="37" size="2" type="uint" grade="established"/>
+    <field name="ptr1_btmbits" start="34" size="3" type="uint" grade="established"/>
+    <field name="address" start="3" size="30" type="uint" grade="established"/>
+    <field name="pointer_me" start="1" size="1" type="uint" grade="established"/>
+    <field name="overrun" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="MIG_CANDIDATE" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x7c0030" access="r" reset="0x0">
-    <doc>Page-migration candidate. On overrun the newest candidate replaces the earlier one. The clear operation is not established by the header's repeated text. No shipped IRIX Origin 300/350 kernel accesses this register.</doc>
+    <doc>Page-migration candidate. On overrun the newest candidate replaces the earlier one. The clear operation is not established by the header's repeated text. The earlier shipped IRIX kernels never read this base register (see the page's migration section); the access census of the shipped images lists no access to it.</doc>
     <field name="valid" start="63" size="1" type="uint" grade="established"/>
     <field name="local" start="34" size="1" type="uint" grade="established"/>
     <field name="threshold_type" start="33" size="1" type="uint" grade="established"/>
@@ -221,7 +271,7 @@
     <field name="page_address" start="0" size="21" type="uint" grade="established"/>
   </struct>
   <struct name="MIG_CANDIDATE_CLR" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x7c0038" access="r" reset="0x0">
-    <doc>Clear alias of the migration candidate. Software reads only this alias and never the base register. That reading removes the candidate is inferred; the header does not say so. No shipped IRIX Origin 300/350 kernel accesses this register.</doc>
+    <doc>Clear alias of the migration candidate. Software reads only this alias and never the base register. That reading removes the candidate is inferred; the header does not say so. The earlier shipped IRIX kernels read it (see the page's migration section; function addresses were not recorded), but the access census of the shipped images lists no access to it. Disassembling the earlier kernels' migration handler for loads of this offset would settle the difference.</doc>
     <field name="valid" start="63" size="1" type="uint" grade="established"/>
     <field name="local" start="34" size="1" type="uint" grade="established"/>
     <field name="threshold_type" start="33" size="1" type="uint" grade="established"/>
@@ -237,7 +287,7 @@
     <field name="threshold" start="0" size="15" type="uint" grade="established"/>
   </struct>
   <struct name="MIG_VALUE_THRESH" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x7c0048" access="rw" reset="0x0">
-    <doc>Page-migration value threshold. Software writes it with bit 63 set and the local interrupt enable and action fields clear. Whether bits 18 to 15 are ignored is unknown. No shipped IRIX Origin 300/350 kernel accesses this register.</doc>
+    <doc>Page-migration value threshold. Software writes it with bit 63 set and the local interrupt enable and action fields clear. Whether bits 18 to 15 are ignored is unknown. The earlier shipped IRIX kernels write it (see the page's migration section), but the access census of the shipped images lists no access to it; the census-versus-reading difference is the same as for the clear alias.</doc>
     <field name="valid" start="63" size="1" type="uint" grade="established"/>
     <field name="local_interrupt_enable" start="62" size="1" type="uint" grade="established"/>
     <field name="saturation_action" start="35" size="3" type="uint" grade="established"/>
@@ -263,11 +313,11 @@
     <field name="ignore_data_ecc" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="MEM_ERROR" size="8" grade="established" from="Linux 2.5.40 SN1 memory-directory register header" register="yes" offset="0x7e0010" access="r" reset="0x0">
-    <doc>Memory error record: an address, a syndrome and a valid and overrun flag pair for each of three kinds. The address and syndrome belong to the earliest error of the highest priority: uncorrectable read above uncorrectable write above correctable read. Bit 63 is set when uncorrectable errors reached different cache lines. The header's flag summary gives the order of each pair's bits only in one place, so the pair order is inferred.</doc>
+    <doc>Memory error record: an address, a syndrome and a valid and overrun flag pair for each of three kinds. The address and syndrome belong to the earliest error of the highest priority: uncorrectable read above uncorrectable write above correctable read. Bit 63 is set when uncorrectable errors reached different cache lines. The header's description gives the order of each pair: bit 0 valid, bit 1 overrun.</doc>
     <field name="differing_address" start="63" size="1" type="uint" grade="established"/>
-    <field name="read_uncorrectable_flags" start="60" size="2" type="uint" grade="inferred"/>
-    <field name="write_uncorrectable_flags" start="56" size="2" type="uint" grade="inferred"/>
-    <field name="read_correctable_flags" start="52" size="2" type="uint" grade="inferred"/>
+    <field name="read_uncorrectable_flags" start="60" size="2" type="uint" grade="established"/>
+    <field name="write_uncorrectable_flags" start="56" size="2" type="uint" grade="established"/>
+    <field name="read_correctable_flags" start="52" size="2" type="uint" grade="established"/>
     <field name="syndrome" start="40" size="8" type="uint" grade="established"/>
     <field name="address" start="3" size="30" type="uint" grade="established"/>
   </struct>

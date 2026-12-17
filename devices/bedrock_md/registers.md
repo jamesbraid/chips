@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 aeed62b1383adba1eea97c51e205b1eb432feeeac9e17e1b06b3d997fda36eef -->
+<!-- input sha256 29a1ef8690e800ab8e423bf019fbd746681e7179ee9d29fc239f9defbd1a7329 -->
 
 # Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers
 
@@ -136,15 +136,52 @@ Fetch-and-op cache status 1: a second captured cache entry with the same layout 
 
 ### Register `misc_error0`
 
-Miscellaneous error word 0: message header fields and two-bit error flags. The field positions are not summarised here.
+Miscellaneous error word 0: the message header of the error and two-bit error flags. For each two-bit flag the header says the low bit means additional information was captured (bits 51:0 then describe the message) and the high bit means overrun. Field positions are from the public header's layout.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:62 | `ill_revision` | established |  | Linux 2.5.40 SN1 memory-directory register header | Illegal-revision flag pair: bit 62 additional information captured, bit 63 overrun. |
+| 61:60 | `ill_msg` | established |  | Linux 2.5.40 SN1 memory-directory register header | Illegal-message flag pair, bit order as ill_revision. |
+| 59:58 | `long_pack` | established |  | Linux 2.5.40 SN1 memory-directory register header | Long-packet flag pair, bit order as ill_revision. |
+| 57:56 | `short_pack` | established |  | Linux 2.5.40 SN1 memory-directory register header | Short-packet flag pair, bit order as ill_revision. |
+| 55:54 | `missing_dv` | established |  | Linux 2.5.40 SN1 memory-directory register header | Missing-data-valid flag pair, bit order as ill_revision. |
+| 53:52 | `bad_partial_data` | established |  | Linux 2.5.40 SN1 memory-directory register header | Bad-partial-data flag pair, bit order as ill_revision. |
+| 51:48 | `xb_error` | established |  | Linux 2.5.40 SN1 memory-directory register header | Four-bit crossbar error field. The header gives no encoding. |
+| 36 | `tail` | established |  | Linux 2.5.40 SN1 memory-directory register header | Tail flag of the message. |
+| 33:32 | `virtual_channel` | established |  | Linux 2.5.40 SN1 memory-directory register header | Virtual channel of the message. |
+| 30:20 | `suppl` | established |  | Linux 2.5.40 SN1 memory-directory register header | Message supplemental field. |
+| 18:8 | `source` | established |  | Linux 2.5.40 SN1 memory-directory register header | Message source. |
+| 6:0 | `command` | established |  | Linux 2.5.40 SN1 memory-directory register header | Message command. |
 
 ### Register `misc_error1`
 
-Miscellaneous error word 1: a 38-bit address and the same style of flags. The field positions are not summarised here.
+Miscellaneous error word 1: the 38-bit address of the message that word 0 describes, and the same flag pairs at the same positions (the header repeats them so the two words can be read in sequence without missing an error).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:62 | `ill_revision` | established |  | Linux 2.5.40 SN1 memory-directory register header | Illegal-revision flag pair: bit 62 additional information captured, bit 63 overrun. |
+| 61:60 | `ill_msg` | established |  | Linux 2.5.40 SN1 memory-directory register header | Illegal-message flag pair, bit order as ill_revision. |
+| 59:58 | `long_pack` | established |  | Linux 2.5.40 SN1 memory-directory register header | Long-packet flag pair, bit order as ill_revision. |
+| 57:56 | `short_pack` | established |  | Linux 2.5.40 SN1 memory-directory register header | Short-packet flag pair, bit order as ill_revision. |
+| 55:54 | `missing_dv` | established |  | Linux 2.5.40 SN1 memory-directory register header | Missing-data-valid flag pair, bit order as ill_revision. |
+| 53:52 | `bad_partial_data` | established |  | Linux 2.5.40 SN1 memory-directory register header | Bad-partial-data flag pair, bit order as ill_revision. |
+| 51:48 | `xb_error` | established |  | Linux 2.5.40 SN1 memory-directory register header | Four-bit crossbar error field. The header gives no encoding. |
+| 40:3 | `address` | established |  | Linux 2.5.40 SN1 memory-directory register header | Address of the message captured in word 0. |
 
 ### Register `misc_error1_clr`
 
-Clear alias of miscellaneous error word 1. The header names it a clear register without saying whether a read or a write clears it. The one consumer reads and discards the value. The clearing mechanism is unknown.
+Clear alias of miscellaneous error word 1, with the same layout. The header names it a clear register without saying whether a read or a write clears it. The one consumer reads and discards the value. The clearing mechanism is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:62 | `ill_revision` | established |  | Linux 2.5.40 SN1 memory-directory register header | Illegal-revision flag pair: bit 62 additional information captured, bit 63 overrun. |
+| 61:60 | `ill_msg` | established |  | Linux 2.5.40 SN1 memory-directory register header | Illegal-message flag pair, bit order as ill_revision. |
+| 59:58 | `long_pack` | established |  | Linux 2.5.40 SN1 memory-directory register header | Long-packet flag pair, bit order as ill_revision. |
+| 57:56 | `short_pack` | established |  | Linux 2.5.40 SN1 memory-directory register header | Short-packet flag pair, bit order as ill_revision. |
+| 55:54 | `missing_dv` | established |  | Linux 2.5.40 SN1 memory-directory register header | Missing-data-valid flag pair, bit order as ill_revision. |
+| 53:52 | `bad_partial_data` | established |  | Linux 2.5.40 SN1 memory-directory register header | Bad-partial-data flag pair, bit order as ill_revision. |
+| 51:48 | `xb_error` | established |  | Linux 2.5.40 SN1 memory-directory register header | Four-bit crossbar error field. The header gives no encoding. |
+| 40:3 | `address` | established |  | Linux 2.5.40 SN1 memory-directory register header | Address of the message captured in word 0. |
 
 ### Register `outgoing_reply_queue_size`
 
@@ -343,15 +380,43 @@ Clear alias of the directory error record. The header repeats the base register'
 
 ### Register `protocol_error`
 
-Protocol error record: directory state and format, pointer, message type, initiator, valid and overrun. The field positions are not summarised here.
+Protocol error record: the first request that found no valid protocol table entry. Field names and positions are from the public header; the header gives no description beyond the names.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | Linux 2.5.40 SN1 memory-directory register header | Valid flag. The header gives no more than the name. |
+| 62:52 | `initiator` | established |  | Linux 2.5.40 SN1 memory-directory register header | Initiator field. |
+| 51:44 | `msg_type` | established |  | Linux 2.5.40 SN1 memory-directory register header | Message type field. |
+| 43 | `access` | established |  | Linux 2.5.40 SN1 memory-directory register header | Access flag. The header gives no more than the name. |
+| 42 | `priority` | established |  | Linux 2.5.40 SN1 memory-directory register header | Priority bit. |
+| 41:39 | `dir_state` | established |  | Linux 2.5.40 SN1 memory-directory register header | Directory state field. |
+| 38:37 | `dir_format` | established |  | Linux 2.5.40 SN1 memory-directory register header | Directory format field. |
+| 36:34 | `ptr1_btmbits` | established |  | Linux 2.5.40 SN1 memory-directory register header | Bottom bits of the first pointer. |
+| 32:3 | `address` | established |  | Linux 2.5.40 SN1 memory-directory register header | Address field. |
+| 1 | `pointer_me` | established |  | Linux 2.5.40 SN1 memory-directory register header | Pointer-me flag. The header gives no more than the name. |
+| 0 | `overrun` | established |  | Linux 2.5.40 SN1 memory-directory register header | Overrun flag. The header gives no more than the name. |
 
 ### Register `protocol_error_clr`
 
-Clear alias of the protocol error record. The mechanism is not stated.
+Clear alias of the protocol error record, with the same layout. The mechanism is not stated.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | Linux 2.5.40 SN1 memory-directory register header | Valid flag. The header gives no more than the name. |
+| 62:52 | `initiator` | established |  | Linux 2.5.40 SN1 memory-directory register header | Initiator field. |
+| 51:44 | `msg_type` | established |  | Linux 2.5.40 SN1 memory-directory register header | Message type field. |
+| 43 | `access` | established |  | Linux 2.5.40 SN1 memory-directory register header | Access flag. The header gives no more than the name. |
+| 42 | `priority` | established |  | Linux 2.5.40 SN1 memory-directory register header | Priority bit. |
+| 41:39 | `dir_state` | established |  | Linux 2.5.40 SN1 memory-directory register header | Directory state field. |
+| 38:37 | `dir_format` | established |  | Linux 2.5.40 SN1 memory-directory register header | Directory format field. |
+| 36:34 | `ptr1_btmbits` | established |  | Linux 2.5.40 SN1 memory-directory register header | Bottom bits of the first pointer. |
+| 32:3 | `address` | established |  | Linux 2.5.40 SN1 memory-directory register header | Address field. |
+| 1 | `pointer_me` | established |  | Linux 2.5.40 SN1 memory-directory register header | Pointer-me flag. The header gives no more than the name. |
+| 0 | `overrun` | established |  | Linux 2.5.40 SN1 memory-directory register header | Overrun flag. The header gives no more than the name. |
 
 ### Register `mig_candidate`
 
-Page-migration candidate. On overrun the newest candidate replaces the earlier one. The clear operation is not established by the header's repeated text. No shipped IRIX Origin 300/350 kernel accesses this register.
+Page-migration candidate. On overrun the newest candidate replaces the earlier one. The clear operation is not established by the header's repeated text. The earlier shipped IRIX kernels never read this base register (see the page's migration section); the access census of the shipped images lists no access to it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -364,7 +429,7 @@ Page-migration candidate. On overrun the newest candidate replaces the earlier o
 
 ### Register `mig_candidate_clr`
 
-Clear alias of the migration candidate. Software reads only this alias and never the base register. That reading removes the candidate is inferred; the header does not say so. No shipped IRIX Origin 300/350 kernel accesses this register.
+Clear alias of the migration candidate. Software reads only this alias and never the base register. That reading removes the candidate is inferred; the header does not say so. The earlier shipped IRIX kernels read it (see the page's migration section; function addresses were not recorded), but the access census of the shipped images lists no access to it. Disassembling the earlier kernels' migration handler for loads of this offset would settle the difference.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -388,7 +453,7 @@ Page-migration difference threshold. A valid threshold is reached when the diffe
 
 ### Register `mig_value_thresh`
 
-Page-migration value threshold. Software writes it with bit 63 set and the local interrupt enable and action fields clear. Whether bits 18 to 15 are ignored is unknown. No shipped IRIX Origin 300/350 kernel accesses this register.
+Page-migration value threshold. Software writes it with bit 63 set and the local interrupt enable and action fields clear. Whether bits 18 to 15 are ignored is unknown. The earlier shipped IRIX kernels write it (see the page's migration section), but the access census of the shipped images lists no access to it; the census-versus-reading difference is the same as for the clear alias.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -434,14 +499,14 @@ Memory-block ECC configuration. Bit 0 ignores data ECC.
 
 ### Register `mem_error`
 
-Memory error record: an address, a syndrome and a valid and overrun flag pair for each of three kinds. The address and syndrome belong to the earliest error of the highest priority: uncorrectable read above uncorrectable write above correctable read. Bit 63 is set when uncorrectable errors reached different cache lines. The header's flag summary gives the order of each pair's bits only in one place, so the pair order is inferred.
+Memory error record: an address, a syndrome and a valid and overrun flag pair for each of three kinds. The address and syndrome belong to the earliest error of the highest priority: uncorrectable read above uncorrectable write above correctable read. Bit 63 is set when uncorrectable errors reached different cache lines. The header's description gives the order of each pair: bit 0 valid, bit 1 overrun.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 63 | `differing_address` | established |  | Linux 2.5.40 SN1 memory-directory register header | Uncorrectable errors reached different cache lines. |
-| 61:60 | `read_uncorrectable_flags` | inferred |  | Linux 2.5.40 SN1 memory-directory register header | Overrun and valid flags for the read-uncorrectable kind, in that order (61 overrun, 60 valid). The order is inferred from the register line; the memory diagnostic's own wait names bits 54 to 52 for the read-correctable kind, which conflicts with the summary. |
-| 57:56 | `write_uncorrectable_flags` | inferred |  | Linux 2.5.40 SN1 memory-directory register header | Overrun and valid flags for the write-uncorrectable kind. The order is inferred as for the read kind. No consumer produces this kind. |
-| 53:52 | `read_correctable_flags` | inferred |  | Linux 2.5.40 SN1 memory-directory register header | Overrun and valid flags for the read-correctable kind. The order is inferred as for the read-uncorrectable kind. |
+| 61:60 | `read_uncorrectable_flags` | established |  | Linux 2.5.40 SN1 memory-directory register header | Flag pair for the read-uncorrectable kind: bit 60 valid, bit 61 overrun. The header's description states the order (bit 0 of each pair is valid, bit 1 overrun). |
+| 57:56 | `write_uncorrectable_flags` | established |  | Linux 2.5.40 SN1 memory-directory register header | Flag pair for the write-uncorrectable kind: bit 56 valid, bit 57 overrun. No consumer produces this kind. |
+| 53:52 | `read_correctable_flags` | established |  | Linux 2.5.40 SN1 memory-directory register header | Flag pair for the read-correctable kind: bit 52 valid, bit 53 overrun. The header leaves bits 55:54 reserved; the memory diagnostic's wait on bits 54:52 reads one reserved bit more than the pair. |
 | 47:40 | `syndrome` | established |  | Linux 2.5.40 SN1 memory-directory register header | Eight-bit syndrome of the latched error. |
 | 32:3 | `address` | established |  | Linux 2.5.40 SN1 memory-directory register header | Thirty-bit doubleword address of the latched error, with the low three bits dropped. |
 
@@ -568,7 +633,7 @@ Directory word in the shared-fine format. In this format a vector bit stands for
 | `PTR_DEVICE_MASK` | 0x7 | established | Linux 2.5.40 SN1 memory-directory register header | Mask of the three device bits in a directory pointer. Device bit 1 marks an I/O owner; a processor's slice is device bit 0 plus device bit 2 shifted down. |
 | `PTR_NODE_SHIFT` | 0x3 | established | Linux 2.5.40 SN1 memory-directory register header | A directory pointer carries the node number above three device bits. |
 | `REFRESH_CYCLES_PER_4096` | 0xc35 | established | Linux 2.5.40 SN1 memory-directory register header | Threshold in Bedrock clocks that the header's comment gives for 4096 refreshes per 64 ms. The header gives this as the comment's own arithmetic. |
-| `REFRESH_INTERVAL_BOOK_NS` | 0x1f40 | established | Linux 2.5.40 SN1 memory-directory register header | The Origin 3000 architecture book says the interface refreshes the DIMMs about every 8 microseconds. This disagrees with the 3125-cycle threshold, which is about 15.6 microseconds at 200 MHz. The clock rate is inferred, and the conflict is unresolved. |
+| `REFRESH_INTERVAL_BOOK_NS` | 0x1f40 | established | Linux 2.5.40 SN1 memory-directory register header | The Origin 3000 architecture book says the interface refreshes the DIMMs about every 8 microseconds. The header's 3125-cycle threshold is 15.6 microseconds at the 200 MHz clock the PROM reports, which is 64 ms over 4096 refreshes; 8 microseconds is 64 ms over 8192. Inferred: the two figures are for DRAM parts with 4096 and 8192 refreshes per window, and the PROM writes the 8 microsecond value normally and doubles it for smaller DIMMs. |
 | `SCRUB_BACKDOOR_EIGHTHS` | 0x4 | established | Linux 2.5.40 SN1 memory-directory register header | The ECC scrub carrier starts at four eighths of the node's Hub special space, per the public SN1 address header. The header names it and says nothing more. |
 | `SOFTWARE_BANKS` | 0x8 | established | Linux 2.5.40 SN1 memory-directory register header | Software banks per node. Software bank n sits at node offset n gigabytes. |
 | `SOFTWARE_BANK_BYTES` | 0x40000000 | established | Linux 2.5.40 SN1 memory-directory register header | Size of one software bank: 1 GB. |
