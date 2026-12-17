@@ -89,7 +89,9 @@ So the 197-bit shift-out is read back as 128 bits starting 68 bits in; the 68 le
 the selector chooses inside the router (a multiplexer position is the only hint, from the routine name `extract_mux_data`) is
 unknown.
 
-### Packed position to address (software expectation arithmetic, inferred reading)
+### Packed position to address
+
+Ratings: the arithmetic below is software expectation (read in the kernel routine). Calling the fields a rack and a bay is inferred, from the match with the public address layout.
 
 The routine uses the low 12 bits of `a1`. It passes the low 6 bits unchanged and re-encodes bits 11:6. Let `n = (a1 >> 6) & 0x3f` and
 `h = bit 5 of n` (bit 11 of `a1`). If `h` is 1 the tens digit is bits 4:2 of `n` and the units digit bits 1:0; if `h` is 0 the
@@ -137,7 +139,7 @@ command with operation `0x88`, length 197 bits and a counter 0 to 7 (bit-reverse
 - It dispatches on the operation byte, bits 31:24 of header word 0 minus `0x80`, through a 20-entry table at `0xffe72a60`: `0x80` to `0xffe72a88`, `0x81` `0xffe72aba`,
   `0x82` `0xffe72aec`, `0x83` `0xffe72cc4`, `0x84` `0xffe72ef6`, `0x85` `0xffe73094`, `0x86` `0xffe731a0`, `0x87` `0xffe73296`, `0x88` `0xffe73316`, `0x89` `0xffe72b22`,
   `0x91` `0xffe72b8a`, `0x92` `0xffe72e04`, `0x93` `0xffe73324`; `0x8a` to `0x90` and anything above `0x93` copy the message "Invalid command specified in scan packet." into the error buffer and fail.
-  The kernel sends `0x80`, `0x83`, `0x84` and `0x88` only; the arms of the other operations were not read.
+  The kernel sends `0x80`, `0x83`, `0x84` and `0x88` only; the arms of the other operations were not read (route: disassemble the arm addresses listed here in the L1 1.44.0 package 1 image of the IST 3.24 disc, and the same dispatcher in 1.24.8 and 1.32.15 for the revision comparison, which so far rests on sysco's similarity scores alone).
 - Header word 2 bit 29 selects byte-swapping of the payload words on the way in and out (the field the kernel's `l3_bigend` sets, above) and bit 27 and bit 31 are passed on as flags.
 - On exit it stores 1 in bits 15:8 of header word 0 on success and 0 on failure, and the reply carries the same block, so the kernel's status byte is that result.
 - Operation `0x88` (the kernel's `read_rr_reg`) runs a routine whose failure texts all begin `Read_Router_Hist:` (`scan_init failed`, `reset failed`, `Illegal brick type`, `jmstr_scan IR failed`,
@@ -273,7 +275,7 @@ a router scan description (boundary-scan file or datasheet) or a read on a live 
 | revision differences | [The L1 end of the scan command, firmware 1.44.0](#the-l1-end-of-the-scan-command-task-15-software-expectation-firmware-1440); sysco's routine comparison pairs the scan operation dispatcher across the L1 package 1 builds: `0xffe70fc8` in 1.24.8 (2268 bytes), `0xffe720a0` in 1.32.15 (2396 bytes) and `0xffe7296c` in 1.44.0 (3366 bytes), each step changed (similarity 0.61 and 0.64), and no change from 1.44.0 to 1.48.1 (software expectation, sysco `generated/version-diffs/l1-routines.tsv`, pairing inferred). What the earlier builds changed was not read, so whether the kernel's `0x88` command behaves the same on them is unknown; reading the older dispatchers would settle it |
 | software expectations | [Call chain](#call-chain-software-expectation) and [objects](#objects-software-expectation-every-routine-read) |
 | pixel formats and arithmetic | Not applicable: the tunnel carries scan-chain bits of a router and no pixel data |
-| algorithms | [Packed position to address](#packed-position-to-address-software-expectation-arithmetic-inferred-reading) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) |
+| algorithms | [Packed position to address](#packed-position-to-address) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) |
 | errata and driver workarounds | The one caution recorded (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation); the objects read in full and the Linux headers name no other erratum. |
 | board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) (the L1 may share the scan chain with an RJ45 probe connector: inferred from an error message, see there) and the L1 link in [the L1 page](../l1/README.md) |
 
