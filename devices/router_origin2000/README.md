@@ -3,7 +3,7 @@
 Also called: the Origin 2000 CrayLink router, `ROUTER-IR1`, the Origin 2000 and Onyx2 module router, router board
 `030-0841`.
 
-The router is the six-port CrayLink switch that joins the Hubs of an Origin 2000 or
+The router chip is a six-port CrayLink switch (the part SGI's paper calls Spider) that joins the Hubs of an Origin 2000 or
 Onyx2 module and, through cables, other modules. Its register offsets and widths are
 in [devices/router_origin2000/registers.md](registers.md), generated from
 [devices/router_origin2000/registers.toml](registers.toml). Field layouts and reset
@@ -25,7 +25,7 @@ chips vocabulary: established, inferred, approximation, unknown.
 | Six ports. Each port has a source-synchronous physical interface, link protocol logic, a receiver and a sender. The receiver can present a message straight to the crossbar when its queue is empty and the output is free. | established | 007-3439-002 Router sections, printed pp. 80-83 (Figure 3-3); Galles 1997 |
 | A message is one header micropacket, then zero or more data micropackets. A tail bit marks the last one. | established | Galles 1997 |
 | A micropacket is 128 data bits plus 8 sideband bits. The sideband carries the virtual-channel tag and link credits. | established | Galles 1997 |
-| The header carries a 9-bit destination ID, a 4-bit direction, an 8-bit age and 2 bits of congestion control: 23 bits in all. | established | Galles 1997 |
+| The header carries a 9-bit destination ID, a 4-bit direction, an 8-bit age and 2 bits of congestion control: 23 bits in all. The paper's prose reserves 23 bits and says the remaining header bits function as data. | established | Galles 1997, printed p. 36 (PDF p. 3), Figure 4 and "Message format" |
 | Direction 0 is reserved for the chip's own administration block. Data messages use directions 1 to 6. | established | Galles 1997 |
 | The destination ID is the node number. It is placed in address bits 40:32. Its upper 5 bits select the meta domain and its lower 4 bits the local node. | established | public IP27 PROM manual, remote addressing |
 | Four virtual channels per port, credit-based flow control per channel, 256-byte receive buffers per channel per port. | established | Galles 1997 |
@@ -36,11 +36,26 @@ chips vocabulary: established, inferred, approximation, unknown.
 | Routing is static: software programs tables that fix one path per pair of endpoints, and may reprogram them. | unknown | Galles 1997, printed p. 36 (PDF p. 3) |
 | The paper says the direction names the exit port. How a table entry encodes that direction is not settled by any public source. | unknown | Galles 1997 |
 
-The two routing rows conflict. Settling them needs a Router register document, or a
-console observation of two messages to one destination taking different paths.
+The two routing rows conflict. The paper's header prose adds that the low bit of the congestion-control field lets a
+message adapt between two virtual channels, choosing the least-used one at each port, and that this can deliver messages
+out of order (Galles 1997, printed p. 36). That is adaptivity among channels on a table-fixed path; inferred, not stated by
+any source, to be what the manual's "different paths" refers to. Settling the conflict needs a Router register document,
+or a console observation of two messages to one destination taking different paths.
 
-The paper labels a 42-bit data field in its header figure. Its prose reserves 23 of the
-128 bits and says the rest carry data. Which reading is right is open.
+The 23-bit routing and control field above is not in doubt. Separately, the paper's header figure (Figure 4) labels a
+42-bit data field beside those fields, while the prose says all remaining header bits function as data. How many data
+bits a header micropacket carries is unknown: no held source reconciles the figure with the prose. A message-layer
+description of the header micropacket (a Router register document or the Hub network-interface message format) would settle it.
+
+## Sources
+
+| Short name | Full reference |
+|---|---|
+| Galles 1997 | M. Galles, *Spider: A High-Speed Network Interconnect*, IEEE Micro 17(1), January/February 1997, DOI 10.1109/40.566196. Spider is the SN0 router chip. Page numbers are printed pages (printed p. 36 is PDF p. 3). |
+| Prestor's thesis | U. Prestor, *Evaluating the Memory Performance of a ccNUMA System*, thesis, 5 September 2001. |
+| 007-3439-002 | SGI, *Origin and Onyx2 Theory of Operations*, 007-3439-002. |
+| HMM-408-B | SGI parts catalogue, document HMM-408-B, p. 29 for the Router boards. |
+| IP27 PROM manual | SGI, *Origin200/2000 IP27 PROM Technical Reference*, 108-0170-001. |
 
 ## Histogram selectors
 
@@ -55,15 +70,16 @@ Each port has a histogram of four buckets. A port selector picks what the bucket
 The thesis defines a bypass as a received micropacket that finds its queue empty and
 its crossbar output uncontended. These definitions are established by the thesis.
 
-The thesis does not say which event samples message age or DAMQ occupancy. Those two
-selectors have defined buckets but no known sampling event, so their progression is
-unknown.
+The thesis does not say which event samples message age or DAMQ occupancy, and no other held source does: the IRIX
+kernel header only marks selectors 0 and 2 as experimental and the kernel uses selector 1. Those two selectors have
+defined buckets but no known sampling event, so their progression is unknown. A Router register document, or a read of
+a live router's histogram under each selector with a known traffic pattern, would settle it.
 
 ## Boards
 
 | Fact | Grade | Source |
 |---|---|---|
-| Part `030-0841-002` is a Router board ("PCA Origin 2000 Router 8P" in the catalogue); IP27 is the machine it is used with by inference from the catalogue's "for use with IP31" note on the next part. | established | SGI parts catalogue HMM-408-B, p. 29 |
+| Part `030-0841-002` is a Router board ("PCA Origin 2000 Router 8P" in the catalogue); IP27 is the machine it is used with by inference from the catalogue's "for use with IP31" note on the next part. The chip has six ports (Galles 1997; the register map has six port blocks), so "8P" is not a port count. What it abbreviates is unknown: the catalogue does not define it, and a later hardware guide only calls the IP31-capable `030-0841-003` board an "8P12 router" (HMQ-380-C, "IP31 Compatibility with IP27 Boards"). A catalogue legend or board data sheet would settle it. | established for the part and name, unknown for "8P" | SGI parts catalogue HMM-408-B, p. 29; Origin 2000 hardware guide HMQ-380-C |
 | Part `030-0841-003` is the later Router board specified for IP31 machines. | established | SGI parts catalogue HMM-408-B, p. 29 |
 | The board's one-wire record name is `ROUTER-IR1`. `hinv -m` prints the hyphen on `030-0841-002`. One capture shows revision G. | established | one `hinv -m` capture of an IP31 Origin 2000 with two `030-0841-002` Routers, comp.sys.sgi.hardware, 4 December 2001 |
 | On `030-0841-003` the record reads `ROUTER_IR1`, revisions B, C or D, group `0xff`, capability `0xffffffff`, variety `0xff`. | established | three public rack captures: Origin 2400 (posted 2007-11-08 and 2016-11-20) and Onyx2 (posted 2007-12-03) |
@@ -74,7 +90,8 @@ The board's one-wire part holds the fixed-offset board record. IRIX lists it at
 ## What is unknown
 
 - Whether routing is adaptive or static (see above).
-- Whether the header's data field is 23 bits or 42 bits.
+- How many data bits a header micropacket carries (the paper's figure labels 42, its prose says all bits beyond the 23
+  routing bits; see above). The 23-bit routing and control field itself is established.
 - Which event samples message age and DAMQ occupancy for the histogram selectors 0 and 2.
 - The revision value a production part reports in its status word.
 - Which external Router ports a specific four-node module uses. Internal ports and the
