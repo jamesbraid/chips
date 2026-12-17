@@ -44,8 +44,8 @@ board.
   host (HPC3 spec pp. 15-16).
 - HPC3 has no interrupt delay timer. The specification says it was removed (p. 16), so a receive interrupt
   follows each frame.
-- Reading bit 1 of the reset register gives the interrupt state. Writing one there clears every source
-  except receive buffer overflow (HPC3 spec p. 41).
+- Reading bit 1 of the reset register gives the interrupt state. Writing the value 2 (bit 1 set) there clears every source
+  except receive buffer overflow (HPC3 spec p. 41); the drivers write 2, not 1, because bit 0 is the channel and SEEQ reset.
 - **Inferred:** the output is a level, held until cleared. The specification describes a status bit that
   stays readable until written, and every driver clears it at the top of its handler and then scans the
   rings instead of counting interrupts. Route to settle it: read the reset register's bit 1 after a completion
@@ -342,7 +342,7 @@ Software expectation, for what each driver does; the sequences are in the interr
 receive descriptor in its interface input counter before it examines the frame's status, length or address (software expectation), so that
 counter includes frames the driver then drops. Linux and the BSDs restart a stopped receive channel at their next unreaped descriptor; IRIX also
 needs the pointer at `0x18000`.
-Whether the PROM drives these channels is **unknown** (not read here); the PROM's network-boot routines would settle it.
+Whether the PROM drives these channels is **unknown** (not read here; no IP22 or IP20 PROM image is in this checkout); the PROM's network-boot routines would settle it.
 
 ## Algorithms
 
@@ -354,7 +354,7 @@ filter and the multicast hash are in the SEEQ ([seeq_8003](../seeq_8003/README.m
 - **Established** (HPC3 spec p. 59 and the Ethernet text): descriptor pointers read wrongly after a pending PIO write, so a read of the receive
   current descriptor pointer needs a dummy read of the PIO configuration register first (above).
 - Three SEEQ work-around enables in `dmacfg` (`fix_rxdc`, `fix_eop`, `fix_intr`, bits 13 to 15) are named work-around enables; every driver
-  turns all three on. What each fixes is not described in the specification text read; unknown, and a later specification revision would settle it.
+  turns all three on. What each fixes is not described in the specification text read. The IRIX 6.5.7 driver header comments (software expectation, terse) say bit 13 clears the end-of-packet status when a receive-descriptor-done arrives, bit 14 concerns the receive end-of-packet interrupt and the "end of packet in chip" flag being set, and bit 15 starts the timeout counter after an event the comment does not finish. Linux names none of the three. What each does in the silicon is unknown; a later specification revision would settle it.
 - `dmacfg` D1 is not implemented and behaves as 1 (spec p. 42).
 - The specification's wording for the receive write-back ("the first word of the descriptor") is wrong; the count is word 1 (above).
 - No HPC3 Ethernet erratum beyond these is held.
