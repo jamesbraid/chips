@@ -78,7 +78,7 @@ Register 16 bit 4 is reserved for ICS use. Its read value is unspecified, and th
 datasheet says it may be zero or one. Writes must use zero, and a write of one may
 stop the part from operating correctly (datasheet p. 29). The defs unit records
 this as established and leaves the read value unknown. A driver or a model should
-not expect either value on read.
+not rely on either value on read; the one place software does is the stock diagnostic described next.
 
 Software expectation: the stock IP30 IDE `enet` register test compares register 16 against a value with bit 4 set (it expects `0x0058`;
 an emulator that returned `0x0048` failed it, mask `0xffff`), so the shipped diagnostic reads the reserved bit as one on the part it
@@ -99,7 +99,7 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
 - CW bits (command override writable) are not in `ro`: a write takes effect only after register 16 bit 15 is set, and any
   write consumes it. SC bits (reset, restart auto-negotiation, command override) clear themselves.
 - Reset values are stated only where the default column gives one for every bit: Status `0x7809`, the identifier words,
-  the advertisement `0x01e1` and the link partner and expansion registers `0x0000`. Control, extended control, QuickPoll, 10Base-T
+  the link partner and expansion registers `0x0000`, and the advertisement `0x01e1` for the software-priority mode (in that mode bits 12:5 take the Status register's ability bits at power-up; in hardware-priority mode the DPXSEL and 10/100SEL pins enable one ability instead, p. 26, so `0x01e1` is the default column, not a pin-independent value). Control, extended control, QuickPoll, 10Base-T
   operations and extended control 2 depend on pins (the PHY address at control bit 10, the LED address pins, NOD/REP and HW/SW) or have
   bits with no default, so their reset is left unknown and the per-bit defaults are in the field docs.
 
@@ -126,8 +126,8 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
   release (established, electrical timing, printed p. 61).
 - In low power mode every register keeps its value except the latching status bits, which return to their
   defaults (established, printed p. 3).
-- Reset values: Status `0x7809`, the identifier words, advertisement `0x01e1` and the link-partner and
-  expansion registers `0x0000` are fixed. The pin-dependent registers have no single reset value; see the
+- Reset values: Status `0x7809`, the identifier words and the link-partner and
+  expansion registers `0x0000` are fixed; the advertisement is `0x01e1` in software-priority mode and pin-selected in hardware-priority mode (above). The pin-dependent registers have no single reset value; see the
   Register map section and Open questions.
 
 ## Bring-up sequence
@@ -199,7 +199,7 @@ datasheet calls bits 2 and 1 reserved.
 ## Board wiring
 
 - The MII address is set by the LED pins at reset (register 16 bits 10 to 6) and is read-only afterwards
-  (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions.
+  (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions. The IP30 `if_ef` probe reads only registers 2 and 3 (read in full), and the IP32 PROM's naming routine takes the identifier it is given; neither reads register 0 or 16, so neither shows the strap. The IP32 PROM's own PHY management cycles (the set-up routine named in the PROM page) were not decoded for which registers they read; decoding them is the route to a register 0 or 16 value on an O2, and a boot log that prints them is the route on an Octane.
 - The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
   (`devices/ioc3/boards.md`) and carries the three published Linux Octane captures that report this part at
   address 1. Those captures are not re-read here, so the address is unknown on this page (see Address on the Octane).
