@@ -104,7 +104,7 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   write the byte to the Transmit Buffer, then write Control back as the saved low byte ORed with `0x12` (bit 1 transmit enable and bit 4 clock enable). In IRIX all of
   that is `outb` (`0x1154`): the Control write of `0`, the 100 us delay (`0x1198`) and the write-back (`a2 | 0x12 | saved`, with `a2` zero at its only caller,
   `_pckm_pollcmd` at `0x1230`). The idle wait is the separate helper `pckm_sendok` (`0x13d0`), which `outb` calls between the save and the Control write: it
-  polls Status (`+0x18`) every 2 us until bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20 834 polls and
+  polls Status (`+0x18`) every 2 us until bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20834 polls (about a quarter of a second) and
   returning either way. NetBSD's `macekbc_send_devcmd` does the same steps inline and waits for bit 3 (transmit buffer empty) for up to 1 000 polls
   of 10 us, as Linux does. The 100 us matches the specification's statement that the
   device polls the clock at 100 us intervals. NetBSD's comment calls the Control write of `0` "disable TX/RX, inhibit clock", so bit 4
@@ -115,8 +115,9 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   ignored and polling goes on. When a global `mace_rev` is non-zero and resends remain, a set Status bit 6 on the reply
   makes it discard the byte (one more read of the Receive Buffer) and resend. The `mace_rev` is the revision flag questioned in
   [questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md); on revision 0 the driver instead uses the
-  buffer value shifted right by one with bit 7 taken from Status bit 6, which is how it reads that revision's receive word (inferred, reasoning
-  from the shift alone).
+  buffer value shifted right by one with bit 7 taken from Status bit 6. The driver's comment says why: a first-revision part takes the
+  line-control bit as the start bit of the next character, so the real start bit is read as data bit 0, the top data bit is lost and,
+  when it was 1, shows as the parity flag (software expectation, public IRIX source).
 - Receive-full clears on the read (software expectation): the IRIX interrupt handler loops on Status bit 4, reading the Receive Buffer
   each time, and `pckm_flushinp` drains stale input the same way (up to 25 000 reads); both would never end if the read did not
   clear the bit. NetBSD's interrupt handler reads once per interrupt.
@@ -139,11 +140,13 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   (established, [mace] 142).
 - The specification's reset table and the driver's expectation disagree
   about the transmit-empty bit after reset. Which one the silicon does is
-  unknown.
+  unknown. The QEMU model resets transmit empty to 1, as the drivers expect; that is a model choice, not a
+  hardware fact. A status read right after reset on a part would settle it.
 - The receive buffer and its status alias reset to zero (established, [mace] 140).
   The status table resets status bit 1, which the alias mirrors at bit 9, to
   one (established, [mace] 142). The two tables conflict on bit 9 after reset.
-  Which level the silicon takes is unknown.
+  Which level the silicon takes is unknown; the model takes the status table's side (bit 9 reads 1), a model
+  choice, and the same status read would settle it.
 - The reset behaviour of the external device clock line at power-up is
   unknown.
 
@@ -191,8 +194,10 @@ programmed I/O.
   set, a set status bit 6 on a reply byte makes it discard the byte and resend. With the flag clear, it rebuilds the
   receive byte from the buffer shifted right by one and status bit 6 as bit 7 (software expectation; see
   [the MACE page](../mace/README.md#what-identifies-the-chip-and-its-revision) for the open question about that bit).
-- Unknown: what in the part changes between those two cases, and which MACE revisions have each; would be settled
-  by a PS/2 register capture from a first-revision O2 or a MACE 1.0 specification (not held).
+- The driver's comment (software expectation) is the only account of what differs: a first-revision part mis-frames the
+  receive byte as above. Which MACE revisions take each path, and whether the part really behaves so, is unknown; would be
+  settled by a PS/2 register capture from a first-revision O2 or a MACE 1.0 specification (not held). Linux and NetBSD
+  read status only for receive-full and transmit-empty and take no revision path.
 
 ## Timing and ordering
 
@@ -222,7 +227,7 @@ programmed I/O.
 ## Unknown
 
 - The clock frequency and the bit-level timing of the serial stream.
-- The length of the transmit-enable timeout. The IRIX 20 834-poll idle wait is
+- The length of the transmit-enable timeout. The IRIX 20834-poll idle wait is
   the driver's patience, not the part's timeout.
 - What a narrower access than 64 bits does, and what a read or write in the
   wrong direction does.
