@@ -9,12 +9,11 @@ public_from = ["census:", "public Linux SN0 Hub processor-interface header", "sh
 # interface offsets the census does not reach: protection, cross-call, the self-test block,
 # the graphics page and credit block, and the spool, timeout, check and count registers. Their
 # offsets and names are from the public header. The header states no access type and no reset
-# value, so each register is graded inferred as a whole and its access is an assumption, said so
-# in its doc. The field layouts are the header's own masks and shifts and are established as
+# value. The field layouts are the header's own masks and shifts and are established as
 # header facts. The register offsets already in devices/hub/registers.toml are not repeated here.
 
-# Where the IRIX register table states a register's access, the row is graded established and its from names the
-# header and the table; the rows it does not list keep the Linux-header reading and stay inferred.
+# Access comes from the IRIX register table (the from names the header and the table) or, for the twelve
+# registers the table does not give an access, from the census sites in the shipped kernel and PROM.
 
 [registers.pi_cpu_protect]
 offset = 0x0
