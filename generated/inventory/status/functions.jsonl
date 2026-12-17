@@ -7555,7 +7555,7 @@
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":28940,"section":"What IRIX accepts","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":28968,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":28983,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
-{"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":29006,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
+{"doc":"devices/tpu/README.md#41-device-nodes","grade":"named-only","row":29006,"section":"4.1 Device nodes","state":"To do"}
 {"doc":"devices/tpu/README.md#1-what-it-is","grade":"named-only","row":29007,"section":"1. What it is","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":29025,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":29026,"section":"3.2 Registers","state":"To do"}
@@ -13952,7 +13952,7 @@
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":58833,"section":"What IRIX accepts","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":58860,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":58875,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
-{"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":58898,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
+{"doc":"devices/tpu/README.md#41-device-nodes","grade":"named-only","row":58898,"section":"4.1 Device nodes","state":"To do"}
 {"doc":"devices/tpu/README.md#1-what-it-is","grade":"named-only","row":58899,"section":"1. What it is","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":58917,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":58918,"section":"3.2 Registers","state":"To do"}
@@ -21452,7 +21452,7 @@
 {"doc":"devices/scsi-tapes/README.md#what-irix-accepts","grade":"named-only","row":93586,"section":"What IRIX accepts","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":93613,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":93628,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
-{"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":93651,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
+{"doc":"devices/tpu/README.md#41-device-nodes","grade":"named-only","row":93651,"section":"4.1 Device nodes","state":"To do"}
 {"doc":"devices/tpu/README.md#1-what-it-is","grade":"named-only","row":93652,"section":"1. What it is","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":93670,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":93671,"section":"3.2 Registers","state":"To do"}
