@@ -1,14 +1,14 @@
 <!-- generated from devices/r10000_cp0/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ac3e03c75ed94daca87b077b35f60770d6347248765e51833d4b0943ef3eb864 -->
+<!-- input sha256 8ae135f126bd626dd9106ce4cd2feacd32a44851cb96d428351e0a3049b7e3dd -->
 
 # R10000 CP0 Count and Compare timer interrupt and TLB geometry
 
-Coprocessor 0 register numbers of the Count and Compare timer, the Cause bit that carries its interrupt, and the TLB geometry the shipped IRIX kernel assumes.
+Coprocessor 0 register numbers of the Count and Compare timer, the Cause bit that carries its interrupt, and the R10000 TLB geometry (64 entries, 8-bit ASID). The TLB layout is on devices/r10000_tlb/README.md. IRIX kernel code assumes the same geometry.
 
 Unit `r10000_cp0`, macro prefix `R10KCP0`.
-Default source: published R10000 user's manual (the source reading gives no document number).
+Default source: MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -16,7 +16,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `CAUSE_TIMER` | 32 | established | published R10000 user's manual (the source reading gives no document number) |
+| `CAUSE_TIMER` | 32 | established | MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause) |
 
 ### Word `CAUSE_TIMER`
 
@@ -24,13 +24,13 @@ The Cause register bit that carries the Count and Compare timer interrupt.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15 | `ip7` | established |  | published R10000 user's manual (the source reading gives no document number) |  |
+| 15 | `ip7` | established |  | MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause) |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `R10K_CP0_COMPARE` | 0xb | established | published R10000 user's manual (the source reading gives no document number) | Compare register number in coprocessor 0 |
-| `R10K_CP0_COUNT` | 0x9 | established | published R10000 user's manual (the source reading gives no document number) | Count register number in coprocessor 0 |
-| `R10K_TLB_ASID_BITS` | 0x8 | inferred | IRIX kernel translation-handling reading, one release outside the shipped-binary inventory; the R10000 geometry was not checked against the published manual | Width of the ASID field in the TLB entry high word |
-| `R10K_TLB_ENTRIES` | 0x40 | inferred | IRIX kernel translation-handling reading, one release outside the shipped-binary inventory; the R10000 geometry was not checked against the published manual | Dual TLB entries, each holding two pages |
+| `R10K_CP0_COMPARE` | 0xb | established | MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause) | Compare register number in coprocessor 0 |
+| `R10K_CP0_COUNT` | 0x9 | established | MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause) | Count register number in coprocessor 0 |
+| `R10K_TLB_ASID_BITS` | 0x8 | established | MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.9 and Figure 14-10 (EntryHi ASID bits 7:0) | Width of the ASID field in the TLB entry high word |
+| `R10K_TLB_ENTRIES` | 0x40 | established | MIPS R10000 Microprocessor User's Manual, version 2.0, chapter 16, printed pp. 328-330 | Dual TLB entries, each holding two pages |

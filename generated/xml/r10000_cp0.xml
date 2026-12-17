@@ -2,15 +2,15 @@
 <!-- generated from devices/r10000_cp0/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ac3e03c75ed94daca87b077b35f60770d6347248765e51833d4b0943ef3eb864 -->
-<genxml unit="r10000_cp0" prefix="R10KCP0" title="R10000 CP0 Count and Compare timer interrupt and TLB geometry" from="published R10000 user's manual (the source reading gives no document number)">
-  <doc>Coprocessor 0 register numbers of the Count and Compare timer, the Cause bit that carries its interrupt, and the TLB geometry the shipped IRIX kernel assumes.</doc>
-  <struct name="CAUSE_TIMER" size="4" grade="established" from="published R10000 user's manual (the source reading gives no document number)">
+<!-- input sha256 8ae135f126bd626dd9106ce4cd2feacd32a44851cb96d428351e0a3049b7e3dd -->
+<genxml unit="r10000_cp0" prefix="R10KCP0" title="R10000 CP0 Count and Compare timer interrupt and TLB geometry" from="MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)">
+  <doc>Coprocessor 0 register numbers of the Count and Compare timer, the Cause bit that carries its interrupt, and the R10000 TLB geometry (64 entries, 8-bit ASID). The TLB layout is on devices/r10000_tlb/README.md. IRIX kernel code assumes the same geometry.</doc>
+  <struct name="CAUSE_TIMER" size="4" grade="established" from="MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)">
     <doc>The Cause register bit that carries the Count and Compare timer interrupt.</doc>
     <field name="ip7" start="15" size="1" type="uint" grade="established"/>
   </struct>
-  <constant name="R10K_CP0_COMPARE" value="0xb" grade="established" from="published R10000 user's manual (the source reading gives no document number)"/>
-  <constant name="R10K_CP0_COUNT" value="0x9" grade="established" from="published R10000 user's manual (the source reading gives no document number)"/>
-  <constant name="R10K_TLB_ASID_BITS" value="0x8" grade="inferred" from="IRIX kernel translation-handling reading, one release outside the shipped-binary inventory; the R10000 geometry was not checked against the published manual"/>
-  <constant name="R10K_TLB_ENTRIES" value="0x40" grade="inferred" from="IRIX kernel translation-handling reading, one release outside the shipped-binary inventory; the R10000 geometry was not checked against the published manual"/>
+  <constant name="R10K_CP0_COMPARE" value="0xb" grade="established" from="MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)"/>
+  <constant name="R10K_CP0_COUNT" value="0x9" grade="established" from="MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)"/>
+  <constant name="R10K_TLB_ASID_BITS" value="0x8" grade="established" from="MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.9 and Figure 14-10 (EntryHi ASID bits 7:0)"/>
+  <constant name="R10K_TLB_ENTRIES" value="0x40" grade="established" from="MIPS R10000 Microprocessor User's Manual, version 2.0, chapter 16, printed pp. 328-330"/>
 </genxml>

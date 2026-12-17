@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ac3e03c75ed94daca87b077b35f60770d6347248765e51833d4b0943ef3eb864",
+ "input_sha256": "8ae135f126bd626dd9106ce4cd2feacd32a44851cb96d428351e0a3049b7e3dd",
  "schema": "defs-flat/1",
  "source": "devices/r10000_cp0/registers.toml",
  "profile": "public",
@@ -12,7 +12,7 @@
    "name": "CAUSE_TIMER",
    "width": 32,
    "grade": "established",
-   "from": "published R10000 user's manual (the source reading gives no document number)"
+   "from": "MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)"
   },
   {
    "unit": "r10000_cp0",
@@ -21,7 +21,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "published R10000 user's manual (the source reading gives no document number)"
+   "from": "MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)"
   },
   {
    "unit": "r10000_cp0",
@@ -30,7 +30,7 @@
    "value": 11,
    "count": 1,
    "grade": "established",
-   "from": "published R10000 user's manual (the source reading gives no document number)"
+   "from": "MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)"
   },
   {
    "unit": "r10000_cp0",
@@ -39,7 +39,7 @@
    "value": 9,
    "count": 1,
    "grade": "established",
-   "from": "published R10000 user's manual (the source reading gives no document number)"
+   "from": "MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause)"
   },
   {
    "unit": "r10000_cp0",
@@ -47,8 +47,8 @@
    "name": "R10K_TLB_ASID_BITS",
    "value": 8,
    "count": 1,
-   "grade": "inferred",
-   "from": "IRIX kernel translation-handling reading, one release outside the shipped-binary inventory; the R10000 geometry was not checked against the published manual"
+   "grade": "established",
+   "from": "MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.9 and Figure 14-10 (EntryHi ASID bits 7:0)"
   },
   {
    "unit": "r10000_cp0",
@@ -56,8 +56,8 @@
    "name": "R10K_TLB_ENTRIES",
    "value": 64,
    "count": 1,
-   "grade": "inferred",
-   "from": "IRIX kernel translation-handling reading, one release outside the shipped-binary inventory; the R10000 geometry was not checked against the published manual"
+   "grade": "established",
+   "from": "MIPS R10000 Microprocessor User's Manual, version 2.0, chapter 16, printed pp. 328-330"
   }
  ]
 }
