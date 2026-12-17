@@ -63,7 +63,7 @@ hardware read.
 
 Both processor interfaces take the interrupt: the header says one interrupt reaches PI0 and PI1, and the
 [processor interface page](../bedrock_pi/README.md) lists bit 54 of pending bank 1 as the crossbar error bit, which the header says only
-reflects other logic. Inferred: one node-wide line fans out to both interfaces' bit 54. The 2.5.40 tree has no consumer code for the crossbar, so the routing is the header's statement only. The IP35 kernel object
+reflects other logic. Inferred: one node-wide line fans out to both interfaces' bit 54. The public Linux SN1 code connects bit 54 (`XB_ERROR`) on every enabled processor of a node at error initialisation, and its error handler (in the v2.5.0 history snapshot's SN1 `error.c`) clears the bit and panics when it is set in pending bank 1; it never reads a crossbar register. That confirms only that the bit exists and reaches a processor, not which processor interfaces receive it, so the fan-out is still the header's statement. The IP35 kernel object
 names pending bank 1 level 118 (bit 54) "Local XBar Error" in its fixed-level table, but no interrupt handler for that level was
 found in it: the crossbar registers are saved and printed by the general error-spool path (`save_hub_xb_error` at `0x13ab0`, called from
 `save_hub_err`, and `show_hub_xb_err`, called from `show_hub_err`). Software expectation for the name and the absence of a connect call in this
@@ -98,8 +98,7 @@ header gives no write rule. It does not say whether any write clears the record,
 
 The clear registers take the same field layout as the records they clear.
 
-The 2.5.40 tree has no code that writes these registers. A later Linux tree may have a probe that writes zero to
-each clear register, which would work under either rule. That tree is not checked here.
+The public Linux SN1 tree's node error-clear routine (`hub_error_clear`, in its `huberror.c`; present in the v2.5.0 history snapshot and the Library's separate SN1 tree, not checked in the exact 2.5.40 tree) writes zero to every clear register in address order, from the PI0 output clear to the first-error clear, with the comment "Clear XB error regs, in order". It runs at node error initialisation. Every other clear in that routine writes all ones, so the author expected a zero write to clear these. Software expectation that any write, zero included, clears the record; it is not evidence about whether a write of ones clears only the set bits.
 
 To settle it: a published crossbar specification, or a hardware read of a record before and after a write to its
 clear register with an error latched.
@@ -132,12 +131,12 @@ specification or a hardware capture. Register tests alone cannot settle them.
   memory unit's `0x780000`), while it does find the network, local-block and memory units. So the held firmware and kernel write no crossbar register
   at bring-up and leave the power-on state alone. Software expectation, with the limit that the census follows constant offsets only, so an access
   through a computed address would not show.
-- A later Linux tree's initialisation writes zero to each error-clear register. That probe works under any-write-clear and
-  under write-one-to-clear alike, so it does not settle the clear rule. Rating: software expectation, from the one
-  public consumer that does this; the 2.5.40 tree has no such code.
+- The public Linux SN1 node error-clear routine writes zero to each error-clear register in order (see [Clearing](#clearing)). That is
+  the one public consumer of these registers. Rating: software expectation. It implies the author expected a zero write to clear a
+  record, which a write-one-to-clear register would not do.
 - Twenty-one of the 36 registers are never touched by any public consumer, so their masks and side effects rest on the
   header alone (inferred).
-- No consumer handles the first-error interrupt successfully, so the "both processor interfaces take it" statement is the
+- The only consumer of the first-error interrupt (the Linux SN1 handler above) panics on it, so the "both processor interfaces take it" statement is the
   header's claim, not a consumer expectation.
 - No erratum or driver workaround exists in any held source. Unknown whether any exists; would be settled by a Bedrock
   revision guide.
@@ -193,7 +192,7 @@ registers above. Also searched as: the Bedrock XB, the "Bedrock crossbar" `hubxb
 |---|---|
 | register map | [Registers](registers.md#registers) and [The block](#the-block) |
 | reset values | [Reset values](#reset-values) |
-| bring-up sequence | [Software expectations and workarounds](#software-expectations-and-workarounds): no held firmware or kernel touches a crossbar register at bring-up (census); a later Linux tree's probe writes zero to each clear register |
+| bring-up sequence | [Software expectations and workarounds](#software-expectations-and-workarounds): no held firmware or kernel touches a crossbar register at bring-up (census); the public Linux SN1 error-clear routine writes zero to each clear register |
 | interrupts | [First error](#first-error) |
 | DMA and descriptor formats | Not applicable: the crossbar switches packets between units and holds no descriptors or DMA engine |
 | byte order | Unknown: whether the crossbar swaps or reorders any byte lanes (the registers are 64-bit control and status words and no source describes data handling); would be settled by a published crossbar specification or a hardware capture ([What no source here states](#what-no-source-here-states)) |

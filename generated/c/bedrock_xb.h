@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8d261e9092a8367811917b82bf46a319314ea063d72eda69f3e9ee050b655ea2 */
+/* input sha256 437bce05004ebd8ae566162f77f4ef3043b535cf6ca10b5b4bac12e6e7e20c5f */
 /* Bedrock internal crossbar (XB) registers outside the census */
 #ifndef BEDROCK_GEN_H
 #define BEDROCK_GEN_H
