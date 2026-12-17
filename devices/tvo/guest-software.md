@@ -39,7 +39,7 @@ word bits 18 to 16 plus one: software expectation (a firmware parse); nothing re
 - No OpenML or Video Library device is created for the TVO: it is not a transfer device. The published flashing note shows `dmquery`
   listing the DM3 (`xt-digvid`) and `RAD1`, and no TVO entry. **Established** (007-4636-001 p. 2).
 - Eleven `HDGVO_*.vfo` format files exist on the 6.5.30 media; the X module and `setmon` name a 625-line file that is not on the
-  media. Whether that load fails is unknown (already open question 6).
+  media: the module's string is `HDGVO_720x576_5994i.vfo`, the media's file is `HDGVO_720x576_50i.vfo`. Whether that load fails is unknown (open question 6).
 
 ## 3. How Discreet selects it
 
