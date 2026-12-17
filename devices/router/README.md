@@ -9,7 +9,7 @@ reaches its registers with a vector packet sent through the node controller's ne
 census of call arguments: the register numbers the kernel passes to its router accessors. Builds are named by board:
 IP27 (`IP27/unix`, linked) and IP35 (`IP35/usr/cpu/sysgen/IP35boot/kernel.o`, relocatable object, cited by offset).
 
-Every fact below is read from those two kernels. The public Linux `include/asm-ia64/sn/router.h` (in the pinned `linux-2.4.37`
+The register census below is read from those two kernels; the IP27 reset values, field layouts and routing tables come from the IRIX PROM's register description and are marked where they appear. The public Linux `include/asm-ia64/sn/router.h` (in the pinned `linux-2.4.37`
 submodule, see [references/documents/INDEX.md](../../references/documents/INDEX.md); the same register macros are in the
 Linux v2.5.0 `sn1/router.h`) was read afterwards, to report agreement and conflict, never to supply a fact; where a name
 appears it is that header's name for the same offset.
@@ -17,7 +17,7 @@ appears it is that header's name for the same offset.
 Census: [census/](census/) (`census.tsv`, `census-sites.tsv`, `call-sites.tsv`, `values.tsv`, `census-symbolic.tsv`,
 `unresolved.tsv`), config [`tools/configs/router.json`](../../tools/configs/router.json), scanner
 [`retools/tools/chips/callargs.py`](../../retools/tools/chips/callargs.py), headers [`generated/c/router_origin2000.h`](../../generated/c/router_origin2000.h) and
-[`generated/c/router_origin3000.h`](../../generated/c/router_origin3000.h).
+[`generated/c/router_origin3000.h`](../../generated/c/router_origin3000.h). The older `router_ip27.h` in this directory predates the IP27 renaming: it carries the Linux header's names `PORT_COUNTER`, `NIC_ACCESS` and `GLOBAL_PORT_DEF` where the census, `generated/c/router_origin2000.h` and this page use `RR_HISTOGRAM`, `RR_NIC_ULAN` and `RR_GLOBAL_PARMS`; its offsets agree. `router_ip35.h` matches the census.
 
 ## What this census covers, and what it does not
 
@@ -71,7 +71,7 @@ Census: [census/](census/) (`census.tsv`, `census-sites.tsv`, `call-sites.tsv`, 
 | `0x20` | `RR_GLOBAL_PARMS0` | rw | `router_init` | read into record +512; bit 0 is cleared when the global `craylnk_bypass_disable` is nonzero; then bits 19:16 are replaced by 0xc and bits 8:5 by 0xa (the constants `0xc0000`, `0x140` and the masks `0xf0000`, `0x1e0`); written back. Header fields at those positions: dead-lock timeout (19:16), tail value (8:5), bypass enable (0). | established for the edits, inferred for the field meaning |
 | `0x28` | `RR_GLOBAL_PARMS1` | rw | `router_init` | read into record +520; bits 31:12 are replaced by 0x40000 (mask `0xffffffff00000fff`, constant `0x40000000`); written back. Header field: tail timeout wrap (31:12). | established for the edit, inferred for the meaning |
 | `0x200` | `RR_JBUS0(0)` | w | `router_set_leds` | `router_set_leds` (`kernel.o` `0x26cc`, 64 bytes, read in full) writes the byte at record +7 here when it differs from the cached byte at +6, then stores the byte to +6. The role (LED output through the JBUS port) is inferred from the routine name. | established for the access, inferred for the role |
-| `0x240` to `0x268` | `RR_JBUS1(0)` to `RR_JBUS1(5)` | rw | `rtr_uart_*` of `l1.o` | `l1.o` (`rtr_uart_putc` `0x634`, `rtr_uart_getc` `0x784`, `rtr_uart_init` `0x818`) reads and writes `0x240`, `0x248`, `0x250`, `0x258`, `0x260` and `0x268` as a UART register file, data first and line status last. Inferred: the second bank holds the brick controller's console UART. | established for the access, inferred for the role |
+| `0x240` to `0x268` | `RR_JBUS1(0)` to `RR_JBUS1(5)` | rw at `0x240`, w at `0x248` to `0x260`, r at `0x268` | `rtr_uart_*` of `l1.o` | `l1.o` (`rtr_uart_putc` `0x634`, `rtr_uart_getc` `0x784`, `rtr_uart_init` `0x818`) reads and writes `0x240`, `0x248`, `0x250`, `0x258`, `0x260` and `0x268` as a UART register file, data first and line status last. Inferred: the second bank holds the brick controller's console UART. | established for the access, inferred for the role |
 
 ## Global registers (IP27 build)
 

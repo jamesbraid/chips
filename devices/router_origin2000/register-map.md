@@ -357,7 +357,7 @@ The enter-run request may lose its normal vector reply when the router resets; t
 
 ### Reset state
 
-At reset every register holds the reset value in the map: identity 1, revision 1,
+The reset values below are the ones the IRIX PROM's register table states (a firmware table, software expectation, not a hardware read): identity 1, revision 1,
 chip outputs 1, every link-state bit clear, no local errors, LEDs off, every reset
 permit set (protection configuration bits 5:0 and every port's reset mask all
 ones), meta identifier 0 and not valid, force-local clear, partition 0, the global
@@ -884,8 +884,7 @@ the Origin 2400 rack capture posted 2016-11-20 and
 the Onyx2 rack capture posted 2007-12-03). Those are IP31 machines.
 SGI's parts catalogue HMM-408-B, page 29, lists `030-0841-002` as the standard Router board and
 `030-0841-003` as the later board specified for IP31, as
-the fitted-board identity record records,
-
+the fitted-board identity record records.
 
 | Field | Value | Grade |
 |---|---|---|
@@ -893,6 +892,7 @@ the fitted-board identity record records,
 | Part | `030-0841-002` | established as the IP27-era board by HMM-408-B |
 | Revision | `G` | one capture: Tyson's `hinv -m` of an IP31 Origin 2000 still fitted with two `030-0841-002` Routers at revision G (comp.sys.sgi.hardware, 4 December 2001, `<9uhh6o$j75@dispatch.concentric.net>`, in the project's Usenet mirror) |
 | Group, capability, variety | `0xff` ×6 | established, every captured Router record |
+
 ## What stays open
 
 - The source encoding in a mapped router vector reply. The Hub's source field is 60:51 in the Linux header and 61:51 in the IRIX table; none of the three kernel vector routines examines it, so neither width is settled by code read so far ([hub_ni](../hub_ni/README.md#open-conflicts-inside-the-public-header)); a Hub ASIC document or a captured reply with a nonzero source would settle it.

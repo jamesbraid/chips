@@ -1,7 +1,11 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
+<<<<<<< HEAD
 # input sha256 bd85b08afa231a4608dd9827aaa8b6d3b564c07b73cec053feab8c2052e72c77
+=======
+# input sha256 f5e6c15598e25df1aa7144c3afb76913c6c80fac351cec0ea8bd3a772ea38974
+>>>>>>> 66e2da9b (devices/router: reconcile the Origin 2000 pages and the extra UART register access)
 [package]
 name = "chips-defs"
 version = "0.1.0"

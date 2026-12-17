@@ -34,7 +34,7 @@ chips vocabulary: established, inferred, approximation, unknown.
 | A tail-timeout timer fabricates a tail and flags an error when a channel stalls mid-message. A deadlock timer resets a port that stays full with no progress. | established | Galles 1997 |
 | Routing is adaptive: messages for one destination may take different paths. | unknown | 007-3439-002, printed p. 80 (PDF p. 94) |
 | Routing is static: software programs tables that fix one path per pair of endpoints, and may reprogram them. | unknown | Galles 1997, printed p. 36 (PDF p. 3) |
-| The paper says the direction names the exit port. How a table entry encodes that direction is not settled by any public source. | unknown | Galles 1997 |
+| The paper says the direction names the exit port. How a table entry encodes that direction is not settled by any public source. The IRIX PROM and kernel write a turn count relative to the entry port (exit port minus entry port, modulo 6), which resolves to the exit port the paper names ([register-map.md](register-map.md#routing-table-entry-encoding-and-lookup)). | unknown for the chip; software expectation for what firmware writes | Galles 1997; IRIX PROM and kernel |
 
 The two routing rows conflict. The paper's header prose adds that the low bit of the congestion-control field lets a
 message adapt between two virtual channels, choosing the least-used one at each port, and that this can deliver messages

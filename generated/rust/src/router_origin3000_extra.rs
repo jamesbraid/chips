@@ -1,7 +1,7 @@
 // @generated from devices/router_origin3000/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5f88fbf9aa4be7d38c3013fe58a4eccf1cd7f09766556de7276bb95ebd283d6a
+// input sha256 91fde3608f06d336d367f06f7e6a49c0e2c4a7fd08e0c16c1f55dac4d02a270b
 // Network router registers outside the census (Origin 3000 kernel)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

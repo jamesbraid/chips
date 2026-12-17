@@ -1,11 +1,11 @@
 """generated from devices/router_origin3000/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 5f88fbf9aa4be7d38c3013fe58a4eccf1cd7f09766556de7276bb95ebd283d6a
+input sha256 91fde3608f06d336d367f06f7e6a49c0e2c4a7fd08e0c16c1f55dac4d02a270b
 Network router registers outside the census (Origin 3000 kernel)"""
 
 UNIT = 'router_origin3000_extra'
-REGISTERS = {'jbus1_0': {'offset': 576, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_1': {'offset': 584, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_2': {'offset': 592, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_3': {'offset': 600, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_4': {'offset': 608, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_5': {'offset': 616, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'jbus1_0': {'offset': 576, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_1': {'offset': 584, 'access': 'w', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_2': {'offset': 592, 'access': 'w', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_3': {'offset': 600, 'access': 'w', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_4': {'offset': 608, 'access': 'w', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'jbus1_5': {'offset': 616, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
 WORDS = {}
 FIELDS = {'jbus1_0': {}, 'jbus1_1': {}, 'jbus1_2': {}, 'jbus1_3': {}, 'jbus1_4': {}, 'jbus1_5': {}}
 ENUMS = {}
