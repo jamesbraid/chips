@@ -107,9 +107,11 @@ Each is derived in this unit and none is confirmed by a second reader. Addresses
    to 0xd5ac, 0xec54 to 0xedd4).
 4. `get_chimera_type` is a per-node byte filled once by `set_sn12_type`. No store is made when the local-block word is `0x8000`,
    `0x4000` or `0xc000`. Otherwise the L1 brick-type character gives `'7'` 1, `'8'` 2, `'9'` 3, `'0'` 4, `'Q'` 5, and any other
-   character gets no store, so the byte keeps its initial value (kernel 0x13d0 to 0x14fc). The initial value is not shown here.
-5. K35 and K27 contain no multiply by 12 of the extended counter where K30 has two (K30 0x316e0 and 0x3559c). Found by constant and
-   pattern search, not a full trace.
+   character gets no store, so the byte keeps its initial value (kernel 0x13d0 to 0x14fc). The table is zero-initialised `.bss` (the pointer
+   slot's relocation, inferred), so the initial value is 0; the allocation was not traced to a loader.
+5. K35 and K27 contain no multiply by 12 of the extended counter where K30 has two (K30 0x316e0 and 0x3559c). An instruction search
+   for the shift-subtract-shift form finds it twice in K30 and nowhere in K27 or K35, with equal counts of multiplies and of loads of 12
+   in all three, and K35 at 0x31684 and 0x35b24 passes the counter unscaled. Not a full trace.
 6. For chimera types other than 0 and 3 the service samples the host clock (`update_ust`, `get_ust_nano` into `sp+16`) after two type
    tests, not at entry (K35 0x34f28 to 0x34fdc). The first test is on `get_chimera_type` of the value `get_nasid` returns, for 3; the second
    is `get_chimera_type` again, for 0. The `jalr t9` at 0x34f28 is `get_nasid`: `t9` is built at 0x34e84 to 0x34e9c from relocations that

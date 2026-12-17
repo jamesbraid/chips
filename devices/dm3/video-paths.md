@@ -291,7 +291,7 @@ no clock function).
   `ust_to_nano(E + host_ust_at_zero)`, where `host_ust_at_zero` is a host UST sample taken when the driver stores 0 to
   `ust_msc_counter` (window `0x80008c`) at every transfer start. **The IP35 and IP27 builds apply no scale to `E`; the
   IP30 build multiplies it by 12** (K30 `0x316e0` and `0x3559c`; the two sites have no counterpart in K35 or K27,
-  found by constant and pattern search, not a full trace). So on an IP35 host the board's counter
+  an instruction search of the three objects finds the multiply-by-12 form only at those two sites in K30, equal counts of general multiplies and of loads of 12 in all three, and K35 at 0x31684 and 0x35b24 passing the counter on unscaled; a scale by another route is not ruled out without a full trace, so this is a software expectation). So on an IP35 host the board's counter
   is expected to run at the host UST rate, where on the Octane2 it is one twelfth of it. The absolute rate of either
   is **unknown**, and whether the hardware differs between the DM2 and the DM3 or only the host's UST clock does
   is **unknown**.
