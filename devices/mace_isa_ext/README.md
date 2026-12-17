@@ -15,6 +15,10 @@ established; the specification block diagram matches its function (two 16550 UAR
 Per-register behaviour of the parallel and serial ports is on [the TL16PIR552 page](../tl16pir552/README.md); the clock chip
 is on [the DS1685 page](../ds1685/README.md).
 
+## Which register each slice is
+
+Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC parallel-port register numbers, so data, status, control, EPP address and EPP data. The shipped `ecplp.o` touches exactly those slices, and the roles of `0x300` and `0x400` are by position only (inferred; detail on [the ECP parallel port page](../ecplp/README.md)). ECP block: only the extended control register at `0x8200` is reached by a constant address in shipped code, so the register table lists it alone. The FIFO and configuration slices at `0x8000` and `0x8100` follow the PC ECP layout and no shipped object accesses them (inferred; the census has no site on either). The calendar clock's user RAM (registers 14 and 15 onward) has no rows either, because no held code reaches it by constant address; its spacing is the open question under Errata below.
+
 ## Reset values
 
 - The external devices are held in reset while bit 0 of the ring-base register is set, and the register resets with
