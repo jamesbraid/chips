@@ -12,9 +12,8 @@ and the corelet number the driver uses are in [../tio/registers.md](../tio/regis
 - Only TIO nodes (odd NASID) whose I/O board type, asked from the controller, is one of the three FPGA-carrying board types the driver lists
   (a "SA", an "Athena" and a "Daytona" board type in the controller header) are scanned. Those names are the controller's board-type constants; no product name is given.
   A TIO whose widget 3 reports part `0xce00` is a [TIOCE](../tioce/README.md) on the same port and is skipped.
-- At attach the driver resets corelet 3, enables the conveyor and registers a device with the widget's part and manufacturer numbers. A part number of zero means no bitstream is loaded;
-  such a device is still registered so user space can see the state. A per-device control file accepts 1 (reset then reload), 2 (reload) and 3 (reset only).
-- Interrupts for devices on the port are allocated through a firmware call that takes the TIO NASID, the widget, a kernel vector and a target; the TIOCX error vector is `0x37`.
+- At attach the driver resets corelet 3, enables the conveyor and registers a device with the widget's part and manufacturer numbers. A part number of zero (the driver's "none") means no bitstream was seen: the SHub 2 firmware reports a zero identification word for widget 3 unless the credit status register reads 15 ([I/O chain](../../platforms/sn2/altix-4700-io-chain.md#the-lookup-and-who-runs-it-established), established for the firmware), and the driver's reload path also yields zero when the clock reset fails. Such a device is still registered so user space can see the state. A per-device control file accepts 1 (reset then reload), 2 (reload) and 3 (reset only).
+- Interrupts for devices on the port are allocated through a firmware call that takes the TIO NASID, the widget, a kernel vector and a target; the TIOCX error vector is `0x37`, which no file read uses: the only caller of the allocation call, the Core Services driver, asks three times for any vector (`-1`), and the SHub 2 firmware's own TIO error set-up allocates `0x36` only, with no interrupt allocation in its FPGA-port set-up (a controller request; decompiler reading of snprom 10.54, `0xff492850` and `0xff594480`). Whether any firmware path routes `0x37` is therefore **unknown** (no use was found); a search of every caller of the firmware's TIO interrupt allocator for that vector would settle it.
 - DMA macros: the header also defines a DMA mask for an FPGA device (see below for what the driver actually uses), with two bits stripped (`TIOCX_DMA_ADDR` clears bits 37:36 and keeps only the low 56 bits; the header's comment calls this stripping the address-space bits); a TIOCX-to-TIOCX view
   keeps bits 35:0 and moves bits 55:38 up by two.
 
@@ -31,29 +30,19 @@ The exported helper `tiocx_dma_addr` (used by the Core Services driver) applies 
 The shipped SN2 kernel (SLES 9 SP3, 2.6.5-7.244, symbol table read with `readelf`, not Ghidra; no function was decompiled) carries `tiocx_init`, `tiocx_match`, `cx_device_probe`, `tio_corelet_reset`,
 `tiocx_reload`, `tiocx_irq_alloc`/`_free` and the exported `cx_*` registration functions, plus `show_cxdev_control` and `store_cxdev_control` (software expectation: the code shipped). No `mbcs` symbol is in that kernel image: its configuration sets the Core Services driver as a module (`CONFIG_SGI_MBCS=m`) and the same release's kernel package carries `mbcs.ko` (software expectation, see the review on the [MBCS page](../mbcs/README.md)).
 
+## Which products carry the port
+
+From SGI's RASC user's guide (007-4718-007, printed pages 9 to 12; [RASC](../../platforms/sn2/rasc.md#packaging-established-guide)): the first-generation RASC brick, a peer-attached I/O brick whose TIO attaches to NUMAlink directly, and the RASC blade of the Altix 450 and 4700, which carries two computational FPGAs, each on the SSP of its own TIO (established, manual). The firmware's board-type names agree for the blade: the type the driver calls Daytona (`0x0800`) is the firmware's "ADblade" and the Abacus blade type `0x0700` is its "RAblade", also an FPGA blade though the driver does not scan it ([I/O chain](../../platforms/sn2/altix-4700-io-chain.md)); that the Daytona type is the RASC blade is inferred. The driver's SA and Athena brick types (controller codes `0x5e` and `0x2b`) are the firmware's "SAbrick" and "Athena"; that SA is the first-generation brick is inferred from the Kconfig text ("SABrick"). Which bitstreams load: SGI's Core Services (part `0xfff0` or `0xf001`, manufacturer 1) is the only one the public driver recognises; a customer algorithm is built around it and loaded by the host's device manager (guide, pages 13 and 167 to 176), and its content is not public. Whether any retail system shipped the brick is unknown.
+
 ## Open
 
-What a bitstream other than SGI's Core Services looks like on this port, and which products and board types carry it, are **unknown**; the board-type constants
+What a bitstream other than SGI's Core Services looks like on this port, and whether a retail system shipped the first-generation brick, are **unknown**; the board-type constants
 come from the controller header with no product name. Bitstream-dependent behaviour (reset values, the algorithm registers, the SSP packet format) is recorded as unknown on the
 [MBCS page](../mbcs/README.md) and in [the open questions](../../questions/tiocx-rasc-open.md).
 
 ## Review
 
-The "What sits behind the port" section and the MBCS and RASC pages it links were reviewed on 2026-11-15; see [the MBCS page review](../mbcs/README.md#review).
-
-Independent review on 2026-11-14 by a reviewer who did not write these pages. Revisions: chips commits 4924130..b536f7d, read at main 15a5a4e484. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md` (SGI's Linux platform code ranks first for this generation, and a fact it defines is `software expectation` as a software definition). Sources: the Linux v5.3 files the page cites, fetched singly from the tagged tree (`drivers/misc/ioc4.c` and `include/linux/ioc4.h` at v4.19, where they still exist).
-
-**Reviewed commits.** 6ee0360 (tiocx page). The page has no register file; its three ICE registers live in [the TIO page](../tio/registers.md).
-
-**Checked.** Every statement against `tiocx.c` and `tiocx.h`: bus type name, match on part and probe on part plus manufacturer, odd-NASID and board-type scan (`L1_BRICKTYPE_SA`, `L1_BRICKTYPE_ATHENA`, `L1_BOARDTYPE_DAYTONA`), skipping a part 0xce00, corelet reset and conveyor enable at attach, device registered even with no bitstream, the control file's 1, 2 and 3, the interrupt-allocation firmware call arguments, the DMA macros and the TIOCX-to-TIOCX macro (bits 35:0 kept, 55:38 moved up two).
-
-**Findings.**
-- Fixed (mechanical): `TIOCX_DMA_ADDR` was said to clear bits 45:44. The mask `0xffffcfffffffff` clears bits 37:36 and every bit above 55. Corrected in the page.
-- Judgement, left: "A part number of zero means no bitstream is loaded" is the driver's reading, but zero part and manufacturer numbers also result when the clock reset fails after a bitstream was seen; the page's wording is slightly stronger than the code.
-- Judgement, left: the board-type constants are named brick or board types in the header (two `BRICKTYPE`, one `BOARDTYPE`); the page calls all three board types. The page already says no product name is given.
-- `SGI_TIOCX_ERROR` (0x37) is defined but not registered in the files read; see the TIO page review.
-
-**Cleared scope.** The driver-bus description and DMA macros as corrected. Not cleared: which bitstreams or products use the port (the page marks this unknown).
+An independent review (2026-11-14) checked the page against the Linux v5.3 FPGA-port driver and header: bus type name, match on part and probe on part plus manufacturer, the odd-NASID and board-type scan, skipping part `0xce00`, corelet reset and conveyor enable at attach, device registration with no bitstream, the control file's values 1, 2 and 3, the interrupt-allocation arguments and both DMA macros. It corrected the clear mask of `TIOCX_DMA_ADDR` (bits 37:36 and every bit above 55). Its two judgement findings are resolved above: the zero-part wording, and the note that the three board types are two brick types and one board type in the controller header. The "What sits behind the port" section and the MBCS and RASC pages were reviewed on 2026-11-15 ([MBCS page](../mbcs/README.md)). Not cleared: the product list above and the interrupt-vector statement, both added later.
 
 ## Behaviour checklist
 
@@ -65,13 +54,13 @@ Independent review on 2026-11-14 by a reviewer who did not write these pages. Re
 | interrupts | [What the driver establishes](#what-the-driver-establishes) (firmware-allocated vectors; error vector 0x37) and [what sits behind the port](#what-sits-behind-the-port) |
 | DMA and descriptor formats | [What the driver establishes](#what-the-driver-establishes) (DMA address macros) and [what sits behind the port](#what-sits-behind-the-port) (`tiocx_dma_addr`); engine descriptors are on the [MBCS page](../mbcs/README.md#how-software-drives-it-software-expectation-driver) |
 | byte order | [Byte order of the host](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) (little-endian Itanium); byte order inside a bitstream is Unknown: no source states it (text search of 007-4718-007 for endian found none); would be settled by a bitstream test on hardware, see [MBCS byte order](../mbcs/README.md#behaviour-checklist) |
-| error behaviour | [What the driver establishes](#what-the-driver-establishes) (error vector 0x37 defined, not registered) and [Open](#open) |
+| error behaviour | [What the driver establishes](#what-the-driver-establishes) (error vector 0x37 defined, not requested; see the interrupt note there) and [Open](#open) |
 | timing and ordering | [Completion ordering and clocks of the block behind the port](../mbcs/README.md#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [Altix-wide posting rules](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
-| revision differences | [Open](#open): which products and board types carry the port is unknown; the driver treats three board types alike |
+| revision differences | [Which products carry the port](#which-products-carry-the-port); the driver treats three board types alike, and no revision difference is named |
 | software expectations | [What the driver establishes](#what-the-driver-establishes) and [what sits behind the port](#what-sits-behind-the-port) |
 | pixel formats and arithmetic | Not applicable: the bus carries whatever a bitstream defines; the driver and the Core Services block interpret no pixel data |
 | algorithms | [DMA address transforms](#what-the-driver-establishes) (the `TIOCX_DMA_ADDR` and TIOCX-to-TIOCX macros); the bus layer computes no hash or filter |
-| errata and driver workarounds | [What the driver establishes](#what-the-driver-establishes) (a zero part number can also mean a failed clock reset) and [review findings](#review) |
+| errata and driver workarounds | [What the driver establishes](#what-the-driver-establishes) (a zero part number can also mean a failed clock reset, see [what the driver establishes](#what-the-driver-establishes)) |
 | board wiring | [What the driver establishes](#what-the-driver-establishes) (three board types carry the port) and [RASC packaging](../../platforms/sn2/rasc.md#packaging-established-guide) |
 
 Checklist: complete
