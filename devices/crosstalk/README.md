@@ -640,7 +640,7 @@ KTOWN, and the letters in HQ4, XG and TIO, stand for is unknown.
 | Hub widget-control reset value and who writes it | read `0x400020` before any firmware write |
 | Units of the Hub and Bedrock timeouts | program two values and time a forced timeout |
 | Whether the Hub's request timeout slot `0x28` exists in silicon | read it on a Hub |
-| IP30 PROM revision-label arithmetic (codes 3-5 labelled 1.2-1.4) | disassemble the banner routine in the IP30 PROM |
+| IP30 PROM revision-label arithmetic (codes 3-5 labelled 1.2-1.4) | disassemble the PROM's chip-listing routine: its format strings `xbow(rev 1.%d)` and `xbow(rev 2.%d)` are at image offsets `0x925f0` and `0x92608` of `IP30prom.bin` (6.5.30), next to `heart(rev %c)` and `bridge(rev %c)`; the routine that uses them was not located by address search, so how it turns the revision field into 1.2 to 1.4 is unread |
 | Whether PXBOW or XXBOW has all eight link sets | PROM-monitor dump of widget 0 on an Origin 350 and an Origin 300 |
 | Whether Bedrock's local window reaches the requester's own PI | PIO from a PI1 processor to the local form; see which pending bank changes |
 | Reset values of most host and widget registers | register dump at power-on before firmware writes |
