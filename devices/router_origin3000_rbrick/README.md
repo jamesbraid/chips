@@ -17,7 +17,7 @@ question to the page that answers it.
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers) |
-| reset values | [Router reset state](../router/behaviour.md#reset-state) |
+| reset values | Unknown for this router. [Router reset state](../router/behaviour.md#reset-state) holds values for the Origin 2000 router only and does not cover the position pins (bits 23:20 of the JBus control register `0x50`). No held source gives their reset value; they reach the chip from the brick controller through the R-brick's router control expander ([R-brick page](../../platforms/bricks/rbrick.md)), and that wiring is itself unknown, so the value after reset may be set by the board and not the chip. A Router register document, or a read of `0x50` on an idle R-brick router before firmware runs, would settle it |
 | bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
