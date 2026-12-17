@@ -8,9 +8,8 @@ the Linux platform headers are the only register source.
 2. **UV3 second MMIOH overlay register address.** Settled in review: the header at the linux-5.3 pin repeats 0x1603000 for both
    overlay registers, the header at the linux pin (`c339f4010dea`) gives the second one 0x1604000, and the UV3 map uses that (established). Kept only
    as a record of the 5.3 discrepancy.
-3. **Descriptor layout order.** The header comment places the 16-byte message payload at descriptor bytes 0x20 to 0x2f
-   and the header at 0x30 to 0x3f; the descriptor struct declares header first, then payload. Route: the destination
-   payload queue layout on hardware, or a manual.
+3. **Descriptor layout order.** Answered: the header is at 0x20 and the payload at 0x30, the order of the driver's struct
+   (software expectation; the hub side is not confirmed). See [devices/uv_bau](../devices/uv_bau/README.md#message-formats).
 4. **GRU: control block start field.** The driver's mask for the operand field is 18 bits while the struct declares
    22; which the hardware honours is unknown.
 5. **UV1 hub behaviour absent from the linux pin.** UV1 definitions survive only in the linux-5.3 pin (`4d856f72c10e`) and older trees such as v3.10 (not held); some fields differ
