@@ -23,7 +23,7 @@ Every fact below marked established is stated by the manual named with it. Cause
 - E is bit 17. It has no enable bit and is always enabled, so an operation that sets E always takes the exception. Established (NEC UM pp. 282-284).
 - Every other cause bit has an enable bit and a flag bit. Established (NEC UM p. 283).
 - The flag bits are sticky and are not changed by an instruction that takes an exception. Established (NEC UM pp. 283-284).
-- FS set to 0 makes a denormalized result raise Unimplemented Operation. FS set to 1 replaces the result with zero and flags nothing. Established (NEC UM p. 282).
+- This bullet is the rule for a denormalized result that an operation produces, not for an input (inputs are in the next section). FS set to 0 makes such a result raise Unimplemented Operation. FS set to 1 replaces the result with zero and flags nothing. Established (NEC UM p. 282). The R12000 keeps this result rule unchanged (see "A denormal produced by an operation" below).
 
 ## Denormalized inputs
 
@@ -42,7 +42,7 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 - ABS, NEG and compare flush a denormal input. Established (NEC UM p. 349).
 - Floating-point to integer conversion flushes a denormal input and sets Inexact. Established (NEC UM p. 350).
 - A quiet NaN input produces the standard quiet NaN, whatever its payload. Established (NEC UM p. 349).
-- A denormal produced by an operation is handled as on the R10000, whatever FS says. Established (NEC UM p. 349).
+- A denormal produced by an operation is handled as on the R10000, whatever FS says: that is the result rule in Register bits (FS clear takes Unimplemented Operation, FS set gives zero and flags nothing). Only inputs differ between the R10000 and the R12000. Established (NEC UM pp. 282, 349).
 - MOV and conditional MOV never trap. Established (NEC UM p. 349).
 
 ## Conversion to long (CVT.L)
@@ -70,7 +70,7 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 - **ABS, NEG and compare with FS clear.** The NEC manual says that with FS set the R12000 flushes denormal inputs to these "just as the arithmetic operations do", unlike the R10000 and earlier, and that FS clear gives R10000 behaviour (p. 349). Neither it nor the R10000 manual (chapter 15) nor the NEC instruction manual says whether the R10000 traps on a denormal input to them or passes it through. The IRIX emulator handles all three, but it is general and does not show which inputs the hardware sends it. Settled by a trap test of ABS, NEG and compare with a denormal input and FS clear on an R10000 or R12000.
 - **Cause-bit exclusivity.** Whether any other cause bit is set on the trap. Settled by reading FCSR at the exception handler on a real part.
 - **Physical capture.** No FCSR capture for this rule exists in this repository. The manual states the family rule. A capture from an R10000 or R12000 would show what the part does under a single denormal input with FS clear.
-- **Revision-specific behavior.** Errata and any difference between steppings were not checked.
+- **Revision-specific behavior.** The R10000 silicon errata for revisions 2.3 to 2.5 (ten items, dated 18 July 1996) and the manual errata for versions 1.0 and 1.1 were read: none concerns denormal handling, FS or the FCSR, and the only CVT.L item is the 51-bit correction above. No R12000, R14000 or R16000 errata sheet is held (Library searched by title on 2026-12-17). Whether a later stepping or another part changed these rules is unknown; an errata or specification-update sheet for those parts would settle it.
 - **R16000 denormal inputs with FS set.** Whether the R16000 flushes a denormal input in hardware or traps to software. Both give the same architectural result, so software cannot tell them apart. Settled by a timing or trap-count test on an R16000 part, comparing a denormal-input loop with FS set against the same loop with normal operands.
 - **CVT.L bound on the R12000 and later.** The number of bits that CVT.L can convert without a trap, and the exact boundary values. Settled by a trap test on the part, with FS clear, over values either side of the R10000 limit.
 
