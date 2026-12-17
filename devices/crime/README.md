@@ -52,7 +52,7 @@ Rating: software expectation. What the shipped IRIX 6.5.30 code does is read fro
   The PROM's low-level helper at `0xbfc06708` returns `id & 0xf`. The compares sit in the routine at `0x8102f8d0` (0xa0 builds no graphics record, 0xa1 names it `SGI-CRM, Rev B` or `Rev C` by bit 0 of the engine control word) and `display_init` (0xa1 only; see [platforms/ip32/prom-firmware-gbe.md](../../platforms/ip32/prom-firmware-gbe.md)).
 - Why the kernel reads bits 63:32: the upper word is a minor-revision discriminator of the pre-1.5 parts (0 is 1.1, 1 is 1.3, larger is 1.4), by the IRIX return values and NetBSD's attach text agreeing ([devices/crime/coverage.md](coverage.md)). What a 1.5 holds there is **unknown**; the specification's identification register has only bits 7:0
   (ID value 7:4, revision 3:0). See the open entry.
-- A CRIME 1.5 resets to `0xb1` (spec Table 5-8). It does not satisfy the IP32 graphics probe: `crimeProbe` returns 0 for it, and `crime_earlyinit` treats only a return of 1 as success (inferred: the branch taken on 0 is not decoded). The PROM compares the word with `0xa0` and `0xa1` only, so `0xb1` matches neither graphics path. The kernel's own `get_crimerev` never tests the high nibble (the published source has the "No CRIME chip found" panic compiled out), so a `0xb1` part is classed as revision 1.1 from its low nibble and takes the `0x48` status layout. Software expectation; whether a real 1.5 boots the shipped IRIX 6.5.30 graphics is unknown.
+- A CRIME 1.5 resets to `0xb1` (spec Table 5-8). It does not satisfy the IP32 graphics probe: `crimeProbe` returns 0 for it, and `crime_earlyinit` treats only a return of 1 as success (established: `crime_earlyinit` returns 0 at once when `crimeProbe` returns 0, by the branch at 0x4e98 to 0x52cc and on to the common return at 0x5180; it initialises no graphics state on that path). The PROM compares the word with `0xa0` and `0xa1` only, so `0xb1` matches neither graphics path. The kernel's own `get_crimerev` never tests the high nibble (the published source has the "No CRIME chip found" panic compiled out), so a `0xb1` part is classed as revision 1.1 from its low nibble and takes the `0x48` status layout. Software expectation; whether a real 1.5 boots the shipped IRIX 6.5.30 graphics is unknown.
 
 ## Register inventory
 
@@ -60,7 +60,7 @@ The census reaches 26 register rows (offsets `0x0` to `0x58`, `0x200`, `0x208` t
 kernel object, the graphics object, the monitor, the diagnostic and the PROM (230 access sites). 24 rows are in the
 specification's map; `0x50` and `0x58` are not. Counting the eight bank control registers as one kind, the census
 reaches 19 register kinds; with the two the code never reaches (`0x248`, `0x4048`) the page grades 21 kinds:
-**16 established, 3 inferred, 2 unknown**.
+**18 established, 2 inferred (`0x50`, `0x270`), 1 mixed (`0x30`: layout established, kernel use inferred), none unknown**; the unknowns are inside entries (counted below), not whole registers.
 
 ### Graded register table
 
@@ -102,7 +102,7 @@ specification's, with the table in brackets, except `0x50` and `0x58`.
 - `0x14000040` (`0x40`): CPU Error Address (spec Table 5-16, p. 5-32). Established.
   Read only, at eight bytes. Touched by `VEC_dbe`, `VEC_ibe`, `ecc_handler`, the save routine at 0xff08 and the monitor.
   `ecc_handler` reads it at 0xda1c and saves it raw to `crm_cpu_error_addr`. `VEC_dbe` reads it at 0x1c2e8 and `VEC_ibe` at 0x20dec. The address is printed as read, not shifted.
-- `0x14000048` (`0x48`): CPU/VICE error status at the CRIME 1.1 location (references/documents/specs/crime-1.5-specification-rev0.3.pdf, Table 5-17, p. 5-32). Established.
+- `0x14000048` (`0x48`): CPU/VICE error status at the CRIME 1.1 location (references/documents/specs/crime-1.5-specification-rev0.3.pdf, location in Table 5-7, p. 5-25, fields in Table 5-17, p. 5-32). Established.
   Read and written at eight bytes. Touched by `VEC_dbe`, `VEC_ibe`, the `dobuserr` path, the probes, `ecc_handler`, `mlreset` and the monitor.
   `mlreset` stores 0 to it at 0x8760. `badaddr` stores 0 at 0x142a4 and reads it back at 0x142b0. `ecc_handler` reads it at 0xd9ec and clears it with a store of 0 at 0xda64.
   `get_crimerev` picks the layout: a non-zero result selects the three-bit layout, zero the ten-bit one.
@@ -152,7 +152,7 @@ specification's, with the table in brackets, except `0x50` and `0x58`.
 - `0x14000270` (`0x270`): ECC Replacement Check Bits (spec Table 6-20, p. 6-35). Inferred.
   Written and read. Touched by the PROM and the monitor.
   The PROM's sloader stores an argument register to it at 0xbfc00208. A monitor routine at 0xa0010538 reads it and prints it as "MEM Ecc Repl". The pairing of the register with that label rests on the monitor's print order.
-- `0x14004048` (`0x4048`): CPU/VICE Error Status, the CRIME 1.5 location (references/documents/specs/crime-1.5-specification-rev0.3.pdf, Table 5-17, p. 5-32). Established from the specification for the layout: bits 8:3 hold address bits 39:34 of a CPU PIO error, bit 2 is the CPU illegal-address flag, bits 1 and 0 are the two write-parity flags, which the specification says are no longer supported. The bits are set by hardware and cleared by software. No scanned image reaches the register.
+- `0x14004048` (`0x4048`): CPU/VICE Error Status, the CRIME 1.5 location (references/documents/specs/crime-1.5-specification-rev0.3.pdf, location in Table 5-7, p. 5-25, fields in Table 5-17, p. 5-32). Established from the specification for the layout: bits 8:3 hold address bits 39:34 of a CPU PIO error, bit 2 is the CPU illegal-address flag, bits 1 and 0 are the two write-parity flags, which the specification says are no longer supported. The bits are set by hardware and cleared by software. No scanned image reaches the register.
 
 `crm_cpu_error_stat`, `crm_cpu_error_addr`, `crm_vice_error_addr`, `crm_mem_error_stat`, `crm_mem_error_addr`,
 `crm_mem_error_ecc_syn` and `crm_mem_error_ecc_chk` are the kernel's own global symbols; they tie `0x48`, `0x40`,
@@ -172,7 +172,7 @@ pairing, `0x270` with "Repl", rests on that order alone, hence inferred.
   never returns; the PROM, the monitor and the diagnostic carry the same pair. The specification names bit 10 "soft
   reset" (not used in 1.5) and bit 11 "cold reset".
 - The PROM clears bit 0 (read, AND with -2, write) in two routines (`0xbfc05c34`, `0xbfc06214`). The specification marks
-  bits 4:0 reserved. Why is **unknown**.
+  bits 4:0 reserved. Both routines print "ECC off" straight after the store (the routine at `0xbfc05c34` is the memory-sizing step of the first power-on test stage and the one at `0xbfc06214` its bootstrap-copy step), so the PROM treats bit 0 as an ECC disable (software expectation, PROM strings read at the print calls). Whether the chip gives bit 0 that meaning is **unknown**: the specification marks it reserved, and no shipped kernel code sets or clears it; a read of the ECC-related state with bit 0 set and clear on a part would settle it.
 - Reads of `0x8` and `0x200` serve as write-buffer drains (`flushbus`, the probes, the monitor's `wbflush`, the
   diagnostic's drain routine). The code is a software expectation; that a read from CRIME waits for the stores ahead of it is
   inferred.
@@ -183,7 +183,7 @@ Software expectation: the PROM's microsecond delay stores 0 then polls the low 3
 `_cpuclkper100ticks` stores 0 and waits for 23496 ticks while counting the processor's own cycle counter;
 `delay_calibrate` multiplies a tick difference by 15 and divides by 100000; `absolute_rtc_current_time` returns the low 32
 bits. So the counter is writable and 32 bits of it are used; the PROM's 66 ticks per microsecond puts it near 66.7 MHz
-(the public Linux driver's tick is 15 ns). Whether it is wider than 32 bits is not read.
+(the public Linux driver's tick is 15 ns). All 34 timer sites in the kernel, PROM, monitor and diagnostic are doubleword accesses at `0x38` (23 loads, 11 stores); none is a word load at `0x3c`. The PROM's start-up wait at `0xbfc0098c` adds a constant to the doubleword and compares with a 64-bit subtract, which works whether or not the counter is wider than 32 bits. The specification gives the value as bits 31:0 (Table 5-15), so nothing established defines a wider count.
 
 ### Interrupt registers (`0x10` to `0x28`)
 
@@ -335,7 +335,10 @@ numbers are printed pages of the CRIME 1.5 Specification, revision 0.3.
 - **Registers `0x50` and `0x58`.** In neither the map nor any table. The kernel reads `0x58` and calls it the VICE error
   address. `0x50` is stored to by `mlreset` and the PROM; the public NetBSD driver names it CPU error enable.
 - **Interrupt status written.** `mlreset` stores 0 to the interrupt status register, which the specification lists as
-  read-only. Effect unknown.
+  read-only, straight after storing 0 to the interrupt enable. The census's disagreement check compares offsets and widths only,
+  so it reports none; this one was found by reading. Effect unknown: the code reads nothing back, and the published IRIX
+  source gives no reason for the store. Would be settled by reading `0x10` with an interrupt pending before and after such a store on a
+  part (owner approval), or by the CRIME 1.1 specification.
 - **Access width.** The specification says doubleword access only; the diagnostic and PROM routines read the
   identification word and the bank controls with 32-bit loads. Unknown whether the chip honours that.
 - **Not confirmed by the shipped code, read in the public IRIX 6.5.7m source** (the CRIME header, the IP32 kernel error-handling code
@@ -539,6 +542,19 @@ How the kernel reaches them, read in full from `crime.a(crime.o)` and `crime.a(c
   128-byte table in `.data` indexed by `(offset >> 2) & 0x3ff`. The byte is 0 for a word of a non-global register and 1
   for a word of a global one. It is 2 for every four-byte position the specification's map leaves empty, except
   `0x2098` and `0x2134`, which hold 0.
+
+### Field layouts the specification leaves open
+
+The specification's text for these is missing, blank or self-contradictory. The register pages in
+[the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/registers.md) own the answers; in short:
+
+- `Fog.Fs` and `Fog.dfdx` (`0x2178`, `0x2180`): the register map (Table 7-3, p. 7-13) gives 9.12 two's complement; the stepper text (section 7.3.7.9, Table 7-18, p. 7-50) gives 1.20. The shipped library writes the factor times 255 times 4096, truncated, which is the 9.12 reading (software expectation).
+- `Antialias.line` (`0x2190`): slope in bits 31:16 and ideal minor coordinate in 15:0, 2.12 in the register map and 2.14 in the register table (p. 7-24); the precision is unresolved, and the library's arithmetic fits 2.14 (inferred). `Antialias.cov` (`0x2194`): two 7-bit coverage values; the library puts the start value in bits 15:8 and the end value in 7:0 (inferred).
+- `Blend.constColor` (`0x21a0`): the library packs red in 31:24, green in 23:16, blue in 15:8, alpha in 7:0 (software expectation); the specification draws no layout.
+- `Depth.func` (`0x21c0`): func in bits 27:25 (never 0 to always 7, the GL order) and the 24-bit clear depth in 23:0, from what the driver stores (inferred). The specification's field table is empty.
+- `Stencil.mode` (`0x21e0`): reference 31:24, comparison mask 23:16, comparison code 14:12, then three operation codes in 11:8, 7:4 and 3:0, from what the library builds (software expectation; engine meaning inferred). The specification calls the section TBD.
+- `Texture.format` (`0x2118`): the library writes `10 - log2(size)` into the two 4-bit shift fields (bits 47:44 for s, 43:40 for t; inferred from the library's scaling). The specification names the fields without describing them.
+- `MTE.stippleMask` (`0x3010`): the X server builds a word whose pixel 0 is bit 31 and rotates it by the start column masked with 31, 15 or 7 for 8, 16 or 32-bit pixels; the engine is inferred to number bits from the 32-byte block that holds the row's first byte, most significant first (inferred).
 
 ### Buffer, clip and draw mode
 
@@ -879,7 +895,7 @@ member objects, not for the PROM, diagnostic or monitor images).
   The map gives it 32 bits. The loader's `lw` at 0x33f0 and `sw` at 0x33f4 copy shadow +0x130, and a second word copy
   follows at 0x33f8 and 0x33fc from shadow +0x134 to `0x2134`, an address the specification's map leaves empty. The
   shipped table gives byte 0 for `0x2134`, so the debug check treats it as a non-global register word. Inferred: it is
-  the unused second half of a doubleword slot, not a second register. Unknown: whether the chip decodes it.
+  the unused second half of a doubleword slot, not a second register. Unknown: whether the chip decodes it; a store to `0x2134` and a read-back on a part (owner approval), or the engine's RTL, would settle it.
 - `0x15002138` (`0x2138`): `Texture.dsqdx`, the per-pixel step of s/w in x (CRIME 1.5 Specification rev 0.3, Table 7-3
   p. 7-12). Established.
   Doubleword, `ld` at 0x3400 and `sd` at 0x3404 from shadow +0x138. The specification prints "d(s/w)/dx" for both this
@@ -929,8 +945,8 @@ member objects, not for the PROM, diagnostic or monitor images).
   the extracted pages give no value; the shipped use of `0x800` here and for the MTE destination end below is the
   evidence that the offset is 0x800. Inferred: a zero write to the offset alias of this register starts the queued primitive without
   loading any parameter. The specification calls the register non-global (`NG`) while the shipped global-register table
-  has byte 1 (global) for `0x21f0`; the two disagree and the table is the shipped fact. Unknown: which is right for the
-  chip.
+  has byte 1 (global) for `0x21f0`; the two disagree and the table is the shipped fact (the specification's register map, Table 7-3 p. 7-14, is the only place the register appears). Unknown: which is right for the
+  chip; a store to `0x21f0` while the pipe is busy on a part would settle it (owner approval).
 - `0x150021f8` (`0x21f8`): `PixPipeFlush`, the command that drains the pixel pipeline to memory (CRIME 1.5 Specification
   rev 0.3, Table 7-3 p. 7-14). Established for how software writes it, inferred for its effect.
   Software writes zero to it after starting a primitive and before waiting for the engine to idle: in `crime_sboxfi` the
@@ -1002,8 +1018,8 @@ at 0x1a44 and 0x1a4c.
 - `0x15003040` (`0x3040`): `MTE.srcYStep`, the source framebuffer y stride value, the step between source rows (CRIME
   1.5 Specification rev 0.3, Table 7-15 p. 7-28). Established for the writes.
   `crmSwapBufd` stores 1 at 0x1dec (`li` at 0x1de8; the same register is stored to `MTE.dstYStep` at 0x1df0). The global loader copies
-  shadow +0x240 at 0x34dc and 0x34e0, sixth of seven. Unknown: the unit of the stride, which the specification does not
-  give.
+  shadow +0x240 at 0x34dc and 0x34e0, sixth of seven. The specification does not give the unit. Inferred: it is a signed row step, not a byte pitch: IRIX writes only `+1`, and
+  the public NetBSD driver writes `-1` for a copy that runs from the bottom up.
 - `0x15003048` (`0x3048`): `MTE.dstYStep`, the destination framebuffer row stride (CRIME 1.5 Specification rev 0.3, Table
   7-15 p. 7-28). Established for the writes.
   `crime_clear_buffer` stores 1 to shadow +0x248 (0xe9c) and then to the register (0xea0); `crmSwapBufd` stores 1 at
@@ -1037,7 +1053,7 @@ The second page of the rendering engine (`+0x1000`) holds seven translation tabl
 Table 7-2 p. 7-8). This section grades the two that the code loads with a doubleword store per entry and that this
 reading covered in full. The framebuffer and linear tables are graded from the specification alone, at the end of this section. A store of zero to `+0x4008`
 follows each of these loads (the `sw` at 0x225c for the texture table, the one at 0x24e8 for the clip-ID table); that
-word is in the status page and is not graded here.
+word is in the status page (`+0x4000`, `crmIdleWait` polls it). The crime repository grades it: the combined idle bit (28) and the interface-buffer fill level (24:18) are established from shipped reads, the transfer-engine idle bit (25) and the start field (5:0) are inferred, and the other bits come from the public NetBSD driver ([status register](https://github.com/jamesbraid/crime/blob/main/devices/re/registers.md)). The store of zero to `+0x4008` is covered in [the interface buffer page](https://github.com/jamesbraid/crime/blob/main/devices/re/interface-buffer.md).
 
 - `0x15001600` (`0x1600`): `TLB.tex[28]`, 28 doublewords holding texture-map tile translations (Table 7-2 p. 7-8).
   Established for the load, inferred for the entry layout.
@@ -1048,8 +1064,8 @@ word is in the status page and is not graded here.
   register base from word +120 of its board argument plus `0x1600` plus 8 `i`, truncated to 32 bits (`dsll32` and
   `dsrl32` at 0x1ce8 and 0x1cf4), as a doubleword at record +16 `i` (the `sd` at 0x1d00); the bound is 28. The count
   agrees with the specification's 28. `crimeInitHW` (`crime.a(crime_init.o)`) clears the table with `sd` of zero at
-  0xcb4, 0xcc4 and 0xcdc, three entries per pass. Unknown: the layout of an entry, which no routine read builds and
-  the specification does not print.
+  0xcb4, 0xcc4 and 0xcdc, three entries per pass. The layout of an entry: the texture entries are 16-bit tile numbers, four per doubleword, with bit 15 the valid bit (inferred; see the
+  [TLB formats page](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md)).
 - `0x150016e0` (`0x16e0`): `TLB.cid[4]`, four doublewords of clip-ID tile translations (Table 7-2 p. 7-8). Established
   for the load, inferred for the entry layout.
   `crmLoadCidTlb` (`crime.a(crime_tiles.o)`, 0x2464) runs index 0 to 15 regardless of the count it was given. For each
@@ -1058,7 +1074,7 @@ word is in the status page and is not graded here.
   indices at or above the count leave their halfword zero. On the fourth of each group it stores the doubleword at
   `+0x16e0` plus 8 for the group number (`sd` at 0x24e4) and clears the buffer. Sixteen halfwords make the four
   doublewords, so every entry is written. The only call is the `jal` at 0x97c in `crime.a(crime.o)`, during start-up. Inferred: each
-  doubleword holds four 16-bit tile numbers.
+  doubleword holds four 16-bit tile numbers. The same crime repository page gives the framebuffer entries (a 16-bit tile number, physical address shifted right by 16, four per register) and the linear entries (two 32-bit page numbers per register, bit 31 set); the specification prints no entry layout for any table (Table 7-2).
 - `0x15001000` (`0x1000`): `TLB.fbA[64]`, the framebuffer 64 KB tile TLB A (references/documents/specs/crime-1.5-specification-rev0.3.pdf, Table 7-2, p. 7-8). Established from the specification for the name, size and access: 64 doublewords, read and write, global. The specification gives no entry layout, and no scanned image reaches the table, so the layout and the tiles it maps are unknown.
 - `0x15001200` (`0x1200`): `TLB.fbB[64]`, the framebuffer 64 KB tile TLB B (references/documents/specs/crime-1.5-specification-rev0.3.pdf, Table 7-2, p. 7-8). Established from the specification for the name, size and access: 64 doublewords, read and write, global. Entry layout unknown, as for `TLB.fbA`.
 - `0x15001400` (`0x1400`): `TLB.fbC[64]`, the framebuffer 64 KB tile TLB C (references/documents/specs/crime-1.5-specification-rev0.3.pdf, Table 7-2, p. 7-8). Established from the specification for the name, size and access: 64 doublewords, read and write, global. Entry layout unknown, as for `TLB.fbA`.
