@@ -14,14 +14,6 @@ width = 32
 grade = "established"
 doc = "The 32-bit microlan control register the shipped IRIX one-wire access routine drives: it writes the pulse width shifted left 10 ORed with the sample time shifted left 2, polls bit 1 (done) with no limit, and returns bit 0 (the sampled line level). Only the lowest bit of the pulse and sample fields is recorded as a position."
 
-[registers.port_ctl_a]
-offset = 0xb8
-access = "rw"
-width = 32
-grade = "established"
-from = "census: 113 sites in 16 routines reach 0xb8, as word loads and stores and as an address taken (hence a constant in the census unit)"
-doc = "Serial port A control register; port B repeats it at 0xd4. The shipped IRIX stores `0x80000000` to reset the port, `0x10180` as the record's control word, and sets the pause bit `0x20000000` and polls the pause-state bit `0x40000000`. Field positions are in the PORT_CTL constants."
-
 [registers.plp_a_addr_hi]
 offset = 0x80
 access = "rw"

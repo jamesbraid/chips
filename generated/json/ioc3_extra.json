@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "7dbf603bcbeefa3ccb4db0d934e4c584e769c83c78a90ee7a33be91f51c1f5af",
+ "input_sha256": "bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9",
  "schema": "defs-flat/1",
  "source": "devices/ioc3/registers-extra.toml",
  "profile": "public",
@@ -197,20 +197,6 @@
    "space": null,
    "reset": "unknown",
    "grade": "established"
-  },
-  {
-   "unit": "ioc3_extra",
-   "kind": "register",
-   "name": "port_ctl_a",
-   "offset": 184,
-   "access": "rw",
-   "width": 32,
-   "count": 1,
-   "stride": 4,
-   "space": null,
-   "reset": "unknown",
-   "grade": "established",
-   "from": "census: 113 sites in 16 routines reach 0xb8, as word loads and stores and as an address taken (hence a constant in the census unit)"
   },
   {
    "unit": "ioc3_extra",

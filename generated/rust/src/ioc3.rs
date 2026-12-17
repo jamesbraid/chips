@@ -1,7 +1,7 @@
 // @generated from devices/ioc3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b54d0ad6199ff74e5b74165da237d6bb27310e0e5dd68c0108216525798dd463
+// input sha256 1bf062c94a265a6f79a260e8daa39b8d8b241e46eede8b7f623279a2617c42ed
 // IOC3 (PCI I/O controller)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -101,6 +101,11 @@ pub mod sbbr_h {
 pub mod sbbr_l {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb4;
+}
+/// (established)
+pub mod port_a_sscr {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xb8;
 }
 /// (established)
 pub mod port_a_stpir {
@@ -352,7 +357,6 @@ pub const MIDR_R_B_15_0: u32 = 0xffff; // inferred
 pub const PORT_A_SRCIR_V_80000000: u32 = 0x80000000; // inferred
 pub const PORT_A_SRPIR_B_11_3: u32 = 0xff8; // inferred
 pub const PORT_A_SRTR_V_A0: u32 = 0xa0; // inferred
-pub const PORT_A_SSCR: u32 = 0xb8; // established
 pub const PORT_A_SSCR_V_20000000: u32 = 0x20000000; // inferred
 pub const PORT_A_SSCR_V_8000000: u32 = 0x8000000; // inferred
 pub const PORT_A_SSCR_V_80000000: u32 = 0x80000000; // inferred

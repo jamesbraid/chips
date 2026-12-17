@@ -143,6 +143,13 @@ width = 32
 grade = "established"
 from = "census: 3 sites, 1 routines"
 
+[registers.port_a_sscr]
+offset = 0xb8
+access = "rw"
+width = 32
+grade = "established"
+from = "census: 113 sites, 16 routines, address also taken"
+
 [registers.port_a_stpir]
 offset = 0xbc
 access = "w"
@@ -485,7 +492,6 @@ MIDR_R_B_15_0 = { value = 0xffff, grade = "inferred" }
 PORT_A_SRCIR_V_80000000 = { value = 0x80000000, grade = "inferred" }
 PORT_A_SRPIR_B_11_3 = { value = 0xff8, grade = "inferred" }
 PORT_A_SRTR_V_A0 = { value = 0xa0, grade = "inferred" }
-PORT_A_SSCR = { value = 0xb8, grade = "established", doc = "width 0/4 byte(s), access arw; name [I] from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset; reached in 113 sites, 16 routine(s)" }
 PORT_A_SSCR_V_20000000 = { value = 0x20000000, grade = "inferred" }
 PORT_A_SSCR_V_8000000 = { value = 0x8000000, grade = "inferred" }
 PORT_A_SSCR_V_80000000 = { value = 0x80000000, grade = "inferred" }

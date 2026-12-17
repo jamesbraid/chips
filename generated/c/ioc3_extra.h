@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7dbf603bcbeefa3ccb4db0d934e4c584e769c83c78a90ee7a33be91f51c1f5af */
+/* input sha256 bf0f537c529b92d40fc91a76f7ae782d67e8f6290c81ea03dd4ffb5bcac01ec9 */
 /* IOC3 registers outside the census */
 #ifndef IOC3_GEN_H
 #define IOC3_GEN_H
@@ -64,17 +64,6 @@
 
 /* km_tx_mouse: w32, reset unknown */
 #define IOC3_KM_TX_MOUSE                             0x0000ac /* established */
-
-/*
- * Serial port A control register; port B repeats it at 0xd4. The shipped IRIX
- * stores `0x80000000` to reset the port, `0x10180` as the record's control
- * word, and sets the pause bit `0x20000000` and polls the pause-state bit
- * `0x40000000`. Field positions are in the PORT_CTL constants.
- */
-/* port_ctl_a: rw32, reset unknown; census: 113 sites in 16 routines reach 0xb8,
- * as word loads and stores and as an address taken (hence a constant in the
- * census unit) */
-#define IOC3_PORT_CTL_A                              0x0000b8 /* established */
 
 /*
  * Buffer RAM index ebir (0x124): internal produce and consume positions of the

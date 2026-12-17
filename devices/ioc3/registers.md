@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b54d0ad6199ff74e5b74165da237d6bb27310e0e5dd68c0108216525798dd463 -->
+<!-- input sha256 1bf062c94a265a6f79a260e8daa39b8d8b241e46eede8b7f623279a2617c42ed -->
 
 # IOC3 (PCI I/O controller)
 
@@ -35,6 +35,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `km_csr` | 0x9c | rw | 32 |  |  | unknown | established | census: 21 sites, 3 routines |
 | `sbbr_h` | 0xb0 | w | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
 | `sbbr_l` | 0xb4 | w | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
+| `port_a_sscr` | 0xb8 | rw | 32 |  |  | unknown | established | census: 113 sites, 16 routines, address also taken |
 | `port_a_stpir` | 0xbc | w | 32 |  |  | unknown | established | census: 15 sites, 4 routines |
 | `port_a_stcir` | 0xc0 | r | 32 |  |  | unknown | established | census: 12 sites, 4 routines |
 | `port_a_srpir` | 0xc4 | r | 32 |  |  | unknown | established | census: 18 sites, 3 routines |
@@ -118,6 +119,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 ### Register `sbbr_h`
 
 ### Register `sbbr_l`
+
+### Register `port_a_sscr`
 
 ### Register `port_a_stpir`
 
@@ -238,7 +241,6 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `PORT_A_SRCIR_V_80000000` | 0x80000000 | inferred | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset |  |
 | `PORT_A_SRPIR_B_11_3` | 0xff8 | inferred | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset |  |
 | `PORT_A_SRTR_V_A0` | 0xa0 | inferred | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset |  |
-| `PORT_A_SSCR` | 0xb8 | established | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset | width 0/4 byte(s), access arw; name [I] from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset; reached in 113 sites, 16 routine(s) |
 | `PORT_A_SSCR_V_20000000` | 0x20000000 | inferred | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset |  |
 | `PORT_A_SSCR_V_8000000` | 0x8000000 | inferred | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset |  |
 | `PORT_A_SSCR_V_80000000` | 0x80000000 | inferred | census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset |  |

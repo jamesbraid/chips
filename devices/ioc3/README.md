@@ -152,7 +152,7 @@ is of the role, with the evidence in the row.
 | `0xa0`, `0xa4` | keyboard, mouse receive | 4 | r | `pckm_pollcmd` reads one by port and tests bits 31:29 | established |
 | `0xa8`, `0xac` | keyboard, mouse transmit | 4 | w | `pckm_pollcmd` writes the command byte to one by port | established |
 | `0xb0`, `0xb4` | serial ring base, high, low | 4 | w | `hardware_init` | established |
-| `0xb8` to `0xcc` | port A control, TX producer, TX consumer, RX producer, RX consumer, RX timer | 4 | rw | `sio_ioc3.o` (below); port B repeats 0x1c higher. The census unit carries `0xb8` only as a constant (its sites mix address-taken and word accesses), so the control register is a register in [registers-extra.toml](registers-extra.toml) (`port_ctl_a`) | established |
+| `0xb8` to `0xcc` | port A control, TX producer, TX consumer, RX producer, RX consumer, RX timer | 4 | rw | `sio_ioc3.o` (below); port B repeats 0x1c higher. The census unit names `0xb8` `port_a_sscr`; its sites mix address-taken and word accesses, and it is a register in [registers.toml](registers.toml) | established |
 | `0xd0` | port A shadow | 4 | rw | `set_DTRRTS`, `ioc3_query_DCD`, `ioc3_query_CTS` | inferred |
 | `0xf0` to `0x150` | Ethernet (25 registers) | 4 | rw | `if_ef.o`: graded one by one in "Ethernet" | 19 established, 5 inferred, 1 unknown |
 | `0x20151`, `0x20152` | parallel-port status and control | 1 | r, rw | `ecpplp.o` | inferred |

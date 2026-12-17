@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b54d0ad6199ff74e5b74165da237d6bb27310e0e5dd68c0108216525798dd463 */
+/* input sha256 1bf062c94a265a6f79a260e8daa39b8d8b241e46eede8b7f623279a2617c42ed */
 /* IOC3 (PCI I/O controller) */
 #ifndef IOC3_GEN_H
 #define IOC3_GEN_H
@@ -66,6 +66,10 @@
 
 /* sbbr_l: w32, reset unknown; census: 3 sites, 1 routines */
 #define IOC3_SBBR_L                                  0x0000b4 /* established */
+
+/* port_a_sscr: rw32, reset unknown; census: 113 sites, 16 routines, address
+ * also taken */
+#define IOC3_PORT_A_SSCR                             0x0000b8 /* established */
 
 /* port_a_stpir: w32, reset unknown; census: 15 sites, 4 routines */
 #define IOC3_PORT_A_STPIR                            0x0000bc /* established */
@@ -227,7 +231,6 @@
 #define IOC3_PORT_A_SRCIR_V_80000000                 0x80000000u /* inferred */
 #define IOC3_PORT_A_SRPIR_B_11_3                     0xff8u /* inferred */
 #define IOC3_PORT_A_SRTR_V_A0                        0xa0u /* inferred */
-#define IOC3_PORT_A_SSCR                             0xb8u /* established */
 #define IOC3_PORT_A_SSCR_V_20000000                  0x20000000u /* inferred */
 #define IOC3_PORT_A_SSCR_V_8000000                   0x8000000u /* inferred */
 #define IOC3_PORT_A_SSCR_V_80000000                  0x80000000u /* inferred */

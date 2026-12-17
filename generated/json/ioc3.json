@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b54d0ad6199ff74e5b74165da237d6bb27310e0e5dd68c0108216525798dd463",
+ "input_sha256": "1bf062c94a265a6f79a260e8daa39b8d8b241e46eede8b7f623279a2617c42ed",
  "schema": "defs-flat/1",
  "source": "devices/ioc3/registers.toml",
  "profile": "public",
@@ -271,6 +271,20 @@
    "reset": "unknown",
    "grade": "established",
    "from": "census: 3 sites, 1 routines"
+  },
+  {
+   "unit": "ioc3",
+   "kind": "register",
+   "name": "port_a_sscr",
+   "offset": 184,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 113 sites, 16 routines, address also taken"
   },
   {
    "unit": "ioc3",
@@ -1125,15 +1139,6 @@
    "value": 160,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset"
-  },
-  {
-   "unit": "ioc3",
-   "kind": "constant",
-   "name": "PORT_A_SSCR",
-   "value": 184,
-   "count": 1,
-   "grade": "established",
    "from": "census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset"
   },
   {

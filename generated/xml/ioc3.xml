@@ -2,7 +2,7 @@
 <!-- generated from devices/ioc3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b54d0ad6199ff74e5b74165da237d6bb27310e0e5dd68c0108216525798dd463 -->
+<!-- input sha256 1bf062c94a265a6f79a260e8daa39b8d8b241e46eede8b7f623279a2617c42ed -->
 <genxml unit="ioc3" prefix="IOC3" title="IOC3 (PCI I/O controller)" from="census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset">
   <doc>Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown throughout.</doc>
   <struct name="SIO_IR" size="4" grade="established" from="census: 54 sites, 8 routines" register="yes" offset="0x1c" access="rw" reset="unknown">
@@ -42,6 +42,8 @@
   <struct name="SBBR_H" size="4" grade="established" from="census: 3 sites, 1 routines" register="yes" offset="0xb0" access="w" reset="unknown">
   </struct>
   <struct name="SBBR_L" size="4" grade="established" from="census: 3 sites, 1 routines" register="yes" offset="0xb4" access="w" reset="unknown">
+  </struct>
+  <struct name="PORT_A_SSCR" size="4" grade="established" from="census: 113 sites, 16 routines, address also taken" register="yes" offset="0xb8" access="rw" reset="unknown">
   </struct>
   <struct name="PORT_A_STPIR" size="4" grade="established" from="census: 15 sites, 4 routines" register="yes" offset="0xbc" access="w" reset="unknown">
   </struct>
@@ -158,7 +160,6 @@
   <constant name="PORT_A_SRCIR_V_80000000" value="0x80000000" grade="inferred"/>
   <constant name="PORT_A_SRPIR_B_11_3" value="0xff8" grade="inferred"/>
   <constant name="PORT_A_SRTR_V_A0" value="0xa0" grade="inferred"/>
-  <constant name="PORT_A_SSCR" value="0xb8" grade="established"/>
   <constant name="PORT_A_SSCR_V_20000000" value="0x20000000" grade="inferred"/>
   <constant name="PORT_A_SSCR_V_8000000" value="0x8000000" grade="inferred"/>
   <constant name="PORT_A_SSCR_V_80000000" value="0x80000000" grade="inferred"/>
