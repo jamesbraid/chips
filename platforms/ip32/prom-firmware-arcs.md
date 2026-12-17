@@ -93,6 +93,8 @@ component of config tree.` and `Incomplete config tree -- cannot continue.`
 The install routine at `0x81009248` (whole routine and its helpers read) adds the MACE Ethernet under the root. It adds a network node and, when the PHY set-up routine's result
 (saved at `24(sp)`) is positive, a PHY node under it.
 
+The PHY set-up routine's register writes are not decoded on this page: its address is not given here, and the walk trace above is model behaviour only. The name table gives ICS1889-0 and ICS1890-0 ([ICS1890 page](../../devices/ics1890/README.md)). Unknown which PHY registers the routine writes; settled by reading that routine from the ARCS image and checking its writes against the ICS1890 register map.
+
 File offsets in the 4.18 image (container header included), per section: code is the address minus `0x81000000` plus `0x9300`; read-only data and strings
 are the address minus `0x81000000` plus `0x9308` (the pointer `0x8104a418` reads `SGI-MH` at file offset `0x53720`); initialised data, where the
 templates sit, is plus `0x9310` (the template at `0x810551e8` decodes there). The three shifts are the section shifts of [prom-assets.md](prom-assets.md).
