@@ -17,10 +17,10 @@ What the shipped code does, and where the full readings live:
   on the other revisions is a separate register whose bit 16 must read 1.
 
 Unknown: every reset value (the PROM writes before it reads), the meaning of the bank register bits beyond the stored codes
-3, 2 and 0, the error status bits that select the message, the delay period and counter rates, and the block's extent past
+3, 2 and 0, what the error status source names AS, LI and RE stand for, the delay period and counter rates, and the block's extent past
 one page. Routes: the Cobalt specification, or a read of a real machine's registers before any software has written them.
 
-Addresses: the highest register used is bank 15 at `+0xc8` (`+0xc0` on the Lite revisions). On revisions `0xa0` and `0xa8` the
+Addresses: the highest register used is bank 15 at `+0xc8` (`+0xc0` on the Cobalt Lite revisions, codes `0xa0` and `0xa8`). On revisions `0xa0` and `0xa8` the
 PROM self-test writes bank register 0 at `+0x48` (self-test offsets `0x4256` and `0x4298`), the address that is the speed-check
 register on every other revision.
 
@@ -34,7 +34,7 @@ Software expectation (PROM 1.0002 to 1.1005 and `halborg.dll` 1.3): the main mod
 
 ## Interrupts
 
-Software expectation (`halborg.dll` 1.3): memory errors interrupt through Cobalt interrupt controller entries `0x1a` and `0x1b` (vectors `0xf1` and `0xf2`), enabled only on boards that are not Cobalt Lite. The block has no interrupt output of its own beyond those lines, which the [Cobalt interrupt controller](../cobalt/README.md#interrupt-controller-the-cobalt-apic) delivers; which condition raises which of the two is unknown, would be settled by the Cobalt specification.
+Software expectation (`halborg.dll` 1.3): memory errors interrupt through Cobalt interrupt controller entries `0x1a` and `0x1b` (vectors `0xf1` and `0xf2`), enabled only on boards that are not Cobalt Lite (revisions `0xa0` and `0xa8`). The Lite boards use entry `0x1b` for the clock instead, which cannot clash because the memory-error entries are never enabled there; non-Lite boards use `0x1c` for the clock and `0x1d` for the NMI. The block has no interrupt output of its own beyond those lines, which the [Cobalt interrupt controller](../cobalt/README.md#interrupt-controller-the-cobalt-apic) delivers; which condition raises which of the two is unknown, would be settled by the Cobalt specification.
 
 ## DMA and descriptor formats
 
@@ -46,7 +46,17 @@ Software expectation: every access seen is a 32-bit load or store, in the little
 
 ## Error behaviour
 
-Software expectation (`halborg.dll` 1.3, `HalpMemErrorHandler`): error status `+0x18` bit 16 marks a non-fatal error, bit 17 with a zero syndrome likewise; anything else is fatal, shown as "Invalid Address", "Hard ECC", "Soft ECC" or "MULTIPLE MEMORY ERRORS", the handler turns ECC off and bug-checks. A non-fatal error with a nonzero syndrome goes to `HalpCorrectSoftEccError`, which logs and does not rewrite memory. The status is cleared by writing zero. Unknown: which status bits select the invalid-address, hard, soft and multiple-error messages; would be settled by the Cobalt specification. Cobalt Lite revisions (`0xa0`, `0xa8`) have no ECC and no error reporting. Detail: [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs).
+Software expectation (`halborg.dll` 1.3, `HalpMemErrorHandler`, read from a listing of the shipped image): the handler reads error status `+0x18`, error address `+0x28` and syndrome `+0x30`. The error is non-fatal when status bit 16 is set, or when bit 16 or 17 is set and the syndrome is zero. A non-fatal error with a nonzero syndrome goes to `HalpCorrectSoftEccError`, which logs and does not rewrite memory (it forms a quadword offset 0, 8, `0x10` or `0x18` from which syndrome byte is nonzero); the status is cleared by writing zero. Any other error is fatal: the handler builds a message, turns ECC off and bug-checks. The message is chosen from the status bits (inferred meanings from the text; the positions are exact):
+
+| status bits | message |
+|---|---|
+| bit 18 | prefix "MULTIPLE MEMORY ERRORS: " in place of "MEMORY ERROR: " |
+| any of bits 23:21 | "Invalid Address" with the access named by the bit: 21 read, 22 write, 23 read-modify-write |
+| else bit 17 | "Hard ECC error", with the access named by bit 19 (read) or bit 20 (read-modify-write) |
+| else bit 16 | "Soft ECC error" with the syndrome; never reached on the fatal path, because bit 16 set is non-fatal |
+| none of these | a line printing the raw status, address and syndrome |
+
+The message also names a source from bits 14, 13, 11 and 10: "CPU", "AS", "LI" and, with the low 10 bits, "RE(n)". What AS, LI and RE stand for is unknown; the Cobalt specification would settle it. The address printed is the error address. Cobalt Lite revisions (`0xa0`, `0xa8`) have no ECC and no error reporting. Detail: [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs).
 
 ## Timing and ordering
 
@@ -66,7 +76,7 @@ Unknown: the ECC code itself, how the check bits are generated and how a syndrom
 
 ## Errata and driver workarounds
 
-No erratum is published. Software workarounds: the HAL skips the cache-operation registers (request `+0x40`, start address `+0x48`, busy `+0x50`, in the [CPU block](../cobalt/README.md#reset-values-extents-and-widths-what-the-shipped-code-settles), not this one) on revisions `0xa0` and `0xa8`; the self-test's DIMM speed check always fails on those revisions because `+0x48` is bank register 0 there; the HAL's NMI handler always reads entry `0x1d` even where the Lite clock uses entry `0x1b` (see [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs)).
+No erratum is published. Software workarounds: the HAL skips the cache-operation registers (request `+0x40`, start address `+0x48`, busy `+0x50`, in the [CPU block](../cobalt/README.md#reset-values-extents-and-widths-what-the-shipped-code-settles), not this one) on revisions `0xa0` and `0xa8`; the self-test's DIMM speed check always fails on those revisions because `+0x48` is bank register 0 there; the HAL's NMI handler always reads entry `0x1d` even where the Lite NMI uses entry `0x1c` (see [nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs)).
 
 ## Board wiring
 

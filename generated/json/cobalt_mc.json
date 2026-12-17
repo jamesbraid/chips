@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "73f90f85d2cdc65dda9e1c8485d018d0bbc17dbb41d1f46b9ab0ab950e2b71a5",
+ "input_sha256": "dbb1bf9cedc23265bec39ef98a72c5cb74abdb789bb0760e2418db715eacf22a",
  "schema": "defs-flat/1",
  "source": "devices/cobalt_mc/registers.toml",
  "profile": "public",
@@ -17,7 +17,8 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -25,7 +26,8 @@
    "name": "ecc_control.ecc_enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -38,7 +40,8 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -51,7 +54,8 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -64,23 +68,116 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
    "kind": "field",
-   "name": "error_status.syndrome_only",
+   "name": "error_status.bad_address_rmw",
+   "hi": 23,
+   "lo": 23,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.bad_address_write",
+   "hi": 22,
+   "lo": 22,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.bad_address_read",
+   "hi": 21,
+   "lo": 21,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.ecc_access_rmw",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.ecc_access_read",
+   "hi": 19,
+   "lo": 19,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.multiple",
+   "hi": 18,
+   "lo": 18,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.hard_ecc",
    "hi": 17,
    "lo": 17,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
    "kind": "field",
-   "name": "error_status.nonfatal",
+   "name": "error_status.soft_ecc",
    "hi": 16,
    "lo": 16,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.source_cpu",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.source_as",
+   "hi": 13,
+   "lo": 13,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.source_li",
+   "hi": 11,
+   "lo": 11,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+  },
+  {
+   "unit": "cobalt_mc",
+   "kind": "field",
+   "name": "error_status.source_re",
+   "hi": 10,
+   "lo": 10,
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -93,7 +190,8 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -106,7 +204,8 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -119,7 +218,8 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -127,7 +227,8 @@
    "name": "dimm_speed_check.speed_ok",
    "hi": 16,
    "lo": 16,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -140,7 +241,8 @@
    "stride": 8,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -148,7 +250,8 @@
    "name": "BANK_ABSENT",
    "value": 0,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -156,7 +259,8 @@
    "name": "BANK_FIRST_LITE",
    "value": 72,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -164,7 +268,8 @@
    "name": "BANK_FULL",
    "value": 3,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -172,7 +277,8 @@
    "name": "BANK_PARTIAL",
    "value": 2,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -180,7 +286,8 @@
    "name": "BANK_SLOTS",
    "value": 16,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -188,7 +295,8 @@
    "name": "BANK_SPAN",
    "value": 134217728,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   },
   {
    "unit": "cobalt_mc",
@@ -196,7 +304,8 @@
    "name": "BASE",
    "value": 3321888768,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
   }
  ]
 }

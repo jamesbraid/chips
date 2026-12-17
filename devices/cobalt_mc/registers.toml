@@ -3,8 +3,8 @@ prefix = "COBALT_MC"
 name_source = "ours"
 title = "Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC control, error reporting and the bank registers"
 doc = "The block is not described by the Linux Visual Workstation code. Everything here is what the shipped Windows NT 4.0 HAL (halborg.dll 1.3: HalpEccControl, HalpMemErrorHandler, HalpCorrectSoftEccError) and the PROM self-test and main module (releases 1.0002 to 1.1005) do to it, read as listings: see software/visws/nt-hal.md, boot-path.md and prom-console-path.md. Grades: established means a shipped binary programs or reads the item exactly this way; inferred means a meaning taken from how the code uses it (a check's name, a message selected by a bit). The chip's specification is not held. Register and constant names are our own plain descriptions: neither the HAL nor the PROM carries a name for any of these registers. The block is one page; offsets are from COBALT_MC_BASE. Reset values are unknown throughout: the PROM writes every register before it reads it. All accesses seen are 32-bit. The CPU block's control bit 0 also takes part in enabling ECC (unit cobalt)."
-from = "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read in Ghidra and as listings; see devices/cobalt/README.md"
-public_from = ["census:"]
+from = "SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md"
+public_from = ["SGI NT 4.0 HAL halborg.dll 1.3"]
 
 [spaces.mc]
 
@@ -62,11 +62,21 @@ offset = 0x18
 access = "rw"
 width = 32
 grade = "established"
-doc = "Memory error status. The NT HAL's error handler reads it, treats the error as non-fatal when bit 16 is set or when bit 17 is set and the syndrome is zero, and clears the register by writing zero. The meaning of the bits is inferred from the messages the handler selects with them (invalid address, hard ECC, soft ECC, multiple errors)."
+doc = "Memory error status. The NT HAL's error handler reads it, treats the error as non-fatal when bit 16 is set or when bit 16 or 17 is set and the syndrome is zero, and clears the register by writing zero. The handler's message text, selected by the bits below, gives each bit its meaning (inferred from the text; the bit positions are exact). On the fatal path bit 16 is clear, so the soft ECC text can never print in this HAL build."
 
 [registers.error_status.fields]
-nonfatal = { bits = [16, 16], grade = "inferred", doc = "An error with this bit set is non-fatal to the HAL." }
-syndrome_only = { bits = [17, 17], grade = "inferred", doc = "With this bit set and a zero syndrome the HAL treats the error as non-fatal. The bits that select the invalid-address, hard ECC, soft ECC and multiple-error messages are not recovered here (unknown)." }
+soft_ecc = { bits = [16, 16], grade = "inferred", doc = "Soft ECC error. Non-fatal to the HAL." }
+hard_ecc = { bits = [17, 17], grade = "inferred", doc = "Hard ECC error: the fatal message is the hard ECC text when no invalid-address bit is set. Non-fatal only with a zero syndrome." }
+multiple = { bits = [18, 18], grade = "inferred", doc = "More than one error: the message gains the prefix MULTIPLE MEMORY ERRORS." }
+ecc_access_read = { bits = [19, 19], grade = "inferred", doc = "The ECC error was on a read (names the access in the ECC message)." }
+ecc_access_rmw = { bits = [20, 20], grade = "inferred", doc = "The ECC error was on a read-modify-write." }
+bad_address_read = { bits = [21, 21], grade = "inferred", doc = "Invalid address on a read." }
+bad_address_write = { bits = [22, 22], grade = "inferred", doc = "Invalid address on a write." }
+bad_address_rmw = { bits = [23, 23], grade = "inferred", doc = "Invalid address on a read-modify-write." }
+source_re = { bits = [10, 10], grade = "inferred", doc = "Source named RE, with the number in bits 9:0 (printed as RE(n)); what RE and that number are is unknown." }
+source_li = { bits = [11, 11], grade = "inferred", doc = "Source named LI in the message; the expansion is unknown." }
+source_as = { bits = [13, 13], grade = "inferred", doc = "Source named AS in the message; the expansion is unknown." }
+source_cpu = { bits = [14, 14], grade = "inferred", doc = "Source named CPU in the message." }
 
 [registers.error_address]
 space = "mc"

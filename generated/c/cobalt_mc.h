@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 73f90f85d2cdc65dda9e1c8485d018d0bbc17dbb41d1f46b9ab0ab950e2b71a5 */
+/* input sha256 dbb1bf9cedc23265bec39ef98a72c5cb74abdb789bb0760e2418db715eacf22a */
 /* Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC
  * control, error reporting and the bank registers */
 #ifndef COBALT_MC_GEN_H
@@ -20,7 +20,9 @@
  * with the CPU block's control bit 0, to turn ECC checking on (halborg.dll 1.3,
  * HalpEccControl). Other bits are not touched by any software read.
  */
-/* ecc_control: rw32, space mc, reset unknown */
+/* ecc_control: rw32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
+ * see devices/cobalt/README.md */
 #define COBALT_MC_ECC_CONTROL_OFFSET                 0x0u /* established */
 #define COBALT_MC_ECC_CONTROL_ECC_ENABLE_SHIFT       0 /* established */
 #define COBALT_MC_ECC_CONTROL_ECC_ENABLE_MASK        0x1u
@@ -31,7 +33,9 @@
  * threshold for the counter register (delay_counter). Compared as a signed
  * value. The meaning is from that use only.
  */
-/* delay_period: r32, space mc, reset unknown */
+/* delay_period: r32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
+ * see devices/cobalt/README.md */
 #define COBALT_MC_DELAY_PERIOD_OFFSET                0x8u /* inferred */
 
 /*
@@ -39,29 +43,66 @@
  * then at or above, half the value of delay_period, as a delay between probe
  * writes, in every probe step. Whether it counts up or down is not shown.
  */
-/* delay_counter: r32, space mc, reset unknown */
+/* delay_counter: r32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
+ * see devices/cobalt/README.md */
 #define COBALT_MC_DELAY_COUNTER_OFFSET               0x10u /* inferred */
 
 /*
  * Memory error status. The NT HAL's error handler reads it, treats the error as
- * non-fatal when bit 16 is set or when bit 17 is set and the syndrome is zero,
- * and clears the register by writing zero. The meaning of the bits is inferred
- * from the messages the handler selects with them (invalid address, hard ECC,
- * soft ECC, multiple errors).
+ * non-fatal when bit 16 is set or when bit 16 or 17 is set and the syndrome is
+ * zero, and clears the register by writing zero. The handler's message text,
+ * selected by the bits below, gives each bit its meaning (inferred from the
+ * text; the bit positions are exact). On the fatal path bit 16 is clear, so the
+ * soft ECC text can never print in this HAL build.
  */
-/* error_status: rw32, space mc, reset unknown */
+/* error_status: rw32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
+ * see devices/cobalt/README.md */
 #define COBALT_MC_ERROR_STATUS_OFFSET                0x18u /* established */
-#define COBALT_MC_ERROR_STATUS_SYNDROME_ONLY_SHIFT   17 /* inferred */
-#define COBALT_MC_ERROR_STATUS_SYNDROME_ONLY_MASK    0x1u
-#define COBALT_MC_ERROR_STATUS_SYNDROME_ONLY_INPLACE (COBALT_MC_ERROR_STATUS_SYNDROME_ONLY_MASK << COBALT_MC_ERROR_STATUS_SYNDROME_ONLY_SHIFT)
-#define COBALT_MC_ERROR_STATUS_NONFATAL_SHIFT        16 /* inferred */
-#define COBALT_MC_ERROR_STATUS_NONFATAL_MASK         0x1u
-#define COBALT_MC_ERROR_STATUS_NONFATAL_INPLACE (COBALT_MC_ERROR_STATUS_NONFATAL_MASK << COBALT_MC_ERROR_STATUS_NONFATAL_SHIFT)
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_RMW_SHIFT 23 /* inferred */
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_RMW_MASK  0x1u
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_RMW_INPLACE (COBALT_MC_ERROR_STATUS_BAD_ADDRESS_RMW_MASK << COBALT_MC_ERROR_STATUS_BAD_ADDRESS_RMW_SHIFT)
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_WRITE_SHIFT 22 /* inferred */
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_WRITE_MASK 0x1u
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_WRITE_INPLACE (COBALT_MC_ERROR_STATUS_BAD_ADDRESS_WRITE_MASK << COBALT_MC_ERROR_STATUS_BAD_ADDRESS_WRITE_SHIFT)
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_READ_SHIFT 21 /* inferred */
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_READ_MASK 0x1u
+#define COBALT_MC_ERROR_STATUS_BAD_ADDRESS_READ_INPLACE (COBALT_MC_ERROR_STATUS_BAD_ADDRESS_READ_MASK << COBALT_MC_ERROR_STATUS_BAD_ADDRESS_READ_SHIFT)
+#define COBALT_MC_ERROR_STATUS_ECC_ACCESS_RMW_SHIFT  20 /* inferred */
+#define COBALT_MC_ERROR_STATUS_ECC_ACCESS_RMW_MASK   0x1u
+#define COBALT_MC_ERROR_STATUS_ECC_ACCESS_RMW_INPLACE (COBALT_MC_ERROR_STATUS_ECC_ACCESS_RMW_MASK << COBALT_MC_ERROR_STATUS_ECC_ACCESS_RMW_SHIFT)
+#define COBALT_MC_ERROR_STATUS_ECC_ACCESS_READ_SHIFT 19 /* inferred */
+#define COBALT_MC_ERROR_STATUS_ECC_ACCESS_READ_MASK  0x1u
+#define COBALT_MC_ERROR_STATUS_ECC_ACCESS_READ_INPLACE (COBALT_MC_ERROR_STATUS_ECC_ACCESS_READ_MASK << COBALT_MC_ERROR_STATUS_ECC_ACCESS_READ_SHIFT)
+#define COBALT_MC_ERROR_STATUS_MULTIPLE_SHIFT        18 /* inferred */
+#define COBALT_MC_ERROR_STATUS_MULTIPLE_MASK         0x1u
+#define COBALT_MC_ERROR_STATUS_MULTIPLE_INPLACE (COBALT_MC_ERROR_STATUS_MULTIPLE_MASK << COBALT_MC_ERROR_STATUS_MULTIPLE_SHIFT)
+#define COBALT_MC_ERROR_STATUS_HARD_ECC_SHIFT        17 /* inferred */
+#define COBALT_MC_ERROR_STATUS_HARD_ECC_MASK         0x1u
+#define COBALT_MC_ERROR_STATUS_HARD_ECC_INPLACE (COBALT_MC_ERROR_STATUS_HARD_ECC_MASK << COBALT_MC_ERROR_STATUS_HARD_ECC_SHIFT)
+#define COBALT_MC_ERROR_STATUS_SOFT_ECC_SHIFT        16 /* inferred */
+#define COBALT_MC_ERROR_STATUS_SOFT_ECC_MASK         0x1u
+#define COBALT_MC_ERROR_STATUS_SOFT_ECC_INPLACE (COBALT_MC_ERROR_STATUS_SOFT_ECC_MASK << COBALT_MC_ERROR_STATUS_SOFT_ECC_SHIFT)
+#define COBALT_MC_ERROR_STATUS_SOURCE_CPU_SHIFT      14 /* inferred */
+#define COBALT_MC_ERROR_STATUS_SOURCE_CPU_MASK       0x1u
+#define COBALT_MC_ERROR_STATUS_SOURCE_CPU_INPLACE (COBALT_MC_ERROR_STATUS_SOURCE_CPU_MASK << COBALT_MC_ERROR_STATUS_SOURCE_CPU_SHIFT)
+#define COBALT_MC_ERROR_STATUS_SOURCE_AS_SHIFT       13 /* inferred */
+#define COBALT_MC_ERROR_STATUS_SOURCE_AS_MASK        0x1u
+#define COBALT_MC_ERROR_STATUS_SOURCE_AS_INPLACE (COBALT_MC_ERROR_STATUS_SOURCE_AS_MASK << COBALT_MC_ERROR_STATUS_SOURCE_AS_SHIFT)
+#define COBALT_MC_ERROR_STATUS_SOURCE_LI_SHIFT       11 /* inferred */
+#define COBALT_MC_ERROR_STATUS_SOURCE_LI_MASK        0x1u
+#define COBALT_MC_ERROR_STATUS_SOURCE_LI_INPLACE (COBALT_MC_ERROR_STATUS_SOURCE_LI_MASK << COBALT_MC_ERROR_STATUS_SOURCE_LI_SHIFT)
+#define COBALT_MC_ERROR_STATUS_SOURCE_RE_SHIFT       10 /* inferred */
+#define COBALT_MC_ERROR_STATUS_SOURCE_RE_MASK        0x1u
+#define COBALT_MC_ERROR_STATUS_SOURCE_RE_INPLACE (COBALT_MC_ERROR_STATUS_SOURCE_RE_MASK << COBALT_MC_ERROR_STATUS_SOURCE_RE_SHIFT)
 
 /*
  * Memory error address, printed by the HAL as the address of the error.
  */
-/* error_address: r32, space mc, reset unknown */
+/* error_address: r32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
+ * see devices/cobalt/README.md */
 #define COBALT_MC_ERROR_ADDRESS_OFFSET               0x28u /* established */
 
 /*
@@ -70,7 +111,9 @@
  * syndrome byte that is nonzero but performs no write-back; a model must not
  * depend on a HAL write.
  */
-/* error_syndrome: r32, space mc, reset unknown */
+/* error_syndrome: r32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
+ * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
+ * see devices/cobalt/README.md */
 #define COBALT_MC_ERROR_SYNDROME_OFFSET              0x30u /* established */
 
 /*
@@ -84,7 +127,9 @@
  * self-test writes bank register 0 here (addresses in the memory controller
  * README).
  */
-/* dimm_speed_check: r32, space mc, reset unknown */
+/* dimm_speed_check: r32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll
+ * 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as
+ * listings; see devices/cobalt/README.md */
 #define COBALT_MC_DIMM_SPEED_CHECK_OFFSET            0x48u /* inferred */
 #define COBALT_MC_DIMM_SPEED_CHECK_SPEED_OK_SHIFT    16 /* inferred */
 #define COBALT_MC_DIMM_SPEED_CHECK_SPEED_OK_MASK     0x1u
@@ -105,7 +150,9 @@
  * the stored code 2, so only the codes are stated. The write side is inferred;
  * the read side is established as a value the main module compares.
  */
-/* bank: rw32, space mc, reset unknown */
+/* bank: rw32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3 (Recovery
+ * CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see
+ * devices/cobalt/README.md */
 #define COBALT_MC_BANK_OFFSET                        0x50u /* inferred */
 #define COBALT_MC_BANK_COUNT                         16
 #define COBALT_MC_BANK_STRIDE                        8
