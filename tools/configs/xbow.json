@@ -315,5 +315,6 @@
  ],
  "collapse_above": 65536,
  "accessor_calls": "^$",
- "name_source": "the Crossbow ASIC Specification revision 12.0 register name (Hwreg column), applied by the census join after the offsets were read from the code"
+ "name_source": "the Crossbow ASIC Specification revision 12.0 register name (Hwreg column), applied by the census join after the offsets were read from the code",
+ "register_resets": "tools/configs/xbow-resets.json"
 }

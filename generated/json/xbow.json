@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "1d5707b21be4c7d824b64b2d6d46ae200225b3a331af2e4f73daad0758f2a2ce",
+ "input_sha256": "6275d0e4ec0f5ccf308b3afb0611dab07b4e29942796362d2192a5d7df841e08",
  "schema": "defs-flat/1",
  "source": "devices/xbow/registers.toml",
  "profile": "public",
@@ -86,7 +86,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 1048575,
    "grade": "established",
    "from": "census: 3 sites, 1 routines"
   },
@@ -100,7 +100,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 524288,
    "grade": "established",
    "from": "census: 6 sites, 2 routines"
   },
@@ -114,7 +114,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "census: 6 sites, 2 routines"
   },
@@ -142,7 +142,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 67049488,
    "grade": "established",
    "from": "census: 3 sites, 1 routines"
   },
@@ -170,7 +170,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 2,
    "grade": "established",
    "from": "census: 3 sites, 1 routines"
   },
@@ -296,7 +296,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 524288,
    "grade": "established",
    "from": "census: 9 sites, 1 routines"
   },
@@ -394,7 +394,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 524288,
    "grade": "established",
    "from": "census: 9 sites, 1 routines"
   },

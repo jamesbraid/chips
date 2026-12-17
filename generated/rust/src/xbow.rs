@@ -1,7 +1,7 @@
 // @generated from devices/xbow/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1d5707b21be4c7d824b64b2d6d46ae200225b3a331af2e4f73daad0758f2a2ce
+// input sha256 6275d0e4ec0f5ccf308b3afb0611dab07b4e29942796362d2192a5d7df841e08
 // Xbow (crossbar)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -1,11 +1,11 @@
 <!-- generated from devices/xbow/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1d5707b21be4c7d824b64b2d6d46ae200225b3a331af2e4f73daad0758f2a2ce -->
+<!-- input sha256 6275d0e4ec0f5ccf308b3afb0611dab07b4e29942796362d2192a5d7df841e08 -->
 
 # Xbow (crossbar)
 
-Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown throughout. Views: the offset is the 8-byte slot address. "4 at slot+4" is a 32-bit load or store at that address plus 4, the low word of the slot on a big-endian machine; a 64-bit access to the slot address reaches the same register.
+Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown unless a register entry cites the source that states one. Views: the offset is the 8-byte slot address. "4 at slot+4" is a 32-bit load or store at that address plus 4, the low word of the slot on a big-endian machine; a 64-bit access to the slot address reaches the same register.
 
 Unit `xbow`, macro prefix `XBOW`.
 Default source: census: loads and stores in the shipped binaries; names from the Crossbow ASIC Specification revision 12.0 register name (Hwreg column), applied by the census join after the offsets were read from the code.
@@ -21,13 +21,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `xb_err_upper` | 0x10 | r | 32 |  |  | unknown | established | census: 10 sites, 4 routines |
 | `xb_err_lower` | 0x18 | r | 32 |  |  | unknown | established | census: 10 sites, 4 routines |
 | `xb_ctrl` | 0x20 | rw | 32 |  |  | unknown | established | census: 9 sites, 3 routines |
-| `xb_pkt_to` | 0x28 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
-| `xb_int_upper` | 0x30 | rw | 32 |  |  | unknown | established | census: 6 sites, 2 routines |
-| `xb_int_lower` | 0x38 | rw | 32 |  |  | unknown | established | census: 6 sites, 2 routines |
+| `xb_pkt_to` | 0x28 | r | 32 |  |  | 0xfffff (established) | established | census: 3 sites, 1 routines |
+| `xb_int_upper` | 0x30 | rw | 32 |  |  | 0x80000 (established) | established | census: 6 sites, 2 routines |
+| `xb_int_lower` | 0x38 | rw | 32 |  |  | 0x0 (established) | established | census: 6 sites, 2 routines |
 | `xb_err_cmdword` | 0x40 | rw | 32 |  |  | unknown | established | census: 14 sites, 4 routines |
-| `xb_llp_ctrl` | 0x48 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
+| `xb_llp_ctrl` | 0x48 | r | 32 |  |  | 0x3ff1810 (established) | established | census: 3 sites, 1 routines |
 | `xb_stat_clr` | 0x50 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
-| `xb_arb_reload` | 0x58 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
+| `xb_arb_reload` | 0x58 | r | 32 |  |  | 0x2 (established) | established | census: 3 sites, 1 routines |
 | `reserved` | 0x80 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_88` | 0x88 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_90` | 0x90 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
@@ -36,14 +36,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `reserved_a8` | 0xa8 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_b0` | 0xb0 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_b8` | 0xb8 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
-| `xb_link_ctrl` | 0x108 | rw | 32 |  |  | unknown | established | census: 9 sites, 1 routines |
+| `xb_link_ctrl` | 0x108 | rw | 32 |  |  | 0x80000 (established) | established | census: 9 sites, 1 routines |
 | `xb_link_stat` | 0x110 | r | 32 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `xb_link_arb_upper` | 0x118 | rw | 32 |  |  | unknown | established | census: 15 sites, 5 routines |
 | `xb_link_arb_lower` | 0x120 | rw | 32 |  |  | unknown | established | census: 15 sites, 5 routines |
 | `xb_link_stat_clr` | 0x128 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
 | `xb_link_reset` | 0x130 | w | 32 |  |  | unknown | established | census: 6 sites, 4 routines |
 | `xb_link_aux_stat` | 0x138 | r | 32 |  |  | unknown | established | census: 6 sites, 4 routines |
-| `xb_link_ctrl_148` | 0x148 | rw | 32 |  |  | unknown | established | census: 9 sites, 1 routines |
+| `xb_link_ctrl_148` | 0x148 | rw | 32 |  |  | 0x80000 (established) | established | census: 9 sites, 1 routines |
 | `xb_link_stat_150` | 0x150 | r | 32 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `xb_link_stat_clr_168` | 0x168 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
 | `xb_link_aux_stat_178` | 0x178 | r | 32 |  |  | unknown | established | census: 6 sites, 4 routines |

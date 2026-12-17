@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a443d2ebce4db64128cc76217b52041181bf81a9deb3297e22e391566be353b4 */
+/* input sha256 1d4c425c4d09c27168a03a32438aa8c852e1792e515bfcec17b8eda23514c755 */
 /* Xbow registers outside the census */
 #ifndef XBOW_GEN_H
 #define XBOW_GEN_H

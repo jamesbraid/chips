@@ -1,7 +1,7 @@
 <!-- generated from devices/xbow/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a443d2ebce4db64128cc76217b52041181bf81a9deb3297e22e391566be353b4 -->
+<!-- input sha256 1d4c425c4d09c27168a03a32438aa8c852e1792e515bfcec17b8eda23514c755 -->
 
 # Xbow registers outside the census
 
@@ -35,7 +35,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `FENCE_LINK_D` | 0xa8 | inferred |  | as above |
 | `FENCE_LINK_E` | 0xb0 | inferred |  | as above |
 | `FENCE_LINK_F` | 0xb8 | inferred |  | as above |
-| `FENCE_WIDGET_0` | 0x78 | inferred |  | existence and read value 0xf7 measured on one Octane2 [E as an observation only]; role inferred; reset value [U] |
+| `FENCE_WIDGET_0` | 0x78 | inferred |  | read value 0xf7 observed on one Octane2 after its PROM ran, as were the other fences (0xf7 at links 8 and F, 0xff at links 9 to E); role inferred; reset value inferred 0xff from the XBridge specification, not read |
 | `FLUSH_LINK_8` | 0x100 | established |  | offset and read-only access from the specification; width 4 byte(s) [I] |
 | `FLUSH_LINK_9` | 0x140 | established |  | offset and read-only access from the specification; width 4 byte(s) [I] |
 | `FLUSH_LINK_A` | 0x180 | established |  | offset and read-only access from the specification; width 4 byte(s) [I] |

@@ -34,7 +34,7 @@ FENCE_LINK_C = { value = 0xa0, grade = "inferred", doc = "as above" }
 FENCE_LINK_D = { value = 0xa8, grade = "inferred", doc = "as above" }
 FENCE_LINK_E = { value = 0xb0, grade = "inferred", doc = "as above" }
 FENCE_LINK_F = { value = 0xb8, grade = "inferred", doc = "as above" }
-FENCE_WIDGET_0 = { value = 0x78, grade = "inferred", doc = "existence and read value 0xf7 measured on one Octane2 [E as an observation only]; role inferred; reset value [U]" }
+FENCE_WIDGET_0 = { value = 0x78, grade = "inferred", doc = "read value 0xf7 observed on one Octane2 after its PROM ran, as were the other fences (0xf7 at links 8 and F, 0xff at links 9 to E); role inferred; reset value inferred 0xff from the XBridge specification, not read" }
 FLUSH_LINK_8 = { value = 0x100, grade = "established", doc = "offset and read-only access from the specification; width 4 byte(s) [I]" }
 FLUSH_LINK_9 = { value = 0x140, grade = "established", doc = "offset and read-only access from the specification; width 4 byte(s) [I]" }
 FLUSH_LINK_A = { value = 0x180, grade = "established", doc = "offset and read-only access from the specification; width 4 byte(s) [I]" }

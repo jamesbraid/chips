@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1d5707b21be4c7d824b64b2d6d46ae200225b3a331af2e4f73daad0758f2a2ce */
+/* input sha256 6275d0e4ec0f5ccf308b3afb0611dab07b4e29942796362d2192a5d7df841e08 */
 /* Xbow (crossbar) */
 #ifndef XBOW_GEN_H
 #define XBOW_GEN_H
@@ -25,25 +25,25 @@
 /* xb_ctrl: rw32, reset unknown; census: 9 sites, 3 routines */
 #define XBOW_XB_CTRL                                 0x000020 /* established */
 
-/* xb_pkt_to: r32, reset unknown; census: 3 sites, 1 routines */
+/* xb_pkt_to: r32, reset 0xfffff; census: 3 sites, 1 routines */
 #define XBOW_XB_PKT_TO                               0x000028 /* established */
 
-/* xb_int_upper: rw32, reset unknown; census: 6 sites, 2 routines */
+/* xb_int_upper: rw32, reset 0x80000; census: 6 sites, 2 routines */
 #define XBOW_XB_INT_UPPER                            0x000030 /* established */
 
-/* xb_int_lower: rw32, reset unknown; census: 6 sites, 2 routines */
+/* xb_int_lower: rw32, reset 0x0; census: 6 sites, 2 routines */
 #define XBOW_XB_INT_LOWER                            0x000038 /* established */
 
 /* xb_err_cmdword: rw32, reset unknown; census: 14 sites, 4 routines */
 #define XBOW_XB_ERR_CMDWORD                          0x000040 /* established */
 
-/* xb_llp_ctrl: r32, reset unknown; census: 3 sites, 1 routines */
+/* xb_llp_ctrl: r32, reset 0x3ff1810; census: 3 sites, 1 routines */
 #define XBOW_XB_LLP_CTRL                             0x000048 /* established */
 
 /* xb_stat_clr: r32, reset unknown; census: 3 sites, 1 routines */
 #define XBOW_XB_STAT_CLR                             0x000050 /* established */
 
-/* xb_arb_reload: r32, reset unknown; census: 3 sites, 1 routines */
+/* xb_arb_reload: r32, reset 0x2; census: 3 sites, 1 routines */
 #define XBOW_XB_ARB_RELOAD                           0x000058 /* established */
 
 /* reserved: rw32, reset unknown; census: 2 sites, 1 routines */
@@ -70,7 +70,7 @@
 /* reserved_b8: rw32, reset unknown; census: 2 sites, 1 routines */
 #define XBOW_RESERVED_B8                             0x0000b8 /* established */
 
-/* xb_link_ctrl: rw32, reset unknown; census: 9 sites, 1 routines */
+/* xb_link_ctrl: rw32, reset 0x80000; census: 9 sites, 1 routines */
 #define XBOW_XB_LINK_CTRL                            0x000108 /* established */
 
 /* xb_link_stat: r32, reset unknown; census: 3 sites, 3 routines */
@@ -91,7 +91,7 @@
 /* xb_link_aux_stat: r32, reset unknown; census: 6 sites, 4 routines */
 #define XBOW_XB_LINK_AUX_STAT                        0x000138 /* established */
 
-/* xb_link_ctrl_148: rw32, reset unknown; census: 9 sites, 1 routines */
+/* xb_link_ctrl_148: rw32, reset 0x80000; census: 9 sites, 1 routines */
 #define XBOW_XB_LINK_CTRL_148                        0x000148 /* established */
 
 /* xb_link_stat_150: r32, reset unknown; census: 3 sites, 3 routines */

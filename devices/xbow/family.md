@@ -96,8 +96,9 @@ The IP30 PROM banner uses a different labelling; see the code 5 note below.
 - The attach routine builds `revision | (part << 4)`, prints a down-revision warning only for a
   value below 2 (part 0, revision 0 or 1), and then reaches the name table only on that
   warning path. Its table also compares the values `0xd0001` and `0xd0002` and labels them
-  "Xbridge 1.0" and "Xbridge 2.0". Because the test is below 2, only revisions 0 and 1 of
-  part 0 can reach those arms, so the arms for codes 3, 4 and 5 are unreachable. Software expectation
+  "Xbridge 1.0" and "Xbridge 2.0". Because the test is below 2 and neither constant is below 2,
+  no value reaches those arms (dead code), and the arms for codes 3, 4 and 5 are unreachable
+  too. Software expectation
   (the attach routine of the IP27/IP30/IP35 `xbow.o`, read in full by the census, except
   that the exact print path and the IP27/IP30 variants were not re-read in full on this
   pass). Why the Xbridge arms are there is unknown.
@@ -212,7 +213,7 @@ Nothing read here changes behaviour between revision 3 and revision 5 for part `
 |---|---|---|---|
 | Widget discovery, PROM and kernel | None. The link F waiver keys on the part, and in the kernel also on manufacturer 0. | None | established |
 | Kernel crossbar attach | Forms part `<< 4 \| revision`; warns only when that is below 2 | None | established |
-| PROM link credits | For parts `0xd000` and `0xd100` adds 5 to the revision, then writes the Hub's destination credits as 4 when the sum is 3 or more, else 3 | Always 4 | established |
+| PROM link credits | For parts `0xd000` and `0xd100` adds 5 to the revision, then writes the Hub's destination credits as 4 when the sum is 3 or more, else 3 | Always 4 | software expectation (IP35 PROM 6.210, comparison re-read) |
 | PROM crossbar check | Below 5 only for part 0 | None: the integrated branch applies to any revision | established |
 | Reset fences and lock (offsets `0x7c` to `0xcc`) | Scan by immediate offset found no 32-bit access in the kernel crossbar object, and none on the widget-0 base in the PROM range scanned | None found | established for the ranges scanned; a register-indexed loop would not show in such a scan |
 
@@ -242,7 +243,7 @@ accesses at slot + 4.
 6. Read the clearing alias, then write 0 to both interrupt destination registers and to control.
 
 The PROM takes a crossbar lock before step 1: bit 1 of link `0xf`'s arbitration-upper word
-(offset `0x2d8`, `PROM_CROSSBAR_LOCK_BIT` in `devices/xbow/registers-extra.toml`). It polls up to 500 times,
+(offset `0x2d8`, `PROM_CROSSBAR_LOCK_BIT` in `devices/xbow/registers-extra.toml`; bit 1 here and the "already claimed" marker in bit 0 (README) are also the two low bits of source 8's guaranteed-bandwidth count in the specification). It polls up to 500 times,
 50 microseconds apart (these two constants were not re-derived when the page was verified), for the bit to clear, and prints "Xbow lock timeout" if it does not.
 It then sets the bit, and prints "Failed to lock xbow" if the bit does not read back set. The
 routine has an exception path that prints "Took an exception" and fails the check. That the
@@ -319,19 +320,22 @@ and Linux headers define these only inside Xbridge-only blocks, so for the Xbrid
 (XXBOW) they are software expectation as header definitions. Nothing in a header or consumer shows
 them on a Crossbow or on PXBOW: the only evidence they exist on a Crossbow is the single
 Octane2 measurement, and whether PXBOW has them is unknown (section 3). On that Octane2
-(identification word `0x5000_0001`), read from the PROM Command Monitor on 2026-10-02:
-widget 0 fence `0xf7`, link F fence `0xf7`, lock `0`. No bus error. Software expectation as a
-measurement of one machine. Bit 3 of each fence is clear; bit 3 corresponds to link
-`0xb`. That this is the graphics port is unconfirmed: other captures place Octane
-graphics at widget `0xd`. Whether the PROM cleared that bit, or the power-on value
+(identification word `0x5000_0001`), read from the PROM Command Monitor after firmware
+initialisation: lock `0` (earlier session, 2026-10-02) and, in the session of 2026-10-27/28,
+every fence. Widget 0 fence (`0x7c`) `0xf7`, link 8 fence (`0x84`) `0xf7`, link F fence (`0xbc`) `0xf7`, and
+the fences of links 9 to 14 (`0x8c` to `0xb4`) `0xff`. No bus error. Observed on one machine, after
+firmware ran. Bit 3 of three fences is clear; bit 3 corresponds to link `0xb`. The same session's IRIX
+hardware graph puts that Octane2's graphics board (V12) at widget 11, and link status shows links 8, 11 and
+F alive (`0x8000_0000`) and the others not, so on this machine the clear bit sits where the graphics board is.
+Other captures place Octane graphics at widget `0xd`, so the port is not the same on every Octane. Whether the PROM cleared that bit, or the power-on value
 already had it clear, is unknown; the power-on fence value is inferred to be `0xff` from the XBridge specification (README reset table), not read. What the PROM can do is
 read from its code (software expectation, IP30 PROM 6.5.30 at `0xbfc48dec` to `0xbfc49128`): on a code-5 or later Crossbow it
 clears bit (P - 8) of the widget 0 fence and of the fence of every live link other than P, where P is a port number the
 routine takes from the graphics board's record, and it does so inside the graphics board's reset routine, so only when that
-routine ran. The measured `0xf7` in both fences matches that clear exactly if P was `0xb`, and does not match it if the
-board sat at `0xd` (that would clear bit 5). The two readings, the PROM cleared bit 3 for a board at `0xb` and something else
-clears or the chip powers on with bit 3 clear, are both open. Would be settled by the same Command Monitor session also
-listing the graphics board's widget number (`hinv -v` or a widget walk), or by a fence read before the graphics reset runs.
+routine ran. The measured fences match that clear exactly for P = `0xb`: widgets 0 and links 8 and F read `0xf7`, and the
+link 11 fence (P itself, skipped by the routine) reads `0xff`, with the board at widget 11. That the PROM, not power-on, cleared
+the bit is inferred from this match; the two readings, the PROM cleared bit 3 or the chip powers on with bit 3 clear in some
+fences only, are not told apart by a post-firmware read. A fence read before the graphics reset runs would settle it.
 
 The fences are 8-bit registers (bits 7:0): a write of `0xffff_fff7` to the widget 0 fence reads back `0x0000_00f7`, and a link fence written with its own bit clear reads back as written (inferred from the XBridge specification pp. 27, 28, 81 and 82, which says the code-5 layout is the Crossbow 2.0 one; not exercised on a Crossbow). The lock at `0xc0` is test-and-set: a write is stored only while the lock reads zero and is ignored otherwise, and a write to the clear alias at `0xc8` always stores zero (inferred from the same pages; only the zero read is measured). The XBridge specification page 57 says these registers were made to Crossbow 2.0; no held Crossbow specification covers revision code 5.
 
@@ -638,9 +642,8 @@ So widget F is present in the second node's Crossbow view (the crossbar does not
   A 32 or more rejection and a bytes-to-units division by four million (4 MB/s units) are
   the conversion code's. Inferred: the units are 4 MB per second per count.
 - The PROM sets the Hub's per-destination credits (bits 15:13 of the Hub I/O interface
-  widget control) to 4 or 3 depending on a comparison involving the widget revision, for
-  parts `0xd000` and `0xd100`. Software expectation, IP35 PROM (the exact comparison, written
-  earlier as "revision + 5 >= 3", was not re-checked); the Crossbow link control's own
+  widget control) to 4 when the revision (plus 5 for parts `0xd000` and `0xd100`) is 3 or
+  more, else 3. Software expectation, IP35 PROM 6.210 (comparison re-read in the listing); the Crossbow link control's own
   widget-credit field is separate.
 - The shipped headers define a default credit of 4 for the generic case and a different
   value for the SN0 case, the latter carrying a note by its authors that it is expected to
@@ -700,7 +703,7 @@ An independent check found problems; each was re-verified against the primary so
 - Confirmed: "crossbar section of the Xbridge" is not the shipped header's wording (it says
   only "Xbridge"). Attributed to the public Linux comment and regraded to inferred.
 - Confirmed: link auxiliary status 31:24 is a receive error count, not a receive retry
-  count.
+  count (the specification's own table label says retry; its bit 7 overflow flag says error).
 - Confirmed: the fence and lock block is Xbridge-only in the headers. No longer called
   common to all three parts; for the Crossbow the Octane2 measurement is the only evidence.
   Also noted that the "graphics port's bit" explanation of fence bit 3 is unconfirmed.

@@ -24,8 +24,8 @@ marks the rest as indexed.
   It reads the identification word and forms `revision | (part << 4)` from bits 31:28 and 27:12. For a value below 2
   it prints a down-revision message (the `DOWNREV` string and "Crossbow ASIC: rev ... (code=...)"). The code
   compares with 1, 3, 4, 5, 0xd0001 and 0xd0002 and labels the last two "Xbridge 1.0" and "Xbridge 2.0", but those
-  arms sit behind the below-2 test, so only values 0 and 1 can reach them (software expectation arithmetic; why the table is
-  there is unknown). Nothing rejects a value: attach continues for every part and revision.
+  arms sit behind the below-2 test, and 0xd0001 and 0xd0002 are not below 2, so no value reaches them: they are
+  dead code (software expectation arithmetic; why the table is there is unknown). Nothing rejects a value: attach continues for every part and revision.
 - `is_xbox_config` (IP27 `kernel.o`) reads the identification word of widget 0 at a node's window and returns 1 when
   the part field (bits 27:12) is 0, behind a global flag (software expectation).
 - Part 0xd100 is the only other part the crossbar helpers read from the chip (see "PXBOW"). `xbow_get_bridge_pointers`
@@ -41,7 +41,10 @@ One 32-bit read at the Crossbow widget-0 identification address (physical `0x100
 ## Register inventory
 
 The census reaches 33 register rows (one per slot and per whether the access is indexed: offsets 0x0 to 0x58, and
-link 8 and link 9 for the link family) plus two rows read only on the PXBOW path. The generated tables carry accessor routine names that are driver routines for this
+link 8 and link 9 for the link family) plus two rows read only on the PXBOW path. The generated register table
+[registers.md](registers.md) also lists the slots `0x80` to `0xb8` (reset fences, shown as reserved), link 9 rows `0x148`, `0x150`,
+`0x168` and `0x178`, and the link 10 and link 11 arbitration-upper rows `0x198` and `0x1d8` (the IP35 PROM reads those
+last two); the census above does not. The generated tables carry accessor routine names that are driver routines for this
 chip, not register-accessor names, so the graded table below is written by hand from the census rows and the routines
 read. It does not reach: the performance counters (reached through stored pointers, read by hand below), the
 input-buffer flush registers and the NIC register.
@@ -234,7 +237,7 @@ Link auxiliary status (`+0x38`; cleared whenever link status is cleared, except 
 
 | Bits | Meaning |
 |---|---|
-| 31:24 | LLP receive retry counter (the spec's own label; the bit 7 overflow flag beside it calls the same counter a receive error counter, so the specification names it two ways) |
+| 31:24 | LLP receive error counter (the specification's table labels it a retry counter, but its bit 7 overflow flag and the kernel's use name it the receive error counter) |
 | 23:16 | LLP transmit retry counter |
 | 15:8 | timed-out source, one sticky bit per link: which sources lost packets so that a maximum request time-out or maximum retry could drain the destination |
 | 7 | reserved (the printed table gives the reserved row as 15:7, which overlaps 15:8; bit 7 alone is reserved, as the header confirms) |
@@ -280,7 +283,7 @@ connect the interrupt (`xtalk_intr_alloc`, `xtalk_intr_connect` with `xbow_errin
 `xbow_intr_preset`), register `xbow_error_handler` with `xwidget_error_register`, write widget 0 control 0x24, then
 for each port 8 to 15 test alive and present and set link control as above; last, `xswitch_provider_register` with
 `xbow_provider`. Nothing in `xbow.o` writes the packet time-out, the LLP control or the arbitration reload, so those
-keep whatever the PROM or reset left (reset values unknown).
+keep whatever the PROM or reset left (the specification's power-on values are in the reset table; none was read from silicon).
 
 **PROM link bring-up (software expectation, three small routines read in full).** IP27 PROM `0x1fc43758` and IP35 PROM
 `0x1fc4bd30` take the port in the second argument: read the link's clear alias (`+0x2c` of the link block), write link
@@ -346,9 +349,10 @@ are the printed pages of the Crossbow ASIC Specification, revision 12.0.
   the data in 31:0 (byte enables 0x0f) and that any other size is a register access error. IRIX issues only 32-bit
   loads and stores at slot + 4. They agree only if the processor-side node controller turns a 32-bit uncached access
   into a double-word packet with enables 0x0f, which is that chip's contract and is **inferred** here, not read.
-- **A bit reused by the PROM.** The I/O-board PROM treats bit 0 of link arbitration upper as an "already claimed"
-  marker (platforms/ip35/tezro-widget-11.md, established there). In the specification that bit is the least
-  significant bit of the link 8 guaranteed-bandwidth count. A use the specification does not describe, not a
+- **Bits reused by the PROM.** The I/O-board PROM treats bit 0 of link arbitration upper as an "already claimed"
+  marker (platforms/ip35/tezro-widget-11.md, established there), and the PROM crossbar lock is bit 1 of link F's
+  arbitration-upper word (`0x2d8`, [family.md](family.md)). In the specification both bits are the two least
+  significant bits of source 8's guaranteed-bandwidth count. A use the specification does not describe, not a
   contradiction of the layout.
 - **Not confirmed by the code.** NIC (specification: "not functional", p. 93), input-buffer flush, and the writes of
   packet time-out, LLP control and arbitration reload are not reached by any scanned routine, so their specification
@@ -397,7 +401,9 @@ open.
      the II error interrupt, so the request is "first free level of the second block, 64 to 127, on the target processor". The result depends on what
      took levels first (the hardwired ones in devices/hub/README.md are all above 100 or below 10, and the II error interrupt takes 64): so the
      Crossbow's number is a run-time level in that block, **inferred** to be 65 on a processor where only the II error took one first,
-     and the vector field carries that level (inferred: the Hub's interrupt level is the packet's data byte).
+     and the vector field carries that level (inferred: the Hub's interrupt level is the packet's data byte). The IRIX 6.5.7 per-node start-up
+     code connects the II error interrupt before the device tree, and so the Crossbow attach, exists (software expectation), so the II error
+     level is taken first; which processor each request lands on depends on connect counts that only a boot trace shows.
    - IP35 (Bedrock): `xbow_attach` makes the same request. The IP35 allocator (`kernel.o` 0x22800; its flag handling at 0x22874 to 0x22888
      and 0x229ac to 0x229cc read) maps descriptor flag bit 0 to the same flag word 4 and otherwise 8 or 0 (software expectation). It calls
      `intr_heuristic` (`kernel.o` 0x1fc84, 980 bytes against 572 on IP27) with the request level -1 (any) and that flag word. The extra
@@ -427,7 +433,7 @@ open.
    (pp. 65, 85 and 86), and a repeat of the same kind sets the multiple-error flag (link status bit 18, widget 0 status bit 0).
    No shipped code reads a second-error case, so no binary shows it. Route: a measurement.
 6. **PXBOW registers. (unknown.)** Whether the part has the Crossbow's map beyond the identification and link
-   registers the code reaches. Route: the IP35 PROM's large crossbar routines (listed in questions/README.md).
+   registers the code reaches. Route: the IP35 PROM's large crossbar routines (listed in [the open questions](../../questions/README.md)).
    Refinement of item 2, from the specification's widget 0 error table (Table 5, printed pp. 69 and 70): the table lists four conditions and, for each, says the error bit is set and the 48-bit address and the command word are stored in the error registers, with an interrupt if the matching enable is set. They are an invalid packet type (fetch-and-op, store-and-op, special, response, reserved), a packet size other than a doubleword, an address the Crossbow does not support (a reserved part of widget 0, offset or beyond), and the Crosstalk error bits in the command word (which set status bit 2 instead of bit 5). A write to a read-only or read-and-clear register, or a read of a write-only one, is named only in the status bit's own description (printed p. 89) and has no row in Table 5. So the specification states the capture for an invalid packet type, size or address, and is silent on whether a write to a read-only register is captured. Rated established as the specification's text for the listed conditions; unknown for the read-only-write case; would be settled by a deliberate write to a read-only Crossbow register followed by reads of `0x10`, `0x18` and `0x40` on a real code-5 Octane2 (a physical test; needs a proposal first). The first erring packet fills the registers and no later one is recorded until the command word is written (p. 65, p. 129).
 
 ## Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)
@@ -592,7 +598,7 @@ the records. Each entry below was read in full from `IP27/unix`.
 
 ## Reset expectations
 
-No shipped binary or public header reads a Crossbow register back after reset: software writes the registers and the drivers name bit positions. Every default below therefore rests on the Crossbow ASIC Specification rev 12.0 (printed pages as given), which states a power-on default for each; none is confirmed by a binary except the one named under "consistent". Rated established as the specification's own text, per the reset-value rule in AGENTS.md; no value is a measurement: the lock row below is an observation taken after firmware ran, not a reset value.
+No shipped binary or public header reads a Crossbow register back after reset: software writes the registers and the drivers name bit positions. Every default below except the fences and the lock rests on the Crossbow ASIC Specification rev 12.0 (printed pages as given), which states a power-on default for each; none is confirmed by a binary except the one named under "consistent". Those rows are rated established as the specification's own text; no value is a measurement. The fence and lock rows are inferred from the XBridge specification, and the lock row's zero read was taken after firmware ran, so it is not a reset value. No power-on value was read from silicon.
 
 | Register | Power-on value | Rating | Evidence |
 |---|---|---|---|
@@ -770,7 +776,7 @@ Checklist: complete
 
 ## Open
 
-See questions/README.md: the PROMs' large crossbar routines (initialisation, credits, arbitration, diagnostics) that
+See [the open questions](../../questions/README.md): the PROMs' large crossbar routines (initialisation, credits, arbitration, diagnostics) that
 take their window pointer from a record field, the input-buffer flush use, the packet time-out, LLP control and
 arbitration reload values. The interrupt vector assignment the three kernels program into `0x30` and `0x38` is answered in "Which interrupt vectors fire?" above (58 on IP30, a run-time level in 64 to 127 on IP27 and IP35); what the PROM images program there was not searched, and the PROM routines reach the crossbar through a window pointer held in a record field that the census does not follow (the route is to resolve that field from each PROM's initialisation routine to its allocation).
 
