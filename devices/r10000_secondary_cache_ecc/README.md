@@ -44,9 +44,10 @@ The tag array has seven check bits. Its matrix is in [the tag section below](#ch
 - For a read quadword, XOR its stored ECC[8:0] with the nine parities from the masks above. The result is a nine-bit syndrome. Inferred from the matrix.
 - The 128 data columns and the nine identity columns are 137 distinct nonzero values. None of the data columns is a single one-bit value. Inferred from the matrix.
 - A syndrome equal to one of the 128 data columns names that data bit. A syndrome equal to one identity column names that check bit. Inferred from the matrix, for one bad protected bit.
-- Any two bad bits give a nonzero syndrome of even weight. Every single-bit column has odd weight, so two bad bits cannot match a single-bit class. Inferred from the matrix, for two bad bits.
+- Two bad bits, neither of them ECC[9], give a nonzero syndrome of even weight: the two columns are distinct and each has odd weight, so their sum is even and cannot match a single-bit class. Inferred from the matrix.
+- ECC[9] is not one of the nine syndrome bits. When one of the two bad bits is ECC[9], the nine-bit syndrome is the other bad bit's column alone, with odd weight, and looks like a single-bit error in that bit. Only the parity comparison (the 128 data bits against ECC[9]) tells the two cases apart: a real single-bit data error flips the parity, this pair does not. Inferred from the matrix and the parity rule; whether the hardware's decoder applies the parity comparison is unknown.
 - Three bad bits can match a single-bit column. The manual does not publish the full decoder, so no classification is established beyond one or two bad bits.
-- A parity-bit error alone gives a zero nine-bit syndrome. The manual does not say what signal results. See the unknowns.
+- A parity-bit error alone gives a zero nine-bit syndrome with a parity mismatch. The manual does not say what signal results. See the unknowns.
 
 ## Reset input SCCorEn
 
@@ -76,7 +77,7 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 ## Check bits for the secondary tag array
 
 - The secondary tag array stores 26 tag bits with seven ECC bits, ECC[6:0]. Established (printed p. 176 Table 9-4, p. 179).
-- Each check bit is the parity of the 26 tag bits ANDed with a mask. Bit 25 is the leftmost column of the printed table. The masks, read from Table 9-6 and checked against its printed row totals (11, 13, 11, 11, 13, 12, 14, each counting the check bit's own identity column) and column totals (three ones in every data column, one in every check column). Established (printed p. 179).
+- Each check bit is the parity of the 26 tag bits ANDed with a mask. Bit 25 is the leftmost column of the printed table. Each mask below is a number with mask bit n selecting tag bit n: write the seven hex digits as a 28-bit value, so the first digit holds bits 27:24, of which only 25:24 are used (its value is 0 to 3), and the last digit holds bits 3:0. The masks, read from Table 9-6 and checked against its printed row totals (11, 13, 11, 11, 13, 12, 14, each counting the check bit's own identity column) and column totals (three ones in every data column, one in every check column). Established (printed p. 179).
 
 | ECC bit | 26-bit tag mask | Tag ones |
 | ---: | --- | ---: |
@@ -129,7 +130,7 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 
 - R12000 and R12000L: NEC UM4 reprints chapter 9 including both matrices unchanged and Appendix B lists no change to secondary-cache error protection. Inferred equal to the R10000.
 - R12000A: adds a read-only 9-bit syndrome of the most recent secondary data error in performance control 0 bits 31:23. Established (NEC UM4 Appendix C, printed p. 358). See [the R12000A page](../r12000a_variant/README.md).
-- R14000 and R16000: no manual held. IRIX reads the syndrome field on every implementation `0x0f` part, which makes its presence a software expectation; matrices and delivery are inferred unchanged.
+- R14000 and R16000: no manual for either is held (the Library was searched under both names and the NEC and MIPS manuals for the R10000 and R12000 family are the latest). IRIX reads the syndrome field on every implementation `0x0f` part, which makes its presence a software expectation; matrices and delivery are inferred unchanged. Unknown: a published R14000 or R16000 user's manual or a fault-injection capture would settle it.
 
 ## Errata and workarounds
 
@@ -141,7 +142,8 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 What the held documents say about where the processor's error signals and the SCCorEn mode bit go on one board. Read for this section: the R10000 manual and NEC UM4 chapter 9 (signal behaviour, as above), and the CRIME 1.5 specification (revision 0.3, 2 June 1997) sections 2.3.15, 5.2 (Figure 5-2), Table 5-5, 8.5 (Table 8-1) and 9.2.15.
 
 - O2: SysCorErr* is wired to CRIME's CPU_SysCorErr_n input, described as the processor reporting a corrected single-bit error on an internal data path (CRIME 1.5 section 2.3.15, printed p. 2-12; pin list and the processor-to-CRIME connection drawing, Figure 5-2, printed p. 5-4). Established for the specification. The signal asserts for corrected data and tag errors alike (NEC UM4 printed p. 196).
-- CRIME turns each assertion into interrupt status bit 30, which feeds processor interrupt level 6 with the other interface errors (Table 5-5, printed pp. 5-18 and 5-19, and the note above it). Established for the specification; the specification's section 9.2.16 text says level 7 for the same grouping, so the specification disagrees with itself and the level is unresolved.
+- CRIME turns each assertion into interrupt status bit 30, which feeds processor interrupt level 6 with the other interface errors: memory error (bit 21), CPU interface error (bit 20) and PCI error (bit 7) are all level 6 in the same table (Table 5-5, printed pp. 5-18 to 5-20, and the note above it). Established for the specification. Section 9.2.16 says level 7 for the same grouping, but its list puts the memory error in the level it calls 7 as well, and the specification's revision notes say the levels were renumbered from IP3 to IP7 down to IP2 to IP6. So the two statements describe one group under old and new numbering, and level 6 is the current one. Inferred: reconciling the numbering; no text states it.
+- On CRIME 1.1 bit 30 is software interrupt 2, "not used in Crime 1.1" (Table 5-5 note; revision notes of the specification: bit 30 "previously occupied by software interrupt 2"). A model that keeps the earlier meaning of bit 30 is the CRIME 1.1 case (ID register value `0xa1`). Established for the specification. IRIX 6.5.7's CRIME header still names bit 30 software interrupt 2, and its kernel uses only software interrupts 0 and 1 and installs no handler for a corrected-error bit; it counts corrected errors with the performance counter (see below). Software expectation (IRIX source). Which CRIME revisions ship in R10000 or R12000 O2 modules is unknown; a read of the ID register on such a machine would settle it.
 - CRIME keeps no counter of these events and expects software to count them (section 9.2.15, printed p. 9-6). Established for the specification.
 - SysUncErr* does not appear in the CRIME 1.5 pin list or block diagram. Inferred: the O2 reference design leaves the uncorrectable tag-error output unconnected to CRIME. A processor module could still use it, and none of the held documents says.
 - SCCorEn: the CRIME 1.5 mode table (Table 8-1, printed p. 8-5) lists bit 14 with default 0 and the text "secondary cache access always through the corrector", followed by question marks. That text is the reverse of the manual's meaning of a zero (check parity first, correct only after a parity error), and the mode word itself comes from a serial ROM programmed per processor speed (printed pp. 8-2 to 8-5). Established that the specification lists default 0; the meaning is a conflict the specification marks as doubtful, and the word a shipped module carries is unknown.
@@ -150,7 +152,7 @@ What the held documents say about where the processor's error signals and the SC
 ## Unknown, and what would settle it
 
 - **Full syndrome decoder.** The manual gives the matrix and not the decoder, so classification is only established for one or two bad bits. Settled by a decoder published for the part, or a fault-injection capture on a real processor under a stated plan.
-- **Parity-bit-only error.** The manual does not say which signal results when only ECC[9] is wrong and the nine-bit syndrome is zero. Settled by the manual's signal description or a capture.
+- **Parity-bit-only error, and ECC[9] with one other bad bit.** The manual does not say which signal results when only ECC[9] is wrong (zero nine-bit syndrome), or whether ECC[9] plus one other bad bit is reported as a corrected single-bit error. Settled by the manual's signal description or a capture.
 - **SCCorEn and the error outputs on a given board.** Which SysAD[14] value each shipped module's reset word carries, where SysUncErr* goes on the O2, and where either error output goes on the Octane, Origin and other boards. The CRIME 1.5 specification, the R10000 manual and NEC UM4 were read for this (see Board wiring) and do not say. Settled by a Config read (bit 14 is SK, the SCCorEn mode bit) from each module, a module schematic, or the Octane and Origin interface specifications.
 - **Secondary block size.** The block size of the fitted secondary cache sets which index width the SIdx field carries. Settled by the cache size and line configuration of the system.
 - **D and TA bit values.** The manual gives the way layout of the D and TA fields (`way1 || way0`) and not what value marks a failing way or tag condition. Settled by a capture of CacheErr after a known fault.
