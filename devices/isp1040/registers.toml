@@ -33,7 +33,7 @@ from = "Linux qla1280 driver header device register layout; qla1280 driver hardw
 doc = "Configuration 0. Its low four bits hold the hardware revision. Linux compares that revision with the 1040A value only, to decide whether to set the FIFO threshold. Linux does not use it to name the part."
 
 [registers.cfg_0.fields]
-hw_revision = { bits = [3, 0], grade = "established", doc = "Hardware revision mask; Linux compares it with the 1040A value" }
+hw_revision = { bits = [3, 0], grade = "established", doc = "Hardware revision, the low four bits of bus configuration 0; Linux compares it with the 1040A value. It is read as the PCI revision ID plus one (inferred: the Linux and OpenBSD part tables line up one apart; no source states it). Not the PCI revision byte the PROM prints after Rev." }
 
 [registers.cfg_1]
 offset = 0x06

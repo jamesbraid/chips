@@ -40,6 +40,9 @@ controller and has no register page of its own; its identity, drivers and what i
   revision byte: reporting PCI revision 2 would present a plain ISP1040 to OpenBSD, which sets the 60 MHz clock from revision 2 up, so
   the misnaming would not fail loudly. The PCI revision ID (PCI configuration offset 8) is unverified against hardware
   (software expectation, IRIX 6.5.30 `sys/ql.h` and 6.5.7 `ql.c`; OpenBSD table; no programming manual for this part is held).
+- The Origin 2000 PROM's `adapter PCI-SCSI Rev N` line prints the PCI revision byte in hex, so `Rev 5` is PCI revision 5, the 1040B version 2 above
+  (software expectation, the PROM's discovery code; see [the Origin 2000 SCSI board page](../mscsi/README.md#controller-labels)). It is neither the
+  hardware revision field nor the `QL1040B (rev. 2)` version name that the OS `hinv` prints.
 - **Two revision fields, one name each.** The *PCI revision ID* is the byte in PCI configuration space that IRIX and OpenBSD read. The
   *hardware revision* is the low four bits of the chip's own bus configuration 0 register (offset `0x04`), which Linux reads. The three
   drivers' part tables line up exactly one apart: Linux's hardware-revision values 1 to 6 are the ISP1020, 1020A, 1040, 1040A, 1040B and

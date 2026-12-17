@@ -1,7 +1,7 @@
 <!-- generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1b573af87aec5375e13412d70123e4e5aad187e4652f5d0e940f5b665d7d0412 -->
+<!-- input sha256 67fffd2a8818469249ef75844517889d289f56ee474e35d373334c3470bb86fb -->
 
 # QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract
 
@@ -41,7 +41,7 @@ Configuration 0. Its low four bits hold the hardware revision. Linux compares th
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:0 | `hw_revision` | established |  | Linux qla1280 driver header device register layout; qla1280 driver hardware revision test | Hardware revision mask; Linux compares it with the 1040A value |
+| 3:0 | `hw_revision` | established |  | Linux qla1280 driver header device register layout; qla1280 driver hardware revision test | Hardware revision, the low four bits of bus configuration 0; Linux compares it with the 1040A value. It is read as the PCI revision ID plus one (inferred: the Linux and OpenBSD part tables line up one apart; no source states it). Not the PCI revision byte the PROM prints after Rev. |
 
 ### Register `cfg_1`
 
