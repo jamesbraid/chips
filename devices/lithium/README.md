@@ -6,7 +6,7 @@ Mode: **no-spec**. The Lithium specification (the audio driver quotes "the Lithi
 12/15/1998") is not held, and SGI said none was releasable ([sources](../../references/visws-sources.md)). Everything
 here is from the Linux Visual Workstation code for the 320 and 540, kernel 2.2 to 3.14, and the SGI-written sound driver.
 That code ranks as the vendor's software source: what it defines is a **software expectation**, never a measurement; what it
-only implies is **inferred**; the rest is **unknown**. Registers: [registers.md](registers.md) (thirty-one registers and fifteen constants). The
+only implies is **inferred**; the rest is **unknown**. Registers: [registers.md](registers.md) (fifty-one registers and thirty constants). The
 platform is in [platforms/visws](../../platforms/visws/README.md).
 
 ## What the chip is
@@ -211,7 +211,7 @@ What the NT HAL's tables give (software expectation, read in full; [nt-hal.md](.
 on bridge A and line 8 + *n* on bridge B, in all three board generations. The shared INTB, INTC and INTD bits drive lines 5, 6 and 7 on bridge A and 13, 14 and 15 on bridge B, but each generation uses only part of them:
 bridge A uses 5, 6 and 7 in the oldest generation, 6 and 7 in the middle one and 5 and 6 in the newest; bridge B uses 13 to 15 in the oldest and newest and only 14 and 15 in the middle one. The slots'
 pins are rotated across those shared lines by board wiring in the newest generation. In the oldest generation the shared lines follow pin order (B 5, C 6, D 7 on A; B 13, C 14, D 15 on B), so the bit order is **inferred** there; in the other two the slots rotate, the tables give pin to line rather than bit to line, and which bit gates which line is **unknown**.
-Bridge B's device 4 is the PIIX4 and only its INTD (the USB function, line 7) is wired. Linux 2.6's table sends bridge B's shared pins to lines 5 to 7 instead, which the HAL contradicts.
+Bridge B's device 4 is the PIIX4 and only its INTD is wired, to line 7: the USB function's own line, an exception to bridge B's shared lines 13 to 15 (software expectation: the NT HAL's table entry 7 and the Linux header's note on it, [interrupt page](../../platforms/visws/interrupts.md)). Linux 2.6's table sends bridge B's shared pins to lines 5 to 7 instead, which the HAL contradicts.
 
 ## Unknown, and what would settle it
 

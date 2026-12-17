@@ -53,7 +53,7 @@ Start-up (`HwInitializeCodec` `0x1109c`, software expectation; register names fr
 
 | Step | Access | Value | Meaning |
 |---|---|---|---|
-| 1 | host control `+0x00`, 16-bit: write, wait 1 ms, write, write | `0x8000`, then `0`, then `0x4000` | codec reset, release, link enable; link good when bit 2 of `+0x00` reads 0 (`HwCheckLink` `0x10fc2`) |
+| 1 | host control `+0x00`, 16-bit: write, wait (NT: one tick plus 1 ms; Linux: 1 microsecond), write, write | `0x8000`, then `0`, then `0x4000` | codec reset, release, link enable; link good when bit 2 of `+0x00` reads 0 (`HwCheckLink` `0x10fc2`) |
 | 2 | codec reg 0 (read-only status) | until bit 15 (INIT, clocks not stable) is 0; up to 3 reads, 1 ms apart | data sheet: INIT clears 400 to 800 microseconds after the codec's RESET pin is released (pages 28 and 52). See the timing note below |
 | 3 | reg 26 write | `0x0195` | ADC left and right format 16-bit signed, ADC transmit lock, SCLK 16.384 MHz, DAC1 format 16-bit signed; DAC1 stereo |
 | 4 | wait 6 ms; reg 28 write | `0x4400` | clears converter power-down (PDNI), keeps autocalibration and clock-output enable |
@@ -247,7 +247,7 @@ differences or the lack of them:
 | `SoundDelay` | one clock-tick wait, then the requested milliseconds | the same | the same |
 | Codec busy wait (`CODECWaitForReady`) | 10 microsecond polls, 36,000 at most, sticky timeout flag | the same | the same |
 | `HwCheckLink` before the link sequence | present (bit 2 clear required, load fails otherwise) | the same | the same |
-| Channel register table (`HwAssignDmaOffsets`, seven rows, stride 14 bytes) | same bytes | same bytes | same bytes |
+| Channel register table (`HwAssignDmaOffsets`: the driver's own table has seven rows of 14 bytes; the register sets the rows describe are 12 bytes apart) | same bytes | same bytes | same bytes |
 | `sndStartDMA` order and values | pre-clear of enable and `+0x98`/`+0x9c` on output, base, configuration, silence word, control with size 7 and enable | the same | the same |
 | Polling | periodic timer, due at once, period 4 ms, DPC copies | the same | the same |
 | Ring | 8 KiB. The 1999 build allocates and keeps the block as is when its low byte is zero, otherwise reallocates 8 KiB plus 255 and adds the block's low byte (which does not align it; the branch is not reached with page-aligned blocks) | allocates 8 KiB plus 255 and adds 0x100 minus the low byte, so an aligned block moves up by 0x100: the ring base is never page aligned | the same as 5.2.2 NT 4.0 |
@@ -313,8 +313,7 @@ NT driver, which does not connect it.
 **Sample rates.** Linux accepts 4,000 to 49,000 frames a second (`MIN_SPEED`, `MAX_SPEED`, lines 1551-1552; clamp at 2490-2493) and writes the
 rate in hertz to codec register 17 (DAC1, `ad1843_setup_dac`, line 1293) and register 20 (ADC, line 1321); the formats are 8-bit signed and unsigned,
 16-bit little endian, mu-law and A-law (lines 129-135, 1277-1281). The NT driver writes the same registers (see section 2) and the guides offer 44.1 and 48 kHz
-([documents](../../platforms/visws/documents.md)). The range the NT driver accepts, and the sample-rate list its multimedia DLL advertises,
-were not read: unknown (route: `HwSetWaveFormat` and `sgisound.dll`'s format table; the 5.2.2 binaries were not available to this pass).
+([documents](../../platforms/visws/documents.md)). The rates the NT driver accepts are the `sndQueryFormat` list in section 7 (4000 to 56000 Hz, 13 values). The list its multimedia DLL advertises was not read: unknown (route: `sgisound.dll`'s format table).
 
 **MIDI and game port: none.** Neither drivers' register files nor the Linux driver (no MIDI or joystick code in 3,477 lines) touch one; the guides call the audio hardware a codec
 with no MIDI synthesis and bundle a software synthesiser (`yamaha`). Software expectation as absence from the software read; whether the ASIC has an unused one is unknown.
