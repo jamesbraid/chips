@@ -47,7 +47,9 @@ Rating for the table: software expectation (the three drivers), read in each dri
 ### Which opcodes IRIX issues
 
 IRIX's `mt` does not build commands; it makes tape ioctls and the kernel tape driver issues every command. Read in the IRIX 6.5.7 tape driver
-(its opcode list and each command builder); the 6.5.30 kernel binary was not compared. **established** for 6.5.7, **software expectation** for the guest.
+(its opcode list and each command builder). The 6.5.30 tape driver object (`tpsc.o`, IP35 kernel build set) was checked for the opcode it stores in each
+command builder: every opcode in the table below appears, plus RESERVE (`0x16`) and RELEASE (`0x17`) builders that the 6.5.7 source does not have (see the last row).
+**established** for 6.5.7, **software expectation** for the guest.
 
 | Opcode | IRIX issues it | When |
 |---|---|---|
@@ -70,7 +72,14 @@ IRIX's `mt` does not build commands; it makes tape ioctls and the kernel tape dr
 | `0x4d` LOG SENSE | yes | A diagnostic ioctl only. |
 | `0x02` REQUEST BLOCK ADDRESS | yes, SCSI-1 drives only | The block-number query where READ POSITION is not used. |
 | `0x0e` vendor locate | yes, one vendor's drives only | Not a DAT. |
-| RESERVE, RELEASE, LOG SELECT | no | None of the three is built by the tape driver. |
+| LOG SELECT | no | Not built by the tape driver in either version. |
+| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. The 6.5.30 object has a builder for each, reachable from its ioctl routine; which ioctl or drive entry calls them was not traced. Disassembly of `tpsc.o`, software expectation |
+
+Short-form READ POSITION reply (CDB byte 1 selects the form; Linux and NetBSD request 20 bytes; IRIX sets byte 1 bit 0 only for
+drives with a fast-seek capability or in audio mode, and its request length is its position buffer size, not checked): byte 0 bit 7 is beginning of partition, bit 6 end of partition, bit 2 block position unknown;
+byte 1 is the partition number; bytes 4 to 7 are the first-block location, big-endian. IRIX reads those fields from the reply and sets its
+at-beginning-of-tape and early-warning state from bits 7 and 6; Linux treats bit 7 with partition 0 as beginning of tape and bit 2 as an error; NetBSD
+treats bit 2 as position unknown. Software expectation (IRIX 6.5.7 source, Linux `st.c` `get_location`, NetBSD `st.c` `st_rdpos`).
 
 READ POSITION and LOCATE depend on the version byte of INQUIRY, so a target that reports a SCSI-1 version is addressed with the older seek command instead. **established**
 (6.5.7 source).
@@ -121,7 +130,7 @@ drivers diverge (reading of the drivers; only OpenBSD re-checked here):
 
 ### What IRIX accepts
 
-Read in the IRIX 6.5.7 tape driver's sense interpreter; the 6.5.30 kernel binary was not compared. **established** for 6.5.7.
+Read in the IRIX 6.5.7 tape driver's sense interpreter; the 6.5.30 interpreter was not compared (see below the table). **established** for 6.5.7.
 IRIX keys on the sense key first, then on the filemark, end-of-medium and incorrect-length flags and the residue; a check condition is an error only
 when the residue cannot be handed back as a short transfer.
 
@@ -132,13 +141,16 @@ when the residue cannot be handed back as a short transfer.
 | Beginning of medium spacing backwards | BLANK CHECK on a backward command | Treated as beginning of tape; the direction, not ASCQ `0x04`, decides. |
 | Early warning | NO SENSE plus the end-of-medium flag | Remembers early warning, not physical end. A write with a residue below the request length returns short; a residue equal to the request is an out-of-space error; no residue means the write took and the error is deferred. For a read the residue may equal the request. |
 | End of medium on a write that could not complete | VOLUME OVERFLOW plus the end-of-medium flag | Remembers early warning. A write residue up to the request length is returned as a short write; no residue with a deferred report is an out-of-space error. For ordinary drive types (the older QIC, 8 mm and similar) it also marks physical end of medium; for DAT it is early warning only. |
-| MEDIUM ERROR with end-of-medium and ASC/ASCQ `0x00`/`0x02` | | Accepted as end of medium only for a listed set of DLT, STK, NTP and similar drives; for any other type, including DDS, it is an unrecoverable media error and an I/O error. |
+| MEDIUM ERROR with end-of-medium and ASC/ASCQ `0x00`/`0x02` | MEDIUM ERROR plus the end-of-medium flag, ASC/ASCQ `0x00`/`0x02` | Accepted as end of medium only for a listed set of DLT, STK, NTP and similar drives; for any other type, including DDS, it is an unrecoverable media error and an I/O error. |
 | Incorrect length, valid residue | NO SENSE plus the ILI flag | Negative residue (record longer than the request) is an error, `ENOMEM`; positive residue is a short read. |
 | NO SENSE with none of the flags | | Reports "check condition with unknown cause" and carries on. |
 
-A target for a DDS drive should therefore use NO SENSE plus the filemark, end-of-medium or ILI flag and BLANK CHECK (ASC/ASCQ `0x00`/`0x05`, as the other drivers expect) for end of data,
-with a valid information field. It must not use MEDIUM ERROR for the physical end of tape. What the shipped IRIX does differently on a real
-Origin 200 drive is unknown only to the extent the drive's table entry is the generic one: an unrecognised drive takes the same sense paths.
+For a DDS drive, then, IRIX's accepted forms are NO SENSE plus the filemark, end-of-medium or ILI flag, and BLANK CHECK (ASC/ASCQ `0x00`/`0x05`, which the other drivers also expect)
+for end of data, with a valid information field. IRIX treats MEDIUM ERROR with the end-of-medium flag as an unrecoverable media error for a DDS drive, not as physical end of tape.
+What the shipped IRIX does differently on a real Origin 200 drive is unknown only to the extent the drive's table entry is the generic one: an
+unrecognised drive takes the same sense paths. The 6.5.30 sense interpreter (`ctchkerr` in `tpsc.o`) was not compared line by line with 6.5.7; that
+would be settled by tracing its sense-key and flag branches against the table above.
+
 ## Behaviour checklist
 
 | Section | Answer |
