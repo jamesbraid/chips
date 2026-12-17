@@ -2,10 +2,10 @@
 <!-- generated from devices/uv5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8993ab7dfd44166551161add392c877a885cd768dbb0fec5b47295afa7457b29 -->
-<genxml unit="uv5" prefix="UV5" title="UV5 (UV 500 generation) hub MMR map" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header">
+<!-- input sha256 eec1c2754f25535128793a2094c1ca09f19de90f3feadd3a9b5a9fae53ef1d7b -->
+<genxml unit="uv5" prefix="UV5" title="UV5 (UV 500 generation) hub MMR map">
   <doc>Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none.</doc>
-  <struct name="NODE_ID" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x0" access="rw" reset="unknown">
+  <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
     <doc>Header name UVH_NODE_ID. Hub identity: part number, revision, manufacturer and the node id the hub was given. Software reads it at offset 0 to tell the hub generation.</doc>
     <field name="ni_port" start="57" size="6" type="uint" grade="established"/>
     <field name="node_id" start="32" size="7" type="uint" grade="established"/>
@@ -14,19 +14,19 @@
     <field name="manufacturer" start="1" size="11" type="uint" grade="established"/>
     <field name="force1" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="NODE_PRESENT_0" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x1400" access="rw" reset="unknown">
+  <struct name="NODE_PRESENT_0" size="8" grade="established" register="yes" offset="0x1400" access="rw" reset="unknown">
     <doc>Header name UVH_NODE_PRESENT_0.</doc>
     <field name="nodes" start="0" size="64" type="uint" grade="established"/>
   </struct>
-  <struct name="NODE_PRESENT_1" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x1408" access="rw" reset="unknown">
+  <struct name="NODE_PRESENT_1" size="8" grade="established" register="yes" offset="0x1408" access="rw" reset="unknown">
     <doc>Header name UVH_NODE_PRESENT_1.</doc>
     <field name="nodes" start="0" size="64" type="uint" grade="established"/>
   </struct>
-  <struct name="INT_CMPB" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x22080" access="rw" reset="unknown">
+  <struct name="INT_CMPB" size="8" grade="established" register="yes" offset="0x22080" access="rw" reset="unknown">
     <doc>Header name UVH_INT_CMPB. RTC comparator B: the timer interrupt fires when the clock reaches this value.</doc>
     <field name="real_time_cmpb" start="0" size="56" type="uint" grade="established"/>
   </struct>
-  <struct name="IPI_INT" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x60500" access="rw" reset="unknown">
+  <struct name="IPI_INT" size="8" grade="established" register="yes" offset="0x60500" access="rw" reset="unknown">
     <doc>Header name UVH_IPI_INT. Send an inter-processor interrupt: the sender writes the target apic id, vector and a send bit in the target hub global MMR window.</doc>
     <field name="send" start="63" size="1" type="uint" grade="established"/>
     <field name="apic_id" start="16" size="32" type="uint" grade="established"/>
@@ -34,11 +34,11 @@
     <field name="delivery_mode" start="8" size="3" type="uint" grade="established"/>
     <field name="vector" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="EXTIO_INT0_BROADCAST" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x61448" access="rw" reset="unknown">
+  <struct name="EXTIO_INT0_BROADCAST" size="8" grade="established" register="yes" offset="0x61448" access="rw" reset="unknown">
     <doc>Header name UVH_EXTIO_INT0_BROADCAST.</doc>
     <field name="enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="RTC1_INT_CONFIG" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x615c0" access="rw" reset="unknown">
+  <struct name="RTC1_INT_CONFIG" size="8" grade="established" register="yes" offset="0x615c0" access="rw" reset="unknown">
     <doc>Header name UVH_RTC1_INT_CONFIG. Delivery configuration (vector, apic id) for the RTC comparator interrupt.</doc>
     <field name="apic_id" start="32" size="32" type="uint" grade="established"/>
     <field name="m" start="16" size="1" type="uint" grade="established"/>
@@ -49,7 +49,7 @@
     <field name="dm" start="8" size="3" type="uint" grade="established"/>
     <field name="vector" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="EVENT_OCCURRED0" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x70000" access="rw" reset="unknown">
+  <struct name="EVENT_OCCURRED0" size="8" grade="established" register="yes" offset="0x70000" access="rw" reset="unknown">
     <doc>Header name UVH_EVENT_OCCURRED0. Pending hub events (error and interrupt summary bits). The ALIAS register at +8 clears bits when written.</doc>
     <field name="la_seq_trigger" start="61" size="1" type="uint" grade="established"/>
     <field name="l1_to_asic" start="60" size="1" type="uint" grade="established"/>
@@ -114,10 +114,10 @@
     <field name="kt_hcerr" start="1" size="1" type="uint" grade="established"/>
     <field name="lb_hcerr" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="EVENT_OCCURRED0_ALIAS" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x70008" access="rw" reset="unknown">
+  <struct name="EVENT_OCCURRED0_ALIAS" size="8" grade="established" register="yes" offset="0x70008" access="rw" reset="unknown">
     <doc>Header name UVH_EVENT_OCCURRED0_ALIAS. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
-  <struct name="EVENT_OCCURRED1" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x70080" access="rw" reset="unknown">
+  <struct name="EVENT_OCCURRED1" size="8" grade="established" register="yes" offset="0x70080" access="rw" reset="unknown">
     <doc>Header name UVH_EVENT_OCCURRED1. Second event word (UV4 and UV5 only).</doc>
     <field name="rdm_tlb_int23" start="37" size="1" type="uint" grade="established"/>
     <field name="rdm_tlb_int22" start="36" size="1" type="uint" grade="established"/>
@@ -158,10 +158,10 @@
     <field name="extio_int0" start="1" size="1" type="uint" grade="established"/>
     <field name="ipi_int" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="EVENT_OCCURRED1_ALIAS" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x70088" access="rw" reset="unknown">
+  <struct name="EVENT_OCCURRED1_ALIAS" size="8" grade="established" register="yes" offset="0x70088" access="rw" reset="unknown">
     <doc>Header name UVH_EVENT_OCCURRED1_ALIAS. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
-  <struct name="EVENT_OCCURRED2" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x70100" access="rw" reset="unknown">
+  <struct name="EVENT_OCCURRED2" size="8" grade="established" register="yes" offset="0x70100" access="rw" reset="unknown">
     <doc>Header name UVH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here.</doc>
     <field name="rtc_31" start="33" size="1" type="uint" grade="established"/>
     <field name="rtc_30" start="32" size="1" type="uint" grade="established"/>
@@ -198,63 +198,63 @@
     <field name="bau_dashboard_int" start="1" size="1" type="uint" grade="established"/>
     <field name="rtc_interval_int" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="EVENT_OCCURRED2_ALIAS" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x70108" access="rw" reset="unknown">
+  <struct name="EVENT_OCCURRED2_ALIAS" size="8" grade="established" register="yes" offset="0x70108" access="rw" reset="unknown">
     <doc>Header name UVH_EVENT_OCCURRED2_ALIAS. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
-  <struct name="SCRATCH5" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0xb0200" access="rw" reset="unknown">
+  <struct name="SCRATCH5" size="8" grade="established" register="yes" offset="0xb0200" access="rw" reset="unknown">
     <doc>Header name UVH_SCRATCH5. Scratch register firmware and kernel share: carries the TSC sync state and the NMI request bit.</doc>
     <field name="scratch5" start="0" size="64" type="uint" grade="established"/>
   </struct>
-  <struct name="SCRATCH5_ALIAS" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0xb0208" access="rw" reset="unknown">
+  <struct name="SCRATCH5_ALIAS" size="8" grade="established" register="yes" offset="0xb0208" access="rw" reset="unknown">
     <doc>Header name UVH_SCRATCH5_ALIAS. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
-  <struct name="SCRATCH5_ALIAS_2" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0xb0210" access="rw" reset="unknown">
+  <struct name="SCRATCH5_ALIAS_2" size="8" grade="established" register="yes" offset="0xb0210" access="rw" reset="unknown">
     <doc>Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
-  <struct name="RTC" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0xe0000" access="rw" reset="unknown">
+  <struct name="RTC" size="8" grade="established" register="yes" offset="0xe0000" access="rw" reset="unknown">
     <doc>Header name UVH_RTC. Real-time clock counter, replicated across the cache lines of its page from UV2 on so sockets can read it in parallel.</doc>
     <field name="real_time_clock" start="0" size="56" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_ADDR_MAP_CONFIG" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x470000" access="rw" reset="unknown">
+  <struct name="RH10_GAM_ADDR_MAP_CONFIG" size="8" grade="established" register="yes" offset="0x470000" access="rw" reset="unknown">
     <doc>Header name UVH_RH10_GAM_ADDR_MAP_CONFIG.</doc>
     <field name="mk_tme_keyid_bits" start="16" size="4" type="uint" grade="established"/>
     <field name="ls_enable" start="12" size="1" type="uint" grade="established"/>
     <field name="n_skt" start="6" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_MMR_OVERLAY_CONFIG" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x470090" access="rw" reset="unknown">
+  <struct name="RH10_GAM_MMR_OVERLAY_CONFIG" size="8" grade="established" register="yes" offset="0x470090" access="rw" reset="unknown">
     <doc>Header name UVH_RH10_GAM_MMR_OVERLAY_CONFIG.</doc>
     <field name="enable" start="63" size="1" type="uint" grade="established"/>
     <field name="base" start="25" size="27" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_GRU_OVERLAY_CONFIG" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x4700b0" access="rw" reset="unknown">
+  <struct name="RH10_GAM_GRU_OVERLAY_CONFIG" size="8" grade="established" register="yes" offset="0x4700b0" access="rw" reset="unknown">
     <doc>Header name UVH_RH10_GAM_GRU_OVERLAY_CONFIG.</doc>
     <field name="enable" start="63" size="1" type="uint" grade="established"/>
     <field name="n_gru" start="52" size="3" type="uint" grade="established"/>
     <field name="base" start="25" size="27" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_MMIOH_OVERLAY_CONFIG0" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x473000" access="rw" reset="unknown">
+  <struct name="RH10_GAM_MMIOH_OVERLAY_CONFIG0" size="8" grade="established" register="yes" offset="0x473000" access="rw" reset="unknown">
     <doc>Header name UVH_RH10_GAM_MMIOH_OVERLAY_CONFIG0.</doc>
     <field name="enable" start="63" size="1" type="uint" grade="established"/>
     <field name="n_io" start="58" size="4" type="uint" grade="established"/>
     <field name="m_io" start="52" size="6" type="uint" grade="established"/>
     <field name="base" start="26" size="26" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_MMIOH_REDIRECT_CONFIG0" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x473800" access="rw" count="128" stride="8" reset="unknown">
+  <struct name="RH10_GAM_MMIOH_REDIRECT_CONFIG0" size="8" grade="established" register="yes" offset="0x473800" access="rw" count="128" stride="8" reset="unknown">
     <doc>Header name UVH_RH10_GAM_MMIOH_REDIRECT_CONFIG0.</doc>
     <field name="nasid" start="0" size="7" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_MMIOH_OVERLAY_CONFIG1" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x474000" access="rw" reset="unknown">
+  <struct name="RH10_GAM_MMIOH_OVERLAY_CONFIG1" size="8" grade="established" register="yes" offset="0x474000" access="rw" reset="unknown">
     <doc>Header name UVH_RH10_GAM_MMIOH_OVERLAY_CONFIG1.</doc>
     <field name="enable" start="63" size="1" type="uint" grade="established"/>
     <field name="n_io" start="58" size="4" type="uint" grade="established"/>
     <field name="m_io" start="52" size="6" type="uint" grade="established"/>
     <field name="base" start="26" size="26" type="uint" grade="established"/>
   </struct>
-  <struct name="RH10_GAM_MMIOH_REDIRECT_CONFIG1" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x474800" access="rw" count="128" stride="8" reset="unknown">
+  <struct name="RH10_GAM_MMIOH_REDIRECT_CONFIG1" size="8" grade="established" register="yes" offset="0x474800" access="rw" count="128" stride="8" reset="unknown">
     <doc>Header name UVH_RH10_GAM_MMIOH_REDIRECT_CONFIG1.</doc>
     <field name="nasid" start="0" size="7" type="uint" grade="established"/>
   </struct>
-  <struct name="GR0_GAM_GR_CONFIG" size="8" grade="established" from="Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header" register="yes" offset="0x600028" access="rw" reset="unknown">
+  <struct name="GR0_GAM_GR_CONFIG" size="8" grade="established" register="yes" offset="0x600028" access="rw" reset="unknown">
     <doc>Header name UVH_GR0_GAM_GR_CONFIG.</doc>
     <field name="subspace" start="10" size="1" type="uint" grade="established"/>
   </struct>

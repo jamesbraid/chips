@@ -1,7 +1,7 @@
 // @generated from devices/uv3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 25bba3f9f18f2ed1a355ee404ac42e82c65b3ce3589c1436a4961681239fd172
+// input sha256 5c437cf690d531645ab3f1a050cd3b59e371e15af2d1f9bd24f8e5fa67647e1a
 // UV3 (UV 300 generation) hub MMR map
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3038,7 +3038,7 @@ pub mod rh_gam_mmioh_redirect_config0 {
         }
     }
 }
-/// Second MMIOH overlay register. The v5.4 header gives it the same address as the first (0x1603000), a copy error; the v6.6 header gives 0x1604000, whic (established)
+/// Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), a copy error; the later header at the linux pin give (established)
 pub mod rh_gam_mmioh_overlay_config1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1604000;

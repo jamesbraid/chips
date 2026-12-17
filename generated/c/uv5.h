@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8993ab7dfd44166551161add392c877a885cd768dbb0fec5b47295afa7457b29 */
+/* input sha256 eec1c2754f25535128793a2094c1ca09f19de90f3feadd3a9b5a9fae53ef1d7b */
 /* UV5 (UV 500 generation) hub MMR map */
 #ifndef UV5_GEN_H
 #define UV5_GEN_H
@@ -15,8 +15,7 @@
  * and the node id the hub was given. Software reads it at offset 0 to tell the
  * hub generation.
  */
-/* node_id: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header (GPL);
- * UV5 rows from the v6.6 header */
+/* node_id: rw64, reset unknown */
 #define UV5_NODE_ID                                  0x000000 /* established */
 #define UV5_NODE_ID_NI_PORT_SHIFT                    57 /* established */
 #define UV5_NODE_ID_NI_PORT_MASK                     0x3full
@@ -40,8 +39,7 @@
 /*
  * Header name UVH_NODE_PRESENT_0.
  */
-/* node_present_0: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* node_present_0: rw64, reset unknown */
 #define UV5_NODE_PRESENT_0                           0x001400 /* established */
 #define UV5_NODE_PRESENT_0_NODES_SHIFT               0 /* established */
 #define UV5_NODE_PRESENT_0_NODES_MASK                0xffffffffffffffffull
@@ -50,8 +48,7 @@
 /*
  * Header name UVH_NODE_PRESENT_1.
  */
-/* node_present_1: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* node_present_1: rw64, reset unknown */
 #define UV5_NODE_PRESENT_1                           0x001408 /* established */
 #define UV5_NODE_PRESENT_1_NODES_SHIFT               0 /* established */
 #define UV5_NODE_PRESENT_1_NODES_MASK                0xffffffffffffffffull
@@ -61,8 +58,7 @@
  * Header name UVH_INT_CMPB. RTC comparator B: the timer interrupt fires when
  * the clock reaches this value.
  */
-/* int_cmpb: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header (GPL);
- * UV5 rows from the v6.6 header */
+/* int_cmpb: rw64, reset unknown */
 #define UV5_INT_CMPB                                 0x022080 /* established */
 #define UV5_INT_CMPB_REAL_TIME_CMPB_SHIFT            0 /* established */
 #define UV5_INT_CMPB_REAL_TIME_CMPB_MASK             0xffffffffffffffull
@@ -73,8 +69,7 @@
  * the target apic id, vector and a send bit in the target hub global MMR
  * window.
  */
-/* ipi_int: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header (GPL);
- * UV5 rows from the v6.6 header */
+/* ipi_int: rw64, reset unknown */
 #define UV5_IPI_INT                                  0x060500 /* established */
 #define UV5_IPI_INT_SEND_SHIFT                       63 /* established */
 #define UV5_IPI_INT_SEND_MASK                        0x1ull
@@ -95,8 +90,7 @@
 /*
  * Header name UVH_EXTIO_INT0_BROADCAST.
  */
-/* extio_int0_broadcast: rw64, reset unknown; Linux v5.4 SGI UV platform MMR
- * header (GPL); UV5 rows from the v6.6 header */
+/* extio_int0_broadcast: rw64, reset unknown */
 #define UV5_EXTIO_INT0_BROADCAST                     0x061448 /* established */
 #define UV5_EXTIO_INT0_BROADCAST_ENABLE_SHIFT        0 /* established */
 #define UV5_EXTIO_INT0_BROADCAST_ENABLE_MASK         0x1ull
@@ -106,8 +100,7 @@
  * Header name UVH_RTC1_INT_CONFIG. Delivery configuration (vector, apic id) for
  * the RTC comparator interrupt.
  */
-/* rtc1_int_config: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* rtc1_int_config: rw64, reset unknown */
 #define UV5_RTC1_INT_CONFIG                          0x0615c0 /* established */
 #define UV5_RTC1_INT_CONFIG_APIC_ID_SHIFT            32 /* established */
 #define UV5_RTC1_INT_CONFIG_APIC_ID_MASK             0xffffffffull
@@ -138,8 +131,7 @@
  * Header name UVH_EVENT_OCCURRED0. Pending hub events (error and interrupt
  * summary bits). The ALIAS register at +8 clears bits when written.
  */
-/* event_occurred0: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* event_occurred0: rw64, reset unknown */
 #define UV5_EVENT_OCCURRED0                          0x070000 /* established */
 #define UV5_EVENT_OCCURRED0_LA_SEQ_TRIGGER_SHIFT     61 /* established */
 #define UV5_EVENT_OCCURRED0_LA_SEQ_TRIGGER_MASK      0x1ull
@@ -333,15 +325,13 @@
  * by software to clear or acknowledge bits; the header defines no fields for
  * it.
  */
-/* event_occurred0_alias: rw64, reset unknown; Linux v5.4 SGI UV platform MMR
- * header (GPL); UV5 rows from the v6.6 header */
+/* event_occurred0_alias: rw64, reset unknown */
 #define UV5_EVENT_OCCURRED0_ALIAS                    0x070008 /* established */
 
 /*
  * Header name UVH_EVENT_OCCURRED1. Second event word (UV4 and UV5 only).
  */
-/* event_occurred1: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* event_occurred1: rw64, reset unknown */
 #define UV5_EVENT_OCCURRED1                          0x070080 /* established */
 #define UV5_EVENT_OCCURRED1_RDM_TLB_INT23_SHIFT      37 /* established */
 #define UV5_EVENT_OCCURRED1_RDM_TLB_INT23_MASK       0x1ull
@@ -463,16 +453,14 @@
  * by software to clear or acknowledge bits; the header defines no fields for
  * it.
  */
-/* event_occurred1_alias: rw64, reset unknown; Linux v5.4 SGI UV platform MMR
- * header (GPL); UV5 rows from the v6.6 header */
+/* event_occurred1_alias: rw64, reset unknown */
 #define UV5_EVENT_OCCURRED1_ALIAS                    0x070088 /* established */
 
 /*
  * Header name UVH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the
  * real-time clock comparator interrupt here.
  */
-/* event_occurred2: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* event_occurred2: rw64, reset unknown */
 #define UV5_EVENT_OCCURRED2                          0x070100 /* established */
 #define UV5_EVENT_OCCURRED2_RTC_31_SHIFT             33 /* established */
 #define UV5_EVENT_OCCURRED2_RTC_31_MASK              0x1ull
@@ -582,16 +570,14 @@
  * by software to clear or acknowledge bits; the header defines no fields for
  * it.
  */
-/* event_occurred2_alias: rw64, reset unknown; Linux v5.4 SGI UV platform MMR
- * header (GPL); UV5 rows from the v6.6 header */
+/* event_occurred2_alias: rw64, reset unknown */
 #define UV5_EVENT_OCCURRED2_ALIAS                    0x070108 /* established */
 
 /*
  * Header name UVH_SCRATCH5. Scratch register firmware and kernel share: carries
  * the TSC sync state and the NMI request bit.
  */
-/* scratch5: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header (GPL);
- * UV5 rows from the v6.6 header */
+/* scratch5: rw64, reset unknown */
 #define UV5_SCRATCH5                                 0x0b0200 /* established */
 #define UV5_SCRATCH5_SCRATCH5_SHIFT                  0 /* established */
 #define UV5_SCRATCH5_SCRATCH5_MASK                   0xffffffffffffffffull
@@ -601,24 +587,21 @@
  * Header name UVH_SCRATCH5_ALIAS. Alias of the preceding register used by
  * software to clear or acknowledge bits; the header defines no fields for it.
  */
-/* scratch5_alias: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* scratch5_alias: rw64, reset unknown */
 #define UV5_SCRATCH5_ALIAS                           0x0b0208 /* established */
 
 /*
  * Header name UVH_SCRATCH5_ALIAS_2. Alias of the preceding register used by
  * software to clear or acknowledge bits; the header defines no fields for it.
  */
-/* scratch5_alias_2: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* scratch5_alias_2: rw64, reset unknown */
 #define UV5_SCRATCH5_ALIAS_2                         0x0b0210 /* established */
 
 /*
  * Header name UVH_RTC. Real-time clock counter, replicated across the cache
  * lines of its page from UV2 on so sockets can read it in parallel.
  */
-/* rtc: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header (GPL); UV5
- * rows from the v6.6 header */
+/* rtc: rw64, reset unknown */
 #define UV5_RTC                                      0x0e0000 /* established */
 #define UV5_RTC_REAL_TIME_CLOCK_SHIFT                0 /* established */
 #define UV5_RTC_REAL_TIME_CLOCK_MASK                 0xffffffffffffffull
@@ -627,8 +610,7 @@
 /*
  * Header name UVH_RH10_GAM_ADDR_MAP_CONFIG.
  */
-/* rh10_gam_addr_map_config: rw64, reset unknown; Linux v5.4 SGI UV platform MMR
- * header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_addr_map_config: rw64, reset unknown */
 #define UV5_RH10_GAM_ADDR_MAP_CONFIG                 0x470000 /* established */
 /* established */
 #define UV5_RH10_GAM_ADDR_MAP_CONFIG_MK_TME_KEYID_BITS_SHIFT 16
@@ -644,8 +626,7 @@
 /*
  * Header name UVH_RH10_GAM_MMR_OVERLAY_CONFIG.
  */
-/* rh10_gam_mmr_overlay_config: rw64, reset unknown; Linux v5.4 SGI UV platform
- * MMR header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_mmr_overlay_config: rw64, reset unknown */
 #define UV5_RH10_GAM_MMR_OVERLAY_CONFIG              0x470090 /* established */
 #define UV5_RH10_GAM_MMR_OVERLAY_CONFIG_ENABLE_SHIFT 63 /* established */
 #define UV5_RH10_GAM_MMR_OVERLAY_CONFIG_ENABLE_MASK  0x1ull
@@ -657,8 +638,7 @@
 /*
  * Header name UVH_RH10_GAM_GRU_OVERLAY_CONFIG.
  */
-/* rh10_gam_gru_overlay_config: rw64, reset unknown; Linux v5.4 SGI UV platform
- * MMR header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_gru_overlay_config: rw64, reset unknown */
 #define UV5_RH10_GAM_GRU_OVERLAY_CONFIG              0x4700b0 /* established */
 #define UV5_RH10_GAM_GRU_OVERLAY_CONFIG_ENABLE_SHIFT 63 /* established */
 #define UV5_RH10_GAM_GRU_OVERLAY_CONFIG_ENABLE_MASK  0x1ull
@@ -673,8 +653,7 @@
 /*
  * Header name UVH_RH10_GAM_MMIOH_OVERLAY_CONFIG0.
  */
-/* rh10_gam_mmioh_overlay_config0: rw64, reset unknown; Linux v5.4 SGI UV
- * platform MMR header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_mmioh_overlay_config0: rw64, reset unknown */
 #define UV5_RH10_GAM_MMIOH_OVERLAY_CONFIG0           0x473000 /* established */
 #define UV5_RH10_GAM_MMIOH_OVERLAY_CONFIG0_ENABLE_SHIFT 63 /* established */
 #define UV5_RH10_GAM_MMIOH_OVERLAY_CONFIG0_ENABLE_MASK 0x1ull
@@ -692,8 +671,7 @@
 /*
  * Header name UVH_RH10_GAM_MMIOH_REDIRECT_CONFIG0.
  */
-/* rh10_gam_mmioh_redirect_config0: rw64, reset unknown; Linux v5.4 SGI UV
- * platform MMR header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_mmioh_redirect_config0: rw64, reset unknown */
 #define UV5_RH10_GAM_MMIOH_REDIRECT_CONFIG0          0x473800 /* established */
 #define UV5_RH10_GAM_MMIOH_REDIRECT_CONFIG0_COUNT    128
 #define UV5_RH10_GAM_MMIOH_REDIRECT_CONFIG0_STRIDE   8
@@ -704,8 +682,7 @@
 /*
  * Header name UVH_RH10_GAM_MMIOH_OVERLAY_CONFIG1.
  */
-/* rh10_gam_mmioh_overlay_config1: rw64, reset unknown; Linux v5.4 SGI UV
- * platform MMR header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_mmioh_overlay_config1: rw64, reset unknown */
 #define UV5_RH10_GAM_MMIOH_OVERLAY_CONFIG1           0x474000 /* established */
 #define UV5_RH10_GAM_MMIOH_OVERLAY_CONFIG1_ENABLE_SHIFT 63 /* established */
 #define UV5_RH10_GAM_MMIOH_OVERLAY_CONFIG1_ENABLE_MASK 0x1ull
@@ -723,8 +700,7 @@
 /*
  * Header name UVH_RH10_GAM_MMIOH_REDIRECT_CONFIG1.
  */
-/* rh10_gam_mmioh_redirect_config1: rw64, reset unknown; Linux v5.4 SGI UV
- * platform MMR header (GPL); UV5 rows from the v6.6 header */
+/* rh10_gam_mmioh_redirect_config1: rw64, reset unknown */
 #define UV5_RH10_GAM_MMIOH_REDIRECT_CONFIG1          0x474800 /* established */
 #define UV5_RH10_GAM_MMIOH_REDIRECT_CONFIG1_COUNT    128
 #define UV5_RH10_GAM_MMIOH_REDIRECT_CONFIG1_STRIDE   8
@@ -735,8 +711,7 @@
 /*
  * Header name UVH_GR0_GAM_GR_CONFIG.
  */
-/* gr0_gam_gr_config: rw64, reset unknown; Linux v5.4 SGI UV platform MMR header
- * (GPL); UV5 rows from the v6.6 header */
+/* gr0_gam_gr_config: rw64, reset unknown */
 #define UV5_GR0_GAM_GR_CONFIG                        0x600028 /* established */
 #define UV5_GR0_GAM_GR_CONFIG_SUBSPACE_SHIFT         10 /* established */
 #define UV5_GR0_GAM_GR_CONFIG_SUBSPACE_MASK          0x1ull

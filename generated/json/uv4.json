@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9e51e3f75eda9a3022a20854471f594497385127ba53339f369e77577b583af3",
+ "input_sha256": "761a8818dc964edf5369c5a5576237fb0bd76803dbf254f296647f601dcab9a6",
  "schema": "defs-flat/1",
  "source": "devices/uv4/registers.toml",
  "profile": "public",
@@ -17,8 +17,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -26,8 +25,7 @@
    "name": "node_id.ni_port",
    "hi": 61,
    "lo": 57,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -35,8 +33,7 @@
    "name": "node_id.nodes_per_bit",
    "hi": 56,
    "lo": 50,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -44,8 +41,7 @@
    "name": "node_id.reserved_2",
    "hi": 49,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -53,8 +49,7 @@
    "name": "node_id.router_select",
    "hi": 48,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -62,8 +57,7 @@
    "name": "node_id.node_id",
    "hi": 46,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -71,8 +65,7 @@
    "name": "node_id.revision",
    "hi": 31,
    "lo": 28,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -80,8 +73,7 @@
    "name": "node_id.part_number",
    "hi": 27,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -89,8 +81,7 @@
    "name": "node_id.manufacturer",
    "hi": 11,
    "lo": 1,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -98,8 +89,7 @@
    "name": "node_id.force1",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -112,8 +102,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -121,8 +110,7 @@
    "name": "node_present_table.nodes",
    "hi": 63,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -135,8 +123,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -144,8 +131,7 @@
    "name": "int_cmpb.real_time_cmpb",
    "hi": 55,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -158,8 +144,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -167,8 +152,7 @@
    "name": "int_cmpc.real_time_cmp_2",
    "hi": 55,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -181,8 +165,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -190,8 +173,7 @@
    "name": "int_cmpd.real_time_cmp_3",
    "hi": 55,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -204,8 +186,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -213,8 +194,7 @@
    "name": "ipi_int.send",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -222,8 +202,7 @@
    "name": "ipi_int.apic_id",
    "hi": 47,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -231,8 +210,7 @@
    "name": "ipi_int.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -240,8 +218,7 @@
    "name": "ipi_int.delivery_mode",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -249,8 +226,7 @@
    "name": "ipi_int.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -263,8 +239,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -272,8 +247,7 @@
    "name": "extio_int0_broadcast.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -286,8 +260,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -295,8 +268,7 @@
    "name": "rtc1_int_config.apic_id",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -304,8 +276,7 @@
    "name": "rtc1_int_config.m",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -313,8 +284,7 @@
    "name": "rtc1_int_config.t",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -322,8 +292,7 @@
    "name": "rtc1_int_config.p",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -331,8 +300,7 @@
    "name": "rtc1_int_config.status",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -340,8 +308,7 @@
    "name": "rtc1_int_config.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -349,8 +316,7 @@
    "name": "rtc1_int_config.dm",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -358,8 +324,7 @@
    "name": "rtc1_int_config.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -372,8 +337,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -381,8 +345,7 @@
    "name": "bau_data_config.apic_id",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -390,8 +353,7 @@
    "name": "bau_data_config.m",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -399,8 +361,7 @@
    "name": "bau_data_config.t",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -408,8 +369,7 @@
    "name": "bau_data_config.p",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -417,8 +377,7 @@
    "name": "bau_data_config.status",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -426,8 +385,7 @@
    "name": "bau_data_config.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -435,8 +393,7 @@
    "name": "bau_data_config.dm",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -444,8 +401,7 @@
    "name": "bau_data_config.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -458,8 +414,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -467,8 +422,7 @@
    "name": "bau_data_broadcast.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -481,8 +435,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -490,8 +443,7 @@
    "name": "gr0_tlb_int0_config.apic_id",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -499,8 +451,7 @@
    "name": "gr0_tlb_int0_config.m",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -508,8 +459,7 @@
    "name": "gr0_tlb_int0_config.t",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -517,8 +467,7 @@
    "name": "gr0_tlb_int0_config.p",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -526,8 +475,7 @@
    "name": "gr0_tlb_int0_config.status",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -535,8 +483,7 @@
    "name": "gr0_tlb_int0_config.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -544,8 +491,7 @@
    "name": "gr0_tlb_int0_config.dm",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -553,8 +499,7 @@
    "name": "gr0_tlb_int0_config.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -567,8 +512,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -576,8 +520,7 @@
    "name": "gr0_tlb_int1_config.apic_id",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -585,8 +528,7 @@
    "name": "gr0_tlb_int1_config.m",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -594,8 +536,7 @@
    "name": "gr0_tlb_int1_config.t",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -603,8 +544,7 @@
    "name": "gr0_tlb_int1_config.p",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -612,8 +552,7 @@
    "name": "gr0_tlb_int1_config.status",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -621,8 +560,7 @@
    "name": "gr0_tlb_int1_config.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -630,8 +568,7 @@
    "name": "gr0_tlb_int1_config.dm",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -639,8 +576,7 @@
    "name": "gr0_tlb_int1_config.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -653,8 +589,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -662,8 +597,7 @@
    "name": "gr1_tlb_int0_config.apic_id",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -671,8 +605,7 @@
    "name": "gr1_tlb_int0_config.m",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -680,8 +613,7 @@
    "name": "gr1_tlb_int0_config.t",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -689,8 +621,7 @@
    "name": "gr1_tlb_int0_config.p",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -698,8 +629,7 @@
    "name": "gr1_tlb_int0_config.status",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -707,8 +637,7 @@
    "name": "gr1_tlb_int0_config.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -716,8 +645,7 @@
    "name": "gr1_tlb_int0_config.dm",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -725,8 +653,7 @@
    "name": "gr1_tlb_int0_config.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -739,8 +666,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -748,8 +674,7 @@
    "name": "gr1_tlb_int1_config.apic_id",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -757,8 +682,7 @@
    "name": "gr1_tlb_int1_config.m",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -766,8 +690,7 @@
    "name": "gr1_tlb_int1_config.t",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -775,8 +698,7 @@
    "name": "gr1_tlb_int1_config.p",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -784,8 +706,7 @@
    "name": "gr1_tlb_int1_config.status",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -793,8 +714,7 @@
    "name": "gr1_tlb_int1_config.destmode",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -802,8 +722,7 @@
    "name": "gr1_tlb_int1_config.dm",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -811,8 +730,7 @@
    "name": "gr1_tlb_int1_config.vector",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -825,8 +743,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -834,8 +751,7 @@
    "name": "event_occurred0.extio_int3",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -843,8 +759,7 @@
    "name": "event_occurred0.extio_int2",
    "hi": 62,
    "lo": 62,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -852,8 +767,7 @@
    "name": "event_occurred0.extio_int1",
    "hi": 61,
    "lo": 61,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -861,8 +775,7 @@
    "name": "event_occurred0.extio_int0",
    "hi": 60,
    "lo": 60,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -870,8 +783,7 @@
    "name": "event_occurred0.ipi_int",
    "hi": 59,
    "lo": 59,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -879,8 +791,7 @@
    "name": "event_occurred0.la_seq_trigger",
    "hi": 58,
    "lo": 58,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -888,8 +799,7 @@
    "name": "event_occurred0.l1_to_asic",
    "hi": 57,
    "lo": 57,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -897,8 +807,7 @@
    "name": "event_occurred0.asic_to_l1",
    "hi": 56,
    "lo": 56,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -906,8 +815,7 @@
    "name": "event_occurred0.stop_clock",
    "hi": 55,
    "lo": 55,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -915,8 +823,7 @@
    "name": "event_occurred0.l1_nmi_int",
    "hi": 54,
    "lo": 54,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -924,8 +831,7 @@
    "name": "event_occurred0.lb_irq_int_15",
    "hi": 53,
    "lo": 53,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -933,8 +839,7 @@
    "name": "event_occurred0.lb_irq_int_14",
    "hi": 52,
    "lo": 52,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -942,8 +847,7 @@
    "name": "event_occurred0.lb_irq_int_13",
    "hi": 51,
    "lo": 51,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -951,8 +855,7 @@
    "name": "event_occurred0.lb_irq_int_12",
    "hi": 50,
    "lo": 50,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -960,8 +863,7 @@
    "name": "event_occurred0.lb_irq_int_11",
    "hi": 49,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -969,8 +871,7 @@
    "name": "event_occurred0.lb_irq_int_10",
    "hi": 48,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -978,8 +879,7 @@
    "name": "event_occurred0.lb_irq_int_9",
    "hi": 47,
    "lo": 47,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -987,8 +887,7 @@
    "name": "event_occurred0.lb_irq_int_8",
    "hi": 46,
    "lo": 46,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -996,8 +895,7 @@
    "name": "event_occurred0.lb_irq_int_7",
    "hi": 45,
    "lo": 45,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1005,8 +903,7 @@
    "name": "event_occurred0.lb_irq_int_6",
    "hi": 44,
    "lo": 44,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1014,8 +911,7 @@
    "name": "event_occurred0.lb_irq_int_5",
    "hi": 43,
    "lo": 43,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1023,8 +919,7 @@
    "name": "event_occurred0.lb_irq_int_4",
    "hi": 42,
    "lo": 42,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1032,8 +927,7 @@
    "name": "event_occurred0.lb_irq_int_3",
    "hi": 41,
    "lo": 41,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1041,8 +935,7 @@
    "name": "event_occurred0.lb_irq_int_2",
    "hi": 40,
    "lo": 40,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1050,8 +943,7 @@
    "name": "event_occurred0.lb_irq_int_1",
    "hi": 39,
    "lo": 39,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1059,8 +951,7 @@
    "name": "event_occurred0.lb_irq_int_0",
    "hi": 38,
    "lo": 38,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1068,8 +959,7 @@
    "name": "event_occurred0.system_shutdown_int",
    "hi": 37,
    "lo": 37,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1077,8 +967,7 @@
    "name": "event_occurred0.ni1_aoerr1",
    "hi": 36,
    "lo": 36,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1086,8 +975,7 @@
    "name": "event_occurred0.ni0_aoerr1",
    "hi": 35,
    "lo": 35,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1095,8 +983,7 @@
    "name": "event_occurred0.rtq3_aoerr1",
    "hi": 34,
    "lo": 34,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1104,8 +991,7 @@
    "name": "event_occurred0.rtq2_aoerr1",
    "hi": 33,
    "lo": 33,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1113,8 +999,7 @@
    "name": "event_occurred0.rtq1_aoerr1",
    "hi": 32,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1122,8 +1007,7 @@
    "name": "event_occurred0.rtq0_aoerr1",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1131,8 +1015,7 @@
    "name": "event_occurred0.xb_aoerr1",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1140,8 +1023,7 @@
    "name": "event_occurred0.gr1_aoerr1",
    "hi": 29,
    "lo": 29,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1149,8 +1031,7 @@
    "name": "event_occurred0.gr0_aoerr1",
    "hi": 28,
    "lo": 28,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1158,8 +1039,7 @@
    "name": "event_occurred0.lh1_aoerr1",
    "hi": 27,
    "lo": 27,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1167,8 +1047,7 @@
    "name": "event_occurred0.lh0_aoerr1",
    "hi": 26,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1176,8 +1055,7 @@
    "name": "event_occurred0.rh_aoerr1",
    "hi": 25,
    "lo": 25,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1185,8 +1063,7 @@
    "name": "event_occurred0.kt_aoerr1",
    "hi": 24,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1194,8 +1071,7 @@
    "name": "event_occurred0.lb_aoerr1",
    "hi": 23,
    "lo": 23,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1203,8 +1079,7 @@
    "name": "event_occurred0.ni1_aoerr0",
    "hi": 22,
    "lo": 22,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1212,8 +1087,7 @@
    "name": "event_occurred0.ni0_aoerr0",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1221,8 +1095,7 @@
    "name": "event_occurred0.rtq3_aoerr0",
    "hi": 20,
    "lo": 20,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1230,8 +1103,7 @@
    "name": "event_occurred0.rtq2_aoerr0",
    "hi": 19,
    "lo": 19,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1239,8 +1111,7 @@
    "name": "event_occurred0.rtq1_aoerr0",
    "hi": 18,
    "lo": 18,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1248,8 +1119,7 @@
    "name": "event_occurred0.rtq0_aoerr0",
    "hi": 17,
    "lo": 17,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1257,8 +1127,7 @@
    "name": "event_occurred0.xb_aoerr0",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1266,8 +1135,7 @@
    "name": "event_occurred0.gr1_aoerr0",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1275,8 +1143,7 @@
    "name": "event_occurred0.gr0_aoerr0",
    "hi": 14,
    "lo": 14,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1284,8 +1151,7 @@
    "name": "event_occurred0.lh1_aoerr0",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1293,8 +1159,7 @@
    "name": "event_occurred0.lh0_aoerr0",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1302,8 +1167,7 @@
    "name": "event_occurred0.rh_aoerr0",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1311,8 +1175,7 @@
    "name": "event_occurred0.kt_aoerr0",
    "hi": 10,
    "lo": 10,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1320,8 +1183,7 @@
    "name": "event_occurred0.lb_aoerr0",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1329,8 +1191,7 @@
    "name": "event_occurred0.ni1_hcerr",
    "hi": 8,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1338,8 +1199,7 @@
    "name": "event_occurred0.ni0_hcerr",
    "hi": 7,
    "lo": 7,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1347,8 +1207,7 @@
    "name": "event_occurred0.gr1_hcerr",
    "hi": 6,
    "lo": 6,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1356,8 +1215,7 @@
    "name": "event_occurred0.gr0_hcerr",
    "hi": 5,
    "lo": 5,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1365,8 +1223,7 @@
    "name": "event_occurred0.lh1_hcerr",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1374,8 +1231,7 @@
    "name": "event_occurred0.lh0_hcerr",
    "hi": 3,
    "lo": 3,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1383,8 +1239,7 @@
    "name": "event_occurred0.rh_hcerr",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1392,8 +1247,7 @@
    "name": "event_occurred0.kt_hcerr",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1401,8 +1255,7 @@
    "name": "event_occurred0.lb_hcerr",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1415,8 +1268,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1429,8 +1281,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1438,8 +1289,7 @@
    "name": "event_occurred1.gr1_tlb_int23",
    "hi": 50,
    "lo": 50,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1447,8 +1297,7 @@
    "name": "event_occurred1.gr1_tlb_int22",
    "hi": 49,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1456,8 +1305,7 @@
    "name": "event_occurred1.gr1_tlb_int21",
    "hi": 48,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1465,8 +1313,7 @@
    "name": "event_occurred1.gr1_tlb_int20",
    "hi": 47,
    "lo": 47,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1474,8 +1321,7 @@
    "name": "event_occurred1.gr1_tlb_int19",
    "hi": 46,
    "lo": 46,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1483,8 +1329,7 @@
    "name": "event_occurred1.gr1_tlb_int18",
    "hi": 45,
    "lo": 45,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1492,8 +1337,7 @@
    "name": "event_occurred1.gr1_tlb_int17",
    "hi": 44,
    "lo": 44,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1501,8 +1345,7 @@
    "name": "event_occurred1.gr1_tlb_int16",
    "hi": 43,
    "lo": 43,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1510,8 +1353,7 @@
    "name": "event_occurred1.gr1_tlb_int15",
    "hi": 42,
    "lo": 42,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1519,8 +1361,7 @@
    "name": "event_occurred1.gr1_tlb_int14",
    "hi": 41,
    "lo": 41,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1528,8 +1369,7 @@
    "name": "event_occurred1.gr1_tlb_int13",
    "hi": 40,
    "lo": 40,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1537,8 +1377,7 @@
    "name": "event_occurred1.gr1_tlb_int12",
    "hi": 39,
    "lo": 39,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1546,8 +1385,7 @@
    "name": "event_occurred1.gr1_tlb_int11",
    "hi": 38,
    "lo": 38,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1555,8 +1393,7 @@
    "name": "event_occurred1.gr1_tlb_int10",
    "hi": 37,
    "lo": 37,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1564,8 +1401,7 @@
    "name": "event_occurred1.gr1_tlb_int9",
    "hi": 36,
    "lo": 36,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1573,8 +1409,7 @@
    "name": "event_occurred1.gr1_tlb_int8",
    "hi": 35,
    "lo": 35,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1582,8 +1417,7 @@
    "name": "event_occurred1.gr1_tlb_int7",
    "hi": 34,
    "lo": 34,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1591,8 +1425,7 @@
    "name": "event_occurred1.gr1_tlb_int6",
    "hi": 33,
    "lo": 33,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1600,8 +1433,7 @@
    "name": "event_occurred1.gr1_tlb_int5",
    "hi": 32,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1609,8 +1441,7 @@
    "name": "event_occurred1.gr1_tlb_int4",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1618,8 +1449,7 @@
    "name": "event_occurred1.gr1_tlb_int3",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1627,8 +1457,7 @@
    "name": "event_occurred1.gr1_tlb_int2",
    "hi": 29,
    "lo": 29,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1636,8 +1465,7 @@
    "name": "event_occurred1.gr1_tlb_int1",
    "hi": 28,
    "lo": 28,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1645,8 +1473,7 @@
    "name": "event_occurred1.gr1_tlb_int0",
    "hi": 27,
    "lo": 27,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1654,8 +1481,7 @@
    "name": "event_occurred1.gr0_tlb_int23",
    "hi": 26,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1663,8 +1489,7 @@
    "name": "event_occurred1.gr0_tlb_int22",
    "hi": 25,
    "lo": 25,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1672,8 +1497,7 @@
    "name": "event_occurred1.gr0_tlb_int21",
    "hi": 24,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1681,8 +1505,7 @@
    "name": "event_occurred1.gr0_tlb_int20",
    "hi": 23,
    "lo": 23,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1690,8 +1513,7 @@
    "name": "event_occurred1.gr0_tlb_int19",
    "hi": 22,
    "lo": 22,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1699,8 +1521,7 @@
    "name": "event_occurred1.gr0_tlb_int18",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1708,8 +1529,7 @@
    "name": "event_occurred1.gr0_tlb_int17",
    "hi": 20,
    "lo": 20,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1717,8 +1537,7 @@
    "name": "event_occurred1.gr0_tlb_int16",
    "hi": 19,
    "lo": 19,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1726,8 +1545,7 @@
    "name": "event_occurred1.gr0_tlb_int15",
    "hi": 18,
    "lo": 18,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1735,8 +1553,7 @@
    "name": "event_occurred1.gr0_tlb_int14",
    "hi": 17,
    "lo": 17,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1744,8 +1561,7 @@
    "name": "event_occurred1.gr0_tlb_int13",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1753,8 +1569,7 @@
    "name": "event_occurred1.gr0_tlb_int12",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1762,8 +1577,7 @@
    "name": "event_occurred1.gr0_tlb_int11",
    "hi": 14,
    "lo": 14,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1771,8 +1585,7 @@
    "name": "event_occurred1.gr0_tlb_int10",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1780,8 +1593,7 @@
    "name": "event_occurred1.gr0_tlb_int9",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1789,8 +1601,7 @@
    "name": "event_occurred1.gr0_tlb_int8",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1798,8 +1609,7 @@
    "name": "event_occurred1.gr0_tlb_int7",
    "hi": 10,
    "lo": 10,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1807,8 +1617,7 @@
    "name": "event_occurred1.gr0_tlb_int6",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1816,8 +1625,7 @@
    "name": "event_occurred1.gr0_tlb_int5",
    "hi": 8,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1825,8 +1633,7 @@
    "name": "event_occurred1.gr0_tlb_int4",
    "hi": 7,
    "lo": 7,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1834,8 +1641,7 @@
    "name": "event_occurred1.gr0_tlb_int3",
    "hi": 6,
    "lo": 6,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1843,8 +1649,7 @@
    "name": "event_occurred1.gr0_tlb_int2",
    "hi": 5,
    "lo": 5,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1852,8 +1657,7 @@
    "name": "event_occurred1.gr0_tlb_int1",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1861,8 +1665,7 @@
    "name": "event_occurred1.gr0_tlb_int0",
    "hi": 3,
    "lo": 3,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1870,8 +1673,7 @@
    "name": "event_occurred1.proc_general",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1879,8 +1681,7 @@
    "name": "event_occurred1.bau_data",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1888,8 +1689,7 @@
    "name": "event_occurred1.profile_int",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1902,8 +1702,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1916,8 +1715,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1925,8 +1723,7 @@
    "name": "event_occurred2.rtc_31",
    "hi": 49,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1934,8 +1731,7 @@
    "name": "event_occurred2.rtc_30",
    "hi": 48,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1943,8 +1739,7 @@
    "name": "event_occurred2.rtc_29",
    "hi": 47,
    "lo": 47,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1952,8 +1747,7 @@
    "name": "event_occurred2.rtc_28",
    "hi": 46,
    "lo": 46,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1961,8 +1755,7 @@
    "name": "event_occurred2.rtc_27",
    "hi": 45,
    "lo": 45,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1970,8 +1763,7 @@
    "name": "event_occurred2.rtc_26",
    "hi": 44,
    "lo": 44,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1979,8 +1771,7 @@
    "name": "event_occurred2.rtc_25",
    "hi": 43,
    "lo": 43,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1988,8 +1779,7 @@
    "name": "event_occurred2.rtc_24",
    "hi": 42,
    "lo": 42,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -1997,8 +1787,7 @@
    "name": "event_occurred2.rtc_23",
    "hi": 41,
    "lo": 41,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2006,8 +1795,7 @@
    "name": "event_occurred2.rtc_22",
    "hi": 40,
    "lo": 40,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2015,8 +1803,7 @@
    "name": "event_occurred2.rtc_21",
    "hi": 39,
    "lo": 39,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2024,8 +1811,7 @@
    "name": "event_occurred2.rtc_20",
    "hi": 38,
    "lo": 38,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2033,8 +1819,7 @@
    "name": "event_occurred2.rtc_19",
    "hi": 37,
    "lo": 37,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2042,8 +1827,7 @@
    "name": "event_occurred2.rtc_18",
    "hi": 36,
    "lo": 36,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2051,8 +1835,7 @@
    "name": "event_occurred2.rtc_17",
    "hi": 35,
    "lo": 35,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2060,8 +1843,7 @@
    "name": "event_occurred2.rtc_16",
    "hi": 34,
    "lo": 34,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2069,8 +1851,7 @@
    "name": "event_occurred2.rtc_15",
    "hi": 33,
    "lo": 33,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2078,8 +1859,7 @@
    "name": "event_occurred2.rtc_14",
    "hi": 32,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2087,8 +1867,7 @@
    "name": "event_occurred2.rtc_13",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2096,8 +1875,7 @@
    "name": "event_occurred2.rtc_12",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2105,8 +1883,7 @@
    "name": "event_occurred2.rtc_11",
    "hi": 29,
    "lo": 29,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2114,8 +1891,7 @@
    "name": "event_occurred2.rtc_10",
    "hi": 28,
    "lo": 28,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2123,8 +1899,7 @@
    "name": "event_occurred2.rtc_9",
    "hi": 27,
    "lo": 27,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2132,8 +1907,7 @@
    "name": "event_occurred2.rtc_8",
    "hi": 26,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2141,8 +1915,7 @@
    "name": "event_occurred2.rtc_7",
    "hi": 25,
    "lo": 25,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2150,8 +1923,7 @@
    "name": "event_occurred2.rtc_6",
    "hi": 24,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2159,8 +1931,7 @@
    "name": "event_occurred2.rtc_5",
    "hi": 23,
    "lo": 23,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2168,8 +1939,7 @@
    "name": "event_occurred2.rtc_4",
    "hi": 22,
    "lo": 22,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2177,8 +1947,7 @@
    "name": "event_occurred2.rtc_3",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2186,8 +1955,7 @@
    "name": "event_occurred2.rtc_2",
    "hi": 20,
    "lo": 20,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2195,8 +1963,7 @@
    "name": "event_occurred2.rtc_1",
    "hi": 19,
    "lo": 19,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2204,8 +1971,7 @@
    "name": "event_occurred2.rtc_0",
    "hi": 18,
    "lo": 18,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2213,8 +1979,7 @@
    "name": "event_occurred2.bau_dashboard_int",
    "hi": 17,
    "lo": 17,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2222,8 +1987,7 @@
    "name": "event_occurred2.rtc_interval_int",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2231,8 +1995,7 @@
    "name": "event_occurred2.message_accelerator_int15",
    "hi": 15,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2240,8 +2003,7 @@
    "name": "event_occurred2.message_accelerator_int14",
    "hi": 14,
    "lo": 14,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2249,8 +2011,7 @@
    "name": "event_occurred2.message_accelerator_int13",
    "hi": 13,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2258,8 +2019,7 @@
    "name": "event_occurred2.message_accelerator_int12",
    "hi": 12,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2267,8 +2027,7 @@
    "name": "event_occurred2.message_accelerator_int11",
    "hi": 11,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2276,8 +2035,7 @@
    "name": "event_occurred2.message_accelerator_int10",
    "hi": 10,
    "lo": 10,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2285,8 +2043,7 @@
    "name": "event_occurred2.message_accelerator_int9",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2294,8 +2051,7 @@
    "name": "event_occurred2.message_accelerator_int8",
    "hi": 8,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2303,8 +2059,7 @@
    "name": "event_occurred2.message_accelerator_int7",
    "hi": 7,
    "lo": 7,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2312,8 +2067,7 @@
    "name": "event_occurred2.message_accelerator_int6",
    "hi": 6,
    "lo": 6,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2321,8 +2075,7 @@
    "name": "event_occurred2.message_accelerator_int5",
    "hi": 5,
    "lo": 5,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2330,8 +2083,7 @@
    "name": "event_occurred2.message_accelerator_int4",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2339,8 +2091,7 @@
    "name": "event_occurred2.message_accelerator_int3",
    "hi": 3,
    "lo": 3,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2348,8 +2099,7 @@
    "name": "event_occurred2.message_accelerator_int2",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2357,8 +2107,7 @@
    "name": "event_occurred2.message_accelerator_int1",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2366,8 +2115,7 @@
    "name": "event_occurred2.message_accelerator_int0",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2380,8 +2128,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2394,8 +2141,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2403,8 +2149,7 @@
    "name": "lb_proc_intd_queue_first.first_payload_address",
    "hi": 45,
    "lo": 6,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2417,8 +2162,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2426,8 +2170,7 @@
    "name": "lb_proc_intd_queue_last.last_payload_address",
    "hi": 45,
    "lo": 5,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2440,8 +2183,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2449,8 +2191,7 @@
    "name": "lb_proc_intd_soft_ack_pending.soft_ack_flags",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2463,8 +2204,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2472,8 +2212,7 @@
    "name": "lb_proc_intd_soft_ack_clear.soft_ack_pending_flags",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2486,8 +2225,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2495,8 +2233,7 @@
    "name": "scratch5.scratch5",
    "hi": 63,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2509,8 +2246,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2523,8 +2259,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2537,8 +2272,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2546,8 +2280,7 @@
    "name": "lb_bau_sb_descriptor_base.node_id",
    "hi": 62,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2555,8 +2288,7 @@
    "name": "lb_bau_sb_descriptor_base.page_address",
    "hi": 45,
    "lo": 12,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2569,8 +2301,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2578,8 +2309,7 @@
    "name": "lb_bau_sb_activation_control.init",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2587,8 +2317,7 @@
    "name": "lb_bau_sb_activation_control.push",
    "hi": 62,
    "lo": 62,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2596,8 +2325,7 @@
    "name": "lb_bau_sb_activation_control.index",
    "hi": 5,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2610,8 +2338,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2619,8 +2346,7 @@
    "name": "lb_bau_sb_activation_status_0.status",
    "hi": 63,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2633,8 +2359,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2642,8 +2367,7 @@
    "name": "lb_bau_sb_activation_status_1.status",
    "hi": 63,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2656,8 +2380,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2665,8 +2388,7 @@
    "name": "lb_bau_sb_activation_status_2.aux_error",
    "hi": 63,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2679,8 +2401,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2688,8 +2409,7 @@
    "name": "lb_bau_misc_control.fun",
    "hi": 63,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2697,8 +2417,7 @@
    "name": "lb_bau_misc_control.address_interleave_select",
    "hi": 46,
    "lo": 46,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2706,8 +2425,7 @@
    "name": "lb_bau_misc_control.thread_kill_timebase",
    "hi": 45,
    "lo": 38,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2715,8 +2433,7 @@
    "name": "lb_bau_misc_control.reserved_37",
    "hi": 37,
    "lo": 37,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2724,8 +2441,7 @@
    "name": "lb_bau_misc_control.suppress_quiesce_msgs_to_qpi",
    "hi": 36,
    "lo": 36,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2733,8 +2449,7 @@
    "name": "lb_bau_misc_control.use_legacy_descriptor_formats",
    "hi": 35,
    "lo": 35,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2742,8 +2457,7 @@
    "name": "lb_bau_misc_control.suppress_int_prio_udt_to_self",
    "hi": 34,
    "lo": 34,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2751,8 +2465,7 @@
    "name": "lb_bau_misc_control.enable_extended_sb_status",
    "hi": 33,
    "lo": 33,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2760,8 +2473,7 @@
    "name": "lb_bau_misc_control.enable_lock_based_system_flush",
    "hi": 32,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2769,8 +2481,7 @@
    "name": "lb_bau_misc_control.suppress_interrupts_to_self",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2778,8 +2489,7 @@
    "name": "lb_bau_misc_control.apic_mode_status",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2787,8 +2497,7 @@
    "name": "lb_bau_misc_control.enable_automatic_apic_mode_selection",
    "hi": 29,
    "lo": 29,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2796,8 +2505,7 @@
    "name": "lb_bau_misc_control.enable_programmed_initial_priority",
    "hi": 28,
    "lo": 28,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2805,8 +2513,7 @@
    "name": "lb_bau_misc_control.use_incoming_priority",
    "hi": 27,
    "lo": 27,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2814,8 +2521,7 @@
    "name": "lb_bau_misc_control.programmed_initial_priority",
    "hi": 26,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2823,8 +2529,7 @@
    "name": "lb_bau_misc_control.suppress_dest_registration",
    "hi": 23,
    "lo": 23,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2832,8 +2537,7 @@
    "name": "lb_bau_misc_control.vga_io_port_16_bit_decode",
    "hi": 22,
    "lo": 22,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2841,8 +2545,7 @@
    "name": "lb_bau_misc_control.vga_io_port_decode_enable",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2850,8 +2553,7 @@
    "name": "lb_bau_misc_control.enable_dual_mapping_mode",
    "hi": 20,
    "lo": 20,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2859,8 +2561,7 @@
    "name": "lb_bau_misc_control.reserved_15_19",
    "hi": 19,
    "lo": 15,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2868,8 +2569,7 @@
    "name": "lb_bau_misc_control.descriptor_fetch_mode",
    "hi": 14,
    "lo": 14,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2877,8 +2577,7 @@
    "name": "lb_bau_misc_control.qpi_agent_presence_vector",
    "hi": 13,
    "lo": 11,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2886,8 +2585,7 @@
    "name": "lb_bau_misc_control.force_lock_nop",
    "hi": 10,
    "lo": 10,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2895,8 +2593,7 @@
    "name": "lb_bau_misc_control.force_broadcast",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2904,8 +2601,7 @@
    "name": "lb_bau_misc_control.apic_mode",
    "hi": 8,
    "lo": 8,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2913,8 +2609,7 @@
    "name": "lb_bau_misc_control.rejection_delay",
    "hi": 7,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2927,8 +2622,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2936,8 +2630,7 @@
    "name": "rtc.real_time_clock",
    "hi": 55,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2950,8 +2643,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2959,8 +2651,7 @@
    "name": "rh_gam_addr_map_config.n_skt",
    "hi": 9,
    "lo": 6,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2973,8 +2664,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2982,8 +2672,7 @@
    "name": "rh_gam_gru_overlay_config.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -2991,8 +2680,7 @@
    "name": "rh_gam_gru_overlay_config.n_gru",
    "hi": 55,
    "lo": 52,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3000,8 +2688,7 @@
    "name": "rh_gam_gru_overlay_config.base",
    "hi": 45,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3014,8 +2701,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3023,8 +2709,7 @@
    "name": "rh_gam_mmr_overlay_config.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3032,8 +2717,7 @@
    "name": "rh_gam_mmr_overlay_config.base",
    "hi": 45,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3046,8 +2730,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3055,8 +2738,7 @@
    "name": "rh_gam_alias_0_overlay_config.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3064,8 +2746,7 @@
    "name": "rh_gam_alias_0_overlay_config.m_alias",
    "hi": 52,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3073,8 +2754,7 @@
    "name": "rh_gam_alias_0_overlay_config.base",
    "hi": 31,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3087,8 +2767,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3096,8 +2775,7 @@
    "name": "rh_gam_alias_0_redirect_config.dest_base",
    "hi": 45,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3110,8 +2788,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3119,8 +2796,7 @@
    "name": "rh_gam_alias_1_overlay_config.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3128,8 +2804,7 @@
    "name": "rh_gam_alias_1_overlay_config.m_alias",
    "hi": 52,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3137,8 +2812,7 @@
    "name": "rh_gam_alias_1_overlay_config.base",
    "hi": 31,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3151,8 +2825,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3160,8 +2833,7 @@
    "name": "rh_gam_alias_1_redirect_config.dest_base",
    "hi": 45,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3174,8 +2846,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3183,8 +2854,7 @@
    "name": "rh_gam_alias_2_overlay_config.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3192,8 +2862,7 @@
    "name": "rh_gam_alias_2_overlay_config.m_alias",
    "hi": 52,
    "lo": 48,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3201,8 +2870,7 @@
    "name": "rh_gam_alias_2_overlay_config.base",
    "hi": 31,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3215,8 +2883,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3224,8 +2891,7 @@
    "name": "rh_gam_alias_2_redirect_config.dest_base",
    "hi": 45,
    "lo": 24,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3238,8 +2904,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3247,8 +2912,7 @@
    "name": "rh_gam_mmioh_overlay_config0.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3256,8 +2920,7 @@
    "name": "rh_gam_mmioh_overlay_config0.n_io",
    "hi": 55,
    "lo": 52,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3265,8 +2928,7 @@
    "name": "rh_gam_mmioh_overlay_config0.m_io",
    "hi": 51,
    "lo": 46,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3274,8 +2936,7 @@
    "name": "rh_gam_mmioh_overlay_config0.base",
    "hi": 45,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3288,8 +2949,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3297,8 +2957,7 @@
    "name": "rh_gam_mmioh_redirect_config0.nasid",
    "hi": 14,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3311,8 +2970,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3320,8 +2978,7 @@
    "name": "rh_gam_mmioh_overlay_config1.enable",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3329,8 +2986,7 @@
    "name": "rh_gam_mmioh_overlay_config1.n_io",
    "hi": 55,
    "lo": 52,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3338,8 +2994,7 @@
    "name": "rh_gam_mmioh_overlay_config1.m_io",
    "hi": 51,
    "lo": 46,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3347,8 +3002,7 @@
    "name": "rh_gam_mmioh_overlay_config1.base",
    "hi": 45,
    "lo": 26,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3361,8 +3015,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3370,8 +3023,7 @@
    "name": "rh_gam_mmioh_redirect_config1.nasid",
    "hi": 14,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3384,8 +3036,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3393,8 +3044,7 @@
    "name": "gr0_gam_gr_config.subspace",
    "hi": 10,
    "lo": 10,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3407,8 +3057,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3416,8 +3065,7 @@
    "name": "gr0_tlb_mmr_control.page_size",
    "hi": 63,
    "lo": 59,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3425,8 +3073,7 @@
    "name": "gr0_tlb_mmr_control.mmr_op_done",
    "hi": 32,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3434,8 +3081,7 @@
    "name": "gr0_tlb_mmr_control.mmr_read",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3443,8 +3089,7 @@
    "name": "gr0_tlb_mmr_control.mmr_write",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3452,8 +3097,7 @@
    "name": "gr0_tlb_mmr_control.ecc_sel",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3461,8 +3105,7 @@
    "name": "gr0_tlb_mmr_control.mmr_hash_index_en",
    "hi": 20,
    "lo": 20,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3470,8 +3113,7 @@
    "name": "gr0_tlb_mmr_control.auto_valid_en",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3479,8 +3121,7 @@
    "name": "gr0_tlb_mmr_control.mem_sel",
    "hi": 14,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3488,8 +3129,7 @@
    "name": "gr0_tlb_mmr_control.index",
    "hi": 12,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3502,8 +3142,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3511,8 +3150,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.way_ecc",
    "hi": 63,
    "lo": 55,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3520,8 +3158,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.aa_ext",
    "hi": 53,
    "lo": 53,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3529,8 +3166,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.larger",
    "hi": 52,
    "lo": 52,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3538,8 +3174,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.dirty",
    "hi": 51,
    "lo": 51,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3547,8 +3182,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.gaa",
    "hi": 50,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3556,8 +3190,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.pnid",
    "hi": 48,
    "lo": 34,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3565,8 +3198,7 @@
    "name": "gr0_tlb_mmr_read_data_hi.pfn",
    "hi": 33,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3579,8 +3211,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3588,8 +3219,7 @@
    "name": "gr0_tlb_mmr_read_data_lo.valid",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3597,8 +3227,7 @@
    "name": "gr0_tlb_mmr_read_data_lo.asid",
    "hi": 62,
    "lo": 39,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3606,8 +3235,7 @@
    "name": "gr0_tlb_mmr_read_data_lo.vpn",
    "hi": 38,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3620,8 +3248,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3629,8 +3256,7 @@
    "name": "gr1_tlb_mmr_control.page_size",
    "hi": 63,
    "lo": 59,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3638,8 +3264,7 @@
    "name": "gr1_tlb_mmr_control.mmr_op_done",
    "hi": 32,
    "lo": 32,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3647,8 +3272,7 @@
    "name": "gr1_tlb_mmr_control.mmr_read",
    "hi": 31,
    "lo": 31,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3656,8 +3280,7 @@
    "name": "gr1_tlb_mmr_control.mmr_write",
    "hi": 30,
    "lo": 30,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3665,8 +3288,7 @@
    "name": "gr1_tlb_mmr_control.ecc_sel",
    "hi": 21,
    "lo": 21,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3674,8 +3296,7 @@
    "name": "gr1_tlb_mmr_control.mmr_hash_index_en",
    "hi": 20,
    "lo": 20,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3683,8 +3304,7 @@
    "name": "gr1_tlb_mmr_control.auto_valid_en",
    "hi": 16,
    "lo": 16,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3692,8 +3312,7 @@
    "name": "gr1_tlb_mmr_control.mem_sel",
    "hi": 14,
    "lo": 13,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3701,8 +3320,7 @@
    "name": "gr1_tlb_mmr_control.index",
    "hi": 12,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3715,8 +3333,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3724,8 +3341,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.way_ecc",
    "hi": 63,
    "lo": 55,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3733,8 +3349,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.aa_ext",
    "hi": 53,
    "lo": 53,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3742,8 +3357,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.larger",
    "hi": 52,
    "lo": 52,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3751,8 +3365,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.dirty",
    "hi": 51,
    "lo": 51,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3760,8 +3373,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.gaa",
    "hi": 50,
    "lo": 49,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3769,8 +3381,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.pnid",
    "hi": 48,
    "lo": 34,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3778,8 +3389,7 @@
    "name": "gr1_tlb_mmr_read_data_hi.pfn",
    "hi": 33,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3792,8 +3402,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3801,8 +3410,7 @@
    "name": "gr1_tlb_mmr_read_data_lo.valid",
    "hi": 63,
    "lo": 63,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3810,8 +3418,7 @@
    "name": "gr1_tlb_mmr_read_data_lo.asid",
    "hi": 62,
    "lo": 39,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   },
   {
    "unit": "uv4",
@@ -3819,8 +3426,7 @@
    "name": "gr1_tlb_mmr_read_data_lo.vpn",
    "hi": 38,
    "lo": 0,
-   "grade": "established",
-   "from": "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"
+   "grade": "established"
   }
  ]
 }

@@ -9,7 +9,11 @@ is [devices/uv_gru](../../devices/uv_gru/README.md) and the broadcast assist uni
 
 Grades follow [AGENTS.md](../../AGENTS.md). Almost everything here is **established** as a definition in SGI-written
 Linux platform code: v5.4 for UV1 to UV4 (the last tree that still carries the UV1 to UV3 broadcast assist registers)
-and v6.6 for UV4 and UV5. Source is cited as `v5.4:path` or `v6.6:path`. **Nothing was read from a UV binary, and no UV
+and v6.6 for UV4 and UV5. Source is cited as `v5.4:path` or `v6.6:path`. The held checkouts are `references/code/linux-5.3`
+(pin `4d856f72c10e`) and `references/code/linux` (pin `c339f4010dea`). Their `uv_mmrs.h` is byte-identical to v5.4's and v6.6's,
+as is `uv_hub.h` at the 5.3 pin (the linux pin differs from v6.6 by one comment typo) and `bios.h` (one array declaration differs from v6.6),
+so register offsets, field positions and window constants hold at the pins. The other files cited by tag (`x2apic_uv_x.c`, `uv_nmi.c`,
+`tlb_uv.c`, `bios_uv.c`, the GRU driver) were not re-read at the pins; the first four differ between tag and pin. **Nothing was read from a UV binary, and no UV
 firmware, hub specification or hub datasheet is held**, so reset values, behaviour not exercised by the kernel and
 every physical NUMAlink fact are unknown unless a sentence says otherwise.
 

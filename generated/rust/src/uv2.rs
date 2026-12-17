@@ -1,7 +1,7 @@
 // @generated from devices/uv2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 fedaae216da8172992ffcfe02262dca7849c372e64f6b0dc480c6df9c89eeffe
+// input sha256 7d6d5d58670b27bd537eebe3a4a400d4c2dd38fa60ff4fd22db299f9b65dde19
 // UV2 (UV 2000 and 3000 generation) hub MMR map
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
