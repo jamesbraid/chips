@@ -95,6 +95,8 @@ where IRIX's `PCI slot N` equals the known device number. The Technical Report's
 source; no capture shows a card outside `pci/1` to `pci/3`, so a fourth slot is not established. Devices 0 and 4 to 7: **unknown**; Linux assumes eight
 Bridge devices and the guide numbers none of them.
 
+The QEMU `sgi-octane-pci-cage` model takes slot N as device N, so it offers devices 1 to 3 only (an **approximation**). The limitation is the unestablished wiring above: if the cage's IDSEL lines run differently, a card would answer at another device. The test that would tell the two apart is a configuration read of one card at devices 0 and 4 on a real cage, or a board document tying the slot labels to IDSEL lines.
+
 ## Interrupt wiring
 
 Device N: INTA and INTC reach Bridge interrupt pin N, INTB and INTD reach pin `N ^ 4`, so slot 1 uses pins 1 and 5, slot 2 pins 2 and 6, slot 3 pins 3 and
@@ -107,15 +109,15 @@ a software expectation for Linux's code and unknown for IRIX. The Bridge's own i
 ## Limits software sees, and what IRIX and the PROM show
 
 - Bus speed up to 33 MHz (Technical Report page 2-21); 5 V signalling; "PCI-64" slots (Technical Report page 1-2), with which slot is 32 or 64 bit
-  **unknown**. Established as published ratings, not reported by the hardware.
+  **unknown**: the installation guide and the Technical Report, both searched for it, say only that the bus takes "32- or 64-bit wide devices" (Technical Report page 2-21) and state no per-slot width. A photograph of the cage's connectors, or the 64-bit-capable status a card reports in a configuration read of each slot, would settle it. Established as published ratings, not reported by the hardware.
 - `hinv`: `PCI Adapter ID (vendor V, device D) PCI slot N` for each card, N from 1 to 3; the onboard Bridge's devices are slots 0 to 3, so a module card
   repeats a number the onboard devices use. A card with an identity record gets its own `Location: /hw/node/xtalk/13/pci/N` line (a Cad Duo shows `PCI_ENET`). **Observed.**
 - `/etc/ioconfig.conf` rows `/hw /node /xtalk /13 /pci /N` (007-3547-001 Table 3-1, **established**).
-- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**, no Octane PROM transcript with a module is held. The PROM's widget probe
+- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 held inventories that print `XTALKPCI` are all IRIX `hinv` output, searched 2026-12-17). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The PROM's widget probe
   reads the module's window only if the Crossbow link is alive ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
 - Software behaviour: IRIX's `pcibr_intr_bits` (IP30 `unix` `0xa800000020049bdc`, read in full; the IP27 kernel's copy at `0xc000000000078108` is identical)
   takes the device number `n` kept at byte `+0x21c` of the device record, maps pin A or C to Bridge input `n` and pin B or D to input `n ^ 4`, and returns 0 when `n`
-  is not below the slot count passed in. A board may override it through `pcibr_hints_intr_bits` (`0xa8000000200499c8`); whether the module does was not searched.
+  is not below the slot count passed in. A board may override it through `pcibr_hints_intr_bits` (`0xa8000000200499c8`), but nothing in the IP30 kernel calls that function (no call site in its disassembly), and the kernel registers no board callback for `030-0952-` (the string is absent; `030-1062-` and `030-1275-` are present, so the search can find a prefix). The IP30 startup code's only Bridge hints are for the system board's widget 15 (device 2 hosts slot 4). So no IRIX hint overrides the pin rule for the module (**established**, shipped IP30 kernel; the 6.5.7 source has no such callback either).
   IRIX accepts a cage Bridge whose revision word is at least `0xc0024` ([questions/README.md](../../questions/README.md), "PCI cage Bridge"), so shipped software expects
   Bridge revision 4 or later, or an XBridge. That is an expectation, not a reading. **Software expectation.**
 
@@ -135,7 +137,7 @@ a software expectation for Linux's code and unknown for IRIX. The Bridge's own i
 | software expectations | [Limits software sees](#limits-software-sees-and-what-irix-and-the-prom-show) |
 | pixel formats and arithmetic | Not applicable: a passive PCI carrier has no pixel data |
 | algorithms | Not applicable: a passive PCI carrier computes nothing |
-| errata and driver workarounds | Unknown: no erratum or driver workaround specific to the module is documented; would be settled by a read of the IRIX Bridge driver's board-hint tables for the XTALKPCI part and the Octane Technical Report errata pages |
+| errata and driver workarounds | No driver workaround specific to the module: IRIX registers no board hint for it ([Limits software sees](#limits-software-sees-and-what-irix-and-the-prom-show)). No erratum is documented in the installation guide or the Technical Report pages held; an SGI errata or release-note page for the module would settle whether any exists |
 | board wiring | [Interrupt wiring](#interrupt-wiring) and [Slot device numbers](#slot-device-numbers); pin and IDSEL wiring remains inferred |
 
 Checklist: complete
