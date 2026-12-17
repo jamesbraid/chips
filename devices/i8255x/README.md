@@ -5,14 +5,22 @@ The 8255x family is Intel's PCI 10/100 Ethernet controller line. Linux drives it
 Workstation 320 (see [the board page](../../platforms/visws/interrupts.md) and [the NT driver reading](../../software/visws/ethernet-and-usb-input.md)).
 This page records the system control block (SCB) interrupt contract that a model of the chip has to keep.
 
-## Source
+## Sources
 
-*Intel 8255x 10/100 Mbps Ethernet Controller Family Open Source Software Developer Manual*, Revision 1.3,
-January 2006 (first issued January 2003 as revision 1.0). Intel publishes it as a PDF; the copy read has
-SHA-256 `0c5d54f6e3b215fc49b875c7e1a2a9c36244136a58aa93fa3d7d8c0326b417fa` (341 pages). Page numbers below are the
-manual's printed ones. Public Linux `drivers/net/ethernet/intel/e100.c` is used to check the register names.
-No chip was read. The manual does not carry the 82557-only differences everywhere; where a bit is "not in the 82557"
-it says so.
+- *Intel 8255x 10/100 Mbps Ethernet Controller Family Open Source Software Developer Manual*, Revision 1.3,
+  January 2006 (first issued January 2003 as revision 1.0). A copy was read for the SCB interrupt bytes (SHA-256
+  `0c5d54f6e3b215fc49b875c7e1a2a9c36244136a58aa93fa3d7d8c0326b417fa`, 341 pages; page numbers below are its printed
+  ones). That copy is not in the Library now, so its facts are cited as recorded here and the per-bit CSR map below
+  does not rest on it. The manual does not carry the 82557-only differences everywhere; where a bit is "not in the
+  82557" it says so.
+- *Intel 82557 Fast Ethernet PCI Bus Controller*, data sheet, order number 644346-004, October 1996 (Library:
+  `datasheets/intel-82557-ethernet.pdf`, SHA-256 `8b475fb33f6a2713f7cb2a4fbeb1e57cebac7e5389e4fd26fc2fb7475ecd4205`,
+  57 pages), cited as "data sheet" with its printed page or section. Reset values, device identification and byte order below come from it.
+- Public Linux `drivers/net/ethernet/intel/e100.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`), for
+  register names and the bit values a driver uses.
+- The QEMU `hw/net/eepro100.c` model (pin `723f3c0df35a`), only to compare with the contract below.
+
+No chip was read.
 
 ## SCB layout
 
@@ -46,9 +54,35 @@ An 8255x model needs: byte 3 bit 1 reading 0; bit 0 held and reading back as wri
 kept pending and delivered when the mask clears; a single 32-bit write that carries mask bit and acknowledge byte
 accepted; and INTA# asserted while any unacknowledged status bit remains and the mask is clear.
 
+The QEMU `hw/net/eepro100.c` model keeps the acknowledge (write-one-to-clear), the held software interrupt and the mask
+rule: a write to byte 3 raises the software-interrupt status bit when bit 1 is set, and a later clear of M delivers it.
+It differs in one place: it stores byte 3 as written and returns it on a read, so a read after a write of SI reads bit 1 as
+one where the manual says zero (p. 37, Table 14). A driver that reads byte 3 and writes it back, as Linux does, then
+raises a second software interrupt it did not ask for.
+
 ## Register window
 
-Software expectation, from Linux `e100.c` (`struct csr`) and checked against the 82557 data sheet's description of eight control/status registers. The window starts with the SCB: status byte at `0x00`, interrupt status and acknowledge byte at `0x01`, command byte at `0x02`, interrupt-control byte at `0x03`, general pointer at `0x04`. Then the PORT register at `0x08` (dword), the flash control word at `0x0c`, the EEPROM control bytes at `0x0e` and `0x0f`, the MDI control dword at `0x10` and the early receive DMA count at `0x14`. Per-bit definitions are in the manual (rev 1.3), which is not held; the SCB bytes the interrupt contract needs are above. Unknown: the full per-bit map. Would be settled by the open-source developer manual, which the Library does not hold, or by reading `e100.c`'s bit definitions line by line (not done).
+The window is the control/status register block, six dwords, I/O or memory mapped (data sheet section 5.3.1 and Table 9,
+printed p. 40; established). It starts with the SCB: status byte at `0x00`, interrupt status and acknowledge byte at `0x01`,
+command byte at `0x02`, interrupt-control byte at `0x03`, general pointer at `0x04`. Then the PORT register at `0x08`, the flash control word at
+`0x0c`, the EEPROM control bytes at `0x0e` and `0x0f`, the MDI control dword at `0x10` and the early receive DMA byte count at `0x14`
+(Linux `struct csr`, checked against Table 9; established for the offsets). Bit meanings below are software expectations from Linux `e100.c`
+unless the data sheet is named; a bit the driver never uses is left out rather than guessed.
+
+| Register | What the driver relies on | Grade |
+|---|---|---|
+| Status byte `0x00` | RU state field `0x3c`: `0x08` no resources, `0x10` ready. The driver does not name the CU state bits. | software expectation |
+| Status/acknowledge byte `0x01` | `0x04` software interrupt, `0x10` RU not ready, `0x20` CU left active, `0x40` frame received, `0x80` CU command done. The driver treats `0x00` as "not ours" and `0xff` as "card absent". Bit 3 is unnamed in the driver. | software expectation; established for the acknowledge rules above |
+| Command byte `0x02` | RU command in the low nibble: `0` no-op, `1` start, `6` load RU base. CU command in the high nibble: `0x10` start, `0x20` resume, `0x40` dump address, `0x50` dump statistics, `0x60` load CU base, `0x70` dump and reset statistics. The driver waits for the byte to read zero before the next command. | software expectation |
+| Interrupt-control byte `0x03` | `0x01` mask all, `0x02` raise a software interrupt. Other bits are in the contract above. | established (manual); software expectation for the values |
+| PORT `0x08` | Low nibble selects the function: `0` software reset, `1` self test, `2` selective reset. For the self test the other bits carry the host address of an eight-byte area holding a signature word and a result word (the driver writes `1` ORed with the start of its DMA block, clears the signature, sets the result to all ones, waits 10 ms and takes a zero result with a non-zero signature as a pass); that the address field is bits 31 to 4 is inferred from the block's alignment. Data sheet Table 8 (printed p. 38) names the same commands and adds a PORT dump. | established for the reset effects; inferred for the address field |
+| Flash control `0x0c` | Not used by Linux. The data sheet says the register enables writes to an external flash (Table 9). Bits unknown. | unknown |
+| EEPROM control `0x0e` | `0x01` serial clock, `0x02` chip select, `0x04` data in to the EEPROM, `0x08` data out from it. Byte `0x0f` is unused by the driver. The driver bit-bangs the serial protocol, checking that the words sum to `0xBABA`. | software expectation |
+| MDI control `0x10` | Data in bits 15 to 0, PHY register in bits 20 to 16, PHY address in bits 25 to 21, write command `0x04000000`, read command `0x08000000`, ready bit `0x10000000`. The driver polls ready before and after each command. | software expectation |
+| Early receive count `0x14` | Not used by Linux. The data sheet says it reads the number of bytes the receive DMA has passed to host memory (Table 9). | unknown for bits |
+
+Unknown: the per-bit meaning of the flash control word, byte `0x0f`, the status byte's CU state bits and the MDI interrupt-enable bit.
+They would be settled by the developer manual, which the Library does not now hold, or by a register read on a real chip.
 
 ## Reset values
 
@@ -73,7 +107,7 @@ Established (data sheet pin description): the chip uses little-endian byte order
 
 ## Error behaviour
 
-- A CB or RFD's status word carries completion and ok bits; the chip posts the status of the command and receive units in SCB status bytes and raises the interrupt causes in byte 1 (interrupt contract above). Established for the SCB (manual); the per-status error bits of a CB were not recorded here. Unknown, would be settled by the developer manual.
+- A CB or RFD's status word carries completion and ok bits; the chip posts the status of the command and receive units in SCB status bytes and raises the interrupt causes in byte 1 (interrupt contract above). Established for the SCB (manual). Linux tests only the complete (`0x8000`) and ok (`0x2000`) bits of a CB or RFD status, so the per-status error bits are unknown here; the developer manual's command-block status tables or a chip read would settle them.
 - The receive unit goes to "no resources" when it runs out of RFDs (`0x08` in the SCB status byte, Linux `rus_no_res`) and must be restarted by the driver. Software expectation.
 
 ## Timing and ordering
