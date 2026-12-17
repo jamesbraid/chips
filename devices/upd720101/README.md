@@ -44,7 +44,7 @@ Sources, each cited where used:
 | Predecessor with the same structure | µPD720100A (EHCI revision 0.95, parallel IRQ out support) | established as a comparison row (`p.3@S16265EJ4V0DS`); not excluded for the 330 |
 | PCI ids | OHCI functions `1033:0035`; EHCI function `1033:00e0` ("uPD72010x USB 2.0 Controller") | established as `pci.ids` entries for the chip family; inferred for the 330 (no id was printed); software expectation for the Linux quirk match |
 | Class codes | OHCI `0x0c0310`, EHCI `0x0c0320` (Linux binds by class) | software expectation |
-| Ports | 2 to 5, set by a bit in config space; the 330 has two | established for the range; established for the 330's count (`p.70@007-4790-001`) |
+| Ports | 2 to 5, set by a field in config space (five by default); the 330 has two; the Onyx 350's "4-port USB card" has four | established for the range, for the 330's count (`p.70@007-4790-001`) and for the Onyx 350 card's count (guide `007-4632-001`, printed p. 47; that the four are this chip's EHCI ports is inferred) |
 | Port routing | EHCI sees every port; OHCI #1 takes ports 1, 3, 5 and OHCI #2 ports 2, 4 | established (`p.3@S16265EJ4V0DS`) |
 | Interrupts | INTA = OHCI #1, INTB = OHCI #2, INTC = EHCI | established (`p.3@S16265EJ4V0DS`); observed on the 330 as A, B, C |
 | NEC quirks in Linux | one OHCI quirk (restart on unrecoverable error) for `1033:0035`; one EHCI setting (`need_io_watchdog = 0`) for vendor NEC | software expectation |
@@ -164,9 +164,10 @@ Read from the I/O PROM image inside IP35 PROM 6.210 (the gzip image at container
 `0xc000000013000000`, strings only; no code was read): its USB stack is OHCI-only. It carries `usb_ohci_*` and `ohci_bus_attach`
 routines, the message "USB (OHCI interface)" and a keyboard and mouse class driver, and no string naming EHCI, a companion
 controller or a configuration flag (the same scan finds the OHCI strings, so the scan works). **Inferred:** the PROM never writes
-the EHCI CONFIGFLAG register, so a NEC part reaches IRIX with CONFIGFLAG at its reset value. The reset value is 0 by the EHCI
-specification (not held here: software expectation; the Linux EHCI driver writes `FLAG_CF` itself when it starts, `ehci-hcd.c`
-in Linux `db2ddb87143519e20a95aa36c60b36107b736a58`), which routes every port to the companion OHCI cores until a driver sets it.
+the EHCI CONFIGFLAG register, so a NEC part reaches IRIX with CONFIGFLAG at its reset value. That value is 0 (established, user's
+manual p. 84, in the table below; it agrees with the EHCI specification), which routes every port to the companion OHCI cores
+until a driver sets it (the Linux EHCI driver writes `FLAG_CF` itself when it starts, `ehci-hcd.c` in Linux
+`db2ddb87143519e20a95aa36c60b36107b736a58`, software expectation).
 This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
 
 ### The user's manual: EHCI BAR size, `HCCPARAMS`, `HCSPARAMS`, `CONFIGFLAG` (established)
@@ -200,6 +201,13 @@ Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the p
   the operational register bit layout is not transcribed here; unknown, would be settled by the EHCI 1.0 specification or
   the chip's user's manual register chapter.
 - **PCI configuration:** per function in the user's manual, Tables 4-6 (OHCI) and 4-23 (EHCI), pp. 36 and 52.
+- **Port count a model should present.** The chip's EHCI `N_PORTS` follows the `Port No` field of the PCI `EXT1` register
+  (5, 4, 3 or 2), five by default (user's manual p. 52 and p. 76; established). A model has to pick one: two matches the
+  Altix 330, four the Onyx 350 card. The QEMU `nec-ehci` model presents four root ports and `nec-ohci` two per OHCI function,
+  following the Onyx 350 card (QEMU manual page `nec-usb-hcd`, approximation). It differs from the chip in two ways the
+  guest can see: the chip's `HCSP_PORTROUTE` gives OHCI 1 the odd ports and OHCI 2 the even ones (`0x01010`), where QEMU's
+  companion link gives the first OHCI ports 1 and 2 and the second ports 3 and 4; and its `HCSPARAMS` has the port-power
+  control and port-routing-rule bits set, which the QEMU core leaves clear (so its `HCSPARAMS` reads `0x2204` where the chip's four-port value would be `0x2394`, inferred from the five-port default).
 - This repository has no `registers.toml` for the part.
 
 ## Reset values
@@ -272,8 +280,14 @@ NEC (software expectation; see "What the Linux drivers do with a NEC part"). The
 ## Board wiring
 
 On the Altix 330 the part sits on a 33 MHz PCI segment behind a bridge (bus `d0`, device 2), with two USB type A ports
-and INTA, INTB and INTC unshared (see the Short answer table and "What the real 330 showed"). The IO9 and Onyx 350
-cases are in the user's manual section above.
+and INTA, INTB and INTC unshared (see the Short answer table and "What the real 330 showed").
+
+On the Onyx 350 the part, if it is this chip, is the "4-port USB card" the base module's guide lists among its factory
+PCI boards (`007-4632-001`, printed p. 47; established for the card, inferred for the chip). A published Onyx 350
+inventory lists `1033:0035` twice and `1033:00e0` once in one group printed "PCI slot 2", with two OHCI USB controllers
+(observed). The user's manual section above gives only the chip's own defaults for pins and ports, so whether the card
+straps four ports, its serial ROM contents and its interrupt wiring are unknown; an `lspci -vv` of the card would settle
+them. The IO9 carries no USB host in any held source. The QEMU `nec-usb-hcd` manual page models the card with four ports.
 
 ## Behaviour checklist
 
@@ -304,6 +318,6 @@ Checklist: complete
 | Subsystem ids and serial-ROM contents of the 330's part (the revisions and BAR sizes of the chip are in the manual tables above) | the same `lspci -vv` |
 | Enabled port count and which ports are wired out | `/sys/bus/usb/devices/usb*/maxchild` of a 330; `HCSPARAMS` |
 | `N_PCC`, and NDP of each OHCI core | register dump of a 330 (`ohci-pci` debugfs, `ehci_dbg`) |
-| Which firmware sets the 30 MHz or 48 MHz clock | the PROM's PCI initialisation of this device |
+| Which firmware sets the 30 MHz or 48 MHz clock, and how | the 330 PROM's PCI initialisation of this device (no 330 PROM image is held; the IP35 PROM never touches the EHCI function), or the board's serial-ROM contents |
 
 Not yet independently reviewed.
