@@ -71,8 +71,9 @@ enabled, follows the low-strap case (inferred).
   the two-port write leaves. The specification's reset column calls the descriptor registers "Power-On Reset" (sections 7.4.1, 7.4.2),
   which permits this; its prose on USBRESET (section 5.1.2.1) and HcControl (section 7.1.2) says the root hub is reset. The USS-312 data sheet has one reset column per register and none for USBRESET, so it does not settle the point (Table 46).
 - **Port power reset check** (software expectation). After USBRESET, a controller reset and USBOPERATIONAL the test requires both
-  HcRhPortStatus registers to read zero, so port power must be off after that reset. The diagnostic's own mask for descriptor A covers
-  only bits 25 and 24 of PowerOnToPowerGoodTime (`0x03001b00`); bits 31 to 26 are writable on the specification's authority alone
+  HcRhPortStatus registers to read zero, so port power must be off after that reset. The diagnostic's own mask for descriptor A is `0x03001b00`: bits 25 and 24 of PowerOnToPowerGoodTime, plus
+  PowerSwitchingMode (bit 8), NoPowerSwitching (bit 9), OverCurrentProtectionMode (bit 11) and NoOverCurrentProtection
+  (bit 12). Bits 31 to 26 of the time are writable on the specification's authority alone
   (section 7.4.1, printed pp. 124 and 125).
 - **Root hub descriptor A.** The specification makes the power-switching and over-current fields, and the
   power-on-to-power-good time, driver-written. The board test writes zero and reads them back under mask `0x03001b00`.
@@ -231,7 +232,7 @@ Checklist: complete
 ## Not known
 
 - Whether the board ties the part's PMIENABLE strap high (Status reset `0x0210` rather than `0x0200`).
-- Whether the IO-8 firmware writes the subsystem identity fields, and the subsystem values a fitted part reports.
+- Whether the IO-8 firmware writes the subsystem identity fields, and the subsystem values a fitted part reports. Route: the stand-alone USB driver is in the BaseIO monitor ELF, a gzip stream at offset `0x8cbb0` of `ip35prom.img` (load address `0xc000000013000000`, strings such as `Attaching bus with ohci registers at` at image offset `0xfefc8`); the routines that touch configuration register `0x4C` and the root hub registers have not been located in it yet.
 - Which PCI Status bits and signals the part raises when it stops the list on an unrecoverable error.
 - What a driver write to the frame number register does while the controller is operational.
 - Which bits of the four fields the board test's narrower masks cover the part keeps.
@@ -239,5 +240,5 @@ Checklist: complete
 - What a power command does while NoPowerSwitching is set.
 - Which Fuel boards carry this part: an IRIX inventory of an IP34 `030-1707-003` revision G lists it, and the Fuel guide names a USS-312, but a Fuel running OpenBSD reports an [OPTi 82C861](../opti_82c861/README.md) at the same device. The revision split is not known beyond two boards.
 - Why the part needs the larger retry hold and the smaller Hub read-response prescale IRIX sets (the fields themselves are identified above).
-- Whether the IO-8 firmware's own USB driver repeats the IRIX set-up (the stand-alone driver inside the I/O PROM was not read).
+- Whether the IO-8 firmware's own USB driver repeats the IRIX set-up (the stand-alone driver inside the I/O PROM was not read; see the route in the subsystem item above).
 - Whether the two-port count holds on every board that carries the part.
