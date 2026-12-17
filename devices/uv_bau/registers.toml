@@ -2,8 +2,8 @@ unit = "uv_bau"
 prefix = "UV_BAU"
 title = "UV broadcast assist unit (BAU): descriptor, payload queue and constants"
 doc = "The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is inferred."
-from = "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
-public_from = ["Linux v5.4 SGI UV"]
+from = "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+public_from = ["Linux v5.3 SGI UV"]
 
 [c]
 offset_macro = "bare"
@@ -59,3 +59,78 @@ sequence = { bits = [29, 14], grade = "established", doc = "Message sequence num
 chaining = { bits = [30, 30], grade = "established", doc = "Next descriptor is part of this activation." }
 multilevel = { bits = [31, 31], grade = "established", doc = "Multilevel multicast format; zero for TLB shootdowns." }
 command = { bits = [63, 56], grade = "established", doc = "Message type, the endpoint interrupt command." }
+
+[words.DESC_HDR_UV1_LO]
+width = 64
+grade = "established"
+doc = "Low dword of the UV1 message header (header bits 63:0). Only fields the driver sets or reads are listed; the rest are reserved or payload."
+[words.DESC_HDR_UV1_LO.fields]
+dest_subnodeid = { bits = [5, 0], grade = "established", doc = "Must be 0x10, the local block." }
+base_dest_nasid = { bits = [20, 6], grade = "established", doc = "Nasid of the first destination in the distribution vector." }
+command = { bits = [28, 21], grade = "established", doc = "Message type, 0x38 for the endpoint interrupt." }
+sequence = { bits = [56, 41], grade = "established", doc = "Message sequence number." }
+replied_to = { bits = [58, 58], grade = "established", doc = "Sent as 0; the destination sets it when it has answered." }
+msg_type = { bits = [61, 59], grade = "established", doc = "Software message type." }
+canceled = { bits = [62, 62], grade = "established", doc = "Message canceled; the resource is to be freed." }
+
+[words.DESC_HDR_UV1_HI]
+width = 64
+grade = "established"
+doc = "High dword of the UV1 message header, bit positions counted from the dword (header bit minus 64)."
+[words.DESC_HDR_UV1_HI.fields]
+swack_flag = { bits = [25, 25], grade = "established", doc = "Destination interrupt waits for a software acknowledge." }
+int_both = { bits = [37, 37], grade = "established", doc = "Interrupt both sockets of the destination hub; the driver sets it." }
+fairness = { bits = [40, 38], grade = "established", doc = "Usually zero." }
+multilevel = { bits = [41, 41], grade = "established", doc = "Multilevel multicast format; zero for TLB shootdowns." }
+chaining = { bits = [42, 42], grade = "established", doc = "Next descriptor is part of this activation." }
+
+[words.DESC_PAYLOAD_DW0]
+width = 64
+grade = "established"
+doc = "First payload dword, all generations."
+[words.DESC_PAYLOAD_DW0.fields]
+address = { bits = [63, 0], grade = "established", doc = "Page address, or all ones for all TLBs of the cpu." }
+
+[words.DESC_PAYLOAD_DW1_UV123]
+width = 64
+grade = "established"
+doc = "Second payload dword on UV1 to UV3; the upper 32 bits are unused."
+[words.DESC_PAYLOAD_DW1_UV123.fields]
+sending_cpu = { bits = [15, 0], grade = "established", doc = "Cpu that sent the message." }
+acknowledge_count = { bits = [31, 16], grade = "established", doc = "Cpus on the destination hub that received the interrupt." }
+
+[words.DESC_PAYLOAD_DW1_UV4]
+width = 64
+grade = "established"
+doc = "Second payload dword on UV4."
+[words.DESC_PAYLOAD_DW1_UV4.fields]
+sending_cpu = { bits = [15, 0], grade = "established", doc = "Cpu that sent the message." }
+acknowledge_count = { bits = [31, 16], grade = "established", doc = "Cpus on the destination hub that received the interrupt." }
+qualifier = { bits = [63, 40], grade = "inferred", doc = "Set by the source to DESC_QUALIFIER so the destination can check the origin; position from the declared bitfield order after an 8-bit reserved field." }
+
+[words.PQ_ENTRY_DW0]
+width = 64
+grade = "established"
+doc = "Destination queue entry, bytes 0 to 7. An entry is 32 bytes; bytes 24 to 31 are unused."
+[words.PQ_ENTRY_DW0.fields]
+address = { bits = [63, 0], grade = "established", doc = "Page address, or all ones for all TLBs of the cpu." }
+
+[words.PQ_ENTRY_DW1]
+width = 64
+grade = "established"
+doc = "Destination queue entry, bytes 8 to 15."
+[words.PQ_ENTRY_DW1.fields]
+sending_cpu = { bits = [15, 0], grade = "established", doc = "Cpu that sent the message." }
+acknowledge_count = { bits = [31, 16], grade = "established", doc = "Filled in by the destination." }
+replied_to = { bits = [32, 32], grade = "inferred", doc = "Sent as 0 by the source; position from the declared bitfield order in byte 12." }
+msg_type = { bits = [35, 33], grade = "inferred", doc = "Software message type; position from the declared bitfield order." }
+canceled = { bits = [36, 36], grade = "inferred", doc = "Sent as 0 by the source; position from the declared bitfield order." }
+swack_vec = { bits = [63, 56], grade = "established", doc = "Software acknowledge resource vector, written by the hub; the driver treats a nonzero value as a valid message." }
+
+[words.PQ_ENTRY_DW2]
+width = 64
+grade = "established"
+doc = "Destination queue entry, bytes 16 to 23."
+[words.PQ_ENTRY_DW2.fields]
+sequence = { bits = [15, 0], grade = "established", doc = "Message sequence number." }
+number_of_cpus = { bits = [63, 32], grade = "established", doc = "Filled in at the destination." }

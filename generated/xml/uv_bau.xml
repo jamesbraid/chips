@@ -2,10 +2,10 @@
 <!-- generated from devices/uv_bau/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2daabcb00ca4cf0ccb9e7ae19034116a669196719e08dfd2559a070a278bfaa3 -->
-<genxml unit="uv_bau" prefix="UV_BAU" title="UV broadcast assist unit (BAU): descriptor, payload queue and constants" from="Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+<!-- input sha256 d377c8f628994985cd0bc5f98842eecd64b91940feb0730424fd3e886d92cc4d -->
+<genxml unit="uv_bau" prefix="UV_BAU" title="UV broadcast assist unit (BAU): descriptor, payload queue and constants" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
   <doc>The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is inferred.</doc>
-  <struct name="DESC_HDR_HI" size="8" grade="established" from="Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+  <struct name="DESC_HDR_HI" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
     <doc>High dword of the UV2 and UV3 message header, bit positions counted from the dword (header bit minus 64).</doc>
     <field name="command" start="56" size="8" type="uint" grade="established"/>
     <field name="multilevel" start="31" size="1" type="uint" grade="established"/>
@@ -13,7 +13,7 @@
     <field name="sequence" start="14" size="16" type="uint" grade="established"/>
     <field name="fairness" start="11" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="DESC_HDR_LO" size="8" grade="established" from="Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+  <struct name="DESC_HDR_LO" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
     <doc>Low dword of the UV2 and UV3 message header (descriptor bytes 0x30 to 0x37, the message header at the top of the 64-byte descriptor). Only fields the driver sets or reads are listed; the rest are reserved or payload.</doc>
     <field name="swack_flag" start="52" size="1" type="uint" grade="established"/>
     <field name="canceled" start="25" size="1" type="uint" grade="established"/>
@@ -21,6 +21,57 @@
     <field name="replied_to" start="21" size="1" type="uint" grade="established"/>
     <field name="dest_subnodeid" start="15" size="5" type="uint" grade="established"/>
     <field name="base_dest_nasid" start="0" size="15" type="uint" grade="established"/>
+  </struct>
+  <struct name="DESC_HDR_UV1_HI" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>High dword of the UV1 message header, bit positions counted from the dword (header bit minus 64).</doc>
+    <field name="chaining" start="42" size="1" type="uint" grade="established"/>
+    <field name="multilevel" start="41" size="1" type="uint" grade="established"/>
+    <field name="fairness" start="38" size="3" type="uint" grade="established"/>
+    <field name="int_both" start="37" size="1" type="uint" grade="established"/>
+    <field name="swack_flag" start="25" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="DESC_HDR_UV1_LO" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>Low dword of the UV1 message header (header bits 63:0). Only fields the driver sets or reads are listed; the rest are reserved or payload.</doc>
+    <field name="canceled" start="62" size="1" type="uint" grade="established"/>
+    <field name="msg_type" start="59" size="3" type="uint" grade="established"/>
+    <field name="replied_to" start="58" size="1" type="uint" grade="established"/>
+    <field name="sequence" start="41" size="16" type="uint" grade="established"/>
+    <field name="command" start="21" size="8" type="uint" grade="established"/>
+    <field name="base_dest_nasid" start="6" size="15" type="uint" grade="established"/>
+    <field name="dest_subnodeid" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="DESC_PAYLOAD_DW0" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>First payload dword, all generations.</doc>
+    <field name="address" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="DESC_PAYLOAD_DW1_UV123" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>Second payload dword on UV1 to UV3; the upper 32 bits are unused.</doc>
+    <field name="acknowledge_count" start="16" size="16" type="uint" grade="established"/>
+    <field name="sending_cpu" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="DESC_PAYLOAD_DW1_UV4" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>Second payload dword on UV4.</doc>
+    <field name="qualifier" start="40" size="24" type="uint" grade="inferred"/>
+    <field name="acknowledge_count" start="16" size="16" type="uint" grade="established"/>
+    <field name="sending_cpu" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="PQ_ENTRY_DW0" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>Destination queue entry, bytes 0 to 7. An entry is 32 bytes; bytes 24 to 31 are unused.</doc>
+    <field name="address" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="PQ_ENTRY_DW1" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>Destination queue entry, bytes 8 to 15.</doc>
+    <field name="swack_vec" start="56" size="8" type="uint" grade="established"/>
+    <field name="canceled" start="36" size="1" type="uint" grade="inferred"/>
+    <field name="msg_type" start="33" size="3" type="uint" grade="inferred"/>
+    <field name="replied_to" start="32" size="1" type="uint" grade="inferred"/>
+    <field name="acknowledge_count" start="16" size="16" type="uint" grade="established"/>
+    <field name="sending_cpu" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="PQ_ENTRY_DW2" size="8" grade="established" from="Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)">
+    <doc>Destination queue entry, bytes 16 to 23.</doc>
+    <field name="number_of_cpus" start="32" size="32" type="uint" grade="established"/>
+    <field name="sequence" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <constant name="DESC_BYTES" value="0x40" grade="established"/>
   <constant name="DESC_QUALIFIER" value="0x534749" grade="established"/>

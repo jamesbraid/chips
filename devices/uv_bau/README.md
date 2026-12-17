@@ -5,8 +5,8 @@ Also known as / searched as: UV BAU, broadcast assist unit, TLB shootdown assist
 The BAU sends one message to many hubs at once and tracks acknowledgements. Linux uses it to broadcast TLB shootdowns
 to the processors of other blades. Registers sit in the hub maps ([uv1](../uv1/README.md) to [uv4](../uv4/README.md);
 names starting `lb_bau_` and `bau_`); [registers.toml](registers.toml) here holds the descriptor and queue layouts and
-constants. Source: Linux v5.4 `arch/x86/include/asm/uv/uv_bau.h` and `arch/x86/platform/uv/tlb_uv.c` (GPL, SGI-written;
-removed from later kernels). Grades are **established** for what the driver programs and **inferred** where a position
+constants. Source: Linux v5.3 `arch/x86/include/asm/uv/uv_bau.h` and `arch/x86/platform/uv/tlb_uv.c` (GPL, SGI-written;
+only v5.3 was read, and the driver is absent from later kernels). Every `linux-5.3` citation on this page is the same tree. Grades are **established** for what the driver programs and **inferred** where a position
 follows from bitfield order. UV5 has no BAU registers in the header.
 
 ## Registers the driver touches
@@ -42,12 +42,72 @@ follows from bitfield order. UV5 has no BAU registers in the header.
 
 ## Message formats
 
-Distribution vector, 32 bytes: one bit per destination, even node ids from the base. Header, 16 bytes (the UV1 form
-differs from the UV2 and UV3 form; only the UV2 and UV3 form is in [registers.toml](registers.toml)). Payload, 16 bytes with 12 usable: the address (or all
-TLBs), sending cpu, ack count; UV4 adds a 24-bit qualifier the source sets to the value for the ASCII string SGI. The
-UV1 header, the payload words and the queue entry layout are not yet in the register file. The
-queue entry carries the address, sender, ack count filled in by hardware, replied-to bit, message type, cancel bit, the
-software-ack vector and the sequence number.
+The activation descriptor is 64 bytes: a 32-byte distribution vector, a 16-byte message header and a 16-byte payload.
+The driver's comments put the payload at bytes 0x20 to 0x2f and the header at 0x30 to 0x3f, while the struct declares
+the header first; which is right is open ([questions/uv-open.md](../../questions/uv-open.md) item 3). Positions below
+are from the driver's bit comments and bitfield order (linux-5.3 `uv_bau.h`).
+
+Distribution vector, 32 bytes: one bit per destination, even node ids from the base.
+
+**Header, UV2 and UV3 form:** [registers.toml](registers.toml) (`DESC_HDR_LO`, `DESC_HDR_HI`).
+
+**Header, UV1 form** (`DESC_HDR_UV1_LO`, `DESC_HDR_UV1_HI`), header bit numbers:
+
+| Bits | Field | Notes |
+|---|---|---|
+| 5:0 | dest_subnodeid | 0x10, the local block (5 bits wide on UV2 and UV3, at 19:15) |
+| 20:6 | base_dest_nasid | nasid of the first bit of the distribution vector (bits 14:0 on UV2 and UV3) |
+| 28:21 | command | 0x38 on UV1, the endpoint interrupt message (bits 127:120 on UV2 and UV3, 0x28) |
+| 40:29 | reserved | must be zero |
+| 56:41 | sequence | message sequence number |
+| 58 | replied_to | sent as 0; the destination sets it |
+| 61:59 | msg_type | software message type |
+| 62 | canceled | message canceled, resource to be freed |
+| 57 | reserved | must be zero |
+| 81:63 | payload bits | not used by the driver; bits 58 to 81 are copied into queue bytes 12 to 14 |
+| 88:82, 95:90, 100:96 | reserved | must be zero |
+| 89 | swack_flag | destination interrupt waits for a software acknowledge; the driver sets it |
+| 101 | int_both | interrupt both sockets of the hub; the driver sets it (UV2 and later use `bau_data_broadcast`) |
+| 104:102 | fairness | usually zero |
+| 105 | multilevel | zero for TLB shootdowns |
+| 106 | chaining | next descriptor is part of this activation |
+| 127:107 | reserved | must be zero |
+
+**Payload, 16 bytes with 12 usable:**
+
+| Bytes | Field | UV1 to UV3 | UV4 |
+|---|---|---|---|
+| 0 to 7 | address | page address, or all TLBs | same |
+| 8 to 9 | sending_cpu | cpu that sent the message | same |
+| 10 to 11 | acknowledge_count | filled in by the destination | same |
+| 12 to 15 | qualifier | not present | bits 7:0 reserved, bits 31:8 the qualifier |
+
+The UV4 qualifier is a 24-bit value, bits 63:40 of the second payload dword, that the source sets to 0x534749, the
+ASCII letters "SGI", so the destination can check the origin (positions inferred from the declared bitfield order;
+the value is established from the driver). Words: `DESC_PAYLOAD_DW0`, `DESC_PAYLOAD_DW1_UV123`,
+`DESC_PAYLOAD_DW1_UV4`.
+
+**Queue entry, 32 bytes** (`PQ_ENTRY_DW0` to `PQ_ENTRY_DW2`; dword 3 unused). Byte 15 is written by the hub, the
+rest comes from the payload and header bits above. The same entry struct is used on UV4 (linux-5.3 `tlb_uv.c`
+`pq_init`):
+
+| Bytes | Field | Source |
+|---|---|---|
+| 0 to 7 | address | payload |
+| 8 to 9 | sending_cpu | payload |
+| 10 to 11 | acknowledge_count | filled in by the destination |
+| 12 | replied_to (bit 0), msg_type (bits 3:1), canceled (bit 4) | header bits 58 to 62; bits 7:5 unused |
+| 13 to 14 | unused | header payload bits |
+| 15 | swack_vec | written by the hub, the software-ack resource vector |
+| 16 to 17 | sequence | header |
+| 18 to 19 | unused | |
+| 20 to 23 | number_of_cpus | filled in at the destination |
+| 24 to 31 | unused | |
+
+The queue is 20 entries from a 32-byte-aligned base, all zero after init (message type no-op). Before UV4 the
+`first` register holds the home node number at bit 49 over the queue's offset and the kernel keeps the tail; on UV4
+`first` and `last` hold socket physical addresses of the first and last entry and the hub keeps the tail (software
+expectation, `pq_init`).
 
 ## Hardware bugs the driver works around
 
@@ -59,9 +119,11 @@ Software expectations from the driver's own comments (linux-5.3 `tlb_uv.c`, `uv_
 
 ## Unknown
 
-Status encodings of the UV4 hardware queue, the meaning of header fields the driver always writes zero, and the
-bit-level contract of the three status registers (the driver reads them through helpers whose bits agree with the
-register maps). See [questions/uv-open.md](../../questions/uv-open.md).
+Queue status on UV4 beyond what the driver reads (it uses the UV2 descriptor status codes there and reads only the
+software-ack byte of a queue entry), the hub-side interpretation of descriptor and queue byte order, the meaning of
+header fields the driver always writes zero, and the bit-level contract of the three status registers (the driver
+reads them through helpers whose bits agree with the register maps). A UV hub reference or a descriptor trace from a
+UV system would settle them. See [questions/uv-open.md](../../questions/uv-open.md).
 
 ## Behaviour checklist
 

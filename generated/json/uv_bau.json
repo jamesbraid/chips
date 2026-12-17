@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2daabcb00ca4cf0ccb9e7ae19034116a669196719e08dfd2559a070a278bfaa3",
+ "input_sha256": "d377c8f628994985cd0bc5f98842eecd64b91940feb0730424fd3e886d92cc4d",
  "schema": "defs-flat/1",
  "source": "devices/uv_bau/registers.toml",
  "profile": "public",
@@ -12,7 +12,7 @@
    "name": "DESC_HDR_HI",
    "width": 64,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -21,7 +21,7 @@
    "hi": 63,
    "lo": 56,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -30,7 +30,7 @@
    "hi": 31,
    "lo": 31,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -39,7 +39,7 @@
    "hi": 30,
    "lo": 30,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -48,7 +48,7 @@
    "hi": 29,
    "lo": 14,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -57,7 +57,7 @@
    "hi": 13,
    "lo": 11,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -65,7 +65,7 @@
    "name": "DESC_HDR_LO",
    "width": 64,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -74,7 +74,7 @@
    "hi": 52,
    "lo": 52,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -83,7 +83,7 @@
    "hi": 25,
    "lo": 25,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -92,7 +92,7 @@
    "hi": 24,
    "lo": 22,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -101,7 +101,7 @@
    "hi": 21,
    "lo": 21,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -110,7 +110,7 @@
    "hi": 19,
    "lo": 15,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -119,7 +119,314 @@
    "hi": 14,
    "lo": 0,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "DESC_HDR_UV1_HI",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_HI.chaining",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_HI.multilevel",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_HI.fairness",
+   "hi": 40,
+   "lo": 38,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_HI.int_both",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_HI.swack_flag",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "DESC_HDR_UV1_LO",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.canceled",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.msg_type",
+   "hi": 61,
+   "lo": 59,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.replied_to",
+   "hi": 58,
+   "lo": 58,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.sequence",
+   "hi": 56,
+   "lo": 41,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.command",
+   "hi": 28,
+   "lo": 21,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.base_dest_nasid",
+   "hi": 20,
+   "lo": 6,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_HDR_UV1_LO.dest_subnodeid",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "DESC_PAYLOAD_DW0",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_PAYLOAD_DW0.address",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "DESC_PAYLOAD_DW1_UV123",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_PAYLOAD_DW1_UV123.acknowledge_count",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_PAYLOAD_DW1_UV123.sending_cpu",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "DESC_PAYLOAD_DW1_UV4",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_PAYLOAD_DW1_UV4.qualifier",
+   "hi": 63,
+   "lo": 40,
+   "grade": "inferred",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_PAYLOAD_DW1_UV4.acknowledge_count",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "DESC_PAYLOAD_DW1_UV4.sending_cpu",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "PQ_ENTRY_DW0",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW0.address",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "PQ_ENTRY_DW1",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW1.swack_vec",
+   "hi": 63,
+   "lo": 56,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW1.canceled",
+   "hi": 36,
+   "lo": 36,
+   "grade": "inferred",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW1.msg_type",
+   "hi": 35,
+   "lo": 33,
+   "grade": "inferred",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW1.replied_to",
+   "hi": 32,
+   "lo": 32,
+   "grade": "inferred",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW1.acknowledge_count",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW1.sending_cpu",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "word",
+   "name": "PQ_ENTRY_DW2",
+   "width": 64,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW2.number_of_cpus",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+  },
+  {
+   "unit": "uv_bau",
+   "kind": "field",
+   "name": "PQ_ENTRY_DW2.sequence",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -128,7 +435,7 @@
    "value": 64,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -137,7 +444,7 @@
    "value": 5457737,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -146,7 +453,7 @@
    "value": 256,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -155,7 +462,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -164,7 +471,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -173,7 +480,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -182,7 +489,7 @@
    "value": 3,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -191,7 +498,7 @@
    "value": 8,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -200,7 +507,7 @@
    "value": 16,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -209,7 +516,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -218,7 +525,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -227,7 +534,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -236,7 +543,7 @@
    "value": 64,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -245,7 +552,7 @@
    "value": 49,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -254,7 +561,7 @@
    "value": 20,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -263,7 +570,7 @@
    "value": 32,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -272,7 +579,7 @@
    "value": 8,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -281,7 +588,7 @@
    "value": 56,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -290,7 +597,7 @@
    "value": 9,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -299,7 +606,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -308,7 +615,7 @@
    "value": 7,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -317,7 +624,7 @@
    "value": 5,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -326,7 +633,7 @@
    "value": 4,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -335,7 +642,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -344,7 +651,7 @@
    "value": 6,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -353,7 +660,7 @@
    "value": 40,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   },
   {
    "unit": "uv_bau",
@@ -362,7 +669,7 @@
    "value": 15,
    "count": 1,
    "grade": "established",
-   "from": "Linux v5.4 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
+   "from": "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
   }
  ]
 }
