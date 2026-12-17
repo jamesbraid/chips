@@ -143,7 +143,7 @@ feature is unknown (already listed under Unknowns).
 ## Receive
 
 **Established** (8003 data sheet pp. 4-3, 4-4, 4-7, 4-8). The receive FIFO must be serviced every 800 ns on
-average to avoid overflow. **FIFO depth: 16 bytes, established.** The SEEQ data book's application brief "DMA Interconnection to the 8003" (printed
+average to avoid overflow. **FIFO depth: 16 bytes, inferred** (vendor application brief only; the data sheet pages do not state it). The SEEQ data book's application brief "DMA Interconnection to the 8003" (printed
 page 8-23, PDF page 567 of `seeq-1990-data-book.pdf`) says the 8003 has transmit and receive FIFOs 16 bytes deep, so it
 must transfer data at least once every 12.8 microseconds when active (16 x 800 ns). The MD400024/C block diagram
 (first page, p. 1-1) is the datasheet's second cite for the depth; that scan is not text-searchable and was not
@@ -171,7 +171,7 @@ its receive FIFO and carry on with the next frame; an RxDC later in the frame ma
 with its late-discard bit. The status byte HPC3 appends to each received frame in memory is the low byte of HPC3's receive
 control register: SEEQ status bits 5:0, HPC3's late-discard bit 6, and SEEQ bit 7 (**inferred**, from the HPC3 spec
 pp. 15 and 39 to 40 and from the IRIX driver, which treats a byte with bit 6 set and bits 5:0 clear as a late receive
-discard). For a good frame received with the IRIX enables the trailing byte is therefore expected to be `0x30` (bit 5
+discard; the HPC3 specification pages were not re-read in this pass (no copy is in this checkout or the Library text index), so a capture of a received frame's trailing byte would settle it). For a good frame received with the IRIX enables the trailing byte is therefore expected to be `0x30` (bit 5
 good frame; bit 4 end of frame set, **inferred** from the data sheet's "any type of frame except overflow"; bit 7
 **inferred** clear, because the status was new when HPC3 copied it). Unconfirmed against any capture.
 
