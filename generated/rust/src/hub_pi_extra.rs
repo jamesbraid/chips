@@ -1,7 +1,7 @@
 // @generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4267fa24107e5f69e232ca87b27cc846e8018fa441d21a2a52e3cd51cab0cb0d
+// input sha256 b7e650a8c26903cc1926e89c9457ddfcc1c4dba140766f12c21a0341f6d5b34d
 // Hub processor interface registers, bit layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1334,7 +1334,7 @@ pub mod pi_err_status1_a {
         }
     }
 }
-/// Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. (established)
+/// Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. The held code only stores zero to this address;  (established)
 pub mod pi_err_status1_a_rclr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x448;
@@ -1634,7 +1634,7 @@ pub mod pi_err_status1_b {
         }
     }
 }
-/// Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. (established)
+/// Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. The held code only stores zero to this address;  (established)
 pub mod pi_err_status1_b_rclr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x468;

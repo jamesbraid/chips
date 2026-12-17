@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4267fa24107e5f69e232ca87b27cc846e8018fa441d21a2a52e3cd51cab0cb0d -->
+<!-- input sha256 b7e650a8c26903cc1926e89c9457ddfcc1c4dba140766f12c21a0341f6d5b34d -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
@@ -50,11 +50,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `pi_err_status0_a` | 0x430 | r | 64 |  |  | unknown | established | census: 5 sites, 4 routines |
 | `pi_err_status0_a_rclr` | 0x438 | r | 64 |  |  | unknown | established |  |
 | `pi_err_status1_a` | 0x440 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
-| `pi_err_status1_a_rclr` | 0x448 | w | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
+| `pi_err_status1_a_rclr` | 0x448 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `pi_err_status0_b` | 0x450 | r | 64 |  |  | unknown | established | census: 5 sites, 4 routines |
 | `pi_err_status0_b_rclr` | 0x458 | r | 64 |  |  | unknown | established |  |
 | `pi_err_status1_b` | 0x460 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
-| `pi_err_status1_b_rclr` | 0x468 | w | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
+| `pi_err_status1_b_rclr` | 0x468 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `pi_spool_cmp_a` | 0x470 | rw | 64 |  |  | unknown | established |  |
 | `pi_spool_cmp_b` | 0x478 | rw | 64 |  |  | unknown | established |  |
 | `pi_crb_timeout_a` | 0x480 | w | 64 |  |  | unknown | established |  |
@@ -341,7 +341,7 @@ Clear-on-read alias of error status 0 for processor A, named PI_ERR_STATUS0_A_RC
 
 ### Register `pi_err_status1_a_rclr`
 
-Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits.
+Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. The held code only stores zero to this address; access is read because a read clears the register.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -393,7 +393,7 @@ Clear-on-read alias of error status 0 for processor B, named PI_ERR_STATUS0_B_RC
 
 ### Register `pi_err_status1_b_rclr`
 
-Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits.
+Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. The held code only stores zero to this address; access is read because a read clears the register.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

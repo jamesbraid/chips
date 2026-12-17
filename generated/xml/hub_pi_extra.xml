@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4267fa24107e5f69e232ca87b27cc846e8018fa441d21a2a52e3cd51cab0cb0d -->
+<!-- input sha256 b7e650a8c26903cc1926e89c9457ddfcc1c4dba140766f12c21a0341f6d5b34d -->
 <genxml unit="hub_pi_extra" prefix="HUB" title="Hub processor interface registers, bit layouts and constants outside the census" from="public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)">
   <enum name="pi_calias_size">
     <value name="size_none" value="0" grade="established"/>
@@ -231,8 +231,8 @@
     <field name="toutcnt" start="21" size="8" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="spool" start="0" size="21" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
   </struct>
-  <struct name="PI_ERR_STATUS1_A_RCLR" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x448" access="w" reset="unknown">
-    <doc>Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits.</doc>
+  <struct name="PI_ERR_STATUS1_A_RCLR" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x448" access="r" reset="unknown">
+    <doc>Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. The held code only stores zero to this address; access is read because a read clears the register.</doc>
     <field name="msgsrc" start="53" size="11" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="crbstat" start="43" size="10" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="wrbrrb" start="42" size="1" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
@@ -269,8 +269,8 @@
     <field name="toutcnt" start="21" size="8" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="spool" start="0" size="21" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
   </struct>
-  <struct name="PI_ERR_STATUS1_B_RCLR" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x468" access="w" reset="unknown">
-    <doc>Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits.</doc>
+  <struct name="PI_ERR_STATUS1_B_RCLR" size="8" grade="established" from="census: 2 sites, 2 routines" register="yes" offset="0x468" access="r" reset="unknown">
+    <doc>Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. The held code only stores zero to this address; access is read because a read clears the register.</doc>
     <field name="msgsrc" start="53" size="11" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="crbstat" start="43" size="10" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>
     <field name="wrbrrb" start="42" size="1" type="uint" grade="established" from="public Linux SN0 Hub processor-interface header: field layout and masks"/>

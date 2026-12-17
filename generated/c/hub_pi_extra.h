@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4267fa24107e5f69e232ca87b27cc846e8018fa441d21a2a52e3cd51cab0cb0d */
+/* input sha256 b7e650a8c26903cc1926e89c9457ddfcc1c4dba140766f12c21a0341f6d5b34d */
 /* Hub processor interface registers, bit layouts and constants outside the
  * census */
 #ifndef HUB_GEN_H
@@ -605,9 +605,10 @@
 
 /*
  * Established by the header's comment 'clear on read' for the whole register:
- * the cor mask is all bits.
+ * the cor mask is all bits. The held code only stores zero to this address;
+ * access is read because a read clears the register.
  */
-/* pi_err_status1_a_rclr: w64, reset unknown; census: 2 sites, 2 routines */
+/* pi_err_status1_a_rclr: r64, reset unknown; census: 2 sites, 2 routines */
 #define HUB_PI_ERR_STATUS1_A_RCLR_OFFSET             0x448u /* established */
 #define HUB_PI_ERR_STATUS1_A_RCLR_MSGSRC_SHIFT       53 /* established */
 #define HUB_PI_ERR_STATUS1_A_RCLR_MSGSRC_MASK        0x7ffull
@@ -714,9 +715,10 @@
 
 /*
  * Established by the header's comment 'clear on read' for the whole register:
- * the cor mask is all bits.
+ * the cor mask is all bits. The held code only stores zero to this address;
+ * access is read because a read clears the register.
  */
-/* pi_err_status1_b_rclr: w64, reset unknown; census: 2 sites, 2 routines */
+/* pi_err_status1_b_rclr: r64, reset unknown; census: 2 sites, 2 routines */
 #define HUB_PI_ERR_STATUS1_B_RCLR_OFFSET             0x468u /* established */
 #define HUB_PI_ERR_STATUS1_B_RCLR_MSGSRC_SHIFT       53 /* established */
 #define HUB_PI_ERR_STATUS1_B_RCLR_MSGSRC_MASK        0x7ffull
