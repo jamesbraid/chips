@@ -122,9 +122,9 @@ Nothing in a held document describes R14000 floating-point arithmetic. The R1200
 
 ## Timing and ordering
 
-- Count increments every other processor clock and Compare asserts IP7 on equality (R12000 rule, inferred for the R14000). The R10000 manual's text says Count ticks every other PClk cycle while its figure caption says every processor cycle (R10000 manual p. 244), and the NEC manual repeats both (p. 218), so no manual settles the rate for any family member. IRIX on the Octane calibrates the processor clock by counting Count ticks against a timer and doubling the result, so its code expects half rate: software expectation, for the R10000-family parts that board carries, the R14000 included. Which statement matches silicon is unknown; settled by reading Count against a known clock on a part.
+- A model of the R14000 should tick Count every other processor clock and assert IP7 when Count equals Compare. The rating is software expectation for the rate and inferred for the R14000 itself. The R10000 manual's text says Count ticks every other PClk cycle while its figure caption says every processor cycle (R10000 manual p. 244), and the NEC manual repeats both (p. 218), so no manual settles the rate for any family member. IRIX on the Octane calibrates the processor clock by counting Count ticks against a timer and doubling the result, so its code expects half rate, and so does the IRIX source for the IP27 board (it doubles a Count rate measured against the Hub real-time clock and accepts the result only within 2 MHz of the configured CPU speed); Linux's O2 start-up doubles too. All three are software expectations for R10000-family parts, the R14000 included on the Octane. Which statement matches silicon is unknown; settled by reading Count against a known clock on a part.
 - Branch-likely instructions are always predicted taken, so their delay-slot instruction is always speculatively executed; uncached accesses are never speculative, but cached loads and stores and instruction fetches are, and a speculated store that misses refills the line dirty. Established for the R10000 (UM v1.1 errata, notes to pages 14 and 21 of that edition), inferred for the R14000. This is why non-coherent cached DMA needs care with the xkphys window.
-- Performance counters count two cycles after the event on the R12000 family; software needs a delay instruction between a control write and the first counter write. Inferred for the R14000.
+- Performance counters count two cycles after the event on the R12000 family (NEC UM4 p. 238); software needs a delay instruction between a control write and the first counter write. This is the rule a model of the R14000 should follow: inferred for the R14000, established for the R12000.
 
 ## Revision differences
 
@@ -134,13 +134,13 @@ Nothing in a held document describes R14000 floating-point arithmetic. The R1200
 
 ## Software expectations
 
-- IRIX on IP27 and IP35 reads the secondary-cache syndrome from performance control 0 bits 31:23 on every implementation `0x0f` part. Software expectation; the field's presence on the R14000 is inferred only from this ([the R12000A page](../r12000a_variant/README.md#software-expectations)). Settled by an R14000 manual, or by a control 0 read on a part after a secondary-cache error is injected.
+- IRIX on IP27 and IP35 reads the secondary-cache syndrome from performance control 0 bits 31:23 on every implementation `0x0f` part. Software expectation; the field's presence on the R14000 is inferred only from this ([the R12000A page](../r12000a_variant/README.md#software-expectations)). The IRIX 6.5.7 source for the IP27 board tests only for an R12000 of major revision 3 (the `0xe3x` word) before it reads the field, so the implementation-`0x0f` arm comes from the 6.5.30 binaries alone; the source cannot confirm it. Settled by an R14000 manual, or by a control 0 read on a part after a secondary-cache error is injected.
 - Linux sets the Diagnostic register's global-history bit (bit 26) for the R12000 and R14000 by read-modify-write and gives the R14000 four performance counters. Software expectation.
 - IRIX describes one performance-counter set for the R12000 and R14000.
 
 ## Errata and workarounds
 
-No R14000 errata list is held (title and part-number searches of the Library found none). Settled by an R14000 errata or specification-update sheet with its document number. The R10000 errata through revision 2.5 apply to the R10000 only. The Diagnostic read-modify-write above is the one workaround Linux applies to the part.
+No R14000 errata list is held (title and part-number searches of the Library found none, repeated on 2026-12-17; the Library holds no R14000 or R16000 manual under either name). Settled by an R14000 errata or specification-update sheet with its document number. The R10000 errata through revision 2.5 apply to the R10000 only. The Diagnostic read-modify-write above is the one workaround Linux applies to the part.
 
 ## Board wiring
 
@@ -162,7 +162,7 @@ The processor's boot mode word comes from the board: the Origin 300's 500 MHz an
 - **Origin 300 diagnostics.** The public Origin 300 inventory names `scct`, `nmem` and `System_Level_Test` (IP45 standalone diagnostics) and `scantest`, `slit` and `scan_speedo2` (processor-to-cache and selected scan checks); their processor, memory, coherency and pass criteria are not extracted. Settled by the diagnostics' source or binaries.
 - **Fuel reset word.** No Fuel word is held; the nearest is the Origin 300's 500 MHz table row. Settled by a Fuel `flash` dump.
 - **Which R12000 revision and cache size an Origin 3000 C-brick carries in production.** The closure record names the R12000 360 MHz and R12000A 400 MHz without cache sizes; the listed IP35 PIMM parts (`030-1616-002`, R12000 400 MHz 8 MB; `030-1734-002`, R14000 600 MHz 8 MB) name no 360 MHz variant. Settled by a product boot inventory naming processor revision and PIMM identity, or an Origin 3000 configuration guide.
-- **R14000 raw PRId, FIR and Config reads** from an Origin 300 or Fuel. Settled by a Linux or NetBSD boot line that prints them.
+- **R14000 raw PRId, FIR and Config reads** from an Origin 300 or Fuel. The Origin 300 PROM banner prints `f24` (community captures of three machines, secondhand; [identity page](../r10000_identity/README.md)), which is the PRId low halfword if the PROM prints a CP0 read as [the R16000 page](../r16000/README.md#identity-word-and-printed-revisions) shows for PROM 6.210. No FIR or Config print exists: the Linux and NetBSD trees held here carry no IP35 board port, so no kernel boot line of theirs prints them. Settled by a PROM or diagnostic print of CP1 control register 0 and Config on an Origin 300 or Fuel.
 
 ## Behaviour checklist
 
