@@ -1,9 +1,10 @@
 # IP34 (Fuel) system Timekeeper
 
-The Fuel has a second battery-backed clock and calendar, apart from the Dallas DS1742W that holds
-the L1's state. Public owner observations place it on its own battery-and-crystal assembly, which
+The Fuel is reported to have a second battery-backed clock and calendar, apart from the Dallas DS1742W that public
+sources call the L1's own storage (inferred; the sources disagree about the DS1742W's role, see the [DS1742W page](../../devices/ds1742/README.md)).
+Public owner observations place the second one on its own battery-and-crystal assembly, which
 the observations tie to the system clock and the PROM variables. The fitted part, its capacity and
-its wiring to the IOC3 are unknown. The [DS1742W page](../../devices/ds1742/README.md) covers the L1 part and its
+its wiring to the IOC3 are unknown. The DS1742W page covers the Dallas part and its
 Fuel decoder question.
 
 Each fact carries one label, as on the other chip pages here. **Established** means the
