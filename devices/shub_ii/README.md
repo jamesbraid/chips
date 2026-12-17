@@ -425,8 +425,8 @@ in addition to the boot-path ones; none of them changes what the boot path reads
 Read in Ghidra (IA-64 module, `--sn2-prom --no-analysis`) on `shub1snprom.bin` of snprom 10.54, from the disassembly. Names:
 "2.4" is `include/asm-ia64/sn/sn2/shubio.h` in Linux/MIPS tree at 8ef7d46c (offsets all match; it carries no INIT values for
 the II, so every reset value stays **unknown**); "PROM" is the register-name table of the SHub 1 error decoder
-(records `{name offset:32, field-list word:32, register offset:64}` at `0xffc075c0` to `0xffc08040`, name pool base
-`0xffc08068`; pairing re-derived from `II_IGFX0`).
+(16-byte records `{name offset:32, field-list word:32, register offset:64}` at `0xffc075c0` to `0xffc08040`, name pool base
+`0xffc08068`; pairing re-derived from `II_IGFX0`. The field-list word splits into a 16-bit index and a 16-bit count into the field table on the SHub 2 image, [decoded there](../../platforms/sn2/prom-scratch.md); the same split on this image is inferred, not re-decoded).
 
 The stop at ip `0xffa0e5b0`, b0 `0xffab22d0`, is the `ld8` of `0x8_01c1_0018` called at `0xffab22cc`: IBCT0
 (2.4 `IIO_IBCT0`, PROM `II_IBCT0`; fields `POISON`, `NOTIFY`, `ZEROFILL`, which are 2.4 bits 8, 4 and 0).
@@ -963,7 +963,7 @@ Independent review of the "PROM II setup" section above, the note added to [the 
 | byte order | [How the Itanium sees widget registers](#how-the-itanium-sees-widget-registers) |
 | error behaviour | [CRBs and error capture](#crbs-and-error-capture) and [what an empty window returns](#what-an-empty-window-returns) |
 | timing and ordering | [Completion and ordering](inbound-dma.md#4-completion-and-ordering) and [PIO write ordering](../shub/README.md#pio-write-ordering) |
-| revision differences | [SHub 2 differences](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches): the SHub 2 II layout is not given by the kernel header |
+| revision differences | SHub 2 has no II block (inferred from the SHub 2 firmware's message "SHUB2 does not support XIO I/O." and its lack of II windows; I/O sits behind the TIO chips): [SHub 2 differences](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches). The kernel header gives no SHub 2 II layout. SHub 1 revision 2 or lower gets a different CRB management value from the PROM ([steps 2 and 3](#prom-ii-setup-on-the-main_three-path)) |
 | software expectations | [What the kernel uses](#what-the-kernel-actually-uses) and [the PROM's accesses](#prom-ii-setup-on-the-main_three-path) |
 | pixel formats and arithmetic | Not applicable: the II moves Crosstalk packets and block copies of memory, with no pixel or texel interpretation |
 | algorithms | [Address translation](inbound-dma.md#1-address-translation-on-the-pic-side) and [the PIO window split](#pio-windows) |
