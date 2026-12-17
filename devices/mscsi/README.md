@@ -73,7 +73,7 @@ The board has no register set of its own: its programmable parts are the Bridge 
 - **Interrupts:** each controller raises its PCI interrupt through the Bridge, described on
   [the ISP1040 interrupt section](../isp1040/README.md#interrupts). Each controller's INTA goes to the Bridge pin
   matching its device number, the Bridge's ordinary per-slot rule (inferred: the same rule as the BaseIO and IP29
-  ISP1040s; no held source describes other wiring; the QEMU manual page `docs/system/mips/sgi/hardware/mscsi.rst` on the `sgi-origami` branch states the same rule for the model). The per-slot enable words are unknown.
+  ISP1040s; no held source describes other wiring; the QEMU manual page `docs/system/mips/sgi/hardware/mscsi.rst` on the `sgi-origami` branch states the same rule for the model). The board routines program no per-slot enable words of their own (see Board wiring).
 - **Error behaviour, errata, software expectations:** the controller's, in the same ISP1040 page.
 
 ## Revisions
@@ -85,17 +85,28 @@ against revision 3 on the older boards, by the software-expectation reading unde
 
 ## Board wiring
 
-The four controllers sit at PCI devices 0 to 3 of the board's Bridge (observed, listings above). The
-per-slot enable words and the SCSI connector and termination wiring per channel are unknown;
-see Unknown.
+The four controllers sit at PCI devices 0 to 3 of the board's Bridge (observed, listings above). The SCSI connector and
+termination wiring per channel is unknown; see Unknown.
+
+What the IRIX board code programs for an MSCSI (software expectation, public IRIX 6.5.7 source; the 6.5.30 kernel was
+not re-read for this):
+
+- The PROM's board discovery only records a board of the four-channel SCSI type with its slot number. It writes no
+  Bridge or controller register for the board.
+- The only board-specific Bridge write comes from the QLogic driver's attach path. For every controller on an MSCSI A,
+  MSCSI B or Octane MSCSI board it asks for high PCI priority, which sets the real-time bit (`0x200000`, bit 21) in that
+  controller's Bridge Device(x) register. On a Bridge revision B the bit is left clear, and on an IP30 the GBR bit
+  (`0x4000`) is set with it. Boards without the NIC prefix get no such write. Everything else per slot is the Bridge's
+  generic device set-up, which [the Bridge page](../bridge/README.md#register-inventory) covers.
+- The controllers' own pin settings (GPIO mode pins) are under Bus type per channel.
 
 ## Unknown
 
 - Which of the four controllers on a given MSCSI is differential. IRIX reads it from each controller's own differential sense bit (see Bus type per channel), so it is a property of the fitted board and cabling; the board schematic, or an `hinv` that lists the four `Integral SCSI controller` lines of a single MSCSI, would settle it.
 - Whether the number on the board line is the Bridge's revision on the rev M and wiki boards. A Bridge line from one
   of those boards would settle it.
-- The slot rules and per-slot enable words of the MSCSI, and a confirmation of the inferred per-slot interrupt wiring. No source held here gives them. They belong
-  on a board page that holds the IRIX board routine, which this checkout does not have.
+- A confirmation of the inferred per-slot interrupt wiring. No held source gives other wiring. A trace of the Bridge
+  interrupt-enable register on a board with a controller raising an interrupt would settle it.
 
 ## Sources
 
