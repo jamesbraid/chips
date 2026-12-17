@@ -16,7 +16,7 @@ Sources and grades: MIPS, *R10000 Microprocessor User's Manual*, version 2.0, se
 - The PROM does not transform instruction words in software: every Index Store Data (I) in the three PROMs stores a direct table word, a readback from Index Load Data (I), a test pattern, or zero (table in the next section). Software expectation.
 - Zero fill: the IP35 and IP27 PROMs clear the primary instruction cache with Index Store Data (I) of all-zero TagHi, TagLo and ECC. All-zero is the nop word. Whether zeroed lines are the final state before the first refill is **unknown** from these PROMs: they show the clear, not what the hardware fetches afterwards. What would settle it: after a clear on a real R10000, an Index Load Data (I) of the cleared lines and a fetch from a zero-tagged address, to see whether the line stays invalid and refills from the secondary cache or memory.
 - Refill victim: the staging routine marks way 1 Invalid and way 0 Valid with a non-matching tag and then reads back from way 1, which works only if a refill picks an Invalid way before a Valid one. Rating: inferred (the manual gives least-recently-used replacement and a one-bit LRU field in each primary tag, with the encoding unstated).
-- ECC and parity: the secondary data ECC code is not in the manual; the PROM computes its own check word from a table and the primary parity bit travels through ECC[0]. Index Store Data (I) stores ECC[0] as given (the pattern test stores bits that do not follow parity), so the cell is writable, not computed.
+- ECC and parity: the secondary data check matrix is in the manual (Table 9-5, printed p. 178; established, listed on [the secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md#check-bits-for-the-secondary-data-array)). Index Store Data (S) stores ECC[9:0] as software gives it, so the IP35 staging routine computes its own check word from a mask table at `0x1fc04f80`: the upper 64 bits of each of the nine masks at `0x1fc04f88` to `0x1fc04fc8` equal the manual's ECC[8] to ECC[0] masks byte for byte (software expectation, compared for this page); the lower halves are not stored in that form and were not matched. The primary parity bit travels through ECC[0]. Index Store Data (I) stores ECC[0] as given (the pattern test stores bits that do not follow parity), so the cell is writable, not computed.
 
 ## Primary-I word format
 
@@ -29,8 +29,8 @@ separate routine at 0x1fc028cc. The routine of this page stores the words it rea
 unchanged. Software expectation by exact comparison with the flash instructions at the same addresses: the table words follow
 one layout (the 26 non-opcode instruction bits rearranged, the 6-bit opcode replaced by 10 bits, the parity bit the
 even parity of all 36). Inferred: that the table is the hardware's own predecode output (a capture of what the cache
-holds after a refill) rather than something generated another way. `retools/tools/chips/predecode_table.py` reproduces the
-numbers below.
+holds after a refill) rather than something generated another way. [`retools/tools/chips/predecode_table.py`](../../retools/tools/chips/predecode_table.py) reproduces the
+numbers below from the unpacked IP35 PROM (`promkit unpack --label`, the `ip35prom` segment).
 
 **1. Every Index Store Data (I) in the three PROMs, and the source of what it stores** (code areas only, found by
 scanning for the encoding and reading the surrounding instructions):
@@ -90,9 +90,9 @@ except four (below), by exact comparison of bits 25:0:
 - ECC[0] equals the even parity of the 36 stored bits in all 49 words (the bit is 1 when the data has an odd number of ones).
   The pattern test stores ECC bits that do not follow this rule (all ones with ECC 1, 0xaaaaaaaa with 0), so the cell is
   directly writable and not computed on Index Store Data (I).
-- Four words do not equal the flash instruction at their address (software expectation): the `daddiu` at 0x1fc028d8 and
-  0x1fc028f0 decode, through the layout, to immediate 0x1fc8 (flash has 0x1fc9), the ones at 0x1fc028e0 and 0x1fc028f8
-  to 0x7620 and 0x7ca0 (flash has 0x9a20 and 0xa0a0). Every other field of those four follows the layout. The staged
+- Four words do not equal the flash instruction at their address (software expectation). All four are `daddiu` (opcode 0x19, class 0x1e): the ones at 0x1fc028d8 and
+  0x1fc028f0 decode, through the layout, to immediate 0x1fc8 (flash has 0x1fc9), and those at 0x1fc028e0 and 0x1fc028f8
+  to 0x7620 and 0x7ca0 (flash has 0x9a20 and 0xa0a0, which as signed immediates are the low parts of the table address 0x1fc89a20 and its end 0x1fc8a0a0). Every other field of those four follows the layout. The staged
   line is therefore not byte-equivalent to flash there. Inferred, not shown: that the table was produced from a build
   whose address constants differed (the first constant pair decodes to 0x1fc87620, an address that is not this image's table);
   the observation is only that these four immediates differ from flash.
@@ -105,7 +105,7 @@ the opcode is expanded. Example: `addiu $4,$0,2` is 0x3:44200004; opcode 001001 
 instructions the flash holds at the addresses whose table word carries it (the pairing is observed; that the class means
 this opcode for any other occurrence is inferred). p[28:26] is f[28:26]. "Bits 4:0" says which instruction field sits in
 p[4:0]: rt (`f[20:16]`, the operations that write rt) or the rd position (`f[15:11]`: SPECIAL rd, a branch offset's top bits,
-`mtc0` rd, `cache`/`jal` bits). `retools/tools/chips/predecode_table.py` prints these rows.
+`mtc0` rd, `cache`/`jal` bits). [`predecode_table.py`](../../retools/tools/chips/predecode_table.py) prints these rows.
 
     class  opcode / funct                         f[31:29]  bits 4:0  p[28:26]            words  source
     0x00   SPECIAL funct 00 (sll; the nop)        000       -         000                 14     table lines 0-4
@@ -124,7 +124,7 @@ p[4:0]: rt (`f[20:16]`, the operations that write rt) or the rd position (`f[15:
     0x2a   (pattern data, 0x5:55555555, ECC 1)                   pattern self-test table
     0x00   (pattern data, all zero, ECC 0)                       pattern self-test table
 
-**The seven classes reported undecodable (0x00, 0x08, 0x1e, 0x35, 0x3f, 0x41, 0x71): all are in the table above.**
+**The classes the staged loop at 0x1fc027f4 to 0x1fc028c8 executes (0x00, 0x08, 0x1a, 0x1e, 0x35, 0x3f, 0x41, 0x71): a model that executes the 36-bit word, not TagLo, must decode these eight. All are in the table above.** Class 0x1a is covered in the second bullet below.
 - 0x00 is the nop (`sll $0,$0,0`, 14 of the 80 slots in the Valid lines) and also every word of the three Invalid lines
   (all 48 table triples there are zero, TagLo 0 so the lines are Invalid and never fetched) and the zero entry of the pattern
   table. An all-zero 36-bit word is the nop; no other word carries class 0x00 except `sll` with nonzero fields, none in the table.
@@ -154,7 +154,7 @@ ranges the eight call sites stage that have no class in the table (data words in
 (0x1fc04980 to 0x1fc04f3f) funct 09 16 24 26 2b 2f 3a 3e and ops 04 05 07 0b 0c 11; 0x1fc027e8 none; 0x1fc03490
 funct 24 26 27 2d 3a 3e and ops 04 05 0c 0e 3f; 0x1fc036dc funct 26 27 2d 3a 3e and ops 04 05 0c 0e 3f; 0x1fc0394c funct 24 2d
 3a and op 05; copy: funct 24 and ops 04 05 3f; verify: funct 2d and ops 04 05 3f (`beq` 04 and `bne` 05 are among them).
-These classes are undecodable from this PROM; they are not needed if an implementation keeps the architectural word.
+The opcodes listed here have no class in this PROM's table, so a model cannot decode them from it; it does not need them if it keeps the architectural word.
 
 **3. The simulator's hit path.** The simulator returned `TagLo` as the instruction word on every primary hit
 (`e['w'][wi] & 0xffffffff`) and kept TagHi's four bits unused. That is correct only for the routine it ran: it models
@@ -165,7 +165,7 @@ predecode, so the table words (TagLo 0x44200004 for an `addiu` that flash holds 
 Executing TagLo as the instruction would be wrong for every one of those table words. Inferred: on silicon the refill
 predecodes and the routine copies the predecoded words, so the staged lines hold predecoded words for the copy path too and the
 instruction executed is the decode of those words, not TagLo. Nothing read shows the value Index Load Data (I) returns for a
-word that came from an ordinary refill; the manual's text on it is **unknown** (see [the O2 cache page](../../platforms/ip32/cpu-cache.md#primary-instruction-cache)).
+word that came from an ordinary refill; the manual's text on it is **unknown** (see [the O2 cache page](../../platforms/ip32/cpu-cache.md#primary-instruction-cache)). An Index Load Data (I) of a line just refilled by an ordinary fetch, on a part, would settle it.
 
 **Consequence for a model.** Either keep the primary instruction cache data opaque and self-consistent (store what Index
 Store Data (I) gives, return it from Index Load Data (I), and execute by decoding it with the layout above, which needs
@@ -190,7 +190,7 @@ Established for the R10000 (R10000 manual pp. 17, 46-48, 53-54, 67, 71, 113, 188
 - **Fetch and refill.** An instruction fetch checks the instruction cache and never the data cache. A miss reads a 16-word line from the secondary cache, and a secondary miss fetches a block from the system interface. Executable content therefore lives in the instruction cache's own line: fetching straight from memory, or from the data cache after an instruction-cache hit, is not what the hardware does.
 - **Instruction and data separation.** A cached store updates the data cache path and can leave the instruction cache holding the old instruction. Primary data writeback goes to the secondary cache and an instruction refill reads the secondary cache. Hit Invalidate (I) changes only the matching instruction-cache entry; invalidating a secondary block invalidates its primary instruction and data subsets. Whether invalidating a data entry leaves the instruction entry valid is the open item on the O2 cache page.
 - **Cache algorithm and fetch.** The algorithm comes from the TLB entry, Config K0 or xkphys VA[61:59] by segment. Algorithm 2 bypasses both cache levels for loads and stores. The manual does not state the algorithm-2 result for instruction fetch, so that case is **unknown**: it would be settled by an uncached-fetch test on a part. A CACHE operation on an uncached operand is undefined.
-- **Index maintenance.** Index Invalidate (I) (`0x00`) clears the way chosen by VA[0] at the index without changing LRU. Index Load Tag (I) (`0x04`) and Index Store Tag (I) (`0x08`) move the tag fields in TagLo and TagHi (TagLo[6] valid, TagLo[31:8] and TagHi[3:0] the physical tag). Hit Invalidate (I) (`0x10`) compares both ways with the translated address and invalidates only a matching valid entry. Index Load Data (I) (`0x18`) and Index Store Data (I) (`0x1c`) address one 36-bit word by VA[13:2] and VA[0]; Index Store Data bypasses predecode. The primary data forms, Index Load Data (D) (`0x19`) and Index Store Data (D) (`0x1d`), move one 32-bit data word through TagLo, and the way is chosen by address bit 0 as for the other Index operations. Established (R10000 manual printed pp. 283, 287-288).
+- **Index maintenance.** Index Invalidate (I) (`0x00`) clears the way chosen by VA[0] at the index without changing LRU. Index Load Tag (I) (`0x04`) and Index Store Tag (I) (`0x08`) move the tag fields in TagLo and TagHi. TagLo[31:8] is PTag0 (physical address bits 35:12), TagLo[6] is the Valid state, TagLo[3] is LRU, TagLo[2] is the even parity of the state field, TagLo[0] is the even parity of the tag, and TagLo[7], [5:4] and [1] are reserved and read zero; TagHi[3:0] is PTag1 (physical bits 39:36) (R10000 manual Figure 14-28, printed p. 279). LRU is defined as which way of the set is least recently used, so it is one bit per set that appears in the TagLo of either way's tag, not a per-way flag; its encoding (which value names which way) is not stated, and whether both ways of a set return the same bit is inferred from that wording. Established for the R10000 except as marked. Hit Invalidate (I) (`0x10`) compares both ways with the translated address and invalidates only a matching valid entry. Index Load Data (I) (`0x18`) and Index Store Data (I) (`0x1c`) address one 36-bit word by VA[13:2] and VA[0]; Index Store Data bypasses predecode. The primary data forms, Index Load Data (D) (`0x19`) and Index Store Data (D) (`0x1d`), move one 32-bit data word through TagLo, and the way is chosen by address bit 0 as for the other Index operations. Established (R10000 manual printed pp. 283, 287-288).
 - **Exceptions.** A CACHE operation needs usable CP0, and can take a TLB refill, TLB invalid or privilege address error; it never takes a TLB modified or watch exception. The manual's page 189 both assigns address error to some low address bits and says CACHE operations are not checked for alignment, so the low-bit fault rule is **unknown** (see the O2 cache page).
 - **Aliases.** The secondary tag records VA[13:12]. A cached access through a different virtual index to the same physical block makes the hardware invalidate the primary lines at the old index and record the new one. The R10000 raises no virtual coherency exception.
 - **O2 note.** The exact `BadVAddr` value after a CACHE-raised TLB exception is **unknown** (same open item as on the O2 cache page).
