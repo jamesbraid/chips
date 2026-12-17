@@ -38,7 +38,7 @@
 | [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time... |
 | [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22 and IP28 boards keep their time of day in a Dallas DS1286 Timekeeper: a clock and a calendar, an alarm, a... |
 | [ds1685/](ds1685/README.md) | DS1685/DS1687 real-time clock and battery-backed RAM | Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on... |
-| [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel L1) | Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the Fuel... |
+| [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel IP34 board) | Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the... |
 | [ds1744/](ds1744/README.md) | DS1744 nonvolatile timekeeping SRAM | Also called: DS1744P, DS1744W, the M48T35-class Timekeeper, "the IO9 NVRAM", "the IO9 clock", "the Origin 350, Onyx... |
 | [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part"... |
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
