@@ -101,7 +101,7 @@ video input bases `0x100000` and `0x180000`; the helpers are not read.
 - **A `mace_rev` flag (established arithmetic, unexplained).** `pckm_attach` (`mhpckm.o`, read to its first branch)
   reads the 64-bit register at `0x310000` and tests bit 4: set gives `mace_rev` 1, clear gives 0. The PS/2 code then
   branches on `mace_rev` (see "Other established sequences"). The specification calls bits 14:1 of that register
-  reserved and read as zero. Whether bit 4 is a revision strap the specification omits is **unknown**. Settling test: read the branches on `mace_rev` in the PS/2 code ("Other established sequences") for what differs between the two values, and compare the bit across `hinv`-reported MACE revisions in public captures; a correlation with the printed revision would make it a strap.
+  reserved and read as zero. The driver's source calls this register the MACE ID register, so IRIX treats bit 4 as an identifying bit (software expectation). Whether it is a revision strap the specification omits is **unknown**. Settling test: read the branches on `mace_rev` in the PS/2 code ("Other established sequences") for what differs between the two values, and compare the bit across `hinv`-reported MACE revisions in public captures; a correlation with the printed revision would make it a strap.
 
 ## Register inventory
 
@@ -115,7 +115,9 @@ name source (a public NetBSD, Linux or specification spelling), and the rest, wi
 width in the census are what the instructions do (established wherever a site exists); the units give the
 specification's access and width where it prints them and keep the census direction in each register's `from`.
 
-Totals over the 70 rows: **24 established, 44 inferred, 2 unknown.**
+Totals over the 70 rows: **27 established, 43 inferred, 0 unknown.** Two of the 27 (the Ethernet FIFO rows) carry an inferred note on what the code uses them for, and the register itself is the established part.
+
+The grade letters here are this repository's labels. An established row says what a shipped binary was read to do; in the QEMU manual-page scheme that is a *software expectation* about the chip, and only a row resting on a specification table or a capture is *established* there.
 
 ### PCI host bridge (6 rows; word accesses only in every routine)
 
@@ -253,8 +255,11 @@ position with DLAB set, dividing by `value / 2` (specification table 55, page 12
 The PROM stores `0x18` (divide by 12, about 1.833 MHz) right after setting LCR `0x80`: the value is loaded at `0x81009d20` and stored at `0x81009d34`
 (image file offsets `0x13020` and `0x13034`). That the store goes to register 7 is **inferred** from the port record's offset `+0x1c`, the eighth
 register slot; the record's address words are filled in at run time and are not in the image. The divisor routine at `0x81009f18` divides `0x1c2000`
-(1,843,200) by sixteen times its argument; that the argument is the baud rate (9600 gives 12) is **inferred** from the console page, since the writer of
-the argument word was not traced here. Tracing the writer of the word at `0x81060a20`, or a bus capture of the first writes, would settle both.
+(1,843,200) by sixteen times its argument. The argument is the port's baud word, one word per unit from `0x81060a20`. The speed-selection routine at `0x81009ae0`
+writes it: it parses the text of the `dbaud` (unit 0) or `rbaud` (unit 1) environment variable into the word, and otherwise stores 9600 (unit 0) or 1200
+(unit 1) (established, read through the stores; details on the [console page](../../platforms/ip32/prom-firmware-console.md)). So a 9600 baud port gets divisor
+12 (established arithmetic); that the stock boot uses 9600 rests on the default environment text `dbaud` = `9600` in the image (inferred). That the divisor
+latch and the prescaler store reach the UART registers they are named for stays inferred; a bus capture of the first writes would settle it.
 IRIX `mh16550_config` (`0x534`) tries prescaler values 6 to 29 (divide by 3 to 14.5) of the constant 22,000,000 (`lui 0x14f; ori 0xb180` at `0x540` and
 `0x5b4`) for the smallest baud error, then writes LCR `0x80`, the prescaler (register 7), divisor high (register 1), divisor low (register 0) and the line
 format (`0x690`..`0x6e0`; *software expectation*). Linux declares a 1,843,200 Hz clock and never writes the prescaler, so it is right only if
@@ -305,10 +310,13 @@ specification states for the external ISA space. The routines call the chip a "d
 - **PS/2 command polling.** `_pckm_pollcmd` sends a command byte through the helper, then polls status (`+0x18`) up
   to 400 times at 250 us. With `mace_rev` 1 a set status bit 6 makes it read and discard the data word and resend
   (bounded by a retry count), which matches the specification's "parity error". With `mace_rev` 0 it ignores that
-  meaning and, when bit 6 is set, shifts the received byte right by one and ORs in `0x80`. Why a rev 0 byte needs
-  that is **unknown**. Settled by: the PS/2 driver in the public Linux O2 tree or NetBSD (neither is checked out here) for
-  what it does with a set status bit 6 on the first MACE revision, or a hardware read of the status register after a byte with
-  a parity error from a first-revision part; the specification's PS/2 chapter (pp. 139 to 142) does not discuss a revision difference.
+  meaning and, when bit 6 is set, shifts the received byte right by one and ORs in `0x80`. The driver's own comment (public IRIX source;
+  software expectation) gives the reason: a first-revision MACE takes the line-control bit as the start bit of the next
+  character, so the real start bit is read as data bit 0 and the top data bit is dropped, and a dropped 1 shows up as the
+  parity flag; the driver shifts the byte right by one and restores bit 7 from the parity flag. The public Linux
+  `maceps2.c` and NetBSD `macekbc.c` drivers ignore status bits 6 and 7 and branch on no revision, so they never exercise this
+  path. Whether the part behaves so is **unknown**; a hardware read of the status register after a byte with a parity error
+  from a first-revision part would settle it. The specification's PS/2 chapter (pp. 139 to 142) does not discuss a revision difference.
 
 ## Against the published specification
 
@@ -396,11 +404,13 @@ binaries show only which bits are read and cleared), the rest are open or partia
    162), and an illegal transaction size to any of the six PCI registers sets 27 (page 161). Bit 25 is a test bit
    the host sets to send one interrupt packet (it clears itself in host bridge revision 0, not in revision 1). The
    binaries confirm only the master-abort-on-configuration case: IRIX treats it as the normal result of scanning an
-   empty slot and drops it silently. What sets 26, 24 and 23, and what a refused memory or I/O window access sets
-   (a master abort with bit 21, or with neither of 20 and 21), is **unknown** by observation (settled by: a read of the flags after a
-   deliberate access to an unclaimed PCI memory window and to an unclaimed I/O window on a real O2, or the public Linux and NetBSD
-   handlers' comments, which are not checked out here); the kernel's
-   `0x3d000000` mask and NetBSD's per-bit messages show the bits software expects, not their causes.
+   empty slot and drops it silently. The specification's table has an address-type bit for configuration space (20) and one for memory space (21) and none for I/O space, so
+   a refused I/O window access can only set a master abort flag with neither 20 nor 21 (inferred from the table). The public Linux handler
+   reports the same three cases: bit 21 as a memory access, bit 20 as a configuration access, neither as unknown (software expectation).
+   What sets 26, 24 and 23 (detected system error, detected parity error, read buffer overrun) is **unknown**: the specification gives only the
+   names, and neither public handler (Linux `pci-ip32.c`, NetBSD `pci_mace.c`) says more than to print them. Settled by: a read of the flags after a
+   deliberate access to an unclaimed PCI memory window and to an unclaimed I/O window on a real O2, or the MACE logic description (not held).
+   The kernel's `0x3d000000` mask and NetBSD's per-bit messages show the bits software expects, not their causes.
 2. **What is latched on a failed or timed-out access? (established by the specification for PCI.)** The PCI error
    address register holds the PCI address of the failing PIO and is valid only while one of flags 16 to 19 is set;
    clearing flag 28 to 31 clears the matching address-valid bit (page 162). IRIX reads the address once, after the
@@ -557,7 +567,7 @@ Software expectation, IRIX 6.5.30 kernel and standalone code (read in full):
 3. Install handlers: `setcrimevector(7, ...)` for PCI errors and `setmaceisavector` (vectors 4 and 5) for the peripheral groups, then unmask the wanted bits in `0x1f310018`.
 4. Each block's driver probes and attaches on its own (audio `a3_probe`, the video port's I2C reset, PS/2, the 16550 serial driver, the PCI device scan). No order across blocks was read.
 
-The order inside a block, and what the PROM leaves, are on the unit pages and in [the platform page](../../platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space). Unknown: the PROM's complete MACE initialisation order; would be settled by a MACE census of the IP32 PROM firmware segment, which is the open item below.
+The order inside a block, and what the PROM leaves, are on the unit pages and in [the platform page](../../platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space). Which PROM routines reach which MACE block (a per-routine count of `lui` loads of each base in the 6.5.30 firmware segment; the counts are established, the roles are not read): the peripheral blocks `0xbf30` and `0xbf31` from `0x810008c8` to `0x81001830`, `0x81003320`, `0x81004d00` to `0x81004e94`, `0x8102327c` and `0x81023c04`; PS/2 `0xbf32` from `0x8101f208` to `0x8101fcfc`; I2C `0xbf33` from `0x81001b14` to `0x81002180`; Ethernet `0xbf28` from `0x81008f6c` to `0x81009488`; PCI `0xbf08` in five routines from `0x81011c2c`; the three video blocks (`0xbf10`, `0xbf18`, `0xbf20`) in the single routine `0x810026c0`; the calendar clock `0xbf3a` in nine routines from `0x81002e3c`. The order start-up reaches them in is **unknown**: the boot entry `0x81040d28` makes indirect calls (`jalr`), so a call scan does not give it. Settled by following those calls from the boot entry.
 
 ## DMA and descriptor formats
 
