@@ -245,7 +245,7 @@ What the PROM programs into a router, in order, and how the Altix 350 attaches m
   apart except the per-port counters in the global block, which keep a constant stride of 8 or 0x10 (one family,
   `D_COUNT_INIT`, is irregular and is kept as eight separate registers).
 - The vector routine's constants (`0x10067080`, `0x10067100`, `0x10074000`, `0x10074100`, the `0x1c8` operation code,
-  the poison value written to the read-data register, the 1,023-try polls) were read twice, once in the decompiler
+  the poison value written to the read-data register, the 1,024-try polls) were read twice, once in the decompiler
   output and once in the objdump listing of the image.
 - The SHub 1 PROM's vector registers sit at the same relative positions with a `0x1_0000_0000` bias (node-access.md);
   the field layouts agree except the status register's source field, which is 14 bits in SHub 1 and 16 in SHub 2.
@@ -271,7 +271,7 @@ printed page numbers.
   (PARMS 0x10000/0x10800, ERROR_CLEAR +0x88, tables +0x100/+0x200) match the formula.
 - Vector routine: `0x10067080`, `0x10067100`, `0x10074000`, `0x10074100`, `0x1c8`, poison value, 1,024 polls, 5,000,000
   lock timeout, the retry factor of 4 up to 8 tries, the status decode (types 4/5/6 give -4/-5/-6, other types -3,
-  success only for type 0 with matching tag and address), `NI_PORT` from the first nibble minus one, the `0xf` in nibble
+  success only for type 0 on a read or type 1 on a write, with matching tag and address), `NI_PORT` from the first nibble minus one, the `0xf` in nibble
   8 when the rest is zero, and the route-0 local path. Ghidra and objdump agree.
 - Chip-match functions: `0x239` compare, and the state-word register number 4096 for the router and `0x901d0080` for TIO.
 - Port configuration: the six table entries are the writes the page lists, including `0x5c0000000006` (bits 46, 44, 43,
