@@ -58,7 +58,7 @@ Established (datasheet pp. 10 and 16): audio data are MSB first. The control fra
 
 ## Error behaviour
 
-Established (datasheet pp. 9 and 16): a write while PDN is low or MCLK is absent is inhibited, and the port has no acknowledgement or read path to say so. Without MCLK, BICK and LRCK in normal operation the part may draw excess current and behave unpredictably. Click noise occurs at PDN and RSTN edges. Unknown: what a write to 05H to 1FH does, the datasheet only says it must not be done; would be settled by a bench write and read-back of the output, since the port has no read path.
+Established (datasheet pp. 9 and 16): a write while PDN is low or MCLK is absent is inhibited, and the port has no acknowledgement or read path to say so. Without MCLK, BICK and LRCK in normal operation the part may draw excess current and behave unpredictably. Click noise occurs at PDN and RSTN edges. Unknown: what a write to 05H to 1FH does, the datasheet only says it must not be done; would be settled by a bench write and read-back of the output, since the port has no read path (that test needs the owner's agreement for physical hardware). The QEMU model logs a guest error and drops such a write (approximation, no hardware basis); the same bench write would discriminate.
 
 ## Timing and ordering
 
