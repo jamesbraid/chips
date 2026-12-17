@@ -179,7 +179,7 @@ OpenBSD IP35 code, the IRIX 6.5.30 IP35 kernel, the 6.5.30 flash updater and the
   branch (prompts at file offsets 0x18688 to 0x18b70; assembly at 0x1000eb54 to 0x1000ec00) builds the word from a 4-bit tap
   shifted to bit 25, a 1-bit DDR at bit 23, a 3-bit SCClkDiv at 19, a 3-bit SCSize at 16, a 4-bit SysClkDiv at 9, and the
   constant 0xa005. It offers only "R10K/R12K" or "R14K" and never writes bit 22. This updater therefore cannot produce a tap of
-  0x15, and its 29-row table stops at 900 MHz. A 1 GHz word came from another tool or from factory programming.
+  0x15, and its 29-row table stops at 900 MHz. A 1 GHz word came from another tool or from factory programming. The same updater's 29 records sit at file offsets 0x19d60 to 0x19f2f, 16 bytes each. Record 10 (0x19e00) is `0x569cad85`, row 10 above, and records 20 and 26 are rows 20 and 26 ([layout and words](../../devices/r16000/README.md#reset-mode-word-in-the-irix-flash-updater)). That page names the file as the eoe_6530m overlay and gives it a different SHA-256 from the hash above. The two hashes cannot both be right; which is right is unknown until the 6.5.30 updater is hashed from the root tree.
 - Established, bounded to the six read sites found by a scan of every `mfc0 $16` in the 6.5.30 IP35 kernel: the kernel reads Config
   only to size the primary caches (bits 31:29 and 28:26) and the secondary cache (18:16) in `config_cache` at 0xc000000000050740
   and the three size routines at 0xc000000000064574, 0xc000000000064604 and 0xc0000000000646b0, and in two one-instruction

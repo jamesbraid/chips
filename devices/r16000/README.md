@@ -112,7 +112,7 @@ A model of the part has to supply each of these; each is borrowed from the R1000
 
 ## Reset-mode word in the IRIX flash updater
 
-The IRIX 6.5.30 flash updater (`eoe_6530m` overlay, 115,384 bytes, SHA-256 `718e0ea5a60a37c78f585faf0baea8dc5f950e6ec9960b91e73461a151fcc253`) holds 29 supported configurations. Its lookup matches processor frequency, controller frequency, secondary-cache size and machine selection, then copies that record's reset-mode word into the update image. Software expectation.
+The IRIX 6.5.30 flash updater (`eoe_6530m` overlay, 115,384 bytes, SHA-256 `718e0ea5a60a37c78f585faf0baea8dc5f950e6ec9960b91e73461a151fcc253`, unconfirmed: the [IP35 CPU-table page](../../platforms/ip35/ip35-prom-cpu-config-table.md) gives the same size another hash) holds 29 supported configurations. Its lookup matches processor frequency, controller frequency, secondary-cache size and machine selection, then copies that record's reset-mode word into the update image. Software expectation.
 
 - The 700 MHz, 200 MHz bus, 8 MiB record carries `0x569cad85`, the same as row 10 of the PROM speed table. If reset latches the low 25 mode bits into Config0 as the R12000A manual describes for its own processor, the matching machine input is `0x009cad85`; that latching is inferred for the R16000. The record holds no processor revision, so the tuple match alone does not prove an R16000-specific setting.
 - The updater has no 600 MHz, 200 MHz, 4 MiB record for stored selection 0, and its highest frequency is 900 MHz, so neither the 600 MHz original module nor a 1 GHz machine matches it. This bounds this release's ordinary lookup. It does not show that those machines lack a reset word: an older updater or a service path may cover them.
