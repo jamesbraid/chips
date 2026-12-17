@@ -2,7 +2,7 @@
 
 Also known as / searched as: UV2, UV 2000, UV 3000 (UV2 generation), hub part 0x8eb8 or 0x1111, `uv_mmrs.h` UV2 section.
 
-Per-generation hub MMR map: part numbers 0x8eb8 and 0x1111. The first generation the current kernel still supports. The RTC register is replicated per cache line; the RTC comparator pending bit is in event register 2 (UV1 has it in register 0); MMR32 window kept.
+Per-generation hub MMR map: part numbers 0x8eb8 and 0x1111. The oldest generation in the v6.6 header the platform page cites (UV1 is absent there). The RTC register is replicated per cache line; the RTC comparator pending bit is in event register 2 (UV1 has it in register 0); MMR32 window kept.
 
 The map is generated mechanically from SGI's Linux platform header by [tools/uv-import](../../tools/uv-import/parse.py):
 offsets and field positions come from the header's address macros and field masks and are **established** as
