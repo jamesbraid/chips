@@ -108,7 +108,10 @@ error-interrupt flag.
 Which hardware condition raises the sequencer error and the channel error interrupt is not stated; the header names error bits (sequencer status
 bits for FIFO overflow and underflow, parity, illegal instruction and opcode, input IEEE error, overflow) and DMA status bits (translation out of
 bounds or invalid, protection, request time-out, packet error, buffer overflow and underflow, stale packet, parity). The assignment of the sequencer
-bits to interrupt 1 and the DMA bits to interrupt 2 is **inferred** from what each handler reads.
+bits to interrupt 1 and the DMA bits to interrupt 2 is **inferred** from what each handler reads. The sequencer has an error-interrupt mask
+register (register 15) that the 6.5.7 driver writes to zero in both of its set-up routines; whether zero masks or enables each
+source is unknown, so it is not settled which status bits raise interrupt 1. The ASIC specification (not held) or a read of the
+mask and status registers on a board after a handler ran would settle both assignments.
 
 The 6.5.30 builds add an asynchronous Crosstalk error hook (registered with `xwidget_error_register`; handler `tpu_xwidget_error_intr`): it logs the
 error code and mode, dumps the I/O error record, and records `TPU_ASY_ERR` (20) as the ending status when the board is online and open (it does not test the run state, so an idle board's status word is set too and the next run clears it). It does not wake the
@@ -133,7 +136,7 @@ Every fact in this section is read in the shipped 6.5.30 `tpu.o` unless tagged.
 | Fact | Rating |
 |---|---|
 | The driver attaches to each widget with part `0xc202`/mfg `0x24` and adds under the widget's hardware-graph vertex two character devices with the driver prefix `tpu_`: `tpu` (the working node) and `admin` (status and control only), both mode 0666. It also creates `/hw/tpu` and a "convenience" directory of short names pointing at the widget vertex, and `/hw/tpu/any/tpu` and `/hw/tpu/any/admin`. | established |
-| Short names: Origin 2000 modules `mMMsSS` (module and I/O slot, from `/module/N/slot/ioS`), Octane `slotNN` (from `/node/xtalk/N`), simulated boards `simNNN`. The IP35 build also parses a `/Xbrick/xtalk/N` path (an Origin 3000 X-brick) and builds a name from the module path characters and the widget; the exact format was not decoded. | software expectation (the IP27 and IP30 forms; the existence of the IP35 form); unknown (the IP35 name format) |
+| Short names: Origin 2000 modules `mMMsSS` (module and I/O slot, from `/module/N/slot/ioS`), Octane `slotNN` (from `/node/xtalk/N`), simulated boards `simNNN`. The IP35 build adds a fourth form for an Origin 3000 X-brick path `/module/<rack><class><slot>/Xbrick/xtalk/N`: the short name is the six characters after `/module/` (for example `001c04`), a dot, and one slot digit looked up from the widget number N. The lookup table in the object is, for widgets 0 to 15: 0, 8, 9, 12, 13, 5, 6, 7, 1, 2, 10, 11, 3, 4, 14, 15, so widgets 8, 9, 12 and 13 become slots 1, 2, 3 and 4 and widgets 10, 11, 14 and 15 map to themselves. This differs from the kernel's own X-brick table on widgets 9 and 12 (slots 3 and 2 there; see [the X-brick page](../../platforms/bricks/xbrick.md)), so the TPU short name agrees with the manuals' slot numbering and with the Linux v2.5.40 table listed there, and not with the kernel's table. The module number the driver keeps is the brick slot (the two digits at the end of the module string) with a 6-bit rack value above it: bits 2:0 are the rack's units digit minus one, bits 4:3 the tens digit and bit 5 the hundreds digit, each masked to fit. A path matching none of the four forms logs "unable to construct name" and the board gets no short name. | software expectation (all four forms; IP35 form read in full in `tpu_conv_add` of `IP35boot/tpu.o`, string and table dumped from the object) |
 | `/hw/tpu/any/tpu` lets the driver choose a free board for each ioctl: it takes the first online, non-simulated, non-exclusive, unassigned board on its list; none free returns `EAGAIN` immediately (the source marks the missing wait as a to-do **[source]**). An ioctl on a specific board is allowed while it is busy; the job itself then returns busy. | software expectation |
 | Open: `O_EXCL` opens succeed only when the board is not open, not assigned and not exclusive (`EBUSY` or `EAGAIN` otherwise). Close drops all opens. `mmap` of a `tpu` node (not `any`) maps any widget address range straight into the caller and needs the device-management capability; it is the diagnostic path, not the library's. | software expectation |
 
@@ -315,8 +318,7 @@ the stub functions the master files define for a kernel built without the driver
 ## What would settle the rest
 
 - Datapath and instruction semantics, the user library and the chain generator: a copy of the library or of any chain image, the programming guide, the ASIC specification, or captured chains. A physical capture would need an agreed proposal; none is planned.
-- Which PROM first used board type 0x82: a 1999 to 2002 IP27 PROM image. The guide names PROM 6.25.
-- The IP35 name format: decode `tpu_conv_add` in `IP35boot/tpu.o` (the string table has `/module/`, `/slot/io`, `/node/xtalk/` and `/Xbrick/xtalk/`).
+- Which PROM first used board type 0x82: an IP27 PROM image from 1999 to 2002 (the guide names PROM 6.25). The only IP27 PROM held is 6.156 of November 2003 ([PROM images](../../references/prom-images.md)). The 6.5.7 source's `klconfig.h` defines no I/O class 2 (classes stop at the pseudo-graphics class), so the renumbering came with the Origin 3000 (IP35) releases; no held file narrows it further.
 - What `hinv` printed on a real machine: a published listing from a machine with the board (none is held).
 - The customer and shipment questions: SGI price lists and order catalogues of 1999 to 2002, and the developer newsletter page above.
 
