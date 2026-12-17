@@ -112,11 +112,16 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 - `RP` low aborts current and pending operations, floats the outputs, and returns all status registers to ready
   with their flags clear. The device returns to its default configuration. (p. 4) (established)
 
-- After `RP` is released, the device returns to array mode after a 400 ns recovery interval (established). The
-  supply tolerance during that interval is 5.0 V ±0.25 V on p. 4 and 5.0 V ±0.5 V on p. 7. The two differ, and
-  the datasheet does not say which one applies. (unknown)
+- After `RP` is released, the device returns to array mode after a recovery interval (established). Page 4 gives 400 ns
+  at 5.0 V ±0.25 V and p. 7 gives 400 ns at 5.0 V ±0.5 V. The read-only AC table on p. 24 settles it: `tPHQV` (`RP` high to
+  output delay) is at most 400 ns at 5.0 V ±0.25 V, which is the 70 ns grade (4.75 to 5.25 V, p. 6), and at most 480 ns at
+  5.0 V ±0.5 V (the 80 ns grade). The power-up table on p. 28 also gives 480 ns for 5 V ±10%. So p. 7's "400 ns at ±0.5 V" disagrees
+  with the table, and the 400 ns figure belongs to the ±0.25 V range of the 70 ns grade, the `LH28F800SUT-70` held here. (table values established; the
+  choice of p. 4 over p. 7 is inferred from the table)
 - Array data and the stored lock bits are nonvolatile (pp. 2, 5 to 6). (established)
-- Whether `RP` returns the displayed BSR lock bits to locked is not stated. (unknown)
+- Whether `RP` returns the displayed BSR lock bits to locked is not stated: p. 4 says only that the status registers return to
+  ready with flags clear and the device to its default configuration. (unknown) Settled by the Sharp LH28F800SU User's Manual
+  the datasheet cites (p. 12, note 9; not held), or a BSR read after an `RP` pulse on a part that had been uploaded.
 - The final contents of a word or block interrupted by `RP` or by power loss are not defined (pp. 2, 5 to 6).
   (unknown)
 - Page 7 describes the `RP`-low state in shorter words: the `CSR`, `GSR` and `BSR` registers are "cleared". Page 4 says the status registers return to ready with all status flags
@@ -124,8 +129,15 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 
 ## Failure cases (pp. 5, 9, 12 to 14)
 
-- The datasheet names the status fields that report low `VPP`, a locked block with `WP` low, and a program or erase
-  failure. It does not state every resulting bit pattern, or any partial result, for those cases. (unknown)
+- Low `VPP`: the write state machine checks `VPP` only after the program or erase command sequence is entered, and then sets
+  `CSR.3` (and `BSR.2`) and aborts the operation (p. 12, note 3; p. 14). The bit is not a live reading of the pin, and the
+  datasheet does not guarantee it between the low and high `VPP` levels. (established)
+- A block erase or program that fails sets `CSR.5` or `CSR.4`, `BSR.5` and `GSR.5` (pp. 12 to 14, bit definitions). The datasheet
+  does not say whether a low-`VPP` abort also sets `CSR.5`, `CSR.4`, `BSR.5` or `GSR.5`, nor which bits a program or erase aimed at a
+  locked block with `WP` low sets; `WP` is described only as protecting the block (pp. 4 to 5). The status tables on pp. 12 to 14
+  and the bus tables on p. 9 give no further pattern. (unknown) Settled by the Sharp LH28F800SU User's Manual (not held) or a
+  status read after each case on a part.
+- No partial result is described for a failed or interrupted operation. (unknown)
 - `WP` high does not change the stored lock bit. (inferred from the description of `WP` high permitting writes
   and erases regardless of the lock bits)
 
@@ -166,8 +178,14 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
   own; a byte-wide mode exists (`BYTE` low, `A0` picks the byte, p. 5) that this unit does not model.
 - Commands travel on `DQ0` to `DQ7` (p. 4). IRIX software writes every command with its byte repeated in both halves (`0x9090`, `0xffff`),
   so it uses 16-bit accesses; that the board is wired x16 follows (inferred; no held source states the `BYTE` strap).
-- Which byte of a big-endian CPU word reaches which pins is the board's and the Bridge's, and is not stated in any held source (unknown).
-  The IP30 Bridge flash data path is 16 bits wide (Bridge specification rev 4.0, printed p. 12).
+- Halfword accesses (software expectation, PROM 4.17): the PROM accepts the identifier only when the CPU halfword at byte offset 0 is
+  `0x00b0` and the one at offset 2 is `0x66a8`, the same numbers as the part's `DQ15` to `DQ0` in x16 mode, so a halfword access
+  shows no byte swap between the part and the CPU, and byte offset 2 reaches word address 1 (`A1` high). Its status reads at offsets 2 and 4
+  reach the block status and global status words. Whether that is wiring or a swap in the Bridge is not stated (inferred). The IP30 Bridge
+  flash data path is 16 bits wide and accepts 16-bit writes only (Bridge specification rev 4.0, printed pp. 12 and 155).
+- Which physical byte lane carries which data pins for a sub-halfword read, and what the Bridge does for a doubleword read, is not stated in any
+  held source (unknown); only halfword accesses are used by the PROM's stores and identifier reads. Settled by a legible copy of the Bridge read and write timing figures (printed p. 116, unreadable in the held scan)
+  or a byte read on an Octane.
 
 ## Error behaviour
 
@@ -210,7 +228,11 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
   main PROM (768 KiB), block 15 the settings block. It checks the identifier pair first, uses command `0x4040` then the data word for a
   program, `0x2020` then `0xd0d0` at the block address for an erase, polls CSR bit 7, requires `0x80`, and writes `0xffff` after
   every operation.
-- **PROM.** The IP30 PROM probes and drives the part with the same set; its addresses are on [the IP30 flash page](../../platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted). It uses `0x7171` once; its purpose there is not decoded.
+- **PROM.** The IP30 PROM probes and drives the part with the same set; its addresses are on [the IP30 flash page](../../platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted). Its one status routine writes `0x7171` twice, each time before a read, so this is the extended-status read (`0x71`), not a mode change:
+  after `0x7070` and a read of the compatible status byte at the block address, it reads byte offset 4 (word 2, the global status register)
+  and byte offset 2 (word 1, the block status register), each masked to the low byte. The only caller found, a status wrapper at `0x9fc61834` that the flash-information print routine calls with a block number,
+  keeps the three bytes in locals and checks only the routine's own return code, so the extended bytes are fetched and not used (PROM 4.17 main image,
+  status branch at `0x9fc61110`; disassembly read, software expectation).
 - All of these are software expectations of the 6.5.7 source and the PROM 4.17 image; they do not show what the part does beyond the datasheet.
 
 ## Errata and driver workarounds
