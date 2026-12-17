@@ -58,6 +58,10 @@ If the aim is to reproduce the recorded machine, present vendor `ARCHIVE ` and p
 | The recorded drive's DDS generation (no table entry above DDS-2) and its 4-byte INQUIRY revision | The maker's data sheet or an `mt status` listing from that drive |
 | The default and supported block sizes and the default density code the Origin 200's drive reports through READ BLOCK LIMITS and the MODE SENSE block descriptor | A capture from that drive, or its data sheet |
 | Which mode pages IRIX's tools read beyond the block descriptor (the data-compression page `0x0f` and the device-configuration page are the usual ones) and what value they expect | The IRIX tape tools' behaviour against a drive, or a bus capture |
-| Whether IRIX's tools issue READ POSITION or PREVENT/ALLOW MEDIUM REMOVAL, and whether they depend on the answers | The same |
-| The exact sense keys and additional sense codes IRIX accepts for filemark, end-of-data and end-of-medium | The same |
 | Which of the DAT profile's features (partitions, setmarks, audio mode) `oltape` and `mt` actually use | The same |
+
+Two earlier unknowns are answered on [the sequential-access page](../../devices/scsi-tapes/README.md). The IRIX tape driver issues PREVENT/ALLOW MEDIUM REMOVAL
+only when the drive's table entry carries the prevent flag, which the ARCHIVE Python DDS-1 and DDS-2 entries do and the generic entry for an unrecognised drive does not, and
+issues READ POSITION to SCSI-2 and later drives ([which opcodes IRIX issues](../../devices/scsi-tapes/README.md#which-opcodes-irix-issues); software expectation, read in the IRIX 6.5.7 driver). The sense keys and
+codes it accepts for filemark, end-of-data and end-of-medium are in [what IRIX accepts](../../devices/scsi-tapes/README.md#what-irix-accepts) (6.5.7 driver; the 6.5.30 kernel was not compared). So a
+drive presented as `Python 02779-XXX` under the generic entry is never sent PREVENT/ALLOW.
