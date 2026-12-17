@@ -79,12 +79,15 @@ itself:
 |---|---|---|---|---|---|
 | Manuals (`108-0240-002` Figure 2-25, `108-xxxx-PR2` Table 1-7) | slot 1 | slot 2 | slot 3 | slot 4 | not listed |
 | IRIX 6.5.30 IP35 kernel table (software expectation) | slot 1 | slot 3 | slot 2 | slot 4 | not listed |
+| IRIX 6.5.30 IP35 TPU driver short-name table (software expectation, [devices/tpu](../../devices/tpu/README.md)) | slot 1 | slot 2 | slot 3 | slot 4 | not a slot (14 and 15 map to themselves) |
 | Linux SN1, `arch/ia64/sn/io/sn1/ml_iograph.c` at `e5945d7f9ad6` (Linux/MIPS tree), lines 1413 to 1425, "Xbrick widget to XIO slot map" | 1 | 3 | 2 | 4 | 0 (none) |
 | Linux, `arch/ia64/sn/io/ml_iograph.c` at tag `v2.5.40`, lines 1477 to 1491 | 1 | 2 | 3 | 4 | 0 (none) |
 
 The two Linux tables are the same map in two revisions of the same file (the first sits under an `sn1` subdirectory, the second does not).
-The IRIX kernel agrees with the first Linux table and the manuals agree with the second. The IRIX table is an
-**inferred** expectation, as is each Linux table. The Onyx 3000 capture in
+The IRIX kernel agrees with the first Linux table and the manuals agree with the second. The TPU driver's table, in the
+same IRIX release, agrees with the manuals and the second Linux table on widgets 8, 9, 12 and 13, so the kernel is the odd
+one out among the IRIX tables. A driver's short-name table shows how that driver numbers slots, not how a board is wired.
+The IRIX table is an **inferred** expectation, as is each Linux table. The Onyx 3000 capture in
 [onyx3000-graphics-topology.md](graphics-topology.md) puts an XIO card at widget 12, and it does not say which
 slot that is. Either the documents number the slots differently from the software, or one side is wrong, and
 the Linux history shows the software numbering itself changed. A board in a known slot, read back through the host
