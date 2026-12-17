@@ -5,8 +5,7 @@ the transmit ring and receive cluster FIFO, the PHY bus, the address filter and
 the message formats in memory. The register offsets, widths, reset values and
 field positions are in `devices/mace_ethernet/registers.toml`, and this page does not repeat
 them. The page covers what the defs cannot say: behaviour, timing, interactions
-and what the specification leaves open. The transmit queue diagnostic registers,
-the incoming message queue and the multicast hash algorithm are not covered yet.
+and what the specification leaves open. The multicast hash algorithm is under Address filter. The incoming message queue and the transmit diagnostic words (`0x80`, `0x88`, `0xc0` to `0xf8`) are read-only and marked diagnostic or reserved, so the page gives them no meaning (unknown); the backoff seed has its own register entry.
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** (the published
 document states it, with the page), **inferred** (a reasoned reading, with the
@@ -90,7 +89,7 @@ what the chip does. No capture is used.
 - The receive threshold is compared with the cluster FIFO count. The prose on
   pages 73 and 74 says equal disables the output and unequal enables it
   (established). The Boolean printed on page 73 says the reverse. The polarity
-  is therefore unresolved, and the prose reading is kept as inferred.
+  is therefore unresolved, and the prose reading is kept as inferred. Would be settled by programming a threshold on a real part and watching whether the status bit sets when the cluster FIFO count equals it or differs from it.
 - The page gives a threshold range of 0 to 16 (established, [mace] 80). Values
   above 16 are not described (unknown).
 - The threshold is also written through an alias at `0x28`, which sets the same
@@ -124,7 +123,7 @@ what the chip does. No capture is used.
   or whether the empty comparison masks higher bits. Page 74 gives the full
   condition as the write pointer at the N-1 entry, and page 78 gives a ring of 64
   to 512 entries, so N follows from the ring size mask; neither says where the
-  pointers wrap (unknown, [mace] 74 and 78).
+  pointers wrap (unknown, [mace] 74 and 78). Would be settled by running a ring past its last entry on a part and reading the read pointer, or by the chip's RTL.
 - Linux uses 64 entries (`TX_RING_ENTRIES 64` in `meth.h`), so its driver
   exercises only the 8 KiB ring (software expectation, inferred; [linux]).
 - Linux advances its consumer modulo 64 and compares it with the transmit read
@@ -151,7 +150,7 @@ what the chip does. No capture is used.
   transmission and sets bit 63. The vector layout is in the `TX_STATUS_VECTOR`
   word in the defs (established, [mace] 78 and 79).
 - Abort is called fatal on page 72, but bit 23 makes termination conditional on
-  page 79. Which one applies is unresolved (unknown).
+  page 79. Which one applies is unresolved (unknown). Would be settled by a transmit with an abort condition (a collision storm on a real part) and a read of the DMA-control enable bits afterwards.
 - Linux sets the completion-interrupt bit on every transmit and uses inline data
   or one or two concatenation pointers. It never sets bit 23 on the ordinary
   path, and OpenBSD defines bit 23 without setting it (software expectation, inferred; `meth.c`
@@ -273,7 +272,7 @@ what the chip does. No capture is used.
   to 40 and the last octet to bits 7 to 0 (software expectation, inferred;
   `load_eaddr` in `meth.c`, `mec_reset` in `if_mec.c`). That is the reverse of
   the byte map above. Which mapping the chip applies is unresolved, and no capture
-  settles it.
+  settles it. Would be settled by programming a known station address and sending the chip a frame addressed to it, with the two byte orders tried in turn, on a real O2.
 
 ## PHY bus
 
@@ -303,11 +302,11 @@ what the chip does. No capture is used.
   through 75).
 - The cluster FIFO address contents are not initialised (established, [mace] 75).
   Table 46 nonetheless prints a reset of zero for address bits 31:12
-  (established, [mace] 75). Which of the two governs is unknown.
+  (established, [mace] 75). Which of the two governs is unknown; a read of the FIFO address word after a reset that follows a write of a non-zero address would settle it.
 - The reset column of table 38 is headed "Chip Reset". The reset columns of
   tables 39 to 46 are headed "MAC Reset" (established, [mace] 71 to 75). The
   text does not say which reset signal the second heading names, or whether
-  core reset bit 0 clears the fields under it (unknown).
+  core reset bit 0 clears the fields under it (unknown). Would be settled by writing non-zero values to each field, pulsing bit 0, and reading them back on a real part.
 - Reset values are not given for the station addresses, the multicast mask, the
   ring base, the secondary address or the read-start register (unknown, [mace]
   70 and 76).
@@ -352,7 +351,7 @@ what the chip does. No capture is used.
   interrupt packets out of band, so they bypass pending memory writes. Page 179
   says interrupt messages must be ordered with DMA writes from the same source
   and that no out-of-band signalling is allowed (established, both pages).
-  Which rule applies to a diagnostic write is unknown.
+  Which rule applies to a diagnostic write is unknown. Would be settled by a diagnostic interrupt-request write sent while DMA writes are pending, on a real part, watching which reaches CRIME first.
 - A read returns the transmit status vector. It is written over the first
   doubleword of the transmit message after transmission (established, [mace] 70,
   78 and 79).
