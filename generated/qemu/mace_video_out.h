@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e */
+/* input sha256 6b2a702597a15663ab760cc2841b917cb25c69685645b1bed9d71cdd6ff62d8b */
 /* O2 MACE video output channel and chip-level configuration */
 /* Names are MACE_VIDEO_OUT_*; name source: ours (A register carries name_source
  * public when its own name is the spelling a public document prints: the NetBSD
@@ -127,6 +127,7 @@ FIELD(MACE_VIDEO_OUT_VPAD_EVEN, TRAILING_BLANK_START, 10, 10) /* established */
 FIELD(MACE_VIDEO_OUT_VPAD_EVEN, LEADING_BLANK_END, 0, 10) /* established */
 
 REG64(MACE_VIDEO_OUT_GEN_DLY, 0x50) /* established */
+FIELD(MACE_VIDEO_OUT_GEN_DLY, DELAY, 0, 11) /* established */
 
 /* established; name source: public (MACE I/O ASIC Specification, chip revision
  * 2.0, table 23 (VHW_CFG)) */

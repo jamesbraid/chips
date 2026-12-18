@@ -261,6 +261,10 @@ access = "rw"
 width = 64
 grade = "established"
 space = "mace_video_out"
+doc = "Used only when a genlock source is selected, and then it must never be zero. The fixed delay adds 15 clocks from a D1 source and 10 from the external sync (printed pages 52 and 53, table 22)."
+
+[registers.gen_dly.fields]
+delay = { bits = [10, 0], grade = "established", doc = "Additional genlock delay in clock cycles (bytes) (printed page 53, table 22)." }
 
 [registers.vhw_cfg]
 offset = 0x58
@@ -275,7 +279,7 @@ doc = "The shipped IRIX video driver releases the port A/B reset (bit 0) and the
 notes = "The kernel reading named bit 13 framelock_correction (here gbe_framelock_d1_ecc), bit 18 general_output (gpibo), bits 35:32 ident (revision), and left bits 4, 7, 8 and the audio-sync reset unassigned (here audio_sync_reset at 4, audio_sync_d1_precision at 7 and audio_sync_d1_ecc at 8). The positions agree; the specification's names are kept."
 
 [registers.vhw_cfg.fields]
-revision = { bits = [35, 32], grade = "established", doc = "Four-bit chip revision code. The numeric value for MACE revision 2.0 is not published (printed page 54, table 23), so no value is recorded here." }
+revision = { bits = [35, 32], grade = "established", doc = "Four-bit chip revision code. The numeric value for MACE revision 2.0 is not published (printed page 54, table 23), so no value is recorded here. The IRIX driver prints a major version of 1 on every published hinv record, which is inferred to be this nibble." }
 sof_count_even = { bits = [22, 19], grade = "established" }
 gpibo = { bits = [18, 18], grade = "established" }
 sof_count_odd = { bits = [17, 14], grade = "established" }

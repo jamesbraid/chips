@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_video_out/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e -->
+<!-- input sha256 6b2a702597a15663ab760cc2841b917cb25c69685645b1bed9d71cdd6ff62d8b -->
 
 # O2 MACE video output channel and chip-level configuration
 
@@ -155,13 +155,19 @@ Double-buffered: a new value takes effect at the next field (revision history it
 
 ### Register `gen_dly`
 
+Used only when a genlock source is selected, and then it must never be zero. The fixed delay adds 15 clocks from a D1 source and 10 from the external sync (printed pages 52 and 53, table 22).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10:0 | `delay` | established |  |  | Additional genlock delay in clock cycles (bytes) (printed page 53, table 22). |
+
 ### Register `vhw_cfg`
 
 The shipped IRIX video driver releases the port A/B reset (bit 0) and the port C/D reset (bit 2) whenever an input or output is set up, and its video probe reads bits 35:32; the value that identifies the part is not recorded.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 35:32 | `revision` | established |  | census: 1 sites, 1 routines | Four-bit chip revision code. The numeric value for MACE revision 2.0 is not published (printed page 54, table 23), so no value is recorded here. |
+| 35:32 | `revision` | established |  | census: 1 sites, 1 routines | Four-bit chip revision code. The numeric value for MACE revision 2.0 is not published (printed page 54, table 23), so no value is recorded here. The IRIX driver prints a major version of 1 on every published hinv record, which is inferred to be this nibble. |
 | 22:19 | `sof_count_even` | established |  | census: 1 sites, 1 routines |  |
 | 18 | `gpibo` | established |  | census: 1 sites, 1 routines |  |
 | 17:14 | `sof_count_odd` | established |  | census: 1 sites, 1 routines |  |

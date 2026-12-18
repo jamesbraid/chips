@@ -1,7 +1,7 @@
 // @generated from devices/mace_video_out/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e
+// input sha256 6b2a702597a15663ab760cc2841b917cb25c69685645b1bed9d71cdd6ff62d8b
 // O2 MACE video output channel and chip-level configuration
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -867,10 +867,20 @@ pub mod vpad_even {
         }
     }
 }
-/// (established)
+/// Used only when a genlock source is selected, and then it must never be zero. The fixed delay adds 15 clocks from a D1 source and 10 from the external  (established)
 pub mod gen_dly {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
+    pub mod delay { // bits 10:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x7ff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// The shipped IRIX video driver releases the port A/B reset (bit 0) and the port C/D reset (bit 2) whenever an input or output is set up, and its video  (established)
 pub mod vhw_cfg {

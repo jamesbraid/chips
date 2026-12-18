@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e */
+/* input sha256 6b2a702597a15663ab760cc2841b917cb25c69685645b1bed9d71cdd6ff62d8b */
 /* O2 MACE video output channel and chip-level configuration */
 #ifndef MACE_VIDEO_OUT_GEN_H
 #define MACE_VIDEO_OUT_GEN_H
@@ -265,8 +265,16 @@
 #define MACE_VIDEO_OUT_VPAD_EVEN_LEADING_BLANK_END_MASK 0x3ffull
 #define MACE_VIDEO_OUT_VPAD_EVEN_LEADING_BLANK_END_INPLACE (MACE_VIDEO_OUT_VPAD_EVEN_LEADING_BLANK_END_MASK << MACE_VIDEO_OUT_VPAD_EVEN_LEADING_BLANK_END_SHIFT)
 
+/*
+ * Used only when a genlock source is selected, and then it must never be zero.
+ * The fixed delay adds 15 clocks from a D1 source and 10 from the external sync
+ * (printed pages 52 and 53, table 22).
+ */
 /* gen_dly: rw64, space mace_video_out, reset unknown */
 #define MACE_VIDEO_OUT_GEN_DLY_OFFSET                0x50u /* established */
+#define MACE_VIDEO_OUT_GEN_DLY_DELAY_SHIFT           0 /* established */
+#define MACE_VIDEO_OUT_GEN_DLY_DELAY_MASK            0x7ffull
+#define MACE_VIDEO_OUT_GEN_DLY_DELAY_INPLACE (MACE_VIDEO_OUT_GEN_DLY_DELAY_MASK << MACE_VIDEO_OUT_GEN_DLY_DELAY_SHIFT)
 
 /*
  * The shipped IRIX video driver releases the port A/B reset (bit 0) and the
