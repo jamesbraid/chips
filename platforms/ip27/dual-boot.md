@@ -132,6 +132,7 @@ holds on a given machine, were not read. *Unknown*. Smallest test: a read-only d
 | Unknown or blocker | What would settle it | HW |
 |---|---|---|
 | Replay of the flash word at a cold reset against a strap; which chip does it | the Hub specification (not held), a node-board schematic, or a cold start with a changed word | yes |
+| Whether a Hub reset reaches the other nodes and replays their flash words | on a two-node Origin 2000, change node 1's flash word, reset node 0's Hub alone, then read node 1's processor Config byte-order bit (or its fetch lane) from the other node; the Hub specification is not held | yes |
 | How the Hub delivers a flash or memory doubleword to a little-endian processor | the Hub specification, or a fetch by a little-endian processor | yes |
 | Cold or soft entry after the controller's `rst`, the reset button and the Hub's whole-node reset | a trace of Status at the reset vector | yes |
 | Whether the early `0xb4` arm halts the processor on silicon | a cold start with a wrong word | yes |
