@@ -42,7 +42,7 @@ IRIX accesses match it word for word. Roles, all **software expectation** (publi
 | 7 | `0x15c` | control and status | below |
 | 8 | `0x160` | address of the end-of-transfer area | `xide_pktDMA_start` clears 128 bytes at controller +392 and writes the 32-bit word at +388 here |
 
-The correction to the chip page is the "table" in index 8. Linux allocates a 128-byte area, clears it, writes its bus
+Index 8 is not a table. Linux allocates a 128-byte area, clears it, writes its bus
 address here, and after a transfer polls it until the engine has written non-zero data into it; its comment says the engine
 writes ones there to show the previous data DMA is finished, because register reads and DMA writes can be reordered. The
 128 bytes equal the cache line the driver allocates. So index 8 is not a second descriptor table: it is a completion

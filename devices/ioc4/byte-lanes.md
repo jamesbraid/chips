@@ -66,7 +66,7 @@ so it counts as a software expectation.
 
 - IRIX `ide.o` for vendor halfword `0x10a9`: register `i` of the command block is the 32-bit word at `0x100 + 4i`;
   the byte and halfword accessors load the word and mask it, and the store forms write a whole word. The control block
-  is `0x120`. See the [ATA section of the chip page](README.md#ata-controller-software expectation-offsets-inferred-roles).
+  is `0x120`. See the [ATA section of the chip page](README.md#ata-controller-software-expectation-offsets-inferred-roles).
   Software expectation. So on a big-endian host the register value is the low 8 bits of the word (the data register the low 16).
 - SGI's Linux uses `i * 4` slots (`sgiioc4_init_hwif_ports`, v5.3 `drivers/ide/sgiioc4.c` lines 92 to 106; 2.4 `drivers/ide/pci/sgiioc4.c`
   line 154) with the IDE core's byte accessors for the task file (`readb` and `writeb`, v5.3 `drivers/ide/ide-io-std.c`
@@ -75,8 +75,7 @@ so it counts as a software expectation.
   (**inferred**).
 - The interrupt block at `0x0`, the DMA block at `0x140` and the keyboard registers are 32-bit accesses in both
   drivers (`readl` and `writel`; IRIX `lw` and `sw`).
-- Not lane-dependent but byte-order-dependent: the 128-byte scatter table the IRIX packet path clears and the 16-byte
-  descriptors SGI's Linux builds in memory. Linux stores each word through `cpu_to_be32` (v5.3 `sgiioc4.c`, 2.4
+- Not lane-dependent but byte-order-dependent: the 16-byte list entries that both the IRIX packet path and SGI's Linux build in memory. Linux stores each word through `cpu_to_be32` (v5.3 `sgiioc4.c`, 2.4
   `sgiioc4.c`); how those bytes reach the chip is the DMA question answered in
   [the DMA numbering section](README.md#ioc4-behind-a-pic-how-its-dma-bytes-are-numbered-public-linux). It follows the Device
   register swap bits, not the PIO lane rule.

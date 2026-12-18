@@ -60,7 +60,7 @@ it for an IOC4, so neither need the HAL.
 - Layout 2 (IOC3 probe only): seconds, minutes, hours, date, month, year at bytes 1, 2, 4, 8, 9 and `0xa`, byte `0xb` cleared before a read and set to
   `0x80` after. It matches the Dallas DS1286 map by offsets only (inferred).
 - The probe, in the kernel (`0x2a628`) and the PROM monitor (`0xc000000013040510`): write 0 to byte `0xb`, `0xff` to byte 6, `0x80` to byte
-  `0xb`, read byte 6; `0xff` selects layout 1, anything else layout 2. The probe writes. Software expectation; I re-read both.
+  `0xb`, read byte 6; `0xff` selects layout 1, anything else layout 2. The probe writes. Software expectation (both read in full).
   Bytes 0 to `0x0d` of the part are outside the PROM's checksummed area, so the probe does not disturb the variables
   ([PROM clock page](../../platforms/ip35/prom-tod-clock.md) has the PROM's full reading).
 - What it says about an IO9: a part with RAM at byte 6 answers `0xff`, so the PROM's probe lands on layout 1 for any
@@ -85,8 +85,8 @@ it for an IOC4, so neither need the HAL.
   full year.
 - A clock IRIX set therefore reads two years late in the PROM monitor. The two callers of `cpu_get_tod` were not read, so
   what the monitor does with the value is **unknown**.
-- Base 1968 is correct for the chip's own leap logic until 2099 (1968 plus a two-digit year divisible by four is a leap
-  year). That range is 1968 to 2067.
+- Base 1968 is correct for the chip's own leap logic over its whole two-digit range, 1968 to 2067 (1968 plus a two-digit year divisible by four is a leap
+  year).
 
 ## Byte lanes
 

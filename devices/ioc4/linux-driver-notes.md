@@ -17,8 +17,7 @@ what the chip does when software does something else.
   lock, because an enable change between the two reads would hide a pending source. The ATA bits are left to the IDE driver
   when both drivers share the interrupt line.
 - Handler pattern: on an interrupt, the top level masks the sources it owns by writing the enable-clear word, runs the handler,
-  and the handler writes the enable-set word back with its saved mask. Level sources (receive high-water, transmit empty) cannot
-  be acknowledged by a write and are masked until the ring is serviced.
+  and the handler writes the enable-set word back with its saved mask. Level sources (receive high-water, transmit empty) are masked until the ring is serviced; whether a write to the status word acknowledges them is not shown by the driver.
 - The driver reset path masks and acknowledges everything: all ones to both enable-clear words, then all ones to both status
   words (`ioc4_probe`). Reset values of these registers: **unknown**.
 

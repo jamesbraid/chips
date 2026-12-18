@@ -44,7 +44,7 @@ All paths are under `sys/arch/sgi/`; line numbers are at `7011342f6a72`.
 
 ## What the OpenBSD files are evidence for
 
-- Interrupt layout: the pass-through bits and the keyboard bit. Already used on [the chip page](README.md#interrupt-registers-0x8-to-0x1c-software expectation).
+- Interrupt layout: the pass-through bits and the keyboard bit. Already used on [the chip page](README.md#interrupt-registers-0x8-to-0x1c-software-expectation).
 - The UART clock register OpenBSD trusts (`+0x24` bit 0): see [the UART clock page](uart-clock.md).
 - The year base and the byte bus use: [byte bus page](bytebus-clock.md).
 - A bug worth knowing before copying the file: `dsrtc_iof_ca` in `dsrtc.c` (lines 77 to 79) names `dsrtc_attach_ioc`, so

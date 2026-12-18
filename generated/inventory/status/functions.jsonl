@@ -18512,7 +18512,7 @@
 {"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81681,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
 {"doc":"devices/ioc4/README.md#interrupt-registers-0x8-to-0x1c-software-expectation","grade":"understood","row":81682,"section":"Interrupt registers (`0x8` to `0x1c`): software expectation","state":"Done"}
 {"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81683,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}
-{"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81684,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
+{"doc":"devices/ioc4/README.md#open","grade":"named-only","row":81684,"section":"Open","state":"To do"}
 {"doc":"devices/ioc4/coverage.md#the-ata-dma-block-0x140--4n-roles-now-a-software-expectation-from-a-public-driver-a-header-and-the-code-agree","grade":"named-only","row":81692,"section":"The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)","state":"To do"}
 {"doc":"devices/ioc4/README.md#graded-register-table","grade":"named-only","row":81696,"section":"Graded register table","state":"To do"}
 {"doc":"devices/ioc4/README.md#ata-controller-software-expectation-offsets-inferred-roles","grade":"named-only","row":81697,"section":"ATA controller (software expectation offsets; inferred roles)","state":"To do"}

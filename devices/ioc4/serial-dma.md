@@ -6,9 +6,9 @@ driver's port set-up. This page adds what the public Linux driver and the IOC3
 notes say about the ring engine the two chips share. The field names and masks
 are in `devices/ioc4/registers-extra.toml`.
 
-Grades are software expectation, inferred and unknown. The public driver is a driver
-author's naming of the registers, not a measurement, so its field layouts are
-inferred. The source is the Linux serial driver `drivers/tty/serial/ioc4_serial.c`
+Grades are software expectation, inferred and unknown. The public driver is SGI's own platform
+code, so a layout it defines is a software expectation (the chip page's Altix section); it is a
+driver author's naming of the registers, not a measurement, so what the chip does behind a layout is inferred or unknown. The source is the Linux serial driver `drivers/tty/serial/ioc4_serial.c`
 at the `references/code/linux-5.3` pin (`4d856f72c10e`), which holds all the masks
 below (the driver was removed from later Linux trees, so the newest pin has no
 copy). The commit named in earlier versions, `c9bace5bce3e`, is not a submodule
@@ -32,8 +32,7 @@ the same pin.
   ([devices/ioc3/README.md](../ioc3/README.md)). That is the same twelve-bit
   reload field, so the two chips' timers agree on width.
 - Setting bit 31 of the RX consumer write is the timer-arm write. (inferred, from
-  the driver's name for the bit) Whether the chip reads the bit back is not
-  software expectation.
+  the driver's name for the bit) Whether the chip reads the bit back is unknown.
 - Bytes that do not yet fill an entry's four data slots wait for the fourth byte
   or for the receive timer to expire. (inferred, from a driver comment about bytes
   held for four or the timer; the comment is the only source)
@@ -41,7 +40,7 @@ the same pin.
 ## Port shadow
 
 The shadow register is the port's modem and line status word. The public driver
-gives these fields. All are inferred.
+gives these fields. The layout is a software expectation; the meaning of each bit on silicon is inferred.
 
 | Bits | Meaning |
 |---|---|
