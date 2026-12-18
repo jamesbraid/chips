@@ -10,6 +10,13 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 
 The notes for both video input channels and the output channel are in [mace_video_out/mace-video.md](../mace_video_out/mace-video.md).
 
+## Input channel facts the register file depends on
+
+- The status register clears the causes it returns when read; bit 0 (DMA active) and bit 10 (sync present) are live and stay. A write has no effect (read-only fields; the summary table's "read/write" is taken as a slip). Printed pages 36 and 37.
+- In the configuration register bits 0 (channel) and 1 (D1 decoder) are enables, not resets: 1 runs, 0 holds in reset, and the channel powers up in reset. Changing any other field needs the channel in reset. Printed page 37.
+- The alpha registers are defined by the specification (printed page 50, table 19), one copy per field; the IRIX driver writes 0xff to both.
+- Reset values: control and status are all zero (section 2.3.5, printed pages 34 and 36). The reset value of every other register is unknown: the specification gives none and no shipped software reads one before writing it; it would be settled by reading an unwritten register on an O2 before the video driver's first write, which needs the repository owner's approval. A model that zero-fills them is making a policy choice.
+
 ## Behaviour checklist
 
 All behaviour is described once, with the output channel and the shared configuration register, on [the MACE video page](../mace_video_out/mace-video.md); the input-only facts (capture clip, scaling, alpha, loopback sources, sync present) are in its input sections.

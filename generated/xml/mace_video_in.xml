@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_video_in/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 415227d027ac7e54ea2afb62c3821628b2d0fee3eb3aca903bcc16c303198da6 -->
+<!-- input sha256 729f41ac6829cd2b0bc553e346789a0ef4b6b5cd9b0b4a3967076bc40d96fd77 -->
 <genxml unit="mace_video_in" prefix="MACE_VIDEO_IN" title="O2 MACE video input channel registers">
   <doc>MACE video input channel registers.</doc>
   <space name="mace_video_in" unit="byte"/>
@@ -44,7 +44,7 @@
     <value name="half" value="3" grade="established"/>
   </enum>
   <struct name="CONTROL" size="8" grade="established" register="yes" offset="0x0" access="rw" space="mace_video_in" reset="0x0">
-    <doc>The shipped IRIX video driver writes the whole word, changing only its low nine bits.</doc>
+    <doc>Bit 0 enables the DMA engine and writing 0 stops DMA and resets the engine; bits 1 to 9 enable the interrupt of the status bit with the same number. All bits reset to 0 (printed pages 34 and 35, table 6). The shipped IRIX video driver writes the whole word, changing only its low nine bits.</doc>
     <field name="int_gpib" start="9" size="1" type="uint" grade="established"/>
     <field name="int_crime_error" start="8" size="1" type="uint" grade="established"/>
     <field name="int_fifo_overflow" start="7" size="1" type="uint" grade="established"/>
@@ -57,6 +57,7 @@
     <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="STATUS" size="8" grade="established" register="yes" offset="0x8" access="r" space="mace_video_in" reset="0x0">
+    <doc>Reading returns the pending causes in bits 1 to 9 and clears exactly those; bit 0 (DMA active) and bit 10 (sync present, the level of the HLOCK pin) are live and are not cleared. A cause latches whether or not its enable is set (inferred). The register summary calls the register read/write but every field is read-only, so a write is taken to have no effect (printed pages 33, 36 and 37, tables 5, 8 and 9).</doc>
     <field name="sync_present" start="10" size="1" type="uint" grade="established"/>
     <field name="gpib" start="9" size="1" type="uint" grade="established"/>
     <field name="crime_error" start="8" size="1" type="uint" grade="established"/>
@@ -70,6 +71,7 @@
     <field name="dma_active" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CONFIG" size="8" grade="established" register="yes" offset="0x10" access="rw" space="mace_video_in" reset="unknown">
+    <doc>Bits 0 and 1 are enables, not resets: 0 holds the channel (bit 0) or the D1 decoder (bit 1) in reset and 1 lets it run, so the names below follow the specification's field names with that polarity. The channel powers up in reset, so bit 0 is 0 at power-up (printed page 37); the other bits have no stated reset value. Software leaves the channel in reset while it changes any other field.</doc>
     <field name="interleaved" start="16" size="1" type="uint" grade="established"/>
     <field name="mem_mode" start="14" size="2" type="config_mem_mode" grade="established"/>
     <field name="dither" start="13" size="1" type="uint" grade="established"/>
@@ -110,7 +112,9 @@
     <field name="blank_end" start="10" size="10" type="uint" grade="established"/>
     <field name="start" start="0" size="10" type="uint" grade="established"/>
   </struct>
-  <struct name="ALPHA_ODD" size="8" grade="inferred" register="yes" offset="0x40" access="rw" space="mace_video_in" reset="unknown">
+  <struct name="ALPHA_ODD" size="8" grade="established" register="yes" offset="0x40" access="rw" space="mace_video_in" reset="unknown">
+    <doc>Eight-bit alpha value placed in the alpha component of RGBA input pixels, with one copy for each field so software can change it smoothly (printed page 50, table 19). The register summary on printed page 33 calls the copies the odd-line and even-line values; the text on page 50 says field, which this entry follows. Figure 7 on printed page 22 shows it feeding the 32-bit and 16-bit RGBA paths (formats 0 and 1); whether the ABGR format (4) takes it, and how an 8-bit value becomes the one alpha bit of format 1, are not stated (unknown; would be settled by a capture in each format with a known alpha value). The shipped IRIX video driver writes 0xff.</doc>
+    <field name="value" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="HCLIP_EVEN" size="8" grade="established" register="yes" offset="0x48" access="rw" space="mace_video_in" reset="unknown">
     <field name="filter_mode" start="39" size="2" type="hclip_even_filter_mode" grade="established"/>
@@ -127,9 +131,16 @@
     <field name="blank_end" start="10" size="10" type="uint" grade="established"/>
     <field name="start" start="0" size="10" type="uint" grade="established"/>
   </struct>
-  <struct name="ALPHA_EVEN" size="8" grade="inferred" register="yes" offset="0x58" access="rw" space="mace_video_in" reset="unknown">
+  <struct name="ALPHA_EVEN" size="8" grade="established" register="yes" offset="0x58" access="rw" space="mace_video_in" reset="unknown">
+    <doc>Even-field copy of alpha_odd (printed page 50, table 19).</doc>
+    <field name="value" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="DMA_DESC" size="8" grade="established" register="yes" offset="0x80" access="rw" count="8" stride="8" space="mace_video_in" reset="unknown">
+    <doc>One 64-byte descriptor of 32 sixteen-bit page numbers, four to each doubleword with the lowest page in bits 63:48, each the upper 16 bits (31:16) of a 64 KiB page address. In linear mode a zero entry ends the field and raises the buffer overflow cause; in tiled mode it means that tile size is not wanted (printed page 56, table 24).</doc>
+    <field name="page_a" start="48" size="16" type="uint" grade="established"/>
+    <field name="page_b" start="32" size="16" type="uint" grade="established"/>
+    <field name="page_c" start="16" size="16" type="uint" grade="established"/>
+    <field name="page_d" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <constant name="BASE" value="0x1f100000" grade="established"/>
   <constant name="VIN2_BASE" value="0x1f180000" grade="established"/>

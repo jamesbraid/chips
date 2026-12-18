@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 415227d027ac7e54ea2afb62c3821628b2d0fee3eb3aca903bcc16c303198da6 */
+/* input sha256 729f41ac6829cd2b0bc553e346789a0ef4b6b5cd9b0b4a3967076bc40d96fd77 */
 /* O2 MACE video input channel registers */
 /* Names are MACE_VIDEO_IN_*; name source: ours (A register carries name_source
  * public when its own name is the spelling a public document prints: the NetBSD
@@ -30,6 +30,8 @@ FIELD(MACE_VIDEO_IN_CONTROL, DMA_ENABLE, 0, 1) /* established */
 
 REG64(MACE_VIDEO_IN_STATUS, 0x8) /* established */
 #define MACE_VIDEO_IN_STATUS_RESET 0x0ull /* established */
+#define MACE_VIDEO_IN_STATUS_RO 0x7ffull /* established */
+#define MACE_VIDEO_IN_STATUS_COR 0x3feull /* established */
 FIELD(MACE_VIDEO_IN_STATUS, SYNC_PRESENT, 10, 1) /* established */
 FIELD(MACE_VIDEO_IN_STATUS, GPIB, 9, 1) /* established */
 FIELD(MACE_VIDEO_IN_STATUS, CRIME_ERROR, 8, 1) /* established */
@@ -101,7 +103,8 @@ FIELD(MACE_VIDEO_IN_VCLIP_ODD, END, 20, 10) /* established */
 FIELD(MACE_VIDEO_IN_VCLIP_ODD, BLANK_END, 10, 10) /* established */
 FIELD(MACE_VIDEO_IN_VCLIP_ODD, START, 0, 10) /* established */
 
-REG64(MACE_VIDEO_IN_ALPHA_ODD, 0x40) /* inferred */
+REG64(MACE_VIDEO_IN_ALPHA_ODD, 0x40) /* established */
+FIELD(MACE_VIDEO_IN_ALPHA_ODD, VALUE, 0, 8) /* established */
 
 REG64(MACE_VIDEO_IN_HCLIP_EVEN, 0x48) /* established */
 FIELD(MACE_VIDEO_IN_HCLIP_EVEN, FILTER_MODE, 39, 2) /* established */
@@ -122,11 +125,16 @@ FIELD(MACE_VIDEO_IN_VCLIP_EVEN, END, 20, 10) /* established */
 FIELD(MACE_VIDEO_IN_VCLIP_EVEN, BLANK_END, 10, 10) /* established */
 FIELD(MACE_VIDEO_IN_VCLIP_EVEN, START, 0, 10) /* established */
 
-REG64(MACE_VIDEO_IN_ALPHA_EVEN, 0x58) /* inferred */
+REG64(MACE_VIDEO_IN_ALPHA_EVEN, 0x58) /* established */
+FIELD(MACE_VIDEO_IN_ALPHA_EVEN, VALUE, 0, 8) /* established */
 
 REG64(MACE_VIDEO_IN_DMA_DESC, 0x80) /* established */
 #define MACE_VIDEO_IN_DMA_DESC_COUNT 8
 #define MACE_VIDEO_IN_DMA_DESC_STRIDE 0x8
+FIELD(MACE_VIDEO_IN_DMA_DESC, PAGE_A, 48, 16) /* established */
+FIELD(MACE_VIDEO_IN_DMA_DESC, PAGE_B, 32, 16) /* established */
+FIELD(MACE_VIDEO_IN_DMA_DESC, PAGE_C, 16, 16) /* established */
+FIELD(MACE_VIDEO_IN_DMA_DESC, PAGE_D, 0, 16) /* established */
 
 #define MACE_VIDEO_IN_BASE 0x1f100000u /* established */
 #define MACE_VIDEO_IN_VIN2_BASE 0x1f180000u /* established */

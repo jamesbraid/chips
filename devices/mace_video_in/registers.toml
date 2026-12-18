@@ -18,7 +18,7 @@ grade = "established"
 reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, section 2.3.5.1 (video channel control register, all bits reset to 0)"
 space = "mace_video_in"
-doc = "The shipped IRIX video driver writes the whole word, changing only its low nine bits."
+doc = "Bit 0 enables the DMA engine and writing 0 stops DMA and resets the engine; bits 1 to 9 enable the interrupt of the status bit with the same number. All bits reset to 0 (printed pages 34 and 35, table 6). The shipped IRIX video driver writes the whole word, changing only its low nine bits."
 
 [registers.control.fields]
 int_gpib = { bits = [9, 9], grade = "established" }
@@ -40,6 +40,9 @@ grade = "established"
 reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, section 2.3.5.2 (video DMA status register, all bits reset to 0)"
 space = "mace_video_in"
+cor = 0x3fe
+ro = 0x7ff
+doc = "Reading returns the pending causes in bits 1 to 9 and clears exactly those; bit 0 (DMA active) and bit 10 (sync present, the level of the HLOCK pin) are live and are not cleared. A cause latches whether or not its enable is set (inferred). The register summary calls the register read/write but every field is read-only, so a write is taken to have no effect (printed pages 33, 36 and 37, tables 5, 8 and 9)."
 
 [registers.status.fields]
 sync_present = { bits = [10, 10], grade = "established" }
@@ -60,6 +63,7 @@ access = "rw"
 width = 64
 grade = "established"
 space = "mace_video_in"
+doc = "Bits 0 and 1 are enables, not resets: 0 holds the channel (bit 0) or the D1 decoder (bit 1) in reset and 1 lets it run, so the names below follow the specification's field names with that polarity. The channel powers up in reset, so bit 0 is 0 at power-up (printed page 37); the other bits have no stated reset value. Software leaves the channel in reset while it changes any other field."
 
 [registers.config.fields]
 interleaved = { bits = [16, 16], grade = "established" }
@@ -67,8 +71,8 @@ dither = { bits = [13, 13], grade = "established" }
 sof_count = { bits = [9, 6], grade = "established" }
 d1_ecc = { bits = [5, 5], grade = "established" }
 d1_precision = { bits = [4, 4], grade = "established" }
-d1_reset = { bits = [1, 1], grade = "established" }
-channel_reset = { bits = [0, 0], grade = "established" }
+d1_reset = { bits = [1, 1], grade = "established", doc = "D1 reset in the specification's name. 0 holds the D1 decoding circuitry in reset, 1 enables it; software holds it in reset while changing the source select in the hardware configuration register (printed pages 37 and 38)." }
+channel_reset = { bits = [0, 0], grade = "established", doc = "Channel reset in the specification's name. 0 resets processing for the channel, 1 enables it; it does not reset the DMA section. Clear at power-up (printed page 37)." }
 
 [registers.config.fields.mem_mode]
 bits = [15, 14]
@@ -189,8 +193,12 @@ scale_on = { bits = [38, 38], grade = "established", doc = "One enables vertical
 offset = 0x40
 access = "rw"
 width = 64
-grade = "inferred"
+grade = "established"
 space = "mace_video_in"
+doc = "Eight-bit alpha value placed in the alpha component of RGBA input pixels, with one copy for each field so software can change it smoothly (printed page 50, table 19). The register summary on printed page 33 calls the copies the odd-line and even-line values; the text on page 50 says field, which this entry follows. Figure 7 on printed page 22 shows it feeding the 32-bit and 16-bit RGBA paths (formats 0 and 1); whether the ABGR format (4) takes it, and how an 8-bit value becomes the one alpha bit of format 1, are not stated (unknown; would be settled by a capture in each format with a known alpha value). The shipped IRIX video driver writes 0xff."
+
+[registers.alpha_odd.fields]
+value = { bits = [7, 0], grade = "established" }
 
 [registers.hclip_even]
 offset = 0x48
@@ -235,8 +243,12 @@ scale_on = { bits = [38, 38], grade = "established", doc = "One enables vertical
 offset = 0x58
 access = "rw"
 width = 64
-grade = "inferred"
+grade = "established"
 space = "mace_video_in"
+doc = "Even-field copy of alpha_odd (printed page 50, table 19)."
+
+[registers.alpha_even.fields]
+value = { bits = [7, 0], grade = "established" }
 
 [registers.dma_desc]
 offset = 0x80
@@ -245,6 +257,13 @@ width = 64
 grade = "established"
 count = 8
 space = "mace_video_in"
+doc = "One 64-byte descriptor of 32 sixteen-bit page numbers, four to each doubleword with the lowest page in bits 63:48, each the upper 16 bits (31:16) of a 64 KiB page address. In linear mode a zero entry ends the field and raises the buffer overflow cause; in tiled mode it means that tile size is not wanted (printed page 56, table 24)."
+
+[registers.dma_desc.fields]
+page_a = { bits = [63, 48], grade = "established", doc = "Page number 4n of doubleword n." }
+page_b = { bits = [47, 32], grade = "established", doc = "Page number 4n+1." }
+page_c = { bits = [31, 16], grade = "established", doc = "Page number 4n+2." }
+page_d = { bits = [15, 0], grade = "established", doc = "Page number 4n+3." }
 
 [constants]
 BASE = { value = 0x1f100000, grade = "established", from = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_VIN1", doc = "Physical base of video input channel 1." }

@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 415227d027ac7e54ea2afb62c3821628b2d0fee3eb3aca903bcc16c303198da6 */
+/* input sha256 729f41ac6829cd2b0bc553e346789a0ef4b6b5cd9b0b4a3967076bc40d96fd77 */
 /* O2 MACE video input channel registers */
 #ifndef MACE_VIDEO_IN_GEN_H
 #define MACE_VIDEO_IN_GEN_H
@@ -11,8 +11,10 @@
 
 
 /*
- * The shipped IRIX video driver writes the whole word, changing only its low
- * nine bits.
+ * Bit 0 enables the DMA engine and writing 0 stops DMA and resets the engine;
+ * bits 1 to 9 enable the interrupt of the status bit with the same number. All
+ * bits reset to 0 (printed pages 34 and 35, table 6). The shipped IRIX video
+ * driver writes the whole word, changing only its low nine bits.
  */
 /* control: rw64, space mace_video_in, reset 0x0 */
 #define MACE_VIDEO_IN_CONTROL_OFFSET                 0x0u /* established */
@@ -47,6 +49,14 @@
 #define MACE_VIDEO_IN_CONTROL_DMA_ENABLE_MASK        0x1ull
 #define MACE_VIDEO_IN_CONTROL_DMA_ENABLE_INPLACE (MACE_VIDEO_IN_CONTROL_DMA_ENABLE_MASK << MACE_VIDEO_IN_CONTROL_DMA_ENABLE_SHIFT)
 
+/*
+ * Reading returns the pending causes in bits 1 to 9 and clears exactly those;
+ * bit 0 (DMA active) and bit 10 (sync present, the level of the HLOCK pin) are
+ * live and are not cleared. A cause latches whether or not its enable is set
+ * (inferred). The register summary calls the register read/write but every
+ * field is read-only, so a write is taken to have no effect (printed pages 33,
+ * 36 and 37, tables 5, 8 and 9).
+ */
 /* status: r64, space mace_video_in, reset 0x0 */
 #define MACE_VIDEO_IN_STATUS_OFFSET                  0x8u /* established */
 #define MACE_VIDEO_IN_STATUS_SYNC_PRESENT_SHIFT      10 /* established */
@@ -83,6 +93,14 @@
 #define MACE_VIDEO_IN_STATUS_DMA_ACTIVE_MASK         0x1ull
 #define MACE_VIDEO_IN_STATUS_DMA_ACTIVE_INPLACE (MACE_VIDEO_IN_STATUS_DMA_ACTIVE_MASK << MACE_VIDEO_IN_STATUS_DMA_ACTIVE_SHIFT)
 
+/*
+ * Bits 0 and 1 are enables, not resets: 0 holds the channel (bit 0) or the D1
+ * decoder (bit 1) in reset and 1 lets it run, so the names below follow the
+ * specification's field names with that polarity. The channel powers up in
+ * reset, so bit 0 is 0 at power-up (printed page 37); the other bits have no
+ * stated reset value. Software leaves the channel in reset while it changes any
+ * other field.
+ */
 /* config: rw64, space mace_video_in, reset unknown */
 #define MACE_VIDEO_IN_CONFIG_OFFSET                  0x10u /* established */
 #define MACE_VIDEO_IN_CONFIG_INTERLEAVED_SHIFT       16 /* established */
@@ -212,8 +230,22 @@
 #define MACE_VIDEO_IN_VCLIP_ODD_START_MASK           0x3ffull
 #define MACE_VIDEO_IN_VCLIP_ODD_START_INPLACE (MACE_VIDEO_IN_VCLIP_ODD_START_MASK << MACE_VIDEO_IN_VCLIP_ODD_START_SHIFT)
 
+/*
+ * Eight-bit alpha value placed in the alpha component of RGBA input pixels,
+ * with one copy for each field so software can change it smoothly (printed page
+ * 50, table 19). The register summary on printed page 33 calls the copies the
+ * odd-line and even-line values; the text on page 50 says field, which this
+ * entry follows. Figure 7 on printed page 22 shows it feeding the 32-bit and
+ * 16-bit RGBA paths (formats 0 and 1); whether the ABGR format (4) takes it,
+ * and how an 8-bit value becomes the one alpha bit of format 1, are not stated
+ * (unknown; would be settled by a capture in each format with a known alpha
+ * value). The shipped IRIX video driver writes 0xff.
+ */
 /* alpha_odd: rw64, space mace_video_in, reset unknown */
-#define MACE_VIDEO_IN_ALPHA_ODD_OFFSET               0x40u /* inferred */
+#define MACE_VIDEO_IN_ALPHA_ODD_OFFSET               0x40u /* established */
+#define MACE_VIDEO_IN_ALPHA_ODD_VALUE_SHIFT          0 /* established */
+#define MACE_VIDEO_IN_ALPHA_ODD_VALUE_MASK           0xffull
+#define MACE_VIDEO_IN_ALPHA_ODD_VALUE_INPLACE (MACE_VIDEO_IN_ALPHA_ODD_VALUE_MASK << MACE_VIDEO_IN_ALPHA_ODD_VALUE_SHIFT)
 
 /* hclip_even: rw64, space mace_video_in, reset unknown */
 #define MACE_VIDEO_IN_HCLIP_EVEN_OFFSET              0x48u /* established */
@@ -258,13 +290,38 @@
 #define MACE_VIDEO_IN_VCLIP_EVEN_START_MASK          0x3ffull
 #define MACE_VIDEO_IN_VCLIP_EVEN_START_INPLACE (MACE_VIDEO_IN_VCLIP_EVEN_START_MASK << MACE_VIDEO_IN_VCLIP_EVEN_START_SHIFT)
 
+/*
+ * Even-field copy of alpha_odd (printed page 50, table 19).
+ */
 /* alpha_even: rw64, space mace_video_in, reset unknown */
-#define MACE_VIDEO_IN_ALPHA_EVEN_OFFSET              0x58u /* inferred */
+#define MACE_VIDEO_IN_ALPHA_EVEN_OFFSET              0x58u /* established */
+#define MACE_VIDEO_IN_ALPHA_EVEN_VALUE_SHIFT         0 /* established */
+#define MACE_VIDEO_IN_ALPHA_EVEN_VALUE_MASK          0xffull
+#define MACE_VIDEO_IN_ALPHA_EVEN_VALUE_INPLACE (MACE_VIDEO_IN_ALPHA_EVEN_VALUE_MASK << MACE_VIDEO_IN_ALPHA_EVEN_VALUE_SHIFT)
 
+/*
+ * One 64-byte descriptor of 32 sixteen-bit page numbers, four to each
+ * doubleword with the lowest page in bits 63:48, each the upper 16 bits (31:16)
+ * of a 64 KiB page address. In linear mode a zero entry ends the field and
+ * raises the buffer overflow cause; in tiled mode it means that tile size is
+ * not wanted (printed page 56, table 24).
+ */
 /* dma_desc: rw64, space mace_video_in, reset unknown */
 #define MACE_VIDEO_IN_DMA_DESC_OFFSET                0x80u /* established */
 #define MACE_VIDEO_IN_DMA_DESC_COUNT                 8
 #define MACE_VIDEO_IN_DMA_DESC_STRIDE                8
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_A_SHIFT          48 /* established */
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_A_MASK           0xffffull
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_A_INPLACE (MACE_VIDEO_IN_DMA_DESC_PAGE_A_MASK << MACE_VIDEO_IN_DMA_DESC_PAGE_A_SHIFT)
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_B_SHIFT          32 /* established */
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_B_MASK           0xffffull
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_B_INPLACE (MACE_VIDEO_IN_DMA_DESC_PAGE_B_MASK << MACE_VIDEO_IN_DMA_DESC_PAGE_B_SHIFT)
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_C_SHIFT          16 /* established */
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_C_MASK           0xffffull
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_C_INPLACE (MACE_VIDEO_IN_DMA_DESC_PAGE_C_MASK << MACE_VIDEO_IN_DMA_DESC_PAGE_C_SHIFT)
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_D_SHIFT          0 /* established */
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_D_MASK           0xffffull
+#define MACE_VIDEO_IN_DMA_DESC_PAGE_D_INPLACE (MACE_VIDEO_IN_DMA_DESC_PAGE_D_MASK << MACE_VIDEO_IN_DMA_DESC_PAGE_D_SHIFT)
 
 /* established */
 #define MACE_VIDEO_IN_BASE                           0x1f100000u

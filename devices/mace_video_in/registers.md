@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_video_in/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 415227d027ac7e54ea2afb62c3821628b2d0fee3eb3aca903bcc16c303198da6 -->
+<!-- input sha256 729f41ac6829cd2b0bc553e346789a0ef4b6b5cd9b0b4a3967076bc40d96fd77 -->
 
 # O2 MACE video input channel registers
 
@@ -29,15 +29,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `line_width` | 0x28 | rw | 64 |  | mace_video_in | unknown | established |  |
 | `hclip_odd` | 0x30 | rw | 64 |  | mace_video_in | unknown | established |  |
 | `vclip_odd` | 0x38 | rw | 64 |  | mace_video_in | unknown | established |  |
-| `alpha_odd` | 0x40 | rw | 64 |  | mace_video_in | unknown | inferred |  |
+| `alpha_odd` | 0x40 | rw | 64 |  | mace_video_in | unknown | established |  |
 | `hclip_even` | 0x48 | rw | 64 |  | mace_video_in | unknown | established |  |
 | `vclip_even` | 0x50 | rw | 64 |  | mace_video_in | unknown | established |  |
-| `alpha_even` | 0x58 | rw | 64 |  | mace_video_in | unknown | inferred |  |
+| `alpha_even` | 0x58 | rw | 64 |  | mace_video_in | unknown | established |  |
 | `dma_desc` | 0x80 | rw | 64 | 8 | mace_video_in | unknown | established |  |
 
 ### Register `control`
 
-The shipped IRIX video driver writes the whole word, changing only its low nine bits.
+Bit 0 enables the DMA engine and writing 0 stops DMA and resets the engine; bits 1 to 9 enable the interrupt of the status bit with the same number. All bits reset to 0 (printed pages 34 and 35, table 6). The shipped IRIX video driver writes the whole word, changing only its low nine bits.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -53,6 +53,8 @@ The shipped IRIX video driver writes the whole word, changing only its low nine 
 | 0 | `dma_enable` | established |  |  |  |
 
 ### Register `status`
+
+Reading returns the pending causes in bits 1 to 9 and clears exactly those; bit 0 (DMA active) and bit 10 (sync present, the level of the HLOCK pin) are live and are not cleared. A cause latches whether or not its enable is set (inferred). The register summary calls the register read/write but every field is read-only, so a write is taken to have no effect (printed pages 33, 36 and 37, tables 5, 8 and 9).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -70,6 +72,8 @@ The shipped IRIX video driver writes the whole word, changing only its low nine 
 
 ### Register `config`
 
+Bits 0 and 1 are enables, not resets: 0 holds the channel (bit 0) or the D1 decoder (bit 1) in reset and 1 lets it run, so the names below follow the specification's field names with that polarity. The channel powers up in reset, so bit 0 is 0 at power-up (printed page 37); the other bits have no stated reset value. Software leaves the channel in reset while it changes any other field.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 16 | `interleaved` | established |  |  |  |
@@ -80,8 +84,8 @@ The shipped IRIX video driver writes the whole word, changing only its low nine 
 | 5 | `d1_ecc` | established |  |  |  |
 | 4 | `d1_precision` | established |  |  |  |
 | 3:2 | `source` | established | primary=0, secondary=1, loopback_e=2, loopback_f=3 |  |  |
-| 1 | `d1_reset` | established |  |  |  |
-| 0 | `channel_reset` | established |  |  |  |
+| 1 | `d1_reset` | established |  |  | D1 reset in the specification's name. 0 holds the D1 decoding circuitry in reset, 1 enables it; software holds it in reset while changing the source select in the hardware configuration register (printed pages 37 and 38). |
+| 0 | `channel_reset` | established |  |  | Channel reset in the specification's name. 0 resets processing for the channel, 1 enables it; it does not reset the DMA section. Clear at power-up (printed page 37). |
 
 ### Register `next_desc`
 
@@ -132,6 +136,12 @@ The shipped IRIX video driver's start-up writes it with a 64-bit store.
 
 ### Register `alpha_odd`
 
+Eight-bit alpha value placed in the alpha component of RGBA input pixels, with one copy for each field so software can change it smoothly (printed page 50, table 19). The register summary on printed page 33 calls the copies the odd-line and even-line values; the text on page 50 says field, which this entry follows. Figure 7 on printed page 22 shows it feeding the 32-bit and 16-bit RGBA paths (formats 0 and 1); whether the ABGR format (4) takes it, and how an 8-bit value becomes the one alpha bit of format 1, are not stated (unknown; would be settled by a capture in each format with a known alpha value). The shipped IRIX video driver writes 0xff.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `value` | established |  |  |  |
+
 ### Register `hclip_even`
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -155,9 +165,24 @@ The shipped IRIX video driver's start-up writes it with a 64-bit store.
 
 ### Register `alpha_even`
 
+Even-field copy of alpha_odd (printed page 50, table 19).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `value` | established |  |  |  |
+
 ### Register `dma_desc`
 
+One 64-byte descriptor of 32 sixteen-bit page numbers, four to each doubleword with the lowest page in bits 63:48, each the upper 16 bits (31:16) of a 64 KiB page address. In linear mode a zero entry ends the field and raises the buffer overflow cause; in tiled mode it means that tile size is not wanted (printed page 56, table 24).
+
 Array of 8 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:48 | `page_a` | established |  |  | Page number 4n of doubleword n. |
+| 47:32 | `page_b` | established |  |  | Page number 4n+1. |
+| 31:16 | `page_c` | established |  |  | Page number 4n+2. |
+| 15:0 | `page_d` | established |  |  | Page number 4n+3. |
 
 ## Constants
 

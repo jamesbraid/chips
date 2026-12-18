@@ -1,13 +1,13 @@
 // @generated from devices/mace_video_in/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 415227d027ac7e54ea2afb62c3821628b2d0fee3eb3aca903bcc16c303198da6
+// input sha256 729f41ac6829cd2b0bc553e346789a0ef4b6b5cd9b0b4a3967076bc40d96fd77
 // O2 MACE video input channel registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// The shipped IRIX video driver writes the whole word, changing only its low nine bits. (established)
+/// Bit 0 enables the DMA engine and writing 0 stops DMA and resets the engine; bits 1 to 9 enable the interrupt of the status bit with the same number. A (established)
 pub mod control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x0;
@@ -112,7 +112,7 @@ pub mod control {
         }
     }
 }
-/// (established)
+/// Reading returns the pending causes in bits 1 to 9 and clears exactly those; bit 0 (DMA active) and bit 10 (sync present, the level of the HLOCK pin) a (established)
 pub mod status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
@@ -227,7 +227,7 @@ pub mod status {
         }
     }
 }
-/// (established)
+/// Bits 0 and 1 are enables, not resets: 0 holds the channel (bit 0) or the D1 decoder (bit 1) in reset and 1 lets it run, so the names below follow the  (established)
 pub mod config {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10;
@@ -681,10 +681,20 @@ pub mod vclip_odd {
         }
     }
 }
-/// (inferred)
+/// Eight-bit alpha value placed in the alpha component of RGBA input pixels, with one copy for each field so software can change it smoothly (printed pag (established)
 pub mod alpha_odd {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40;
+    pub mod value { // bits 7:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod hclip_even {
@@ -838,17 +848,67 @@ pub mod vclip_even {
         }
     }
 }
-/// (inferred)
+/// Even-field copy of alpha_odd (printed page 50, table 19). (established)
 pub mod alpha_even {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x58;
+    pub mod value { // bits 7:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// (established)
+/// One 64-byte descriptor of 32 sixteen-bit page numbers, four to each doubleword with the lowest page in bits 63:48, each the upper 16 bits (31:16) of a (established)
 pub mod dma_desc {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x80;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 8;
+    pub mod page_a { // bits 63:48, established
+        pub const SHIFT: u32 = 48;
+        pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod page_b { // bits 47:32, established
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod page_c { // bits 31:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod page_d { // bits 15:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 pub const BASE: u32 = 0x1f100000; // established
 pub const VIN2_BASE: u32 = 0x1f180000; // established
