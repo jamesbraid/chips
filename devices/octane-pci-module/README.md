@@ -60,7 +60,7 @@ means a reading of one. **Unknown** means no source here settles it.
 | Property | Value | Grade | Source |
 |---|---|---|---|
 | SGI name | "OCTANE PCI Module"; the Technical Report calls it the "PCI Card cage" | established | 007-3547-001 title and text; *OCTANE Technical Report* printed page 3-10 and section 3.1.5.2 |
-| Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 38 of 40 distinct module barcodes in public `hinv -mv` captures of Octane and Octane2 machines (53 inventories print a module line, in the project's hinv archive of 2026-12-17); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
+| Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 37 of 40 distinct module barcodes (the other three are `-007` and `-009`, next row) in public `hinv -mv` captures of Octane and Octane2 machines (53 inventories print a module line, in the project's hinv archive of 2026-12-17); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
 | Revisions seen | `-005` revisions A (2 barcodes), B (4), C (7), D (6), E (18); `-007` rev B (1); `-009` rev A (1) and rev B (1) | observed, as a set of specimens; later or other revisions unknown | the same captures |
 | Barcode form | three letters and three digits, for example `KLA035` | observed | the same captures |
 | Marketing number | `013-2304-001` | inferred, weak | one reseller title; not legible on a photographed unit |
