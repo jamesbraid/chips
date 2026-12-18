@@ -2,7 +2,7 @@
 
 Question. What does the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, mapped at `0xff400000`) do with `cpuid[3]`, what does it need from the processor to get past that step, and what changes when the value is a Madison 9M (`0x1f020204`) or a Montecito (family `0x20`)? The page also answers what the firmware interface table (FIT) holds and which of its entries the processor and the PROM rely on, and whether any of this counts the node's processors.
 
-**Method.** A flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listing of the whole image read through `retools/tools/re-run`; the FIT, both tables and every checksum were parsed and summed from the image bytes. Ghidra was not needed. Every address, constant and compare quoted was read in the listing. Nothing was run and no hardware was read. PAL numbers are Linux `arch/ia64/include/asm/pal.h` (software expectation); the `pal_logical_to_physical_t` layout is the same file in the Linux SN2 tree (commit `641358e48ce9fbcf3068a14a420c6e220fecb05a`).
+**Method.** A flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listing of the whole image read through `retools/tools/re-run`; the FIT, both tables and every checksum were parsed and summed from the image bytes. Ghidra was not needed. Every address, constant and compare quoted was read in the listing. Nothing was run and no hardware was read. PAL numbers are Linux `arch/ia64/include/asm/pal.h` (software expectation); the `pal_logical_to_physical_t` layout is the same file in the Linux SN2 tree (`references/code/linux-sn2` at `69571599c577`; checked: overview word `num_log` 15:0, `tpc` 23:16, `cpp` 39:32; second word `tid` 15:0, `cid` 47:32). The PAL procedures themselves are defined in the Intel Itanium Architecture Software Developer's Manual, Volume 2, PAL chapter, which is not in the Library.
 
 **Grades.** *established*: read in the listing or computed from the image bytes. *observed*: seen on a run (none here). *software expectation*: what the PROM needs the processor or PAL to return. *inferred*: reasoned, reason given. *approximation*: a stand-in choice. *unknown*: not settled, with the route in the last section.
 
@@ -60,7 +60,7 @@ There is no PAL_A or PAL_B for family `0x1f` model 0.
 
 **What relies on which entry** (software expectation unless noted).
 - The processor's reset path and the generic PAL_A: the pointer at `0xffffffe0` (listing `0xffff83a6`, `0xffff84d6`), the signature and, when C_V is set, the header sum; type `0x0e` entries matched on family and model, highest revision wins; type `0x01` entries for the machine-check and INIT hand-off ([the boot-sequence page](../../software/firmware/snprom/boot-sequence.md#the-generic-pal_a-search-and-the-hand-off-established); the bytes are the same code). A model that boots the shipped PAL_A needs no FIT entry beyond these and the checksums above.
-- SAL_A (reasons 0, 1, 2; `0xff6742e0` to `0xff674450`, established): reads `0xffffffe0` with bit 63 set, requires the signature `_FIT_   ` (`movl r8=0x2020205f5449465f`, compare at `0xff67431c`), a header type of 0 (`extr.u r3=r9,48,7` then compare at `0xff674346`) and an entry count other than 1 (the count is decremented and a result of 0 is the error, `0xff674340` to `0xff67437c`, so a count of 0 passes and a count of 1 does not), then walks 16-byte entries until type 17 (`0x11`, SAL_B; compare at `0xff674396`). A failure goes to `0xff6744d0`, the progress-178 stop. No byte sum is taken in that range. The type-`0x11` entry's address is where reason 0, 1 and 2 enter SAL_B at offsets `+0`, `+0x20` and `+0x10` (progress 48, 56, 59).
+- SAL_A (reasons 0, 1, 2; `0xff6742e0` to `0xff674450`, established; the walk also holds an arm for reason 3 that the lookup path of section 2.1 does not reach, unreconciled: [shub2.md, the dispatch](shub2.md#sal_b-reset-entry-0xff401000-to-0xff42fe30-reason-0)): reads `0xffffffe0` with bit 63 set, requires the signature `_FIT_   ` (`movl r8=0x2020205f5449465f`, compare at `0xff67431c`), a header type of 0 (`extr.u r3=r9,48,7` then compare at `0xff674346`) and an entry count other than 1 (the count is decremented and a result of 0 is the error, `0xff674340` to `0xff67437c`, so a count of 0 passes and a count of 1 does not), then walks 16-byte entries until type 17 (`0x11`, SAL_B; compare at `0xff674396`). A failure goes to `0xff6744d0`, the progress-178 stop. No byte sum is taken in that range. The type-`0x11` entry's address is where reason 0, 1 and 2 enter SAL_B at offsets `+0`, `+0x20` and `+0x10` (progress 48, 56, 59).
 - Nothing in the lookup itself reads the FIT.
 - SAL runtime, EFI and the two OEM entries are used after this step and were not re-read.
 
@@ -149,7 +149,7 @@ Why the 9M record can never match with this FIT (inferred): table 1 offers model
 
 ## 4. Does anything check how many processors the node has?
 
-**Confirmed for the lookup: no.** The search takes `cpuid[3]` of the processor that runs it and nothing else; no table field is a count; a miss is not an error. A one-processor node 0 runs the same code with the same answer as a larger node. The earlier note was right.
+**Confirmed for the lookup: no.** The search takes `cpuid[3]` of the processor that runs it and nothing else; no table field is a count; a miss is not an error. A one-processor node 0 runs the same code with the same answer as a larger node.
 
 What other code does with counts, for orientation (established that it exists, not read for effect):
 - Per processor logical count: `0xff4b3680` returns `num_log` from PAL procedure 42, or 1 when PAL answers -1 (the Madison fallback). `0xff4b3700` returns cores per processor. They feed thread enumeration (`0xff424100`, `0xff424a00`, `0xff4e08d0`) and the `cpu_info` print (`0xff545f7c`).
@@ -169,9 +169,9 @@ Items 4 to 6 are the SAL_A reason-3 call, which PAL_A 1.27 makes only on its FIT
 7. The lookup itself needs nothing else: no PAL call, no memory, no other cpuid register. The return is `b6 = r36` with `r37` unchanged.
 8. Needed later and not for this step: PAL procedures 17 and 18 (feature sets 0 upward; an answer of -8 ends the walk, any other status is printed and skipped), 9 and 10, 20, 12 and 42 (a status of -1 from 42 is handled), 37 and 258 (the CPU test; control word `0x51` for Madison), and, for family `0x20` with `CacheSize` set, procedure 2.
 
-## 6. Corrections to earlier statements
+## 6. What the PAL version strings and the reason 3 path show
 
-- The strings "Minimum PAL A: %x PAL B: %x" and "Current PAL A: %x PAL B: %x" are printed by `0xff545cb0` after PAL procedure 20 (VERSION, `mov r36=20` at `0xff545ccc`); they do not show that the table's windows are checked, and the table has no "minimum" field apart from the window lows. [The firmware page](../../software/firmware/snprom/README.md) said they did; corrected there.
+- The strings "Minimum PAL A: %x PAL B: %x" and "Current PAL A: %x PAL B: %x" are printed by `0xff545cb0` after PAL procedure 20 (VERSION, `mov r36=20` at `0xff545ccc`); they do not show that the table's windows are checked, and the table has no "minimum" field apart from the window lows.
 - "SAL_A selects the pair": in this image SAL_A's lookup has no output other than a zero OR into `r37` (section 2.3). "PAL-pair query" as a name for reason 3 is inferred: the lookup is what reason 3 runs, but PAL does not use its answer (below).
 
 ### When PAL_A 1.27 calls SAL_A reason 3 (established for the control flow)
@@ -186,9 +186,9 @@ So for a 9M model with a valid FIT, SAL_A's lookup does not affect normal boot: 
 ## Still unknown, and what would settle it
 
 - **The instruction at `0xffad0a50` does not decode** (the bundle shows a `data8`; it sits in the set-bit loop of section 6, which loops either way). Route: decode the bundle by hand against the IA-64 encoding tables.
-- **What the feature, bus and test word bits mean** (`0x0100000000000000` for set 0, `0x1680000000000000`, `0x51`, `0x10000051`, the sets 0x10 and 0x12 values). Route: the Itanium 2 and Montecito processor reference manuals' PAL_PROC_GET_FEATURES, PAL_BUS_GET_FEATURES and PAL_TEST_INFO tables.
+- **What the feature, bus and test word bits mean** (`0x0100000000000000` for set 0, `0x1680000000000000`, `0x51`, `0x10000051`, the sets 0x10 and 0x12 values). Route: the Intel Itanium Architecture Software Developer's Manual, Volume 2, PAL chapter (PAL_PROC_GET_FEATURES 17, PAL_BUS_GET_FEATURES 9, PAL_TEST_PROC 258) gives the architected bits; the implementation-specific feature sets 0x10 and 0x12 and the test control word are in the Itanium 2 and Montecito processor reference manuals, if they publish them.
 - **The family `0x20` block in the switch-to-RAM function (`0xff4d4420`) and the hook at `0xff5354d0`.** Route: read them; relevant only when a Montecito is modelled.
 - **Whether a one-processor node 0 passes `number_cpus_and_nodes` and the klconfig CPU steps** (section 4). Route: read `0xff5045b0` and its callers; the SHub 2 slice data it walks.
 - **Whether the Madison PAL 1.27 or 2.25 answers procedure 42 with -1** (the PROM handles both). Route: PAL_B 2.25 dispatch table.
-- **That a hardware Madison 9M reports `0x1f020204`.** The key is in the PROM table; the part's own cpuid is not in any document read here. Route: processor reference manual or a captured cpuid dump.
+- **That a hardware Madison 9M reports `0x1f020204`.** The key is in the PROM table; the part's own cpuid is not in any document read here. Route: the Itanium 2 processor specification updates (cpuid revision values), the Intel Itanium Architecture Software Developer's Manual, Volume 1 (cpuid register 3 layout), or a captured cpuid dump.
 - **The real hardware's behaviour for any of the above.** Nothing here was run.
