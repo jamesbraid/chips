@@ -8,8 +8,8 @@ DM2 and DM3 only; the older HD I/O board that carries the marketing code XT-HD i
 
 Grades follow [AGENTS.md](../../AGENTS.md) with two additions that the sibling [DIVO page](../divo/README.md) also uses. **E**
 established: a whole routine, table or document passage was read; this is the "software expectation" grade when the source is a
-shipped binary. **I** inferred. **U** unknown. **O** observed: seen in a guest run or an installed guest disk (a model run shows
-what the guest asks for, never what hardware does). **A** approximation: a stand-in a model author must choose; not a hardware fact.
+shipped binary. **I** inferred. **U** unknown. **O** observed in a guest run on the emulator or on an installed guest disk (a model run shows
+what the guest asks for, never what hardware does; the [README](README.md) uses "observed" only for a real machine's capture, which this page writes as a capture and grades E). **A** approximation: a stand-in a model author must choose; not a hardware fact.
 
 ## 0. The answer in one paragraph
 
@@ -47,8 +47,8 @@ sequence, the Discreet selection logic and the observed start-up.
 | Discreet's `XTHD` keyword | a different device type with its own library, for the HD I/O option; see section 6 | E |
 | DM2 | for Octane2 V10 and V12; IRIX 6.5.11 or later; installed by the user in the Octane2 (guide chapter 2) | E (G, 007-4317-001) |
 | DM3 | for Onyx 350 dual-head and Tezro (deskside and rackmount), installed by an SGI engineer; IRIX 6.5.21 or later. The earlier guide pairs DM2 with Octane2 and DM3 with Onyx 3000 and Origin 3000 | E (G, both guides) |
-| Board assembly | `030-1653-002` (rev G, H) on Octane2; `030-1927-003` in two Tezro captures. Whether the Tezro assembly is the DM3 or a later DM2 is not decided; the driver treats every middle group other than 1653 alike | O (captures, [DM2 page](../dm2/README.md) section 1), U (which is DM3) |
-| Slot | XIO widget 10 on Octane2 (graphics at 11, the fibre channel board at 9), widget 13 in the Tezro captures | O |
+| Board assembly | `030-1653-002` (rev G, H) on Octane2; `030-1927-003` in two Tezro captures. Whether the Tezro assembly is the DM3 or a later DM2 is not decided; the driver treats every middle group other than 1653 alike | E (published captures, [DM2 page](../dm2/README.md) section 1), U (which is DM3) |
+| Slot | XIO widget 10 on Octane2 (graphics at 11, the fibre channel board at 9), widget 13 in the Tezro captures | E (published captures) |
 | Bus attach | a Crosstalk widget; `xwidget_driver_register(0xc102, 682, "xtdigvid_", 0)`, identical constants in the IP27, IP30 and IP35 objects, so one driver covers Octane2, Origin 3000-family and Onyx 350 and Tezro | E |
 | VBOB | the board has no connector for video; two LVDS cables go to the Video Breakout Box, which has the SDI, analogue and genlock connectors | E (G) |
 
@@ -83,7 +83,7 @@ listed. "Free" means the code stores or reads the value but no branch depends on
 | 1 | widget ID: part `0xc102`, manufacturer 682 | the kernel matches the driver on it | no attach | E |
 | 2 | 16 MiB PIO window at offset 0 | mappable | attach fails (-1) | E |
 | 3 | word at `0x64` | free (printed only at debug level above 0) | | E |
-| 4 | one-wire ID text through the accessor at `0x9c` | the text contains `Name:XT-DIGVID`, or the reader's own `page A data not available` | attach fails (-1); the message "board is not a XT-DIGVID" is printed only when the debug level is above 0 | E (re-read in this pass: both `strstr` misses branch to the common return of -1) |
+| 4 | one-wire ID text through the accessor at `0x9c` | the text the kernel builds from the board's one-wire part contains `Name:XT-DIGVID`, or the reader's own `page A data not available` | attach fails (-1); the message "board is not a XT-DIGVID" is printed only when the debug level is above 0 | E (re-read in this pass: both `strstr` misses branch to the common return of -1) |
 | 5 | widget status word `0x0c`, bit 5 | free: set prints a "400MB/s XIO slot" warning | | E |
 | 6 | three interrupt objects, then `xtdigvid_init_xg` (control `0x24`, destinations, vectors, water mark, read of the cause word `0x6c`, expected 0) | cause word reads 0 | a message and the error interrupt is armed anyway | E ([fpga-load.md](../dm2/fpga-load.md) section 12) |
 | 7 | map RAM invalidated entry by entry | stores accepted | | E |
@@ -181,7 +181,7 @@ For "present, enumerates, opens, passes Flame 9.0 start-up" on an Octane2 V10 or
 
 1. An XIO widget with part `0xc102`, manufacturer 682, a 16 MiB window, the standard widget block, a cause word at `0x6c` that reads 0 and
    a map RAM that accepts stores. E.
-2. A one-wire ID reader at window offset `0x9c` returning text with `Name:XT-DIGVID` and `Part:030-1653-00N` (decimal groups at offsets
+2. A one-wire master at window offset `0x9c` (the guest kernel bit-bangs it, so the model supplies a one-wire part behind it, not the text directly; the part's family and memory layout are not shown by any shipped software, I; [gif-registers.md](../dm2/gif-registers.md) `0x9c`) that yields text with `Name:XT-DIGVID` and `Part:030-1653-00N` (decimal groups at offsets
    4 and 9; any `Revision`, any `Serial`). E ([fpga-load.md](../dm2/fpga-load.md) section 13).
 3. The GIF configuration port at `0x120000` and the per-FPGA select, port and READY registers so that every poll of
    [fpga-load.md](../dm2/fpga-load.md) section 5 passes, the GIF ident `0x474946` at `0x800084` after the GIF is loaded. E.
@@ -205,5 +205,5 @@ handshake, the second VBOB link, and any register the guest never touches. E for
 | What the `pipe-input` and `pipe-output` edges are used for | the code that adds them (not found in the attach, ioconfig or open paths read here) |
 | Whether the daemon's initialiser, not the first client, runs the FPGA download | read `libML`'s initialiser and `ddConnect` |
 | Tezro and Onyx 350 start-up with Discreet software | no guest run exists; the Octane2 V12 runs are the only observation |
-| Widget revision, reset values, what status bit 5 means | no shipped software reads them; model-author choices ([DM2 page](../dm2/README.md) section 9) |
+| Widget revision, reset values, what status bit 5 means | no shipped software reads them; model-author choices ([DM2 page](../dm2/README.md) section 9). A capture of the identification word `0x04` and status word `0x0c` on an Octane2 would settle the revision and bit 5 |
 | Colour converter maths and the 12-in-16 and 3214 layouts | [pixel-formats.md](../dm2/pixel-formats.md) section 6 |
