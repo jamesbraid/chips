@@ -770,6 +770,55 @@ location through a cached mapping with bit 35 or 36 set on a revision D or F mac
 
 **What the low window shares its bytes with (inferred).** The window shares its bytes with the first 16 KiB of the memory at `0x20000000`. The IRIX 6.5.7 source describes a HEART-routed `0x0000` to `0x3fff` main-memory window for revision B and later, whose diagnostic expects faults across `0x20000000` to `0x20003fff`; the first 16 KiB above `0x20000000` is excluded from allocation; and the stock 6.5.30 IDE binary requires distinct data in the lower and upper 8 KiB of the window, which rules out an 8 KiB mirror. No processor access can show the sharing directly, because the processor cannot read the high address. A separate SRAM is not supported by any of this and not excluded either. The GDA is at physical `0x400` and 128-byte MPCONF records start at `0x600` (public Linux and OpenBSD read and write 16-, 32- and 64-bit fields there; the backing and the full decode are not identified). The stock PROM's discarded 64-bit load at physical zero and the 6.5.30 PROM's later 32-bit read at zero in a copy loop both read this RAM (software expectation: PROM disassembly). **Unknown**: what a bus master reaches at `0x20000000` to `0x20003fff`; the window's contents at power-on and across reset; how HEART behaves with a 512 MiB or 1 GiB DIMM, where an alias at `0x40000000` or `0x80000000` has been suggested (the 256 MiB owner machine cannot test it); everything on HEART revision 4 (D), to which the owner's capture does not transfer; whether the window depends on the bank descriptors; whether it is ECC checked. A bus master writing at `0x20000000` with the result read at physical `0`, a revision-matched HEART memory-map specification, a measurement with a 512 MiB or 1 GiB DIMM, and a revision 4 measurement would settle these.
 
+### Where RAM sits, and what a 32-bit address space reaches
+
+**RAM starts at physical `0x20000000`; below it only a 16 KiB alias exists.**
+
+| Physical range | What answers | Grade |
+|---|---|---|
+| `0` to `0x3fff` | the first 16 KiB of RAM (revision B and later); the `0x2000` read completed on the owner's Octane2 | software expectation (diagnostic, IRIX header, PROM); `0x2000` read observed on one revision F board |
+| `0x4000` to `0x0fffffff` | nothing: a cached access is a bus error (`0x0ff00000` is the PIU) | software expectation (diagnostic) |
+| `0x10000000` to `0x1fffffff` | sixteen 16 MiB widget windows at `0x10000000 + widget * 2^24`; the PROM aperture `0x1fc00000` is in widget 15's | software expectation (kernel routines, above) |
+| `0x20000000` upward | RAM: a bank starts at `0x20000000 + base field * 32 MiB`; the first 16 KiB of that space is not allocated | see below |
+
+- RAM at `0x20000000` and above: the IRIX header places system memory from `0x20000000` to `0x8_0000_0000`; the 6.5.30 PROM's
+  memory-base routine returns `0x20000000` (PROM `0x1fc51a4c`); OpenBSD adds `IP30_MEMORY_BASE` (`0x20000000`) to each bank's base
+  (`sys/arch/sgi/sgi/ip30_machdep.c`, commit `2df91d80c104`, `ip30.h`); Linux does too (`arch/mips/sgi-ip30/ip30-setup.c`,
+  `ip30_mem_init`, and `PHYS_OFFSET` in `mach-ip30/spaces.h`, commit `db2ddb871435`). Software expectation from all four.
+  **Observed** on the owner's revision F Octane2 with 256 MiB: bank descriptor 0 reads `0x81470000` (base code 0) and the memory
+  error address latched is `0x20f30688` (rows below), so HEART there reports RAM addresses starting at `0x20000000`. Other
+  revisions and sizes: software expectation only.
+- A low alias larger than 16 KiB is not shown by any source. The widget windows occupy `0x10000000` to `0x1fffffff`, so RAM
+  cannot also answer there (inferred from the map above); `0x4000` to `0x0fffffff` is expected to fault. A 512 MiB or 1 GiB
+  machine has the same layout: its extra RAM sits above `0x20000000 + 256 MiB`, not at low addresses.
+- **KSEG0 and KSEG1 cannot reach it.** Both are 512 MiB windows onto physical `0` to `0x1fffffff`, selected by subtracting
+  `0x80000000` or `0xa0000000` (R10000 manual v2.0, printed p. 323; **established** for the CPU). On the Octane that range holds
+  the 16 KiB alias, the PIU and the widget windows, so unmapped 32-bit addresses reach 16 KiB of RAM and no more. Reaching
+  `0x20000000` and up from unmapped space needs xkphys, which is 64-bit kernel mode only (IRIX and Linux run there, kernel text at
+  `0xa800000020000000` and up).
+- **A TLB entry can map it, from 32-bit addressing too.** EntryLo's page frame field spans bits 33:6 and stands for physical
+  address bits 39:12 (printed p. 240), independent of the virtual address, so physical `0x20000000` and above is the ordinary
+  frame `0x20000` and up. Mapped segments (kuseg, ksseg, kseg3) work with KX clear; in 32-bit kernel mode 64-bit operations are
+  always available, and even a 32-bit `mtc0` (sign-extended) reaches physical addresses below 2^37 (p. 240). **Established** for
+  the CPU. That HEART answers such an access like an xkphys one is **inferred**: it sees only the physical address and the
+  uncached attribute on SysAD, and IRIX and Linux user memory already reaches RAM through the TLB. The limits of a 32-bit OS are its
+  own (page table and frame database widths, loader assumptions); nothing here settles them.
+- **The PROM hands over a memory map a 32-bit loader can follow, with ARC addresses above 512 MiB.** The 6.5.30 PROM builds its
+  ARC memory descriptors in `0x1fc51b10` to `0x1fc51bec` (read in full; each node is 40 bytes: type word at +0, base page at +8,
+  page count at +0x10, next at +0x20; pages are 4 KiB). With RAM of at most 1 GiB: a free-memory descriptor from
+  `0x20004000` for the installed size minus 16 KiB; a free descriptor at `0` for 2 pages; a firmware-permanent descriptor at
+  `0x2000` for 2 pages (the rest of the alias). Above 1 GiB the free descriptor stops at `0x60000000` and the
+  remainder is firmware-permanent, so ARC never offers memory past `0x60000000` as free (established for this
+  image; no other IP30 PROM revision is held). The library then carves the exception block (page 0) and the parameter block
+  (page 1) out of the descriptor at 0, and the PROM adds its stack and bss as temporary (IRIX 6.5.7 PROM source; not traced in the
+  binary). Linux and OpenBSD both stop trusting ARC at the same 1 GiB (`IP30_MAX_PROM_MEMORY`, `IP30_MEMORY_ARCBIOS_LIMIT`) and read
+  the rest from the bank registers. So the first free page a loader sees is `0x20004`; a loader or OS that turns a page into a
+  KSEG0 address (`| 0x80000000`) or masks a physical address with `0x1fffffff` lands in the alias or a widget window. For example
+  a 512 MiB machine's RAM page at `0x3105e000` masks to `0x1105e000`, the address of a reported NT stop (**inferred**: the arithmetic
+  fits, the NT code was not read).
+- What would settle the rest: a revision-matched HEART memory-map specification; a read of physical `0x4000` and `0x10000000` on a
+  machine with 512 MiB or more, and of the low alias on a revision D board.
+
 ### Memory bank wrap
 
 A bank that is configured to its real size does not wrap. The memory-map diagnostic (table above) expects a bus error for

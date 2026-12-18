@@ -61,7 +61,7 @@ Source tags used in the tables and text:
 | G2 | MODE 63:60 are per-processor disable bits. Power-on value inferred 0 (all processors running). A set bit stops that processor taking part (the PROM sets it to stop a polling slave loading the bus, and the kernel sets it on a processor that failed to start); clearing it lets the processor run again where it stopped, with its state kept. The PROM sets all other installed processors' bits at its first instruction block, clears each in turn to start it, sets it again on a timeout, and clears all four before handing over to the main firmware. | writes and order: established; hold-in-reset vs stalling: inferred (stalling); reset value: inferred | PROM@0xbfc00918, PROM@0xbfc15ed8, PROM@0xbfc15f7c, PROM@0xbfc160e8, PROM@0xbfc306d0, PROM@0xbfc32fdc |
 | G3 | Both processors leave reset together and run the PROM from the reset vector. The lowest-numbered present processor is master; the other polls ISR for its own IPI bit. Master relaunches the slave twice, waiting 1 s for the cache-diagnostic start flag in the second. Slave parks in a loop polling its MPCONF launch word. CPU 1 never answering: the first wake has no timeout and hangs the master; the second times out after 1 s and disables CPU 1. | established (what the PROM does); that processor 1 runs at reset: inferred | PROM@0xbfc00878-0xbfc00930, PROM@0xbfc15e80-0xbfc16120, PROM@0xbfc30650-0xbfc306e8, PROM@0xbfc32fb0-0xbfc330a8, SRC |
 | G4 | `bootmaster` (one ASCII digit) overrides the default master after the diagnostics if that processor is present and passed; CPU 1 can be master and the PROM then moves the error-interrupt enable. NVRAM CPU-disable mask (magic `0xB210`, bits 3:0) makes the master set the others' disable bits. | established | PROM@0xbfc15c04, PROM@0xbfc15cf0, SRC |
-| G5 | Each processor's mask filters the global ISR into that processor's own five level pins; a bit set in two masks reaches both. All five levels are per processor. Level 4 drives Cause IP6 (not IP7), 3 drives IP5, 2 IP4, 1 IP3, 0 IP2. | pin map: established; per-processor delivery and both-masks: software expectation; per-CPU pins for levels 0, 1, 3: inferred | K badaddr (chips), SRC, LNX heart.h |
+| G5 | Each processor's mask filters the global ISR into that processor's own five level pins; a bit set in two masks reaches both. All five levels are per processor. Level 4 drives Cause IP6 (not IP7), 3 drives IP5, 2 IP4, 1 IP3, 0 IP2. | pin map: established; per-processor delivery and both-masks: software expectation; per-CPU pins for levels 0, 1, 3: inferred; what the silicon does for a device bit enabled in two masks: unknown (no software does it; shipped IRIX gives each device vector one processor, see below) | K badaddr (chips), K@0xa800000020013e50, K@0xa80000002003fac8, SRC, LNX heart.h |
 | G6 | IMSR (`0x10038`) is the global ISR ANDed with the reading processor's own mask. | inferred (strong) | K@0xa80000002003fe98, SRC |
 | G7 | Timer bit 50 and COMPARE are not used by any held software. No processor is known to receive it. | unknown | K, PROM, SRC, LNX |
 | G8 | NMI: the source of the signal is not in any held file; the PROM and kernel handlers expect it on both processors, with the non-master one a little behind. | source: unknown; both processors: software expectation | PROM@0xbfc003c0, PROM@0xbfc00410, SRC |
@@ -340,6 +340,26 @@ separately from the shared ISR filtered by that processor's mask.
   it) and Linux reserves the bit but does not use it. Whether it reaches CPU 1 is unknown (G7).
 - Processors 2 and 3 do not exist on shipped hardware; the register file exists for four (OBSD header comment:
   "four different interrupt targets, although only the two cpus are used").
+
+**May device interrupts be spread over both processors? Yes, one processor per vector (software expectation).** Shipped IRIX
+does it on a dual Octane. At allocation it picks one target processor per device vector (`intr_spray_heuristic`,
+K@0xa800000020013e50, read in full): a processor named in the device descriptor wins; otherwise the vector goes to
+whichever of processors 0 and 1 has been given fewer so far (ties to 0); a processor that is disabled or restricted falls
+back to the master. `do_heart_intr_alloc` stores the choice in the interrupt record (call at K@0xa80000002003f9f0, store at
+K@0xa80000002003f9fc), and `heart_intr_connect` (K@0xa80000002003fac8, read in full) then calls `heart_imr_bits_rmw` with that
+processor and the vector's bit (call at K@0xa80000002003fb6c), so the bit lands in exactly one IMR. The source adds that the
+threaded handler runs on that processor and that a debug kernel asserts, before enabling a flow-control vector, that no other
+processor's mask holds it (IRIX 6.5.7 source; not visible in the release binary). Linux does the same: its affinity hook clears the bit in the old processor's mask and sets it in
+the new one (LNX ip30-irq.c, `ip30_set_heart_irq_affinity`).
+
+- Only the error and exception vectors are ever set in two masks (IRIX bit 63; Linux 51 to 58 and 63). Their handlers tolerate
+  either outcome: IRIX arbitrates through a shared in-progress map, Linux panics on the first processor to see a cause. So that
+  use does not show whether HEART raises a shared bit on both processors, one of them, or by a rule.
+- **Unknown (hardware): a device bit enabled in both masks.** No held software, public driver or published document says. By
+  the mask-filter reading above both pins rise, which is what a model should do, but it is a reading, not a measurement.
+  An OS that wants the safe contract enables each device vector in one mask and moves it by clearing the old bit first.
+- What would settle it: a HEART specification page on the interrupt registers, or a capture on a dual Octane that sets a
+  software-writable ISR bit (the inter-processor bits through SET_ISR) in both masks and records both processors' Cause IP4.
 
 ## G6. Masked-pending register (`0x10038`)
 

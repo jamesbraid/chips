@@ -30,7 +30,7 @@ The IP30 IOC3 includes its parallel function: the Octane Workstation Owner's Gui
 | `0x10000000 + (widget << 24)` | 16 MiB Crosstalk small window per widget | OpenBSD `ip30_machdep.c`; Linux `ip30-xtalk.c` agrees |
 | `widget << 36` | 64 GiB Crosstalk large window per widget | OpenBSD `ip30_machdep.c` |
 | `0x1fc00000` | the board PROM aperture, in widget 15's small window | derived from OpenBSD `ip30.h` and `ip30_machdep.c` (**inferred**) |
-| `0x20000000` | first SDRAM address | OpenBSD `ip30.h` |
+| `0x20000000` | first SDRAM address; below it only a 16 KiB alias of the first RAM ([HEART page](../../devices/heart/README.md#where-ram-sits-and-what-a-32-bit-address-space-reaches)) | OpenBSD `ip30.h` |
 
 All **software expectation**. The physical mapping of the operator-supplied `IP30prom.bin` into the two flash apertures and the erased-byte value beyond its contents are **unknown**.
 

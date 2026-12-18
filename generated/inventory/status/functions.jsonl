@@ -22747,7 +22747,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":118194,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":118195,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":118199,"section":"Graded register table","state":"To do"}
-{"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":118200,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g5-interrupt-fan-out","grade":"named-only","row":118200,"section":"G5. Interrupt fan-out","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":118201,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":118203,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":118207,"section":"What the kernel does (established)","state":"To do"}
@@ -23170,7 +23170,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":119173,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":119174,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":119175,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
-{"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":119176,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g5-interrupt-fan-out","grade":"named-only","row":119176,"section":"G5. Interrupt fan-out","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":119177,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":119178,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":119179,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
@@ -44378,7 +44378,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":207036,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":207037,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":207041,"section":"Graded register table","state":"To do"}
-{"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":207042,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g5-interrupt-fan-out","grade":"named-only","row":207042,"section":"G5. Interrupt fan-out","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":207043,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":207045,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":207049,"section":"What the kernel does (established)","state":"To do"}
@@ -44803,7 +44803,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":208026,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":208027,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":208028,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
-{"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":208029,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g5-interrupt-fan-out","grade":"named-only","row":208029,"section":"G5. Interrupt fan-out","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"named-only","row":208030,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":208031,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"understood","row":208032,"section":"Routines in the IP30 `heart.o` build","state":"Done"}
