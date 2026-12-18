@@ -4,9 +4,9 @@ MACE PS/2 keyboard and mouse ports: one serial port per device, each with a tran
 
 Also known as: O2 keyboard and mouse controller, MACE PS/2 ports, `pckm` and `mhpckm` (IRIX), `macekbc` (NetBSD), `maceps2` (Linux), the i8042-like keyboard controller on the O2.
 
-Source: published MACE 2.0 I/O ASIC specification (printed pages 139 to 142 and 181).
+Source: published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181).
 
-The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
+The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the port bank base (keyboard `0x0`, mouse `0x20`); the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
 ## Pages
 

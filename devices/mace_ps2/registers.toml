@@ -5,7 +5,7 @@ name_source = "ours"
 name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
 title = "O2 MACE PS/2 keyboard and mouse ports"
 doc = "MACE PS/2 keyboard and mouse ports: one serial port per device, each with a transmit buffer, a receive buffer, a control register and a status register. Offsets are from the port's bank base (constants KEYBOARD_BASE and MOUSE_BASE)."
-from = "published MACE 2.0 I/O ASIC specification (printed pages 139 to 142 and 181)"
+from = "published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181)"
 public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
 
 [registers.tx]
@@ -49,7 +49,7 @@ grade = "established"
 name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_ps2port control"
 doc = """
-Command and control, bits 5:0 (established, printed page 141, table 73). Reset to 0x10, which sets only the clock-enable bit (established, printed page 141). Bits 7:6 are not defined."""
+Command and control, bits 5:0 (established, printed page 141, table 73). Reset to 0x10, which sets only the clock-enable bit (established, printed page 141). Bits 7:6 are not defined by the table; the design source on printed pages 143 to 146 gives bit 7 an I/O test mode (mace-ps2.md)."""
 
 [registers.control.fields]
 inhibit_after_transmit = { bits = [0, 0], grade = "established", doc = "One releases the clock output after the next serial stream is transmitted; zero keeps it asserted (printed page 141)." }
@@ -73,7 +73,7 @@ Transmit and receive status and error flags, bits 7:0 (established, printed page
 clock_level = { bits = [0, 0], grade = "established", doc = "Level of the external device clock: one when asserted, zero when de-asserted (printed page 142). Reset not fixed." }
 clock_enabled = { bits = [1, 1], grade = "established", doc = "The output that the clock-enable control bit drives: one when the clock is asserted. Resets to one (printed page 142)." }
 transmit_in_progress = { bits = [2, 2], grade = "established", doc = "One while the data line is shifting an output byte (printed page 142). Resets to zero." }
-transmit_empty = { bits = [3, 3], grade = "established", doc = "One when the transmit buffer is empty and zero while it holds a byte waiting to be sent (printed page 142). Resets to zero in the table." }
+transmit_empty = { bits = [3, 3], grade = "established", doc = "One when the transmit buffer is empty and zero while it holds a byte waiting to be sent (printed page 142). Resets to zero in the table; the design source on printed page 143 defaults it to one and the drivers expect one (see mace-ps2.md)." }
 receive_full = { bits = [4, 4], grade = "established", doc = "One when the receive buffer holds a byte waiting to be read (printed page 142). Resets to zero." }
 reception_in_progress = { bits = [5, 5], grade = "established", doc = "One while the port is receiving a byte (printed page 142). Resets to zero." }
 parity_error = { bits = [6, 6], grade = "established", doc = "One when the last received byte had a parity error (printed page 142). The specification does not say when this flag is cleared (unknown)." }

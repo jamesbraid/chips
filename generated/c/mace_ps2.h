@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b243c79c86ba30bb30dbc062fb19e73de4b1f29d4f89d8d5f06a0348851208b4 */
+/* input sha256 7895ff50576340bb41c57a63b3b06bfca180721ab3ed30a404cea029162f2990 */
 /* O2 MACE PS/2 keyboard and mouse ports */
 #ifndef MACE_PS2_GEN_H
 #define MACE_PS2_GEN_H
@@ -16,7 +16,7 @@
  * (established, printed page 141).
  */
 /* tx: w64, reset 0x0; published MACE 2.0 I/O ASIC specification (printed pages
- * 139 to 142 and 181) */
+ * 139 to 146 and 181) */
 #define MACE_PS2_TX_OFFSET                           0x0u /* established */
 #define MACE_PS2_TX_BYTE_SHIFT                       0 /* established */
 #define MACE_PS2_TX_BYTE_MASK                        0xffull
@@ -32,7 +32,7 @@
  * unknown).
  */
 /* rx: r64, reset 0x0; published MACE 2.0 I/O ASIC specification (printed pages
- * 139 to 142 and 181) */
+ * 139 to 146 and 181) */
 #define MACE_PS2_RX_OFFSET                           0x8u /* established */
 #define MACE_PS2_RX_STATUS_ALIAS_SHIFT               8 /* established */
 #define MACE_PS2_RX_STATUS_ALIAS_MASK                0xffull
@@ -44,10 +44,11 @@
 /*
  * Command and control, bits 5:0 (established, printed page 141, table 73).
  * Reset to 0x10, which sets only the clock-enable bit (established, printed
- * page 141). Bits 7:6 are not defined.
+ * page 141). Bits 7:6 are not defined by the table; the design source on
+ * printed pages 143 to 146 gives bit 7 an I/O test mode (mace-ps2.md).
  */
 /* control: rw64, reset 0x10; published MACE 2.0 I/O ASIC specification (printed
- * pages 139 to 142 and 181) */
+ * pages 139 to 146 and 181) */
 #define MACE_PS2_CONTROL_OFFSET                      0x10u /* established */
 #define MACE_PS2_CONTROL_INTERNAL_RESET_SHIFT        5 /* established */
 #define MACE_PS2_CONTROL_INTERNAL_RESET_MASK         0x1ull
@@ -76,7 +77,7 @@
  * no fixed reset value (unknown).
  */
 /* status: r64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 139 to 142 and 181) */
+ * (printed pages 139 to 146 and 181) */
 #define MACE_PS2_STATUS_OFFSET                       0x18u /* established */
 #define MACE_PS2_STATUS_FRAMING_ERROR_SHIFT          7 /* established */
 #define MACE_PS2_STATUS_FRAMING_ERROR_MASK           0x1ull

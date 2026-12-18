@@ -27,7 +27,7 @@ Sources:
   `0x1f320000` and one is the mouse bank at `0x1f320020` (established,
   [mace] 181, tables 92 and 93).
 - Within a bank, address bits 4:3 select the register. Existing registers repeat
-  through the rest of the block (established, [mace] 122 and 181).
+  through the rest of the block (established, [mace] 181, the general rule for the MACE block map).
 - Each serial stream is 11 bits: a start bit of zero, eight data bits least
   significant first, odd parity, and a stop bit of one (established, [mace] 139,
   table 69). The auxiliary device supplies the serial clock, and the port
@@ -62,10 +62,11 @@ Sources:
   interrupts are enabled (established, [mace] 141).
 - It requests an interrupt when its receive buffer is full and receive
   interrupts are enabled (established, [mace] 141).
-- The two causes are summed into the peripheral status group. Keyboard
-  requests use bit 9, keyboard poll bit 10, mouse requests bit 11 and mouse
-  poll bit 12. The four bits are read only and feed CRIME interrupt slot 5
-  (established, [mace] 125 and 179).
+- The two causes are summed into one request per port in the peripheral status
+  register. Keyboard requests use bit 9, keyboard poll bit 10, mouse requests
+  bit 11 and mouse poll bit 12. The four bits are read only and the status table
+  lists all four in the slot 5 group (established, [mace] 125 and 179); whether
+  the poll bits take part in the slot 5 request is below.
 - The poll bits are the unmasked, non-interrupt version of the request.
   The specification does not say how the port's local enables affect them.
   Reading them as the OR of the transmit-empty and receive-full conditions is
@@ -139,16 +140,53 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   transmit empty a reset of zero. It leaves the clock level unfixed
   (established, [mace] 142).
 - The specification's reset table and the driver's expectation disagree
-  about the transmit-empty bit after reset. Which one the silicon does is
-  unknown. The QEMU model resets transmit empty to 1, as the drivers expect; that is a model choice, not a
-  hardware fact. A status read right after reset on a part would settle it.
+  about the transmit-empty bit after reset. The design source printed in the
+  specification defaults it to 1 and its comment shows the earlier value 0
+  (see [Design source in the specification](#design-source-in-the-specification)),
+  which agrees with the drivers, so the table's 0 is most likely stale
+  (inferred). A status read right after reset on a part would settle it.
 - The receive buffer and its status alias reset to zero (established, [mace] 140).
   The status table resets status bit 1, which the alias mirrors at bit 9, to
   one (established, [mace] 142). The two tables conflict on bit 9 after reset.
-  Which level the silicon takes is unknown; the model takes the status table's side (bit 9 reads 1), a model
-  choice, and the same status read would settle it.
+  Which level the silicon takes is unknown (the design source has no alias); the same status read would settle it.
 - The reset behaviour of the external device clock line at power-up is
   unknown.
+
+## Design source in the specification
+
+Printed pages 142 to 146 ([mace] section 6.5) carry the hardware description source of one PS/2 port in a hardware
+description language. What it says is established as printed; that the shipped chip matches it is
+inferred, since the source carries edited defaults (a commented-out earlier value) and a register order that
+disagrees with table 70. Read in full, it answers several questions the tables leave open:
+
+- Defaults: status resets to `0x08` (transmit buffer empty set) and control to `0x10`; the commented value beside the
+  transmit-empty default is false, so the table's reset of 0 for that bit matches an earlier revision of the source.
+- Receive: the receive-full flag is cleared by a read of the receive buffer and by nothing else, and set when the
+  stop bit has been sampled whether or not the frame had an error, so a bad frame is stored and flagged. The parity
+  and framing flags are rewritten at every received frame (parity starts at 1 and takes the exclusive-or of the data
+  bits and the parity bit, so odd parity gives 0; framing is the inverse of the stop bit), so they describe the last
+  frame and no read or write clears them.
+- Transmit: a write of the transmit buffer clears transmit-empty and starts nothing by itself; a frame starts from idle
+  only when the buffer is full and transmit enable (control bit 1) is set, ahead of a receive start. After the
+  eight data bits, odd parity and the stop bit, the machine waits for the device's line-control bit (the data line pulled
+  low on a clock edge) before setting transmit-empty again. The source has no write guard: a write while a frame
+  is shifting acts on the shifter, which the source does not define (unknown; a double write on a part, as in the
+  smallest test below, would settle it).
+- Interrupts: the port has a transmit request (transmit-interrupt enable and transmit-empty), a receive request
+  (receive-interrupt enable and receive-full) and their OR. All are levels, so the transmit cause clears by writing
+  the transmit buffer and the receive cause by reading the receive buffer. No timeout counter exists in the source;
+  the "timeout" in the table's transmit-enable text has no counterpart there (inferred).
+- Clock gating: the clock output is dropped whenever clock-inhibit is set, whenever inhibit-after-transmit is set and no
+  frame is being sent, and, under a condition on the data line the source does not explain, while the receive buffer
+  is full and no frame is being sent. This agrees with the text that the device is held off until the buffer is cleared.
+- Control bit 7: an I/O mode that switches the pins to software control (bit 0 drives the clock output, bit 1 the data
+  output, status bit 1 reads the data input) and keeps the state machine idle. The register table defines bits 5:0
+  only; whether the shipped chip keeps the mode is unknown (a manufacturer test feature; a write of `0x80` on a part,
+  reading the lines, would settle it).
+- Register order: the source numbers the registers transmit 0, receive 1, status 2, control 3, while table 70, the
+  Linux structure and the IRIX and NetBSD drivers put control at `0x10` and status at `0x18`. The table and the
+  drivers win (established for the table, software expectation for the drivers); the source's numbering is a
+  conflict in the document, not a second layout.
 
 ## Data format and byte order
 
@@ -178,13 +216,14 @@ programmed I/O.
 
 ## Error behaviour
 
-- Status bit 6 is the parity error flag and bit 7 the framing error flag (established, [mace] 142). The text does not
-  say what is done with a frame that has an error, whether it is stored in the receive buffer, or when the flags clear
-  (unknown).
+- Status bit 6 is the parity error flag and bit 7 the framing error flag (established, [mace] 142). The table text does
+  not say what is done with a frame that has an error, whether it is stored in the receive buffer, or when the flags
+  clear; the design source stores it and rewrites both flags at the next frame (inferred for the chip, see
+  [Design source in the specification](#design-source-in-the-specification)).
 - IRIX counts the flags in its interrupt path and either reinitialises both ports or prints a message, and never
   clears them itself (software expectation, see the send and reply section above). Linux ignores both flags and hands
   every received byte up (software expectation, `maceps2.c`).
-- Writes while the transmit buffer is busy are not defined by the specification (see Unknown).
+- Writes while the transmit buffer is busy are not defined by the specification or its design source (see Unknown).
 
 ## Revision differences
 
@@ -227,16 +266,17 @@ programmed I/O.
 ## Unknown
 
 - The clock frequency and the bit-level timing of the serial stream.
-- The length of the transmit-enable timeout. The IRIX 20834-poll idle wait is
-  the driver's patience, not the part's timeout.
+- Whether the transmit-enable timeout the table mentions exists: the design source has none (inferred). The IRIX
+  20834-poll idle wait is the driver's patience, not the part's timeout.
 - What a narrower access than 64 bits does, and what a read or write in the
   wrong direction does.
-- When the parity and framing error flags are cleared.
+- Whether the shipped chip clears the parity and framing flags only at the next frame, as the design source does.
+  A received bad frame on a part, then reads of status with the line idle, would settle it.
 - The reset level of the transmit-empty bit at power-up (see Reset).
 - Revision-specific reset behaviour of the port.
-- How an interrupt is acknowledged. The specification folds the transmit-empty
-  and receive-full causes into one request bit per device and does not say how
-  software tells them apart or clears them.
+- How software tells the two causes apart: the peripheral status register has one request bit per port, so it reads the
+  port's own status bits 3 and 4. The design source clears the causes by writing the transmit buffer and reading the
+  receive buffer (inferred for the chip).
 - What happens to a byte that arrives while one is waiting, and what a transmit
   write does while the buffer is busy. The specification's procedure sections do
   not give these and no driver read here depends on either. Smallest test: with the
