@@ -902,7 +902,7 @@ sequence earlier on this page clears and then sets 55:48 with a different second
 choice, a compiler artefact or a latent bug is unknown; the observable fact is that this PROM never leaves a bus number in bits 55:48 of `+0x20`. A model
 that keeps those bits writable will read them back as zero after attach (established for the write sequence; hardware effect of a non-zero value unknown).
 
-### What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
+### What an OPbrick PIC must answer at the end of the attach
 
 A model run of the SHub 1 5.04 image (Prism, PROM only, to the EFI shell) logged 43 accesses to the PIC's widget window as unsupported. The PIC is the one on the OPbrick (ioboard type `o`, widget 15; the
 "Altix IO Topology Information" table lists its two buses as bus 0 and bus 1); the model's head 0 and head 1 are those two buses, each attached once by `pic_attach2` (`0xffb6d9c0`, SAL_B).

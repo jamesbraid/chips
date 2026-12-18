@@ -1008,7 +1008,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1832,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":1833,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":1834,"section":"Arrays","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1835,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":1835,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"platforms/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":1836,"section":"4. Other node set-up reads","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":1837,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1838,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -1016,9 +1016,9 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1840,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1841,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":1842,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1843,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":1843,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1844,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1845,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":1845,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1846,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/pci-shoehorn/README.md#board-record-prom-and-irix-output","grade":"named-only","row":1847,"section":"Board record, PROM and IRIX output","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma","grade":"named-only","row":1848,"section":"Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA","state":"To do"}
@@ -1027,8 +1027,8 @@
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":1851,"section":"Against the public drivers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1852,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"understood","row":1853,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"Done"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1854,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1855,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":1854,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":1855,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1856,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/pic/README.md#what-identifies-a-pic-software-expectation-pic_attach2-in-pico-read-in-full","grade":"named-only","row":1857,"section":"What identifies a PIC (software expectation, `pic_attach2` in `pic.o`, read in full)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8444,7 +8444,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33518,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":33519,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":33520,"section":"Arrays","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33521,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":33521,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"platforms/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":33522,"section":"4. Other node set-up reads","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":33523,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33524,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8452,9 +8452,9 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33526,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33527,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":33528,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33529,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":33529,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33530,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33531,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":33531,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33532,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/pci-shoehorn/README.md#board-record-prom-and-irix-output","grade":"named-only","row":33533,"section":"Board record, PROM and IRIX output","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma","grade":"named-only","row":33534,"section":"Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA","state":"To do"}
@@ -8463,8 +8463,8 @@
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":33537,"section":"Against the public drivers","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33538,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"understood","row":33539,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"Done"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33540,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
-{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33541,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":33540,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
+{"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach","grade":"named-only","row":33541,"section":"What an OPbrick PIC must answer at the end of the attach","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33542,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/pic/README.md#what-identifies-a-pic-software-expectation-pic_attach2-in-pico-read-in-full","grade":"named-only","row":33543,"section":"What identifies a PIC (software expectation, `pic_attach2` in `pic.o`, read in full)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}

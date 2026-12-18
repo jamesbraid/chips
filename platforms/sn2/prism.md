@@ -750,7 +750,7 @@ Three lines of that boot need an answer from the model, none is an EFI driver:
   after the master stored it. Harmless to boot; the fix is a counter in the TIO ([section 15.1](../../devices/tio/prom-access-shub1.md#151-the-clock-check-and-clock-is-bad-established-harmless)).
 - **"WARNING: unable to retrieve system serial number"** is L1 request `0x0008` (no arguments) answered with an error; it needs status 0 and one string ([section 15.2](../../devices/tio/prom-access-shub1.md#152-the-system-serial-number-request-established)).
   The topology table then shows the string as `Serial Number:`.
-- **The OPbrick PIC's end-of-attach accesses** (`wid_stat` read, `control`, `intr_device` and `device[n]` writes, `rrb_status` reads) are listed with what each needs on [the PIC page](../../devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer).
+- **The OPbrick PIC's end-of-attach accesses** (`wid_stat` read, `control`, `intr_device` and `device[n]` writes, `rrb_status` reads) are listed with what each needs on [the PIC page](../../devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach).
 
 What the PROM and the EFI do to the TIOCA after its identification word is read is in [section 15.3](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read),
 with the Linux provider's register list in order of first access. The EFI core has no TIOCA register code; it uses SAL calls and configuration cycles.
