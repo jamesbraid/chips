@@ -75,14 +75,14 @@ source copy; the other three headers and one master file differ by the 2002 addi
 ### 3.2 Registers
 
 The full map is [registers.md](registers.md): widget registers (identity, status, error address, control, request time-out, interrupt destination,
-error command, link configuration, number-in-a-can, error data enable, interrupt status, enable and reset, seven auxiliary interrupt addresses,
+error command, link configuration, target flush, number-in-a-can, error data enable, interrupt status, enable and reset, seven auxiliary interrupt addresses,
 sense and test-pin enable), a 128-entry address translation table, two identical DMA engines, and the sequencer with 36 loadable registers and
 64 instructions. Field positions are the shipped header's. Which behaviours the driver exercises, and what it writes:
 
 | Register | What the shipped driver does | Rating |
 |---|---|---|
 | Widget control | Soft reset: set bit 20, clear it, read the register back to flush (`tpu_reset`). At attach: keep only the id nibble, then set crossbar credit (default 4 from the object's data, overridden by `DRIVER_ADMIN: tpu_ XBAR_CREDITS=n`; the guide sets 3; this is an 8-bit field at 31:24 in the TPU header, not the 15:12 field of the generic widget control register on the Crosstalk page, and the other control fields match the generic layout), bit 19 (tag mode), bit 9 (system endianness) and max transactions = 31 (value `0x803f0` plus credits in bits 31:24). A reconfigure-after-offline path rewrites only the id nibble with bits 27:24 of the board's PIO address (`tpu_xtk_init`, `tpu_wid_init`). | software expectation |
-| Interrupt status reset | At attach writes the full defined mask `0x7ffe737f` to clear everything; each interrupt handler acknowledges its own bit. The enable register is never written: the three auxiliary interrupts used are delivered without it. | software expectation |
+| Interrupt status reset | At attach writes the full defined mask `0x7ffe737f` to clear everything; each interrupt handler acknowledges its own bit. The enable register is never written: the three auxiliary interrupts used are delivered without it (inferred: the driver relies on them arriving). | software expectation |
 | Auxiliary interrupt addresses 0 to 6 | All seven set to `0x00ffffff` (an invalid value) at attach; 0, 1 and 2 are then programmed by the interrupt connect callbacks: address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the 8-bit vector in bits 7:0. | software expectation |
 | Interrupt destination (upper, lower) | Programmed by the connect callback of the widget error interrupt: vector bits 31:24 and target widget bits 19:16 of the upper word with address bits 47:32 in its low 16 bits; address bits 31:0 in the lower word. | software expectation |
 | Test-pin enable | `0xffffff00` at attach (gate zero onto the eight external pins); the privileged external-test ioctl writes a caller value. | software expectation |
@@ -90,8 +90,8 @@ sense and test-pin enable), a 128-entry address translation table, two identical
 | DMA engines | Both engines: `config0` and `config1` = `0x100000`, then bits 19:16 replaced by the target widget of the error interrupt; diagnostic 0, timer 0, counter 0, performance config `0x1d`. | software expectation |
 | Sequencer | Register and instruction-memory initialisation and the boot sequence of section 5. | software expectation |
 
-Reset values: none software expectation. The driver writes after its own soft reset and reads no register first. The numbers it writes are listed above and in
-[registers.md](registers.md), not reset values.
+Reset values: **unknown** for every register. The driver writes after its own soft reset and reads no register first. The numbers it writes are listed above and in
+[registers.md](registers.md), not reset values. A read of the registers on a board before the first write, or the ASIC specification (not held), would settle them.
 
 ### 3.3 Interrupts and errors
 
@@ -288,7 +288,7 @@ All register programming (section 3.2 and 5.2) is identical in the three builds.
 The settled parts are enough to build a **driver-visible stub** and not enough to run a chain:
 
 - Identity and discovery: a Crosstalk widget with part `0xc202`, mfg `0x24`, a revision nibble (0 for the first ASIC), an identification string with `Part`, `Name` and `Laser` tokens, and the KLCONFIG record the firmware builds. The inventory text depends on the string and the revision (section 1).
-- Register file: every register of [registers.md](registers.md), with the access rules the driver relies on: widget registers are 32-bit at the odd word; the aux interrupt reset takes bits 0 and 1; the flag registers accept the written patterns of section 5.2; instruction memory and registers 92 to 127 accept the bootstrap DMA; the read-back bit makes instruction memory readable.
+- Register file: every register of [registers.md](registers.md), with the access rules the driver relies on: widget registers are 32-bit at the odd word; the interrupt status reset takes the full defined mask at attach and the barrier and sequencer-error handlers write 1 and 2; the flag registers accept the written patterns of section 5.2; instruction memory and registers 92 to 127 accept the bootstrap DMA; the read-back bit makes instruction memory readable.
 - Interrupts: four sources through one widget destination and three auxiliary address registers; the barrier interrupt is the completion event.
 - A stub that fetches the 164-word image through the translation table when the boot sequence completes and then raises the barrier interrupt (or an error one) would satisfy every held software path. It would not compute anything: the datapath and the instruction semantics are unknown, and no held fact says what the board does between the boot and the barrier, how long it takes, or what lands where in the buffer. A timed run on a board, or the ASIC specification, would settle the time.
 - Do not use the simulator as a behaviour source (section 7).

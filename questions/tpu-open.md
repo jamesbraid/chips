@@ -3,7 +3,7 @@
 Question. What does the SGI Tensor Processing Unit board compute, and what loads and drives it, where the held sources stop? The settled parts
 (widget identity, register map, host driver, the boot and completion path, simulator, dates) are on [the TPU page](../devices/tpu/README.md).
 
-Status: **unknown** for everything below. Every route here ends in a document or binary that is not held; none needs hardware.
+Status: **unknown** for everything below. Every route here ends in a document or binary that is not held, except reset values, the parity bits and the interrupt-source assignment, which a read or write on a board would also settle (no board is held).
 
 - **Sequencer instruction semantics.** Fourteen of the sixteen instruction classes and all twelve opcode names are named in the shipped register
   header and never issued by the driver. Route: a chain image or the user library; the ASIC specification.
