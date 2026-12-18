@@ -67393,17 +67393,17 @@
       "understood_with_open": 155
     },
     {
-      "done": 86,
+      "done": 85,
       "grades": {
-        "located": 1,
+        "located": 2,
         "named-only": 0,
         "no-software-dependency": 0,
-        "understood": 86,
+        "understood": 85,
         "undocumented": 0
       },
       "out_of_scope": 0,
-      "partial": 1,
-      "pct_done": "98.9",
+      "partial": 2,
+      "pct_done": "97.7",
       "pct_mentioned": "100.0",
       "pct_partial_or_done": "100.0",
       "reused": 0,
@@ -67411,7 +67411,7 @@
       "table": "mmio",
       "templated": 0,
       "to_do": 0,
-      "understood_distinct": 84,
+      "understood_distinct": 83,
       "understood_with_open": 5,
       "unresolved_sites": 23
     },
