@@ -4,7 +4,7 @@ One entry per routine, filed here from the reading batches by binary.
 
 Records the transfer routines share, inferred from how the routines below index them (the field names are ours; offsets are bytes):
 
-- The path record is the first argument of most `mvptransfer_*` routines, one per video path. Channel number +1132, state byte +1127, type byte +1192 (2 for a GBE capture path), the two DMS fifo handles +1400 and +1404, the enabled-event word +1156 and the pending-event word +1164, the error counter +1536 and its limit +1540, the control block +2984 to +3103 (mode +2985, field select +2986), and the descriptor blocks: 64 bytes each, 16 of them from the start of the record.
+- The path record is the first argument of most `mvptransfer_*` routines, one per video path. Channel number +1132, state byte +1127, type byte +1192 (0 output, 1 video input, 2 GBE capture), the two DMS fifo handles +1400 (events and captured buffers) and +1404 (buffers queued for playback), the enabled-event word +1156 and the pending-event word +1164, the error counter +1536 and its limit +1540, the control block +2984 to +3103 (mode +2985, field select +2986), and the descriptor blocks: 64 bytes each, 16 of them from the start of the record.
 - A transfer record is one of 16 slots of 568 bytes starting at path +3104; the slot of a counter is `counter & 15`. Its fields include the state byte +169 (1 queued control message, 2 buffer prepared, 3 DMA started, 4 timestamped, 5 controls applied, 6 free), the descriptor block number +170, the kind word +180 (2 data buffer, 10 control message), the block handle +192 and the timestamps +152 and +160.
 - Six unsigned counters in the path record walk the ring: +1504 prepared (`mvptransfer_getbuffs`), +1516 started (`mvptransfer_nextnda`), +1508 and +1512 the two control stages (`mvptransfer_nextiep`, `mvptransfer_nextcep`), +1520 timestamped (`mvptransfer_nextust`) and +1524 retired (`mvptransfer_bufferdone`).
 - The controller record found through `mvpcontroller_table` holds the register block pointers and the shadow words, described in [the driver chapter](../../mace_video_out/mace-video.md#driver-access).
@@ -92,402 +92,41 @@ An entry with a role paragraph cites the addresses it rests on; the instruction-
 - `mvptransfer_interrupt` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x250c
   **Inferred.** Interrupt service for a video channel's path. It reads the channel's 64-bit status register (+8, `pciio_pio_read64` at 0x258c; reading clears the pending causes) and, unless the path is already in state 3, cancels the watchdog timer and re-arms it with `itimeout` when path +1152 is set (0x25c8 to 0x2608), then stamps the path with `mvptransfer_getustmsc` (0x2624). For the error causes in the status it adds to the per-channel record in `mvptransfer_stats`: lost sync (bit 3) at +8 with 0x40 set in the pending word +1164 (0x2ac8 to 0x2ad8), the CRIME error (bit 8) at +12, FIFO overflow (7) at +16, and vertical overflow (6), horizontal overflow (5) and buffer (4) at +20, +24 and +28 unless the global `mvpignore_framing_errors` is set; the counted causes mark the interrupt as errored (0x20). It calls `mvptransfer_too_many_errors` for a path whose byte +1150 is set (0x2794) and sends enabled events through `mvptransfer_send_events` (0x27d4). It then steps the path state machine (byte at +1127, 14 states) through the table at `.rodata` +0x60: states 0, 1, 2 and 12 fall to the common tail, and the others call `mvptransfer_cleardma` (0x2ca4), `mvptransfer_sendbuff` (0x2ce8), `mvptransfer_nextiep` (0x2d60), `mvptransfer_startup` (0x2de0), `mvptransfer_nextnda` (0x2e54, 0x3044), `mvptransfer_nextust` (0x2f08, 0x3110, 0x3158), `mvptransfer_continuing` (0x300c), `mvptransfer_nextcep` (0x30d0), `mvptransfer_fix_output` (0x3274) and `mvptransfer_start_dma` (0x32f4), and set the state byte to 5, 7, 9, 10, 11 or 13 (stores at 0x31b4, 0x2cb4, 0x2eb4, 0x33a0, 0x3524, 0x2bc4). Errors stop the path with `mvptransfer_stop` and set 0x1000 in +1164. The cause behind each state value is not named in the object.
 
-- `mvptransfer_set_callbacks` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x367c (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x367c-0x3684 (8 bytes).
-  It occupies 8 bytes.
-  The return at 0x367c has v0 = ?.
+- `mvptransfer_set_callbacks` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x367c
+  **Inferred.** An empty routine: it returns at once (0x367c, `jr ra` with a `nop`) and ignores its arguments. `mvptransfer_setup` calls it with 1 (0x3d98) and `mvptransfer_stop` with 0 (0x3ed4); the interrupt callback itself is registered with `mvpinterrupt_setup`.
 
-- `mvptransfer_setup_controls` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3684 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x3684-0x3ab4 (1072 bytes).
-  It occupies 1072 bytes.
-  The `lbu` at 0x3684 loads 1 byte from a0 (arg0 at entry) +0xbae.
-  2 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x5dc, including `sw` at 0x3690, `sw` at 0x3774.
-  The `lbu` at 0x3694 loads 1 byte from a0 (arg0 at entry) +0xbb0.
-  The `sb` at 0x3698 stores 1 byte to a0 (arg0 at entry) +0x470.
-  The `sd` at 0x36a0 stores 8 bytes to a0 (arg0 at entry) +0x5c0.
-  The `sd` at 0x36a8 stores 8 bytes to a0 (arg0 at entry) +0x5b8.
-  4 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x5d8, including `sw` at 0x36b0, `sw` at 0x377c, `sw` at 0x3924.
-  2 such `sd` accesses store 8 bytes to a0 (arg0 at entry) +0x5c8, including `sd` at 0x36c0, `sd` at 0x3790.
-  The `lbu` at 0x36c4 loads 1 byte from a0 (arg0 at entry) +0x4a8.
-  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xbac, including `lbu` at 0x36c8, `lbu` at 0x3758, `lbu` at 0x3864.
-  7 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x47d, including `sb` at 0x36d8, `sb` at 0x380c, `sb` at 0x3814.
-  The `lbu` at 0x36f8 loads 1 byte from a0 (arg0 at entry) +0x477.
-  The `sb` at 0x3700 stores 1 byte to a0 (arg0 at entry) +0x476.
-  4 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x460, including `lw` at 0x3704, `lw` at 0x3718, `lw` at 0x3720.
-  3 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x471, including `sb` at 0x3708, `sb` at 0x37b0, `sb` at 0x37f0.
-  The `lbu` at 0x370c loads 1 byte from [a0+1120] +0xb.
-  The `sb` at 0x3714 stores 1 byte to [a0+1120] +0xb.
-  The `sb` at 0x371c stores 1 byte to [a0+1120] +0x8.
-  The `sb` at 0x3724 stores 1 byte to [a0+1120] +0xa.
-  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xba9, including `lbu` at 0x3728, `lbu` at 0x3798, `lbu` at 0x3838.
-  The `lh` at 0x376c loads 2 bytes from a0 (arg0 at entry) +0xbb6.
-  The `lbu` at 0x37a0 loads 1 byte from [a0+1120] +0x6d.
-  12 such `sw` accesses store 4 bytes to a0 (arg0 at entry) +0x494, including `sw` at 0x37a4, `sw` at 0x38c0, `sw` at 0x38d8.
-  11 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x46d, including `sb` at 0x37d4, `sb` at 0x3804, `sb` at 0x388c.
-  14 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x46e, including `sb` at 0x37d8, `sb` at 0x3890, `sb` at 0x38c8.
-  14 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x477, including `sb` at 0x37dc, `sb` at 0x3894, `sb` at 0x38cc.
-  16 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x474, including `sb` at 0x37e4, `sb` at 0x38a0, `sb` at 0x38b8.
-  16 such `sb` accesses store 1 byte to a0 (arg0 at entry) +0x473, including `sb` at 0x37ec, `sb` at 0x38a8, `sb` at 0x38bc.
-  The `lw` at 0x37f4 loads 4 bytes from sym(mvp_umba) +0x8.
-  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0xbdf, including `lbu` at 0x3800, `lbu` at 0x39b0, `lbu` at 0x39f4.
-  The `lbu` at 0x3818 loads 1 byte from a0 (arg0 at entry) +0xbb1.
-  2 such `sb` accesses store 1 byte to (a0 + one of 0x464, 0x465) +0x0, including `sb` at 0x3828, `sb` at 0x387c.
-  2 such `sb` accesses store 1 byte to ?, including `sb` at 0x3834, `sb` at 0x3880.
-  2 such `lw` accesses load 4 bytes from sym(mvpcapture_any) +0x0, including `lw` at 0x38ac, `lw` at 0x396c.
-  The `lw` at 0x3984 loads 4 bytes from a0 (arg0 at entry) +0x5d8.
-  The `beq` branch at 0x3688 targets 0x376c, is taken when at(=[a0+2990]:1) == 0, and falls through when at(=[a0+2990]:1) != 0.
-  The `beq` branch at 0x36a4 targets 0x3778, is taken when (v1(=[a0+2992]:1) & 0x1) == 0, and falls through when (v1(=[a0+2992]:1) & 0x1) != 0.
-  The `beq` branch at 0x36d4 targets 0x3794, is taken when a5(=[a0+1192]:1) == 0, and falls through when a5(=[a0+1192]:1) != 0.
-  The `beq` branch at 0x36e0 targets 0x37f0, is taken when a5(=[a0+1192]:1) == a3(=0x2), and falls through when a5(=[a0+1192]:1) != a3(=0x2).
-  The `beq` branch at 0x36e8 targets 0x3704, is taken when a5(=[a0+1192]:1) == a2(=0x1), and falls through when a5(=[a0+1192]:1) != a2(=0x1).
-  The `beq` branch at 0x36f0 targets 0x3764, is taken when a4(=[a0+2988]:1) == 0, and falls through when a4(=[a0+2988]:1) != 0.
-  The `beq` branch at 0x3730 targets 0x38ac, is taken when a4(=[a0+2985]:1) == a7(=0x3), and falls through when a4(=[a0+2985]:1) != a7(=0x3).
-  The `beq` branch at 0x3738 targets 0x3968, is taken when a4(=[a0+2985]:1) == 0, and falls through when a4(=[a0+2985]:1) != 0.
-  The `beq` branch at 0x3740 targets 0x3a18, is taken when a4(=[a0+2985]:1) == a6(=0x4), and falls through when a4(=[a0+2985]:1) != a6(=0x4).
-  The `beq` branch at 0x3748 targets 0x3a38, is taken when a4(=[a0+2985]:1) == a2(=0x1), and falls through when a4(=[a0+2985]:1) != a2(=0x1).
-  The `beq` branch at 0x3750 targets 0x3a5c, is taken when a4(=[a0+2985]:1) == a3(=0x2), and falls through when a4(=[a0+2985]:1) != a3(=0x2).
-  The `bne` branch at 0x375c targets 0x36f8, is taken when a4(=[a0+2988]:1) != 0, and falls through when a4(=[a0+2988]:1) == 0.
-  The `beq` branch at 0x3764 targets 0x36fc and is always taken.
-  The `beq` branch at 0x3770 targets 0x3694 and is always taken.
-  The `beq` branch at 0x378c targets 0x36c4 and is always taken.
-  The `beq` branch at 0x37ac targets 0x388c, is taken when a5(=[a0+2985]:1) == v0(=0x3), and falls through when a5(=[a0+2985]:1) != v0(=0x3).
-  The `beq` branch at 0x37b4 targets 0x38f8, is taken when a5(=[a0+2985]:1) == 0, and falls through when a5(=[a0+2985]:1) != 0.
-  The `beq` branch at 0x37bc targets 0x3948, is taken when a5(=[a0+2985]:1) == a6(=0x4), and falls through when a5(=[a0+2985]:1) != a6(=0x4).
-  The `beq` branch at 0x37c4 targets 0x39d4, is taken when a5(=[a0+2985]:1) == a2(=0x1), and falls through when a5(=[a0+2985]:1) != a2(=0x1).
-  The `bne` branch at 0x37cc targets 0x36f0, is taken when a5(=[a0+2985]:1) != a3(=0x2), and falls through when a5(=[a0+2985]:1) == a3(=0x2).
-  The `beq` branch at 0x37e8 targets 0x36f0 and is always taken.
-  The `beq` branch at 0x37f8 targets 0x3870, is taken when v1(=[sym(mvptransfer_stuff_dmadescs)]) == 0, and falls through when v1(=[sym(mvptransfer_stuff_dmadescs)]) != 0.
-  The `beq` branch at 0x3808 targets 0x3868, is taken when a1(=[a0+3039]:1) == 0, and falls through when a1(=[a0+3039]:1) != 0.
-  The `beq` branch at 0x3820 targets 0x3878, is taken when a5(=[a0+2993]:1) == 0, and falls through when a5(=[a0+2993]:1) != 0.
-  The `beq` branch at 0x3840 targets 0x38d8, is taken when a7(=[a0+2985]:1) == t0(=0x3), and falls through when a7(=[a0+2985]:1) != t0(=0x3).
-  The `beq` branch at 0x3848 targets 0x3928, is taken when a7(=[a0+2985]:1) == t1(=0x4), and falls through when a7(=[a0+2985]:1) != t1(=0x4).
-  The `beq` branch at 0x3850 targets 0x39ac, is taken when a7(=[a0+2985]:1) == a2(=0x1), and falls through when a7(=[a0+2985]:1) != a2(=0x1).
-  The `beq` branch at 0x3858 targets 0x39f0, is taken when a7(=[a0+2985]:1) == a3(=0x2), and falls through when a7(=[a0+2985]:1) != a3(=0x2).
-  The `beq` branch at 0x3860 targets 0x36f0 and is always taken.
-  The `beq` branch at 0x3868 targets 0x3818 and is always taken.
-  The `beq` branch at 0x3870 targets 0x3800 and is always taken.
-  The `beq` branch at 0x3884 targets 0x3838 and is always taken.
-  The `beq` branch at 0x38a4 targets 0x36f0 and is always taken.
-  The `beq` branch at 0x38b0 targets 0x3a80, is taken when t3(=[sym(mvpcapture_any)]) == 0, and falls through when t3(=[sym(mvpcapture_any)]) != 0.
-  The `beq` branch at 0x38d0 targets 0x3758 and is always taken.
-  The `beq` branch at 0x38f0 targets 0x3860 and is always taken.
-  The `beq` branch at 0x3920 targets 0x36f0 and is always taken.
-  The `beq` branch at 0x3940 targets 0x3860 and is always taken.
-  The `beq` branch at 0x3960 targets 0x36f0 and is always taken.
-  The `beq` branch at 0x3970 targets 0x3a94, is taken when t1(=[sym(mvpcapture_any)]) == 0, and falls through when t1(=[sym(mvpcapture_any)]) != 0.
-  The `beq` branch at 0x39a4 targets 0x3758 and is always taken.
-  The `beq` branch at 0x39c4 targets 0x3aa4, is taken when at(=[a0+3039]:1) == 0, and falls through when at(=[a0+3039]:1) != 0.
-  The `beq` branch at 0x39cc targets 0x3860 and is always taken.
-  The `beq` branch at 0x39e8 targets 0x36f0 and is always taken.
-  The `beq` branch at 0x3a08 targets 0x3aac, is taken when a7(=[a0+3039]:1) == 0, and falls through when a7(=[a0+3039]:1) != 0.
-  The `beq` branch at 0x3a10 targets 0x3860 and is always taken.
-  The `beq` branch at 0x3a30 targets 0x3758 and is always taken.
-  The `beq` branch at 0x3a54 targets 0x3758 and is always taken.
-  The `beq` branch at 0x3a78 targets 0x3758 and is always taken.
-  The `beq` branch at 0x3a8c targets 0x38c0 and is always taken.
-  The `beq` branch at 0x3a9c targets 0x3984 and is always taken.
-  The `beq` branch at 0x3aa4 targets 0x3860 and is always taken.
-  The `beq` branch at 0x3aac targets 0x3860 and is always taken.
-  The return at 0x36fc has v0 = ?.
+- `mvptransfer_setup_controls` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3684
+  **Inferred.** Turns the control block in the path record into the per-path parameters the interrupt code uses, with no hardware access. It sets the word at +1500 (512 when the byte at +2990 is nonzero, else the halfword at +2998), the frame period in microseconds at +1496 (0x9c40 = 40000 when bit 0 of +2992 is set, else 0x8235 = 33333) and a 64-bit nominal field period at +1480 (0x1298be0 or 0xe4e1c0; the interrupt routine divides the time between two stamps by it, 0x2664). It clears the stamps at +1464/+1472 and the byte +1136, sets +1149 when the byte +2988 is 0, and then fills the bytes +1133, +1134, +1137, +1139, +1140, +1143 and the word +1172 from the path type (+1192: 0 output, 1 input, 2 GBE capture) and the mode byte (+2985, 0 to 4); +1139 and +1140 are the flag bytes `mvptransfer_start_dma` ORs into the descriptor address (0xff means none, 255 at 0x3a50 and 0x3a6c), and +1144 is set later by `mvptransfer_setup`. Called from `mvptransfer_setup` at 0x3c48. The meaning of each field value is not named in the object.
 
-- `mvptransfer_dummy_dma` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3ab4 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x3ab4-0x3b58 (164 bytes).
-  It occupies 164 bytes.
-  3 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x478, including `lbu` at 0x3ae4, `lbu` at 0x3b00, `lbu` at 0x3b18.
-  The `lbu` at 0x3ae8 loads 1 byte from a0 (arg0 at entry) +0x473.
-  The `sw` at 0x3af8 stores 4 bytes to a0 (arg0 at entry) +0x488.
-  2 such `sh` accesses store 2 bytes to ?, including `sh` at 0x3afc, `sh` at 0x3b14.
-  The `jalr` at 0x3adc calls kvtophys with a0=a0+1024, a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
-  The `jalr` at 0x3b40 calls __dcache_wb with a0=a0+1024, a1=0x40, a2=?, a3=?, a4=sym(__dcache_wb).
-  The `beq` branch at 0x3af4 targets 0x3b2c, is taken when v1(=[a0+1144]:1) == 0, and falls through when v1(=[a0+1144]:1) != 0.
-  The `beq` branch at 0x3b0c targets 0x3b2c, is taken when a2(?) >= a1(=[a0+1144]:1) (unsigned), and falls through when a2(?) < a1(=[a0+1144]:1) (unsigned).
-  The `bne` branch at 0x3b24 targets 0x3afc, is taken when a2(?) < a3(=[a0+1144]:1) (unsigned), and falls through when a2(?) >= a3(=[a0+1144]:1) (unsigned).
-  The return at 0x3b50 has v0 = ret(__dcache_wb).
+- `mvptransfer_dummy_dma` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3ab4
+  **Inferred.** Builds a harmless descriptor for an output path: zeroes the 16-bit entries of the 64-byte block at path +1024 (as many as the byte at +1144), writes the block back with `__dcache_wb` (0x3b40) and stores its physical address ORed with the flag byte at +1139 into the word at +1160 (0x3af8). `mvptransfer_fix_output` later loads that word into `VOUT.NEXT_DESC`. Called by `mvptransfer_setup` for a path that is not a GBE capture path.
 
-- `mvptransfer_setup` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3b58 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x3b58-0x3e88 (816 bytes).
-  It occupies 816 bytes.
-  The `lw` at 0x3b5c loads 4 bytes from a0 (arg0 at entry) +0x61c.
-  5 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x4a8, including `lbu` at 0x3b74, `lbu` at 0x3be8, `lbu` at 0x3c84.
-  The `sb` at 0x3b84 stores 1 byte to a0 (arg0 at entry) +0x467.
-  4 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x46c, including `lbu` at 0x3b88, `lbu` at 0x3bf8, `lbu` at 0x3c94.
-  2 such `lw` accesses load 4 bytes from sym(mvpcontroller_table) +0x0, including `lw` at 0x3b94, `lw` at 0x3c08.
-  2 such `lw` accesses load 4 bytes from ([sym(mvpcontroller_table)] + ([a0+1132]:1 << 0x2)) +0xc0, including `lw` at 0x3bac, `lw` at 0x3c30.
-  3 such `ld` accesses load 8 bytes from ?, including `ld` at 0x3bc0, `ld` at 0x3c18, `ld` at 0x3e20.
-  3 such `sd` accesses store 8 bytes to ?, including `sd` at 0x3bd0, `sd` at 0x3c34, `sd` at 0x3e34.
-  The `sd` at 0x3bd4 stores 8 bytes to [([sym(mvpcontroller_table)] + ([a0+1132]:1 << 0x2))+192] +0x20.
-  2 such `sd` accesses store 8 bytes to [([sym(mvpcontroller_table)] + ([a0+1132]:1 << 0x2))+192] +0x10, including `sd` at 0x3c38, `sd` at 0x3e3c.
-  The `lh` at 0x3c9c loads 2 bytes from a0 (arg0 at entry) +0x9ca.
-  The `sw` at 0x3ca8 stores 4 bytes to a0 (arg0 at entry) +0x600.
-  The `sb` at 0x3cb4 stores 1 byte to a0 (arg0 at entry) +0x478.
-  The `lw` at 0x3cbc loads 4 bytes from table(sym(mvptransfer_stats)) +0x2c.
-  The `sw` at 0x3cc0 stores 4 bytes to a0 (arg0 at entry) +0x598.
-  The `sw` at 0x3cc8 stores 4 bytes to a0 (arg0 at entry) +0xba0.
-  The `sb` at 0x3ccc stores 1 byte to a0 (arg0 at entry) +0x47b.
-  The `sw` at 0x3cd0 stores 4 bytes to a0 (arg0 at entry) +0x498.
-  The `sw` at 0x3cd8 stores 4 bytes to a0 (arg0 at entry) +0x5fc.
-  The `sw` at 0x3ce0 stores 4 bytes to a0 (arg0 at entry) +0x608.
-  The `sw` at 0x3cec stores 4 bytes to a0 (arg0 at entry) +0x604.
-  The `lw` at 0x3d1c loads 4 bytes from a0 (arg0 at entry) +0x484.
-  The `lw` at 0x3d40 loads 4 bytes from sym(mvp_umba) +0xc.
-  The `lbu` at 0x3d4c loads 1 byte from a0 (arg0 at entry) +0x4a9.
-  The `lbu` at 0x3d60 loads 1 byte from ?.
-  The `sw` at 0x3e0c stores 4 bytes to a0 (arg0 at entry) +0x61c.
-  The `sb` at 0x3e68 stores 1 byte to a0 (arg0 at entry) +0x480.
-  The `lw` at 0x3e74 loads 4 bytes from sym(mvp_umba) +0x10.
-  The `sw` at 0x3e84 stores 4 bytes to a0 (arg0 at entry) +0x610.
-  The `jalr` at 0x3bb8 calls splhi with a0=[a0+1192]:1, a1=?, a2=?, a3=?.
-  The `jalr` at 0x3be0 calls splx with a0=ret(splhi), a1=?, a2=?, a3=?.
-  The `jalr` at 0x3c48 calls .text+13956 with a0=a0 at entry (arg0), a1=?, a2=?, a3=?.
-  The `jalr` at 0x3c5c calls mvpreg_syncpath_controls with a0=a0 at entry (arg0), a1=0x2, a2=?, a3=?.
-  The `jalr` at 0x3ce8 calls mvpbuffer_clear with a0=a0 at entry (arg0), a1=?, a2=[a0+1192]:1, a3=[table(sym(mvptransfer_stats))+44], a4=sym(mvpbuffer_clear), a5=a0+2496, a6=[a0+2506]:2.
-  The `jalr` at 0x3d00 calls .text+15028 with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a6=[a0+1192]:1, a7=sym(mvptransfer_dummy_dma).
-  The `jalr` at 0x3d14 calls bzero with a0=a0+1448, a1=0x10, a2=?, a3=?.
-  The `jalr` at 0x3d98 calls .text+13948 with a0=a0 at entry (arg0), a1=0x1, a2=?, a3=sym(mvptransfer_set_callbacks).
-  The `jalr` at 0x3dc8 calls mvpinterrupt_setup with a0=a0 at entry (arg0), a1=[a0+1132]:1, a2=0x1, a3=?, a4=[a0+1192]:1, a5=sym(mvpinterrupt_setup).
-  The `jalr` at 0x3de0 calls mvptransfer_enablechannel with a0=a0 at entry (arg0), a1=0x2, a2=?, a3=?, a6=sym(mvptransfer_enablechannel).
-  The `jalr` at 0x3e04 calls sv_alloc with a0=0x0, a1=0x0, a2=sym(.rodata)+152, a3=sym(sv_alloc).
-  The `jalr` at 0x3e48 calls mvptransfer_stop with a0=a0 at entry (arg0), a1=sym(mvptransfer_stop), a2=?, a3=?, a6=sym(mvptransfer_enablechannel).
-  The `jalr` at 0x3e78 calls itimeout with a0=sym(mvptransfer_timeout), a1=a0 at entry (arg0), a2=[sym(mvptransfer_timeout_len)], a3=sym(mvpdummy_spl), a4=sym(itimeout), a6=sym(mvp_umba), a7=0x1.
-  The `beq` branch at 0x3b6c targets 0x3df0, is taken when at(=[a0+1564]) == 0, and falls through when at(=[a0+1564]) != 0.
-  The `beq` branch at 0x3b80 targets 0x3c3c, is taken when v1(=0x2) == a0(=[a0+1192]:1), and falls through when v1(=0x2) != a0(=[a0+1192]:1).
-  The `beq` branch at 0x3bc4 targets 0x3bd8, is taken when t8(?) == 0, and falls through when t8(?) != 0.
-  The `beq` branch at 0x3bf0 targets 0x3e20, is taken when v0(=[a0+1192]:1) == v1(=0x1), and falls through when v0(=[a0+1192]:1) != v1(=0x1).
-  The `beq` branch at 0x3c2c targets 0x3c3c, is taken when a1(?) == a2(?), and falls through when a1(?) != a2(?).
-  The `beq` branch at 0x3c64 targets 0x3c84, is taken when v0(=ret(mvpreg_syncpath_controls)) == 0, and falls through when v0(=ret(mvpreg_syncpath_controls)) != 0.
-  The `beq` branch at 0x3c88 targets 0x3c94, is taken when s1(=0x2) == a2(=[a0+1192]:1), and falls through when s1(=0x2) != a2(=[a0+1192]:1).
-  The `beq` branch at 0x3cf4 targets 0x3d08, is taken when s1(=0x2) == a6(=[a0+1192]:1), and falls through when s1(=0x2) != a6(=[a0+1192]:1).
-  The `beq` branch at 0x3d3c targets 0x3d8c, is taken when (t1(=[a0+1156]) & 0x40) == 0, and falls through when (t1(=[a0+1156]) & 0x40) != 0.
-  The `beq` branch at 0x3d44 targets 0x3d8c, is taken when v0(=[sym(mvptransfer_timeout_enable)]) == 0, and falls through when v0(=[sym(mvptransfer_timeout_enable)]) != 0.
-  The `beq` branch at 0x3d64 targets 0x3e58, is taken when v0(?) == a7(=0x1), and falls through when v0(?) != a7(=0x1).
-  The `beq` branch at 0x3d6c targets 0x3e58, is taken when v0(?) == a2(=0x4), and falls through when v0(?) != a2(=0x4).
-  The `beq` branch at 0x3d74 targets 0x3e58, is taken when v0(?) == a0(=0x5), and falls through when v0(?) != a0(=0x5).
-  The `beq` branch at 0x3d7c targets 0x3e5c, is taken when v0(?) == a1(=0x6), and falls through when v0(?) != a1(=0x6).
-  The `beq` branch at 0x3d84 targets 0x3e5c, is taken when v0(?) == a3(=0x9), and falls through when v0(?) != a3(=0x9).
-  The `beq` branch at 0x3dac targets 0x3db8, is taken when s1(=0x2) == a4(=[a0+1192]:1), and falls through when s1(=0x2) != a4(=[a0+1192]:1).
-  The `bltz` branch at 0x3dd0 targets 0x3e40, is taken when v0(=ret(mvpinterrupt_setup)) < 0 (signed), and falls through when v0(=ret(mvpinterrupt_setup)) >= 0 (signed).
-  The `beq` branch at 0x3de8 targets 0x3c6c and is always taken.
-  The `bne` branch at 0x3e10 targets 0x3b74, is taken when v0(=ret(sv_alloc)) != 0, and falls through when v0(=ret(sv_alloc)) == 0.
-  The `beq` branch at 0x3e18 targets 0x3c70 and is always taken.
-  The `beq` branch at 0x3e2c targets 0x3c3c, is taken when v0(?) == a4(?), and falls through when v0(?) != a4(?).
-  The `beq` branch at 0x3e38 targets 0x3c3c and is always taken.
-  The `beq` branch at 0x3e50 targets 0x3c6c and is always taken.
-  The `beq` branch at 0x3e80 targets 0x3d8c and is always taken.
-  The return at 0x3c7c has v0 = one of ?, 0xc.
+- `mvptransfer_setup` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3b58
+  **Inferred.** Prepares a path to run, returning 0 or an error code. It creates the path's wait variable (`sv_alloc` named "mvp_svp", stored at +1564; returns 12 when that fails, 0x3df0 to 0x3e18) and sets the state byte +1127 to 4. For a video channel it clears the shadow and register of the field offset when nonzero and clears the reset bits of the channel's configuration shadow, bit 0 for an output path and bits 1:0 for an input path (0x3bc0 to 0x3bd0, 0x3c18 to 0x3c38, 0x3e20 to 0x3e3c). It then runs `mvptransfer_setup_controls` and `mvpreg_syncpath_controls` with 2 (an error from the second is returned), sets the descriptor count at +1144 to 10 (32 for a GBE capture path), takes the buffer limit from the halfword at +2506 and the error limit from `mvptransfer_stats` +44 of the channel, zeroes the counters at +1536, +1176, +1532, +1544 and +1147, calls `mvpbuffer_clear`, builds the dummy descriptor for a non-GBE path, zeroes the 16 bytes at +1448 and, when event bit 0x40 is enabled and the driver word at data +12 is set for the attached chip, arms the watchdog (`itimeout`, id at +1552, byte +1152 = 1; 0x3e58). Finally it registers `mvptransfer_screen_interrupt` for a GBE capture path or `mvptransfer_interrupt` otherwise with `mvpinterrupt_setup` (0x3dc8; a negative result stops the path and returns 6) and enables the channel's vertical-sync interrupt with `mvptransfer_enablechannel` (value 2, 0x3de0).
 
-- `mvptransfer_stop` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3e88 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x3e88-0x3f50 (200 bytes).
-  It occupies 200 bytes.
-  The `lw` at 0x3ea8 loads 4 bytes from a0 (arg0 at entry) +0x610.
-  The `sw` at 0x3ec4 stores 4 bytes to a0 (arg0 at entry) +0x610.
-  The `lbu` at 0x3efc loads 1 byte from a0 (arg0 at entry) +0x46c.
-  The `lbu` at 0x3f08 loads 1 byte from a0 (arg0 at entry) +0x4a8.
-  The `lw` at 0x3f3c loads 4 bytes from a0 (arg0 at entry) +0x460.
-  The `lbu` at 0x3f40 loads 1 byte from [a0+1120] +0xb.
-  The `sb` at 0x3f4c stores 1 byte to [a0+1120] +0xb.
-  The `jalr` at 0x3ea0 calls splhi with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
-  The `jalr` at 0x3ebc calls untimeout with a0=[a0+1552], a1=?, a2=?, a3=?.
-  The `jalr` at 0x3ed4 calls .text+13948 with a0=a0 at entry (arg0), a1=0x0, a2=?, a3=?.
-  The `jalr` at 0x3ee4 calls mvptransfer_stop_dma with a0=a0 at entry (arg0), a1=sym(mvptransfer_stop_dma), a2=?, a3=?.
-  The `jalr` at 0x3f00 calls mvpinterrupt_setup with a0=a0 at entry (arg0), a1=[a0+1132]:1, a2=0x0, a3=0x0.
-  The `jalr` at 0x3f20 calls splx with a0=ret(splhi), a1=?, a2=?, a3=?, a4=[a0+1192]:1, a5=0x1, a6=sym(splx).
-  The `beq` branch at 0x3eac targets 0x3ec8, is taken when a0(=[a0+1552]) == 0, and falls through when a0(=[a0+1552]) != 0.
-  The `beq` branch at 0x3f10 targets 0x3f3c, is taken when a4(=[a0+1192]:1) == a5(=0x1), and falls through when a4(=[a0+1192]:1) != a5(=0x1).
-  The `beq` branch at 0x3f48 targets 0x3f14 and is always taken.
-  The return at 0x3f34 has v0 = 0x0.
+- `mvptransfer_stop` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3e88
+  **Inferred.** Stops a path, under `splhi`: cancels the watchdog timer at +1552, calls the empty `mvptransfer_set_callbacks` with 0, stops the DMA with `mvptransfer_stop_dma`, unregisters the interrupt callback with `mvpinterrupt_setup` (arguments channel, 0, 0, 0), and for an input path (type 1) decrements the count at +11 of the record at path +1120 (0x3f3c to 0x3f4c). Returns 0. It is the common error exit of the transfer routines.
 
-- `mvptransfer_shutdown_timeout` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3f50 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x3f50-0x4018 (200 bytes).
-  It occupies 200 bytes.
-  2 such `lw` accesses load 4 bytes from sym(mvpmutex_locked) +0x0, including `lw` at 0x3f84, `lw` at 0x4004.
-  2 such `sw` accesses store 4 bytes to sym(mvpmutex_locked) +0x0, including `sw` at 0x3f94, `sw` at 0x4014.
-  The `lw` at 0x3f98 loads 4 bytes from a0 (arg0 at entry) +0x618.
-  The `sw` at 0x3fb4 stores 4 bytes to a0 (arg0 at entry) +0x618.
-  The `lw` at 0x3fc4 loads 4 bytes from a0 (arg0 at entry) +0x61c.
-  The `sb` at 0x3fd8 stores 1 byte to a0 (arg0 at entry) +0x47a.
-  The `jalr` at 0x3f70 calls mutex_lock with a0=sym(mvpmutex), a1=0x0, a2=a2 at entry (arg2), a3=a3 at entry (arg3).
-  The `jalr` at 0x3f90 calls splhi with a0=?, a1=sym(splhi), a2=[sym(mvpmutex_locked)]+1, a3=sym(mvpmutex_locked).
-  The `jalr` at 0x3fac calls untimeout with a0=[a0+1560], a1=?, a2=sym(untimeout), a3=?.
-  The `jalr` at 0x3fc0 calls sv_signal with a0=[a0+1564], a1=?, a2=?, a3=sym(sv_signal).
-  The `jalr` at 0x3fd4 calls splx with a0=ret(splhi), a1=?, a2=?, a3=?, a4=sym(splx).
-  The `jalr` at 0x3ff0 calls mutex_unlock with a0=sym(mvpmutex), a1=?, a2=?, a3=?, a5=sym(mutex_unlock).
-  The `beq` branch at 0x3f9c targets 0x3fb8, is taken when a0(=[a0+1560]) == 0, and falls through when a0(=[a0+1560]) != 0.
-  The return at 0x4010 has v0 = ret(mutex_unlock).
+- `mvptransfer_shutdown_timeout` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x3f50
+  **Inferred.** Timer callback for `mvptransfer_shutdown`: under the driver mutex and `splhi` it cancels the timer id at path +1560, wakes the waiter with `sv_signal` on the variable at +1564 and clears the byte +1146 (0x3fd8).
 
-- `mvptransfer_shutdown` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4018 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x4018-0x41a8 (400 bytes).
-  It occupies 400 bytes.
-  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x467, including `lbu` at 0x4018, `lbu` at 0x416c.
-  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x61c, including `lw` at 0x404c, `lw` at 0x40fc.
-  The `sw` at 0x4068 stores 4 bytes to a0 (arg0 at entry) +0x61c.
-  The `sb` at 0x40b8 stores 1 byte to a0 (arg0 at entry) +0x467.
-  The `sb` at 0x40d4 stores 1 byte to a0 (arg0 at entry) +0x47a.
-  3 such `lw` accesses load 4 bytes from sym(mvpmutex_locked) +0x0, including `lw` at 0x410c, `lw` at 0x413c, `lw` at 0x4194.
-  3 such `sw` accesses store 4 bytes to sym(mvpmutex_locked) +0x0, including `sw` at 0x4118, `sw` at 0x4144, `sw` at 0x41a4.
-  The `lw` at 0x4148 loads 4 bytes from a0 (arg0 at entry) +0x484.
-  The `lw` at 0x414c loads 4 bytes from a0 (arg0 at entry) +0x48c.
-  The `jalr` at 0x4044 calls mvptransfer_stop with a0=a0 at entry (arg0), a1=?, a2=[a0+1127]:1, a3=sym(mvptransfer_stop).
-  The `jalr` at 0x4060 calls sv_destroy with a0=[a0+1564], a1=?, a2=?, a3=?, a4=sym(sv_destroy).
-  The `jalr` at 0x4088 calls mutex_mine with a0=sym(mvpmutex), a1=?, a2=[a0+1127]:1, a3=a3 at entry (arg3), a5=sym(mutex_mine).
-  The `jalr` at 0x40b4 calls mvptransfer_enablechannel with a0=a0 at entry (arg0), a1=0x2, a2=?, a3=?, a7=0x3.
-  The `jalr` at 0x40f8 calls sv_timedwait with a0=[a0+1564], a1=0x0, a2=sym(mvpmutex), a3=0x0, a4=0x0, a5=sp-32, a6=0x0.
-  The `jalr` at 0x412c calls mutex_lock with a0=sym(mvpmutex), a1=0x0, a2=?, a3=?.
-  The `jalr` at 0x4164 calls .text+4156 with a0=a0 at entry (arg0), a1=[a0+1164], a2=0x0, a3=?, a4=sym(mvptransfer_send_events).
-  The `jalr` at 0x4188 calls mutex_lock with a0=sym(mvpmutex), a1=0x0, a2=?, a3=sym(mutex_lock).
-  The `bne` branch at 0x4030 targets 0x407c, is taken when a1(=0x2) < a2(=[a0+1127]:1) (signed), and falls through when a1(=0x2) >= a2(=[a0+1127]:1) (signed).
-  The `beq` branch at 0x4038 targets 0x404c, is taken when a1(?) == 0, and falls through when a1(?) != 0.
-  The `beq` branch at 0x4050 targets 0x4070, is taken when a0(=[a0+1564]) == 0, and falls through when a0(=[a0+1564]) != 0.
-  The `beq` branch at 0x4090 targets 0x417c, is taken when v0(=ret(mutex_mine)) == 0, and falls through when v0(=ret(mutex_mine)) != 0.
-  The `beq` branch at 0x4114 targets 0x4148, is taken when t9(?) == 0, and falls through when t9(?) != 0.
-  The `beq` branch at 0x4154 targets 0x416c, is taken when (a1(=[a0+1164]) & a3(=[a0+1156])) == 0, and falls through when (a1(=[a0+1164]) & a3(=[a0+1156])) != 0.
-  The `beq` branch at 0x4174 targets 0x4038 and is always taken.
-  The `beq` branch at 0x41a0 targets 0x40a0 and is always taken.
-  The return at 0x4074 has v0 = one of ?, ret(sv_destroy).
+- `mvptransfer_shutdown` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4018
+  **Inferred.** Brings a path down. A path in state 2 or lower is only cleaned up: the wait variable at +1564 is destroyed with `sv_destroy` and cleared (0x404c to 0x4068). A running path (state above 2) takes the driver mutex, disables DMA with `mvptransfer_enablechannel` (value 2), moves to state 3, sets +1146 and sleeps on the variable with `sv_timedwait` for 0x17d7840 (25,000,000) ticks of the timeout argument (0x40f8), is woken by the interrupt routine or `mvptransfer_shutdown_timeout`, sends any pending enabled events with `mvptransfer_send_events` (0x4164) and, when the path is still above state 2, stops it with `mvptransfer_stop` (0x4044).
 
-- `mvptransfer_ioctl` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x41a8 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x41a8-0x4388 (480 bytes).
-  It occupies 480 bytes.
-  The `lbu` at 0x4218 loads 1 byte from a0 (arg0 at entry) +0x467.
-  The `lbu` at 0x4234 loads 1 byte from a0 (arg0 at entry) +0xba9.
-  The `lbu` at 0x4244 loads 1 byte from a0 (arg0 at entry) +0x4a8.
-  2 such `lbu` accesses load 1 byte from a0 (arg0 at entry) +0x466, including `lbu` at 0x4248, `lbu` at 0x4370.
-  The `sb` at 0x425c stores 1 byte to a0 (arg0 at entry) +0x467.
-  The `sd` at 0x427c stores 8 bytes to a0 (arg0 at entry) +0x9b8.
-  2 such `ld` accesses load 8 bytes from ?, including `ld` at 0x428c, `ld` at 0x42a0.
-  2 such `sd` accesses store 8 bytes to ?, including `sd` at 0x4298, `sd` at 0x42ac.
-  2 such `lw` accesses load 4 bytes from sym(mvpmutex_locked) +0x0, including `lw` at 0x4308, `lw` at 0x4338.
-  2 such `sw` accesses store 4 bytes to sym(mvpmutex_locked) +0x0, including `sw` at 0x4318, `sw` at 0x4344.
-  The `jalr` at 0x41d0 calls mvpcopyin with a0=a2 at entry (arg2), a1=sp-528, a2=0x1f0, a3=a3 at entry (arg3).
-  The `jalr` at 0x42b8 calls mvptransfer_setup with a0=a0 at entry (arg0), a1=?, a2=sym(mvptransfer_setup), a3=?, a4=a0+2488, a5=a0+2496, a6=sp-520, a7=0x10.
-  The `jalr` at 0x42d8 calls copyout with a0=sp-528, a1=a2 at entry (arg2), a2=0x1f0, a3=sym(copyout).
-  The `jalr` at 0x42f4 calls mutex_lock with a0=sym(mvpmutex), a1=0x0, a2=?, a3=?, a4=sym(mutex_lock).
-  The `jalr` at 0x4314 calls mvptransfer_shutdown with a0=a0 at entry (arg0), a1=?, a2=?, a3=?, a5=[sym(mvpmutex_locked)]+1, a6=sym(mvpmutex_locked), a7=sym(mvptransfer_shutdown).
-  The `jalr` at 0x4330 calls mutex_unlock with a0=sym(mvpmutex), a1=?, a2=?, a3=?.
-  The `jalr` at 0x4360 calls mvpbuffer_register with a0=a0 at entry (arg0), a1=one of 0x2, 0x3, a2=?, a3=0x3, a4=a0+2488.
-  The `beq` branch at 0x41d8 targets 0x41f4, is taken when v0(=ret(mvpcopyin)) == 0, and falls through when v0(=ret(mvpcopyin)) != 0.
-  The `beq` branch at 0x41fc targets 0x4218, is taken when v0(?) == v1(=0x191), and falls through when v0(?) != v1(=0x191).
-  The `beq` branch at 0x4204 targets 0x42e8, is taken when v0(?) == a0(=0x192), and falls through when v0(?) != a0(=0x192).
-  The `beq` branch at 0x4210 targets 0x41e0 and is always taken.
-  The `beq` branch at 0x4224 targets 0x4210, is taken when v0(=[a0+1127]:1) >= 0x3 (signed), and falls through when v0(=[a0+1127]:1) < 0x3 (signed).
-  The `beq` branch at 0x422c targets 0x4264, is taken when a0(=0x1) == v0(=[a0+1127]:1), and falls through when a0(=0x1) != v0(=[a0+1127]:1).
-  The `beq` branch at 0x423c targets 0x4348, is taken when a2(=[a0+2985]:1) == a3(=0x3), and falls through when a2(=[a0+2985]:1) != a3(=0x3).
-  The `beq` branch at 0x424c targets 0x4350, is taken when v1(=[a0+1192]:1) == 0, and falls through when v1(=[a0+1192]:1) != 0.
-  The `beq` branch at 0x4254 targets 0x4380, is taken when v0(?) == 0, and falls through when v0(?) != 0.
-  The `bgtz` branch at 0x42a8 targets 0x4284, is taken when v0(?) > 0 (signed), and falls through when v0(?) <= 0 (signed).
-  The `bne` branch at 0x42c4 targets 0x4210, is taken when s1(?) != 0, and falls through when s1(?) == 0.
-  The `beq` branch at 0x42e0 targets 0x4210 and is always taken.
-  The `beq` branch at 0x4340 targets 0x42c4 and is always taken.
-  The `beq` branch at 0x4348 targets 0x4244 and is always taken.
-  The `bne` branch at 0x4350 targets 0x425c, is taken when v0(?) != 0, and falls through when v0(?) == 0.
-  The `bne` branch at 0x4368 targets 0x42c4, is taken when v0(=ret(mvpbuffer_register)) != 0, and falls through when v0(=ret(mvpbuffer_register)) == 0.
-  The `beq` branch at 0x4378 targets 0x4254 and is always taken.
-  The `beq` branch at 0x4380 targets 0x41e0 and is always taken.
-  The return at 0x41ec has v0 = one of ret(mvpcopyin), ?, 0x13.
+- `mvptransfer_ioctl` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x41a8
+  **Inferred.** Handles the two requests of the transfer ioctl: it copies in a 496-byte request (`mvpcopyin`) whose first halfword is the command and returns the copy error, or 22 for any other command. Command 401 (start): refused with 16 when the path state byte +1127 is 3 or more (0x4220); for a path of type 0 whose byte +1126 has bit 3 clear it first registers the user buffer with `mvpbuffer_register` (0x4360), and a path still without bit 3 returns 19 (0x4254, 0x4380); it then sets state 1, copies the request body (488 bytes) into the path at +2488, runs `mvptransfer_setup` and, on success, copies the 496 bytes back with `copyout` (0x42d8). Command 402 (stop): under the driver mutex calls `mvptransfer_shutdown`.
 
-- `mvptransfer_init` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4388 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x4388-0x43a4 (28 bytes).
-  It occupies 28 bytes.
-  The `sw` at 0x4390 stores 4 bytes to sym(mvptransfer_stats) +0xbc.
-  The `sw` at 0x4394 stores 4 bytes to sym(mvptransfer_stats) +0x5c.
-  The `sw` at 0x4398 stores 4 bytes to sym(mvptransfer_stats) +0x2c.
-  The `sw` at 0x43a0 stores 4 bytes to sym(mvptransfer_stats) +0x8c.
-  The return at 0x439c has v0 = ?.
+- `mvptransfer_init` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4388
+  **Inferred.** Zeroes four words of `mvptransfer_stats`, at +44, +92, +140 and +188, which are word +44 of each of the first four 48-byte per-channel records. `mvptransfer_setup` reads that word as the channel's error limit (0x3cbc), so this sets the limits to zero (no limit) at start-up.
 
-- `mvptransfer_get_ustmsc` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x43a4 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x43a4-0x4470 (204 bytes).
-  It occupies 204 bytes.
-  2 such `ld` accesses load 8 bytes from a0 (arg0 at entry) +0x5b0, including `ld` at 0x43a4, `ld` at 0x43c8.
-  The `ld` at 0x43c0 loads 8 bytes from a0 (arg0 at entry) +0x5a8.
-  2 such `sd` accesses store 8 bytes to a1 (arg1 at entry) +0x0, including `sd` at 0x43c4, `sd` at 0x4410.
-  2 such `sd` accesses store 8 bytes to a1 (arg1 at entry) +0x8, including `sd` at 0x43cc, `sd` at 0x4424.
-  The `lbu` at 0x43d0 loads 1 byte from a0 (arg0 at entry) +0x47d.
-  The `lw` at 0x43e4 loads 4 bytes from a1 (arg1 at entry) +0xc.
-  The `lbu` at 0x43e8 loads 1 byte from a0 (arg0 at entry) +0xbaa.
-  The `lbu` at 0x43f8 loads 1 byte from a0 (arg0 at entry) +0xbb0.
-  The `ld` at 0x4404 loads 8 bytes from a1 (arg1 at entry) +0x0.
-  The `ld` at 0x4414 loads 8 bytes from a1 (arg1 at entry) +0x8.
-  The `lw` at 0x4440 loads 4 bytes from sym(mvpearly_frontiermsc) +0x0.
-  The `jalr` at 0x4458 calls .text+6276 with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3), a7=[sym(mvpearly_frontiermsc)].
-  The `beq` branch at 0x43b8 targets 0x443c, is taken when at(=[a0+1456]:8) == 0, and falls through when at(=[a0+1456]:8) != 0.
-  The `beq` branch at 0x43dc targets 0x4428, is taken when a0(=[a0+1149]:1) == 0, and falls through when a0(=[a0+1149]:1) != 0.
-  The `beq` branch at 0x43f0 targets 0x4414, is taken when a1(=[a0+2986]:1) == a2(?), and falls through when a1(=[a0+2986]:1) != a2(?).
-  The `beq` branch at 0x4400 targets 0x440c, is taken when (a3(=[a0+2992]:1) & 0x1) == 0, and falls through when (a3(=[a0+2992]:1) & 0x1) != 0.
-  The `beq` branch at 0x4448 targets 0x4468, is taken when a7(=[sym(mvpearly_frontiermsc)]) == 0, and falls through when a7(=[sym(mvpearly_frontiermsc)]) != 0.
-  The `beq` branch at 0x4460 targets 0x43d0 and is always taken.
-  The `beq` branch at 0x4468 targets 0x4430 and is always taken.
-  The return at 0x4434 has v0 = one of -0x1, 0x0.
+- `mvptransfer_get_ustmsc` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x43a4
+  **Inferred.** Copies the last time stamp of a path (UST at +1448, MSC at +1456) to the 16 bytes at its second argument and returns 0. When the stored MSC is zero it returns -1, unless the global `mvpearly_frontiermsc` is set, in which case it takes a fresh stamp with `mvptransfer_getustmsc` (0x4458). When the byte +1149 is set it subtracts one field period from the UST when the stamp's field parity differs from the byte +2986 (0xfe9145 = 16,683,333 ns, or 0x1312d00 = 20,000,000 ns when bit 0 of +2992 is set; 0x43e0 to 0x440c) and halves the MSC (0x4414 to 0x4424). Called by `mvptransfer_get_frontier_msc` and `mvptransfer_get_ustmsc_pair`.
 
-- `mvptransfer_get_frontier_msc` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4470 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x4470-0x4624 (436 bytes).
-  It occupies 436 bytes.
-  The `lw` at 0x44a0 loads 4 bytes from sym(mvpearly_frontiermsc) +0x0.
-  The `lbu` at 0x44ac loads 1 byte from a0 (arg0 at entry) +0x47e.
-  2 such `sd` accesses store 8 bytes to a1 (arg1 at entry) +0x0, including `sd` at 0x44dc, `sd` at 0x460c.
-  3 such `sd` accesses store 8 bytes to a1 (arg1 at entry) +0x8, including `sd` at 0x44e8, `sd` at 0x456c, `sd` at 0x4618.
-  The `lbu` at 0x44f4 loads 1 byte from a0 (arg0 at entry) +0x4a8.
-  The `lw` at 0x450c loads 4 bytes from a0 (arg0 at entry) +0x578.
-  2 such `lw` accesses load 4 bytes from a0 (arg0 at entry) +0x5f0, including `lw` at 0x4520, `lw` at 0x45b4.
-  The `lw` at 0x452c loads 4 bytes from a0 (arg0 at entry) +0x5f4.
-  2 such `ld` accesses load 8 bytes from a1 (arg1 at entry) +0x8, including `ld` at 0x4554, `ld` at 0x45e0.
-  The `lw` at 0x459c loads 4 bytes from a0 (arg0 at entry) +0x57c.
-  The `lw` at 0x45c0 loads 4 bytes from a0 (arg0 at entry) +0x5e0.
-  The `jalr` at 0x4490 calls splhi with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
-  The `jalr` at 0x44c0 calls .text+17316 with a0=a0 at entry (arg0), a1=sp-64, a2=?, a3=?.
-  The `jalr` at 0x44e4 calls splx with a0=ret(splhi), a1=?, a2=0x7fffffffffffffff, a3=sym(splx).
-  The `jalr` at 0x4508 calls dms_get_nfilled with a0=[a0+1400], a1=sp-48, a2=?, a3=sym(splx), a4=[a0+1192]:1, a5=sym(dms_get_nfilled).
-  The `jalr` at 0x4530 calls .text+180 with a0=a0 at entry (arg0), a1=[a0+1524], a2=[a0+1520]-1, a3=sym(mvptransfer_datacount).
-  The `jalr` at 0x454c calls splx with a0=ret(splhi), a1=?, a2=?, a3=?, a5=sym(splx).
-  The `jalr` at 0x4598 calls dms_get_nfilled with a0=[a0+1404], a1=sp-48, a2=?, a3=sym(dms_get_nfilled), a4=[a0+1192]:1, a5=sym(dms_get_nfilled).
-  The `jalr` at 0x45bc calls .text+180 with a0=a0 at entry (arg0), a1=[a0+1520], a2=[a0+1504], a3=?, a5=sym(mvptransfer_datacount).
-  The `jalr` at 0x45d8 calls splx with a0=ret(splhi), a1=?, a2=?, a3=?, a7=sym(splx).
-  The `jalr` at 0x4614 calls splx with a0=ret(splhi), a1=sym(mvptransfer_get_ustmsc), a2=0x7fffffffffffffff, a3=sym(splx).
-  The `bne` branch at 0x44a4 targets 0x44b8, is taken when v0(=[sym(mvpearly_frontiermsc)]) != 0, and falls through when v0(=[sym(mvpearly_frontiermsc)]) == 0.
-  The `beq` branch at 0x44b0 targets 0x45fc, is taken when v1(=[a0+1150]:1) == 0, and falls through when v1(=[a0+1150]:1) != 0.
-  The `beq` branch at 0x44c8 targets 0x44f4, is taken when v0(=ret(.text+17316)) == 0, and falls through when v0(=ret(.text+17316)) != 0.
-  The `beq` branch at 0x44ec targets 0x4574 and is always taken.
-  The `beq` branch at 0x44f8 targets 0x458c, is taken when a4(=[a0+1192]:1) == 0, and falls through when a4(=[a0+1192]:1) != 0.
-  The `beq` branch at 0x4510 targets 0x451c, is taken when v0(=ret(dms_get_nfilled)) == 0, and falls through when v0(=ret(dms_get_nfilled)) != 0.
-  The `beq` branch at 0x45a0 targets 0x45ac, is taken when v0(=ret(dms_get_nfilled)) == 0, and falls through when v0(=ret(dms_get_nfilled)) != 0.
-  The `beq` branch at 0x45f4 targets 0x456c and is always taken.
-  The `beq` branch at 0x461c targets 0x4574 and is always taken.
-  The return at 0x4584 has v0 = one of 0x0, ?.
+- `mvptransfer_get_frontier_msc` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4470
+  **Inferred.** Returns in its second argument the stamp of a path adjusted by the amount of data still queued, under `splhi`. When neither the global `mvpearly_frontiermsc` nor the byte +1150 is set, or `mvptransfer_get_ustmsc` fails, it stores 0x7fffffffffffffff in both doublewords and returns 0 (0x44d0, 0x4600). Otherwise it counts the queued buffers with `dms_get_nfilled` on the fifo at +1404 plus `mvptransfer_datacount` between the stamped and prepared cursors for an output path (type 0, 0x458c to 0x45bc), or on the fifo at +1400 plus `mvptransfer_datacount` between the retired and stamped cursors for another path (0x44f4 to 0x4534), and adds (output) or subtracts (input) that count and the word already at +8 of the output to or from the stamp's MSC (0x4554 to 0x456c). The status of `dms_get_nfilled` is returned.
 
-- `mvptransfer_get_ustmsc_pair` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4624 (n32).
-  Evidence grade: inferred.
-  Exact binary: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`.
-  Range: 0x4624-0x46cc (168 bytes).
-  It occupies 168 bytes.
-  2 such `sd` accesses store 8 bytes to a1 (arg1 at entry) +0x0, including `sd` at 0x4678, `sd` at 0x46b8.
-  2 such `sd` accesses store 8 bytes to a1 (arg1 at entry) +0x8, including `sd` at 0x4684, `sd` at 0x46c8.
-  The `jalr` at 0x4644 calls splhi with a0=a0 at entry (arg0), a1=a1 at entry (arg1), a2=a2 at entry (arg2), a3=a3 at entry (arg3).
-  The `jalr` at 0x465c calls .text+17316 with a0=a0 at entry (arg0), a1=sp-48, a2=?, a3=?.
-  The `jalr` at 0x4680 calls splx with a0=ret(splhi), a1=sym(splx), a2=?, a3=?.
-  The `jalr` at 0x46ac calls splx with a0=ret(splhi), a1=sym(splx), a2=sym(splx), a3=?.
-  The `beq` branch at 0x4664 targets 0x46a4, is taken when v0(=ret(.text+17316)) == 0, and falls through when v0(=ret(.text+17316)) != 0.
-  The `beq` branch at 0x46c4 targets 0x468c and is always taken.
-  The return at 0x469c has v0 = 0x0.
+- `mvptransfer_get_ustmsc_pair` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x4624
+  **Inferred.** Under `splhi`, returns the path's time stamp from `mvptransfer_get_ustmsc` in the two doublewords at its second argument. On failure it stores 0x7fffffffffffffff in both and returns 0 (0x4670 to 0x4688); on success it copies the pair and returns 0.
 
 - `mvp_delay_bus` in `IP32/usr/cpu/sysgen/IP32boot/mvp.o` at 0x46cc (n32).
   Evidence grade: inferred.
