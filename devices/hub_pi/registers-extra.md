@@ -1,12 +1,12 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 54c3a8b6187d16858234f2939ffbbc22a4b53fe7cdd5da1494b45e2f893da709 -->
+<!-- input sha256 0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606 -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
 Unit `hub_pi_extra`, macro prefix `HUB`.
-Default source: public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts).
+Default source: public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -470,60 +470,60 @@ Negative-acknowledge compare, named PI_NACK_CMP in the header. The header gives 
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `size_none` | 0 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_4k` | 1 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_8k` | 2 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_16k` | 3 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_32k` | 4 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_64k` | 5 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_128k` | 6 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_256k` | 7 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_512k` | 8 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_1m` | 9 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_2m` | 10 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_4m` | 11 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_8m` | 12 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_16m` | 13 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_32m` | 14 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
-| `size_64m` | 15 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) |
+| `size_none` | 0 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_4k` | 1 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_8k` | 2 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_16k` | 3 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_32k` | 4 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_64k` | 5 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_128k` | 6 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_256k` | 7 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_512k` | 8 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_1m` | 9 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_2m` | 10 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_4m` | 11 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_8m` | 12 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_16m` | 13 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_32m` | 14 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
+| `size_64m` | 15 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `IP_ERROR` | 0x4000 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cause bit for Hub errors, named HUB_IP_ERROR in the header: IP6 line. |
-| `IP_MASK` | 0x7c00 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | All five Hub-driven Cause bits together, named HUB_IP_MASK in the header. |
-| `IP_PEND0` | 0x400 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cause bit for the first pending bank, named HUB_IP_PEND0 in the header: IP2 line. |
-| `IP_PEND1_CC` | 0x800 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cause bit for the second pending bank and the cross-call sources, named HUB_IP_PEND1_CC in the header: IP3 line. |
-| `IP_PROF` | 0x2000 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cause bit for the profiling comparator, named HUB_IP_PROF in the header: IP5 line. |
-| `IP_RT` | 0x1000 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cause bit for the real-time counter comparator, named HUB_IP_RT in the header: IP4 line. |
-| `PI_BASE` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Start of the processor interface registers, from the header. |
-| `PI_CALIAS_SIZE_0` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 0: no alias, per the header's name PI_CALIAS_SIZE_0. |
-| `PI_CALIAS_SIZE_128K` | 0x6 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 6: 128 KB, per the header. |
-| `PI_CALIAS_SIZE_16K` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 3: 16 KB, per the header. |
-| `PI_CALIAS_SIZE_16M` | 0xd | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 13: 16 MB, per the header. |
-| `PI_CALIAS_SIZE_1M` | 0x9 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 9: 1 MB, per the header. |
-| `PI_CALIAS_SIZE_256K` | 0x7 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 7: 256 KB, per the header. |
-| `PI_CALIAS_SIZE_2M` | 0xa | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 10: 2 MB, per the header. |
-| `PI_CALIAS_SIZE_32K` | 0x4 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 4: 32 KB, per the header. |
-| `PI_CALIAS_SIZE_32M` | 0xe | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 14: 32 MB, per the header. |
-| `PI_CALIAS_SIZE_4K` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 1: 4 KB, per the header. |
-| `PI_CALIAS_SIZE_4M` | 0xb | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 11: 4 MB, per the header. |
-| `PI_CALIAS_SIZE_512K` | 0x8 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 8: 512 KB, per the header. |
-| `PI_CALIAS_SIZE_64K` | 0x5 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 5: 64 KB, per the header. |
-| `PI_CALIAS_SIZE_64M` | 0xf | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 15: 64 MB, per the header. |
-| `PI_CALIAS_SIZE_8K` | 0x2 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 2: 8 KB, per the header. |
-| `PI_CALIAS_SIZE_8M` | 0xc | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Cached-alias size code 12: 8 MB, per the header. |
-| `PI_ERR_CLEAR_ALL_A` | 0xaaaaaa | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | The header's clear-all mask for processor A's error pending bits. |
-| `PI_ERR_CLEAR_ALL_B` | 0x555555 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | The header's clear-all mask for processor B's error pending bits. |
-| `PI_ERR_RD_DERR` | 0x2 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Error type 2 in the error status of a read request: data error. |
-| `PI_ERR_RD_PRERR` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Error type 1 in the error status of a read request: partial read error. |
-| `PI_ERR_RD_TERR` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Error type 3 in the error status of a read request: timeout. |
-| `PI_ERR_WR_PWERR` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Error type 1 in the error status of a write request: partial write error. |
-| `PI_ERR_WR_TERR` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Error type 3 in the error status of a write request: timeout. |
-| `PI_ERR_WR_WERR` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Error type 0 in the error status of a write request: write error. |
+| `IP_ERROR` | 0x4000 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cause bit for Hub errors, named HUB_IP_ERROR in the header: IP6 line. |
+| `IP_MASK` | 0x7c00 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | All five Hub-driven Cause bits together, named HUB_IP_MASK in the header. |
+| `IP_PEND0` | 0x400 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cause bit for the first pending bank, named HUB_IP_PEND0 in the header: IP2 line. |
+| `IP_PEND1_CC` | 0x800 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cause bit for the second pending bank and the cross-call sources, named HUB_IP_PEND1_CC in the header: IP3 line. |
+| `IP_PROF` | 0x2000 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cause bit for the profiling comparator, named HUB_IP_PROF in the header: IP5 line. |
+| `IP_RT` | 0x1000 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cause bit for the real-time counter comparator, named HUB_IP_RT in the header: IP4 line. |
+| `PI_BASE` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Start of the processor interface registers, from the header. |
+| `PI_CALIAS_SIZE_0` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 0: no alias, per the header's name PI_CALIAS_SIZE_0. |
+| `PI_CALIAS_SIZE_128K` | 0x6 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 6: 128 KB, per the header. |
+| `PI_CALIAS_SIZE_16K` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 3: 16 KB, per the header. |
+| `PI_CALIAS_SIZE_16M` | 0xd | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 13: 16 MB, per the header. |
+| `PI_CALIAS_SIZE_1M` | 0x9 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 9: 1 MB, per the header. |
+| `PI_CALIAS_SIZE_256K` | 0x7 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 7: 256 KB, per the header. |
+| `PI_CALIAS_SIZE_2M` | 0xa | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 10: 2 MB, per the header. |
+| `PI_CALIAS_SIZE_32K` | 0x4 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 4: 32 KB, per the header. |
+| `PI_CALIAS_SIZE_32M` | 0xe | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 14: 32 MB, per the header. |
+| `PI_CALIAS_SIZE_4K` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 1: 4 KB, per the header. |
+| `PI_CALIAS_SIZE_4M` | 0xb | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 11: 4 MB, per the header. |
+| `PI_CALIAS_SIZE_512K` | 0x8 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 8: 512 KB, per the header. |
+| `PI_CALIAS_SIZE_64K` | 0x5 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 5: 64 KB, per the header. |
+| `PI_CALIAS_SIZE_64M` | 0xf | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 15: 64 MB, per the header. |
+| `PI_CALIAS_SIZE_8K` | 0x2 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 2: 8 KB, per the header. |
+| `PI_CALIAS_SIZE_8M` | 0xc | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Cached-alias size code 12: 8 MB, per the header. |
+| `PI_ERR_CLEAR_ALL_A` | 0xaaaaaa | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | The header's clear-all mask for processor A's error pending bits. |
+| `PI_ERR_CLEAR_ALL_B` | 0x555555 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | The header's clear-all mask for processor B's error pending bits. |
+| `PI_ERR_RD_DERR` | 0x2 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 2 in the error status of a read request: data error. |
+| `PI_ERR_RD_PRERR` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 1 in the error status of a read request: partial read error. |
+| `PI_ERR_RD_TERR` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 3 in the error status of a read request: timeout. |
+| `PI_ERR_WR_PWERR` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 1 in the error status of a write request: partial write error. |
+| `PI_ERR_WR_TERR` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 3 in the error status of a write request: timeout. |
+| `PI_ERR_WR_WERR` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 0 in the error status of a write request: write error. |
 | `PI_LOCAL_WINDOW_BASE` | 0x1000000 | established |  | Physical base of the processor's own hub window; no node shift. |
-| `PI_MIN_STACK_SIZE` | 0x1000 | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Smallest error stack, bytes. The header's size macro gives the stack as this value shifted left by the size field minus one, or zero when the field is zero. |
+| `PI_MIN_STACK_SIZE` | 0x1000 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Smallest error stack, bytes. The header's size macro gives the stack as this value shifted left by the size field minus one, or zero when the field is zero. |
 | `PI_NODE_SHIFT` | 0x20 | established |  | Physical node number shift of the Origin 200/2000 hub in the 32-bit-node-number configuration. |
 | `PI_NODE_WINDOW_BASE` | 0x1800000 | established |  | Physical base of a named node's window. |
-| `PI_STACK_SIZE_SHIFT` | 0xc | established | public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts) | Shift of the 4 KiB unit of the error stack size, from the header. |
+| `PI_STACK_SIZE_SHIFT` | 0xc | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Shift of the 4 KiB unit of the error stack size, from the header. |

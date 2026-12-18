@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 54c3a8b6187d16858234f2939ffbbc22a4b53fe7cdd5da1494b45e2f893da709 */
+/* input sha256 0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606 */
 /* Hub processor interface registers, bit layouts and constants outside the
  * census */
 #ifndef HUB_GEN_H

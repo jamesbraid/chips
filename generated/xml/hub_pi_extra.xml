@@ -2,8 +2,8 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 54c3a8b6187d16858234f2939ffbbc22a4b53fe7cdd5da1494b45e2f893da709 -->
-<genxml unit="hub_pi_extra" prefix="HUB" title="Hub processor interface registers, bit layouts and constants outside the census" from="public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)">
+<!-- input sha256 0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606 -->
+<genxml unit="hub_pi_extra" prefix="HUB" title="Hub processor interface registers, bit layouts and constants outside the census" from="public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)">
   <enum name="pi_calias_size">
     <value name="size_none" value="0" grade="established"/>
     <value name="size_4k" value="1" grade="established"/>

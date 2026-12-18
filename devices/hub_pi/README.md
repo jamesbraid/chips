@@ -11,7 +11,7 @@ Mapped uncached accesses, the region-present register and the memory configurati
 
 ## Sources
 
-- The public Linux SN0 Hub processor-interface header at tag v4.0 (`arch/mips/include/asm/sn/sn0/hubpi.h`).
+- The public Linux SN0 Hub processor-interface header at tag v7.2-rc7 (`arch/mips/include/asm/sn/sn0/hubpi.h`).
   It gives names, offsets, masks and shifts. It gives no access types and no reset values.
 - The IRIX register table, which the IP27 PROM 6.156 image also carries, does state reset values. `registers-extra.toml`
   records them as established in the retools sense (the source states them). As a prose rating they are software

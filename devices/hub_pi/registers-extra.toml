@@ -1,7 +1,7 @@
 unit = "hub_pi_extra"
 prefix = "HUB"
 title = "Hub processor interface registers, bit layouts and constants outside the census"
-from = "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+from = "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
 public_from = ["census:", "public Linux SN0 Hub processor-interface header", "shipped IRIX"]
 
 # The census has the offsets the shipped kernel and PROM touch in the processor interface, and

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "54c3a8b6187d16858234f2939ffbbc22a4b53fe7cdd5da1494b45e2f893da709",
+ "input_sha256": "0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606",
  "schema": "defs-flat/1",
  "source": "devices/hub_pi/registers-extra.toml",
  "profile": "public",
@@ -2158,7 +2158,7 @@
    "value": 16384,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2167,7 +2167,7 @@
    "value": 31744,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2176,7 +2176,7 @@
    "value": 1024,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2185,7 +2185,7 @@
    "value": 2048,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2194,7 +2194,7 @@
    "value": 8192,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2203,7 +2203,7 @@
    "value": 4096,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2212,7 +2212,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2221,7 +2221,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2230,7 +2230,7 @@
    "value": 6,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2239,7 +2239,7 @@
    "value": 3,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2248,7 +2248,7 @@
    "value": 13,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2257,7 +2257,7 @@
    "value": 9,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2266,7 +2266,7 @@
    "value": 7,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2275,7 +2275,7 @@
    "value": 10,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2284,7 +2284,7 @@
    "value": 4,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2293,7 +2293,7 @@
    "value": 14,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2302,7 +2302,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2311,7 +2311,7 @@
    "value": 11,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2320,7 +2320,7 @@
    "value": 8,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2329,7 +2329,7 @@
    "value": 5,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2338,7 +2338,7 @@
    "value": 15,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2347,7 +2347,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2356,7 +2356,7 @@
    "value": 12,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2365,7 +2365,7 @@
    "value": 11184810,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2374,7 +2374,7 @@
    "value": 5592405,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2383,7 +2383,7 @@
    "value": 2,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2392,7 +2392,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2401,7 +2401,7 @@
    "value": 3,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2410,7 +2410,7 @@
    "value": 1,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2419,7 +2419,7 @@
    "value": 3,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2428,7 +2428,7 @@
    "value": 0,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2445,7 +2445,7 @@
    "value": 4096,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   },
   {
    "unit": "hub_pi_extra",
@@ -2470,7 +2470,7 @@
    "value": 12,
    "count": 1,
    "grade": "established",
-   "from": "public Linux SN0 Hub processor-interface header, Linux v4.0 (names, offsets, masks and shifts)"
+   "from": "public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)"
   }
  ]
 }

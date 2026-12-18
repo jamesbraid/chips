@@ -1,7 +1,7 @@
 unit = "hub_extra"
 prefix = "HUB"
 title = "Hub block transfer engine registers and control bits outside the census"
-from = "public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v6.12 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status"
+from = "public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status"
 public_from = ["census:", "public Linux SN0 Hub I/O header"]
 
 [c]

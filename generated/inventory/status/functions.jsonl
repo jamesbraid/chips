@@ -48,6 +48,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":84,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":85,"section":"NI: network interface","state":"To do"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":86,"section":"NI: network interface","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":87,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":88,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"named-only","row":93,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":94,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -2723,7 +2724,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":7753,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":7756,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":7759,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hub/README.md#review","grade":"named-only","row":7787,"section":"Review","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7903,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7904,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":7908,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
@@ -5433,6 +5433,7 @@
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":18519,"section":"NI: network interface","state":"To do"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":18520,"section":"NI: network interface","state":"To do"}
 {"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":18521,"section":"NI: network interface","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18522,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18523,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"named-only","row":18528,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18529,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -6570,7 +6571,6 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":22719,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":22720,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers","grade":"named-only","row":22723,"section":"Control, status and next-descriptor registers","state":"To do"}
-{"doc":"devices/hub/README.md#review","grade":"named-only","row":23082,"section":"Review","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":23298,"section":"Not read","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":23310,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":23365,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -10026,7 +10026,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":39252,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":39255,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":39258,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hub/README.md#review","grade":"named-only","row":39291,"section":"Review","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":39407,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":39408,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":39412,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
@@ -13105,7 +13104,6 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":53050,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":53051,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers","grade":"named-only","row":53054,"section":"Control, status and next-descriptor registers","state":"To do"}
-{"doc":"devices/hub/README.md#review","grade":"named-only","row":53403,"section":"Review","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":53617,"section":"Not read","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":53629,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53684,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -16708,7 +16706,6 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":69524,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":69525,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers","grade":"named-only","row":69528,"section":"Control, status and next-descriptor registers","state":"To do"}
-{"doc":"devices/hub/README.md#review","grade":"named-only","row":69889,"section":"Review","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":70105,"section":"Not read","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":70117,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":70172,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -20447,7 +20444,6 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":87592,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":87593,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers","grade":"named-only","row":87596,"section":"Control, status and next-descriptor registers","state":"To do"}
-{"doc":"devices/hub/README.md#review","grade":"named-only","row":87955,"section":"Review","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":88169,"section":"Not read","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":88181,"section":"Not read","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":88236,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}

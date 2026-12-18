@@ -130,8 +130,8 @@ kernel are `memory_iscalias` and `page_local_calias` (read 0x28), `handle_cac_bu
 routines (read 0x200018) (census, [devices/hub/README.md](README.md)); none of them is a verify of a
 store. **E.**
 
-Single processor? **I.** `mlsetup` is the boot processor's early setup. I did not trace when the kernel releases the
-other processors, so "only the boot processor is running" is an inference from the routine's position, not a traced
+Single processor? **I.** `mlsetup` is the boot processor's early setup. When the kernel releases the other processors was not
+traced, so "only the boot processor is running" is an inference from the routine's position, not a traced
 fact. Cached-alias accesses are the low-memory accesses of the issuing node only (header), so the loop's remote
 stores change a window that no other node is using yet; that, too, is **I** (from the header statement and the
 position).
@@ -169,9 +169,8 @@ the saved base pointers get the new number.
 This routine is the PROM's node-number setter: it stores to the local block's `rev_id` three times, the last with the
 new number. The PROM has two other `rev_id` stores: `sd $0` of the whole word at `0x1fc67718`, in the hub
 initialisation routine `0x1fc676c8` (which also stores to other node registers; where it falls relative to the rest
-of the boot was not traced, **U**), and the remote one in 3.3. No kernel stores to it. (My first search for stores
-used only the literal-pool slot for `0x9200000001600000`; this store builds the address with `lui`/`or` and was found
-by a second search of every `lui 0x160` in the image, 23 sites, of which these two, plus reads, touch offset 0.)
+of the boot was not traced, **U**), and the remote one in 3.3. No kernel stores to it. (A search on the literal-pool slot for `0x9200000001600000` alone misses this store, which builds the
+address with `lui`/`or`; a search of every `lui 0x160` in the image, 23 sites, finds it: these two stores, plus reads, touch offset 0.)
 Arguments: node number in `$4`, region size in `$5` (negative means leave unchanged).
 
 1. Load the current word from `0x9200000001600000` (table word at gp-32480). Compute the new word: clear bits 39:32

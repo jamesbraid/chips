@@ -130,7 +130,6 @@ crossbar's own answer is not read). Related: [error reporting for a refused or t
   protection, and the per-region page protection in the directory), not by a base and limit pair. What an out-of-range
   (beyond the node's installed memory) inbound address does is **unknown**: no code issues one, and the II error
   interrupt path (level in `0x400138`) is the only reporting route the kernel programs.
-- Whether a particular emulator models an incoming DMA path is outside this page.
 
 ## Firmware, driver and manual evidence for the I/O interface (software expectation unless stated)
 
@@ -146,10 +145,12 @@ set; Linux calls it reserved).
 
 **Widget control (`0x40_0020`).** IRIX's `hub_widget_id` (`0xc00000000001d64c`) reads the low four bits once per node and programs
 that value into every Bridge it masters as the interrupt and DMA target widget, while the node PROM's Bridge setup uses a
-slot-to-widget table that gives `0xa` on an Origin 200, and Linux v5.10's `xtalk_probe_node` hard-codes master widget `0xa` for a direct
+slot-to-widget table that gives `0xa` on an Origin 200, and Linux v7.2-rc7's `xtalk_probe_node` (unchanged since v5.10) hard-codes master widget `0xa` for a direct
 Bridge. The field is therefore read as the Hub's Crossbow widget number (`0xa`; inferred); the reset reading of 1 is inferred from the
-address map (Linux reaches Hub registers through widget 1). The reset in the register file (`0x4001`: widget 1, credit 2) and the
-page's "PROM chooses 8" do not reconcile with `0xa`: the reset source is unknown.
+address map (Linux reaches Hub registers through widget 1). The reset in the register file (`0x4001`: widget 1, credit 2) does not
+reconcile with `0xa`, and the 8 that the PROM gives the Bridge ([widget numbers on a direct link](#widget-numbers-on-a-direct-hub-to-bridge-link)) is the Bridge's own
+number, not this field's. No held code writes the field (the census shows two reads), so what sets it to `0xa` on an Origin 200 is unknown. Would be settled by
+reading `0x400020` on a Hub straight after reset and again after the PROM, or by the Hub specification.
 
 **Protection and access windows.** Local access protection (`0x40_0100`): the PROM writes all ones. The override (`0x40_0108`) is
 unlocked by `0x5347_4972_756c_6573`, the same string that unlocks the processor, network and memory protection. Outbound widget
@@ -281,16 +282,16 @@ graphics credit counter (see the processor interface's graphics flow-control sec
 
 - Layout (established, SN0): widget number 3:0, node number 12:4 (nine bits), processor slot 16, valid 20. Source: the
   `IIO_IGFX_INIT` macro and field constants in the public Linux SN0 `hubio.h` (lines 116 to 134 at the 2.5.40 history tag,
-  commit `7570df54ef8c`), which the v4.0 header (commit `39a8804455fb23f09157341d3ba7db6d7ae6ee76`) repeats.
+  commit `7570df54ef8c`), which the v7.2-rc7 header repeats unchanged.
 - IRIX dependence (established, binary reading): the IRIX 6.5.30 flow-control attach, `gfx_flow_attach_me` in the `IP27boot`
   graphics object `gfxs.a(gfx_flow.o)` (SHA-256 `70f668a5a117d389f093a524a8a349c061698c7caa3b7d106946e14e09f21af0`, object
   offsets `0x794` to `0x7e0`), writes the valid bit, the attaching processor's slot, its node and the pipe's widget number into
   the entry the flow owns on the pipe's master node. Detach writes zero (`0x86c`). In doubleword credit mode IRIX uses only
   the first entry.
-- The succeeding chip (established for it, inferred for SN0): the SN1 header describes the pair as matching write responses
+- The succeeding chip (established for it, inferred for SN0): the public Linux 2.5.40 SN1 header describes the pair as matching write responses
   from a graphics widget to the processor that started the operation and converting them to that processor's graphics
-  credits (`sn1/hubio.h` lines 1290 to 1296). SN1 moves the node to bits 12:5, adds a processor-interface bit at 4 and drops
-  the valid bit (`sn1/hubio_next.h` lines 93 to 109).
+  credits (`hubio.h` lines 1290 to 1296). SN1 moves the node to bits 12:5, adds a processor-interface bit at 4 and drops
+  the valid bit (`hubio_next.h` lines 93 to 109).
 - Unknown: what the Hub does with a response from a widget no valid entry names.
 - The pair routes returned credits, not interrupts (inferred). The SN1 header and the IRIX attach routine describe only the write-response and
   credit path, and no source held ties the pair to interrupt delivery; a reading that the pair directs graphics interrupts has no source behind it.
@@ -309,5 +310,5 @@ graphics credit counter (see the processor interface's graphics flow-control sec
   specification would add is the reset value.
 - **Link status values other than WORKING.** The header names no other value of bits 13:12, and the
   meaning of the warm reset bit at the far end of the link is not in this source.
-- **Reset values** of every Hub I/O register: unknown. No public source in this repository states
-  them. A read of each register on a Hub before firmware writes it would settle them.
+- **Reset values** of every Hub I/O register: the register file carries the IRIX table's values (software expectation); no hardware read
+  or Hub specification states them. A read of each register on a Hub before firmware writes it would settle them.

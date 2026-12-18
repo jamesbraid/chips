@@ -14,7 +14,7 @@ Chips' census of the shipped IRIX kernel did not reach every engine slot. These 
 
 - Engine 0 notification address at `0x410020` and engine 0 and engine 1 interrupt addresses at
   `0x410028` and `0x420028` (offsets established from the public Linux mainline SN0 Hub I/O
-  register header, tag v6.12). The header gives no access type, so the access is an assumption
+  register header, tag v7.2-rc7). The header gives no access type, so the access is an assumption
   and the registers are graded inferred.
 - Interrupt address fields: the level occupies bits 22:16 and the destination node bits 8:0.
   The header's masks give these positions.
@@ -101,14 +101,15 @@ not describe the engine's registers. Nothing here is a hardware measurement.
 All six registers per engine are 64-bit, readable and writable, reset 0, and every access software makes is a 64-bit load or
 store. The IRIX table marks the source-address field read-only and its low reserved bits writable, which mirrors the
 notification-register entry and every driver's behaviour; this is read as a transposed annotation (inferred, single source,
-cross-read with the drivers), with the destination entry inheriting it by reference. The register file's `r` on the source and
-destination addresses reflects that table entry, not driver behaviour. Address fields of both are writable; bits 63:40 and
-6:0 are reserved. This also settles the earlier "access type and reset are unknown" list: the reset of 0 is single-sourced from
-the table, and the completion write (final length/status, zero on success, one 64-bit doubleword) is a software expectation.
+cross-read with the drivers), with the destination entry inheriting it by reference. The register file's access column
+(`r` on engine 0's source, destination and control, `w` on engine 1's notification address) only records the loads and stores the census
+found in code, so it is not the hardware access type. Address fields of both are writable; bits 63:40 and
+6:0 are reserved. The reset of 0 is single-sourced from the table, and the completion write (final length/status, zero on success,
+one 64-bit doubleword) is a software expectation.
 
 Length/status: bits 63:21 reserved, 20 busy (read-write), 19:17 reserved, 16 error, 15:0 length (read-write); the maximum
-single transfer is 65,535 lines. The table marks bit 16 read-write, yet the engine-stall workaround in the IRIX kernel (bte.c
-r1.83) errors both engines (each then reads error and busy set), stores zero to each length/status and requires error still set
+single transfer is 65,535 lines. The table marks bit 16 read-write, yet the engine-stall workaround in the IRIX kernel (6.5.7)
+errors both engines (each then reads error and busy set), stores zero to each length/status and requires error still set
 and busy clear, so a store clears busy and length but cannot clear error; error clears through the engine bit of the I/O error
 clear register or not at all. Control/terminate: reserved 63:9, 7:5, 3:1. Notification address: bits 39:7 are stored, 63:40 and
 6:0 read zero (a 128-byte aligned line); in notify mode the engine writes the final length/status as a 64-bit doubleword.
@@ -119,14 +120,14 @@ interrupt-mode kernel composes the register as level << 16 | node, and the heade
 ([Hub reset expectations](README.md#reset-expectations)); nothing booted writes it before first use; the PROM diagnostic never touches it and needs both engines working from power-on,
 so transfers must complete from reset with no enable-mask write. The table marks the bits write-only but the kernel reads, ORs
 and writes the register. The bit sense is split in the vendor tree. The kernel's recovery sets the bits to re-enable (an engine
-clears its own bit on an error); the crosstalk error handler (the kernel's Hub I/O code, r1.110) reads the mask and refuses to touch widget
+clears its own bit on an error); the crosstalk error handler (the kernel's Hub I/O code, 6.5.7) reads the mask and refuses to touch widget
 registers when the widget 0 and engine 0 bits are both clear, so set means alive (the strongest witness, functional), while its
 comment and the Hub error code's shutdown-reason string read set as shut down (the opposite sense, cosmetic). The register file names
 these `b0esd` and `b1esd`, "BTE shut down due to error", which follows the second reading; the functional code supports set =
 enabled, and the register-level truth is open: both witnesses are recorded here. `IIO_IECLR` (`0x4001f8`): writing bit 17 clears
 engine 0's latched error state and bit 18 engine 1's; the kernel writes them at every boot before first use and in recovery.
 
-**The PROM's engine diagnostic (software expectation; IRIX 6.5.7 source, the PROM's Hub diagnostics, r1.9; published manuals establish the mode list,
+**The PROM's engine diagnostic (software expectation; IRIX 6.5.7 source, the PROM's Hub diagnostics; published manuals establish the mode list,
 the non-fatal failure and codes 159 and 160).** It runs on the local master CPU only, before network discovery and only when
 diagnostics are enabled. Four 512 KB buffers in node-local memory at physical `0x0150_0000` and `0x0158_0000` (sources for
 engines 0 and 1) and `0x0160_0000`, `0x0168_0000` (destinations), inside a diagnostic-reserved region; sources are filled with
@@ -149,7 +150,7 @@ distinguishes write-zeros, ignore-source or replicate (software expectation). Re
 notification: IRIX carries a retry-and-nudge workaround (one-line transfers on both engines, up to sixteen retries) and a
 separate stall workaround for old chip revisions that deliberately wedges both engines against a bad address at boot on
 routered systems; the hardware bug is inferred from the workaround. Kernel driver header and register constants are identical
-between IRIX 6.5.5 (bte.c r1.78) and 6.5.7 (r1.83) apart from one prototype; the PROM diagnostic exists only in the 6.5.7 tree.
+between IRIX 6.5.5 and 6.5.7 apart from one prototype; the PROM diagnostic exists only in the 6.5.7 tree.
 Mainline Linux and OpenBSD 7.9 carry no BTE register, bit or code (negative searches with controls), and the PROM Technical
 Reference 108-0170-001 has nothing on the BTE.
 

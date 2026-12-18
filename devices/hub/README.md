@@ -736,7 +736,7 @@ Conflicts and gaps:
   by 8); `IIO_IIDSR_LVL_MASK` is six bits and `IIO_IIDSR_NODE_MASK` eight (`0xff00`). `get_nasid` also masks nine bits. The header's
   widths fit its M-mode node numbering; the IRIX code is written for the wider field. No conflict for values below 64 and 256.
 - **Write error type 2 and the stack record's type width.** Linux's bus-error handler (`arch/mips/sgi-ip27/ip27-berr.c`,
-  `db2ddb87143519e20a95aa36c60b36107b736a58`) labels write types 0 "WERR", 1 "Uncached Partial Write", 2 "PWERR" and 3 "Write
+  tag v7.2-rc7) labels write types 0 "WERR", 1 "Uncached Partial Write", 2 "PWERR" and 3 "Write
   Timeout". The header's `PI_ERR_WR_*` define 0, 1 and 3 only, with `PWERR` as 1, and the shipped table prints 2 as UNKNOWN,
   so the index-2 label is probably a slip in Linux's table, but no source says so (established that the table says it; type 2 on
   a write stays unknown). Linux's `PI_ERR_STK_TYPE_MASK` is `0x3` (bits 1:0) where the shipped printer reads the stack entry's
@@ -1166,7 +1166,7 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   first word it points to is nonzero. It reads `MD_DIR_ERROR` (+0x50) and `MD_MEM_ERROR` (+0x70) from the alias
   `0x9200000001a00000 + (node << 32)`; if bit 63 of either is set the error is uncorrectable, so it calls `log_md_errors`
   and returns. Otherwise it reads the clearing aliases `MD_DIR_ERROR_CLR` (+0x58) and `MD_MEM_ERROR_CLR` (+0x78) and tests
-  one flag in each. With neither flag it prints "Unexpected uncorrectable directory/memory ECC error", "Unexpected protection
+  the correctable flag in each: bit 61 of the directory word and bit 62 of the memory word (the valid bits in the MD error latch list above). With neither it prints "Unexpected uncorrectable directory/memory ECC error", "Unexpected protection
   rights ECC error" or "Spurious correctable ECC error interrupt" (only when `a0` is 0) and returns. A directory error prints
   the tag, directory word, memory address and decoded syndrome (`mdir_xlate_syndrome`; the width argument is 2 when bit 28 of
   the doubleword at +0x18 is set, else 1) and the address translation `mdir_xlate_addr_pdir` (bit set) or
@@ -1182,8 +1182,11 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   (`addr >> 14`) with a type bit, a count and an expiry; expired ones are compacted out. A repeat count equal to
   `sbe_max_per_page` prints "Excessive single-bit ECC corrections in pfn %d", the bank line, calls `page_discard` (1, 0) and
   sets the expiry to `time + 600`; equal to `sbe_maxout` calls 0xc000000000049d48; a full table of 16 does too. It returns nothing.
-  Inferred: the exact flag bits tested, because the decompiled masks were not re-read in the disassembly, and the role of the
-  static at 0xc000000000049d48, which was not read.
+  Established from the disassembly: the flag bits above and the two uncorrectable bits tested before the clearing aliases are read. The
+  static at 0xc000000000049d48 (no symbol) is the give-up step: unless a global flag is set it logs two messages with the bank name, then, when
+  the node is the local one, disconnects interrupt level 125 on the node's first processor, and in every case sets the first word of
+  the record at +0x4d20 of the node record to 1, which stops later calls at the entry test above. Inferred: that level 125 is the single-bit
+  error interrupt, from its being the level the give-up step disconnects.
 - `sn0drv_ioctl` (`IP27/unix` at 0xc00000000006aa10,
   2252 bytes) is the ioctl entry point of the node-controller character driver. It takes the device vertex in `a0`, the command in
   `a1`, the user argument in `a2` and a pointer for the call's return value in `a5`, and keeps its error number in the
@@ -1278,8 +1281,8 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   failure it re-enables the nodes already stopped with `mem_tick_reactivate_node` and returns 16), copies the parameter block
   into every selected node's record, stores `word_at_+0x10 | 0x8000000000000000` into the doubleword at +0x38 of
   `0x9200000001a00000 + (node << 32)` (`MD_MIG_VALUE_THRESH`), and restarts with `mem_tick_init_node` and
-  `mem_tick_reactivate_node`. It returns 0 on success. Inferred: that bit 63 enables the threshold, since the routine only sets
-  it together with the value and `migr_refcnt_init` has not been compared.
+  `mem_tick_reactivate_node`. It returns 0 on success. Bit 63 is the threshold's valid bit (the public header's `MD_MIG_VALUE_THRES_VALID`, established as a name; `migr_refcnt_init` sets it
+  the same way, with the value).
 - `handle_uncac_buserr` (`IP27/unix` at 0xc000000000036998,
   1208 bytes) classifies a bus error taken by an uncached access. It takes the exception frame in `a0`, the faulting physical address
   in `a1` (node in bits 47:32) and a flag in `a2` (1 suppresses the messages). It calls `get_matching_spool_addr` for the
@@ -1496,8 +1499,7 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   it into the buffer at `offset & 0x3ff8`, so the buffer mirrors one 16 KiB page. When the next offset leaves the current page or
   block (bits 23:20 or 19:14 change) or the table ends, it calls the static routine at 0xc000000000219c48 with the
   page's address, the buffer, length 0x4000 and a flag of 0x200, and refills the buffer. A nonzero result is returned at once. Every
-  read is a doubleword load from the node alias; none is written. Inferred: the output routine's purpose (writing a dump), because
-  it was not read; and that the pattern marks registers that were not read.
+  read is a doubleword load from the node alias; none is written. Inferred: the output routine's purpose (writing a dump) and that the pattern marks registers that were not read; the static routine at 0xc000000000219c48 would settle both when read.
 - `get_matching_spool_addr` (`IP27/unix` at 0xc000000000034668,
   808 bytes) searches the Hub's error spool for an entry that matches a faulting address. It takes two output pointers in `a0` and `a1` (the
   entry's two words), the address in `a2`, the byte length in `a3` and a type filter in `a4` (2 means any). It returns 0 for no match, -1
@@ -1759,7 +1761,7 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   488 bytes) writes a router register and reads back the value in one vector transaction, an exchange, and returns 0 or a negative code. It takes the vector in `a0`, the node in `a1`, the bits 63:32 field in `a2`, the register address in `a3` and a pointer in `a4` to the data (read from it to send, overwritten
   with the reply). It makes no call, so it polls without a delay: two reads of the status per pass, up to the count in the word at `gp - 32704`, and up to four attempts (−7 when all are used). The parameter word is `(a3 & 0xffff8) | (a2 << 32) | 0x0003150000000003`, tag 789. Each attempt reads the clear register, returns -1 when status bit 63 is already set, and stores 0xdeadbeefdeadbeef to +0x310, the data from `*a4` to +0x210, the vector to +0x208, the age register with bits 11:10 replaced by 01,
   the parameters to +0x200 and the age register's original value. Status bit 62 returns -2 at once, low bits 4, 5 and 6 return -4, -5 and -6 and low bits 3 require tag 789 and the address and field checks (a mismatch is -3), then store the +0x310 value through `a4` and return 0. Any other low bits return -3. Established. Inferred: the roles of the registers, as for the write routine.
-- **The texts for the vector routines' return codes** (`kernel.o` of the IP35 boot set at 0x71bc, no symbol, 132 bytes; the IP27 `kernel.o` carries the same twelve strings and the same routine at 0x4288). One routine takes a return code from -10 to 0 and returns a pointer to its text through an 11-entry jump table; any other value gets "Undefined error code". The mapping is: 0 "No error", -1 "Hardware error", -2 "Extra response(s)", -3 "Reply parameters mismatch", -4 "Address error response", -5 "Command error response", -6 "Protection error response", -7 "Vector response timeout", -8 "Invalid vector", -9 "Timed out locking router", -10 "Invalid vector request". Read in full; the table entries were dumped and matched against the code. Compared with the three routines above (the IP35 `kernel.o` has `vector_read_node` at 0x6db4 and returns the same codes): the codes -1 to -7 are the ones those routines produce, so "Protection error response" is the router's reply status 6 and "Vector response timeout" is eight attempts without a matching reply. Codes -8 to -10 are not returned by any of the three routines; which routine returns them is unknown (the callers that pass them on were not searched). Established. Inferred: that status values 4, 5 and 6 are replies from the router rather than from the Hub, from the message "Hub got protection err from rtr.", which the kernel carries.
+- **The texts for the vector routines' return codes** (`kernel.o` of the IP35 boot set at 0x71bc, no symbol, 132 bytes; the IP27 `kernel.o` carries the same twelve strings and the same routine at 0x4288). One routine takes a return code from -10 to 0 and returns a pointer to its text through an 11-entry jump table; any other value gets "Undefined error code". The mapping is: 0 "No error", -1 "Hardware error", -2 "Extra response(s)", -3 "Reply parameters mismatch", -4 "Address error response", -5 "Command error response", -6 "Protection error response", -7 "Vector response timeout", -8 "Invalid vector", -9 "Timed out locking router", -10 "Invalid vector request". Read in full; the table entries were dumped and matched against the code. Compared with the three routines above (the IP35 `kernel.o` has `vector_read_node` at 0x6db4 and returns the same codes): the codes -1 to -7 are the ones those routines produce, so "Protection error response" is the router's reply status 6 and "Vector response timeout" is eight attempts without a matching reply. Codes -8 to -10 are not returned by any of the three routines; which routine returns them is unknown. Route: disassemble the callers of the three node routines (`vector_read`, `vector_write`, `vector_exch`) for returns of -8 to -10. Established. Inferred: that status values 4, 5 and 6 are replies from the router rather than from the Hub, from the message "Hub got protection err from rtr.", which the kernel carries.
 - `i2c_arb` (`IP27/unix` at 0xc00000000009ac64,
   528 bytes) waits until the I2C master of a node may be used and tells which idle pattern it saw. It takes the node in `a0`, a time allowance in `a1` and an optional pointer in `a2` for the time at which the wait ended its first phase, and returns -11 when `node_can_talk_to_elsc` says no, -4 when the
   allowance runs out, otherwise 0 when the data register's low byte is 0xe0 and 1 when it is 0xe8. Time is the Hub real-time counter (`0x9200000001030100`) times 800 divided by 1000, plus the allowance for the deadline. On the window `0x9200000001a20000 + (node << 32)` it loops until status bit 0 of the word at +0x8
@@ -1876,13 +1878,12 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   - What the bits are: the shipped IP27 PROM's register table (6.156 image, the II_IPRB0 record at 0xd7ae8 with ten field records, listed in the register inventory) names bit 42 `F`, bits 47:43 `OF_CNT`, bits 41:40 `M`,
     bits 37:24 `BNAK_CNT`, bits 21:8 `ANAK_CNT`, bits 7:0 `CREDITS` and bit 48 `ERROR`; the IP35 6.210 PROM table names bit 7:0 `C` and bit 42 `F` too. The public SN0 Hub header names bit 42 `fire_and_forget`
     ("launch the write without a response"). The kernel's own names agree (`force_fire_and_forget`, and `hub_widget_flags_set` below). So bit 42 is the fire-and-forget flag (established as a name in four sources); what the
-    Hub does differently with it is the header's one-line statement and nothing more (software expectation). Mode 1 is the conveyor mode by the kernel's variable names (`ignore_conveyor_override`), inferred.
+    Hub does differently with it is under "What bit 42 changes" below. Mode 1 is the conveyor mode by the kernel's variable names (`ignore_conveyor_override`), inferred.
   - Reset: the IP27 PROM table gives every field zero except `CREDITS`, which is 1, for II_IPRB0 and for the group shared by II_IPRB8 to II_IPRBF (their records carry the same ten-field group). So the entries reset to 1 (established as the table's value; the
     IP35 table's `C` reset is 0xf, [bedrock_ii](../bedrock_ii/registers.md)).
-  - Credit field: the kernel programs 1 or 3 and never anything else (below). Bits 7:0 are named `CREDITS` by the IP27 PROM. That they count the PIO requests the I/O interface may have outstanding to the widget is **inferred** from the name,
-    the reset of 1 (the smallest working value before software sets a widget up) and the kernel's use (1 for a crossbar at widget 0, 3 for everything else); no shipped text describes the counting. Unknown: whether the field reloads from the count of acknowledged
-    requests, what happens past it, and how it relates to the widget's own link credit; routes tried: both kernels, both PROM tables, the public header (names and positions only), the crossbar and Bridge specifications.
-  - **From the IRIX source (established; this supersedes the "inferred" and "unknown" wording above for these points).**
+  - Credit field: the kernel programs 1 or 3 and never anything else (below). Bits 7:0 are named `CREDITS` by the IP27 PROM. That they limit the PIO requests the I/O interface may have outstanding to the widget is established from the IRIX source (below) and agrees with the
+    reset of 1 (the smallest working value before software sets a widget up) and the kernel's use (1 for a crossbar at widget 0, 3 for everything else). No shipped text describes the counting; what it does is under the unknowns at the end of this routine.
+  - **Layout and use in the IRIX source (established).**
     The request buffer's layout in the kernel header is: bits 7:0 PIO credits (`xtalkctr`), 21:8 and 37:24 two fourteen-bit NAK counters (`anakctr`,
     `bnakctr`; what they count is in a PIO flow document the source only points to), 41:40 the two-bit mode (0 normal, 1 collect A, 2 service A: refuse B and accept A, 3 service B), 42 fire-and-forget, 47:43 a
     five-bit overflow count (a performance counter), 48 error ("the widget returned a write response with an
@@ -1901,12 +1902,12 @@ Hub's registers, or the Hub's real-time counter, through the aliases described a
   - **What the credit field does.** It is the number of PIO requests the Hub may have outstanding to that widget. The
     kernel sets 1 for a crossbar at widget 0 (the source says it assumes the crossbar handles one) and 3 for a Bridge
     ("Bridges can only handle three requests"), and 3 for every widget 8 to 15.
-  - **Reset.** The 6.156 PROM table gives credits 1 for every entry on a Hub, as above. For the Bedrock the 6.210 table
-    gives `0xf` to credits for entry 0 (widget 0) and for the eight entries at `0x4001a0` to `0x4001d8`
-    ([bedrock_ii](../bedrock_ii/registers.md)). The Hub's I/O interface is the same one the PROM and kernel program at
-    the start of every boot, so the reset value matters only until `hubio_init` runs.
-  - Still unknown: whether the credit count reloads on its own, what the Hub does with a request past it, and how a
-    widget's own link credit relates to it.
+  - **Bedrock reset.** For the Bedrock the 6.210 table gives `0xf` to credits for entry 0 (widget 0) and for the eight entries at
+    `0x4001a0` to `0x4001d8` ([bedrock_ii](../bedrock_ii/registers.md)). The PROM and kernel program every entry at the start of every boot, so the Hub reset
+    value matters only until `hubio_init` runs.
+  - Unknown: whether the credit count reloads on its own, what the Hub does with a request past it, and how a widget's own link credit relates to it.
+    Routes tried: both kernels, both PROM tables, the public header (names and positions only), the crossbar and Bridge specifications. Would be settled by
+    a Hub specification, or by a hardware test that issues more PIO writes than the credit to a slow widget and watches the error and NAK counters.
 - `hub_set_piomode` (`IP27/unix` at 0xc00000000003c3cc, 240 bytes) takes the node and a mode. It saves the node's outbound widget access mask (`IIO_IOWA`, `+0x110` of the I/O block, doubleword at 272 from the alias),
   writes it zero, and restores it after programming (so no PIO is launched to a widget while its entry changes); on the console node it holds the console buffer lock around that window. Widget 0 gets credit 3 and the given mode when bit 17 of `IIO_IWCR` (`+0x400020`, the direct-connect bit) is set, otherwise
   credit 1 and mode 2. Widgets 8 to 15 get credit 3 and the given mode. Established, read in full. `hubio_init` (0xc00000000003b438) calls it once per node with mode 2 (call at 0xc00000000003b540),
@@ -1999,7 +2000,9 @@ Ratings: **software expectation** from the IRIX 6.5.7 PROM and kernel source (wr
 
 - **Register `MD_MLAN_CTL` (`0x2000a8`).** Bit 0 `MLAN_RD_DATA`: the data bit sampled from the wire. Bit 1 `MLAN_DONE`: the pulse has
   finished. Bits 9:2: the sample point and bits 19:10 the pulse length (microsecond counts). Two 7-bit phase fields sit at shifts 20
-  (`PHI0`) and 27 (`PHI1`). Reset default `(0x31 << 27) | (0x31 << 20)`. The PROM's access routine writes the phase bits with the
+  (`PHI0`) and 27 (`PHI1`). The public header's reset constant is `(0x31 << 27) | (0x31 << 20)` (`0x18b100000`); the IRIX register table gives `0x18b100002`, with
+  the done bit set, and neither is a hardware read ([the register's page](../hub_md/registers-extra.md#register-md_mlan_ctl)). The header's `PHI0` mask repeats
+  `PHI1`'s position (`0x7f << 27`) against its shift constant of 20; `PHI0` at 26:20 follows the shift. The PROM's access routine writes the phase bits with the
   pulse and sample values, spins reading until `DONE` is set, sleeps the stated delay, and returns the data bit.
 - **What is read.** The PROM runs the one-wire Search ROM on the Hub board's bus, reads each part's 64-bit ROM code (family byte, 48-bit
   serial, CRC-8), and for the manufacturing parts (family `0x0b` DS2505, or `0x09` DS1982) follows the redirection map and reads pages A and
@@ -2132,30 +2135,35 @@ Checklist: complete
 
 - [Kernel routines that read the Hub real-time counter for entropy (IP27 build)](../../software/kernel/ip27/entropy-readers.md)
 
-## Review
+## Cross-check against the public headers
 
-Independent review of the coverage additions to the Hub register maps (`devices/hub`, `hub_pi`, `hub_md`, `hub_ni`, `hub_windows`) at chips commit 603bf52, covering the five commits that moved the word layouts onto registers, exported the hand-written constants, added the I/O, error, routing and address-map facts, and renamed the Bedrock I/O offsets. The reviewer wrote none of them. Sources were the public Linux MIPS SN0 headers (`hubpi.h`, `hubio.h`, `hubmd.h`, `hubni.h`, `addrs.h`) as held in the Linux history tree at its default revision, not the pinned tree the TOML cites; a few constants (`IIO_LLP_CSR_*`, `IIO_PROTECT_OVRRD_KEY`) sit in `hubio.h`, the rest in the named files.
+The Hub register maps (`devices/hub`, `hub_pi`, `hub_md`, `hub_ni`, `hub_windows`) were compared with the public Linux MIPS SN0 headers
+(`hubpi.h`, `hubio.h`, `hubmd.h`, `hubni.h`, `addrs.h`; a few constants such as `IIO_LLP_CSR_*` and `IIO_PROTECT_OVRRD_KEY` sit in `hubio.h`).
+Every Linux citation on the Hub pages is to tag v7.2-rc7, whose SN0 headers are identical to the pinned `references/code/linux` tree.
+The register content of the five headers is the same at v4.0, v6.12 and v7.2-rc7 (diffed). The only differences are `__ASSEMBLY__`
+against `__ASSEMBLER__`, a corrected comment spelling, `get_nasid` and its assembler macro added to `hub.h`, `get_region_shift` added
+to `hubni.h` and `BRIDGE_REG_PTR` dropped from `addrs.h`.
 
-**Checked.**
-- About 200 fields compared by hand with the header's structures, masks and shifts, none disagreeing: I/O (widget status and control, access words, link control and log, interrupt destination, graphics node, IMEM, error clear, BTE status/control/interrupt, CRB management and control, FIFO depth, PRB and PIO read table arrays), processor (all 25 error-pending bits, status 0 and 1, real-time control, SysAD check enables, cache alias), memory (configuration banks and timing, refresh, queue size, one-wire control, slot status, DIMM init, directory, memory and protocol error latches), network (status, port and vector parameters and status, port error, age).
-- All 16 masks recomputed from the structure members: `rsvd` on `iio_scratch_reg0/1`, `iio_wstat`, `iio_wcr`, `iio_iowa`, `iio_iiwa`, `iio_ilcsr`, `iio_illr`, `iio_ifdr`, `ni_port_error`, `ni_port_error_clear`; `cor` on the four `pi_err_status*_rclr` registers and `ni_vector_clear`. `cor` is on exactly those five and each rests on a header comment. `rsvd` matches the members the header names reserved (`ilcsr` keeps bits 7:6 as a field, as its doc says; `wstat` leaves bit 0 out because the structure sums to 63 bits).
-- Enums `iio_lnk_stat`, `iio_prb_mode`, `md_bank_size`, `pi_calias_size` and the five network enums against the header values; composite defaults (`0x1e7fbc3fffffff`, `0x18b100000`, `0x3212`, `0x1bf0`, `0x7f0`) recomputed from the header's shifts.
-- No register fact iris uses moved: every register in the Hub and Bedrock units (683 before, 711 after) keeps its offset, access, width, reset and grade (compared on the generated JSON of the commit before the series and the tip). The 21 recorded mismatches are untouched. 85 constants left the export: 78 census immediates named `*_V_*` or `*_B_*` (observed call-site values, graded inferred, which the inventory says to leave out) and 7 masks (`IIO_IIDSR_NODE_MASK`, three `IIO_ILCSR_*` masks, two `IIO_ILLR_*` masks, `IIO_WCR_WIDGET_ID_MASK`) that the new fields replace. None of the 85 is in the inventory's lists of what iris uses. The `IIDSR` field widths (9-bit node, 7-bit level) reproduce iris's write mask 0x1101ff7f, which the macro masks (8 and 6 bits) would not.
-- `retools/tools/re-run retools/tools/defs/ci-check` exits 0 at 603bf52 and again after the review edits.
+- About 200 fields agree with the headers' structures, masks and shifts: I/O (widget status and control, access words, link control and
+  log, interrupt destination, graphics node, IMEM, error clear, BTE status, control and interrupt, CRB management and control, FIFO
+  depth, PRB and PIO read table arrays), processor (all 25 error-pending bits, status 0 and 1, real-time control, SysAD check enables,
+  cache alias), memory (configuration banks and timing, refresh, queue size, one-wire control, slot status, DIMM init, directory, memory
+  and protocol error latches) and network (status, port and vector parameters and status, port error, age).
+- The 16 `rsvd` and `cor` masks were recomputed from the structure members: `rsvd` on `iio_scratch_reg0/1`, `iio_wstat`, `iio_wcr`,
+  `iio_iowa`, `iio_iiwa`, `iio_ilcsr`, `iio_illr`, `iio_ifdr`, `ni_port_error`, `ni_port_error_clear`; `cor` on the four
+  `pi_err_status*_rclr` registers and `ni_vector_clear`. Each `cor` mask rests on a header comment, so all five are established.
+  `iio_ilcsr` keeps bits 7:6 as a field, and `iio_wstat` leaves bit 0 out because its structure sums to 63 bits.
+- The enums `iio_lnk_stat`, `iio_prb_mode`, `md_bank_size`, `pi_calias_size` and the five network enums equal the header values.
+  The composite defaults (`0x1e7fbc3fffffff`, `0x18b100000`, `0x3212`, `0x1bf0`, `0x7f0`) recompute from the header's shifts.
 
-**Findings (not changed).**
-1. `ni_vector_clear` says its `cor` mask rests on a header comment "graded inferred"; the four processor registers say the same kind of evidence is "established". The register-level grade is established for all five and the format has no per-mask grade. Pick one wording. Software expectation from a public driver header fits "established" for the comment; the doc should then drop "inferred".
-2. `pi_err_status1_a_rclr` and `_b_rclr` carry `cor` but `access = "w"` (carried over from the census). A clear-on-read register cannot be write-only; the access is register-table metadata (inventory item 12) and iris must follow `cor`, not `access`.
-3. `iio_wstat.pending` (4:1) and the Hub's I/O structure sum to 63 bits; the field position follows from counting down and is inferred, as graded. The Bedrock II layout starts at bit 0 and is a different register shape; do not share one layout.
-4. `IIO_IIDSR` node and level widths and the transmit-retry counter width are disputed inside the header (structure versus macro). The TOML records both and grades the structure reading inferred; iris's existing mask agrees with the structure.
-5. The TOML cites a pinned tree (`v6.12`/`db2ddb87`); this review read our default revision. Every compared value matched, so no tree difference was seen, but the revisions were not diffed.
+Open points about the headers:
 
-Resolved after review (finding 5): devices/hub: record the header diff against the pinned tree. Diffed the five headers and the SN0 `addrs.h` between the Linux mainline tree at db2ddb87 and the default Linux history tree revision: no register offset, mask, shift, enum or constant differs, so no field added in a73c37b changes. The differences are whitespace, `__ASSEMBLY__` against `__ASSEMBLER__`, unused macros the pinned tree dropped (`HUB_REG_PTR`, `PI_ERROR_*`, `FREEMEM_*`, `KERN_XP_*`, `BRIDGE_REG_PTR` and similar; none cited here), and `get_region_shift` added to `hubni.h`.
+1. `pi_err_status1_a_rclr` and `_b_rclr` carry `cor` and are recorded as read, clear on read. The held code only stores zero to
+   `0x448` and `0x468`, so whether a store clears them is not shown.
+2. `iio_wstat.pending` (4:1) and the structure's 63 bits put the field position by counting down from the top; it is inferred. The
+   Bedrock II layout starts at bit 0 and is a different register shape, so the two do not share a layout.
+3. The `IIO_IIDSR` node and level widths and the transmit-retry counter width are disputed inside the header (structure against macro).
+   `registers.toml` records both and grades the structure reading inferred. Would be settled by a Hub specification or a read of the
+   field on hardware.
 
-Resolved after review (finding 1): devices/hub_ni: grade the vector clear cor mask established like the processor ones
-
-Resolved after review (finding 2): the two status 1 clear aliases (`0x448`, `0x468`) are now listed and recorded as read, clear on read, with the note that the held code only stores zero to them.
-
-Finding 3 stands as graded (the field position is inferred and the Bedrock II layout is a different shape); no change. Finding 4 is open: the interrupt-destination and transmit-retry width disputes are recorded in both readings and are the subject of the width bullets under Against the public headers.
-
-**Cleared:** the field positions, masks, enums and constants listed above, and that none of the iris-used register facts changed. **Not cleared:** access types and reset values (none is stated by the headers; they come from the PROM table or are inferred), and the fields not sampled.
+Access types and reset values are not stated by the headers; they come from the PROM table or are inferred.
