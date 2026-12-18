@@ -10,13 +10,12 @@ interrupt wiring and its identity record.
 Also searched as: MENET, MENET/MSER, 030-0873, "4-port Fast Ethernet adapter with asynchronous serial XIO board",
 `ef0` to `ef3`, `tty_1` to `tty_6`, KLTYPE_MENET.
 
-Status: draft, imported from published sources, then re-checked in a verification pass. `menet_vmc` was
-re-read in `IP27boot/menet.o` (324 bytes at `.text` `0x20`): it calls `pcibr_hints_dualslot` for devices 0 to 3 with
+`menet_vmc` was read in `IP27boot/menet.o` (324 bytes at `.text` `0x20`): it calls `pcibr_hints_dualslot` for devices 0 to 3 with
 slots 4 to 7 and `pcibr_hints_subdevs` with `0x31`, `0x31`, `0x31` and `0x01`, as the table below says. `ioc3_intb_needed` was also re-read in
 `IP27boot/ioc3.o` (6.5.30, `0x13e4`): it returns 1 when no mask is found, otherwise 1 only if mask AND `0xfa` is nonzero, so `0x31` (AND `0xfa` = `0x30`) needs the second interrupt and `0x01` does not (software expectation). `ioc3_attach` was not re-read here; see the [IOC3 page](../ioc3/README.md). The Usenet postings and the
 owner's `hinv` pages cited below were checked only for the Onyx2 deskside posting of 5 June 2004.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual states it; **observed** means a real listing
+Grades on this page (the labels of [AGENTS.md](../../AGENTS.md), with this page's reading of each): **established** means a manual states it; **observed** means a real listing
 shows it; **software expectation** means a routine read in full or a driver states it; **inferred** means a reasoned reading, including what a public driver expects; **unknown** means
 no held source settles it.
 
@@ -30,7 +29,7 @@ no held source settles it.
 | Four RJ-45 Ethernet ports, labelled ef0 to ef3, and six mini-DIN8 serial ports, labelled tty_1 to tty_6 | established | 108-0151-001 pages 1-9 to 1-11 |
 | Each Ethernet port has a socketed NIC that holds its MAC address | established | 108-0151-001 Figure 1-4 callout, page 1-6; the installation guide says so, but it does not say which one-wire bus the NIC sits on, so the IOC3's own bus question under Unknown stays open |
 | A MENET adds six serial ports and four Ethernet interfaces to IRIX's inventory | observed | 6.5.4m listing: `tty1` to `tty8` with one BaseIO and one MENET; owner's listing: `tty1` to `tty14` with one BaseIO and two MENETs |
-| No clock, keyboard, mouse or parallel port | established | the manual lists no such connector; the IRIX words below have bits 3, 6 and 7 clear: bit 3 is keyboard and mouse, bit 6 the parallel port and bit 7 the real-time clock block (established, IRIX source's subdevice numbering: ether 0, generic 1, nic 2, kbms 3, ttya 4, ttyb 5, ecpp 6, rt 7) |
+| No clock, keyboard, mouse or parallel port | established | the manual lists no such connector; the IRIX words below have bits 3, 6 and 7 clear: bit 3 is keyboard and mouse, bit 6 the parallel port and bit 7 the real-time clock block (software expectation, IRIX source's subdevice numbering: ether 0, generic 1, nic 2, kbms 3, ttya 4, ttyb 5, ecpp 6, rt 7) |
 | Fits any XIO slot; the manual recommends odd slots before even, and low before high | established | 108-0151-001 pages 2-4 and 2-5 |
 | Interface numbering follows `ioconfig`; `ef0` stays on the master BaseIO | established | 108-0151-001 page 2-2; the owner's listing numbers the two boards' ports non-sequentially |
 
@@ -50,14 +49,15 @@ list: bit 0 Ethernet, bit 3 keyboard and mouse, bits 4 and 5 serial A and B (bit
 
 The interrupt rows follow from the table.
 
-- The SuperIO interrupt of device `d` (0 to 2) reaches Bridge pin `d + 4`. **Software expectation** from the IRIX source, 6.5.7: `ioc3_attach` allocates the SuperIO interrupt on the chip's second (guest) connection with line A when the chip is dual-slot, and the Bridge interrupt mapper sends a slot's line A to Bridge pin `slot` and line B to pin `slot ^ 4`; IRIX declares slots 4 to 7 as the second slots of devices 0 to 3, so device `d` uses slot `d + 4`, line A, pin `d + 4`. The 6.5.30 IP27 kernel was not re-read, so for that build this is a software expectation. Linux's default mapping, `slot ^ 4`, gives the same pins. The QEMU model's `MENET_SUPERIO_PIN` follows this rule. No capture shows a MENET interrupt register.
+- The SuperIO interrupt of device `d` (0 to 2) reaches Bridge pin `d + 4`. **Software expectation** from the IRIX source, 6.5.7: `ioc3_attach` allocates the SuperIO interrupt on the chip's second (guest) connection with line A when the chip is dual-slot, and the Bridge interrupt mapper sends a slot's line A to Bridge pin `slot` and line B to pin `slot ^ 4`; IRIX declares slots 4 to 7 as the second slots of devices 0 to 3, so device `d` uses slot `d + 4`, line A, pin `d + 4`. The 6.5.30 IP27 kernel was not re-read, so the 6.5.30 build is not confirmed. Linux's default mapping, `slot ^ 4`, gives the same pins. The QEMU model's `MENET_SUPERIO_PIN` follows this rule. No capture shows a MENET interrupt register.
 - Device 3 raises no SuperIO interrupt. **Software expectation** from the IRIX source: `ioc3_intb_needed` returns true only when the word has a bit set in generic, keyboard and mouse, serial, parallel or real-time clock (the mask `0xfa`), and `0x01` has none, so `ioc3_attach` allocates no second interrupt for it. The pin rule (line A to pin `slot`, line B to pin `slot ^ 4`) is `pcibr_intr_bits` in the same source; see also [the IOC3 interrupt rules](../ioc3/boards.md) and [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md).
 - Each IOC3's Ethernet interrupt uses its own line A, Bridge pin `d`. **Inferred**, from the Bridge's ordinary
   per-slot rule.
 
-The manual's serial test example names `.../menet/pci/4`. Under the second-slot rule above, device 0's serial
-functions hang on `pci/4`, so the example and the device numbers agree. No real listing shows the serial vertices.
-**Inferred.**
+The manual's serial test example names `.../menet/pci/4`. IRIX hangs a dual-slot chip's SuperIO functions on its
+second slot's vertex, so device 0's serial functions sit under `pci/4` (devices 1 and 2 under `pci/5` and `pci/6`) and the
+example agrees with the device numbers. No device answers PCI configuration at 4 to 7, and no real listing shows the
+serial vertices. **Inferred.**
 
 ## Board identity
 
@@ -80,9 +80,7 @@ functions hang on `pci/4`, so the example and the device numbers agree. No real 
   for the driver's behaviour. Whether a real MENET carries such a record on its IOC3 buses is **unknown**. IRIX never
   reads those buses for a MENET chip, and no real listing shows a per-chip record.
 
-- The IOC3 PCI devices sit at 0 to 3 on every real listing; the manual's serial-test example path ending `/menet/pci/4` agrees, because IRIX hangs a dual-slot chip's SuperIO functions on its second slot's vertex, so device 0's serial ports appear under `pci/4` (and devices 1, 2 under `pci/5`, `pci/6`). No device answers PCI configuration at 4 to 7 (inferred).
-- OpenBSD gives serial ports only to a MENET chip with `pa_device != 3`, which agrees with the IRIX words (software expectation).
-
+- OpenBSD gives serial ports only to a MENET chip with `pa_device != 3`, which agrees with the IRIX words (inferred, from the driver).
 
 ## Where each behaviour lives
 
@@ -114,12 +112,12 @@ Parts `030-0873-003` (board revisions C and J) and `030-0873-004` (revision A) a
 early boards label the Ethernet ports 0 to 3 and the serial ports 0 to 5 where later ones use `ef0` to `ef3` and
 `tty_1` to `tty_6` (established, 108-0151-001, section 1.2.5, p. 1-10). What changed in silicon between
 revisions is unknown; it would be settled by comparing the one-wire records and the board photographs of the
-revisions. The letters C, J and A come from the one-wire record and the `hinv` number 3 or 4 from the Bridge's widget ID, so the two are separate fields and no held source ties a letter to a number (the boards seen are C with 3, J with 3 and 4, and A on an Onyx2 whose number is not recorded; unknown). Whether either revision differs in any register the QEMU model presents is also unknown; a register dump from boards of different revisions would settle it.
+revisions. The letters C, J and A come from the one-wire record and the `hinv` number 3 or 4 from the Bridge's widget ID, so the two are separate fields and no held source ties a letter to a number (on the owner's machine the C board at slot 7 reads 3 and the J board at slot 8 reads 4; the 6.5.4m board reads 3 with no letter recorded and the A board on an Onyx2 has no number recorded; unknown). Whether either revision differs in any register the QEMU model presents is also unknown; a register dump from boards of different revisions would settle it.
 
 ## Errata and driver workarounds
 
 No erratum for the board is recorded in a held source. The Linux and OpenBSD per-chip subsystem handling under
-Other software's view is the only driver-specific treatment of it (software expectation).
+Other software's view is the only driver-specific treatment of it (inferred, from the drivers).
 
 ## Unknown
 
@@ -144,8 +142,8 @@ Other software's view is the only driver-specific treatment of it (software expe
   2006); an SGI engineer's statement that GIGAchannel XIO slots take MENET boards (comp.sys.sgi.admin, 18 June 2001).
 - IRIX 6.5.30 IP27 kernel: `menet_vmc`, `ioc3_attach` and `ioc3_intb_needed`, as the [IOC3 page](../ioc3/README.md)
   and [the Bridge page](../bridge/README.md) record them. Re-read before relying on it.
-- Linux `arch/mips/pci/pci-xtalk-bridge.c` and `drivers/mfd/ioc3.c`; OpenBSD `sys/arch/sgi/pci/ioc.c`. Software
-  expectations only.
+- Linux `arch/mips/pci/pci-xtalk-bridge.c` and `drivers/mfd/ioc3.c`; OpenBSD `sys/arch/sgi/pci/ioc.c`. Inferred
+  only.
 
 ## Behaviour checklist
 
