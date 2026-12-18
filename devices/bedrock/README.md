@@ -47,8 +47,11 @@ read in full:
   register literal (the node picked by a shift of 33), then reads that word back until bit 1 is set (five reads, then
   `us_delay` with its fourth argument, repeated) and returns bit 0. Software expectation. Inferred: the word at +0x78 is a clock
   rate in hertz and the two fields are timing counts of the Hub's MicroLAN (serial-number chip) interface, from the divisor and
-  from bit 1 being waited on as "done" and bit 0 returned as "data". Unknown: who writes the word at +0x78 (it is read from
-  the boot space of a node; no held routine writes it).
+  from bit 1 being waited on as "done" and bit 0 returned as "data". The PROM also reads +0x78 (at `0x1fc6b64c`) and treats it as
+  the hub frequency. A 200 MHz hub gives 200,000,000 / 1,000,000 / 2 - 1 = 99, which is the value in both divider fields of
+  the local block's MicroLAN reset word `0x31e300002` (PROM table), so the word is the hub clock in hertz (inferred; the
+  flash configuration block is its likely source). Unknown: who writes the word at +0x78 (it is read from the boot space of a
+  node; all 11 boot-space sites in the held binaries are loads, so the writer is outside them; see Open).
 - `cpuprom_detailed_inventory_info_add` (`hubspc.o`) copies the words at boot space +0xa0 and +0xa4 into an inventory
   record; the contents are firmware-supplied and unknown (the Hub page, `hubspc.o` routines).
 `per_hub_init`'s store of 15 at `0x9000000030000000` plus the node bits plus `8 * slice + 192` is in the remote register
@@ -96,7 +99,7 @@ Access widths: every access in this table is a 64-bit doubleword except where li
 inferred from the prefixes of the routine names that touch it (`hub_`, `hubii_`/`hubiio_`, `md_`/`mdir_`,
 `ni_`, `bte_`, `intr_`, `part_`, `nic_`); unknown otherwise.
 
-**Grade of the table.** Software expectation: each offset, width, access direction and site count (a load or store in the cited routine reaches that offset with that width; the generated `generated/c/bedrock.h` carries the same label). Inferred: every name, the role column and the block membership, from routine-name prefixes. Unknown wherever the role column says so.
+**Grade of the table.** Established for the code: a load or store in the cited routine reaches that offset with that width and direction, and the site count is the census count. As a statement about what the hardware does there it is a software expectation, which is the label the generated `generated/c/bedrock.h` carries. Inferred: every name, the role column and the block membership, from routine-name prefixes. Unknown wherever the role column says so.
 
 | register | widths | access | sites | accessors and callers (names from the binary) | field evidence | role (inferred from the names) |
 |---|---|---|---:|---|---|---|
@@ -260,8 +263,9 @@ The same register can appear under three offsets, and none of them is a conflict
   window literals and the shift (`check_ni_errors_nasid` in the IP35 `unix`, `0xc000000000058ba4`); the equivalence of
   the two alias offsets is inferred from the two pairs of accesses below.
 - **Network-interface error word.** Hub offset `0x680100` is NI_PORT_ERRORS in the public SN1 register header `hubni.h`
-  (Linux v2.5.40, the name as in the walk table below; the submodule is not initialised in this clone, so the name is
-  inferred here). The kernel reaches it through the node-indexed alias, which is `0xe80100` in `bedrock.h` (`+0x1e80100`
+  (Linux v2.5.40; the offsets of NI_PORT_STATUS `0x680000`, NI_PORT_RESET `0x680008`, NI_RESET_ENABLE `0x680010`,
+  NI_PORT_ERRORS `0x680100` and NI_PORT_ERROR_CLEAR `0x680120` were checked in that header, so the names are established
+  as the header's, and their role here is inferred). The kernel reaches it through the node-indexed alias, which is `0xe80100` in `bedrock.h` (`+0x1e80100`
   here, rw); `0x680100` in `bedrock.h` would be its local alias. `check_ni_errors_nasid` reads it at `0xc000000000058bc4`, reads the clear
   word `0x680120` (`0xe80120` in `bedrock.h`) and stores zero to it at `0xc000000000058bfc`, `0xc000000000058c8c` and
   `0xc000000000058e54`. Nothing in the kernel stores to the local alias of that word (`0x680100` in `bedrock.h`), so the
@@ -524,9 +528,9 @@ tables and routine names; they are not specification names.
 | PI `0x400` | error interrupt pending | rw | `hubpi_eint_handler`, `hub_error_clear`, `handle_uncac_buserr`, `save_hub_pi_error` | bits 0 to 34 named below; handler writes the one bit it handled; `hub_error_clear` writes all ones | software expectation (bits; that a write of one clears is inferred) |
 | PI `0x408`, `0x410` | error interrupt mask A, B | rw | `hubpi_eint_handler`, `hub_error_init` | handler ANDs pending with the mask of its own CPU side (side from bit 0 of a per-CPU slice byte); init stores fatal or miscellaneous masks and clears bit 21 in A and bit 20 in B | software expectation |
 | PI `0x418`, `0x420` | error spool address A, B | r | `hub_error_init`, `show_hub_pi_err` | read per side and kept in the per-node record; `show_hub_pi_err` walks 8-byte entries from it | inferred |
-| PI `0x428` | error spool size | r | `hub_error_init`, `show_hub_pi_err` | when nonzero the spool size is `4096 << (value - 1)` bytes | software expectation (the byte unit follows from the pointer wrap in `hubpi_spool_get_next`) |
+| PI `0x428` | error spool size | r | `hub_error_init`, `show_hub_pi_err` | when nonzero the spool size is `4096 << (value - 1)` bytes | software expectation (the byte unit follows from the pointer wrap in `hubpi_spool_get_next`; the PI page's header text gives a count of 64-bit entries, so the unit is unknown. A spool filled from the first entry and a read of `0x418` after it wraps would settle it) |
 | PI `0x430`, `0x450` | error status 0 A, B | r | `save_hub_pi_error`, `show_hub_pi_err` | saved only when bit 63 is set; fields below | software expectation |
-| PI `0x438`, `0x458` | status 0 A, B, second address | w | `hub_error_clear` | all ones written, in the same routine and at the same step as the writes that re-arm the pending register and the spurious message headers; no held routine reads the alias back | unknown (role). Settled by: a published Bedrock register list (none held), or on a node controller a read of status 0 before and after a write to the alias; no further binary route, since no held code reads it |
+| PI `0x438`, `0x458` | status 0 A, B, second address | w | `hub_error_clear` | all ones written, in the same routine and at the same step as the writes that re-arm the pending register and the spurious message headers; no held routine reads the alias back | role inferred: the vendor PI header says a write of any data to the alias clears both status words of that processor ([coverage.md](coverage.md)); the kernel's all-ones/zero writes fit it. Unknown: whether a read of the alias has any effect. Settled by: on a node controller a read of status 0 before and after a write to the alias, or a read of the alias with an error latched; no held code reads it |
 | PI `0x440`, `0x460` | error status 1 A, B | r | `save_hub_pi_error`, `show_hub_pi_err` | fields below | software expectation |
 | PI `0x448`, `0x468` | status 1 A, B, second address | w | `hub_error_init`, `hubpi_spool_get_next` | zero written for every node's A and B pair at init (a loop in `hub_error_init`), and zero written again by `hubpi_spool_get_next` after it has read status 0 and 1 (re-read in the kernel object: in address order the store comes after the two status loads) | unknown (role); inferred only that the second write releases the latched status. Settled by: a published Bedrock register list (none held), or a hardware read of status 1 before and after a write to the alias |
 | PI `0x4c8` | spurious message header 0 | rw | `hubpi_eint_handler`, `save_hub_pi_error`, `hub_error_clear` | fields below; zero written to re-arm | software expectation |
@@ -667,7 +671,9 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
 - **Network interface error interrupt.** `hubni_eint_init` connects the handler with vector 126 (software expectation: the
   constant is in the call). The handler is shared with the remote-partition cleanup path.
   Does level 126 keep firing after the tolerated "link reset due to other partition reset" notice? The handler
-  (`hubni_error_handler_nasid`, `kernel.o` `0x18d20` to `0x18ec0`) reads the error word (`+0x680100`), the port status
+  (`hubni_error_handler_nasid`, `kernel.o` `0x18d20` to `0x18ec0`; this overlaps the `0x18a24` to `0x18ebf` range given for the check
+  above, so one of the two symbol boundaries is wrong or the handler is the check's tail. Not re-read; settle by listing the symbol table
+  entries of `kernel.o` between `0x18a24` and `0x18ec0`) reads the error word (`+0x680100`), the port status
   (`+0x680000`) and reset enable (`+0x680010`), reads the clear word `+0x680120`, calls the partition-id routine and
   `ni_port_down_reset`, and stores nothing to the error word, to a processor-interface or I/O-interface mask or pending
   register, or to any other interrupt-control register; it has no repeat-count guard (read from the object; software expectation
