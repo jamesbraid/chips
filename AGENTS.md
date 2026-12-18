@@ -10,6 +10,11 @@ expectations and access sequences, each fact labelled. An emulator or FPGA autho
   document, revision and page, or the file and version.
 - **inferred**: a reasoned reading. A reading built from call lists, store summaries, a name, a sibling chip or a
   sibling build is inferred. Give the reasoning.
+- **observed**, **software expectation**, **approximation**: finer labels the register model also accepts
+  (`retools/tools/defs/defslib/model.py`). Observed is what a published capture or dump from real hardware shows, for
+  that machine only. Software expectation is what shipped software or a public driver, read in full, expects the chip
+  to do; it says the code is established, not the silicon. Approximation is a simplification with its limit stated.
+  Each carries the same citation duty as established or inferred.
 - **unknown**: not settled. Say what route would settle it and list it in questions/README.md. Anything unlabelled is
   unknown. "No shipped software or published source depends on it" is a valid end state; list the routes tried.
 
