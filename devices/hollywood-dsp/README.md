@@ -58,9 +58,12 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
 | Indy, Indigo2, Power Indigo2 (IP22, IP26, IP28) | The IP22 and IP26 board headers mention no DSP; these machines use the HAL2 audio chip (inventory type 3). | **inferred** (absence in headers; not proven by a binary) |
 | Octane, O2, Origin, Onyx2, Origin 300 | None. Their audio drivers are RAD, A3 (MACE), MAD, USB, EMU; see [audio-drivers.md](../../software/kernel/audio-drivers.md). | **software expectation** for the objects held |
 
-Whether the 6.5.22 or 6.5.30 kernel ever ran this driver on IP12 or IP20 hardware is **unknown**: the master entry ships in the generic
-trees, but no IP20 kernel object of either release is held. The emulator's source comments mention IRIX 4.0.5 and 5.3 as the releases
-used on IP12.
+Whether the 6.5.22 or 6.5.30 kernel ever ran this driver on IP12 or IP20 hardware is **unknown**. The 6.5.22 IP20
+installation kernel (`6.5.22/miniroot/unix.IP20` in the reference root) does link it: its symbol table defines `hdspintr`
+(`0x114` bytes), `dsp_probe`, `dsp_init`, `dsp_activate` and `dsp_rev_level`, while the 6.5.22 IP22 and IP26 kernels hold no
+`hdsp` symbol. **Software expectation.** The 6.5.30 media ship no IP12 or IP20 kernel (the miniroot holds IP27, IP30, IP32
+and IP35 only) and neither release ships an IP12 one. The emulator's source comments mention IRIX 4.0.5 and 5.3 as the
+releases used on IP12.
 
 ## Where it sits
 
