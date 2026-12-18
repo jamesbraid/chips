@@ -25,7 +25,7 @@ The only public pointer to a PIC specification is a comment in SGI's 2.4-era Lin
 
 - Linux `include/linux/pci_ids.h` (linux-mips `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`, lines 1063 to 1066) has the SGI
   vendor `0x10a9` with IOC3 `0x0003`, Lithium `0x1002` and IOC4 `0x100a`, and no PIC entry. OpenBSD `sys/dev/pci/pcidevs`
-  (`2df91d80c104636deeef8124252ddd5951b55fbf`, lines 9430 to 9434) lists IOC3, RAD1 `0x0005`, Tigon `0x0009`, IOC4
+  (`7011342f6a727cf761a7e4e900ec3923a90ba1ad`, lines 7898 to 7902) lists IOC3, RAD1 `0x0005`, Tigon `0x0009`, IOC4
   `0x100a` and IS1 `0x100c`, and no PIC entry. So the public drivers identify the PIC only by its XIO widget identity (`0xd102`,
   `0xd112`); no public source read here gives it a PCI vendor and device pair.
 - A community PCI identifier list (snapshot of 2026-10-01) names SGI `0x0001` "Crosstalk to PCI Bridge" and `0x100a`
@@ -33,15 +33,15 @@ The only public pointer to a PIC specification is a comment in SGI's 2.4-era Lin
 
 ## How the public OpenBSD driver reaches the identity word and the PIC registers (established, read)
 
-OpenBSD SGI `2df91d80c104636deeef8124252ddd5951b55fbf`: the generic widget helpers add 4 to the address for a 32-bit
+OpenBSD SGI `7011342f6a727cf761a7e4e900ec3923a90ba1ad`: the generic widget helpers add 4 to the address for a 32-bit
 access (`widget_read_4` and `widget_write_4` use `a | 4`, `sys/arch/sgi/xbow/xbow.h` lines 109 to 127), so a 32-bit
 access reaches the low word of a big-endian 64-bit register slot. The IP35 widget probe reads the identity with a
-32-bit load at `WIDGET_ID | 4` of the short window, guarded or unguarded (`sys/arch/sgi/sgi/ip27_machdep.c` lines 604
-and 618 to 633), and does this for every widget number, a PIC head included. After the part is identified, a PIC gets
+32-bit load at `WIDGET_ID | 4` of the short window, guarded or unguarded (`sys/arch/sgi/sgi/ip27_machdep.c` lines 605
+and 618 to 634), and does this for every widget number, a PIC head included. After the part is identified, a PIC gets
 register accessors that only use 64-bit operations: the driver says "due to hardware bugs, PIC registers can only be
 accessed with 64 bit operations, although the hardware was supposed to be directly compatible with XBridge on that
-aspect" (`sys/arch/sgi/xbow/xbridge.c` lines 329 to 331, installed at line 739 for any PIC revision). A separate wrapper
-for the revision 1 interrupt-enable problem is selected at line 752 (`xb_revision <= 1`). The PROM's `bridge_sanity`
+aspect" (`sys/arch/sgi/xbow/xbridge.c` lines 329 to 331, installed at line 738 for any PIC revision). A separate wrapper
+for the revision 1 interrupt-enable problem is selected at line 751 (`xb_revision <= 1`). The PROM's `bridge_sanity`
 and its neighbours use 32-bit accesses at `+4` slots on a PIC
 ([facts-outside-census.md](../facts-outside-census.md#four-byte-accesses-to-the-pic-window-the-ip35-prom-6210-and-the-irix-6530-kernel)),
 as the OpenBSD identity probe does. Whether the Bedrock widens a 32-bit processor access into a 64-bit XIO request, or
@@ -93,8 +93,8 @@ Checks that were possible against held sources:
 - Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `include/linux/pci_ids.h`; Linux
   `db2ddb87143519e20a95aa36c60b36107b736a58`: `drivers/mfd/ioc3.c`; `linux-ip35`
   `9f613a321ea03fb91bd9947cca7dda2888ccb447`: `arch/mips/pci/pci-sgipic.c`.
-- OpenBSD SGI `2df91d80c104636deeef8124252ddd5951b55fbf`: `sys/dev/pci/pcidevs`.
+- OpenBSD SGI `7011342f6a727cf761a7e4e900ec3923a90ba1ad`: `sys/dev/pci/pcidevs`.
 - Public linux-mips mailing-list posting of 2026-10-01 ("IP35 support", patches 18 to 30 of 38) and its cover letter.
   Carried from a prior note; not re-read here.
-- Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `arch/ia64/include/asm/sn/pic.h` lines 111 to 113; OpenBSD SGI `2df91d80c104636deeef8124252ddd5951b55fbf`: `xbridgereg.h` line 74.
+- Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `arch/ia64/include/asm/sn/pic.h` lines 111 to 113; OpenBSD SGI `7011342f6a727cf761a7e4e900ec3923a90ba1ad`: `xbridgereg.h` line 74.
 - Public archive listing of SGI ASIC specifications and a community PCI identifier list (2026-10-01 snapshot). Carried from prior notes.
