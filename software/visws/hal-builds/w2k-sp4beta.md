@@ -167,7 +167,7 @@ use and the dispatch-table stores are identical (SP4 beta and SP4 are code-ident
 it is on a widely held disc, and it includes the small corrections between RTM and the beta: the owner check on `HalSetSystemInformation` class 1, the unsigned compares and the extended channel record in the DMA path.
 The costs of choosing RTM are a write-once latch that cannot be changed by the right owner, and an earlier DMA record. The cost of choosing SP4 is that SGI's own build is the 1999 one, while the SP4 image carries 2002 to 2003 build strings, so Microsoft rebuilt it; whether the rebuilt HAL was ever run on the machine is not shown, and this reading finds no table or hardware-register difference, so that cost is untested rather than observed. RC3 is not a candidate: it is the RTM code with different time stamps.
 
-### NT 4.0 against Windows 2000 (VW-HAL-DIFF-02), checking the earlier statement that the values matched
+### NT 4.0 against Windows 2000 (VW-HAL-DIFF-02)
 
 Confirmed, with one layout change and no stride change for the other tables. Against the NT 4.0 multiprocessor image: the six ISA route tables at `0x80020d28`, `0x80020d58`, `0x80020d88`,
 `0x80020db8`, `0x80020e18`, `0x80020de8` are **byte-identical** to RTM's `0x10888` to `0x10978` in the same order; the three vector tables at `0x80020e48`, `0x80020ec8`, `0x80020f48` have the **same 30 vectors**

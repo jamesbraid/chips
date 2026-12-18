@@ -20,7 +20,7 @@ The EFI and the BIOS emulator are IA-64 ELF shared objects with a dynamic symbol
 | Question | Answer | Rating |
 |---|---|---|
 | Is a GOP framebuffer present? | No. The GOP GUID `9042a9de-23dc-4a38-96fb-7aded080516a` occurs nowhere in the 6 MiB flash image, nor in any expanded component; the strings "GraphicsOutput", "Graphics Output" and "BitsPerPixel" are absent too. The same search finds the GUIDs of Simple Text Output, PCI I/O, PCDP and UGA Draw, which proves it can hit | established |
-| Is UGA present? | The protocol GUIDs are (UGA Draw at ELF `0x205848` and `0x204738`, UGA I/O at `0x20db68`, `0x204760` and `0x1fe360`, UGA Splash at `0x205858`), and the `GraphicsConsole` driver is a UGA Draw consumer. Nothing in the image that sits on a PCI device installs UGA Draw, so `GraphicsConsole` has nothing to bind to. The earlier statement that UGA was absent is wrong ([corrections](#corrections-to-earlier-pages)) | established for the GUIDs and the consumer; inferred for "no producer" |
+| Is UGA present? | The protocol GUIDs are (UGA Draw at ELF `0x205848` and `0x204738`, UGA I/O at `0x20db68`, `0x204760` and `0x1fe360`, UGA Splash at `0x205858`), and the `GraphicsConsole` driver is a UGA Draw consumer. Nothing in the image that sits on a PCI device installs UGA Draw, so `GraphicsConsole` has nothing to bind to. | established for the GUIDs and the consumer; inferred for "no producer" |
 | What draws the text on a VGA card? | `PciVgaMiniPort` and `VgaClass`: an 80x25 colour text console written straight into legacy VGA memory `0xb8000` and the CRTC at ports `0x3d4`/`0x3d5`. No mode is ever programmed by the EFI | established |
 | Does the shell need the card's option ROM executed? | Not the EFI. It never calls the BIOS emulator, never programs a mode, and only copies the ROM image into memory. But it assumes the card is already in colour text mode 3. The PROM (SAL_B), not the EFI, runs a VGA card's ROM through the emulator during I/O set-up unless the POD variable `NoBiosEmu` is set. A device that powers up in standard text mode needs no ROM | established for the EFI and the PROM code; inferred that a real FireGL board cannot reach text mode without its ROM |
 | Is a standard-VGA text console enough to reach `Shell>`? | Yes for the EFI's own needs, listed under [the contract](#the-contract-for-a-card-or-a-model). The shell is also reachable with no VGA device at all: the serial console is always present ([efi.md](efi.md#4-the-console)) | established |
@@ -73,7 +73,7 @@ Each device record is 41 bytes; the field layout is the DIG64 PCDP one that Linu
 | 38 | flags, translation | 2 and 3 (memory and I/O translation both valid) |
 | 40 | VGA address-space descriptor count | one byte copied from the builder's frame; value not decoded |
 
-Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base addresses (`arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, linux-sn2 `master-epic-sn2` `641358e48ce9`), and only for a record whose primary flag is set and whose type is console-VGA. So **no `VGACons`, no primary entry, no Linux VGA console**: software expectation, matching the earlier statement that Linux prints "Disabling VGA console" without one. Field offsets are inferred from Linux's structures; the type, length, interconnect and translation constants are established.
+Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base addresses (`arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, linux-sn2 `master-epic-sn2` `641358e48ce9`), and only for a record whose primary flag is set and whose type is console-VGA. So **no `VGACons`, no primary entry, no Linux VGA console**: software expectation, matching the statement that Linux prints "Disabling VGA console" without one. Field offsets are inferred from Linux's structures; the type, length, interconnect and translation constants are established.
 
 ## 5. Option ROM and the x86 BIOS emulator
 
@@ -104,11 +104,11 @@ What the 5.04 EFI needs to show its text console, one line per requirement (soft
 
 **Reset state of an emulated standard VGA core: unknown.** A core that resets with the miscellaneous-output I/O select bit clear answers the CRTC at `0x3b4`/`0x3b5`, not `0x3d4`/`0x3d5`, and one that resets in a different memory map does not decode `0xb8000`. Whether a particular core comes up in the state item 4 asks for is a property of that core, not of the PROM; the PROM provides no step that would set it other than the ROM.
 
-## Corrections to earlier pages
+## Settled points for other pages
 
-- [prism-graphics.md](../../../platforms/sn2/prism-graphics.md) said GOP or UGA was "inferred absent" and the shell's VGA path "inferred" to be text; GOP is established absent, UGA protocol GUIDs exist but have no producer, and the text path is established. It also asked whether the shell needs the ROM executed: it does not.
-- [efi.md](efi.md#4-the-console) says `GraphicsConsole` completes `ConOut` when a VGA device was picked. `GraphicsConsole` binds only a handle with UGA Draw, which nothing produces; the VGA text output is `VgaClass`.
-- [efi.md](efi.md#1-the-container) says the BIOS emulator is reached from the EFI through an interface and the `PciVgaMiniPort`/`VgaClass` drivers. Neither driver calls it; SAL_B does.
+- For [prism-graphics.md](../../../platforms/sn2/prism-graphics.md): GOP is established absent, UGA protocol GUIDs exist but have no producer, and the text path is established. The shell does not need the ROM executed.
+- `GraphicsConsole` binds only a handle with UGA Draw, which nothing produces; it does not complete `ConOut` when a VGA device is picked. The VGA text output is `VgaClass` (see [the console section](efi.md#4-the-console)).
+- The BIOS emulator is called from SAL_B. Neither the `PciVgaMiniPort` nor the `VgaClass` driver calls it (see [the container section](efi.md#1-the-container)).
 
 ## Still unknown, and what would settle it
 

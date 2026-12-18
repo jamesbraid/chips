@@ -32,9 +32,8 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
   the action in a four-entry table at `0x80016e04`: 0 is a `hlt`, 1 calls `HalpPwrMgmtSuspend` (`0x80016de9` to `0x8001f1b0`),
   2 and 3 run the restart helpers. `0x8001f1b0` writes CMOS `0x61` = `0x5a`, reads CMOS `0x60`, and when it reads `0x49` does a
   read-modify-write of port `0xfb5` bit 0 (set below board revision `0x20`), then writes `0x2000` to the PM control register
-  `0xf84`. The power-button interrupt handler (`pm_intr_handler`, call at `0x8001f129`) reaches the same routine. So the earlier
-  statement that this HAL never writes the PM block is wrong about the code; it is right about the shutdown run that was traced:
-  nothing called the routine.
+  `0xf84`. The power-button interrupt handler (`pm_intr_handler`, call at `0x8001f129`) reaches the same routine. So this HAL
+  does write the PM block, but in the shutdown run that was traced nothing called the routine.
 - **The HAL does not call the PROM to power down. Established.** The action table above holds local code only. No ARC
   firmware-vector call is made on that path; the restart helpers (`0x80018cd0`, `0x8001c4e0`, `0x80018560`) were not read.
 - **The PROM's own PowerDown is a separate route. Established (`1.1005@0x111460b`, vector slot 4 thunk `0x1134725`).** It sets
@@ -146,5 +145,4 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
   non-zero and drawn from the table (a Pentium III typically reports `0x03020101` and a `0x0c04084x`-shaped EDX; this is the usual
   Intel pattern from memory, and the PROM's own table agrees with it, but a real part's value was not read). That a corrected leaf
   stops the fault was not run, so it is inferred.
-- **Left over.** 1.0006's `hinv -v` code was not compared. The 320 model run shows the fault too, so any claim that only the 540
-  fails is wrong.
+- **Left over.** 1.0006's `hinv -v` code was not compared. The 320 model run shows the fault too, so the fault is not specific to the 540.

@@ -71,7 +71,7 @@ the minimum and maximum hardware revisions the image accepts, and the update cod
 |---|---|
 | `0x00000`-`0x6aa0f` | `SHDR` module table and compressed firmware modules (next section) |
 | `0x6aa10`-`0x73fff` | erased (0xff) |
-| `0x74000`-`0x79fc0` | the self-test module (`0x5fc0` bytes; the earlier reading called it a patch record, see [below](#the-self-test-module)); the boot block runs it if its checksum is good |
+| `0x74000`-`0x79fc0` | the self-test module (`0x5fc0` bytes; not a patch record, see [below](#the-self-test-module)); the boot block runs it if its checksum is good |
 | `0x79fc0`-`0x79fe7` | the module's description text: "Experimental Bug Fixes to NTFS Driver" in 1.0006, "Windows 2000 Compatible" in 1.1005; a label, not what the code does |
 | `0x79fe8`-`0x79fff` | trailer of the whole image: covers `0x00000`-`0x79fff` |
 | `0x7a000`-`0x7bfff` | ARC environment sector; erased (all 0xff) in this image |

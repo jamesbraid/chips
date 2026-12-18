@@ -4,7 +4,7 @@ Which SGI PROM image and package serves which machine: image identities, contain
 the machine lists in SGI's `README.snprom`, the flash composition, the processor tables and the facts in the images and
 manuals that bear on the match. It adds no register facts: those live in [the firmware page](README.md), [the boot-sequence
 page](boot-sequence.md) and the device pages. The newest SHub 1 build held is read in full; the Altix 350 shares the Prism node board (IP57 node board, SHub 1.2 where a
-manual names it) and is the smaller machine. An independent review is appended (section Review); its corrections are folded into the text below.
+manual names it) and is the smaller machine. Checks against the held binaries are appended ([cross-check](#cross-check-against-the-held-binaries)).
 
 **Grades.** *established*: read in full in a shipped binary or printed in a published manual. *inferred*: reasoned,
 with the reasoning given. *unknown*: not settled, with the route that would settle it.
@@ -82,7 +82,7 @@ package's own licence text, if it carries one, was not read for this page, so no
 Altix 4700 and 450 only. The Altix 350's PIC sits behind the SHub's XIO link (007-4660-001 p.105, section 2), and the
 SHub 2 first stage touches the `0x2_xxxx_xxxx` window, not the SHub 1 window.
 
-**The earlier SHub 1 builds (established for the facts).** `README.snprom` (shipped from
+**The SHub 1 builds (established for the facts).** `README.snprom` (shipped from
 package 10.20) says `shub1snprom.bin` supports Altix 330, 350, 3300, 3700, 3700 Bx2, Prism Rackmount and Prism
 Deskside: a vendor statement of intent for the 10.54 package, not evidence that the image boots a given machine. 4.43
 predates it. 4.43 also has the only `sysctl_probe` that really probes the controller (a 2,000,000-tick retry) and lacks
@@ -121,7 +121,7 @@ the node board.
 
 - Product: `README.snprom` (section 1), established as vendor intent. No image contains `IP57`, `Prism` or any model
   name (string counts of 0 in all four SHub images, re-checked). The board string in the images is `IP41` only. The PROM
-  does not branch on the compute board name (boot-path review, established): the klconfig name is a fixed string and
+  does not branch on the compute board name (established): the klconfig name is a fixed string and
   the board EEPROM supplies part, serial and revision. So the same code runs on an IP57 node; what differs is data from
   the L1 and EEPROMs (unknown which).
 - Build flags (embedded command line, 4.43 only): `CPUBOARD=IP41`, `IOBOARD=TIO`, `CONFIG_SHUB`, `CONFIG_NL3R`,
@@ -132,7 +132,7 @@ the node board.
   "SHub 1.1", revision 3 prints "SHub 1.2" and any other value "SHub 1.x" (see [the chip identity
   note](boot-sequence.md)). SAL_B warns "SHUB 1.1 present" when it cannot target an interrupt, so 1.1 is a degraded case.
   Which revision the PROM prefers or rejects is not decoded (unknown).
-- Processors, all three SHub 1 images (re-read from each SAL_A, reader's correction folded in). SAL_A holds two tables.
+- Processors, all three SHub 1 images (re-read from each SAL_A). SAL_A holds two tables.
   The first has three rows, each three 64-bit words: a `cpuid[3]` value and two version words: `0x1f000404` with
   7.31/7.79, `0x1f010504` with 5.37/5.73 and `0x1f020104` with 1.27/2.25 (4.43 has 2.15 in the last). The lookup masks
   `cpuid[3]` with `0xffffff0000` before comparing, so the key is the architecture revision, family and model (family
@@ -140,7 +140,7 @@ the node board.
   compare at `0xffc4eac0` and `0xffc4eb40`). The version words equal the PAL_A and PAL_B versions of the image's FIT
   entries, which supports reading them as the PALs to use (inferred). The second table, at `0xffc51000` (a copy at `0xffbe0a08` in SAL_B), has 15 rows
   of `0x60` bytes, ended by a zero key, keyed by the exact `cpuid[3]` value: seven rows with family `0x1f` (Itanium 2 models 0, 1 and 2: `0x1f000404`, `0x1f000504`, `0x1f000604`, `0x1f000704`,
-  `0x1f010504`, `0x1f020104` and `0x1f020204`) and eight with family `0x20` (`0x20000104` to `0x20000504`, `0x20000704`, `0x20010004` and `0x20010104`; established, from the later review of [the boot-sequence page](boot-sequence.md)). Each row has a version window (a low and a high 16-bit value,
+  `0x1f010504`, `0x1f020104` and `0x1f020204`) and eight with family `0x20` (`0x20000104` to `0x20000504`, `0x20000704`, `0x20010004` and `0x20010104`; established, from [the boot-sequence page](boot-sequence.md)). Each row has a version window (a low and a high 16-bit value,
   repeated for the second version). For the first eight keys in the order above the lows are 4.05, 5.05, 6.28, 7.13, 5.37, 1.27, 2.10 and 1.10 and the high is 9.99 in
   every row; the windows of the other seven rows were not re-read. The lookup at `0xffc4eb60` tests the two version words from the first table against these windows (inferred
   from the compare sequence). A family `0x20` (Montecito) row exists in the second table but not in the first;
@@ -176,7 +176,7 @@ block is an IA-32 BIOS image for the processor's IA-32 mode is inferred from the
 - **Reset path (inferred from the pointers).** The processor starts in PAL_A; PAL_A calls SAL_A (address from
   `0xffffffe8`) first with reason 3 (the PAL-pair query), then PAL_B runs, then PAL enters SAL_A with reason 0, which
   scans the FIT and enters SAL_B offset 0. Reasons 1 and 2 (machine check, INIT) go to offsets 0x20 and 0x10. SAL_A's
-  side is established (boot-path review). PAL's side is architectural and unread: no Itanium PAL specification was read
+  side is established. PAL's side is architectural and unread: no Itanium PAL specification was read
   for this page.
 - **FIT (established, re-read).** Signature `_FIT_   ` at file offset 0, 13 live entries in 5.04 plus the header and an
   empty slot. Types: 0x01 PAL_B, 0x0e PAL_A, 0x10 SAL_A, 0x11 SAL_B, 0x12 runtime, 0x13, 0x1f EFI, 0x22, 0x23. SAL_A
@@ -274,20 +274,16 @@ before the first L1 request, and the order of the identity queries (unknown on b
    while its text says NUMAlink-4. The Altix 3700 Bx2 guide's CR-brick figure carries the same "SHUB 1.2" label
    (007-4377-002 p.50), and `README.snprom` puts both the Bx2 and Prism on the SHub 1 image, which agrees with the
    figures (`platforms/sn2/README.md`).
-5. **`prism.md` was stale.** It said no PROM image is held and that the meaning of "snprom supports Prism" is unknown; the
-   held 10.54 `README.snprom` states it. Corrected in the review commit to point here and to
+5. **Prism PROM status.** The held 10.54 `README.snprom` states that snprom supports Prism; see
    [the holdings page](../../../references/sn2-holdings.md).
-6. **Register stride (resolved in review).** The UART is spaced 8 bytes apart: the UART driver and the PROM's own
+6. **Register stride.** The UART is spaced 8 bytes apart: the UART driver and the PROM's own
    accesses use fixed addresses `0x8000000ffed40000 + 0, 8, ... 0x38`. The sysco page's `sc_shub_dev_reg` shifts the
-   index left by 6 and is a separate chipset accessor whose users in the UART driver were not found; sysco's page is
-   corrected.
-7. **DIMM request shape (resolved in review).** The request is task 6, code `0x0006`, 8 arguments (sysco, correct). The
+   index left by 6 and is a separate chipset accessor whose users in the UART driver were not found.
+7. **DIMM request shape.** The request is task 6, code `0x0006`, 8 arguments (sysco, correct). The
    boot-sequence page's pair is the two constants the DIMM routine passes to the shared read: 48 is the byte count (each
-   request carries at most 64 bytes) and 4 is a fixed selector argument, so the boot-sequence page (now boot-sequence.md) has the two reversed
-   (length 48, selector 4). The boot-sequence page is not edited here.
+   request carries at most 64 bytes) and 4 is a fixed selector argument, and the boot-sequence page has the two reversed (length 48, selector 4).
 8. **Top of image.** The firmware page says what reads the last 16 bytes is unknown; they lie inside a 32 KiB
-   Intel-labelled block with a pointer to its start at `0xffffffd0`, which no page records. The firmware page is not
-   edited here.
+   Intel-labelled block with a pointer to its start at `0xffffffd0`, which no page records.
 
 ## 8. Open readings
 
@@ -305,82 +301,32 @@ Not an order; the current list with routes is [questions/sn2-prom-open.md](../..
   owner's machines follows the repository's rules and is not proposed here.
 - **Owner machine identity** (section 1, section 7 item 2). The 10.54 container hash is closed (section 1).
 
-## Review
+## Cross-check against the held binaries
 
-The page reviewed below also carried a list of F and S discriminating tests, a recommendation of one image and machine as a first target, and a blocker list; those were removed from this page, and the review's remarks on them (tests F2, F4, F7 to F9, section 9) are kept as the record of what facts they rested on.
+Read against the held binaries and our holdings of SGI printed manuals. Tools: `ia64-linux-gnu-objdump` through `retools/tools/re-run` on the images in `root/sn2/`, Python for the FIT, gzip components and hashes, `strings` on the decompressed components. Nothing copied into the repository.
 
-Independent review of commit `9de55f3` by a reviewer who wrote none of it, read against the held binaries and our holdings
-SGI printed manuals. Tools: `ia64-linux-gnu-objdump` through `retools/tools/re-run` on the images in `root/sn2/`, Python
-for the FIT, gzip components and hashes, `strings` on the decompressed components. Nothing copied into the repository.
-The corrections the review found are folded into the text above (processor tables, the top-of-image block, test F2, the
-grading of the recommendation, the container hash); the contradictions list now records the resolutions.
+**Checked and matching.**
 
-**Confirmed.**
-
-- Hashes: `sha256sum -c SHA256SUMS` over `root/sn2/` is 25 of 25 clean; the three SHub 1 candidates and `README.snprom`
-  hash to the values on the page, and every size matches. The package identity of an image is the extraction directory's
-  name (`snprom-10.54-70399` and so on) together with the holdings catalogue; the root holds no rpm header, so only the
-  SAL banner and build time are read from the image itself.
-- Banners and build dates, from the image strings: 4.43 rel051202 IP41, 2005-12-02 14:14:24; 4.90 rel071217 IP41,
-  2007-12-17 06:06:11; 5.04 rel081111 IP41, 2008-11-11 07:25:21; and the SHub 2 and IP65 rows (1.40 rel071217 IP65,
-  06:08:32; 1.11 rel061018 IP65, 2006-10-18 06:32:58, which the page marked as not re-read).
-- `README.snprom` (10.54): `shub1snprom.bin` lists Altix 330, 350, 3300, 3700, 3700 Bx2, Prism Rackmount and Prism
-  Deskside; `shub2snprom.bin` lists Altix 4700 and 450. The page's statement about 10.20 and 10.23 comes from the
-  holdings catalogue; the README does not say it.
-- Manuals, read at the printed page numbers the page uses (our holdings PDF index runs 24 to 28 pages ahead of them):
-  007-4579-001 p.77 (Altix 3300: up to 12 processors, one IX-brick, no routers, single power bay, optional L2, 17U;
-  up to three C-bricks), p.81 (the node chip is "Super-Bedrock ASIC"; the internal channel is "NUMAlink 4") and p.99
-  (the C-brick is two nodes joined by NUMAlink, two processors each; the manual says "ASIC", not "SHub");
-  007-4660-001 p.100 (IP57 board: twelve DIMM slots), p.101
-  (1.0 to 1.5 GHz, 1.5, 3 and 6 MB L3) and p.105 (PIC ASIC on the riser card, IO9 connector, four slots; the DVD-ROM
-  needs an IO9); 007-4660-002 p.72 and p.112 (IO10 has serial, IO9 SCSI; IO10 standard, IO9 optional, in slot 1; the SHub
-  block list). The machine choice follows from these. Not re-read: the page's other manual pages (69 to 71, 96, 100,
-  102 to 104, 106).
-- Composition: the FIT in 5.04 has 13 entries after the header, with the types, SAL_A at `0xffc4e000` (16 KiB), SAL_B
-  at `0xffa01000` (2.3 MiB), runtime 918,824 bytes, EFI 2,495,544 bytes, type `0x22` archive and type `0x23` of 672
-  bytes (an ELF). The words at `0xffffffe0` and `0xffffffe8` read `0x80000000ffa00000` and `0x80000000ffc4e000`.
-- EFI strings (decompressed type `0x1f`, 4.43, 4.90 and 5.04 alike): "SGI IOC4 ATA detected", "Qlogic 12160 SCSI Controller
-  detected", "Vitesse Serial ATA detected", and also "Silicon Image Sil0680 Ultra ATA detected", which the page did not
-  list. `IP57` and `Prism` do not occur in any of the three images, raw or decompressed.
-- SAL_A 5.04: the stores of section 5 rows 2 to 8 are as listed (constants, order, the election write to `...0088` then
-  read of `...0080`, bits 41:39 set to 7 in the routine at `0xffc4e740`, progress 48 at `0xffc4e4ec`, progress 178 on a
-  failed FIT scan). SAL_B reset entry: `0xffa01000` branches to `0xffa1de00`, which writes progress 49 on the path taken
-  when its argument is zero and 179 otherwise, calls five routines, then the builder at `0xffac42d0` (which references
-  `0x1000000` to `0x1000050` throughout), then reads `[0x1000010 + 8 * slot]` and `[0x1000038]` with data translation off
-  and reads `[0x1000000 + 8 * (9 + slot)]`. The claim stands; that the builder writes the area is read from its address
-  references, not from a store-by-store trace.
+- Hashes: `sha256sum -c SHA256SUMS` over `root/sn2/` is 25 of 25 clean; the three SHub 1 candidates and `README.snprom` hash to the values on the page, and every size matches. The package identity of an image is the extraction directory's name (`snprom-10.54-70399` and so on) together with the holdings catalogue; the root holds no rpm header, so only the SAL banner and build time are read from the image itself.
+- Banners and build dates, from the image strings: 4.43 rel051202 IP41, 2005-12-02 14:14:24; 4.90 rel071217 IP41, 2007-12-17 06:06:11; 5.04 rel081111 IP41, 2008-11-11 07:25:21; and the SHub 2 and IP65 rows (1.40 rel071217 IP65, 06:08:32; 1.11 rel061018 IP65, 2006-10-18 06:32:58, not re-read).
+- `README.snprom` (10.54): `shub1snprom.bin` lists Altix 330, 350, 3300, 3700, 3700 Bx2, Prism Rackmount and Prism Deskside; `shub2snprom.bin` lists Altix 4700 and 450. The page's statement about 10.20 and 10.23 comes from the holdings catalogue; the README does not say it.
+- Manuals, read at the printed page numbers the page uses (our holdings PDF index runs 24 to 28 pages ahead of them): 007-4579-001 p.77 (Altix 3300: up to 12 processors, one IX-brick, no routers, single power bay, optional L2, 17U; up to three C-bricks), p.81 (the node chip is "Super-Bedrock ASIC"; the internal channel is "NUMAlink 4") and p.99 (the C-brick is two nodes joined by NUMAlink, two processors each; the manual says "ASIC", not "SHub"); 007-4660-001 p.100 (IP57 board: twelve DIMM slots), p.101 (1.0 to 1.5 GHz, 1.5, 3 and 6 MB L3) and p.105 (PIC ASIC on the riser card, IO9 connector, four slots; the DVD-ROM needs an IO9); 007-4660-002 p.72 and p.112 (IO10 has serial, IO9 SCSI; IO10 standard, IO9 optional, in slot 1; the SHub block list). The machine choice follows from these. Not yet checked: the page's other manual pages (69 to 71, 96, 100, 102 to 104, 106).
+- Composition: the FIT in 5.04 has 13 entries after the header, with the types, SAL_A at `0xffc4e000` (16 KiB), SAL_B at `0xffa01000` (2.3 MiB), runtime 918,824 bytes, EFI 2,495,544 bytes, type `0x22` archive and type `0x23` of 672 bytes (an ELF). The words at `0xffffffe0` and `0xffffffe8` read `0x80000000ffa00000` and `0x80000000ffc4e000`.
+- EFI strings (decompressed type `0x1f`, 4.43, 4.90 and 5.04 alike): "SGI IOC4 ATA detected", "Qlogic 12160 SCSI Controller detected", "Vitesse Serial ATA detected", and also "Silicon Image Sil0680 Ultra ATA detected", which the page did not list. `IP57` and `Prism` do not occur in any of the three images, raw or decompressed.
+- SAL_A 5.04: the stores of section 5 rows 2 to 8 are as listed (constants, order, the election write to `...0088` then read of `...0080`, bits 41:39 set to 7 in the routine at `0xffc4e740`, progress 48 at `0xffc4e4ec`, progress 178 on a failed FIT scan). SAL_B reset entry: `0xffa01000` branches to `0xffa1de00`, which writes progress 49 on the path taken when its argument is zero and 179 otherwise, calls five routines, then the builder at `0xffac42d0` (which references `0x1000000` to `0x1000050` throughout), then reads `[0x1000010 + 8 * slot]` and `[0x1000038]` with data translation off and reads `[0x1000000 + 8 * (9 + slot)]`. The claim stands; that the builder writes the area is read from its address references, not from a store-by-store trace.
 - `sysctl_probe` returns 0 when `cpuid[2]` equals `0xaeeeeeee8badbeef` and 1 otherwise, with no call.
 
-**Findings (corrected in the text).**
+**Processor tables, top-of-image block and grading.**
 
-1. The processor description was wrong in three ways. SAL_A has two tables, not one: the three-row table the page
-   describes and an eight-row table of `0x60`-byte rows at `0xffc51000` that includes a family `0x20` row
-   (`0x20000104`), so "no family `0x20` row exists" was false of the image. The first table's key is `cpuid[3] &
-   0xffffff0000`, not the low word, so the revision byte is not compared. Version words and the second table are now
-   described as read.
-2. The top-of-image block is not high-entropy (4.58 bits per byte, 45 percent zero), the hash match holds for
-   `0xffff8000` to `0xffffffcf` only (the last 48 bytes differ in the SAL_A pointer), it is identical in six images, not
-   four, and the last 16 bytes lie inside it (they were listed as a separate region). It looks like an IA-32 BIOS image
-   (reset-vector jump and date) rather than anything the PAL needs; that is inferred.
-3. The recommendation's grade: "image established" read as proof of fit. It is graded as vendor intent plus inference,
-   with no boot proof, in section 9.
-4. The container hash was missing. The catalogue value is added and marked as metadata that was not re-hashed.
-5. `prism.md` said no PROM was held. Corrected in the same commit.
+1. The processor description had three errors. SAL_A has two tables, not one: the three-row table and an eight-row table of `0x60`-byte rows at `0xffc51000`, which includes a family `0x20` row (`0x20000104`). The first table's key is `cpuid[3] & 0xffffff0000`, not the low word, so the revision byte is not compared. Version words and the second table are described as read.
+2. The top-of-image block is not high-entropy (4.58 bits per byte, 45 percent zero). The hash match holds for `0xffff8000` to `0xffffffcf` only (the last 48 bytes differ in the SAL_A pointer). It is identical in six images, and the last 16 bytes lie inside it. It looks like an IA-32 BIOS image (reset-vector jump and date) rather than anything the PAL needs; that is inferred.
+3. The recommendation is graded as vendor intent plus inference, with no boot proof, in section 9.
+4. The container hash comes from the catalogue and is marked as metadata that was not re-hashed.
 
-**Open items the author should address (not changed here).**
+**Not yet checked.**
 
-- SAL_A also writes progress `0xb0` (176) at `0xffc4e100`, `0xffc4e166` and `0xffc4e1e0` (history register and the two
-  LED registers) under a test of the low two bits of an entry argument (`0xffc4e0b0`); section 5 and test F4 list
-  `0x30` first. The condition is unread.
-- Not re-verified by this review: section 5 rows 10 and 11 beyond the entry, the PAL procedure list and its call
-  counts, the `SN_SAL_GET_SN_INFO` values, the 4.43 `sysctl_probe` retry count, the progress codes `0x08`, `0x0c`, `0x0d`
-  and `0x8d`/`0x87`/`0x80`, and the F7 to F9 observables. They rest on the boot-sequence page.
-- The boot-sequence page has the DIMM request's length and selector reversed (contradiction 7); the firmware page says what
-  reads the top 16 bytes is unknown (contradiction 8). Neither was edited by this review.
+- SAL_A also writes progress `0xb0` (176) at `0xffc4e100`, `0xffc4e166` and `0xffc4e1e0` (history register and the two LED registers) under a test of the low two bits of an entry argument (`0xffc4e0b0`); section 5 lists `0x30` first. The condition is unread.
+- Section 5 rows 10 and 11 beyond the entry, the PAL procedure list and its call counts, the `SN_SAL_GET_SN_INFO` values, the 4.43 `sysctl_probe` retry count, the progress codes `0x08`, `0x0c`, `0x0d` and `0x8d`/`0x87`/`0x80`, and the F7 to F9 observables. They rest on the boot-sequence page.
+- The boot-sequence page has the DIMM request's length and selector reversed (item 7 above); the firmware page says what reads the top 16 bytes is unknown (item 8 above).
 
-**Cleared scope.** The candidate hashes, packages (as directory and catalogue identity), banners and build times; the
-`README.snprom` machine lists; the machine choice and its manual citations as listed above; the composition table after the
-corrections; the EFI driver messages; the first-stage constants of section 5 rows 2 to 9 and the progress-49 entry; the
-contradictions list after the resolutions; the separation of firmware tests (F) from software expectations (S); and the
-recommendation as vendor intent with inference, not boot proof. Not cleared: the items listed under "Not re-verified", the
-PAL requirement beyond the table readings, and any claim about what an Itanium 2 PAL does with the images.
+**Checked and matching, scope.** The candidate hashes, packages (as directory and catalogue identity), banners and build times; the `README.snprom` machine lists; the machine choice and its manual citations as listed above; the composition table; the EFI driver messages; the first-stage constants of section 5 rows 2 to 9 and the progress-49 entry; the contradictions list; the separation of firmware tests (F) from software expectations (S); and the recommendation as vendor intent with inference, not boot proof. Not yet checked: the items listed above, the PAL requirement beyond the table readings, and any claim about what an Itanium 2 PAL does with the images.

@@ -12,12 +12,12 @@ Question. What does the SHub 1 PROM ask with L1 request `0x0008`, what reply doe
 - **Reply the PROM accepts.** Status 0 (bytes 1 to 4 of the reply frame), argument count 1, that argument of type tag `1` (a NUL-terminated string): the same shape as a `0x0003` reply with one string in place of the two integers. On the wire: `20 | subchannel`, `00 00 00 00`, `01`, `01`, the string bytes, `00`. For an 8-character serial that is 16 payload bytes. Any other status (`-104` is what the ARM and ColdFire L1s return for an empty serial; `-101` for an unknown request), count or tag counts as failure.
 - **How much text.** The wrapper copies the string into a 16-byte buffer on the caller's stack (`adds r36=16,r12` at `0xffaa9e50`, so at most 15 characters and the terminator; inferred from the layout, not from a length test). The next consumer reads exactly 9 bytes from that buffer without testing for a terminator (`cmp4.lt 8` loop, `0xffaa9c40`; the loop runs for index 0 to 8). So the text is expected to be 8 characters plus NUL; a shorter string is accepted and the extra bytes are whatever the buffer held. No character-class or length test is applied to the text (established: no compare against it anywhere in `0xffaa9d70` or `0xffaa9b50`).
 
-## 2. What the PROM does when the request fails (established, corrected)
+## 2. What the PROM does when the request fails (established)
 
 On a nonzero wrapper result (`cmp4.eq 0` at `0xffaa9e40`, success branches to `0xffaa9f00`):
 
 1. Unless CPU ID register 2 equals the simulator marker `0xaeeeeeee8badbeef` (`movl` at `0xffaa9e86`, `mov r15=cpuid[2]` at `0xffaa9e90`, compare `0xffaa9e9c`), it prints `WARNING: unable to retrieve system serial number` (string `0xffbb60f8`, call `0xffaa9ebc`). The print is not fatal.
-2. It copies a default text into the buffer with `0xffa14f90` (a string copy by its use; inferred): `00000000` (`0xffbb6140`) when it printed, and `N0000105` (`0xffbb6130`) when the simulator marker skipped the print. The earlier page gave `00000000` for both; the listing selects the source string by the same compare: the branch at `0xffaa9eac` skips both the print and the reload of the second source (`addl r37=-1973952` at `0xffaa9ed0`), leaving the `N0000105` loaded at `0xffaa9e6c`.
+2. It copies a default text into the buffer with `0xffa14f90` (a string copy by its use; inferred): `00000000` (`0xffbb6140`) when it printed, and `N0000105` (`0xffbb6130`) when the simulator marker skipped the print. The listing selects the source string by the same compare: the branch at `0xffaa9eac` skips both the print and the reload of the second source (`addl r37=-1973952` at `0xffaa9ed0`), leaving the `N0000105` loaded at `0xffaa9e6c`.
 
 The Altix IO topology table prints the string as `Serial Number:%s` (format at `0xffbd00d9`); a failed request shows `00000000` there. That the printed text is the decoded copy from section 3 is inferred (the print site was not traced).
 

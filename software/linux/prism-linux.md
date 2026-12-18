@@ -12,7 +12,7 @@ Question. After the SHub 1 PROM reaches `Shell>` on a Prism, which kernel and im
 |---|---|---|
 | Kernel tree | linux-sn2, a fork of the `linux-ia64` `master-epic` tree that re-adds `arch/ia64/sn/` (removed from mainline in v5.4) to a current kernel. SN2 support is chosen at compile time: an SN2 kernel does not run on a generic ia64 machine and the reverse (the author's post) | established (post, tree) |
 | Kernel on the Prism ISO | Version string `Linux version 7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64 (nathan@NathanPC) (ia64-linux-gcc (GCC) 14.2.0, GNU ld (GNU Binutils) 2.42) #380 SMP Sun Nov 1 19:29:21 EST 2026`, read from the extracted `vmlinux`. The commit `eb5ca12536d3` ("drm/radeon: use MC address 0 for VRAM on SGI Prism", 2026-10-31) is the tip of the tree's `master-epic-sn2-gpu` branch, on `v7.3`; `localversion-epic` there is `-epic1` and the Makefile gives `7.3.0` with no `-rc`. `-SN2-GPU` is the builder's local-version suffix, not in the tree | established |
-| It is not the tag the earlier pages read | `69571599c577` (tag `v7.3-rc3-epic1-sn2-gpu`, 2026-10-10) is on a different line: it is not an ancestor of `eb5ca12536d3` (merge base `f6690a400deb`) and lacks the commits of section 3 | established |
+| It is not the `v7.3-rc3-epic1-sn2` tag the SN2 pages use | `69571599c577` (tag `v7.3-rc3-epic1-sn2-gpu`, 2026-10-10) is on a different line: it is not an ancestor of `eb5ca12536d3` (merge base `f6690a400deb`) and lacks the commits of section 3 | established |
 | Boot entry | `grub.cfg`: `linux /boot/vmlinux-7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64 modprobe.blacklist=amdgpu,radeon console=ttySG0,38400n8 systemd.unit=multi-user.target`, `initrd /boot/initrd-...`; second entry chain-loads the disk's `efi/boot/boot*.efi`. The ISO's `efi/boot/bootia64.efi` is 1,277,952 bytes | established |
 | Image | T2 SDE "26-svn" desktop remaster for ia64, installable media with a live mode; one more kernel build (`...-419986bac12b-ia64`) sits in its root filesystem. No `.config`, `/proc/config.gz` or `IKCFG` marker | established (listing recorded in [the binaries list](../../references/ia64-binaries.md); `IKCFG` has no match in the extracted kernel's strings, re-checked here) |
 | Other SN2 kernels | SLES 9 SP3 with ProPack 4 SP3 `2.6.5-7.244-sn2`; ProPack 4 SP4 extensions `2.6.5-7.308-rtgfx` (`CONFIG_AGP_SGI_TIOCA=m`) with `fglrx` 8.12.1, the era-correct Prism software ([Prism page](../../platforms/sn2/prism.md#software-sgi-shipped)); Debian 7.11 `3.2.78` ([3.2 I/O discovery](sn2-io-discovery-3.2.md)); the community 7.0 kernel (section 3) | established |
@@ -24,7 +24,7 @@ Question. After the SHub 1 PROM reaches `Shell>` on a Prism, which kernel and im
 - **"Config lists `SGI_TIOCX=y`".** For the ISO kernel it holds as a symbol fact: `tiocx_init` is a built-in initcall (`__initcall__kmod_tiocx__369_560_tiocx_init5`) and the `tiocx_*` functions (`tiocx_match`, `tiocx_reload`, `tiocx_irq_alloc`, `tiocx_swin_base` and others, 8 text symbols) are in the symbol table; the config itself is not shipped, so `=y` is inferred from the symbols. For the 7.0.0 kernel it was not checked. And TIOCX is not what binds the TIOCA: `CONFIG_SGI_TIOCX` is the FPGA-port driver (`depends on IA64_SGI_SN2`, "fpga devices attached to your TIO", `drivers/sn/Kconfig`); the TIOCA is served by the provider `tioca_init_provider` (built in: present in `nm`) and the AGP module `sgi-agp` (`CONFIG_AGP_SGI_TIOCA`, a module on the ISO).
 - Symbols on the ISO kernel that matter here (established, `nm`): `tioca_init_provider`, `tioce_init_provider`, `pcibr_init_provider`, `ice_error_init`, `sn_io_acpi_init`, `sn_pci_provider`, `sn_system_serial_number_string`, `tioca_gart_found`, `tioca_list`, and the strings `TIOCA error` and `SN_TIO_error`.
 
-## 3. What the Prism-era kernel changed (commits after the tag the earlier pages read)
+## 3. What the Prism-era kernel changed (commits on the Prism line)
 
 Established from the tree, commit messages quoted by meaning. The author's messages say the checks ran on a real Prism with two FireGL X3 cards (R420) behind a TIO CA and on an Altix 350, and give them the weight of the author's report, not of an independent run.
 
@@ -52,7 +52,7 @@ The registers the kernels read and write themselves, outside SAL (SHub RTC, IPI,
 
 ## 5. Implementer checklist
 
-1. Boot the ISO kernel, not the tag the earlier pages read, if the aim is a Prism login: it carries the ACPI order fix and the Prism graphics fixes.
+1. Boot the ISO kernel, not the `v7.3-rc3-epic1-sn2` tag, if the aim is a Prism login: it carries the ACPI order fix and the Prism graphics fixes.
 2. A serial login needs sections 4.1 to 4.4 and 4.7. TIOCA registers are touched only when `tioca_bus_fixup` runs, at the bus fix-up (before any storage driver) and by `sgi-agp` and `radeon` later.
 3. Provide the TIO hub record with odd NASID, ACPI `SGITIO` (or SAL `0x55`), and bus records of type 4 for the TIOCA and type 3 or 2 for the buses that carry storage.
 4. Keep the TIOCA registers above as plain storage; vector `0x35` and `0x36` need a SAL error handler that returns 0.

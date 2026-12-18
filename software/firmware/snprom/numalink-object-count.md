@@ -7,8 +7,7 @@ things one object, which of an object's identities does the PROM read, and where
 [the SHub 2 page](../../../devices/shub/shub2-object-count.md).
 
 Image: `shub1snprom.bin` (snprom 10.54, SAL 5.04, sha256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`), read in a flat
-`ia64-linux-gnu-objdump` listing at base `0xffa00000` (slots are bundle +0, +6, +c). Nothing was run for this page and no hardware was read. An independent reviewer re-derived
-the insert, the compare, the counters, the router path and the SHub 2 comparison from the listings; the corrections are in the commit history. **Grades.** *established*: read in the listing. *inferred*: reasoned, reason given. *unknown*: not settled.
+`ia64-linux-gnu-objdump` listing at base `0xffa00000` (slots are bundle +0, +6, +c). Nothing was run for this page and no hardware was read. The insert, the compare, the counters, the router path and the SHub 2 comparison were re-derived from the listings. **Grades.** *established*: read in the listing. *inferred*: reasoned, reason given. *unknown*: not settled.
 
 Observation that prompted it (an emulator run, so inferred only for what hardware does): a model of a four-node machine with two NL4 routers,
 whose two router controllers answered every identity request identically, printed "Found 5 objects (4 chipsets, 1 routers, 0 iochipsets)"; two

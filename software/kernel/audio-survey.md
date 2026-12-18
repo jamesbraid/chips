@@ -46,7 +46,7 @@ Two guides: the tower, 007-4564-001 (2003), and the rackmount, 007-4643-003 (200
 
 | Option | Evidence | Chips and bus | Grade |
 |---|---|---|---|
-| Tower: onboard analog audio on the I/O daughtercard | 007-4564-001 p. 32: four RCA audio jacks (two in, two out), a 2.5 mm powered-speaker connector, one 3.5 mm stereo in and one out. Diagnostics test "audio and I/O daughtercard" (p. 117). The rear view labels "Line in and Line out", "MIC", "Audio jacks" (p. 7, pdf 29) | unknown bus and chips. The `emu_dd` guess is **withdrawn**: see [drivers.md](audio-drivers.md); captures list the ICE1724 (`1412:1724`) with the IO9 bus devices, printed as `MAD revision 1`; a RAD 13.0 on Tezro is an option card, see [rad1.md](../../devices/rad1/facts-outside-registers.md). The Audigy (`emu_dd`) is a PCI option card | onboard audio presence: established; chip: ICE1724, inferred from capture listing order |
+| Tower: onboard analog audio on the I/O daughtercard | 007-4564-001 p. 32: four RCA audio jacks (two in, two out), a 2.5 mm powered-speaker connector, one 3.5 mm stereo in and one out. Diagnostics test "audio and I/O daughtercard" (p. 117). The rear view labels "Line in and Line out", "MIC", "Audio jacks" (p. 7, pdf 29) | unknown bus and chips. The `emu_dd` guess is **ruled out**: see [drivers.md](audio-drivers.md); captures list the ICE1724 (`1412:1724`) with the IO9 bus devices, printed as `MAD revision 1`; a RAD 13.0 on Tezro is an option card, see [rad1.md](../../devices/rad1/facts-outside-registers.md). The Audigy (`emu_dd`) is a PCI option card | onboard audio presence: established; chip: ICE1724, inferred from capture listing order |
 | Tower: "8-channel Digital Audio I/O board" | p. 42 (options list) | likely the DM8 | inferred |
 | Rackmount: "optional audio" | 007-4643-003 p. 27 block diagram labels "Optional audio"; p. 42 (Figure 3-3) marks "Bus 2, slot 1" with "(optional audio)" under it, the same way it marks "Bus 1, slot 1" with "(IO9)"; p. 34 lists "DMediaPro DM8 Audio I/O PCI option" among media boards | PCI DM8, see [dm8.md](../../devices/dm8/README.md) | established (SGI statement) |
 | Rackmount: DM10 FireWire, DM6 video | p. 34 | PCI | listed for completeness |
@@ -55,7 +55,7 @@ Two guides: the tower, 007-4564-001 (2003), and the rackmount, 007-4643-003 (200
 A rackmount audio count: one slot is marked for audio; whether it is also usable for a second card is **unknown**.
 The 6.5.30 media has one build directory for this family, `IP35boot`; the linked IP35 kernel carries the board-name strings
 `IP34` and `IP53`, so the Fuel and the Tezro boards both run the IP35 build (**inferred** from the strings; which string is
-which product is not read here). The `emu_dd` link to the Tezro tower's onboard audio is withdrawn (drivers.md).
+which product is not read here). The `emu_dd` link to the Tezro tower's onboard audio is ruled out (drivers.md).
 
 ## Octane and Octane2 (IP30 build)
 

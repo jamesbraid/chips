@@ -243,11 +243,11 @@ PROM, so only a test with a corrupted image separates the two, and no such hardw
 - A flat-image import of the SAL runtime ELF has no symbols; `salruntime_checksum_fit` (`0x7390`) had no function and
   was not read.
 
-## Review
+## Independent recomputation of the signature check
 
-Independent review of chips commit `416e8b5` (this page and `questions/pal-authentication-open.md`). The reviewer did not write the page and did not use the author's scripts: the verification below is a fresh big-integer and SHA-1 computation in Python written for this review, run over `shub1snprom.bin` (SAL 5.04, snprom 10.54 build 70399) and over Intel's `S870BN4C.BIN` (package `SR870BN4_1001_SUP3.ZIP`, sha256 `fb422439a42e3d06fe5286c68942c03293868cdde07891758437d4f98642d252`). Nothing was taken from the page's own tables. The route selection was read in the retools IA-64 Ghidra disassembly (every bundle of the image dumped through the module) and cross-checked with the binutils disassembly. The decompiler could not be used: `--decompile-symbol @0xffffff80`, `@0xffffda60`, `@0xffff86d6`, `@0xffff872c` and `@0xffff881c` each reported "no function matches", as the Ghidra notes say.
+The check is a fresh big-integer and SHA-1 computation in Python, run over `shub1snprom.bin` (SAL 5.04, snprom 10.54 build 70399) and over Intel's `S870BN4C.BIN` (package `SR870BN4_1001_SUP3.ZIP`, sha256 `fb422439a42e3d06fe5286c68942c03293868cdde07891758437d4f98642d252`). Nothing was taken from the page's own tables. The route selection was read in the retools IA-64 Ghidra disassembly (every bundle of the image dumped through the module) and cross-checked with the binutils disassembly. The decompiler could not be used: `--decompile-symbol @0xffffff80`, `@0xffffda60`, `@0xffff86d6`, `@0xffff872c` and `@0xffff881c` each reported "no function matches", as the Ghidra notes say.
 
-**Reproduced independently.**
+Reproduced:
 
 - Key: p, g and y are contiguous 128-byte little-endian numbers at `0xffffa1d0`, q is 20 bytes at `0xffffa350`. p is a 1024-bit prime, q a 160-bit prime (Miller-Rabin, 64 random bases), q divides p-1, g and y are not 1 and both satisfy x^q = 1 mod p.
 - Signature layout: r is the 20 little-endian bytes at N-48 and w the 20 at N-24, each padded with four zero bytes, in all six SGI images. The 16 bytes before the tail are identical in all six, r is the same in all six, and w differs in each.
@@ -258,15 +258,15 @@ Independent review of chips commit `416e8b5` (this page and `questions/pal-authe
 - Route (Ghidra listing, objdump agrees): `0xffffff80` is `br.few 0xffffda60`. In the FIT walk, `ld8 r82` and `ld8 r83` read an entry's two words (`0xffff85c0`), `tbit.z p0,p2=r83,24` at `0xffff86d6` branches to `0xffff8770` when bit 24 is set, and that path ends in `br.call b2=0xffffda60` at `0xffff881c` with `r32 = -2`, `r8 = r82 + 16` and `r9 = (size * 16) - 16`. With the bit clear it falls to `br.ia.sptk.few b0` at `0xffff872c` with `r5 = 1`, `r2 = r82`, `r3` = size. Bit 24 of the second word (the reserved byte) is zero in all 14 entries of this image's FIT.
 - US 6,571,335 B1, read on patents.google.com (it is not held; list it for ingestion): Intel, filed 1999-04-01 and granted 2003-05-27; DSA signature as the pair SIG_R and SIG_S, SHA-1 digest, check "in response to a processor reset condition", public key and DSA code in on-chip memory.
 
-**Mechanical fixes made in this review.**
+Notes on the patent and Intel 7.46:
 
-1. The patent row said a mismatch leaves the system "not released from the processor reset condition". That is the patent's FIG. 7 embodiment only; FIG. 6 reports an error or blocks execution. The patent also gives no byte ranges or header layout for the hashed code. Row corrected.
-2. "Intel's 7.46 has no such tail (established ...)" overstated a negative. What was shown is that no signature verifies with this key under any tried coverage or tail position; that no tail exists is inferred. Text corrected.
+1. The patent row says a mismatch reports an error or blocks execution (FIG. 6). "Not released from the processor reset condition" is the FIG. 7 embodiment only. The patent also gives no byte ranges or header layout for the hashed code.
+2. For Intel's 7.46, no signature verifies with this key under any tried coverage or tail position. That no tail exists is inferred.
 
-**Not re-read (kept at the author's grade).** The return convention at `0xffffda60` (`r8` and `r32` of 0 or -1, the msr[1779] bit 15 test), the claim that the author's interpreter reproduced the SHA-1 digest, and the PAL_A and PAL_B `br.ia` site details in [pal-msrs.md](pal-msrs.md). The `main_verify_elf_signature` note and the 16-byte lead hypothesis table were not re-derived either.
+Not yet re-read (graded as the page has them): The return convention at `0xffffda60` (`r8` and `r32` of 0 or -1, the msr[1779] bit 15 test), the claim that the author's interpreter reproduced the SHA-1 digest, and the PAL_A and PAL_B `br.ia` site details in [pal-msrs.md](pal-msrs.md). The `main_verify_elf_signature` note and the 16-byte lead hypothesis table were not re-derived either.
 
 **Grades.** The software check (key, layout, coverage, equation, per-image results, tamper behaviour) is **established** by computation. The route selection in the generic PAL_A is **established** from the disassembly. That the processor's `br.ia` service runs the same check is correctly **inferred**, and the patent text does not strengthen it: it describes a hash over "the PAL code" and gives no coverage, so it neither confirms nor contradicts the 16-byte lead being outside the check. The FIT checksum rule is **established** for the PAL_A images held.
 
 **Caution for a model.** This image never takes the software route, because every FIT entry has bit 24 clear. The result of the `br.ia` step in the generic PAL_A is therefore the inferred part of the contract, not the verified software routine. A CPU model that computes the verification result for it is modelling an inference. The page already says so, and says that a model returning success for every image matches all the images in this PROM.
 
-**Cleared scope:** the DSA key, the signature layout, the coverage, the verification equation and its per-image results (including Intel's three PAL_A images), the tamper behaviour, the route selection, the FIT checksum rule and the patent citation. **Not cleared:** the br.ia service's own behaviour (inferred), the return convention of the software routine, and the items listed as not re-read.
+Checked and matching: the DSA key, the signature layout, the coverage, the verification equation and its per-image results (including Intel's three PAL_A images), the tamper behaviour, the route selection, the FIT checksum rule and the patent citation. Not yet checked: the br.ia service's own behaviour (inferred), the return convention of the software routine, and the items listed as not re-read.

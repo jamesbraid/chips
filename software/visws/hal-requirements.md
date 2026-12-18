@@ -144,8 +144,8 @@ of them uncached is part of every requirement that touches a register.
   `HalSetSystemInformation` is not constant. Class 1 stores a caller-supplied pointer once, at `0x800205c8`, as the performance-counter
   interrupt hook, and returns success only when the CPU feature word (the value `0x8002e1e0` returns, tested at `0x80028680` bit 0) has that bit
   set and no hook is stored yet. Otherwise it returns `0xc0000001`. Every other class goes to a routine that returns `0xc0000148`. The
-  profile-vector handler for vector `0xfe` calls the stored hook with the trap frame. This corrects [nt-hal.md](nt-hal.md#the-sgi-specific-hal-interface),
-  which said the set call always answers the same (now corrected there).
+  profile-vector handler for vector `0xfe` calls the stored hook with the trap frame. [nt-hal.md](nt-hal.md#the-sgi-specific-hal-interface)
+  says the set call always answers the same; that is not so.
 - Our HAL must: answer classes 0, 8 and 9 as XP's kernel expects (not established, see the note after the XP table), the two SGI classes with the same layout when the SGI
   graphics driver is to run, and set class 1. It stores two callback slots as in HR-MEM-04.
 - Guest sees: the SGI graphics driver loads. Without the SGI classes it fails its HAL check.
@@ -348,7 +348,7 @@ of them uncached is part of every requirement that touches a register.
 - Grade: established for reads and for the write path (HR-EXP-11), unknown for extended CMOS contents.
 - Fact: the CMOS RTC at `0x70` and `0x71`, BCD, years below 70 read as 20xx, an out-of-range date resets to 1 January 1998. Extended CMOS
   (`0x72`, `0x73`) answers only after PIIX4 configuration (bus 0, device 4, function 0, offset `0xcb`) has bit 2 set, and the SGI HAL
-  sets it before each extended access ([nt-hal.md](nt-hal.md#follow-on-corrections-and-additions)).
+  sets it before each extended access ([nt-hal.md](nt-hal.md#further-checks-against-halborg)).
 - Our HAL must: implement `HalQueryRealTimeClock` the same way, and `HalSetRealTimeClock` as in HR-EXP-11: registers 0, 2, 4, 6, 7, 8 and 9 in BCD
   with bit 7 of register `0x0b` set around the writes and then cleared, and no century byte.
 - Guest sees: the system date at boot. An out-of-range CMOS gives 1 January 1998.
@@ -562,7 +562,7 @@ of them uncached is part of every requirement that touches a register.
 - Fact: a non-fatal error with a nonzero syndrome calls `HalpCorrectSoftEccError`, which builds a pointer from the page offset and a
   syndrome-byte offset and executes a locked add on its own stack slot. No read or write of the mapped location happens.
   Callback slot 1 gets the HAL's error log block. Callback registration takes an id of 0 or 1, rejecting others with `0xc000000d`
-  and bad addresses with `0xc0000141` ([nt-hal.md](nt-hal.md#follow-on-corrections-and-additions)).
+  and bad addresses with `0xc0000141` ([nt-hal.md](nt-hal.md#further-checks-against-halborg)).
 - Our HAL must: count and log the error. It does not claim the data was corrected, and must not depend on a write-back.
 - Guest sees: a counter of corrected errors. Persistent ones go unscrubbed.
 
@@ -659,8 +659,8 @@ of them uncached is part of every requirement that touches a register.
 
 ## Further routines and exports
 
-Added after review. Each row gives the export, what the shipped code does where it was read, and what ours must do. Unread items are
-marked *unknown*. The full export list of `halborg.dll` 1.3 is 93 names, from which these are the ones the earlier sections do not cover.
+Each row gives the export, what the shipped code does where it was read, and what ours must do. Unread items are
+marked *unknown*. The full export list of `halborg.dll` 1.3 is 93 names, from which these are the ones the other sections do not cover.
 
 #### HR-EXP-01 `HalProcessorIdle`, `KeFlushWriteBuffer`, `HalMakeBeep`
 - Grade: established (`0x80017330`, `0x80019220`, `0x80016d30`).
@@ -684,7 +684,7 @@ marked *unknown*. The full export list of `halborg.dll` 1.3 is 93 names, from wh
   Cobalt CPU (`0xc2000000`), memory (`0xc6000000`) and interrupt (`0xc4000000`) blocks, one page each. For every processor it raises the IRQL to
   `0x1f`, ORs `1 << n` into the started-processor mask at `0x80028aa4` and calls the interrupt initialiser. `HalpInitMP(phase)` counts phase-1 calls,
   and in phase 0 maps physical page 0 and allocates a page below 1 MiB for the start stub. For a nonzero phase on a nonzero processor it sets the
-  IPI-clock flag (`0x80020225` = `0xff`) ([nt-hal.md](nt-hal.md#follow-on-corrections-and-additions)).
+  IPI-clock flag (`0x80020225` = `0xff`) ([nt-hal.md](nt-hal.md#further-checks-against-halborg)).
 - Our HAL must: do the same work in whichever order XP's initialisation phases require (the phase contract is in the note after the XP table).
 - Guest sees: each processor reaching idle.
 

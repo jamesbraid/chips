@@ -263,54 +263,25 @@ Everything else the kernel tolerates as "not implemented" (-1); the unknown-id p
 - `CLEAR_STATE_INFO`, `SAL_PCI_CONFIG_*`, `REGISTER_PHYSICAL_ADDR`, `UPDATE_PAL`, `PHYSICAL_ID_INFO`, `SN_SAL_COHERENCE`, `MEMPROTECT`, `XP_ADDR_REGION`, the `SYSCTL_*` calls other than the ones above, `IROUTER_OP`, `SYSCTL_EVENT`, `BUS_CONFIG`: handlers named on the [firmware page](../firmware/snprom/README.md#sal-dispatch), not read here.
 - Any SHub 2 image: this page reads only the SHub 1 SAL 5.04 build.
 
-## Review (SN2 runtime call map)
+## Checks of the SAL runtime call map
 
-Independent review of chips commit `0e74293` (this page), examined at that revision. The reviewer wrote none of it. Method: the SAL runtime component (gzip at image offset `0x252000` of `shub1snprom.bin`, SHA-256 starting `51ccf9ad`, inflated to 918,824 bytes) and the SAL 5.04 image were imported into Ghidra (the SAL_B dispatch names `sal_<id>` landed on the addresses the table gives), and every handler below was read in a fresh `ia64-linux-gnu-objdump` listing, with the runtime symbols taken from the dynamic symbol table. The two dispatch tables were parsed from the bytes. The kernel side was read at v5.3 and v2.6.12 (single files from the public tree: `sn_sal.h`, `setup.c`, `io_init.c`, `irq.c`, `bte_error.c`, `pci_dma.c`, `sn_hwperf.c`, `sn_feature_sets.h`, `arch/ia64/kernel/{setup,time}.c`, `asm/sal.h`).
+Method: the SAL runtime component (gzip at image offset `0x252000` of `shub1snprom.bin`, SHA-256 starting `51ccf9ad`, inflated to 918,824 bytes) and the SAL 5.04 image were imported into Ghidra (the SAL_B dispatch names `sal_<id>` landed on the addresses the table gives), and every handler below was read in a fresh `ia64-linux-gnu-objdump` listing, with the runtime symbols taken from the dynamic symbol table. The two dispatch tables were parsed from the bytes. The kernel side was read at v5.3 and v2.6.12 (single files from the public tree: `sn_sal.h`, `setup.c`, `io_init.c`, `irq.c`, `bte_error.c`, `pci_dma.c`, `sn_hwperf.c`, `sn_feature_sets.h`, `arch/ia64/kernel/{setup,time}.c`, `asm/sal.h`).
 
-**Confirmed (re-read in the binary).**
+Open items:
 
-- Dispatch tables: SAL_B has 105 rows at `0xffc25ec8`, rows 0 to 96 are SAL ids (97), then four non-SAL ids, three late ids and the zero row; every gp is `0xffd98000`. All 27 rows sampled against the page (rows 0 to 5, 7, 11, 16 to 19, 25 to 27, 41, 42, 56, 62 to 64, 67, 75, 77, 89, 90, 102) match on id and handler address, as do the console rows 43 to 54 and the I/O rows 78 to 88 and 91 to 96. The runtime table (`rt:0xa29f8`, relocated function descriptors) has the same ids plus `0x02000050` at row 75; its `phys_call` rows are exactly the ids the page calls physical-only.
-- Twins: the 13 pairs differ only in branch and call targets. The instruction streams of runtime and SAL_B copies were compared bundle by bundle at the runtime symbol's size; every non-branch instruction, including all `movl` constants, is textually identical, and each SAL_B copy ends in the same `br.ret` or tail branch as its runtime copy.
-- `GET_SN_INFO` (`rt:0x31d0`): the first helper is a floor log2 (2048 gives 11, 512 gives 9); bits 7:0 are never written; bits 31:24 from byte 5 of the chip record, 39:32 from the node's halfword divided by 512, 47:40 from `0x1_1006_0580` bits 52:48; r10 `0x2607ff`, r11 an unwritten stack slot. The NASID comes from the same register's bits 42:32. Linux unpacks as the page says at both tags.
-- `SAL_FREQ_BASE` (`rt:0x61410`): type 0 returns 200,000,000 (`chipset_fsb_freq`) unless `cpuid[2]` is the simulator value; type 1 gives r9 = -1; type 2 divides 1,000,000,000 by the RTC period; other types -2; r10 = -1, r11 = 0 throughout. 20 MHz for type 2 depends on `rtc_ctl` holding the value the PROM writes, as the page says. Linux asks for types 0 and 2 as stated.
-- `GET_PROM_FEATURE_SET` (`0xffb60170`): set 0 returns the word at `0xffba20d8` (0xf in the image), any other set status -2 with r9 = 0; r10 and r11 are 0. Linux reads `v0`.
-- `SET_OS_FEATURE_SET` (`0xffb5fc90`): features 2 and 3 return status 0 (3 returns its routine's result, and sets bit 3 of the block B word only when that is 0), everything else returns -1. Feature numbers 0 to 3 match `sn_feature_sets.h` at v5.3.
-- `GET_KLCONFIG_ADDR` (`0xffb19c20`): status -2 and r9 = 0 for a node without memory; otherwise status 0 and r9 = word at block A `+0x20` converted by `main_ptov`, plus `0x10000`. Linux wraps it as `v0`, ignoring the status.
-- `GET_SAPIC_INFO` (`rt:0x85f0`): the arithmetic is as the page gives, r8 = 0, r10 = 0. The kernel's fallback in `ia64_sn_get_sapic_info` is as quoted, at both tags, and is used only for a status of "not implemented".
-- I/O dispatcher (`0xffb1e660`): the switch is `id - 0x02000051` with 20 cases; the jump table gives the case addresses (`0x55` at `0xffb1efb0`, `0x56` at `0xffb1f300`, `0x5f` at `0xffb1f760`, `0x60` at `0xffb1f7a0`, `0x64` at `0xffb1f930`; `0x61` to `0x63` fall to the "Unhandled" case, status -3). `0x56` stores the lookup result through the a3 pointer, then returns r8 = 0 and r9 = 1 when the stored pointer is null, 0 otherwise; v5.3 `sal_get_pcibus_info` returns `v0` and `sn_pci_controller_fixup` skips the bus when it is above 0. `0x55` returns v0 = 0 for a NASID inside the node table and not -1, else 1. `0x5f` returns r8 = r9 = 0. `0x60` returns the hub operation's result in r9. The case 0x5b flag and `IOIF_INTERRUPT` (provider offsets `+0x28`, `+0x30`, `+0x38`, the seven copy-back offsets, -3 on failure) match the page; the op numbers 1, 2, 3 and the argument order match `irq.c` at v5.3.
-- `SET_CPU_NUMBER` (`rt:0x47d0`): stores twice the argument at `+0x110` of the record named by `cr.lid` bits 26:23, and for argument 0 calls `sal_event_boot_master`, clears the block B `+0xc8` word and issues the internal `0x0200005b` call; r8 to r11 are 0. In v5.3 `cpu_init` (first pass, `SET_CPU_NUMBER`) runs before `platform_setup` (`SET_OS_FEATURE_SET`), so the ordering claim holds.
-- `SET_ERROR_HANDLING_FEATURES` returns r8 to r11 = 0 and tests bits 0, 1, 2, 4 and 5 of its argument. Console handlers: r8, r9 and the device offsets (`+0x18`, `+0x40`, `+0x48`) are as the page says; `READC` gives -3 and `INTR` gives -1 for a negative device result.
-- `SYSCTL_PARTITION_GET`, `GET_MASTER_NASID` and `GET_MASTER_BASEIO_NASID` return what the page says. `BTE_RECOVER` is a stub returning -1; the kernel maps -1 (not implemented) to 0 in `ia64_sn_bte_recovery`.
+1. The values of `GET_SN_INFO` r9 bits 31:24 and the region byte come from the PROM's chip record and register. No value on hardware is known, so a synthetic SAL must choose them; the kernel only stores them.
+2. The "Where Linux and the PROM disagree" item 1 (`GET_SAPIC_INFO`) is a mismatch of formats only if the fallback were ever used for this PROM. Whether the kernel's `cr.lid` layout on SHub 1 matches the PROM's decoding is unknown; nothing establishes either way.
+3. The 2.6.12 `PCI_TOPOLOGY` id `0x62` and any 2.6.12 call of `HUB_ERROR_INTERRUPT` were not searched beyond the files read; the v2.6.12 list on this page is only as complete as those files.
 
-**Mechanical fixes made in this review.**
+Not yet checked: `0x51` to `0x54`, `0x58`, `0x5a`, `0x5c` to `0x5e`; `GET_FIT_COMPT`, `SYS_SERIAL_GET` and `PARTITION_SERIAL_GET` arithmetic, `SYSCTL_OP`, `HWPERF_OP` opcodes, `LOG_CE`, `PRINT_ERROR`; every row of the standard SAL calls table (`SET_VECTORS`, `GET_STATE_INFO*`, `MC_SET_PARAMS`, `MC_RENDEZ`, `CACHE_FLUSH`), though their row and runtime addresses match the tables; the console device backends; the parser at `0xffa154a0`; the 2.6.5 kernel; any SHub 2 image. Decompiler output was used for names and navigation only.
 
-1. `GET_SN_INFO` "Agreement": the v5.3 old-PROM fallback uses log2 sizes 10 and 8, not 11 and 9 (v2.6.12 uses 11 and 9). Mask, shift and region-size source agree at both tags.
-2. `PROBE`: polarity resolved. `sal_event_probe` returns 1 when the protected read completed and 0 when it faulted (the fault path stores -1 as the data); the wrapper maps 0 to status 1, as the kernel documents ("1 - probe failed"). A bad size gives status 0 with no data, not the kernel's 2.
-3. `GET_PCI_TOPOLOGY`: the helper's result is the status in r8, not r9; the kernel reads `rv.status`.
-4. `SET_OS_FEATURE_SET`: r9 to r11 are 0 for features 0 and 1, not unset; the `NoACPIIO` test depends on the lookup status and a parsed value, so "set" was too loose.
-5. Boot-order table: `GET_SN_INFO` is called before `SET_CPU_NUMBER` inside `sn_cpu_init`; the two rows are swapped. `sn_topology_show` removed as a caller of `GET_SN_INFO` (not found in `sn_hwperf.c` at v5.3).
-6. Dispatch table: the four non-SAL rows are rows 97 to 100 in the order `6000`, `7000`, `3000`, `5000`; only `6000` and `7000` are the timer and interrupt-state routines, `3000` and `5000` reuse descriptors of `0x02000008` and `0x02000002`. `HWPERF_OP` has a runtime row 75 and no SAL_B row.
-7. Block A: the local read of `0x1000038` is direct and the remote form is `0x8000_0030_0100_0038` with the NASID shifted by 38, not two alternatives.
-8. `GET_MASTER_NASID`: the only caller found is `sn_hwperf_init` through `ia64_sn_get_console_nasid`. Console: `PUTB` and `POLL` each reach their own `console_shared_*` routine. Case `0x59`: r9 is a stack word.
-9. Disagreement 3: the kernel's feature-set loop is bounded at two sets, so a nonzero status for set 1 cannot hang it. Disagreement 7: v2.6.12 calls `__va()` before the null test. Disagreement 8: v2.6.12 does call `BTE_RECOVER` (SHub 2 branch) and defines `GET_PCI_TOPOLOGY` as `0x02000062`, which neither PROM table answers.
+## Checks of the 350 summary, block A, I/O SAL and console
 
-**Findings not fixed.**
+Every address below was read in the IA-64 Ghidra module (`--sn2-prom --sal-runtime --no-analysis` with address ranges) and cross-checked against a flat objdump of the same image and the inflated SAL runtime ELF. No grade rests on a model run.
 
-1. `GET_SN_INFO` r9 bits 31:24 and the region byte come from the PROM's chip record and the register; no value on hardware is known, so a synthetic SAL must choose them (the kernel only stores them).
-2. The "Where Linux and the PROM disagree" item 1 (`GET_SAPIC_INFO`) is a real mismatch of formats only if the fallback were ever used for this PROM; whether the kernel's `cr.lid` layout on SHub 1 matches the PROM's decoding stays unknown. Not an established statement either way.
-3. The 2.6.12 `PCI_TOPOLOGY` id `0x62` and any 2.6.12 call of `HUB_ERROR_INTERRUPT` were not searched beyond the files read; the page's v2.6.12 list is only as complete as those files.
+Checked and matching: dispatcher cases: `0x55` helper `0xffb3d8e0(nasid, buffer)` (valid only if `nasid < count` and the node-table entry is not `-1`; copies `0x2f0` bytes, then five words per widget from record `+0x940 + 0x30k` into buffer `+0x58 + 0x28k`, 16 times; maxima to `+0x2e8`/`+0x2ec`), `0x56` `0xffb2a140(segment, bus)` storing through a3, `0x57` `0xffb3dbc0` (twelve words plus ten), `0x58` `0xffb3d290` (32 entries of `0xa0`), `0x5a` `0xffb3d5d0` (`tpa` on a4, `0x98`-byte copy). The `candidate_dev` table (five entries), the device slot layout, the `rpd` walker and the simulator-signature probe.
 
-**Not checked.** `0x51` to `0x54`, `0x58`, `0x5a`, `0x5c` to `0x5e`; `GET_FIT_COMPT`, `SYS_SERIAL_GET` and `PARTITION_SERIAL_GET` arithmetic, `SYSCTL_OP`, `HWPERF_OP` opcodes, `LOG_CE`, `PRINT_ERROR`; every row of the standard SAL calls table (`SET_VECTORS`, `GET_STATE_INFO*`, `MC_SET_PARAMS`, `MC_RENDEZ`, `CACHE_FLUSH`), though their row and runtime addresses match the tables; the console device backends; the parser at `0xffa154a0`; the 2.6.5 kernel; any SHub 2 image. Decompiler output was used for names and navigation only.
-
-## Review of the 350 summary, block A, I/O SAL and console (second reader)
-
-Independent review of chips commits `e009a62`, `f7dba3f`, `962c477` and `a6cb292` by a reader who did not write them. Every address below was re-read in the IA-64 Ghidra module (`--sn2-prom --sal-runtime --no-analysis` with address ranges) and cross-checked against a flat objdump of the same image and the inflated SAL runtime ELF; no grade rests on a model run.
-
-**Confirmed.** Dispatcher cases: `0x55` helper `0xffb3d8e0(nasid, buffer)` (valid only if `nasid < count` and the node-table entry is not `-1`; copies `0x2f0` bytes, then five words per widget from record `+0x940 + 0x30k` into buffer `+0x58 + 0x28k`, 16 times; maxima to `+0x2e8`/`+0x2ec`), `0x56` `0xffb2a140(segment, bus)` storing through a3, `0x57` `0xffb3dbc0` (twelve words plus ten), `0x58` `0xffb3d290` (32 entries of `0xa0`), `0x5a` `0xffb3d5d0` (`tpa` on a4, `0x98`-byte copy). The `candidate_dev` table (five entries), the device slot layout, the `rpd` walker and the simulator-signature probe.
-
-**Changed.** `pcidev_info` is `0x60` bytes (twelve words; `0x58` is the offset of its last field). The flush stride `0xa0` is `sn_flush_device_war`; `sn_flush_device_common` is `0x98`. Fourteen pointer fields are fixed up per entry, not eight. `console_null_dev` is at `0xa8f98`. `+0x38` is the flush slot, not a mirror. The SAL_B console table is in the same order as the runtime's (p, r, d, e, null), not r, p, d. PUTB is buffered and flushed per call, not one frame per character. The console index a real 350 stores in block B `+0x88` is **1**, `sysctl_rt_dev` (established).
-
-**Not settled.** What `sc_shub_dev_reg`'s `0x40` scale selects; the BAR PIO values; the L1 message types other than `0x44`.
+Not yet settled: what `sc_shub_dev_reg`'s `0x40` scale selects; the BAR PIO values; the L1 message types other than `0x44`.
 
 ## MCA and INIT vectors, rendezvous and boot rendezvous
 
@@ -327,6 +298,8 @@ What `SAL_SET_VECTORS` and `SAL_MC_SET_PARAMS` store and who reads it, from `rt:
 
 The three entry triples are separate words; a registration of one type never touches another. A SAL cross-call from another processor overwrites `+72/+80`.
 
-### Review (MCA and INIT vectors)
+### Checks of the MCA and INIT vectors
 
-**Confirmed:** the slot offsets for `SET_VECTORS` types 0, 1 and 2 and the 49000 minimum. **Changed:** the hand-over goes straight to the OS entry, and a short timeout is stored clamped; both in the rows above and in [smp-and-timers](../firmware/snprom/smp-and-timers.md#review). **Not checked:** the INIT path past its entry.
+Checked and matching: the slot offsets for `SET_VECTORS` types 0, 1 and 2 and the 49000 minimum. The hand-over goes straight to the OS entry, and a short timeout is stored clamped, as in the rows above.
+
+Not yet checked: the INIT path past its entry.

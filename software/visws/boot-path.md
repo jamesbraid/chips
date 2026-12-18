@@ -496,7 +496,7 @@ incremented, so **Lithium B gets bus 0** (subordinate `0xfe` while its subtree i
 it), then the counter is incremented again and **Lithium A gets the next number** (bus 1 when nothing sits behind B), subordinate
 `0xff`. The firmware's root bridge objects carry type 1 for B and 0 for A, memory window bases `0xf4000000` and `0xf0000000`, and I/O bases
 `0x1000` (B) and `0x9000` (A). The PIIX4 at device 4 on bus 0 is consistent
-with B being bus 0, which answers the earlier question of which bridge is bus 0.
+with B being bus 0, which answers which bridge is bus 0.
 
 **Configuration access. Established.** Three routes appear: the boot block and the self-test module go through Lithium B's
 window, an address word at `+0xf8` and a data word at `+0xfc` (the address word is `0x80000000 | bus << 16 | device << 11 |
@@ -787,11 +787,11 @@ Established (`0x1130ab4`, templates in the data module).
 - **The identifier is built, not fixed (`0x1101f70`).** Starting from the data string `SGI-000_ARCx86`, the routine overwrites the three
   digits with `320`, `540`, `330` or `530` for board type 0, 1, 2 or 3 (any other type keeps `000`) and then appends `_mp`
   unconditionally. So a 1.1005 machine reports `SGI-320_ARCx86_mp` or `SGI-540_ARCx86_mp` whatever the processor count; text-mode
-  setup's uniprocessor strings (no suffix) cannot match it. The earlier page's guess that `_mp` marks a second processor is wrong for 1.1005.
+  setup's uniprocessor strings (no suffix) cannot match it. The `_mp` suffix does not mark a second processor for 1.1005.
   The `SGI-000` string in 1.0006 is a template, confirmed. Established (disassembly, switch table `0x1102044`).
 - **`SYS TYPE`** is `(inb(0xfb2) >> 2) & 0xf` (`0x11000f0`), forced to 0 on the second-southbridge flag. Values 0 to 3 name the boards `320`, `540`, `330` and `530`
-  (strings `320 fab`, `540 fab`, `330 fab`, `530 fab`). Established. This settles the earlier inference that 1 means the 540 and shows the value space is wider than the HAL's two branches.
-- **`BOARD REV`** is `inb(0xfc0) & 0x7f` (`0x1100110`), forced to `0x20` on the second-southbridge flag. The HAL and the PROM therefore read the same raw byte (earlier inferred, now established for the PROM).
+  (strings `320 fab`, `540 fab`, `330 fab`, `530 fab`). Established. This rules out that 1 means the 540 and shows the value space is wider than the HAL's two branches.
+- **`BOARD REV`** is `inb(0xfc0) & 0x7f` (`0x1100110`), forced to `0x20` on the second-southbridge flag. The HAL and the PROM therefore read the same raw byte (established for the PROM).
   The HAL does not read the port: its lookup (`halborg.dll@0x80014a32` to `0x80014a77`; the same in `halbrgup.dll`, string pushed at `0x800148fe`) finds the configuration-tree component
   `SGI REV INFO`, then its children `SYS TYPE` and `BOARD REV`, and copies each node's data byte (the board revision to
   offset 8 and the type to offset 9 of its own record). Neither HAL build (`halborg.dll`, `halbrgup.dll`) has an `in` or `out` with

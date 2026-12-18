@@ -143,7 +143,7 @@ in SGI's generic PAL_A and in the generic PAL_A of all eleven vendor images (thr
 
 The Madison signature's first value (r) is the same in every signed image, as on SGI; the second value differs per image.
 
-**Non-verifying images (Montecito).** PAL_A 7.46 and 5.01 have an all-zero 16-byte lead, as the earlier page found for 7.46. All
+**Non-verifying images (Montecito).** PAL_A 7.46 and 5.01 have an all-zero 16-byte lead. All
 four images end in 64 bytes with no constant bundle and no four-zero padding inside the last 48 bytes, so they are not in the
 Madison tail shape. A search with the Madison key over starts 0 and 16, end trims 0 to 128 bytes in steps of 4, every 4-byte
 aligned position for r and the second value in the last 160 bytes, with the second value used directly or inverted, made
@@ -177,7 +177,7 @@ So the `br.ia` call, the msr[1225] gate and the "function 0, no image, result ig
 common code for Madison, shipped unchanged by Dell, Intel and IBM. Dell B02's newer generic PAL_A shows Intel itself reading
 msr[1225] and testing bits 14 and 2 in the generic code, which strengthens msr[1225] as the gate named in
 [pal-msrs.md](../snprom/pal-msrs.md); its combining rule (both set) differs from the PAL_B and specific-PAL_A rule (either set).
-Why is **unknown**. G-B also adds, at one of the two PAL_B hand-off entries, a test of msr[1640] bit 4 before the existing bit-56 test (established). It reads the register once and, when the bit is set, branches to its own bundle with no re-read, so it never leaves: a stop, not a poll (see Review). The other entry only gains the bit-56 test at a new address.
+Why is **unknown**. G-B also adds, at one of the two PAL_B hand-off entries, a test of msr[1640] bit 4 before the existing bit-56 test (established). It reads the register once and, when the bit is set, branches to its own bundle with no re-read, so it never leaves: a stop, not a poll (see the re-derived checks below). The other entry only gains the bit-56 test at a new address.
 
 ## Reserved slots: same words, same contexts
 
@@ -195,8 +195,7 @@ Counts of exact slot matches (M `0x108000000`, B `0x48000000`) from the project 
 | PAL_A 5.01 / 7.46 (Montecito) | 39 / 41 | 3 / 3 | 0 | msr[522] 39 of 39 and 41 of 41 |
 | PAL_B 7.46 / 8.30 (Montecito) | 139 / 142 | 48 / 48 | M: 1 / 1 (one instruction between); B: 14 / 14 (13 with one instruction between, 1 with none within 12) | msr[522] 138 of 139 and 141 of 142 |
 
-(The earlier pages count 20 B words in PAL_B 2.25 and give 257 and 217 M words for it in different places; the exact-word count
-here is 217 and 18.)
+(Other pages count 20 B words in PAL_B 2.25 and 257 M words; the exact-word count here is 217 M and 18 B.)
 
 - In every Madison build and the generic and PAL_A images, `srlz.d` or `srlz.i` is the nearest non-nop instruction before every
   M word and every B word. In Montecito PAL_B 7.46 and 8.30 that holds for 138 and 141 of the M words and 34 of the 48 B words;
@@ -326,11 +325,11 @@ directly and not inverted, covered the coverage starts 0 and 16, end trims 0 to 
 20-byte values below the group order in the last 160 bytes: 55,506 attempts (PAL_A 1.08),
 51,744 (PAL_B 9.68), 59,400 (PAL_B 9.08) and 67,584 (PAL_B 1.08) found no verifying signature. PAL_A 7.46 is Intel's image and was searched
 there. A different scheme or key for these builds is not excluded (**unknown**, as for Intel's). HP adds no Madison image without
-the tail, so the page's open question (whether a Madison part would refuse such an image) gains no discriminating image.
+the tail, so the open question (whether a Madison part would refuse such an image) still has no discriminating image.
 
 ### `br.ia` sites and reserved slots
 
-Counts by the project's reference decoder over each image; the HP PAL_B 2.25 and PAL_A 5.37 reproduce the page's SGI counts (217 M, 18 B, 3
+Counts by the project's reference decoder over each image; the HP PAL_B 2.25 and PAL_A 5.37 match the SGI counts above (217 M, 18 B, 3
 `br.ia`; 22 M, 1 B, 1 `br.ia`), so the method matches. Images byte-identical to SGI's or Intel's or the generic PAL_A are not
 counted again.
 
@@ -353,38 +352,15 @@ counted again.
   it. New builds add 5.72 (Madison) and 9.68, 9.08, 1.08 and PAL_A 1.08 (Montecito-shaped) to the 2,139 sites already counted; the "no
   evidence against a no-op" conclusion below is unchanged and rests on the same grounds.
 
-### Review
+### HP Integrity checks
 
-Independent review of chips commit `02aa5df` (this section). The reviewer did not write it and used fresh scripts: a decompressor written from the UEFI
-specification, a FIT parser, a DSA verifier checked first on SGI's PAL_B 5.73 and 2.25, and the retools IA-64 decoder, with the updater's unpack routine
-read in the IA-64 Ghidra module on a flat image of its code sections. Extracted updaters and decoded images were deleted afterwards.
+The HP updaters were unpacked and checked with fresh scripts: a decompressor written from the UEFI specification, a FIT parser, a DSA verifier checked first on SGI's PAL_B 5.73 and 2.25, and the retools IA-64 decoder. The unpack routine was read in the IA-64 Ghidra module on a flat image of its code sections. The extracted updaters and decoded images were deleted afterwards.
 
-**Confirmed (established).** The wrappers: six `_CMPRM1_` tags, version word 2, 32-bit byte sum equal to the sum over the stream in all six, zero fill to
-0x38. The 4-bit decoder yields 8,388,608 bytes for all four first payloads (the 5-bit variant fails to build its tables) and 8,671,401 and 9,409,647 bytes for
-the two second payloads; the decoded sha256 prefixes in the table match. The FIT of each image is at the pointer at 4 GiB - 0x20, the header sums to zero, and
-37, 52, 38 and 60 entries with C_V set pass the checksum rule. The unpack routine at `0x415360` checks the tag, compares the four sum bytes in the
-wrapper, calls LocateProtocol, the protocol's size query, two pool allocations, the protocol's Decompress and a pool free of the scratch. The version
-matrix, the PAL_B header family bytes (`0x1f` for 5.72 and 2.25, `0x20` for 9.68, 9.08 and 1.08) and dates, the SAL_A and SAL_B FIT versions, the byte
-identity within HP pairs and with SGI's 2.25, 5.37 and 1.27, with Intel's 7.46 (also present in Intel SUP3 and BH2C) and the generic PAL_A (`19191cc4`; only 26
-of the top 64 bytes differ) were recomputed. PAL_B 5.72 against SGI's 5.73 (696,256 against 696,640 bytes, first difference `0xdc0d`, 70.8%, 75.4%) and the
-chunk-overlap figures for 9.68, 9.08 and 1.08 against Intel's 8.30 and 7.46 and against one another reproduce exactly. The key in all four generic PAL_A
-images equals SGI's; the Madison images verify and the others fail as tabled. The four searches reproduce their attempt counts exactly (66 start and trim
-choices times 29, 28, 30 and 32 candidate values squared) and find nothing; the last 48 bytes of PAL_A 1.08 and PAL_B 9.68, 9.08 and 1.08 hold no zero byte, and
-PAL_A 1.08 opens with sixteen zero bytes. The M, B and `br.ia` counts and the `srlz` column match for every row (SGI's PAL_B 2.25 again gives 217, 18, 3).
-The gate shape at the one `br.ia` of 9.68, 9.08 and 1.08 and the unconditional `br.ia` of PAL_A 1.08 read as stated.
+**Checked and matching (established).** The wrappers: six `_CMPRM1_` tags, version word 2, 32-bit byte sum equal to the sum over the stream in all six, zero fill to 0x38. The wrapper length includes the two length words of the payload. The 4-bit decoder yields 8,388,608 bytes for all four first payloads (the 5-bit variant fails to build its tables) and 8,671,401 and 9,409,647 bytes for the two second payloads; the decoded sha256 prefixes in the table match. The FIT of each image is at the pointer at 4 GiB - 0x20, the header sums to zero, and 37, 52, 38 and 60 entries with C_V set pass the checksum rule. Each image holds two FITs with identical entries. The top 64 bytes are the FIT pointers and the reset vectors. The unpack routine at `0x415360` checks the tag, compares the four sum bytes in the wrapper, calls LocateProtocol, the protocol's size query, two pool allocations, the protocol's Decompress and a pool free of the scratch. The version matrix, the PAL_B header family bytes (`0x1f` for 5.72 and 2.25, `0x20` for 9.68, 9.08 and 1.08) and dates, the SAL_A and SAL_B FIT versions, the byte identity within HP pairs and with SGI's 2.25, 5.37 and 1.27, with Intel's 7.46 (also present in Intel SUP3 and BH2C) and the generic PAL_A (`19191cc4`; only 26 of the top 64 bytes differ) match. PAL_B 5.72 against SGI's 5.73 (696,256 against 696,640 bytes, first difference `0xdc0d`, 70.8%, 75.4%) and the chunk-overlap figures for 9.68, 9.08 and 1.08 against Intel's 8.30 and 7.46 and against one another match exactly. The key in all four generic PAL_A images equals SGI's; the Madison images verify and the others fail as tabled. The four searches match their attempt counts exactly (66 start and trim choices times 29, 28, 30 and 32 candidate values squared) and find nothing; the last 48 bytes of PAL_A 1.08 and PAL_B 9.68, 9.08 and 1.08 hold no zero byte, and PAL_A 1.08 opens with sixteen zero bytes. The M, B and `br.ia` counts and the `srlz` column match for every row (SGI's PAL_B 2.25 again gives 217, 18, 3). The gate shape at the one `br.ia` of 9.68, 9.08 and 1.08 and the unconditional `br.ia` of PAL_A 1.08 read as stated above.
 
-**Changed.** The rx2620-only statement about two FITs: all four images hold two FITs with identical entries. The wrapper length includes the two length words
-of the payload. The top 64 bytes are the FIT pointers and the reset vectors, not only pointers. A typo in the search description.
+**Grades.** The Montecito link for family byte `0x20` (and so for PAL_A 1.08 and 7.46) is **inferred**. The build-date reading of the four bytes before the PAL_B version is **inferred**; all three printed dates decode consistently with the day and month orders used.
 
-**Grades.** Every fact is graded established, inferred or unknown. The Montecito link for family byte `0x20` (and so for PAL_A 1.08 and 7.46) is **inferred**, as
-stated. The build-date reading of the four bytes before the PAL_B version is **inferred**; all three printed dates decode consistently with the day and month
-orders used.
-
-**Not checked.** The M words that follow msr[522] writes (the 125, 125 and 128 word counts, a constant trace), the msr[1225] gate at the 5.72 sites, the Ghidra
-decompilation of the unrolled byte-sum routine at `0x4151c0` (the sum was recomputed instead), the flashing code and its messages, the bank-swap reading, the
-HP install manual searches, the rx2660 and rx3600/rx6600 second payloads beyond their size, manifest start, ZIP presence and six `_FIT_` strings, whether the
-identity claims hold against IBM's images (only Dell, Intel and SGI were searched), the Intel `.REC` files, and the 4-byte zero padding of each tail
-value beyond what the verifier's success implies.
+**Not yet checked.** The M words that follow msr[522] writes (the 125, 125 and 128 word counts, a constant trace), the msr[1225] gate at the 5.72 sites, the Ghidra decompilation of the unrolled byte-sum routine at `0x4151c0` (the sum was recomputed instead), the flashing code and its messages, the bank-swap reading, the HP install manual searches, the rx2660 and rx3600/rx6600 second payloads beyond their size, manifest start, ZIP presence and six `_FIT_` strings, whether the identity claims hold against IBM's images (only Dell, Intel and SGI were searched), the Intel `.REC` files, and the 4-byte zero padding of each tail value beyond what the verifier's success implies.
 
 ## What was not settled
 
@@ -397,7 +373,7 @@ value beyond what the verifier's success implies.
 - What the Montecito 64-byte tail is.
 - The 0x1a6-byte offset steps in the Dell and Intel files (what container records them).
 - IBM frame trailers.
-- Msr census figures use forward constant tracing, which is approximate; they agree with the earlier page where it states counts
+- Msr census figures use forward constant tracing, which is approximate; they agree with the site totals in [pal-msrs.md](../snprom/pal-msrs.md)
   (generic 52; 7.31 257; PAL_B 7.79 3,738, 5.73 3,789, 2.25 3,674) and are off by one for PAL_A 1.27 (368 against 367).
 
 ## Evidence against treating the reserved slots as no-ops
@@ -419,91 +395,26 @@ For the HP updaters the PE32+ file was loaded into the IA-64 Ghidra module as a 
 step, since the exporter does not import IA-64 PE32+ yet), all 469 functions from its exception table were decompiled, and the unpack routine
 was read there; the decoder, carver and verifier were throwaway scripts outside the repository, with the extracted updaters and decoded images deleted afterwards.
 
-## Review
+## Re-derived container, signature and reserved-slot checks
 
-Independent review of the commit that added this page, by a reader who did not write it. Everything below was redone from the
-vendor packages and the SGI 10.54 `shub1snprom.bin`, with a new carver and a new DSA verifier (throwaway scripts, not
-committed), and the `br.ia` and reserved-slot readings were redone in the project IA-64 Ghidra module with each component
-loaded at its FIT address. objdump was used only to cross-check the Dell B02 generic PAL_A msr[1640] site and the Montecito
-PAL_A 7.46 `br.ia` site. Grades follow the page: facts about the images are established, readings of what code means stay
-inferred.
+Everything below was redone from the vendor packages and the SGI 10.54 `shub1snprom.bin`, with a new carver and a new DSA verifier (throwaway scripts, not committed). The `br.ia` and reserved-slot readings were redone in the project IA-64 Ghidra module with each component loaded at its FIT address. objdump was used only to cross-check the Dell B02 generic PAL_A msr[1640] site and the Montecito PAL_A 7.46 `br.ia` site. Facts about the images are established; readings of what code means are inferred.
 
-**Confirmed (established).**
+**Checked and matching (established).**
 
-- **Containers.** Every input sha256 prefix matches the Inputs table. Dell A08 and B02 and the five Intel `.BIN` files decode as
-  a volume of one component with the unprogrammed areas dropped; the PAL FIT is the second `_FIT_` in each file. I re-carved Dell
-  A08, Intel BH2C and the IBM packet from scratch. IBM: 4,029 frames of `16 02 00 03`, each followed by 2 or 3 trailer bytes
-  (4,020 and 9) and `0xC0`, with a second `0xC0` before 8 frames; 4,026 stream-3 frames carry 5,636,248 bytes; the 0x98-byte
-  header has the tag `SALEFIFW` and three entries of size, 8-byte value and offset (0x60000, 0x100000 and 0x400000, the last
-  covering two images); the four images are 0x60000, 0x100000, 0x300000 and 0x100000 bytes and each FIT is found through the pointer
-  at 4 GiB - 0x20. In the Dell and Intel files the PAL_B, the first PAL_A and, in the BH2 files, all PAL_A images sit 0x1a6 past a
-  straight map; the second and third PAL_A images of the Dell and Intel BN4 files sit 0xb01a6 past it, and in the three BH2 files
-  every PAL_A image follows the 0x1a6 rule. The FIT checksum holds for every C_V-set entry and for the generic PAL_A entry (type 0x0f at 4 GiB - 0x30,
-  size 0x7fc0, address 0xffff8000) in the three files checked.
-- **Version matrix.** The 12 FIT listings, versions, order and C_V flags in the table match. PAL_A 7.31, 5.37 and 1.27 are
-  byte-identical to SGI's in every image that lists them; PAL_B 5.73 is byte-identical to SGI's in Dell A08, Intel BH2B and IBM
-  image 3; PAL_B 2.14, 2.15, 2.20, 2.24 and SGI's 2.25 are five different builds; PAL_B 7.79 is only in SGI's PROM. The three
-  generic PAL_A builds split exactly as the page says: the 0x7fc0-byte hashes with prefixes `19191cc4` (SGI, BH2C, IBM x4),
-  `6c1de461` (Dell A08, Intel SUP3, PR1.5, BH2B, BH2D) and `f925d399` (Dell B02). G-I and G-S differ in 8 bytes, all inside the first bundle.
-- **Signatures.** With the page's scheme, 33 of 33 Madison (family byte `0x1f`) PAL copies verify with the key read from their own
-  vendor image: 27 image copies in Dell, Intel and IBM firmware (eight distinct builds) plus SGI's six. The key blob (404 bytes) is identical in all 12 generic PAL_A copies; p and q test prime, q divides p-1, g and y
-  have order q. SIG_R is the same in all 33 images; the second value differs per build (10 distinct values). The seven
-  Montecito images (PAL_A 7.46 in SUP3, PR1.5, BH2C and BH2D, PAL_A 5.01, PAL_B 7.46 and 8.30) fail. A search broader than the
-  page's (both starts, end trims 0 to 128, every 4-byte-aligned r and second value in the last 160 bytes, second value direct
-  or inverted: 96,228 attempts on PAL_A 7.46, 143,748 on PAL_B 8.30, 126,852 on PAL_A 5.01, 118,800 on PAL_B 7.46) found no
-  verifying signature. PAL_A 7.46 and 5.01 have a zero 16-byte lead; the PAL_B images do not.
-- **Reserved slots and `br.ia` in Ghidra.** The Ghidra module does not decode the M word and prints it as `unknown.m
-  0x108000000` (B word `unknown.b 0x48000000`); counts by exact match are 216, 217, 217, 217, 217, 211 and 211 M words in PAL_B
-  2.14, 2.15, 2.20, 2.24, 2.25, 5.73 and 7.79 with 12, 12, 18, 18, 18, 12 and 12 B words; 139 and 142 M and 48 and 48 B in
-  Montecito PAL_B 7.46 and 8.30; 41 and 39 M and 3 and 3 B in PAL_A 7.46 and 5.01; 1 M in each generic build. The `br.ia`
-  counts (3, 3, 3, 3, 3, 3, 3 in the Madison PAL_B builds, 1 in each Montecito image, 3 in each generic build) and all the page's
-  per-build counts agree. Every Madison M and B word has `srlz` as the nearest non-nop before it. In Montecito PAL_B 7.46 and 8.30
-  the exceptions are 1 M word and 14 B words once `hint.m 0` is counted as a nop (11 more B words have a `hint.m 0` between).
-- **PAL_B msr[1225] gate, 2.14 through 7.79 (established).** In all seven builds one site reads msr[1225], tests bit 14 with
-  `tbit.z p0,p2` then ORs bit 2 into p2 with `tbit.nz.or`, and branches to the `br.ia` path when either is set. 2.14 and 2.15 are
-  identical after address masking; 2.20, 2.24 and 2.25 differ from 2.14 in two offsets; 5.73 and 7.79 add the
-  `cpuid[3]` bits 15:8 compare against 0x83 and 0x88 and choose `r3` of 0 or 1. All set `b1` to the reset vector, `r5` = 0.
-- **msr[1212] known-answer routine (established).** The routine (msr[1544] = 0, msr[1546] = command, `srlz.d`, M word, poll
-  msr[1212] bit 14, compare bits 13:0 with `r21`, compare msr[1226] with `r20`, set msr[1640] bit 59 on mismatch) is the same
-  65 instructions, after address masking, in PAL_B 2.14, 2.15, 2.20, 2.24, 2.25 and 5.73. The expected msr[1212] value is
-  0x317c (12668) in all three revision classes of those builds, and the msr[1226] value is the same in all three. In 7.79 two
-  classes use 0x317c (with two different msr[1226] values, one equal to the older builds') and the third class uses 0xbad
-  (2989) for both. The command word is the same in all seven builds.
-- **Dell B02 generic PAL_A (established).** At the "no usable PAL_A" site the code reads msr[1225], takes `tbit.z p2,p0` of bit
-  14 and `tbit.z.or` of bit 2, and branches past the `br.ia` when p2 is set, so the call runs only when both bits are set. G-S and G-I
-  call unconditionally. The two other generic `br.ia` sites are the same bytes in all three builds.
-- **Montecito msr[522] (established).** PAL_B 7.46 and 8.30 write msr[522] with the same command constant, then `srlz.d`, the
-  M word, then the `br.ia` after the ip-relative `b0` setup. 137 of 139 (7.46) and 140 of 142 (8.30) M words follow an msr[522]
-  write with only nops, `srlz` or `hint` between; one more in each follows an msr[522] write with a region-register read and write
-  in between, giving the page's 138 and 141; the other is the `mov pr=` case. In both PAL_A images every M word follows an msr[522] write.
+- **Containers.** Every input sha256 prefix matches the Inputs table. Dell A08 and B02 and the five Intel `.BIN` files decode as a volume of one component with the unprogrammed areas dropped; the PAL FIT is the second `_FIT_` in each file. Dell A08, Intel BH2C and the IBM packet were re-carved from scratch. IBM: 4,029 frames of `16 02 00 03`, each followed by 2 or 3 trailer bytes (4,020 and 9) and `0xC0`, with a second `0xC0` before 8 frames; 4,026 stream-3 frames carry 5,636,248 bytes; the 0x98-byte header has the tag `SALEFIFW` and three entries of size, 8-byte value and offset (0x60000, 0x100000 and 0x400000, the last covering two images); the four images are 0x60000, 0x100000, 0x300000 and 0x100000 bytes and each FIT is found through the pointer at 4 GiB - 0x20. In the Dell and Intel files the PAL_B, the first PAL_A and, in the BH2 files, all PAL_A images sit 0x1a6 past a straight map; the second and third PAL_A images of the Dell and Intel BN4 files sit 0xb01a6 past it, and in the three BH2 files every PAL_A image follows the 0x1a6 rule. The FIT checksum holds for every C_V-set entry and for the generic PAL_A entry (type 0x0f at 4 GiB - 0x30, size 0x7fc0, address 0xffff8000) in the three files checked.
+- **Version matrix.** The 12 FIT listings, versions, order and C_V flags in the table match. PAL_A 7.31, 5.37 and 1.27 are byte-identical to SGI's in every image that lists them; PAL_B 5.73 is byte-identical to SGI's in Dell A08, Intel BH2B and IBM image 3; PAL_B 2.14, 2.15, 2.20, 2.24 and SGI's 2.25 are five different builds; PAL_B 7.79 is only in SGI's PROM. The three generic PAL_A builds split exactly as stated above: the 0x7fc0-byte hashes with prefixes `19191cc4` (SGI, BH2C, IBM x4), `6c1de461` (Dell A08, Intel SUP3, PR1.5, BH2B, BH2D) and `f925d399` (Dell B02). G-I and G-S differ in 8 bytes, all inside the first bundle.
+- **Signatures.** With the scheme above, 33 of 33 Madison (family byte `0x1f`) PAL copies verify with the key read from their own vendor image: 27 image copies in Dell, Intel and IBM firmware (eight distinct builds) plus SGI's six. The key blob (404 bytes) is identical in all 12 generic PAL_A copies; p and q test prime, q divides p-1, g and y have order q. SIG_R is the same in all 33 images; the second value differs per build (10 distinct values). The seven Montecito images (PAL_A 7.46 in SUP3, PR1.5, BH2C and BH2D, PAL_A 5.01, PAL_B 7.46 and 8.30) fail. A search broader than the one above (both starts, end trims 0 to 128, every 4-byte-aligned r and second value in the last 160 bytes, second value direct or inverted: 96,228 attempts on PAL_A 7.46, 143,748 on PAL_B 8.30, 126,852 on PAL_A 5.01, 118,800 on PAL_B 7.46) found no verifying signature. PAL_A 7.46 and 5.01 have a zero 16-byte lead; the PAL_B images do not.
+- **Reserved slots and `br.ia` in Ghidra.** The Ghidra module does not decode the M word and prints it as `unknown.m 0x108000000` (B word `unknown.b 0x48000000`); counts by exact match are 216, 217, 217, 217, 217, 211 and 211 M words in PAL_B 2.14, 2.15, 2.20, 2.24, 2.25, 5.73 and 7.79 with 12, 12, 18, 18, 18, 12 and 12 B words; 139 and 142 M and 48 and 48 B in Montecito PAL_B 7.46 and 8.30; 41 and 39 M and 3 and 3 B in PAL_A 7.46 and 5.01; 1 M in each generic build. The `br.ia` counts (3, 3, 3, 3, 3, 3, 3 in the Madison PAL_B builds, 1 in each Montecito image, 3 in each generic build) and all the per-build counts above agree. Every Madison M and B word has `srlz` as the nearest non-nop before it. In Montecito PAL_B 7.46 and 8.30 the exceptions are 1 M word and 14 B words once `hint.m 0` is counted as a nop (11 more B words have a `hint.m 0` between).
+- **PAL_B msr[1225] gate, 2.14 through 7.79 (established).** In all seven builds one site reads msr[1225], tests bit 14 with `tbit.z p0,p2` then ORs bit 2 into p2 with `tbit.nz.or`, and branches to the `br.ia` path when either is set. 2.14 and 2.15 are identical after address masking; 2.20, 2.24 and 2.25 differ from 2.14 in two offsets; 5.73 and 7.79 add the `cpuid[3]` bits 15:8 compare against 0x83 and 0x88 and choose `r3` of 0 or 1. All set `b1` to the reset vector, `r5` = 0.
+- **msr[1212] known-answer routine (established).** The routine (msr[1544] = 0, msr[1546] = command, `srlz.d`, M word, poll msr[1212] bit 14, compare bits 13:0 with `r21`, compare msr[1226] with `r20`, set msr[1640] bit 59 on mismatch) is the same 65 instructions, after address masking, in PAL_B 2.14, 2.15, 2.20, 2.24, 2.25 and 5.73. The expected msr[1212] value is 0x317c (12668) in all three revision classes of those builds, and the msr[1226] value is the same in all three. In 7.79 two classes use 0x317c (with two different msr[1226] values, one equal to the older builds') and the third class uses 0xbad (2989) for both. The command word is the same in all seven builds.
+- **Dell B02 generic PAL_A (established).** At the "no usable PAL_A" site the code reads msr[1225], takes `tbit.z p2,p0` of bit 14 and `tbit.z.or` of bit 2, and branches past the `br.ia` when p2 is set, so the call runs only when both bits are set. G-S and G-I call unconditionally. The two other generic `br.ia` sites are the same bytes in all three builds.
+- **Montecito msr[522] (established).** PAL_B 7.46 and 8.30 write msr[522] with the same command constant, then `srlz.d`, the M word, then the `br.ia` after the ip-relative `b0` setup. 137 of 139 (7.46) and 140 of 142 (8.30) M words follow an msr[522] write with only nops, `srlz` or `hint` between; one more in each follows an msr[522] write with a region-register read and write in between, giving 138 and 141; the other is the `mov pr=` case. In both PAL_A images every M word follows an msr[522] write.
 
-**Fixed in place (mechanical, established by the decode above).**
+**Settled by the decode above (established).**
 
-1. **Dell B02 msr[1640] bit 4 is not a spin.** The page called it a spin. The test is `mov r31=msr[r31]`, then
-   `tbit.z p14,p15=r31,4`, then `br.cond (p15)` to its own bundle, with no second read of the register. If bit 4 is set once, the
-   processor never leaves; if clear, it goes on to the bit-56 test. Objdump shows the same. The page now says "stop, not a poll".
-   Why the code stops is **unknown**; reading it as a deliberate halt on a fault bit is **inferred**.
-2. **Montecito `br.ia` gating.** The page's "gated on msr[606] bits 1 and 2, skip path sets them" holds for none of the four
-   images as written. PAL_B 7.46 and 8.30 test one bit of msr[606], bit 1 or 2 selected by msr[763] bit 0, and skip when it is
-   set; the skip path does not write msr[606]. PAL_A 5.01 tests msr[622] bit 26. PAL_A 7.46 has no test: `cmp.eq p3,p4=r0,r0`
-   forces p3 and the call is taken; the `(p4)` block after it (msr[606] |= 6) is entered only when p4 is set, and the return
-   address is computed as the bundle after that block, so it is dead there. Objdump agrees. Table row rewritten. The msr[763] bit 0 reading in
-   PAL_A selects whether msr[621] is written, not a `br.ia` gate.
-3. **"Identical 60-instruction lead-ins".** True for the first `br.ia` site in all pairs and for the third between 2.14 and 2.25; between
-   2.25, 5.73 and 7.79 the third differs by one image-relative `movl` constant. Reworded.
-4. **"Not a rule for all Itanium 2 PAL images" (grading).** What is established is that the Madison-key DSA tail is absent from the
-   Montecito images. A Montecito signature under another key or scheme is not excluded, and the page's own Intel erratum citation
-   in [pal-authentication.md](../snprom/pal-authentication.md) (a processor authenticating PAL 7.46 at boot on the 9000 Series)
-   makes some check on those images likely. So "unsigned" is the wrong word for them: they are **not signed with the Madison
-   key**; whether they carry a signature is **unknown**; that the processor authenticates PAL 7.46 is established for that
-   erratum's text only. The sentence now says so.
+1. **Dell B02 msr[1640] bit 4 is a stop, not a poll.** The test is `mov r31=msr[r31]`, then `tbit.z p14,p15=r31,4`, then `br.cond (p15)` to its own bundle, with no second read of the register. If bit 4 is set once, the processor never leaves; if clear, it goes on to the bit-56 test. Objdump shows the same. Why the code stops is **unknown**; reading it as a deliberate halt on a fault bit is **inferred**.
+2. **Montecito `br.ia` gating.** The gate is per image, not the one rule "gated on msr[606] bits 1 and 2, skip path sets them", which holds for none of the four images as written. PAL_B 7.46 and 8.30 test one bit of msr[606], bit 1 or 2 selected by msr[763] bit 0, and skip when it is set; the skip path does not write msr[606]. PAL_A 5.01 tests msr[622] bit 26. PAL_A 7.46 has no test: `cmp.eq p3,p4=r0,r0` forces p3 and the call is taken; the `(p4)` block after it (msr[606] |= 6) is entered only when p4 is set, and the return address is computed as the bundle after that block, so it is dead there. Objdump agrees. The msr[763] bit 0 reading in PAL_A selects whether msr[621] is written, not a `br.ia` gate.
+3. **"Identical 60-instruction lead-ins".** True for the first `br.ia` site in all pairs and for the third between 2.14 and 2.25; between 2.25, 5.73 and 7.79 the third differs by one image-relative `movl` constant.
+4. **Montecito signatures.** The Montecito images are not signed with the Madison key. Whether they carry a signature under another key or scheme is **unknown**; the Intel erratum cited in [pal-authentication.md](../snprom/pal-authentication.md) (a processor authenticating PAL 7.46 at boot on the 9000 Series) makes some check on those images likely. That the processor authenticates PAL 7.46 is established for that erratum's text only.
 
-**Changed facts.** The msr[1640] bit 4 behaviour (stop, not a poll) and the Montecito `br.ia` gating (per image, with PAL_A 7.46
-ungated) are corrected above. Nothing else in the version matrix, container text, signatures or counts changed.
-
-**Not checked.** The HP Integrity section (reviewed separately, in its own Review subsection). The PAL_A 7.31, 5.37 and 1.27 `br.ia` gate (bits 14 or 2 of msr[1225])
-was not re-read in Ghidra here; the images are byte-identical to SGI's, whose reading the snprom pages carry. The Dell and Intel `.REC` files. IBM frame
-trailer contents and the 8-byte values in the IBM header table. The per-site msr census for the 17 images beyond the counts above
-(msr[1546] before 145 to 151 M words, and the context-overlap figures), the predicate-consumer heuristic, and the Madison
-PAL_B first-site lead-ins beyond 2.14, 2.25, 5.73 and 7.79. Pre-existing text in `pal-authentication.md` and `pal-msrs.md`
-that speaks of Intel's "unsigned 7.46" was not edited.
+**Not yet checked.** The PAL_A 7.31, 5.37 and 1.27 `br.ia` gate (bits 14 or 2 of msr[1225]) was not re-read in Ghidra; the images are byte-identical to SGI's, whose reading the snprom pages carry. The Dell and Intel `.REC` files. IBM frame trailer contents and the 8-byte values in the IBM header table. The per-site msr census for the 17 images beyond the counts above (msr[1546] before 145 to 151 M words, and the context-overlap figures), the predicate-consumer heuristic, and the Madison PAL_B first-site lead-ins beyond 2.14, 2.25, 5.73 and 7.79. The Intel "unsigned 7.46" wording in [pal-authentication.md](../snprom/pal-authentication.md) and [pal-msrs.md](../snprom/pal-msrs.md) is not yet rewritten to match item 4.

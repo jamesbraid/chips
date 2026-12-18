@@ -3,8 +3,8 @@
 What SGI's `sgijack.sys` ("SGI 320/540 Video Jack System Driver", version 5.2.2) drives, how it reaches the hardware, and what a model
 needs so the driver loads cleanly. The frame transport, the four video channel windows and their interrupts belong to a different
 driver and are covered in [video-io.md](video-io.md) (`sgilivid.sys`); this page covers only the control path to the analogue
-front end. The older one-paragraph inventory in [nt-drivers.md](nt-drivers.md#analogue-video-option-sgijacksys-522-jack-video-interface)
-is superseded by this page where they differ.
+front end. The one-paragraph inventory in [nt-drivers.md](nt-drivers.md#analogue-video-option-sgijacksys-522-jack-video-interface)
+is not the reference where they differ; this page is.
 
 **Grades** follow [the directory README](README.md): *established* (read in full from a shipped binary), *inferred* (reasoned,
 reasoning given), *unknown* (route that would settle it given). Addresses are virtual addresses in the driver image (image base
@@ -71,7 +71,7 @@ string sets agree except for the W2K error texts).
 "Composite (RCA) Input 1", "Y/C (S-Video) Output 1" and a "Jack Video Interface" next to "Digital Video Input 1 and 2" and
 "Digital Video Output 1 and 2" with dual-link and loopback modes. The driver's eighteen devices (nine jacks and nine shared-handle
 copies: composite 1 in and out, S-Video 1 in and out, SDI 1 and 2 in and out, genlock in) cover both. The three chips named above serve the
-composite and S-Video jacks; the SDI jacks would need an SDI serialiser, which no register table here describes. The earlier note
+composite and S-Video jacks; the SDI jacks would need an SDI serialiser, which no register table here describes. The note
 that the analogue chips are an "optional board" came from the driver's firmware checks, which gate the whole I2C path
 ([below](#presence-and-load)); the owner's guides say the connectors are standard. So the I2C chips are most likely on the system board
 (inferred; a board photograph or schematic would settle it) and the "option" is the digital/SDI board, whose existence the expander's

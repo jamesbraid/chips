@@ -115,11 +115,11 @@ Short answers (code in sections 4 and 6 below, the group 11 users in [pal-b-halt
 - Why the L1I attribute field is 3 and the L2/L3 store-hint vectors set a reserved bit (bit 1); the values are reported as read. The L3 load hint (bit 1, non-temporal level 1) is a defined bit.
 - Whether PAL_B 7.79 reports different L3 values: not read. PAL_B 2.25 does (previous section).
 
-## Review
+## Cross-checks of the handler table and L3 arithmetic
 
-Independent re-read of commit 8338515 in Ghidra (`--sn2-prom --no-analysis`, address ranges) and a flat `ia64-linux-gnu-objdump` listing of snprom 10.54, plus SDM rev 2.3 vol 2 (pp. 2:374-2:375) and 251110-003. Nothing was run.
+Checked against snprom 10.54 in Ghidra (`--sn2-prom --no-analysis`, address ranges) and a flat `ia64-linux-gnu-objdump` listing, plus SDM rev 2.3 vol 2 (pp. 2:374-2:375) and 251110-003. Nothing was run.
 
-**Confirmed.**
+Checked and matching:
 - Handler table at `0xffe9f6e0`: 42 live 24-byte entries ended by -1 at `0xffe9fae8`, links at `0xffe9fb00` minus `0x88000`: index 2 `0xffea0430`, index 4 `0xffea1690`, index 0x112 (274) `0xffea0800`. FLUSH `0xffe9ff30` is reached by a branch at `0xffe9e3dc`; INIT's link `0xfff28d30` is in the movl list at `0xffe9e646`.
 - SUMMARY returns 0, 3, 4, 0 for zero r29..r31, else -2 with zeros (`0xffea1690` to `0xffea16cc`). INFO accepts exactly (0,1), (0,2), (1,2), (2,2) with r31 zero.
 - All four `config_info_1` and `config_info_2` constants decode against SDM figures 11-2 and 11-3 as the table says (L1I `0x10001ff07060406` / `0x310c0c00004000`, L1D `0x100010307060400`, L2 `0x802050707070803` / `0x310f0c00040000`, L3 base `0x2020e0707071803` / `0x31120c00000000`).
@@ -128,11 +128,10 @@ Independent re-read of commit 8338515 in Ghidra (`--sn2-prom --no-analysis`, add
 - SDM layout of both configs, Table 11-67 (attribute 3 reserved), Table 11-68 (store-hint bit 1 reserved) and Table 11-69 (load-hint bit 1 non-temporal level 1).
 - All eleven listed `msr[1536]` read sites exist (the register number is loaded at each; `0xffef7ee6` is `0xffef7ee8` in a linear sweep, probably a phase difference, not re-resolved).
 
-**Changed.**
-- Brand string: it is "Intel(r) Itanium(r) 2 Processor with 3M L3 Cache" (lower-case `r`, no space before `M`), not `3 M`.
-- SDM page range is 2:374-2:375 (2:376 is PAL_CACHE_INIT).
-- "No site writes bits 59:48" is weaker than it read: three whole-register write-backs exist; none changes 59:48 (constant numbers only).
-- Unknown list: the L3 load hint is not a reserved bit; only the store hints (bit 1) are.
+- The brand string is "Intel(r) Itanium(r) 2 Processor with 3M L3 Cache" (lower-case `r`, no space before `M`).
+- The SDM layout pages are 2:374 to 2:375; 2:376 is PAL_CACHE_INIT.
+- Three whole-register write-backs of msr[1536] exist; none changes bits 59:48 (constant numbers only).
+- The L3 load hint is not a reserved bit; only the store hints (bit 1) are.
 - Table 6-4 in 251110-003 lists the L3 latency as "14 or 12" cycles without saying which configuration, so the manual does not discriminate the PAL's 14; the 12-way 3 MB row is table 12-4 only.
 
-**Not checked.** Which predicate selects each link in the special path at `0xffe9e5f0` (indexes 0x101 and 0x105 are also in the static table); the INIT routine's level and type decode beyond the read at `0xffe890f0`; the set-count loop at `0xffe89350`; the other `msr[1536]` readers' callers.
+Not yet checked: which predicate selects each link in the special path at `0xffe9e5f0` (indexes 0x101 and 0x105 are also in the static table); the INIT routine's level and type decode beyond the read at `0xffe890f0`; the set-count loop at `0xffe89350`; the other `msr[1536]` readers' callers.

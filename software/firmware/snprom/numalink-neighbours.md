@@ -21,13 +21,13 @@ collects them by register.
 Router and TIO behaviour at step 2 is under S2 and the TIO class slots below.
 
 Method: Ghidra (the whole-image decompile with this repository's IA-64 processor) for every function, an
-`ia64-linux-gnu-objdump` listing for the branch tests and constants. Nothing was run, no hardware was read. Independently reviewed: see [Review](#review); the corrections it made are in the text.
+`ia64-linux-gnu-objdump` listing for the branch tests and constants. Nothing was run, no hardware was read.
 
 Amended on 2026-11-21 after an emulator run of the stock PROM against a stub built from this page (the rows below that
-say so were corrected by it). An emulator run shows what the PROM did against that stub, not what hardware does: where a
+say so came from it). An emulator run shows what the PROM did against that stub, not what hardware does: where a
 row says "seen in an emulator run" the fact is graded *inferred* unless the sentence also names the code path read in the
 image. The amendments (S1 rows 2 and 10, S2 rows 4, 6 and 9, the two sections after the S2 table and the interrupt-scrub
-row) were independently reviewed on 2026-11-21: see [Review](#review).
+row) were checked against the image on 2026-11-21 (open items are listed at the end of this page).
 
 **Grades.** *established*: read in the image (a software expectation: the PROM does this or requires this value; it says
 nothing about what the hardware does). *inferred*: reasoned, with the reasoning. *unknown*. **Stand-in choice** marks a
@@ -96,7 +96,7 @@ distribution that do touch it are in the same section.
 | 5 | `SCRATCH1` `0x1_101d_0080`, read | claim; the wait loop only for an entry that was not claimed | **0** on the first read (established: 0, or any word with bit 41 or bit 39 set and bits 55:54 clear, lets the claim go on; non-zero otherwise stalls the claim 300 s and then forces bit 41; bits 55:54 non-zero makes the PROM skip the claim entirely, which is the "already prepared" model, not S1) | each read | a read that returns bits 55:54 set before any write: the claim was skipped and the stand-in is not programmed |
 | 6 | `0x1_5003_1550`, `0x1_5003_1540`, write | claim | accept; expected data 0 | each write | none |
 | 7 | `SCRATCH1`, write | claim | accept; expected value `0x0040008000000000` for q = 0 or `0x0080008000000000` for q = 1 (bit 39, plus bit `54 + q`: only port q is up) | the write | a value with bit 41 only: the claim timed out |
-| 8 | `SCRATCH2` `0x1_101d_0100`, read | `0xffa8d120`, from `shub_discover` | low byte `0x6c`; bits 34:26 rack, 25:20 bay, 18:16 slab, 15:8 partition; **must differ from A's in the geoid key** (A's is `0x0410006c` for rack 1 bay 1 slab 0). For the second node of one brick use A's rack, bay and partition with slab 1: `0x0411006c` (the shape the brick's L1 writes; [A second node that runs its own PROM](#a-second-node-that-runs-its-own-prom-the-two-node-brick)). `0x0420006c` (bay 2) also passes and was the earlier stand-in choice | the read | a read failure prints "shub_discover: sysctl_get_pushed_data failed", and a stand-in that returns A's value is dropped as the same chip |
+| 8 | `SCRATCH2` `0x1_101d_0100`, read | `0xffa8d120`, from `shub_discover` | low byte `0x6c`; bits 34:26 rack, 25:20 bay, 18:16 slab, 15:8 partition; **must differ from A's in the geoid key** (A's is `0x0410006c` for rack 1 bay 1 slab 0). For the second node of one brick use A's rack, bay and partition with slab 1: `0x0411006c` (the shape the brick's L1 writes; [A second node that runs its own PROM](#a-second-node-that-runs-its-own-prom-the-two-node-brick)). `0x0420006c` (bay 2) also passes and is a stand-in choice | the read | a read failure prints "shub_discover: sysctl_get_pushed_data failed", and a stand-in that returns A's value is dropped as the same chip |
 | 9 | `0x1_5003_1580`, read | only the wait loop and the barrier, neither of which includes a claimed stand-in | storage | each read | a read means the stand-in was waited for: its flags lack `0x10000` |
 | 10 | NI tables: local `0x1_5002_2000 + k * 0x1000 + 8 * i` (i < 128), global `+0x400` (16), override `+0x480`; memory `0x1_5002_4000`, `+0x400`, `+0x480`; I/O `0x1_5002_0000`, `+0x400`, `+0x480`; processor `0x1_5002_1000`, `+0x400`, `+0x480`; k = 0, 1 | `0xffa5e880` (distribution), vector writes; read-back first when the entry's NASID is final | accept; read back what was written | every write: address, value | writes to NI tables with a valid bit (63) in an entry other than 0 and A's and the stand-in's own: a route to a third node |
 | 11 | `0x1_5003_03a0 + k * 0x200` (read-modify-write, OR `0x100`, or `0x101` when the port record's bit 5 is set), `0x1_5003_0400 + k * 0x200` (`(v & ~0xff00) | 0xc000` only when A has no router), flow registers `0x1_5003_03c0`, `03d0`, `03e0`, `03f0` (read-modify-write, mask clears) | distribution; `0xffa5d850` | storage with read-back | each access | none |
@@ -104,7 +104,7 @@ distribution that do touch it are in the same section.
 | 13 | `0x1_2000_0000`, write `0x0001000100000000`; `0x1_5003_1550` read-modify-write clearing bits 29:26; 300 ms wait on A's side | `0xffa9fc70` | accept | each access | none |
 | 14 | `SH_SHUB_ID` `0x1_1006_0580`, read then write | `0xffa95a30` | read: whatever A's reads; the PROM writes back with NASID bits 42:32 = the stand-in's new NASID (2 by the defaults, inferred) and two size fields (bits 45:44 and 52:48, values not decoded) | read and write | a NASID other than 2 means the defaults changed |
 
-Table values (replaces an earlier inference of `VALID | 4` for local entry 0). **Established** for the rule: in `0xffa5e880`
+Table values for local entry 0 are the turn nibble, not `VALID | 4`. **Established** for the rule: in `0xffa5e880`
 the value of an entry is the turn nibble of the PROM's route table for it (`0xf` when the route programmer stored none), and
 `VALID` (bit 63) is added when the entry is entry 0, or its nibble is not `0xf`, or it is the node's own entry (the
 global tables get `VALID` only for a nibble other than `0xf`). **Seen in an emulator run** for the values the stand-in
@@ -265,7 +265,7 @@ at a time (`0x40` = 1 and the word in `0x48` until the PROM writes 0 to `0x40`, 
 
 Read for this contract in the same image (Ghidra decompile, plus the `ia64-linux-gnu-objdump` listing for every call
 site and constant; Ghidra misses some direct `br.call` sites, so callers come from the listing). Nothing was run.
-Reviewed (see the end of the page). Grades as above; **stand-in choice** marks a value the stand-in invents.
+Grades as above; **stand-in choice** marks a value the stand-in invents.
 
 ### Where the barriers run
 
@@ -474,8 +474,7 @@ closing routines and the router branch for a node-only configuration).
 The word is the PROM's flag word (`cpu_bits`, plain storage on the SHub page). Bit 2 means "the I/O set-up of this node has
 been dealt with": the PROM tests it before running slot 91 and sets it when slot 91 returns 0 or less. Read in
 `shub1snprom.bin` (SAL 5.04, snprom 10.54) in Ghidra (`--sn2-prom`, decompile of every function named) and in the
-`ia64-linux-gnu-objdump` listing, which supplies every branch sense and constant below; nothing was run. Not yet independently
-reviewed. Grades are *established* (code) unless stated.
+`ia64-linux-gnu-objdump` listing, which supplies every branch sense and constant below; nothing was run. Grades are *established* (code) unless stated.
 
 **The routines that reach the word's bits.** A scan of every `adds ...=248` or `=256` near an `adds ...=32` found no other
 dispatch of the two object slots; the other uses of those offsets are data fields.
@@ -643,8 +642,7 @@ branch predicates and constants. Nothing was run. This section settles what the 
 requests the receive wait serves, how long it lasts, what the PROM does with no answer) and gives the contract for a stub L1
 behind the stand-in's UART. It covers the passive stand-in that A's PROM drives; a second node running its own PROM asks its own L1
 (the section above). The L1 side of each reply is in sysco `software/firmware/l1/sn2-remote-node-replies-1.62.1.md`.
-Grades: established is the PROM's code read in full; what real hardware does stays inferred. This section has not yet had
-an independent review.
+Grades: established is the PROM's code read in full; what real hardware does stays inferred. 
 
 ### Which object carries a remote request (established)
 
@@ -669,8 +667,7 @@ an independent review.
   router-mailbox object; with flag bit 2 set it also scans slots 9 to `0x13` (the slot at object `+0x768`, 152 bytes apart) for a free one.
   So the new object opens slot 9: **the request header byte is 9, not `5 + slice`** (the handle is the header byte, [l1-requests.md](l1-requests.md#conventions-used-below)),
   and the reply must come back as `0x20 | 9`. The new object's cache (`+0xa8`) is empty, so `0x0003`, `0x000e` and `0x0013` are asked again
-  for it. Established for all of this code; that the wrapper callers after slot 81 reach it on each path was not traced. (An earlier version of
-  this section said the open fails with -30; that missed the flag-bit-2 scan.)
+  for it. Established for all of this code; that the wrapper callers after slot 81 reach it on each path was not traced.
 
 ### The requests, in the order they are reached
 
@@ -778,7 +775,7 @@ Plain storage for `0x1_5003_1540`, a read of `0x1_101d_0188` that returns 0 and 
 
 ## Contract rows: the scrub stores, the clock and the atomics (read 2026-11-22)
 
-Same image and method as [the scrub and clock section of boot-sequence.md](boot-sequence.md#the-icc-underflow-workaround-stores-and-the-clock-distribution-sal-504-read-2026-11-22), which has the reading behind each row. Ghidra decompile and an `ia64-linux-gnu-objdump` listing; nothing was run. Not yet independently reviewed. Rows say what A (the node running the PROM that reaches a neighbour) does and what it expects back. A stand-in is a claimed node whose registers are plain storage (S1).
+Same image and method as [the scrub and clock section of boot-sequence.md](boot-sequence.md#the-icc-underflow-workaround-stores-and-the-clock-distribution-sal-504-read-2026-11-22), which has the reading behind each row. Ghidra decompile and an `ia64-linux-gnu-objdump` listing; nothing was run. Rows say what A (the node running the PROM that reaches a neighbour) does and what it expects back. A stand-in is a claimed node whose registers are plain storage (S1).
 
 | # | Item | What A does | What A expects back, and what a stand-in must do | Grade |
 |---|---|---|---|---|
@@ -798,7 +795,7 @@ Read in the SHub 1 image (`shub1snprom.bin`, sha256 `51ccf9ad...`) from an `ia64
 image (base `0xffa00000`) and, for the SAL runtime component, of the inflated ELF (gzip stream at image offset `0x252000`).
 Every address, immediate and "no other" statement below is from those listings; Ghidra was used only to find routines. The
 runtime ELF carries symbol names, which name the PROM's anonymous routines. Nothing was run and no hardware was read, so
-every row is a software expectation. Reviewed 2026-11-23 (see Review at the end).
+every row is a software expectation.
 
 ### Which part numbers are accepted (established)
 
@@ -1000,80 +997,58 @@ rest), not a router register access; as [the router README](../../../devices/rou
   register capture from a matching R-brick, or the sysco repository's router L1 side. Whether a 3700 R-brick reports
   `0x3017`: route: one read of its register 0.
 
-## Review
+## Checked against the image: routers, barriers and the mailbox
 
-Independent review of chips `08c8955`. The reviewer wrote none of it. Method: `shub1snprom.bin` (sha256 `51ccf9ad...`) imported with this repository's IA-64 loader and decompiled in Ghidra, every cited function re-read with its listing, the method tables read as raw words from the image, and the SHub 2 image (`shub2snprom.bin`) imported for the counterpart table. Nothing was run.
+Checked against `shub1snprom.bin` (sha256 `51ccf9ad...`) with this repository's IA-64 loader and Ghidra, every cited routine re-read with its listing, the method tables read as raw words from the image, and the SHub 2 image (`shub2snprom.bin`) imported for the counterpart table. The emulator-run counts and logged values were not re-run; they are taken as reported. Nothing was run.
 
-**Confirmed.** `SH_SCRATCH1` producer `0xffa46530` and decoder `0xffa5e0b0`, every row of the bit table (including the version bytes 5 and 4 at `0xffba20e8`, the debug-word bits 4:3 and 8, and bit 3 of `0x81_5003_1550`); `shub_port_status` and its per-port helper `0xffa5cf40` (`LLP_ERR` bit 27 write-back, `LLP_STAT` nibble 9, the four `+0x1040` registers with 128 tries, the simulator skip); the part numbers `0x4363`, `0x3017`, `0x239` and `0x4422` and their method tables (slots `0x168`, `0x170`, `0x1a0`, `0x1a8`, `0x1c0`, `0x1c8`, `0x1d8`); that `0xffa5b5d0` is the distribution routine; the SHub 2 counterpart sizes of the crawl, wait, route and distribution routines; the vector read and write (all register addresses, the `PARMS` constants, `(nibble - 1) * 2`, the 1024-pass polls, the retry waits, the result-code and message map); the claim (`0xffa5d2a0`), the wait loop's skip test, the turn counts (`(out - in)` modulo the port count; node-end 0 for a router and 4 otherwise); the router lock, `cache_advert`, the set-up tables and values, register 0 field uses, the insert, and the table writer's addresses.
+**Checked and matching.**
 
-**Corrected in this review.**
-- The claim does two writes before the port reads (`0x1_5003_1550`, `0x1_5003_1540`), not three.
-- A word with bit 41 or bit 39 set lets the claim go on whatever its other bits (55:54 clear); the page said "only".
+- `SH_SCRATCH1` producer `0xffa46530` and decoder `0xffa5e0b0`, every row of the bit table (including the version bytes 5 and 4 at `0xffba20e8`, the debug-word bits 4:3 and 8, and bit 3 of `0x81_5003_1550`); `shub_port_status` and its per-port helper `0xffa5cf40` (`LLP_ERR` bit 27 write-back, `LLP_STAT` nibble 9, the four `+0x1040` registers with 128 tries, the simulator skip); the part numbers `0x4363`, `0x3017`, `0x239` and `0x4422` and their method tables (slots `0x168`, `0x170`, `0x1a0`, `0x1a8`, `0x1c0`, `0x1c8`, `0x1d8`); `0xffa5b5d0` is the distribution routine; the SHub 2 counterpart sizes of the crawl, wait, route and distribution routines; the vector read and write (all register addresses, the `PARMS` constants, `(nibble - 1) * 2`, the 1024-pass polls, the retry waits, the result-code and message map); the claim (`0xffa5d2a0`), the wait loop's skip test, the turn counts (`(out - in)` modulo the port count; node-end 0 for a router and 4 otherwise); the router lock, `cache_advert`, the set-up tables and values, register 0 field uses, the insert, and the table writer's addresses.
+- The claim does two writes before the port reads (`0x1_5003_1550`, `0x1_5003_1540`). A word with bit 41 or bit 39 set lets the claim go on whatever its other bits (55:54 clear).
 - The claim reads `LLP_ERR` on both of the stand-in's ports, not only on the linked one.
 - `cache_advert` reads `SCRATCH0` a second time after taking the lock; a non-zero second read is treated as advertised.
-- The router table writer `0xffa67cb0` calls `nl4r_config_port` itself for each port, so those six writes belong to the distribution row; the page and global-config.md called them board-walk only.
+- The router table writer `0xffa67cb0` calls `nl4r_config_port` itself for each port, so those six writes belong to the distribution row.
 - The error pre-check writes 0 to `0x1_1007_1000` when its bit 3 is set; it does not clear the one bit.
 - The vector pair is matched to SHub 2 by constants, not by size (the SHub 2 forms are larger).
 - Register 0 bit 0 is not tested by the PROM; it is a stand-in choice, not a requirement.
+- The derived `SCRATCH0` word when all three router requests fail is `0x04003c8fffffffff`: `0xffa668b0` ORs the all-ones module id, slab `0xf` at bit 32 and slot `0xf` at bit 42 into `0x0400008000000000`. With bit 41 set it is `0x04003e8fffffffff`. The row's "bits 58 and 39" is consistent with this word.
+- `nl4r_fence_ports` touches `0x1003018` when bit 0 of its flag argument is set, and a mask `0x1003020 + 8 * i` only when bit 1 is set and bit `i` of its mask argument is set. It does not touch all eight port masks unconditionally.
+- The error-clear list `0xffbd8e18` (70 entries, terminated by a zero address; `NI0_LLP_ERR` `0x1_5000_0048` and `NI1_LLP_ERR` `0x1_5000_2048`, both value 0) and the 24-entry list `0xffbd93e0`; the writer `0xffae3f50` (the return address `0xffae4050` is the call to its store helper) and the two call sites `0xffa2389c` and `0xffa238bc` in slot 85 (`0xffa23850`) with the lists they load.
+- The table-value rule of `0xffa5e880`: the entry is the route table's nibble, `VALID` for entry 0, a nibble other than `0xf` or the node's own entry in the local tables, for a nibble other than `0xf` only in the global tables; memory, I/O and processor tables take `nibble | nibble << 8`, so the node-end turn count 4 gives `0x0404`; the override tables are written 0. The node-end count of `0xffa5e510` is 0 for a router, else 4.
+- The two multicast tables (`0xffbdfc90`: six entries `0x4e00`, `0x4e08`, `0x4e10`, `0x4e18`, `0x4e40`, `0x4f80` with the values in row 9; `0xffbdfcf0`: `0x4e00`, `0x4e08`) and their selection by bit 0 of the router record's flag halfword in `0xffa67cb0`. The table writer loops over all eight port records with no link test; the only per-port test is record byte `+0x2b` bit 5, which builds a mask.
+- The method slot numbers (`0x1d8` writer, `0x1f0` fence, `0x268` mailbox register map, from the descriptors in the table at `0xffbd8318`); the mailbox register map of `0xffa8ce60` (`(index xor 1) * 8 + 0x30`: 0 gives `0x38`, 1 `0x30`, 2 `0x48`, 3 `0x40`, with bit 38 set).
+- The transmit routine `0xffa8d870` (reads `0x30`, sleeps 100 us while bit 0 is set, gives up the rest of the frame after 5,000,000 us); `0xffa8d720` (eight bytes per word, first byte in bits 7:0, `0x7e` fill); the byte reader `0xffa8daa0` (index starts at 7 so the first byte is bits 7:0; writes 0 to `0x40` after the eighth) and the drain `0xffa8dff0`; the start-up write of 0 to `0x40` (`0xffa8e290`).
+- The request wrapper `0xffa82c10` (50 transmitter tries 500 us apart then -26; 3,000,000 us wait; -24 calls the die routine `0xffad2cb0`) and the timer `0xffa0da70` (count times the period field, divided by 1000, microseconds). The die routine writes `0x1_2000_0000`, waits 300 ms, and parks only when the processor is local (`0xffa9fc70`).
+- The lock acquire `0xffa0f1a0` (word `0x1_5003_1540` through the global window, spin lock `0x1_101d_0188`, second read, return addresses `0xffa0f240` and `0xffa0f300`). The router lock reads `0x1038` and writes 0 to `0x1030` (`0xffa9a6f0`, `0xffa9a750`), with the 10 s limit in the fence and table writer.
+- The crawl `0xffa47290` and step `0xffa45780` have no test of the port a node was reached on beyond record byte `+3` bit 0.
+- Barriers: the wrappers `0xffa44710` and `0xffa44950` (record `+4` or `+8`, array `+0x20` or `+0x40`, partition byte at entry 0 `+0x35`, the gate `0xffa0ff30`, `cpu_bits` bit 4) and all eight call sites; no call site tests the result.
+- The tree barrier `0xffa42a30` row by row: sense from `0x1_5003_1570`, the two child flags `0x1_5003_13f0` and `0x1_5003_13d0` from the table at `0xffbdfbb0`, the release writes, the 240 s test on the awaited node's `0x1_5003_1580`, and the two failure texts.
+- The global barrier `0xffa43d20` and its wait `0xffa43670` (bit 17, no deadline, the `^C` exit, bits 41 and 39). The election `0xffa42640` (class 1, mask `0x810000`, scores 2 and 1, tie to the earlier list entry, the index stored as an array index so that index 0 is the local entry).
+- The geoid compare `0xffa11ab0` is a three-way compare with the key order stated; the mapping of the two 4-bit geoid fields is established; the insertion `0xffa450e0`.
+- The flag decode (bit 22 to `0x800000`) and the three `0x810000` sites; the stage 0x23 walk, the latch `0xffa1a6d0` and the lock routines `0xffa0f1a0` and `0xffa0f650`; `0xffa44ba0` and its mapping to `cpu_bits` 13 to 15; the slot addresses 5 and 6 and their table (`0xffbd7c18`, entries `0xffbd7c40` and `0xffbd7c48`).
+- The interrupt scrub `0xffae3160` runs just before the first global barrier of `main_three`.
+- The master branch of the global barrier re-reads its own word before the clear write. The partition scope filters by partition byte only when the byte is non-zero, which A's `0x0410006c` (bits 15:8 clear) makes a no-op in the global-barrier fallback.
+- A self-published stand-in with bit 22 is skipped by distribution only while its bit 40 is clear; with bit 40 set it is numbered and can be programmed. The wait loop also tests only entries whose bit 40 is clear.
+- When A is not first in list order the tree barrier roles swap (A writes the neighbour's flag and waits for its own `1570`). The boot-sequence text covers the A-root case.
+- The board walk reads bytes `+5` and `+9` and writes bit 3 of `+9`.
+- The latch's lock wait has no deadline.
+- The bit-22 claim holds. Flag `0x800000` is set in the decode whatever the other bits; the election and both global-barrier loops skip entries with `0x810000`; the tree barrier walks only the election's array; the distribution and stage 0x23 skip the entry. The listing search for other readers (the `0x810000` constant, the flag accessor with index `0x18`, bit 23 tests near the flags offset) found none, but it is not exhaustive. The statement that no passive stand-in satisfies the rule is true for the bit-22-clear case.
+- Second node and NL3 part (`0x3017`): the four part compares and addresses (`0x4363`, `0x3017`, `0x239`, `0x4422`; table array `0xffbd8a18`; "NL3router" at `0xffbb49e8`); the twelve direct callers of `0xffa0f7e0`; the immediate-compare list (every `12311` and `569` hit, including `0xffa5211c`, `0xffa5a44c`, `0xffb0f896`; the hits above `0xffc00000` are data); every NL3 slot entry named in the table (read from the type table at `0xffbd7f98`, null stub at `0xffa1a600`, no entry at `0x328`); the slot call sites listed under "Where each slot is called from" (the `adds` of the slot offset precedes each).
+- The small NL3 bodies (`0x518` lock poll, `0x118` unlock, `0x10` bits 11:8, `0x20` bits 4:1, `0x100`, returns 256, 16, 8, 2, latency 3 or 255, register 0 bits 55:52 minus 1, port block `+0x8`, `0x240 + 8 * i`, divisor 13, the `0x50000` record constants, `0x330` and `0x338` offsets); first contact's constants (400, 7, `0xffeffffffff0fe01`, bit 4, `0x1000038`); the table writer's `0x80000000`, `0x2000`-class stores and `0x18` write.
+- The runtime `chipfunc_nl3r` binding (only the listed slots bound, `0x108`, `0x148`, `0x170` unimplemented) and the 33-entry validator table at runtime `0xa3f08` (loop bound 33).
+- Two-node section: the geoid decode of `0xffa8d120` (bits 18:16, 38:35, 34:26, 25:20, 15:8, bit 19, low byte `0x6c`, type 99); the module word packing of `0xffa7d010` and the fold of `5`, `o`, `m`, `@` in `0xffa7d510`; the compare mask `0xffffffffffff00ff` in `0xffa11ab0`; the L1 request codes (3, 14, 19, 9) at their sites; the call sites in `main`.
+- A 3700 R-brick's `0x3017` is not shown by the "NUMAlink 3 cable": that cable is the control cable (p.33 Table 2-1, p.31), and the same guide names NUMAlink 4 for the internal channel. The source of the `0x3017` value on that brick is unknown; the route that settles it is given below.
 
-**Contract rows the experiment should read with care.**
-- S1 row 7 and the claim: the final `SCRATCH1` value depends on the stand-in's *other* port reading down; if it reads 9 both mask bits are set (as the page says in row 3).
-- S1 row 10: with the stand-in's word bit 40 clear (the S1 case) the table writes are plain writes with no read-back; "read back what was written" is the stand-in's storage behaviour, not something the PROM checks in that pass.
+**Contract rows to read with care.**
+
+- S1 row 7 and the claim: the final `SCRATCH1` value depends on the stand-in's *other* port reading down; if it reads 9 both mask bits are set (as row 3 says).
+- S1 row 10: with the stand-in's word bit 40 clear (the S1 case) the table writes are plain writes with no read-back. "Read back what was written" is the stand-in's storage behaviour, not something the PROM checks in that pass.
 - S1 row 11: "A has no router" means no entry with part `0x239` in the configuration (a count in `0xffa5b5d0`), which holds for S1 and not for S2.
 - S2 row 6 (L1 mailbox): "reads of 0 are the cheapest answer" is a guess; the page elsewhere says the wait per request is unread. Treat it as a stand-in choice until `0xffa80dd0` is read.
 - `0x1_1007_1000`, `0x1_1001_0008` and `0x1_1001_0088` are written only when the error summary reads non-zero; a stand-in that always returns 0 never sees them.
 
-**Not checked.** The call sites of the router set-up routines `nl4r_init_global` and `nl4r_config_global` (so whether they run during discovery), the crawl routine `0xffa47290`'s own port test for router ports, the global barrier and `main_three`, the geoid hashing at `0xffa11ab0`, and the claim that A's `SCRATCH2` is `0x0410006c` (taken from another page). The `0x1_5003_03a0` flow-register mask values were read only from the decompile.
+**Not yet checked.** The call sites of the router set-up routines `nl4r_init_global` and `nl4r_config_global` (so whether they run during discovery); the crawl routine `0xffa47290`'s own port test for router ports; the global barrier and `main_three`; the geoid hashing at `0xffa11ab0`; the claim that A's `SCRATCH2` is `0x0410006c` (taken from another page). The `0x1_5003_03a0` flow-register mask values were read only from the decompile.
 
-Independent review of chips `2ff39a3` (the barrier section of this page and the `boot-sequence.md` changes). The reviewer wrote none of it. Method: `shub1snprom.bin` (sha256 `51ccf9ad...`) imported with the SN2 PROM profile of the IA-64 Ghidra module and decompiled whole; the decompiles and the `ia64-linux-gnu-objdump` listing came from an earlier run over the same image (hash checked), and the slot 5 and 6 bodies, which that run had no functions for, from a second Ghidra run seeded at their entry addresses. Every cited address re-read; call sites searched in the listing. Nothing was run.
-
-**Confirmed.** The wrappers `0xffa44710` and `0xffa44950` (record `+4` or `+8`, array `+0x20` or `+0x40`, partition byte at entry 0 `+0x35`, the gate `0xffa0ff30`, `cpu_bits` bit 4) and all eight call sites; that no call site tests the result; the tree barrier `0xffa42a30` row by row (sense from `0x1_5003_1570`, the two child flags `0x1_5003_13f0` and `0x1_5003_13d0` from the table at `0xffbdfbb0`, the release writes, the 240 s test on the awaited node's `0x1_5003_1580`, the two failure texts); the global barrier `0xffa43d20` and its wait `0xffa43670` (bit 17, no deadline, the `^C` exit, bits 41 and 39); the election `0xffa42640` (class 1, mask `0x810000`, scores 2 and 1, tie to the earlier list entry, the index stored as an array index so that index 0 is the local entry); the geoid compare `0xffa11ab0` as a three-way compare with the key order stated, and the insertion `0xffa450e0`; the flag decode (bit 22 to `0x800000`) and the three `0x810000` sites; the stage 0x23 walk, the latch `0xffa1a6d0` and the lock routines `0xffa0f1a0` and `0xffa0f650`; `0xffa44ba0` and its mapping to `cpu_bits` 13 to 15; the slot addresses 5 and 6 and their table (`0xffbd7c18`, entries `0xffbd7c40` and `0xffbd7c48`).
-
-**Corrected in this review.**
-- The interrupt scrub `0xffae3160` runs just before the first global barrier of `main_three`, not after it.
-- The master branch of the global barrier re-reads its own word before the clear write; and the partition scope filters by partition byte only when the byte is non-zero, which A's `0x0410006c` (bits 15:8 clear) makes a no-op in the global-barrier fallback.
-- A self-published stand-in with bit 22 is skipped by distribution only while its bit 40 is clear; with bit 40 set it is numbered and can be programmed. The wait loop also tests only entries whose bit 40 is clear.
-- When A is not first in list order the tree barrier roles swap (A writes the neighbour's flag and waits for its own `1570`); the boot-sequence text had only the A-root case.
-- The mapping of the two 4-bit geoid fields is established, not inferred.
-- The board walk reads bytes `+5` and `+9` and writes bit 3 of `+9`; it did not read "two bytes".
-- The latch's lock wait has no deadline.
-
-**The bit-22 claim.** It holds. Flag `0x800000` is set in the decode whatever the other bits; the election and both global-barrier loops skip entries with `0x810000`; the tree barrier walks only the election's array; the distribution and stage 0x23 skip the entry. The listing search for other readers (the `0x810000` constant, the flag accessor with index `0x18`, bit 23 tests near the flags offset) found none, but it is not exhaustive. The earlier statement it overturns ("no passive stand-in satisfies that") was about the bit-22-clear case and stays true for that case.
-
-**Not checked.** The bodies listed under "What slots 5 and 6 leave unread"; the `main_two` position of the elections relative to distribution (only the call order around `0xffa1b14c` was read); the nesting of `main_three` calls between `0xffad7436` and `0xffad766c` beyond the barrier and stage calls.
-
-Independent review of chips `792d8f5` (the 2026-11-21 amendments: the stub-run fold-in, the router mailbox section and the rows they touch). The reviewer wrote none of it. Method: `shub1snprom.bin` (sha256 `51ccf9ad...`) imported with the SN2 PROM profile of the IA-64 Ghidra module, every cited routine decompiled, `ia64-linux-gnu-objdump` for call sites and return addresses, and the data tables read as raw words from the image. The emulator-run observations themselves (counts, logged values) were not re-run and are taken from the commit as reported.
-
-**Confirmed.** The error-clear list `0xffbd8e18` (70 entries, terminated by a zero address; `NI0_LLP_ERR` `0x1_5000_0048` and `NI1_LLP_ERR` `0x1_5000_2048`, both value 0) and the 24-entry list `0xffbd93e0`; the writer `0xffae3f50` (the return address `0xffae4050` is the call to its store helper) and the two call sites `0xffa2389c` and `0xffa238bc` in slot 85 (`0xffa23850`) with the lists they load; the table-value rule of `0xffa5e880` (the entry is the route table's nibble, `VALID` for entry 0, a nibble other than `0xf` or the node's own entry in the local tables, for a nibble other than `0xf` only in the global tables; memory, I/O and processor tables take `nibble | nibble << 8`, so the node-end turn count 4 gives `0x0404`; the override tables are written 0) and the node-end count of `0xffa5e510` (0 for a router, else 4); the two multicast tables (`0xffbdfc90`: six entries `0x4e00`, `0x4e08`, `0x4e10`, `0x4e18`, `0x4e40`, `0x4f80` with the values in row 9; `0xffbdfcf0`: `0x4e00`, `0x4e08`) and their selection by bit 0 of the router record's flag halfword in `0xffa67cb0`; that the table writer loops over all eight port records with no link test (the only per-port test is record byte `+0x2b` bit 5, which builds a mask); the method slot numbers (`0x1d8` writer, `0x1f0` fence, `0x268` mailbox register map, from the descriptors in the table at `0xffbd8318`); the mailbox register map of `0xffa8ce60` (`(index xor 1) * 8 + 0x30`: 0 gives `0x38`, 1 `0x30`, 2 `0x48`, 3 `0x40`, with bit 38 set); the transmit routine `0xffa8d870` (reads `0x30`, sleeps 100 us while bit 0 is set, gives up the rest of the frame after 5,000,000 us) and `0xffa8d720` (eight bytes per word, first byte in bits 7:0, `0x7e` fill); the byte reader `0xffa8daa0` (index starts at 7 so the first byte is bits 7:0; writes 0 to `0x40` after the eighth) and the drain `0xffa8dff0`; the start-up write of 0 to `0x40` (`0xffa8e290`); the request wrapper `0xffa82c10` (50 transmitter tries 500 us apart then -26; 3,000,000 us wait; -24 calls the die routine `0xffad2cb0`) and the timer `0xffa0da70` (count times the period field, divided by 1000, microseconds); the die routine's write of `0x1_2000_0000`, the 300 ms wait and the park only when the processor is local (`0xffa9fc70`); the lock acquire `0xffa0f1a0` (word `0x1_5003_1540` through the global window, spin lock `0x1_101d_0188`, second read, return addresses `0xffa0f240` and `0xffa0f300`); the router lock reads `0x1038` and writes 0 to `0x1030` (`0xffa9a6f0`, `0xffa9a750`) with the 10 s limit in the fence and table writer; the crawl `0xffa47290` and step `0xffa45780` have no test of the port a node was reached on beyond record byte `+3` bit 0.
-
-**Corrected in this review.**
-- The derived `SCRATCH0` word when all three router requests fail was `0x0400044fffffffff`. `0xffa668b0` ORs the all-ones module id, slab `0xf` at bit 32 and slot `0xf` at bit 42 into `0x0400008000000000`: the word is `0x04003c8fffffffff` (`0x04003e8fffffffff` with bit 41). The old value contained no bit 39 and so contradicted the row's own "bits 58 and 39".
-- `nl4r_fence_ports` does not touch all eight port masks unconditionally: it touches `0x1003018` when bit 0 of its flag argument is set, and a mask `0x1003020 + 8 * i` only when bit 1 is set and bit `i` of its mask argument is set (the emulator run's mask was evidently all ones).
-
-**Not checked.** The emulator-run counts and logged values; the order and codes of the four mailbox requests (`0x0003`, `0x000e`, `0x0013`, `0x000e`); the `-2` result of the receiver `0xffa87830` and its use of the lock around each poll (the call to the lock acquire was not found in the listing's first calls of that routine); the interrupt scrub's processor-table entry; the flash probe callers; whether the insert method slot `0x1c8` clears record bit 0 for the arrival port (so "the crawl does not test the arrival port" is established for the two routines named only, and the hardware behaviour stays inferred, as the page says).
-
-Independent review of chips `f2d9873e`, 2026-11-23, of the sections "A second node that runs its own PROM" and "NUMAlink 3 router
-(part `0x3017`)". The reviewer wrote none of it. Method: `shub1snprom.bin` (sha256 `51ccf9ad...`) disassembled whole with
-`ia64-linux-gnu-objdump` (base `0xffa00000`); the runtime ELF inflated from the gzip stream at image offset `0x252000` and its
-relocations read for the three type tables. Nothing was run.
-
-**Confirmed.** The four part compares and addresses (`0x4363`, `0x3017`, `0x239`, `0x4422`; table array `0xffbd8a18`; "NL3router"
-at `0xffbb49e8`); the twelve direct callers of `0xffa0f7e0`; the immediate-compare list (every `12311` and `569` hit, including
-`0xffa5211c`, `0xffa5a44c`, `0xffb0f896`; the hits above `0xffc00000` are data); every NL3 slot entry named in the table
-(read from the type table at `0xffbd7f98`, null stub at `0xffa1a600`, no entry at `0x328`); the slot call sites listed under
-"Where each slot is called from" (the `adds` of the slot offset precedes each); the small bodies (`0x518` lock poll, `0x118`
-unlock, `0x10` bits 11:8, `0x20` bits 4:1, `0x100`, returns 256, 16, 8, 2, latency 3 or 255, register 0 bits 55:52 minus 1,
-port block `+0x8`, `0x240 + 8 * i`, divisor 13, the `0x50000` record constants, `0x330` and `0x338` offsets); first contact's
-constants (400, 7, `0xffeffffffff0fe01`, bit 4, `0x1000038`); the table writer's `0x80000000`, `0x2000`-class stores and
-`0x18` write; the runtime `chipfunc_nl3r` binding (only the listed slots bound, `0x108`, `0x148`, `0x170` unimplemented) and the
-33-entry validator table at runtime `0xa3f08` (loop bound 33). In the two-node section: the geoid decode of `0xffa8d120`
-(bits 18:16, 38:35, 34:26, 25:20, 15:8, bit 19, low byte `0x6c`, type 99), the module word packing of `0xffa7d010` and the fold
-of `5`, `o`, `m`, `@` in `0xffa7d510`, the compare mask `0xffffffffffff00ff` in `0xffa11ab0`, the L1 request codes (3, 14, 19, 9)
-at their sites, and the call sites in `main`. Grades fit.
-
-**Corrected.** The "Not checked" bullet inferred that a 3700 R-brick reports `0x3017` from "NUMAlink 3 cable". That cable is the
-control cable (p.33 Table 2-1, p.31) and the same guide names NUMAlink 4 for the internal channel; it is now unknown, with the
-route that settles it.
-
-**Not checked.** The NASID numbering walk of `0xffa4d390` beyond its constants (read only for the stride and offset names), the
-insert order of `0xffa450e0`, the bodies named "not read" on the page, and the `0xffa8cc50` to `0xffa91f90` UART framing.
+- The emulator-run counts and logged values; the order and codes of the four mailbox requests (`0x0003`, `0x000e`, `0x0013`, `0x000e`); the `-2` result of the receiver `0xffa87830` and its use of the lock around each poll (the call to the lock acquire was not found in the listing's first calls of that routine); the interrupt scrub's processor-table entry; the flash probe callers; whether the insert method slot `0x1c8` clears record bit 0 for the arrival port. So "the crawl does not test the arrival port" is established for the two routines named only, and the hardware behaviour stays inferred.
+- The bodies listed under "What slots 5 and 6 leave unread"; the `main_two` position of the elections relative to distribution (only the call order around `0xffa1b14c` was read); the nesting of `main_three` calls between `0xffad7436` and `0xffad766c` beyond the barrier and stage calls.
+- The NASID numbering walk of `0xffa4d390` beyond its constants (read only for the stride and offset names), the insert order of `0xffa450e0`, the bodies named "not read" on the page, and the `0xffa8cc50` to `0xffa91f90` UART framing.

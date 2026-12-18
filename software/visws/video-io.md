@@ -9,7 +9,7 @@ and holds the NTSC and PAL defaults) were read the same way where this page says
 **established** is read in full from the named function; **inferred** is a reasoned reading; **unknown** is not settled.
 Where a bit meaning is only the driver's own naming and use, the text says "software expectation".
 
-Earlier pages ([nt-drivers.md](nt-drivers.md#video-capture-and-output-sgilividsys-522), [the Lithium page](../../devices/lithium/README.md#window-offsets-beyond-the-audio-file-sgilividsys-522))
+Related pages ([nt-drivers.md](nt-drivers.md#video-capture-and-output-sgilividsys-522), [the Lithium page](../../devices/lithium/README.md#window-offsets-beyond-the-audio-file-sgilividsys-522))
 list the four windows, the control pairs and the register 0 to `0x11` use. This page adds the register contents, the DMA
 model, the interrupt path, the sync register, the NTSC and PAL timing, and the analogue front end.
 

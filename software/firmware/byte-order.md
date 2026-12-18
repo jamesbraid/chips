@@ -207,8 +207,8 @@ only, in cache-size code).
 - IP30 (21 images, 2.15 to 4.17): the reset path writes Config with `2` at `0xbfc0072c` (4.17) and never reads bit 15. Later copies of
   the reset code write Config at `0xbfc30504` and `0xbfc309b4`, and other Config writes sit at `0xbfc17644`, `0xbfc17660`, `0xbfc4b554`
   and `0xbfc4b570`. [The IP30 page](../../platforms/ip30/reset-byte-order.md) reads all of them (in 4.17 and 3.7): the writes replace
-  bits 2:0 or store a whole K0 value (2 or 3), none touches bit 15, and the word at `0xbfca5ee8` that an earlier pass listed as a
-  Config write is in a data region (its neighbours decode as noise), not code. The same page searches the 6.5.30 kernel, `symmon.IP30`,
+  bits 2:0 or store a whole K0 value (2 or 3), none touches bit 15, and the word at `0xbfca5ee8`, once listed as a
+  Config write, is in a data region (its neighbours decode as noise), not code. The same page searches the 6.5.30 kernel, `symmon.IP30`,
   `ide.IP30`, `sash64` and the `flash` tool, with positive controls: none sets or tests byte order, no HEART field is known to
   control it, and the `flash` tool has no mode-word option for this board (the options listed under the Origin family below do not
   apply to IP30). Where the mode word comes from is **unknown**; that page records what was tried and what would settle it. The
@@ -304,7 +304,7 @@ mode bits.
   unreferenced `ide.IP22` copy: inferred (a word-pattern search that cannot see a mask built another way, not a full decode).
 - **Loaders.** `sash` (the 32-bit `sash.ARCS`), `ide*`, `ideloader`, `symmon.IP27/IP35` and the IO6, IP26, IP27, IP28, IP30, IP32 and
   IP35 PROMs carry "WARNING: file loaded but not executed: opposite endian"; a byte search of `sash64` and `symmon.IP30` finds no such
-  string (the earlier list named both). In `ide.IP22` the print site is `0xa84fb270`, reached after a
+  string (one list had named both). In `ide.IP22` the print site is `0xa84fb270`, reached after a
   successful load when a global flag at `0xa8668a30` is non-zero; the endian comparison and the flag's meaning were not decoded.
   `sash` and `ideloader` also contain `swapendian`. So the shipped loaders know the difference between executables of the two orders
   and refuse the opposite one. The strings are established; the check itself is unread, so what it compares is unknown.

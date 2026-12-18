@@ -2,7 +2,7 @@
 
 What the SHub 1 firmware (`shub1snprom.bin`, SAL 5.04, snprom-10.54-70399, sha256 `51ccf9ad...3a34617`) does to bring up one
 node, a single SHub 1 with 2 GiB of local memory and no NUMAlink peer, far enough to pass memory initialisation, and what
-each hardware access has to return. It consolidates the reviewed reading in [boot-sequence.md](boot-sequence.md) and adds
+each hardware access has to return. It consolidates the reading in [boot-sequence.md](boot-sequence.md) and adds
 a re-read of the master election, the node-id register writer and the directory initialiser. Addresses are SAL_B
 addresses (base `0xffa00000`) unless stated; register addresses are SHub 1 node offsets (`0x1_xxxx_xxxx`), which the PROM
 reaches as `0x81_xxxx_xxxx` (local window) or `0x8_0000_0000 + (nasid << 38) + offset` (global window). "Linux name" is a
@@ -11,8 +11,8 @@ constant in Linux v5.3 `arch/ia64/include/asm/sn/shub_mmr.h`; where there is non
 
 **Grades.** *established*: the whole function was read and the statement follows from it. *inferred*: reasoned from part of
 a function, a call list, a trace of the image under assumed inputs, or a name; the reasoning is given. *unknown*: not
-settled. Statements marked "reviewed" were independently reviewed on [boot-sequence.md](boot-sequence.md); everything else here
-has not been. No register has a published specification, so no hardware reset value is established anywhere below.
+settled. Statements about the memory and SPD path were checked against the binary and match [boot-sequence.md](boot-sequence.md); everything else here
+has not been checked. No register has a published specification, so no hardware reset value is established anywhere below.
 
 ## Order of events
 
@@ -36,10 +36,10 @@ writes).
 
 ## 1. Memory and directory (MD) bring-up
 
-Facts in this section about the register list, the engine and the SPD bytes are the reviewed reading; the directory
+Facts in this section about the register list, the engine and the SPD bytes are the checked reading; the directory
 initialiser and the unit assignment are new here.
 
-**Sizing (established as the code, reviewed).** `mdir_fill_node_dimmcfg` (`0xffa77bb0`, phase 0x16) asks the L1 for the
+**Sizing (established as the code).** `mdir_fill_node_dimmcfg` (`0xffa77bb0`, phase 0x16) asks the L1 for the
 SPD of sixteen DIMMs (four banks of four slots, device id `8 + 8*(slot&1) + 2*bank + (slot>>1)`, ids 8 to 23) and marks a
 slot present on any success. A bank must have all four slots present or none ("DIMM groups must be plugged in sets of 4
 DIMMs"). Bank size in MB is `64 << (density index + rank code + 2)` (the PROM's arithmetic; the SPD layout itself is not
@@ -48,10 +48,10 @@ held here, so the MB meaning is inferred). A 2 GiB node is therefore one bank of
 memory on node").
 
 **Which SHub registers the sizing reads.** Only one: `0x1_1006_0500`, bits 1:0, read at `0xffa77e0c`, select the DRAM bus
-clock from a four-entry flash table (0 gives 200 MHz, 1 160, 2 133, 3 100; established, reviewed). The SPD bytes are never
+clock from a four-entry flash table (0 gives 200 MHz, 1 160, 2 133, 3 100; established). The SPD bytes are never
 read from a SHub register (section 2).
 
-**Controller programming (established as the register list and field positions, reviewed; values depend on the DIMMs).**
+**Controller programming (established as the register list and field positions; values depend on the DIMMs).**
 `0xffa76bf0` ("Initializing memory controller") reads then writes, in the MD block (offset bits 31:28 = 0, grouped by
 bits 19:16):
 
@@ -73,7 +73,7 @@ The 0x0003 and 0x0005 blocks are named in the PROM's error text as the directory
 (strings in the image, established as strings); that the two blocks are those ports is inferred from the Linux names.
 Every register in the table was a plain store in the trace and was never read back for a decision (inferred, trace).
 
-**The memory test and DRAM initialisation engine (established for the completion logic, reviewed).** One engine, started
+**The memory test and DRAM initialisation engine (established for the completion logic).** One engine, started
 by writing `0x1_0002_0080` (address or command word), `0x1_0000_0080` (0), `0x1_0000_00c0` (all ones), then
 `0x1_0002_0088` with bit 40 (go), operation code in bits 38:32, value in bits 30:0. `0xffa6fc60` polls `0x1_0002_0088`
 until `(value & 0x300_0000_0000) != 0x100_0000_0000`, with a deadline of 20,000,000 ticks of the clock at `0x1_101c_0000`
@@ -92,7 +92,7 @@ this page covers), `0xfface570` (the PROM-to-RAM copy) and `0xffb1a8c0`. So dire
 engine by value, with no separate ECC-initialise register seen (inferred: no other directory register is touched in the
 function). The two `0x..1000` registers are unnamed.
 
-**Block transfer zero fill (established logic, reviewed).** `memctl_mbist_credit_war` (`0xffa7a960`) programs the I/O
+**Block transfer zero fill (established logic).** `memctl_mbist_credit_war` (`0xffa7a960`) programs the I/O
 interface's block transfer engine 0 (IBLS0 at `0x8_01c1_0000 + (nasid << 38)`, that is II offset `0x41_0000`) with bit 20
 set and polls it to clear, 2,000,000-tick deadline. The PROM never checks that memory was zeroed.
 
@@ -103,8 +103,7 @@ is read; the tick rate was not measured).
 ## 2. DIMM identity: SPD only through the L1
 
 **Established.** The only path the PROM has to DIMM identity is the L1 request `0x0006` (EEPROM read): four integer
-arguments, device id, selector 4, byte offset 0, length 48, built by the shared reader at `0xffa84680` (reviewed, and
-confirmed here: it fixes selector 4, offset 0, length 48). The reply is status 0, an integer (the byte count) and a raw
+arguments, device id, selector 4, byte offset 0, length 48, built by the shared reader at `0xffa84680` (it fixes selector 4, offset 0, length 48). The reply is status 0, an integer (the byte count) and a raw
 byte string, copied into a 256-byte per-slot buffer. I found exactly one caller of `sysctl_eeprom_dimm` (`0xffa85470`,
 from `0xffa7bd60`, from `mdir_fill_node_dimmcfg`); `0xffa7bd60` compares the node id (`chipset_get_nasid`) with the target
 and calls the L1 reader on both branches, taking the handle from a different table slot for a node that is not the local one. No branch to a SHub register, an I2C master or a junk-bus device exists on the
@@ -114,7 +113,7 @@ the module type the L1 page calls F (an Opus TIO brick) and answers every other 
 holds the id table). The PROM's ids 14, 15, 22 and 23, which make up bank 3, therefore
 always fail on that brick, so bank 3 cannot be populated there (inferred from two readings).
 
-**Bytes to configuration (established, reviewed).** The PROM uses SPD bytes 5 (ranks), 31 (density), 9, 18, 23, 25 (CAS
+**Bytes to configuration (established).** The PROM uses SPD bytes 5 (ranks), 31 (density), 9, 18, 23, 25 (CAS
 latency and clock), 29 (tRCD) and 42 (tRFC) of the 48 it asks for; the other bytes may be anything. Each maps to a field
 of the table in section 1. A model of the L1 must return, for the four ids of bank 0 (8, 16, 9, 17), a 48-byte reply whose
 byte 5 is 1 or 2, byte 31 one of 0x10, 0x20, 0x40, 0x80, 0x01, 0x02, byte 18 a supported-latency mask, bytes 9, 23, 25 the
@@ -138,7 +137,7 @@ What an emulated L1 has to put in the SPD bytes so that SAL 5.04 sizes one bank 
 
 All sixteen are asked, in this order; the only caller of `mdir_fill_node_dimmcfg` passes a nonzero fourth argument, so each odd slot first runs two calls (`0xffa1f030`, `0xffa1f170`), which go through a method pointer in the chip object and were not resolved. The L1 answers ids 14, 15, 22, 23 as not present on a type `F` brick, so bank 3 is always empty there. A slot whose read returns 0 sets its bit in the bank's presence word; the bank is sized only if the word is 15.
 
-**How the reply is parsed (established, `0xffa82270`, with the chunk loop `0xffa843f0`).** The reader sends selector 4, offset 0 and length min(48, 64) = 48 in one request and hands the reply (class byte already dropped) to the parser with two expected arguments: one integer and one raw block. The parser reads the status from bytes 0 to 3 (big-endian); a nonzero status is returned as the error (status -106 is combined with a further four bytes). Then it reads the count from byte 4, which must be exactly 2 (otherwise -33). The first argument's tag must be `0x00`, followed by four bytes (any other tag gives -32). The second argument is a raw block: the parser takes the length from the low 7 bits of its tag byte, does not test bit 7, and copies that many bytes to the slot's 256-byte buffer (buffers are 256 bytes apart, 1024 per bank). The integer is the L1's "bytes left"; after the one request the reader finds that 48 bytes are done and does not use it. The slot reads as absent if any step fails: the caller treats only return 0 as success (a status -107 gives return code 3, everything else 1, and the caller does not tell them apart). I saw no length test (inferred: a reply shorter than 48 bytes leaves the buffer's earlier contents in the bytes after it, which the PROM would then read) and no SPD checksum test in the PROM (reviewed above); the checksum matters only because the L1 refuses a record with a bad one.
+**How the reply is parsed (established, `0xffa82270`, with the chunk loop `0xffa843f0`).** The reader sends selector 4, offset 0 and length min(48, 64) = 48 in one request and hands the reply (class byte already dropped) to the parser with two expected arguments: one integer and one raw block. The parser reads the status from bytes 0 to 3 (big-endian); a nonzero status is returned as the error (status -106 is combined with a further four bytes). Then it reads the count from byte 4, which must be exactly 2 (otherwise -33). The first argument's tag must be `0x00`, followed by four bytes (any other tag gives -32). The second argument is a raw block: the parser takes the length from the low 7 bits of its tag byte, does not test bit 7, and copies that many bytes to the slot's 256-byte buffer (buffers are 256 bytes apart, 1024 per bank). The integer is the L1's "bytes left"; after the one request the reader finds that 48 bytes are done and does not use it. The slot reads as absent if any step fails: the caller treats only return 0 as success (a status -107 gives return code 3, everything else 1, and the caller does not tell them apart). I saw no length test (inferred: a reply shorter than 48 bytes leaves the buffer's earlier contents in the bytes after it, which the PROM would then read) and no SPD checksum test in the PROM (see the SPD reader section below); the checksum matters only because the L1 refuses a record with a bad one.
 
 **The eight bytes (consumers established where read in full; meanings established by Micron datasheets for the values shown, see the note below the example).** Bytes 0 to 4, 6 to 8, 10 to 17, 19 to 22, 24, 26 to 28, 30, 32 to 41 and 43 to 47 are never read by the PROM and may hold anything; byte 63 matters only to the L1.
 
@@ -195,42 +194,38 @@ The PROM's own stand-in for a DIMM (the simulator path `0xffa7b940`, not reached
 - Bytes 9, 18, 23, 25, 31 and 42 match Table 17 (`0x50`, `0x1C`, `0x60`, `0x75`, `0x80`, `0x46`).
 - Table 17 gives `0x20`, `0x40`, `0x80` for 128, 256 and 512 MB per rank. The page's codes `0x10`, `0x01` and `0x02` are not in the datasheets.
 
-## Review (SPD contents)
+## SPD reader: checked facts and open items
 
-Independent review of the section "SPD contents for a 2 GiB node" as committed in chips `acf6511`. The reviewer wrote none of it. Method: `shub1snprom.bin` (SAL_B, sha256 `51ccf9ad...3a34617`, base `0xffa00000`) was disassembled with `ia64-linux-gnu-objdump` through the retools container and every function the section cites was read in full, with the predicate polarity of each compare followed. The L1 side was read in the ARM program `/stand/sysco/bin/l1` (package 4 of `l1-1.62.1.bin`, sha256 `22cb6287...`) with the retools decoder's ARM mode (Capstone), for the reply frame and the error statuses. No firmware bytes or listings are kept.
+Checked against `shub1snprom.bin` (SAL_B, sha256 `51ccf9ad...3a34617`, base `0xffa00000`), disassembled with `ia64-linux-gnu-objdump`. Every function the section cites was read in full, with the polarity of each compare followed. The L1 side was read in the ARM program `/stand/sysco/bin/l1` (package 4 of `l1-1.62.1.bin`, sha256 `22cb6287...`) with the retools decoder's ARM mode (Capstone), for the reply frame and the error statuses. No firmware bytes or listings are kept.
 
-**Confirmed (re-read in the binary).**
+**Checked and matching.**
 
 - Id order: `0xffa77bb0` runs bank 0 to 3 outside and slot 0 to 3 inside, calling `0xffa7bd60`, which passes slot >> 1, slot & 1 and the bank to `0xffa85470`; that function builds `8 + 8*(slot & 1) + 2*bank + (slot >> 1)`. Bank 0 is 8, 16, 9, 17. Buffers are `bank*1024 + slot*256`. The presence bit is set when the read returns 0.
 - Reply parser `0xffa82270`: status from bytes 0 to 3 big-endian; the count byte 4 is compared after the loop with the expected count, so exactly 2 is required (else -33); the integer needs tag `0x00` then four bytes (else -32); the raw length is the tag byte masked with `0x7f`, no test of bit 7 and no bound against the 256-byte buffer (the `0x80` it tests is in the caller's expected-type word).
 - The integer is parsed but unused for this call: the chunk loop `0xffa843f0` takes min(remaining, 64) = 48, and after the reply tests only its own remaining count (48 - 64 < 0). The "bytes left" cell is read back only when more than 64 bytes are asked. The L1's value 208 = 256 - 0 - 48 is correct and is needed only because the parser demands an integer and a raw block (count 2).
 - Per-byte consumers: `0xffa7b310` (byte 5: 1 gives rank code 0, 2 gives 1, else -1; all four slots must agree), `0xffa7b1b0` (byte 31: `0x10`, `0x20`, `0x40`, `0x80`, `0x01`, `0x02` give 0 to 5, else 7; minimum over the four slots), `0xffa7afd0` (bytes 18, 9, 23, 25: every branch polarity matches the section, including the override order 3, 2, 1 and the returns of 3 or 2 with a diagnostic when nothing matches, -1 when neither bit 4 nor bit 3 is set), `0xffa7b410` (byte 29 to `100*(b>>2) + 25*(b&3)`, ceiling division by the period 10000/MHz*10, cut to 4, raised to 2), `0xffa7b6c0` (byte 42, maximum over present slots, divided by 5 with the multiply-shift for x/5), `0xffa7b7e0` (period codes `0x75`, `0xa0`, `0x63`, `0x50`, else 0; maximum latency index over present slots starting at 1).
-- Size: `64 << (density + rank + 2)` at `0xffa78060` to `0xffa78080`; one 2048 MB bank for byte 31 = `0x80`, byte 5 = 1. The sum into the node total is now read (see fix 2).
+- Size: `64 << (density + rank + 2)` at `0xffa78060` to `0xffa78080`; one 2048 MB bank for byte 31 = `0x80`, byte 5 = 1. The sum into the node total is `0xffa782c0` (loop `0xffa783d0`): it adds each bank's size to the node total at offset 32, for banks whose present flag is set and whose density field in `0x1_0001_0010` is not 7.
 - Checksum bytes of the example: bytes 5, 9, 18, 23, 25, 29, 31, 42 are `0x01 + 0x50 + 0x1c + 0x60 + 0x75 + 0x48 + 0x80 + 0x46 = 0x250`, low byte `0x50`, so byte 63 = `0x50` holds only if every other byte of 0 to 62 is 0, as the example says.
 - L1 side, ARM `0xc9658`: the five checks in the section's order; the frame writer `0xc3f64` writes `0x20 | index`, status, a count byte incremented per argument including a dropped one, integer tag 0, raw tag `0x80 | n` with the guard `len + n <= 127` (116 at length 11 after the status and integer), integer guard `len + 5 <= 127`; the loader `0x12e5c0` sums bytes 0 to 62 (the loop runs 0 to `0x3e`) and compares byte 63. Statuses -100, -104, -105, -107 are `0xffffff9c`, `0xffffff98`, `0xffffff97`, `0xffffff95`.
+- Timing index map (`0xffa76630`): 200 MHz index 1, 2, 3 give 6, 7, 8, and 160 MHz gives 3, 4, 5; 133 MHz index 1, 2 give 1, 2; 100 MHz index 1 gives 0. The worked example uses timing index 8 (the table row has its valid halfword set; row 3, the 160 MHz latency index 1 case, has it clear).
+- tRFC: the code is a lower bound, `max(byte42 / 5, 14)`, not a cap. Bytes up to `0x45` give 14; `0x46` also gives 14.
+- tRCD: `0xffa7b410` always returns 3. After the clamp to 2..4 and the equality check, a count other than 3 prints "INFO: tRCD setting %d is not supported.  Setting tRCD to 3." The worked example's 4 clocks is therefore the pre-forced count; the node runs tRCD 3.
+- The helper `0xffad2c50` is not a halt.
+- The two calls for odd slots run because the only caller passes a nonzero fourth argument. They go through a method pointer and their targets are unresolved.
+- The partial-bank reset to 0 is established (`0xffa76290` returns 0). `0xffa7b7e0` returns the latency index and derives the period code itself.
 
-**Mechanical fixes made in this review (this page).**
+**Open items.**
 
-1. Timing index map (`0xffa76630`): 200 MHz index 1, 2, 3 give 6, 7, 8 and 160 MHz gives 3, 4, 5; the page had them swapped. 133 MHz index 1, 2 give 1, 2 and 100 MHz index 1 gives 0. The example now says timing index 8 (the table row has its valid halfword set; row 3, the 160 MHz latency index 1 case, has it clear).
-2. The sum over banks is now established (`0xffa782c0`, loop `0xffa783d0`): it adds each bank's size to the node total at offset 32, for banks whose present flag is set and whose density field in `0x1_0001_0010` is not 7.
-3. tRFC: the code is a lower bound, `max(byte42 / 5, 14)`, not a cap. Bytes up to `0x45` give 14; `0x46` also gives 14.
-4. tRCD: `0xffa7b410` always returns 3. After the clamp to 2..4 and the equality check, a count other than 3 prints "INFO: tRCD setting %d is not supported.  Setting tRCD to 3." The worked example's 4 clocks is therefore the pre-forced count; the node runs tRCD 3.
-5. The helper at `0xffad2c50` is read: it is not a halt (see the text now on the page).
-6. The two calls for odd slots run because the only caller passes a nonzero fourth argument; they go through a method pointer and stay unresolved. The page said only that they were not read.
-7. The partial-bank reset to 0 is established (`0xffa76290` returns 0). `0xffa7b7e0` returns the latency index and derives the period code itself.
-
-**Findings not fixed.**
-
-1. Example byte 29 gives the INFO line above. Byte 29 = `0x3c` (15 ns, 3 clocks at 5.00 ns) avoids it, which moves byte 63 to `0x44`. The example works either way, so the values are unchanged.
+1. The example's byte 29 (`0x48`) gives the INFO line above. Byte 29 = `0x3c` (15 ns, 3 clocks at 5.00 ns) avoids it, which moves byte 63 to `0x44`. The example works either way, so its values are unchanged.
 2. The tRCD mismatch route (and the same helper from the bank-order diagnostics at `0xffa764a0`) clears processor-ready bits 29:26 of `0x1_5003_1550` and sets bit 39 of `0x1_101d_0080`. The helper's logging branch (taken only for one chip-object type) was not followed to its end, and whether any later stage stops on this was not traced. Identical DIMMs never reach it.
 3. A bank with an unrecognised byte 31 gets a huge size (`64 << (7 + rank + 2)`) in the size array and a present flag; it drops out of the sum only through the density field 7 in `0x1_0001_0010`. That register must hold what the PROM writes (it is written by code not read here; the section's register table says storage).
 4. SPD meanings: the JEDEC DDR SDRAM SPD standard (JESD21-C) was searched for in the SGI printed manuals and the Linux history tree and not found; the other sources were not enumerated. The grades stay inferred. For what it is worth, byte 18's bits as CAS masks and bytes 9, 23, 25 as periods in 4.4-bit coding agree with the usual DDR SPD layout, and the PROM's density coding (`0x80` for 512 MB per DIMM with one rank) matches how DDR modules are usually coded; that is memory, not a cited source.
 5. Timing table rows other than the valid halfword (offset 26) were not decoded.
 6. What the two odd-slot calls do on hardware is unknown.
 
-**Not checked.** The writer of `0x1_0001_0010` (`0xffa76bf0`), `0xffa6de80`, the diagnostic path of `0xffa73bd0`, the simulator path `0xffa7b940`.
+**Not yet checked.** The writer of `0x1_0001_0010` (`0xffa76bf0`), `0xffa6de80`, the diagnostic path of `0xffa73bd0`, the simulator path `0xffa7b940`.
 
-**Cleared scope.** The id formula and order, the parser rules, the eight byte consumers, the density, rank, latency, tRCD, tRFC and size arithmetic, the sum into the node total, the 2 GiB worked example as corrected (CAS index 3, timing index 8, tRCD 3 after forcing, tRFC 14, node size 2048 MB). Not cleared: the JEDEC meanings of the bytes (inferred) and the grades on item 2 and 3 above.
+**Checked and matching (scope).** The id formula and order, the parser rules, the eight byte consumers, the density, rank, latency, tRCD, tRFC and size arithmetic, the sum into the node total, and the 2 GiB worked example (CAS index 3, timing index 8, tRCD 3 after forcing, tRFC 14, node size 2048 MB). Open: the JEDEC meanings of the bytes (inferred), and the grades of open items 2 and 3.
 
 ## 3. NASID and role
 
@@ -260,22 +255,22 @@ this is read from the default initialisations at `0xffa4d3c0` and `0xffa4d3d6` o
 present processors; (3) sets bit `26 + slice` of the scratch word `0x1_5003_1550` for the running processor
 (`0xffa0eae0`, a read-modify-write under the lock at `0x1_101d_0200` and `_0208`); (4) waits, in 500-tick steps up to 5,000,000
 ticks, until those bits are set for every other present processor; (5) later `0xffa0ff30` returns 1 for the processor
-whose number is lowest among the set bits (reviewed). With no other processor present the loop ends at once and the
+whose number is lowest among the set bits. With no other processor present the loop ends at once and the
 single processor is the node's master. The lock is taken by reading `0x1_101d_0208` and treating zero as acquired (retry
 with a back-off until a deadline of 1,000,000 ticks, after which it writes zero to `0x1_101d_0200` and keeps polling), released by
 writing zero to `0x1_101d_0200` (`0xffa0ed30`, `0xffa0ee40`; the
 function that sets the bit under the lock is `0xffa0e740`). Whether a read of the register has a side effect in the
 chip is unknown; a plain register that always reads zero satisfies the code.
 
-**Node election before that (reviewed).** SAL_A writes `0x1_101d_0088` and reads `0x1_101d_0080`; the single processor
+**Node election before that.** SAL_A writes `0x1_101d_0088` and reads `0x1_101d_0080`; the single processor
 must read back what it wrote at `0x88`. The relation of the two registers is unknown ([boot-sequence.md](boot-sequence.md#sal_a-on-shub-1)).
 
 **Role from the system controller.** The PROM does not decide master role from a NUMAlink register. Single-node
 discovery depends on bit 11 of the debug-switch word the L1 returns for request `0x0001`. A blank L1 returns 0
-(sysco L1 settings note, reviewed), so the PROM takes the route that reads the node's own NI registers, below. Processor
+(sysco L1 settings note), so the PROM takes the route that reads the node's own NI registers, below. Processor
 presence comes from request `0x0010` (the presence word must have bit 0 set or the PROM stops at 0x87).
 
-**NI reads with no link (reviewed, established).** Per port p = 0, 1, `shub_port_status` reads
+**NI reads with no link (established).** Per port p = 0, 1, `shub_port_status` reads
 `0x1_5000_0048 + p*0x2000` (if bit 27 is set it writes the value back with bit 27 clear and reads again; still set means
 no link and no message), then `0x1_5000_0000 + p*0x2000`, whose bits 3:0 must be 9 for a link. Any other value fails the
 port with "shub_port_status ... failed" and discovery goes on. `0x1_5000_1040 + p*0x2000 + 16*i` (i = 0 to 3) is read
@@ -283,7 +278,7 @@ only after nibble 9, re-reading while bits 22:16 are zero and failing after 128 
 reached. A no-peer model therefore returns anything but 9 in bits 3:0 of `0x1_5000_0000` and `0x1_5000_2000`, and a value
 with bit 27 clear in `0x1_5000_0048` and `0x1_5000_2048`. If a model returned 9 it would have to answer the
 `0x1_5000_1040` registers with a non-zero bits 22:16 within 128 reads. Both ports "not connected" makes the crawl visit
-nothing and the one-entry record is the node itself, with the same continuation as the skip route (inferred, reviewed).
+nothing and the one-entry record is the node itself, with the same continuation as the skip route (inferred).
 The word at `0x1_101d_0080` is read by the chip operation at `0xffa959d0` and, if zero, discovery prepares it with bit 39
 set and bits 55:54 (the link mask) left 0.
 
@@ -305,7 +300,7 @@ for a decision except where noted:
 | `0x1_2005_0300`, `0x1_2000_0180`, `0x1_2006_0100`, `_0180`, `_0200` | `0xffa24510`, `0xffa245f0`, `0xffa25460` (reached through tables; order not located) | write low 7 bits of an argument with bit 63 to `0x1_2005_0300`, OR bit 63 into `0x1_2000_0180`; read the three `0x1_2006_xxxx` registers | `SH1_PI_CAM_CONTROL` (`0x1_2005_0300`) |
 | `0x1_1005_0608` then `0x1_2007_0200` | `pio_wt_st_force_err` (`0xffa24cc0`, early in `main_two`) | store, then spin until bit 0 or bit 2 of the status is set; clear through the alias at `0x..0208` | `SH1_PIO_WRITE_STATUS_0` and `_ALIAS` |
 
-The graded parts: the SAL_A rows and the progress rows are established (reviewed). The `0xffa976e0` row is established as
+The graded parts: the SAL_A rows and the progress rows are established. The `0xffa976e0` row is established as
 code; that it re-arms an error mask is inferred from the progress codes 0x59 and 0x5a it writes and the revision split
 (the same split as `0x4047` and `0x4045` in section 1, suggesting two chip revisions with different error bit sets).
 The PI rows through tables are established as accesses and unknown as to when they run and what the bits mean.
@@ -335,13 +330,13 @@ uses before the controller is up is RAM-less cache preload at `0x1000000`, see [
 | `0x1_5003_1500`..`_1590` scratch | all progress and master code | plain 64-bit storage; zero at start | inferred (what the PROM reads is what it wrote) |
 | `0x1_2002_0080` | `0xffa11560` | bit n = 0 for each slice other than the PROM's own, or 1 where a second processor exists | inferred (meaning) |
 | `0x1_2007_0200` PIO status | `0xffa24cc0` | bit 0 or 2 set after the forcing store, count field all ones when idle, cleared by a write to the alias | inferred (trace) |
-| `0x1_5000_0000`, `0x1_5000_2000` (NI ports) | `0xffa5cf40` | bits 3:0 not 9 | established (reviewed) |
-| `0x1_5000_0048`, `0x1_5000_2048` | `0xffa5cf40` | bit 27 clear | established (reviewed) |
-| `0x1_5000_1040`, `+0x2000` | not reached | only with nibble 9: bits 22:16 non-zero within 128 reads | established (reviewed) |
+| `0x1_5000_0000`, `0x1_5000_2000` (NI ports) | `0xffa5cf40` | bits 3:0 not 9 | established |
+| `0x1_5000_0048`, `0x1_5000_2048` | `0xffa5cf40` | bit 27 clear | established |
+| `0x1_5000_1040`, `+0x2000` | not reached | only with nibble 9: bits 22:16 non-zero within 128 reads | established |
 | `0x7_fed0_0000 + n*0x10000` LEDs | every progress code | writes accepted | established |
-| L1 `0x0001` debug switches | phase 0x0e | any non-negative integer; bit 11 set skips NUMAlink discovery, 0 reads the NI | established (reviewed) |
-| L1 `0x0010` presence | phase 0x10 | presence word bit 0 set | established (reviewed) |
-| L1 `0x0006` DIMM read | phase 0x16 | four consistent 48-byte SPDs for ids 8, 16, 9, 17; error for the other twelve ids | established (reviewed) |
+| L1 `0x0001` debug switches | phase 0x0e | any non-negative integer; bit 11 set skips NUMAlink discovery, 0 reads the NI | established |
+| L1 `0x0010` presence | phase 0x10 | presence word bit 0 set | established |
+| L1 `0x0006` DIMM read | phase 0x16 | four consistent 48-byte SPDs for ids 8, 16, 9, 17; error for the other twelve ids | established |
 
 ## Unknowns
 
@@ -352,46 +347,42 @@ uses before the controller is up is RAM-less cache preload at `0x1000000`, see [
 - Which NASID `intcon_assign_numbers` finally writes for one node (the default reading says 0, whole function unread).
 - Whether the real L1 returns SPD for ids 14, 15, 22, 23 on any brick type.
 
-## Review
+## Bring-up registers: checked reads and open items
 
-Independent review of `node-bringup.md` as committed in chips `c5b1e2e`. The reviewer wrote none of it. Method: the SAL_B image `shub1snprom.bin` (SAL 5.04, sha256 `51ccf9ad...3a34617`, base `0xffa00000`) was disassembled with `ia64-linux-gnu-objdump` through the retools container and every "must return" row was re-read at its read site, with the branch on each polarity followed to the other value. Linux v5.3 `arch/ia64/include/asm/sn/shub_mmr.h`, `arch/ia64/sn/kernel/setup.c`, `arch/ia64/include/asm/sn/addrs.h` and `arch/ia64/sn/kernel/sn2/sn_hwperf.c` were fetched as single files for the grades. The sysco page `software/firmware/l1/sn2-prom-link-1.62.1.md` was read for the L1 device-id table. No PROM bytes or listings are kept.
+Checked against the SAL_B image `shub1snprom.bin` (SAL 5.04, sha256 `51ccf9ad...3a34617`, base `0xffa00000`), disassembled with `ia64-linux-gnu-objdump`. Every "must return" row was read at its read site, with the branch on each polarity followed to the other value. Linux v5.3 `arch/ia64/include/asm/sn/shub_mmr.h`, `arch/ia64/sn/kernel/setup.c`, `arch/ia64/include/asm/sn/addrs.h` and `arch/ia64/sn/kernel/sn2/sn_hwperf.c` were fetched as single files for the grades. The sysco page `software/firmware/l1/sn2-prom-link-1.62.1.md` was read for the L1 device-id table. No PROM bytes or listings are kept.
 
-**Confirmed (re-read in the binary).**
+**Checked and matching.**
 
 - `chipset_get_nasid` (`0xffa0dcf0`): one 64-bit load of `0x81_1006_0580` with the interrupt-collection state saved and restored, then `extr.u` of bits 42:32. Revision test: `0xffa962b0` and `0xffa77390` extract bits 31:28 and branch on `2 < rev` (unsigned), selecting `0x3b03f7` against `1009` and `0x4047` against `0x4045`.
-- `0x1_1006_0500` bits 1:0 (`0xffa77e0c`): `and r8=3`, index into a table of 16-bit words that holds 200, 160, 133, 100 (checked at the table). Any of the four values is accepted; what changes is the timing-index map `0xffa76630`: 100 MHz maps only CL 2.0; 133 MHz CL 2.0 and 2.5; 160 and 200 MHz all three, others give a printed warning ("not supported", "timing parameters unknown") and the run goes on. The "supported set" sentence on this page is therefore right as a statement of what avoids the warning.
+- `0x1_1006_0500` bits 1:0 (`0xffa77e0c`): `and r8=3`, index into a table of 16-bit words that holds 200, 160, 133, 100 (checked at the table). Any of the four values is accepted; what changes is the timing-index map `0xffa76630`: 100 MHz maps only CL 2.0; 133 MHz CL 2.0 and 2.5; 160 and 200 MHz all three, others give a printed warning ("not supported", "timing parameters unknown") and the run goes on. The "supported set" sentence on this page is right as a statement of what avoids the warning.
 - Engine poll `0xffa6fc60`: the first loop leaves when bits 41:40 of `0x1_0002_0088` are not `01`; bit 40 set with bit 41 clear is busy. After the exit the register is read again: bit 40 clear returns 0; bit 40 still set (bits 41:40 = `11`) is written back with bit 40 cleared and bit 40 is polled to clear, with the same deadline. A timeout in either loop returns -3. The default deadline `0x1312d00` (20,000,000) is used when the timeout argument is zero. The go word is `(value & 0x7fffffff) | op << 32 | bit 40`, preceded by stores to `0x1_0002_0080`, `0x1_0000_0080` (0) and `0x1_0000_00c0` (all ones). So a register that never clears bit 40 gives "MBIST TIMEOUT" after the deadline; a register that clears it at once and never sets bit 41 passes.
 - `memctl_write_dir_access` (`0xffa6b060`): `value << 55` stored to `0x1_0003_1000` and `0x1_0005_1000` of the node, engine operation 64, deadline `0x1312d00`, failure on -3 or bit 41. It does not test bit 36 of `0x1_0000_0080` (only operation 16 does).
-- Block transfer zero fill (`0xffa7a960`): IBLS0 at `0x8_01c1_0000 | nasid << 38`, written with bit 20 plus a length, polled with `(value & 0x100000) == 0` to leave, deadline now + 2,000,000. Polarity as the page says: bit 20 must read 0.
-- SPD path: `0xffa85470` has one direct caller (`0xffa7bef0`, in `0xffa7bd60`), `0xffa7bd60` has one (`0xffa77cd0`), `0xffa84680` has one (`0xffa854f0`). None of the three has a function descriptor anywhere in the image (searched for the eight-byte address), so there is no indirect route. `0xffa84680` fixes selector 4, offset 0 and length 48 (the request carries at most 64 bytes per chunk; I saw no SPD checksum test in the reader). The device id is `8 + 8*(slot & 1) + 2*bank + (slot >> 1)` (outer loop bank, inner loop slot, checked at `0xffa85480`), giving 8, 16, 9, 17 for bank 0 and 14, 22, 15, 23 for bank 3. The L1 table in the sysco page serves 8 to 13 and 16 to 21 and answers every other id as not present.
+- Block transfer zero fill (`0xffa7a960`): IBLS0 at `0x8_01c1_0000 | nasid << 38`, written with bit 20 plus a length, polled with `(value & 0x100000) == 0` to leave, deadline now + 2,000,000. Bit 20 must read 0.
+- SPD path: `0xffa85470` has one direct caller (`0xffa7bef0`, in `0xffa7bd60`), `0xffa7bd60` has one (`0xffa77cd0`), `0xffa84680` has one (`0xffa854f0`). None of the three has a function descriptor anywhere in the image (searched for the eight-byte address), so there is no indirect route. `0xffa84680` fixes selector 4, offset 0 and length 48 (the request carries at most 64 bytes per chunk; no SPD checksum test in the reader). The device id is `8 + 8*(slot & 1) + 2*bank + (slot >> 1)` (outer loop bank, inner loop slot, checked at `0xffa85480`), giving 8, 16, 9, 17 for bank 0 and 14, 22, 15, 23 for bank 3. The L1 table in the sysco page serves 8 to 13 and 16 to 21 and answers every other id as not present.
 - SPD bytes: `0xffa7b1b0` maps byte 31 (`0x10`, `0x20`, `0x40`, `0x80`, `0x01`, `0x02`, anything else is 7, empty) to density index 0 to 5 and takes the minimum over the four slots; `0xffa7b310` maps byte 5 (1 to rank code 0, 2 to rank code 1, anything else -1) and requires all four slots to agree; `0xffa7afd0` uses byte 18 bits 4, 3, 2 (CL 3.0, 2.5, 2.0) with bytes 9, 23, 25 against the bus period code (`0x75` at 133 MHz, `0xa0` at 100, `0x63` at 160, `0x50` at 200; `0xffa7b7e0`). Bank size `64 << (index + rank code + 2)` MB: index 3 and rank code 0 gives 2048 MB for four DIMMs, as the page says. The simulator path (`0xffa7b940`, reached only from the CPU ID test) fabricates SPD data and is not on the real path.
 - Local master `0xffa99cf0`: `0xffa11560(nasid, slice)` reads `0x9_2002_0080 | nasid << 38` (so offset `0x1_2002_0080`) and returns `(value >> slice) & 1`; a set bit counts the slice as present, and the PROM's own slice is counted without a read. The loops on `0x1_5003_1550` are as described: the processor sets bit `26 + slice` under the lock, waits in 500-step delays up to 5,000,000 and goes on after the deadline.
-- Lock: read of `0x1_101d_0208`, zero is acquired; release is a store of zero to `0x1_101d_0200` (`0xffa0ee40`). See the fix below.
+- Lock: `0xffa0ed30` reads its first argument (callers pass `0x1_101d_0208`), and zero is acquired. It writes zero to its second argument (`0x1_101d_0200`) on release and when its one-second deadline expires. The release entry is `0xffa0ee40`.
 - SAL_A election (`0xffc4e970`): the processor stores slice + 1 (CR.LID bits 26:23, plus one) to `0x1_101d_0088`, reads `0x1_101d_0080`, and is the winner only if the two are equal; the winner zeroes `0x1_5003_1550`, `_1540`, `_1560` and writes 1 to `0x1_1006_0480`. `0xffc4e740` (the winner) read-modify-writes `0x1_101d_0100` bits 41:39 to 7.
 - NI port status `0xffa5cf40`: `0x1_5000_0048 + p*0x2000` bit 27 handled as the page says. Return values are 1 (link up), 0 (bit 27 still set after the clear write, no message) and -1 (nibble not 9, read error, or 128 zero reads of the `0x1_5000_1040` field). The port-mask builder (`0xffa5d6a0`) ORs the result in for results of zero or more, and on -1 prints and goes to the next port.
 - `0xffa95a30`: read-modify-write of `0x1_1006_0580`, bits 42:32 replaced by the second argument, bits 45:44 set to 0, 1, 2, 3 by 31, 63, 127 on the third argument (after clearing bits 10:9 and halving), bits 52:48 to 1, 2, 4, 8, 16 by 63, 127, 255, 511 on the fourth.
 - Chip identification check (`0xffa959a0`): zero-extends a 16-bit argument and returns 1 for 17251 (`0x4363`), else 0; `chipset_init_chip` stores bits 27:12 of the read of `0x1_0000_0000` as the part number and bits 31:28 as the revision.
+- The bit 36 of `0x1_0000_0080` is read after every engine run in the memory-test loop (`0xffa702c0`, failure if set), and again in the error report (`0xffa72500`), which then reads `0x1_0000_00b8`.
+- `0xffa7bd60` calls the L1 reader on both the local and the remote branch, with a different handle.
+- The L1 id table is for the module type F (an Opus TIO brick), not a "compute brick".
+- The LEDs at `0x7_fed0_0000 + n*0x10000` have Linux names, `SH1_REAL_JUNK_BUS_LED0` to `LED3` (`0x7fed00000UL`, steps of `0x10000`).
 
-**Mechanical fixes made in this review (this page).**
+**Open items.**
 
-1. The lock read is at `0x1_101d_0208`, not `0x1_101d_0200`. `0xffa0ed30` reads its first argument (callers pass `_0208`) and writes zero to its second (`_0200`), both on release and when its one-second deadline expires. The text, the table row and the unknowns list now say so.
-2. Bit 36 of `0x1_0000_0080` is read after every engine run in the memory-test loop (`0xffa702c0`, failure if set), not only in the error report; the table row and the engine paragraph say so. The error report (`0xffa72500`) reads it again and then `0x1_0000_00b8`.
-3. `0xffa7bd60` calls the L1 reader on both the local and the remote branch (different handle); the page said only the local branch.
-4. The L1 id table is for the module type the sysco page names F (an Opus TIO brick), not a "compute brick".
-5. The LEDs at `0x7_fed0_0000 + n*0x10000` have Linux names, `SH1_REAL_JUNK_BUS_LED0` to `LED3` (`0x7fed00000UL` and steps of `0x10000`); the page said none.
-
-**Findings not fixed.**
-
-1. Time units. Every deadline on this page (20,000,000; 2,000,000; 1,000,000; 5,000,000; the 500 steps) is in microseconds, not RTC ticks. `0xffa0da70` converts the RTC count to microseconds with a period read from `0x1_1006_0280` bits 13:4 (`0xffa0da00`: nanoseconds = 10 * field + 10, then count * nanoseconds / 1000), and the delay routine (`0xffa0db90`) scales its argument back the same way. The page's "tick rate was not measured" and the `SH1_RTC` row need a companion row for `0x1_1006_0280` (unnamed in Linux v5.3): with a read of zero the PROM assumes a 10 ns RTC period, so the RTC must advance at 100 MHz or every deadline stretches by the ratio. Established as code; the register's meaning is inferred.
+1. Time units. Deadlines on this page (20,000,000; 2,000,000; 1,000,000; 5,000,000; the 500 steps) are microseconds, not RTC ticks. `0xffa0da70` converts the RTC count to microseconds with a period read from `0x1_1006_0280` bits 13:4 (`0xffa0da00`: nanoseconds = 10 * field + 10, then count * nanoseconds / 1000), and the delay routine (`0xffa0db90`) scales its argument back the same way. The register `0x1_1006_0280` has no Linux v5.3 name (see item 7). With a read of zero the PROM assumes a 10 ns RTC period, so the RTC must advance at 100 MHz or every deadline stretches by the ratio. Established as code; the register's meaning is inferred.
 2. Block transfer is conditional. `0xffa7a960` loops over the four banks of the node's configuration, takes the first bank whose flag word has bit 0 set (halfword at `+4 + 8*bank` of a structure passed in) and zero-fills only that one; if no bank is flagged it returns without touching IBLS0. On timeout it prints and re-issues the transfer with no exit. The flag's origin, and so when a single node with one bank is flagged, was not traced.
-3. NASID assignment is not settled. The page's "default reading says 0" holds as far as I read: `0xffa4d3a0` to `0xffa4eb40` reads `NASIDOffset` (default 0) and `NASIDStride` (default 2) at `0xffa4e980` to `0xffa4eb30` only when bit 5 of the debug-switch word is clear. Nodes whose record flag at `+91` bit 0 is set are first converted to numbers by `(nasid - offset) / stride` (signed divide at `0xffa149c0`) and mark that number used; new numbers are the lowest free value stepping by 2 (SHubs even), and the NASID stored in the record is `number * stride + offset | (number & 1)` (`0xffa4e070`). So the first SHub with nothing preassigned gets number 0 and NASID 0. This function does not write `0x1_1006_0580`; the one direct call of the writer (`0xffa5f840`, inside `0xffa5e880`) passes the first halfword of that function's first argument as the NASID, so a single node ends up with whatever id its handle carries. I did not read `0xffa4e0a0` to `0xffa4e850` or the construction of the handle, so whether a power-on NASID other than 0 is renumbered is unknown. A model that reads zero at reset avoids the question.
-4. `0x1_101d_0100`. The write of bits 41:39 = 7 by the SAL_A winner is confirmed. I found no reader that tests those bits for 7 and ties them to the L1 UART start: the SAL_B reader I found (`0xffa94460`) takes bits 15:8, and the functions that compare a 3-bit field at bit 39 with 7 (`0xffa93c70`, `0xffa8c400`) read registers built from a computed address and were not shown to be this one. The "must read 7" requirement is unconfirmed, and the row's grade is inferred, not established. A plain storage register satisfies it either way.
+3. NASID assignment is not settled. The page's "default reading says 0" holds as far as I read: `0xffa4d3a0` to `0xffa4eb40` reads `NASIDOffset` (default 0) and `NASIDStride` (default 2) at `0xffa4e980` to `0xffa4eb30` only when bit 5 of the debug-switch word is clear. Nodes whose record flag at `+91` bit 0 is set are first converted to numbers by `(nasid - offset) / stride` (signed divide at `0xffa149c0`) and mark that number used; new numbers are the lowest free value stepping by 2 (SHubs even), and the NASID stored in the record is `number * stride + offset | (number & 1)` (`0xffa4e070`). So the first SHub with nothing preassigned gets number 0 and NASID 0. This function does not write `0x1_1006_0580`; the one direct call of the writer (`0xffa5f840`, inside `0xffa5e880`) passes the first halfword of that function's first argument as the NASID, so a single node ends up with whatever id its handle carries. `0xffa4e0a0` to `0xffa4e850` and the construction of the handle are not read, so whether a power-on NASID other than 0 is renumbered is unknown. A model that reads zero at reset avoids the question.
+4. `0x1_101d_0100`. The write of bits 41:39 = 7 by the SAL_A winner is confirmed. No reader was found that tests those bits for 7 and ties them to the L1 UART start: the SAL_B reader found (`0xffa94460`) takes bits 15:8, and the functions that compare a 3-bit field at bit 39 with 7 (`0xffa93c70`, `0xffa8c400`) read registers built from a computed address and were not shown to be this one. The "must read 7" requirement is unconfirmed, and the row's grade is inferred, not established. A plain storage register satisfies it either way.
 5. NI no-link route. A model that leaves bit 27 of `0x1_5000_0048` stuck set also works and is quieter (result 0, no message); the page requires bit 27 clear and nibble not 9, which is the noisier route (result -1, "failed" message, discovery goes on). Both are valid.
 6. Master wait. Each present slice publishes a 3-bit count at bit 47 (even slice) or bit 50 (odd slice) of `0x1_5003_1550`, taken from PAL procedure 42 (`0xffa9ae00`: 1 if the call returns -1, else bits 39:32 of the second return); the processor waits for that many ready bits among 29:26. A model whose PAL reports more threads than run only costs the 5,000,000 microseconds, then continues. The slice number is CR.LID bits 26:23 everywhere (LED address, scratch index, election value), which the page does not state. `0x1_2002_0080` is also read by four callers of `0xffa115e0` (`0xffac6340` and three more, a CPU enumeration) with bits 0, 1 for the first processor of slice 0, 1 and bits 4, 5 for the second; the own-slice bit those callers expect was not traced, so a model should set it.
 7. Grades against Linux v5.3. Linux defines `SH1_SHUB_ID` only with the revision field (31:28), `SH1_RTC` with a 55-bit mask, `SH1_IPI_ACCESS`, `SH1_PI_CAM_CONTROL`, `SH1_PIO_WRITE_STATUS_0` with its deadlock bit (1) and pending-count field (bit 56), the privilege-vector bases and the LEDs. It does not define the NASID field (42:32) of the ID register (Linux takes the NASID from the system firmware), the bus-clock field of `0x1_1006_0500`, the memory-test engine at `0x1_0002_0088` and its bits, or the lock registers. Where the page says established for these it means what the code does at the access, not the register's meaning; the meaning is inferred, and a clean-room reader should treat NASID, bus clock and the engine's go and fail bits as inferred unless a document is found.
-8. The chip-identification check is the first method of the first of four method tables, walked by `0xffa0f7e0` (array at `0xffbd8a18`); the first table whose method accepts the part number is stored in the chip object, and a part number none of the four accepts (`0x4363`, `0x3017`, `0x239`, `0x4422`) stores 0, which the callers that follow call through without a test. `main` ignores the result of the walk, so such a part number does not stop the PROM at the check itself (chips `45fae66`).
-9. The progress-code order table and the `0x87` presence stop were not re-read.
+8. The chip-identification check is the first method of the first of four method tables, walked by `0xffa0f7e0` (array at `0xffbd8a18`); the first table whose method accepts the part number is stored in the chip object, and a part number none of the four accepts (`0x4363`, `0x3017`, `0x239`, `0x4422`) stores 0, which the callers that follow call through without a test. `main` ignores the result of the walk, so such a part number does not stop the PROM at the check itself.
+9. The progress-code order table and the `0x87` presence stop were not checked.
 
-**Not checked.** The PI-table functions in section 4 and the `0x1_2007_0200` status handling; the `0xffa0ff30` lowest-processor rule; DRAM initialisation operation codes and the timing-table rows other than the index map; the full `0xffa4d3a0` function; how the L1 handle for a remote node is built; the `0xffa976e0` error-mask path; progress codes 0x0d, 0x0e, 0x10.
+**Not yet checked.** The PI-table functions in section 4 and the `0x1_2007_0200` status handling; the `0xffa0ff30` lowest-processor rule; DRAM initialisation operation codes and the timing-table rows other than the index map; the full `0xffa4d3a0` function; how the L1 handle for a remote node is built; the `0xffa976e0` error-mask path; progress codes 0x0d, 0x0e, 0x10.
 
-**Cleared scope.** The register reads and polarities for `0x1_1006_0580` (read side), `0x1_1006_0500`, `0x1_0002_0088`, `0x1_0002_0080`, `0x1_0000_0080`, `0x1_0003_1000`, `0x1_0005_1000`, IBLS0, `0x1_101d_0080` and `_0088`, the lock addresses as corrected, `0x1_5003_1550`, `0x1_2002_0080` for non-own slices, `0x1_5000_0000`, `_0048`, `_1040` and their `+0x2000` copies; the SPD path, byte list, id formula and the L1 id range; the register-write layout of `0xffa95a30`. Not cleared: the NASID reset behaviour, the `0x1_101d_0100` requirement, the time-unit statements in the page (superseded by finding 1), the conditional zero fill, and every meaning graded established that Linux v5.3 does not define (finding 7).
+**Checked and matching (scope).** The register reads and polarities for `0x1_1006_0580` (read side), `0x1_1006_0500`, `0x1_0002_0088`, `0x1_0002_0080`, `0x1_0000_0080`, `0x1_0003_1000`, `0x1_0005_1000`, IBLS0, `0x1_101d_0080` and `_0088`, the lock addresses, `0x1_5003_1550`, `0x1_2002_0080` for non-own slices, `0x1_5000_0000`, `_0048`, `_1040` and their `+0x2000` copies; the SPD path, byte list, id formula and the L1 id range; the register-write layout of `0xffa95a30`. Open: the NASID reset behaviour, the `0x1_101d_0100` requirement, the conditional zero fill, and every meaning graded established that Linux v5.3 does not define (open item 7). The time units are microseconds (open item 1).

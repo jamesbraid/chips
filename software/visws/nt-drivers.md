@@ -47,8 +47,7 @@ Hardware access is in [devices/lithium](../../devices/lithium/README.md#what-sgi
 It does not enumerate PCI: it maps three fixed Lithium pages and reports its own resource use. Imports no interrupt-connect
 call. Established.
 
-Third reading, of the 5.2.2 build itself (build time 2001-10-29, the Digital Media 5.2.2 pack, unpacked with an InstallShield extractor; the
-earlier review could read only the 1999 build). Every register fact in the Lithium page was checked against this build and held: the
+Third reading, of the 5.2.2 build itself (build time 2001-10-29, the Digital Media 5.2.2 pack, unpacked with an InstallShield extractor; only the 1999 build could be read). Every register fact in the Lithium page was checked against this build and held: the
 three page addresses, the codec command word at `+0x18` and data word at `+0x1c` (a write stores the data first, then the register number;
 a read stores the number with `0x80`, waits for bit 15 to clear, reads the data), the busy wait of up to 36,000 ten-microsecond stalls (after
 a timeout the driver sets a flag and never waits again), the seven-row register table (the bytes of the table itself were dumped and match
@@ -106,7 +105,7 @@ mask, set bits)). Established as use; the meaning of each is the driver's naming
 | 1 | `+0x08` | status: bit 1 means a frame or field event is pending and the handler loops on it; bit `0x1000` is a second event the handler reports; one parity bit (bit 17 on an input, bit 12 on an output) is compared with the driver's own field counter. `InitMsc` reads it once; whether that read clears anything is unknown |
 | 2 | `+0x10` | written `0` then `3` when each output channel is created |
 | 3 | `+0x18` | the next descriptor address: `ProgramLiNDA` writes the address of the next buffer descriptor with the flag bits `6` or'ed in (`7` when its last argument is non-zero); the handler reads it back to learn where the engine stopped |
-| 8 to `0xb` | `+0x40` to `+0x58` | written once with `0x000b408a`, `0x000b408a`, `0x0023f806` and `0x0033f407` when each output channel is created (the five values the earlier reading listed without a register: they go to registers 8, 9, 10 and 11, then register 2) |
+| 8 to `0xb` | `+0x40` to `+0x58` | written once with `0x000b408a`, `0x000b408a`, `0x0023f806` and `0x0033f407` when each output channel is created (they go to registers 8, 9, 10 and 11, then register 2) |
 | `0x10` | `+0x80` | the genlock delay (`ProgramGenlockDelay` writes it on the two output channels) |
 | `0x11` | `+0x88` | a global configuration word, read-modify-written by `ProgramGlobalConfig` from the caller's configuration record: separate bits for each input source, standard and output option (the driver builds it from about fifteen flags). It lies past the `0x80`-byte window the channels map; a separate "global" device maps `0xf8000000` for `0x90` bytes to reach it |
 
@@ -133,7 +132,7 @@ constants (found in its image); it was not read function by function.
 
 An NDIS miniport (Intel's PRO/100 driver, `E100BNT` in its debug strings, re-labelled by SGI). Read from the package's own files. The
 driver registers itself as an **NDIS 5.0** miniport (the characteristics record it hands to `NdisMRegisterMiniport` has major version 5 and the 5.0
-size, `0x60`), not NDIS 4 as an earlier version of this page said, and the setup file's upper range is `ndis5`; the INF is dated 27 March 2000
+size, `0x60`), not NDIS 4, and the setup file's upper range is `ndis5`; the INF is dated 27 March 2000
 (driver version `1.1.1.001`) though the package is numbered 4.01.75. Established.
 
 The setup file matches `PCI\VEN_8086&DEV_1229` with subsystem `0000` and revision `01` or `02`, and gives the entry the name "Silicon Graphics
@@ -174,7 +173,7 @@ identity is not in the driver. Superseded by [ieee1394.md](ieee1394.md): the dri
 
 ## Analogue video option: `sgijack.sys` 5.2.2 ("Jack Video Interface")
 
-Not in any earlier page. A 19.6 KB driver in the Digital Media 5.2.2 pack (a 15 KB 1999 build is on Recovery CD-2 v1.1), read in Ghidra with
+Not covered on any other page. A 19.6 KB driver in the Digital Media 5.2.2 pack (a 15 KB 1999 build is on Recovery CD-2 v1.1), read in Ghidra with
 its symbols. It drives analogue video chips over I2C; strings and tables are the evidence. The fuller reading, including the I2C master protocol and the load sequence, is in [analog-video-option.md](analog-video-option.md), which also corrects "optional board" (the chips are most likely standard). Established unless noted:
 
 - It creates a main device and eighteen further control devices, and keeps a table of three I2C chips by 8-bit
@@ -189,7 +188,7 @@ its symbols. It drives analogue video chips over I2C; strings and tables are the
   That window is not in any Lithium table here and the ASIC that decodes it is unknown.
 - The driver asks the firmware whether the board is present: it reads the ARC `SystemBiosDate` and treats a 1998 date with a month of 9 or less and a day of 16 or less as "no board" (a crude test for old firmware), then
   searches the ARC `MultifunctionAdapter` entries for the identifier "SGI REV INFO" and reads the configuration data of that node's fourth child (a non-zero word at
-  `+0x20` counts as present; corrected 2026-11-29, see [analog-video-option.md](analog-video-option.md#presence-and-load)) (inferred from the decompiled code; not traced against the firmware's tree). Two firmware environment variables override it, read through
+  `+0x20` counts as present; see [analog-video-option.md](analog-video-option.md#presence-and-load)) (inferred from the decompiled code; not traced against the firmware's tree). Two firmware environment variables override it, read through
   `HalGetEnvironmentVariable`: `ForceOptionBoard` and `AnalogVideo`, each true when the value is `y`. Defaults come from, and board information goes to, the
   registry.
 

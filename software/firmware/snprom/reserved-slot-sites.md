@@ -19,8 +19,8 @@ bytes or listings.
   PAL_PROC dispatch (+0x10010); `E` from the event stubs (+0x10070, +0x10080); `5` from the PAL procedure 520 handler (PAL_B 5.73
   only). Static flow follows both arms of every conditional branch and resolves only ip-relative jumps, so a letter means "can be reached",
   not "is reached", and the set is a lower bound: a return through a register set from `ip` is followed only part of the way (the site
-  `0xfffca626` is on the PAL_A 5.37 path by hand reading and is marked `A` by hand; the review added 14 more PAL_A sites, the ones after the
-  second V site on the same path, found by following those returns, see the review in pal-instructions.md). `-` means not reached from any of these entries by this method.
+  `0xfffca626` is on the PAL_A 5.37 path by hand reading and is marked `A` by hand; 14 more PAL_A sites, the ones after the
+  second V site on the same path, are found by following those returns, see pal-instructions.md). `-` means not reached from any of these entries by this method.
 
 Grades: addresses, registers and field patterns are *established* (read from the listing). Every class label and every entry letter is a
 reading of code shape (*inferred*), with the limits in section 5 of the page.

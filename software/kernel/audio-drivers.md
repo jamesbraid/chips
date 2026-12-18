@@ -210,7 +210,7 @@ Candidates ruled out:
 - **Tezro tower onboard audio** (007-4564-001 p. 32: the I/O daughtercard, an extension of the IO9, carries four RCA jacks, a 2.5 mm
   speaker-power port and two 3.5 mm jacks). In the Tezro captures that list adapter IDs, a RAD board (`10a9:0005`, hinv revision 13.0) appears in 5 captures on the option-card buses, not the IO9's; the Audigy trio appears in a
   different capture. The tower's onboard audio is the ICE1724 (`1412:1724`), listed with the IO9 bus devices, so the RAD is not the onboard
-  part; see [rad1.md](../../devices/rad1/facts-outside-registers.md). The existing survey page's guess that it is the `emu_dd` device is withdrawn.
+  part; see [rad1.md](../../devices/rad1/facts-outside-registers.md). The survey page's guess that it is the `emu_dd` device is ruled out.
 - **Prism** (Linux; 007-4701, 007-4772, 007-4774 not read for audio) has no IRIX driver, so it cannot explain `emu_dd`.
 - **Onyx4 and Origin 350**: the Onyx4 guide uses the "basic or professional" wording; the Origin 350 guide 007-4566-001 has no audio text at all (searched); EMU is in one Origin 350 and one Onyx 350 capture, none on Onyx4.
 - An unrelated source of "Audigy" text in the mail archive is the Windows Visual Workstation 320 family (2001 to 2003 posts) which took retail
@@ -220,13 +220,13 @@ Routes to settle the product: an SGI option list or price list naming the "basic
 and `audio.sm` of any 6.5.23 to 6.5.30 IP35 install; a `hinv -vm` of a factory-built system with the card showing subsystem IDs
 (`hinv` prints vendor and device only; `emu_dd` does not read the subsystem fields either).
 
-## Corrections to earlier pages
+## Differences from the survey and RAD pages
 
-- survey.md: the `emu_dd` candidate for the Tezro tower onboard audio is withdrawn (above); the Audigy is a PCI option card.
-- survey.md: the Fuel DM8 post is no longer the only evidence: 13 of 36 Fuel captures show MAD revision 1.
+- survey.md: the `emu_dd` candidate for the Tezro tower onboard audio is ruled out (above); the Audigy is a PCI option card.
+- survey.md: the Fuel DM8 post is not the only evidence: 13 of 36 Fuel captures show MAD revision 1.
 - survey.md and devices/rad1: the PCI Digital Audio Board hinv example (007-3502-003 p. 11) reads revision 12.0, but real captures of a RAD in a
-  PCI slot (O2, one Origin 2000, the IP35 machines) read 13.0, and 12.0 is the Octane and Octane2 onboard part. The sentence that the Octane's
-  onboard controller "is the same part the PCI board uses (hinv revision 12.0)" is **contradicted** for the board number; the PCI ID and driver
+  PCI slot (O2, one Origin 2000, the IP35 machines) read 13.0, and 12.0 is the Octane and Octane2 onboard part. The claim that the Octane's
+  onboard controller "is the same part the PCI board uses (hinv revision 12.0)" does not hold for the board number; the PCI ID and driver
   are shared.
 - An `emu_dd` hit in an IRIX 6.5.30 O2 console capture is a package file listing, not evidence of an IP35 machine.
 

@@ -8,7 +8,7 @@ multiprocessor-only ones (the real-mode start stub, the processor table reader a
 `halborg.dll` was read through Ghidra, with the debug-file names applied, covering the routines listed at the end (a second
 pass re-checked every established claim below in a Ghidra project with all 1,050 public-symbol records applied: 541 of 560 functions
 decompile, and the 41 static routines that have no public name are cited by what they do); the
-uniprocessor HAL (1,037 records; the symbol counts differ between passes, see the review section) was compared symbol by symbol and read where it differs. The Windows 2000 builds (no symbols) were compared by table and string
+uniprocessor HAL (1,037 records; the symbol counts differ between the two readings, see the checks with public symbols below) was compared symbol by symbol and read where it differs. The Windows 2000 builds (no symbols) were compared by table and string
 ([second reading](#second-reading-interrupt-levels-pci-dma-memory-registry-processors)). SHA-256: `halborg.dll` `0926cd50…4a048`, `halbrgup.dll` `21978c78…f7de8`.
 Grades as in the [README](README.md); unless stated, a fact is established for the routine named.
 
@@ -240,7 +240,7 @@ and two classes of SGI's own, which is what the graphics driver's "Not an SGI HA
 unregisters; invalid addresses give `0xc0000141` and an id outside 0 and 1 gives `0xc000000d`. The HAL stores two
 slots. Slot 0 is called from the fatal memory-error path with the error address and status (`HalpMemErrorHandler`,
 above); slot 1 is called from `HalpLogEccError`, the corrected-error path, with a pointer to the HAL's error log block (`ElogData`) and zero
-(established; an earlier reading took slot 1 for the power-state path, but `HalpPwrMgmtSuspend` calls no callback).
+(established; `HalpPwrMgmtSuspend` calls no callback, so slot 1 is not the power-state path).
 
 ## Boot options the HAL parses
 
@@ -493,7 +493,7 @@ tables have the same pins with different string pointers (the bridge records wer
   revision 0 uses the oldest tables and any other 540 the newest; any other SYS TYPE, or `INTRROUTE=HUGH2`, selects a new set. Its Cobalt
   entry vectors are `5a 92 8a 73 59 91 81 9b 69 89 7a (none) b9 71 79 72 ac ab aa a9 61 9c b2 6a a5 a3 bc f2 f7 f9`, bridge A's pin rows
   are slot 0 pin A `0`, slot 1 `1 5 6 5`, slot 2 `2 6 5 6`, slots 3 and 4 none; bridge B's are slot 0 pin A `8`, slot 1 `9 13 14 15`,
-  slot 2 `10 15 13 14`, slot 3 none and slot 4 pin D `7` (slot 0 corrected in the subsection). Established as data. Which board this is (the name resembles the NT 4.0 option
+  slot 2 `10 15 13 14`, slot 3 none and slot 4 pin D `7` (slot 0: see the subsection). Established as data. Which board this is (the name resembles the NT 4.0 option
   `HUGH006`; the Usenet note gives "hugh" as a code name for the 540 or the flat panel) is unknown.
 - **Options.** `INTRROUTE` survives with one value, `HUGH2`, printed as "HAL: interrupt route %s"; `DEFAULT`, `NO8259`,
   `IDE8259` and `HUGH006` are gone. `ONECPU`, `PCILOCK`, `INTAFFINITY`, `BREAK`, `ARCINFO`, `SYSCLOCK`, `PAGEOPENPOLICY`, `MEMERR`, `ECC`,
@@ -554,15 +554,15 @@ Findings:
 
 Still unknown: which table each SYS TYPE and `INTRROUTE` value selects, which board the new set serves, and the bridge records.
 
-## Follow-on corrections and additions
+## Further checks against halborg
 
-Checked against `halborg.dll` 1.3 (and `halbrgup.dll` where noted) after the independent review of the second reading. Established unless marked.
+Checked against `halborg.dll` 1.3 (and `halbrgup.dll` where noted). Established unless marked.
 
 - **Soft-ECC "rewrite" (`HalpCorrectSoftEccError`, `0x80019810`; the uniprocessor build has the same bytes).** The routine maps the page of the error address through the soft-ECC window, then forms a pointer to a quadword within the 32-byte line: the page offset of the address plus a lane offset from the syndrome argument (the third argument): `+0x00` if syndrome byte 0 is nonzero, else `+0x08` if byte 1 is nonzero, else `+0x10` if byte 2 is nonzero, else `+0x18`. It then executes `lock add dword ptr [esp+4], 0` at `0x80019867`, and `esp+4` is the stack slot that holds that pointer, not the memory it points to; no read or write of the mapped location occurs. It increments a counter and returns. A model must not depend on the HAL writing the corrected data back; whether the hardware scrubs the line on its own is unknown. The syndrome-byte-to-quadword lane mapping above is from the disassembly; its meaning for the memory width (256 bits plus ECC per the Cobalt page) is inferred.
 - **`+0x20` bit 1.** The write pattern is established; write-zero-to-clear semantics are inferred.
 - **Tick forwarding to the other processors.** The countdown that gates the broadcast is re-armed with the maximum increment each time it expires, and decremented by the current increment on every Cobalt tick, so after `HalSetTimeIncrement` shortens the tick the other processors tick at 10 ms intervals, slower than the boot processor's clock. The IPI-clock flag is set by the non-boot-processor phase-1 initialisation (`HalpInitMP`, `0x8002f210`: phase nonzero and processor number nonzero), so it stays clear on a machine that never starts a second processor. See [hal-hot-path.md](hal-hot-path.md).
 - **`HalStartNextProcessor`.** It saves the dword at `0x467` and CMOS register `0x0f` before writing the warm-reset vector and `0x0a`, and restores both after the started processor has flagged itself or the wait expires.
-- **8259 end of interrupt.** For a slave IRQ the slave gets the non-specific EOI (`0x20` to port `0xa0`) and the master the specific EOI `0x62`; a master IRQ gets `irq | 0x60`. (The earlier "specific EOI" wording in this page and the interrupt page covers the master only.)
+- **8259 end of interrupt.** For a slave IRQ the slave gets the non-specific EOI (`0x20` to port `0xa0`) and the master the specific EOI `0x62`; a master IRQ gets `irq | 0x60`. (The "specific EOI" wording in this page and the interrupt page covers the master only.)
 - **`HalpEnableNMI`.** It writes the entry back as the value it read plus bit `0x400`, including whatever read-only bits the read returned.
 - **LINT1** of the local APIC is programmed NMI delivery, masked and level-triggered (`0x184ff`: bit 15 set).
 - **`FUN_800196e0` (no public name).** A read-modify-write of one byte of PIIX4 configuration space (bus 0, device 4, function 0, offset `0xcb`), setting bit 2. `HalpGetCmosData` and `HalpSetCmosData` (`0x800195e0`, `0x80019760`) call it only on the extended-CMOS path (first argument nonzero, ports `0x72` and `0x73`), at `0x80019617` and `0x80019797`; the flag at `0x800211a8` is set only when it succeeds, so a failure is retried on the next access, and the access fails if it fails. The HAL's own debug strings ("HAL EnableCmosEData read failed" and "write failed") name the bit EnableCmosEData; what the bit does inside the PIIX4 is not shown. Established.
@@ -637,53 +637,22 @@ The identifier in the tree is `SGI-<model>_ARCx86_mp`, so the HAL's product-name
 `HalpInitializeRtc`; in the second reading also `HalpGetSystemInterruptVector`, `HalGetInterruptVector`, `HalpGetIntrDataByVector`, `HalEnableSystemInterrupt`, `HalpInitializePciBus`, `HalpAllocateAndInitPciBusHandler`, `HaliRegisterBusHandler`, `HalpEnumeratePciBus`, `HalpCreatePCISubBus`, `HalpInitializePCIFunction`, `HalpInitBarArray`, `HalpInitSGIHostBridge`, `HalGetAdapter`, `HalpInitAdapterObjects`, `HalpInitializeGbeDisplay0` and its bank helpers, `HalpAddGbeDisplayToRegistry`, `HalpFixupRegistry`, `HalpFixupCpuRegistryNode`, `HalpAddValueKey`, `HalpReportSerialNumber`, `HalpRegisterInternalBusHandlers` and `HalpTranslatePCIBusAddress`.
 
 Not read: the `HalpGbeDisplaySetup` register programming beyond the sequence summarised above, the V86 BIOS call path, the I2C layers, the rest of the registry-reporting routines (`HalReportResourceUsage`'s port list), the PCI-to-PCI bridge programming in detail (`HalpInitializePCIBridge`), the translation range lists, and the Windows 2000 HAL below the tables (no symbols).
-## Review
+## Checks of the HAL images
 
-Independent review of chips commits 7990dc9..7a40091 by a reviewer who wrote none of them. Method: `halborg.dll` 1.3 (sha-256
-`0926cd50…a048`) and `halbrgup.dll` from the SGI 320 NT 4.0 install CD Disk 1, with that disc's `halborg.dbg` and `halbrgup.dbg`
-(counted as 1,044 and 1,031 public symbols by that review's reader; the Ghidra importer in the follow-on pass reads 1,050 records in `halborg.dbg`'s CodeView public-symbol stream, 1,037 in `halbrgup.dbg`. The reason for the gap of six was not traced, and the thirteen-symbol difference between the two builds matches the list above either way); symbol addresses were applied to an
-`objdump` listing of each image and the routines below were read from it. Windows 2000 RTM and SP4 `halborg.dll` and `txtsetup.sif`
-were compared by table. Ghidra was not run in this pass.
+Method: `halborg.dll` 1.3 (sha-256 `0926cd50…a048`) and `halbrgup.dll` from the SGI 320 NT 4.0 install CD Disk 1, with that disc's `halborg.dbg` and `halbrgup.dbg` (counted as 1,044 and 1,031 public symbols by the first reader; the Ghidra importer reads 1,050 records in `halborg.dbg`'s CodeView public-symbol stream, 1,037 in `halbrgup.dbg`. The reason for the gap of six was not traced, and the thirteen-symbol difference between the two builds matches the list above either way); symbol addresses were applied to an `objdump` listing of each image and the routines below were read from it. Windows 2000 RTM and SP4 `halborg.dll` and `txtsetup.sif` were compared by table. Ghidra was not run for this pass.
 
-**Confirmed.** The whole boot-option routine and `HalpXtractOptionString`: all fourteen names and their value strings, the
-`PAGEOPENPOLICY` values 0 and 2 OR-ed into Cobalt CPU `+0x10` by the static clock-and-control routine (which also clears bit 0 and sets
-bit 3), and the `ECC` conditions in `HalpEccControl`. The `TypeBorg` accessors (address word at window `+0xf8`, data at `+0xfc`,
-bus, device, function layout, raise-and-lock, crash-dump bypass), the `0x2000` write to the bridge status halfword at the end of
-`HalpPCIConfig`, and the `0xf800` write and bus-number words in `HalpInitSGIHostBridge`. `HalpGetSystemInterruptVector` (types 0 and
-5, unbounded table index, IRQL = vector >> 3), the newest-generation vector table, all six PCI pin tables, the ISA route tables
-and the board-generation selection in `HalpInitIntrRoute`, the clock (`0x1c`/`0x1b`, vector `0xd1`) and NMI (`0x1d`/`0x1c`)
-entries, the memory-error entries `0x1a`/`0x1b` with vectors `0xf1`/`0xf2`, and the map-buffer sizes. The Windows 2000 RTM and
-SP4 vector tables (both the "new" and the `HUGH2` set, 8-byte entries) and the `txtsetup.sif` HAL mapping for NT 4.0 and
-Windows 2000.
+Checked and matching: the whole boot-option routine and `HalpXtractOptionString`: all fourteen names and their value strings, the `PAGEOPENPOLICY` values 0 and 2 OR-ed into Cobalt CPU `+0x10` by the static clock-and-control routine (which also clears bit 0 and sets bit 3), and the `ECC` conditions in `HalpEccControl`. The `TypeBorg` accessors (address word at window `+0xf8`, data at `+0xfc`, bus, device, function layout, raise-and-lock, crash-dump bypass), the `0x2000` write to the bridge status halfword at the end of `HalpPCIConfig`, and the `0xf800` write and bus-number words in `HalpInitSGIHostBridge`. `HalpGetSystemInterruptVector` (types 0 and 5, unbounded table index, IRQL = vector >> 3), the newest-generation vector table, all six PCI pin tables, the ISA route tables and the board-generation selection in `HalpInitIntrRoute`, the clock (`0x1c`/`0x1b`, vector `0xd1`) and NMI (`0x1d`/`0x1c`) entries, the memory-error entries `0x1a`/`0x1b` with vectors `0xf1`/`0xf2`, and the map-buffer sizes. The Windows 2000 RTM and SP4 vector tables (both the "new" and the `HUGH2` set, 8-byte entries) and the `txtsetup.sif` HAL mapping for NT 4.0 and Windows 2000. 
 
-**Corrected in review.** The plain-substring options are not boundary-checked; the earlier-generation vector tables also differ at
-entry 14; IRQ 5 has a vector in the middle and newest ISA tables; `HalpInitMemErrSubsystem` maps physical page 0,
-not the memory-controller block; `BLOCKINTS` prints only at debug level 2 or more.
+The plain-substring options are not boundary-checked; the earlier-generation vector tables also differ at entry 14; IRQ 5 has a vector in the middle and newest ISA tables; `HalpInitMemErrSubsystem` maps physical page 0, not the memory-controller block; `BLOCKINTS` prints only at debug level 2 or more.
 
-**Not checked here.** The Windows 2000 board-selection logic (only the tables), `HalpInitializePCIFunction` resource assignment, the
-registry writes, and the `PCISystemBusData` bridge records.
+Not yet checked: the Windows 2000 board-selection logic (only the tables), `HalpInitializePCIFunction` resource assignment, the registry writes, and the `PCISystemBusData` bridge records.
 
-## Re-check against a symbol-applied Ghidra project
+## Checks with public symbols applied
 
-Every established claim above was re-read from `halborg.dll` and `halbrgup.dll` with all public names and the data symbols applied, and
-the data tables were dumped and decoded from the images. Windows 2000 RTM and SP4 were compared by table.
+Every established claim above was re-read from `halborg.dll` and `halbrgup.dll` with all public names and the data symbols applied, and the data tables were dumped and decoded from the images. Windows 2000 RTM and SP4 were compared by table.
 
-**Confirmed.** The boot options, their values and defaults; the Cobalt CPU, memory-controller and APIC register uses and the three
-block mappings; the clock and calibration sequence; the memory-error path and its fatal and non-fatal conditions; the vector table
-of the newest generation; the generation selection in `HalpInitIntrRoute` and the four ISA route tables plus the two alternates; all six
-PCI pin tables; the bridge window registers and the `HalpInitSGIHostBridge` writes; the local APIC set-up values; the multiprocessor start
-sequence; the `HaliQuerySystemInformation` classes; the descriptor accounting in `HalpSpliceGfxMemory`; the map-buffer sizes;
-the reboot rule; the 8259 programming; the miniport's side of the graphics split (the 5.2.4 `sgcomp.sys` rounds each requested bank up to 4 KiB pages, accepts at most twelve, and writes `cogfxmem` as the page total then one count per bank), its request for internal-bus levels 24 and 25, and its query of the cache-flush class (checked with that pack's debug symbols and type file); the four Windows 2000 vector tables, identical in RTM and SP4.
+Checked and matching: the boot options, their values and defaults; the Cobalt CPU, memory-controller and APIC register uses and the three block mappings; the clock and calibration sequence; the memory-error path and its fatal and non-fatal conditions; the vector table of the newest generation; the generation selection in `HalpInitIntrRoute` and the four ISA route tables plus the two alternates; all six PCI pin tables; the bridge window registers and the `HalpInitSGIHostBridge` writes; the local APIC set-up values; the multiprocessor start sequence; the `HaliQuerySystemInformation` classes; the descriptor accounting in `HalpSpliceGfxMemory`; the map-buffer sizes; the reboot rule; the 8259 programming; the miniport's side of the graphics split (the 5.2.4 `sgcomp.sys` rounds each requested bank up to 4 KiB pages, accepts at most twelve, and writes `cogfxmem` as the page total then one count per bank), its request for internal-bus levels 24 and 25, and its query of the cache-flush class (checked with that pack's debug symbols and type file); the four Windows 2000 vector tables, identical in RTM and SP4.
 
-**Corrected.** The graphics-bank fallback takes 16 MiB, not 1 MiB; the display back end is mapped as `0xa0` pages, not bytes; callback
-slot 1 belongs to the corrected-error log, not the power path; the PCI interrupt line register holds a first-use ordinal that the bus
-handler maps back to the Cobalt entry; the second byte of an ISA route row is a Cobalt entry used only when the 8259 flag is clear; the
-oldest and middle vector tables differ from the newest in the entries listed under Interrupt delivery; the HAL writes id 4 into a zero
-Cobalt APIC id; `HalpHandleCoNMI` reads entry `0x1d` on every board; the `SGICtrl\Memory` key is under the Services key.
+The system-side offsets of the bridge memory windows (`0x74000000` for B, `0x70000000` for A) are established for the translation routine and the initial data. `PCILOCK`'s consumer is `HalpAdjustPCIResourceList`; the meaning is inferred.
 
-**Regraded.** The system-side offsets of the bridge memory windows (`0x74000000` for B, `0x70000000` for A) were inferred and are now
-established for the translation routine and the initial data. `PCILOCK`'s consumer is now named (`HalpAdjustPCIResourceList`) and the
-meaning is inferred.
-
-**Not re-read.** `HalpHandlePwrMgmtNMI` (power-management NMI decode through port `0xfb0` and a bridge write), the GBE display set-up
-register sequence, the V86 BIOS path, the I2C layers and `HalpInitializePCIBridge`.
+Not yet re-read: `HalpHandlePwrMgmtNMI` (power-management NMI decode through port `0xfb0` and a bridge write), the GBE display set-up register sequence, the V86 BIOS path, the I2C layers and `HalpInitializePCIBridge`.

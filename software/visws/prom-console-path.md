@@ -300,7 +300,7 @@ task priority `0xff`, spurious vector `0x100` then, after the logical-destinatio
 status cleared; task priority 0. **After the task returns, `1.1005@0x11092e0` (called from `0x1108040`) reverses part of it:
 every Cobalt interrupt controller entry is rewritten masked and level-triggered, the controller's enable bit (`+0xffc` bit 8)
 is cleared, the local task priority goes to `0xff`, and bit 8 of the local spurious-vector register is cleared, so the local
-APIC is software-disabled and the table above is what the loader sees on its (disabled) APIC.** This corrects the earlier
+APIC is software-disabled and the table above is what the loader sees on its (disabled) APIC.** This contradicts the
 statement that nothing restores the state.
 
 **Other processors. Inferred.** The start-up stub (copied to `0x50000`) sets the spurious-vector register enable bit (low nibble

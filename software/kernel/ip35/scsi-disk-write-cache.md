@@ -11,8 +11,8 @@ Grades: **established** (the instruction or table was read), **inferred**, **unk
   `0x2a00` WRITE(10) (`0x2114`), `0x8800` READ(16) (`0x2164`) and `0x8a00` WRITE(16) (`0x2160`). Byte 1 is zero, so the forced-unit-access,
   disable-page-out and protect bits are always clear. Established.
 - **No cache-sync command.** The object loads no immediate `0x35` or `0x3500` (SYNCHRONIZE CACHE(10)) and no `0x91` or `0x9100`
-  (SYNCHRONIZE CACHE(16)); the only halfword command-block immediates it loads are the four above. Established for this object. An
-  earlier reading of the linked IP35 kernel found the same absence across the kernel's text and found the IP27 and IP30 base-release
+  (SYNCHRONIZE CACHE(16)); the only halfword command-block immediates it loads are the four above. Established for this object. A
+  prior reading of the linked IP35 kernel found the same absence across the kernel's text and found the IP27 and IP30 base-release
   drivers the same; those were not re-read here (inferred).
 - **Mode pages (linked kernels, re-read).** The disk driver in the linked IRIX 6.5.30 IP35 and IP27 kernels (driver
   text starts at `0xc00000000010a958` in IP35 and `0xc0000000000cfe48` in IP27; offsets below count bytes from that
@@ -30,8 +30,7 @@ Grades: **established** (the instruction or table was read), **inferred**, **unk
     `0x4b6c` to `0x4b9c`; the list is filled near `0x4db8`: header byte 3 (block descriptor length) is 8 and the block
     length sits in descriptor bytes 5 to 7. Established for the fixed construction and the two build sites; that no
     other kernel object builds MODE SELECT was not repeated (the opcode byte is too common to scan for).
-  - This replaces the page's earlier "inferred, not re-read" grade for the control-page and all-pages requests: those
-    two are now read in the linked kernels.
+  - The control-page and all-pages requests are read in the linked kernels, as above.
 - **Fixed command list.** The driver's fixed commands are TEST UNIT READY, REASSIGN BLOCKS, SEND DIAGNOSTIC, MODE SENSE,
   MODE SELECT, FORMAT, START STOP, READ and WRITE (10), READ CAPACITY (10 and 16) and READ DEFECT DATA. The seven
   six-byte templates in the small-data area start `00`, `07`, `1a`, `15`, `04 18`, `1d 04` and `1b`; the ten-byte table
@@ -50,14 +49,13 @@ Grades: **established** (the instruction or table was read), **inferred**, **unk
   above), loadable modules, the IP30 and IP32 kernels, the installer kernels.
 - **Base-release driver.** The 6.5 base-release IP30 driver object (from the 6.5 base disc image, SHA-256
   `4a65a698edd5f90fc2a4239bb01b747683aae87c9a6aa51260413afb636603a2`) also has no immediate `0x35` or `0x91`
-  construction and one all-pages request at text offset `0x364c`. Established for that object on those two points; an
-  earlier reading reported the same for the IP22 and IP27 base-release drivers (reported, not re-read here).
+  construction and one all-pages request at text offset `0x364c`. Established for that object on those two points; a
+  prior reading reported the same for the IP22 and IP27 base-release drivers (reported, not re-read here).
 - **Kernels read.** IP35 `unix.IP35` 6.5.30 (release string `6.5.30m`, SHA-256
   `8404e226a649c622ebefe452a234566d74cbb81e802d793f22acdcbab518b9a8`) and IP27 `unix.IP27` 6.5.30 (SHA-256
   `cbdb02ea5d334ecac949a6524a363e6c945f94baf438d41e8d9248eda0377bdf`). The driver offsets above land on the cited
   instruction in both kernels (for example `0x20e8` is the load of `0x2800`; `0x4b9c` is the store of the `0x15` byte).
-  The earlier IP30 and IP32 6.5.30 readings of the command templates are reported only: no IP30 or IP32 6.5.30 kernel
-  was available to re-read.
+  The IP30 and IP32 6.5.30 command templates are reported only: no IP30 or IP32 6.5.30 kernel was available to re-read.
 
 ## What follows for a disk model
 

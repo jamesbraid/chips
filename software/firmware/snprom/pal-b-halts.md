@@ -203,7 +203,7 @@ in `r13` is not available to a model: `r13` is `r37` as returned by SAL_A ORed w
 only indirect transfers are the final `br b6`, a spin, a `br b0` return and the PAL call 528, which returns `r8 = -1` per pal-msrs.md) is that `or`.
 No SHub register, no L1 value, no debug-switch word reaches it: the other SHub accesses on the way are writes of progress codes or sit
 in the error block that `r35` bits 1:0 = 0 skips. The `or` is reached only for sub-id `0` or `7` in `r20` bits 15:8; any other sub-id
-branches at `0xffc4e30c` to `0xffc4e6f0`, which this review did not follow.
+branches at `0xffc4e30c` to `0xffc4e6f0`, which is not followed here.
 `0xffc4eaa0` searches the table at `0xffc51648` (three triples for PAL pairs 7.31/7.79, 5.37/5.73, 1.27/2.25, terminated by `-1`) and then
 the 96-byte (0x60) record table at `0xffc51000` for the record whose first doubleword equals the full `cpuid[3]` (for the 5.73 pair `0x1f010504`) and whose
 version windows contain the pair. The 64-bit doubleword at record + `0x40` is `0x51` in all 15 records (and in the terminating zero record at `0xffc515a0`, whose `+0x40` field is at `0xffc515e0`; a cpuid that matches no record stops there), so the value ORed into `r37` is **0** in every case:
@@ -235,7 +235,7 @@ same image as above; nothing was run. The result layout is the Self Test State P
 `state` bits 1:0, `te` bit 2, `vm` bit 16, `ia` bit 17, `fp` bit 18, `mf` bit 19, `test_status` bits 63:32 (established). The
 procedure returns `r8` = status, `r9` = that parameter, and `r10` and `r11` reserved (SDM vol 2 p. 2:462).
 
-**Short answers (PAL_TEST_PROC, index 258; PAL 37 is PAL_TEST_INFO, which an earlier name called PAL_MEM_FOR_TEST). Each is established in the section named unless marked.**
+**Short answers (PAL_TEST_PROC, index 258; PAL 37 is PAL_TEST_INFO, with PAL_MEM_FOR_TEST as an older name). Each is established in the section named unless marked.**
 - *Which `test_control` bit skips which group?* The three arguments are `test_address` (`r33`), `test_info` (`r34`: size in bits 55:0, `test_phase` in bits 63:56) and `test_params` (`r35`); the pair `0x3003800000` and `0x800000` seen at `0xffaf5d80` is address and info (an 8 MiB buffer, phase 0), not the skip word. SAL's `test_params` is `0x51` or `0x10000051`, so `test_control` (`r35` >> 16) is 0 or `0x1000`, and PAL ORs in `0x803058081000`. A set bit skips; groups 10 and 11 skip per sub-test, so group 11 as a whole has no skip bit (`0xfff04ff0` is gated only by its sub-test bits and by the failure latch, msr[1640] bit 62):
 
 | Bit | Skips |
@@ -347,7 +347,7 @@ PAL zeroes it (SDM: reserved).
   `0xffffffff3ffffffc`; pmc10 = P; pmc11 = P & `0x3ffffff`; pmc12 = P & `0xffcf`; pmc13 to 15 as written. Expected pmd: pmd0 = P; pmd1 & `0x1fff` =
   P & `0x1fff`; pmd2 = P; pmd3 = P & `0xffff`; pmd4 to 7 = P & `0x7fffffffffff` with bits 63:47 copying bit 46 (bit 47 is not stored as written); pmd8 to 15 and pmd17 = P; pmd16 = P &
   `0xfffffffff` (36 bits). A pmc mismatch returns -2, a pmd mismatch -3 (the unconditional `mov r8=-3` at `0xffefe0cc` is this,
-  not the TEST_PROC status). The group then repeats a write and read-back with small distinct values (`0xffefd670` to `0xffefda90`); nothing counts. See the review below.
+  not the TEST_PROC status). The group then repeats a write and read-back with small distinct values (`0xffefd670` to `0xffefda90`); nothing counts.
 - *Group 10, sub-test 1.* Writes msr[1560] = `0xf1e2`, sets msr[1640] bit 57 and msr[1504] bits 48 and 54, `psr.mc` = 1. For 16 patterns (0, `0x5555...`,
   `0xaaaa...`, -1, four each) and 14 single-bit flips it writes a cache array entry for the line at test buffer + `0xe000` through msr[1544],
   msr[1546] and the reserved M-word (helpers `0xffe8f100` and `0xffe8f9e0` build the command and the check bits), loads the line, ORs
@@ -413,7 +413,7 @@ and 4 read faults, 20 interruptions in this order:
 *Software expectation* (the PAL was written to pass on silicon; no manual states the per-slot count): an Instruction Debug fault is raised for every slot of a matching bundle,
 nops included. SDM rev 2.3 vol 2 states the rules this rests on. Section 7.1 (p. 2:151, p. 2:153): a matching Itanium instruction faults even if its qualifying predicate is false, and an
 IBR matches any instruction in the bundle at the address. PSR.id and PSR.dd are "disabled on the first restart instruction" and are cleared by the successful execution of each
-instruction (section 7.1, p. 2:151; the Table 3-2 sentence on clearing is for IA-32). The restart rule is in Table 3-2, pp. 2:27 and 2:29, and section 5.5.4, p. 2:104. So the handler's `id` suppresses slot 0 only, and slot 1 faults next with ISR.ei = 1 and IPSR.ri = 1. The debug vector (p. 2:200)
+instruction (section 7.1, p. 2:151; Table 3-2's clearing sentence covers IA-32 only). The restart rule is in Table 3-2, pp. 2:27 and 2:29, and section 5.5.4, p. 2:104. So the handler's `id` suppresses slot 0 only, and slot 1 faults next with ISR.ei = 1 and IPSR.ri = 1. The debug vector (p. 2:200)
 sets ISR.ei to the faulting slot and, for an instruction fault, leaves ISR.x set and r, w clear (vol 2 Table 3-7, p. 2:37: ISR.ei equals IPSR.ri for a fault). The match rule for data is any byte of the aligned
 datum (section 7.1.2, p. 2:154): the 8-byte accesses at `r32 + 8` and so on match, the ones at `r32` and `r32 + 16` do not.
 
@@ -590,8 +590,8 @@ be taken instead, was not checked here (**unknown**); a D fault would instead se
 
 ## 7. Group 10 error-injection sub-tests and group 11
 
-Read in Ghidra on the same image (every bundle of the 6 MiB image dumped; the helpers and sub-tests read in full). Nothing was run.
-This corrects section 6: the helper at `0xffe8f9e0` writes the tag array, not data check bits, and r47 in the sub-tests is not a
+Read in Ghidra on the same image (every bundle of the 6 MiB image dumped; the helpers and sub-tests read in full). No model run was made.
+The helper at `0xffe8f9e0` writes the tag array, not data check bits, and r47 in the sub-tests is not a
 pointer (the `r47` that loads halfwords inside the helpers is the helper's own local).
 
 ### The array command interface (established)
@@ -721,7 +721,7 @@ Read in the IA-64 Ghidra module on the same image (`--sn2-prom --no-analysis`, l
 `0xffe92ff0-0xffe94800`, `0xffe8fbc0`, `0xffe89f20`); every `movl` constant below was also decoded from the raw bundle bytes. Nothing was
 run. Grades as above. The name "second-level" is the requester's: what the code shows is an array of 2048 sets (address bits 17:7) with
 way numbers up to 23 (a 12-bit way mask, two ways per bit; sub-tests 1, 2 and 6 use only the even way of each pair) and 128-byte lines, which is the shape of a larger outer cache than group 10's
-256-set, 8-way array (inferred; the PAL names neither array's cache level; see the Review for the geometry match).
+256-set, 8-way array (inferred; the PAL names neither array's cache level; see the cache geometry note below).
 
 **Which sub-test fails with `r9` bits 51 and 0.** *Established.* The driver (`0xfff04ff0`) sets `r49 = (1 << (50 + n)) | 1` after sub-test
 n returns nonzero (`0xfff05296`: n = 1 gives `0x8000000000001`, `0xfff052e6`: n = 2 gives `0x10000000000001`). Bits 51 and 0 are sub-test 1
@@ -804,7 +804,7 @@ nonzero and of weight 3 (120 columns) or 5 (136 columns); none equals a check bi
 SEC-DED code. Dword 1 columns are all weight 3 and dword 2 columns all weight 5. Sub-test 3 (`0xfff07470`) writes one pattern into all four
 dwords, so it constrains only `m0 ^ m1 ^ m2 ^ m3` per bit (`0x146924a5111a0049`, `0xa1dfffdf0bacdbff`, `0x4a8924820542da49`,
 `0x54d8f19597caa31b`, `0x1bc3ec6a305a93c7`, `0x88e4e238a01431dc`, `0x8a1c03c5f0720807`, `0x7d3c73b3e4704938`, `0xcfe070490c7241c0`, `0`
-for bits 0 to 9): use all 40 masks, not that fold. Correction to the loop reading above: the pattern selector runs `r42 = 2..0x100` (limit
+for bits 0 to 9): use all 40 masks, not that fold. The pattern selector runs `r42 = 2..0x100` (limit
 `0x100` at `0xfff07fcc`), so sub-test 3 runs patterns 1 to 8 (`0`, `0x1111..`, `0xaaaa800000000000`, `0xffffff0000000000`, `0x5555..`,
 `0xffffc00000000000`, `0x0ffffffffff80000`, `0xffffffffe0000000`); patterns 9 and 10 (`0xaaaa..`, all ones) are defined and never reached. It
 steps the granule start dword 0, 4, 8, 12 over six ways (the first three clear way-mask bits, two ways each) and compares each dword and
@@ -875,7 +875,7 @@ hangs it. Sub-tests 6 and 8 touch no `msr[1558]` bit.
 - What bit 51 does on a read, and what fields 1 to 3 of the check word hold.
 - Whether the hardware or the PAL's own write chooses the check bits when bit 52 is set (inferred from sub-test 3 only).
 - The meaning of `msr[1559]` bit 1 and of bits 4 and 30 of `msr[1558]`; where a syndrome appears in `msr[1558]`.
-- Which array is the cache level: the PAL never names it (inferred from geometry only, see the Review).
+- Which array is the cache level: the PAL never names it (inferred from geometry only, see the cache geometry note below).
 - What the field values in rows 12 and 14 encode, and the tag-ECC behaviour on read (sub-tests 4 and 5 are skipped, 7 reads through helpers never called by a running test).
 
 ## PALE_CHECK and the machine-check hand-off
@@ -892,7 +892,7 @@ What PAL does between a machine check (a bus error from an empty PCI slot is the
 - **Address.** The vector bundle at `0xFFFFFF90` branches to `0xFFFF8A80` (Ghidra names it `pale_check_handler`), which ends in PAL_B + `0x10080`; in PAL_B 5.73 that stub (`0xffe88080`) branches to `0xffeca570`. The SDM gives no numeric entry address (p. 2:285 to 2:286: "below `0xFFFF_FFC0`"). That `0xFFFFFF90` is PALE_CHECK is **inferred** from the vector layout (`0xFFFFFFA0` is PALE_INIT, `0xFFFFFFB0` PALE_RESET, [boot-sequence.md](boot-sequence.md)); this PAL's behaviour fits it: the path ends in SALE_ENTRY with function = 1, MACHINE CHECK (SDM Table 11-3, p. 2:291; established). The INIT exit was not read.
 - **What the stub reads first (established).** It is a register-preserving trampoline: bank-0 `r29`, `r30` and `r31` are saved to msr[1643], msr[0] and msr[1641] (each only if not NaT; the NaT state is folded into the saved predicates) and the predicate file with bit 0 adjusted goes to msr[1642]; four stub variants rebuild `p1` and `p2` unchanged. Then it requires **msr[1640] bit 56 set** (else the common error exit `0xffff8120` with `r30` = 2), reads the FIT pointer at `0xffffffe0`, walks the type-1 (PAL_B) entries and takes the first whose header family and model bytes equal `cpuid[3]` bits 31:24 and 23:16 and whose revision byte is not below msr[1715] bits 15:8, then jumps to PAL_B + `0x10080` with `b0` moved to `r31`. Inferred: msr[1640] bit 56 is a "machine-check state latched" flag set by the hardware.
 - **PAL_B 5.73 `0xffeca570` (established).** Restores `b0` from `r31`; copies msr[1237] bit 3 to msr[1558] bit 5; checks three feature bits (msr[1152] bit 18, msr[1237] bit 2, msr[1572] bit 18) and, when all three are **clear** (a set bit branches to `0xffeca830`), runs a loop over msr[1728] and msr[1730] fields; tests msr[1558] bit 41 (set: continue at `0xffed3950`, the same code as the `0xffed3920` path); reads `cr.ipsr` bit 13 (`psr.ic` of the interrupted code) and msr[1283] bit 63 and branches to `0xffed3920` when `cr.ipsr` bit 13 is **set** or msr[1283] bit 63 is **clear** (`0xffeca8b6`, `0xffeca8d6`); otherwise (ic clear, msr[1283] bit 63 set) takes the min-state pointer from **msr[1640] bits 49:9**. A zero pointer ends in the "no min-state" error path (`r13` = 10, `0xffed3370`).
-- **State against the SDM.** The SDM's entry conditions are in 11.3.1 and 11.3.1.1 (pp. 2:296 to 2:297): hardware sets `PSR.mc` to 1; a min-state area was registered with PAL_MC_REGISTER_MEM; `IIP`, `IPSR` and `IFS` hold the interrupted state when `PSR.ic` was 1; `XIP`, `XPSR`, `XFS` and `XR1` to `XR3` exist for `PSR.ic` = 0. The code matches: it reads `cr.iip` (`0xffecaab0`), `cr.ipsr` and `cr.ifs`, saves all of bank 0 and bank 1 (it executes `bsw.1` to reach bank 1), `ar.rsc` and `b0`/`b1`, then clears the PSR user mask with `mov psr.l=r0` and sets `ar.rsc` mode 0. It never reads `PSR.mc`. The min-state pointer is read from msr[1640], not from an architected register, so msr[1640] bits 49:9 is the model's `XR0` (**inferred**: PAL_MC_REGISTER_MEM (27) is not traced). `0xffed3920` is the route taken for an interrupted `psr.ic` = 1 context. It re-saves the registers, reads `cr.iip`, `cr.ipsr`, `cr.ifs` and msr[1776], msr[1464], msr[1283] (`0xffed4416` to `0xffed4460`) and reaches the classifier at `0xffec9b50` through `0xffed44fc`, the only branch to it. The fall-through arm (ic clear, msr[1283] bit 63 set) decodes the faulting bundle template at `0xffecb2e0` and walks per-instruction fix-up blocks that rejoin at `0xffed3250`; that arm was not read to its end (**unknown**). An earlier version of this page called `0xffed3920` the ic = 0 variant that always ends uncontained; that rested on a misread branch sense (see the Review).
+- **State against the SDM.** The SDM's entry conditions are in 11.3.1 and 11.3.1.1 (pp. 2:296 to 2:297): hardware sets `PSR.mc` to 1; a min-state area was registered with PAL_MC_REGISTER_MEM; `IIP`, `IPSR` and `IFS` hold the interrupted state when `PSR.ic` was 1; `XIP`, `XPSR`, `XFS` and `XR1` to `XR3` exist for `PSR.ic` = 0. The code matches: it reads `cr.iip` (`0xffecaab0`), `cr.ipsr` and `cr.ifs`, saves all of bank 0 and bank 1 (it executes `bsw.1` to reach bank 1), `ar.rsc` and `b0`/`b1`, then clears the PSR user mask with `mov psr.l=r0` and sets `ar.rsc` mode 0. It never reads `PSR.mc`. The min-state pointer is read from msr[1640], not from an architected register, so msr[1640] bits 49:9 is the model's `XR0` (**inferred**: PAL_MC_REGISTER_MEM (27) is not traced). `0xffed3920` is the route taken for an interrupted `psr.ic` = 1 context. It re-saves the registers, reads `cr.iip`, `cr.ipsr`, `cr.ifs` and msr[1776], msr[1464], msr[1283] (`0xffed4416` to `0xffed4460`) and reaches the classifier at `0xffec9b50` through `0xffed44fc`, the only branch to it. The fall-through arm (ic clear, msr[1283] bit 63 set) decodes the faulting bundle template at `0xffecb2e0` and walks per-instruction fix-up blocks that rejoin at `0xffed3250`; that arm was not read to its end (**unknown**).
 - **Min-state layout written (established, matches SDM Figure 11-2, p. 2:304).** Non-banked `r1` to `r15` and banks 0/1 `r16` to `r31` by `st8.spill`; then predicates, `b0`, `ar.rsc`, `IIP` (`+0x198`), `IPSR` (`+0x1a0`), `IFS` (`+0x1a8`), then three words from msr[1776], msr[1464] and msr[1283] at `+0x1b0`, `+0x1b8`, `+0x1c0` (**inferred** to be `XIP`, `XPSR`, `XFS` by slot position), `b1` at `+0x1c8`. That is 58 doublewords, the copy SAL_B takes.
 
 ### b. Classification
@@ -915,7 +915,7 @@ With bit 53 clear it first tests the eight words msr[1505] to msr[1512]: for 150
 
 | PSP bit | How set |
 |---|---|
-| 23 tr | `r15` & `0x0c01d80000000000` is zero (not listed in the first version of this page) |
+| 23 tr | `r15` & `0x0c01d80000000000` is zero |
 | 59 cc, 60 tc, 61 bc, 63 uc | predicates from tests of the decoder's flag word `r15` (a saved `pr`) against fixed masks; **bc** is any of its bits 5 to 19, 29 or 55 |
 | 4 me | `p4`: the flag word has more than one bit, or any of its bits 55 to 59, or more than one of the eight status words msr[1505] to msr[1512] has its bit 0 set; when none of those hold and `r15` bit 53 is set, `me` is also set if msr[1237] bit 4 is set, and msr[1237] bits 7 and 4 are then cleared (`0xffe9b870` to `0xffe9b8a0`) |
 | 19 ex | msr[1558] bit 30 |
@@ -924,7 +924,7 @@ With bit 53 clear it first tests the eight words msr[1505] to msr[1512]: for 150
 | 18 cm (second route) | the decoder sets `p18` when msr[1558] bits 20:16 = 20 (**inferred** to be a corrected-error cause code) |
 | 5 mn | min-state registered |
 
-In the handler region (`0xffec0000` to `0xffed5000`) and the decoders, **cm is set at `0xffe9b8f6` and, by the predicate OR, when cause code 20 is decoded**, and `us` = 1 is forced at `0xffec9ea0` (reached when the rendezvous failed, from `b1` after the stage-1 bit-53-set path, and from the no-state exits, which also set uc). Those are the only direct writers of bits 18 and 9 I found (grep of every `dep r18`); the no-state exits set bit 63 (uc), clear gr, b0 and b1 and clear cr. Which of these exits the earlier text meant by "psr.ic = 0" was not re-read (see the Review).
+In the handler region (`0xffec0000` to `0xffed5000`) and the decoders, **cm is set at `0xffe9b8f6` and, by the predicate OR, when cause code 20 is decoded**, and `us` = 1 is forced at `0xffec9ea0` (reached when the rendezvous failed, from `b1` after the stage-1 bit-53-set path, and from the no-state exits, which also set uc). Those are the only direct writers of bits 18 and 9 I found (grep of every `dep r18`); the no-state exits set bit 63 (uc), clear gr, b0 and b1 and clear cr. Which exit the "psr.ic = 0" wording refers to is not settled (`0xffed47f0` was read only for its first 60 instructions).
 
 **What a model must therefore latch for a contained bus check (PSP.us = 0, cm = 0, bc = 1).** Established as the requirement on the decoders' outputs: `r14` = 0, `r13` or `r12` nonzero (so that cm stays 0), the flag word `r15` has one of the bus bits, `psr.ic` = 1 in the interrupted `cr.ipsr` (so that `0xffed3920` is taken), msr[1640] bit 56 set, bit 57 **clear**, bit 4 clear and the registered min-state pointer in bits 49:9, and msr[1640] bit 53 **clear** (a set bit 53 forces uncontained). Which msr[1558] codes, msr[1417] bits and status-word values drive `r15`/`r12`/`r13`/`r14` that way for an empty-slot read: **unknown**. Route to settle it: decode `0xffe99bc0` to `0xffe9b6c0` code by code (a mapping of about forty cause codes), or one capture of msr[1558] and msr[1417] from a real probe. Until then a model can follow [the PIC page](../../../devices/pic/README.md#model-recommendation) only by running this PAL_B and supplying plausible values, or by handing SAL an equivalent state (PSP with us = cm = 0, bc = 1, mn = 1, mi = 1, the min-state area filled).
 
@@ -951,171 +951,76 @@ In the handler region (`0xffec0000` to `0xffed5000`) and the decoders, **cm is s
 - Why the entry at `PAL_B + 0x100a0` is the target the generic PAL_A hand-off uses for the msr[1779] bit 15 case.
 - A different hang in the same image: the msr[1730] nibble loops (for example PAL_B 5.73 `0xffe9ddb0`) never exit if the nibble does not step; see [msr 1728 and 1730 strobe loops](pal-msrs.md#msr-1728-and-1730-strobe-loops).
 
-## Review
+## Checks of the stop, the self-test table and SAL reason 3
 
-Independent review of `9a454ef` (this page), examined at that revision. The reviewer did not write the page. Read in the retools
-`ia64-linux-gnu-objdump` listing of the whole image (bundle-level, flow followed with a small scan script) and byte reads of the record
-and FIT tables. The Ghidra decompile of `0xffeec2d0` and `0xffee0b20` was tried and came out as constant-return stubs with
-"unreachable block" warnings, so Ghidra was not used as the listing; no instruction-by-instruction comparison against it was made.
+Checked against the image with an objdump listing of the whole image (bundle level, flow followed with a small scan script) and byte reads of the record and FIT tables. The Ghidra decompiles of `0xffeec2d0` and `0xffee0b20` came out as constant-return stubs with "unreachable block" warnings, so Ghidra was not used as the listing, and no instruction-by-instruction comparison against it was made. No model run was made.
 
-**Confirmed.**
-- SAL_A reason 3: the only write to `r37` in code reachable from `0xffc4e030` is `or r37=r8,r37` at `0xffc4e34c`. `r8` is a 64-bit load at
-  record + `0x40`, shifted right 16; all 15 records and the terminator hold `0x51` there, so the OR adds 0 and bit 42 stays clear. PAL sets
-  `r37 = 0xe030ffffffff` at `0xffed7a78` and nothing between that and the SAL_A call writes it.
-- PAL_B: `r13` is rewritten at `0xffed8878` and `0xffed8892` (link-to-run delta) and then only by `mov r13=r37` at `0xffed88ee`, on the
-  msr[0] bit 17 clear arm; nothing writes `r13` from there to `0xffee03a0`. The OR with `0xe030ffff8000` at `0xffed885e` comes first.
-- Table: the loop, `r6`, `r7 = 0xffee06f0`, the zero terminator, and the per-entry `tbit` on `r13` (skip when set). Entry 3 uses bit 42.
-- Failure route: `r8 < 0` with `r9[1:0] = 3` reaches `0xffebf2a0` (`0xffebf10c`), which builds `0xffe7f000` from `ip`. The three words read from the
-  image (`0xffe880b0`, `0xffe880c0`, `0xffe880d0`) are as stated, and `0xffe880c0 = 0` skips the `p12` arm.
-- `0xffe7f000`: the FIT pointer, `tbit.z p0,p6=r2,25` on the qword `0x000107790000a8dc` (bit 25 clear), the 0xcccc spin, no store. All
-  five entry sites; the four non-computed ones are reached as listed.
-- Entries 1 to 3, the result routine and the sub-test callees contain no reserved M word, no reserved B word and no `msr[`
-  access on the passing path.
-- Sub-test 1 stages 2 and 6 re-derived by hand; they pass on correct semantics.
+**Checked and matching.**
+- SAL_A reason 3: the only write to `r37` in code reachable from `0xffc4e030` is `or r37=r8,r37` at `0xffc4e34c`. `r8` is a 64-bit load at record + `0x40`, shifted right 16; all 15 records and the terminator hold `0x51` there, so the OR adds 0 and bit 42 stays clear. PAL sets `r37 = 0xe030ffffffff` at `0xffed7a78` and nothing between that and the SAL_A call writes it. The terminator record address is `0xffc515a0`. The SAL_A `or` is reached only for sub-id 0 or 7 in `r20` bits 15:8 (section 4).
+- PAL_B: `r13` is rewritten at `0xffed8878` and `0xffed8892` (link-to-run delta) and then only by `mov r13=r37` at `0xffed88ee`, on the msr[0] bit 17 clear arm; nothing writes `r13` from there to `0xffee03a0`. The OR with `0xe030ffff8000` at `0xffed885e` comes first.
+- Table: the loop, `r6`, `r7 = 0xffee06f0`, the zero terminator, and the per-entry `tbit` on `r13` (skip when set). Entry 3 uses bit 42. There are thirteen table entries, not twelve: `0xffee1ee0` (bit 39) is its own entry, not part of `0xffee1e20`.
+- Failure route: `r8 < 0` with `r9[1:0] = 3` reaches `0xffebf2a0` (`0xffebf10c`), which builds `0xffe7f000` from `ip`. The three words read from the image (`0xffe880b0`, `0xffe880c0`, `0xffe880d0`) are as stated, and `0xffe880c0 = 0` skips the `p12` arm.
+- `0xffe7f000`: the FIT pointer, `tbit.z p0,p6=r2,25` on the qword `0x000107790000a8dc` (bit 25 clear), the 0xcccc spin, no store. All five entry sites; the four non-computed ones are reached as listed.
+- Entries 1 to 3, the result routine and the sub-test callees contain no reserved M word, no reserved B word and no `msr[` access on the passing path. On the passing path no entry touches an MSR; entry 2 is a `break` handler test and entry 8 a fault test.
+- Sub-test 1 stages 2 and 6 re-derived by hand; they pass on correct semantics. Sub-test 1 runs 55 adds per pass, with stages, predicate masks, `rrb.pr` handling and the single compare that decides `r8`. Sub-tests 2 to 4 are filled in; sub-test 3 requires `ar.itc` to advance.
+- The two `dep` at `0xffe7f016` and `0xffe7f01c` have length 64; the psr value they produce is inferred.
+- `r35` bit 17 is `ia`, which agrees with the PAL code (msr[1640] bit 59 is set from the `br.ia` return and lands in `r35` bit 17). The layout test_control 46:0, cs 47, reserved 63:48, with 0 = run and 1 = skip, is consistent with the code (`0xe030ffff8000` sets bit 47, and a set bit skips a group).
+- SDM vol 2 Figure 11-10 (rev 2.3, document 245318, section 11.2.3, p. 2:295) puts test_control in bits 46:0, cs in bit 47 and reserved in bits 63:48, and a 0 in an implemented test_control bit runs the test while a 1 skips it. The GR37 decode is correct.
 
-**Changed.**
-- Thirteen table entries, not twelve; `0xffee1ee0` (bit 39) is its own entry, not part of `0xffee1e20`; full bit map added.
-- The two `dep` at `0xffe7f016` and `0xffe7f01c` have length 64, not 1; the stated `psr` value rewritten as inferred.
-- Sub-test 1: 55 adds per pass, not 48; stages, predicate masks, `rrb.pr` handling and the single compare that decides `r8` written out.
-- Sub-tests 2 to 4 filled in; `ar.itc` must advance (sub-test 3); entry 2 is a `break` handler test and entry 8 a fault test, neither
-  mentioned before. The statement that no entry touches an MSR now says "on the passing path" and names the two exceptions.
-- The terminator record address (`0xffc515a0`) and the sub-id condition for reaching the SAL_A `or`.
-
-**Not checked.**
+**Not yet checked.**
 - Entries 1 and 8 beyond a skim; entries 4 to 7 and 9 for what they test (only scanned for MSR, reserved and undecodable words).
 - The SAL_A sub-id branch to `0xffc4e6f0`, and PAL's source for `r20` bits 15:8 (msr[1643] when no `p16`-`p22`).
-- The GR35 field positions in boot-sequence.md and the GR37 field layout (the figures are checked in the sentence below). `ia` = bit 17 agrees with the PAL code (msr[1640] bit 59 is set from the `br.ia`
-  return and lands in `r35` bit 17). The rest of the GR35 decode, and the layout `test_control` 46:0, `cs` 47, reserved 63:48, 0 = run,
-  1 = skip are consistent with the code (`0xe030ffff8000` sets bit 47, and a set bit skips a group).
-- The result routine's second argument (`ar.k7` upper half) and the real-hardware meaning of any value; no run was made.
+- The GR35 field positions in boot-sequence.md.
+- The result routine's second argument (`ar.k7` upper half) and the real-hardware meaning of any value.
 
-Checked against the SDM PDF: Figure 11-10 (SDM rev 2.3 vol 2, document 245318, section 11.2.3, p. 2:295) puts test_control in bits 46:0, cs in bit 47 and reserved in bits 63:48, and the text's rule that a 0 in an implemented test_control bit runs the test and a 1 skips it matches the layout listed above as unconfirmed, so the GR37 decode was right and needed no change.
+### PAL_TEST_PROC: entry, groups and result routine
 
-### Review of the PAL_TEST_PROC section
+Checked in Ghidra with the repository's IA-64 processor (`--sn2-prom --no-analysis`) on `shub1snprom.bin` 10.54: instruction listings of the address ranges named below, with the stock decompile export as a cross-check. The IA-64 objdump was not available on the host, so it was not used. SDM figures were checked in the rev 2.3 vol 2 PDF, and the PMU masks against Itanium 2 Processor Reference Manual 251110-003, chapter 10. The grades in this section rest on that Ghidra re-read.
 
-Independent review of `286a050`, section 6 above, by a reader who did not write it. The section was written from an objdump listing
-only, so before this review none of it had been re-read in Ghidra. This pass re-read it in Ghidra with the repository's IA-64
-processor, `--sn2-prom --no-analysis`, on `shub1snprom.bin` 10.54: instruction listings of the address ranges named below (from a
-throwaway listing script run in the Ghidra image) and the stock decompile export as a cross-check. The IA-64 objdump was not
-available on the review host, so it was not used. SDM figures were checked in the rev 2.3 vol 2 PDF, and the PMU masks against
-Itanium 2 Processor Reference Manual 251110-003, chapter 10.
-
-**Confirmed (instruction-level in Ghidra, grade of the section unchanged).**
-- Entry: argument checks and the `-2` exits, `r34` bits 55:0 and 63:56, `r35` bit 0 as the cacheability test, `test_control` as `r35` >> 16
-  (SDM vol 2 Fig 11-45 puts attributes in 7:0 and `test_control` in 63:16), the two always-skipped masks `0x803058081000` (phase 0) and
-  `0xe030ffff8000` (phase 1), and the exit at `0xffeaaa40` that zeroes `r10` and `r11` and does not touch `r8` or `r9`. A phase above 1
-  returns `r8` = 0 and `r9` = 0 (added). The link-address table entry `0xfff32190` for this handler is present at `0xffe9e5f0`; which
-  predicate selects it for index 258 was not traced.
-- The 11-entry group table at `0xffefc4d0` (the page's `0xffefc280` is the dispatch loop that reads it), with the groups in the order
-  listed; `r41` starts at 4; msr[1640] bits 63 and 57 set at `0xffefc140`; `r9` ORed into `r41` after each call.
-- Result routine: `r9` bits 62:58 from msr[1640]; all three tests that set `ia`, `fp` and `vm`; `vm` also from `r9` bits 33 and 39; `mf` from bits 33 to
-  37; `state` 1 from msr bits 61 or 62, `state` 2 winning; the fall-through to msr[1640] bits 1:0; bits 63 and 57 cleared and nothing
-  else (mask `0x7dff...`), so bit 62 is not cleared by the routine; predicated `mov r8=-3` at `0xffefc48c` on `r41` bits 1:0.
-  Fig 11-9 (p. 2:293): `state` 1:0, `te` 2, `vm` 16, `ia` 17, `fp` 18, `mf` 19, `test_status` 63:32.
+**Checked and matching (established unless noted).**
+- Entry: argument checks and the -2 exits, `r34` bits 55:0 and 63:56, `r35` bit 0 as the cacheability test, `test_control` as `r35` >> 16 (SDM vol 2 Fig 11-45 puts attributes in 7:0 and `test_control` in 63:16), the two always-skipped masks `0x803058081000` (phase 0) and `0xe030ffff8000` (phase 1), and the exit at `0xffeaaa40` that zeroes `r10` and `r11` and does not touch `r8` or `r9`. A phase above 1 returns `r8` = 0 and `r9` = 0. The link-address table entry `0xfff32190` for this handler is present at `0xffe9e5f0`; which predicate selects it for index 258 was not traced.
+- The 11-entry group table at `0xffefc4d0` (the page's `0xffefc280` is the dispatch loop that reads it), with the groups in the order listed; `r41` starts at 4; msr[1640] bits 63 and 57 set at `0xffefc140`; `r9` ORed into `r41` after each call.
+- Result routine: `r9` bits 62:58 from msr[1640]; all three tests that set `ia`, `fp` and `vm`; `vm` also from `r9` bits 33 and 39; `mf` from bits 33 to 37; `state` 1 from msr bits 61 or 62, `state` 2 winning; the fall-through to msr[1640] bits 1:0; bits 63 and 57 cleared and nothing else (mask `0x7dff...`), so bit 62 is not cleared by the routine; predicated `mov r8=-3` at `0xffefc48c` on `r41` bits 1:0. Fig 11-9 (p. 2:293): `state` 1:0, `te` 2, `vm` 16, `ia` 17, `fp` 18, `mf` 19, `test_status` 63:32.
 - The decode of `0x43f8081400080006` bit by bit, including the group 11 constant losing bit 58 to the msr copy.
-- Group 4: skip bit 46, the three expected miss counts (3, 0, 32 at `0xffef93b6`, `0xffef95d6`, `0xffef96f6`), the final two checks with
-  `r14` = 16, the failure constant, and handler arms. Every `chk.a` sits in slot 0 or 1, so `ri` + 1 stays valid.
+- Group 4: skip bit 46, the three expected miss counts (3, 0, 32 at `0xffef93b6`, `0xffef95d6`, `0xffef96f6`), the final two checks with `r14` = 16, the failure constant, and handler arms. Every `chk.a` sits in slot 0 or 1, so `ri` + 1 stays valid.
 - Group 8: skip bit 43; the four patterns; helper write order and every readback mask listed; `-2` for pmc and `-3` for pmd.
-- Group 10: bit-62 test and constant, skip bits 16 to 23, per-sub-test constants, sub-test 1's msr[1560] = `0xf1e2`, the msr[1640] bit 57
-  and msr[1504] bits 48 and 54 writes, `psr.mc`, the 16 patterns by 14 bit positions, and the `& 0xf80001 == 0x100001` test on the OR of
-  msr[1505] to msr[1508] at `0xfff0105c`. Group 11: the same shape, skip bits 24 to 31, constants as corrected above.
+- Group 10: bit-62 test and constant, skip bits 16 to 23, per-sub-test constants, sub-test 1's msr[1560] = `0xf1e2`, the msr[1640] bit 57 and msr[1504] bits 48 and 54 writes, `psr.mc`, the 16 patterns by 14 bit positions, and the `& 0xf80001 == 0x100001` test on the OR of msr[1505] to msr[1508] at `0xfff0105c`. Group 11: the same shape, skip bits 24 to 31; its failure constants follow group 10's pattern.
 - The failure latch: groups 10 and 11 set msr[1640] bit 62 on a failing sub-test (`0xfff009dc`, `0xfff0553c`).
+- Group 2 has two skip bits, 41 and 40. Bit 39 is a flag passed to the second sub-test. The msr[1640] bit 60 test is a latch: the group fails at once when it is set and sets it on any failure; the result routine reads it as `fp`.
+- Group 5: skip bit 33, failure constant `0x4000000002`, and it preloads `r8` and `r9` with -1 when it runs.
+- Group 8 is a value-readback check, not a counting check. It writes distinct small values (pmc 2 to 16, pmd 3 to 17, pmd13 to 15 = 35 to 33, pmc9 = 40, pmc0 = 33, pmd0 = 34), freezes via pmc0 and reads back with masks. Values 25, 23 and 21 for pmd1 to pmd3 are the values just written to those pmds, read back under a 7-bit mask; they do not come from read-only status registers. The pmc1 to pmc3 reads must be zero, as written values 24, 22 and 20 are ignored. pmc0 expects `0x21` after clearing bits 3:1. The pmd4 to 7 expectation copies bit 46 into bits 63:47.
+- Groups 4, 10 and 11 each bracket their work with msr[1552] bit 4 set and a poll of bit 2 until it reads 1, with no timeout; a model that never returns bit 2 hangs there. The msr[1544] = 0, msr[1546] and reserved-word sequence with msr[1640] bit 54 set around it appears in groups 4, 10 and 11 prologues and after group 10's loop, so it is a general step, not only the cache-array write.
+- msr[1640] bit roles seen in this code: 63 and 57 bracket the whole call; 62 is the failure latch of groups 10 and 11; 60 is the latch of group 2 (and `fp`); 54 brackets the msr[1544]/msr[1546] sequence; 59 and 58 are only read by the result routine.
 
-**Changed (corrected in place above).**
-- Group 2 has two skip bits, 41 and 40. Bit 39 is a flag passed to the second sub-test. The msr[1640] bit 60 test is a latch: the group
-  fails at once when it is set and sets it on any failure; the result routine reads it as `fp`.
-- Group 5 was "not read": skip bit 33, failure constant `0x4000000002`, and it preloads `r8` and `r9` with -1 when it runs.
-- Group 11's skip bits are 24 to 31 (not "24 and up"), and its failure constants follow group 10's pattern.
-- The group 8 counting check is not a counting check. It writes distinct small values (pmc 2 to 16, pmd 3 to 17, pmd13 to 15 = 35 to 33,
-  pmc9 = 40, pmc0 = 33, pmd0 = 34), freezes via pmc0 and reads back with masks. Values 25, 23 and 21 for pmd1 to pmd3 are the values
-  just written to those pmds, read back under a 7-bit mask. They do not come from read-only status registers. The pmc1 to pmc3 reads
-  must be zero, as written values 24, 22 and 20 are ignored. pmc0 expects `0x21` after clearing bits 3:1. The pmd4 to 7 expectation copies
-  bit 46 into bits 63:47.
-- The "Unknown" test_control item is answered (section above).
-
-**Added.**
-- Groups 4, 10 and 11 each bracket their work with msr[1552] bit 4 set and a poll of bit 2 until it reads 1, with no timeout; a model
-  that never returns bit 2 hangs there. The msr[1544] = 0, msr[1546] and reserved-word sequence with msr[1640] bit 54 set around it
-  appears in groups 4, 10 and 11 prologues and after group 10's loop, so it is a general step, not only the cache-array write.
-- msr[1640] bit roles seen in this code: 63 and 57 bracket the whole call; 62 failure latch of groups 10 and 11; 60 latch of group 2 (and
-  `fp`); 54 brackets the msr[1544]/msr[1546] sequence; 59 and 58 are only read by the result routine (page text unchanged).
-
-**251110 against the group 8 masks.** Agree: pmc0 populated bits 7:4 and 0 (mask `0xf1`); pmc1 to pmc3 read zero; pmc4 to pmc7 bits 27:0
-without the reserved bit 7, 63:28 reading zero, bit 23 only in pmc4; pmc9 bits 1:0 ignored (`0x...ffc` mask); pmc11 bits 25:0 (`0x3ffffff`);
-pmc12 without bits 5:4 (`0xffcf` exactly); pmd1 12:0; pmd16 35:0 (36 bits); pmd17, pmd2 and pmd8 to 15 all 64 bits.
-Agree only through the patterns: pmc10 is expected to read back all 64 bits, while the manual says bits 31:16 and 47:32 return the value
-of bits 15:0; every pattern repeats every 16 bits, so a model that implements the mirror passes. pmd3 reads back 16 bits; the manual's figure
-is ambiguous on its width.
-Disagree: (1) pmd4 to pmd7. The manual shows a 48-bit counter with a separate overflow bit 47 and bits 63:48 copying bit 47. The PAL test
-expects bits 63:47 to copy bit 46, as for a 47-bit counter with architectural sign extension. The PAL expectation is a software
-expectation from shipped firmware and the manual disagrees with it; the model should follow the PAL until hardware says otherwise.
-(2) pmc8 and pmc9 bit 32: the manual lists 32:30 as reserved, the PAL expects bit 32 to read back as written and bits 31:30 to read zero.
-(3) pmc13 to pmc15: the PAL writes values with bits set in fields the manual calls reserved (pmc15 31:4, pmc14 63:14) and requires them
-to read back as written; for pmc13 the manual says the register must hold `0x2078fefefefe`, and the PAL writes other values.
-
-**Not checked.**
-- The mode-switch helpers (`0xffe96bd0`, `0xffe88970`, `0xffe89040` and the like) and the group 11 helpers (section 7);
-  groups 1, 3, 6, 7 and 9 beyond their skip bit and failure constant.
-- The claim that nothing in the image clears msr[1640] bit 62 (only the result routine was read, and it does not), and the inferred
-  bit-56 behaviour and final msr[1640] value.
+**Not yet checked.**
+- The mode-switch helpers (`0xffe96bd0`, `0xffe88970`, `0xffe89040` and the like) and the group 11 helpers (section 7); groups 1, 3, 6, 7 and 9 beyond their skip bit and failure constant.
+- Whether anything in the image clears msr[1640] bit 62 (only the result routine was read, and it does not), and the inferred bit-56 behaviour and final msr[1640] value.
 - That the exit stub `0xffe9f260` never touches `r8` to `r11`; what `0xffe7ec10` does (it reads ISR, IIP and IPSR first).
 - SAL: the callers of `0xffaf5c80` and what the SHub stores before the spin mean.
 
-**Regrade.** Section 6 stood as objdump-only until this pass. The established grades above are now backed by Ghidra for the items
-under Confirmed. The group 2, group 5, group 11 skip-bit and group 8 counting-check statements were wrong or missing and are fixed.
+### Groups 10 and 11: command words, masks and sub-tests
 
-### Review of the group 10 and 11 decode
+Read in Ghidra with the repository's IA-64 processor, `--sn2-prom --no-analysis`, on `shub1snprom.bin` 10.54: instruction listings of `0xfff00000-0xfff0b000`, the array helpers `0xffe8ee00-0xffe8ff00` and the dispatcher `0xffefc100-0xffefc500`. The compare and branch encodings in the loop quirk below were also decoded by hand from the image bytes, independent of Ghidra. The IA-64 objdump was not available. No model run was made.
 
-Independent review of `ba90ac6` (section 7), by a reader who did not write it. Re-read in Ghidra with the repository's IA-64 processor,
-`--sn2-prom --no-analysis`, on `shub1snprom.bin` 10.54: instruction listings of `0xfff00000-0xfff0b000`, the array helpers
-`0xffe8ee00-0xffe8ff00` and the dispatcher `0xffefc100-0xffefc500`. The compare and branch encodings in item 5 were also decoded by hand from
-the image bytes, independent of Ghidra. The IA-64 objdump was not available. Nothing was run.
-
-**Confirmed (established unless noted).**
-- Command word: bit 63, op 60:58, array 57:53, bit 43 `((cfg&3)*3>>1)&1`, field 41:29 from the halfword table at `0xffe9d910` (64-byte
-  rows, halfword 0 the array, halfword `cfg-7` the field; rows 8, 9, 10 as stated, `cfg` 16 gives `0xe3`, 0, `0xe0`); the four observed words
-  re-derived. Index formula (callers pass address bits 14:7 and 17:15). Payload registers `0x640 + 8*(i>>2) + (i&3)`.
-  Op 2 = read and op 3 = write stay inferred.
+**Checked and matching (established unless noted).**
+- Command word: bit 63, op 60:58, array 57:53, bit 43 `((cfg&3)*3>>1)&1`, field 41:29 from the halfword table at `0xffe9d910` (64-byte rows, halfword 0 the array, halfword `cfg-7` the field; rows 8, 9, 10 as stated, `cfg` 16 gives `0xe3`, 0, `0xe0`); the four observed words re-derived. Index formula (callers pass address bits 14:7 and 17:15). Payload registers `0x640 + 8*(i>>2) + (i&3)`. Op 2 = read and op 3 = write stay inferred.
 - Array 9 placement `((mask&0x7f)<<13)|((mask>>7)<<45)`; read-back `0xffe8f0cc` and `0xffe8f0d6` give low half in bits 6:0, high half in 13:7.
-- Seven masks (the constants load at `0xfff01956-0xfff019b6`, the ANDs run at `0xfff019c0-0xfff01a5c`). Recomputed: every data bit is in exactly
-  three rows, the 32 columns are distinct, so the code is odd-weight-column SEC-DED (inferred). "Copied to both halves" is right (`0xfff01a66`
-  copies bits 6:0 to 13:7) and holds because all ten patterns have equal halves.
-- Expected-log constants and masks, mask walks (sub-test 1: 1 to `0x2000`; sub-test 2: 3, 6, ..., `0x60`, then second pass 3, 12, 48; group 11
-  sub-test 1: 1 to `0x200`; sub-test 2: `3<<k`, k 0..8), msr numbers (1505 to 1508, 1509 to 1512, 1558), entries, skip bits 16 to 23 and 24 to 31,
-  flag bits 0 to 7 and 8 to 15, and failure constants. Group 11 failure constants were mis-stated and are corrected above.
-- Skip word `0x803058081000` = bits 12, 19, 27, 28, 30, 36, 37, 47: bits 19, 27, 28 and 30 are the always-skipped sub-tests. Bit 12 is group 11
-  sub-test 5's flag (moot, it is skipped). Flags 0 to 7 are clear, so group 10 runs both passes.
-- msr[1552] bit 4 cleared, flush, then set and bit 2 polled: 18 sites (the two group drivers `0xfff005f0`, `0xfff051c0` and the 16 sub-tests), each a
-  three-instruction self-loop with no counter, no timeout and no other exit.
-- Group 11: way mask msr[1536] bits 59:48 (the PAL scans for clear bits, two ways per bit, four ways kept); ten check bits per 256-bit
-  line (ten mask values; sub-test 3 builds ten parities over four dwords and compares `r14 & 0x3ff`); tag ECC is seven parities over
-  `(tag32<<3)|state` = 35 bits with state 3.
+- Seven masks (the constants load at `0xfff01956-0xfff019b6`, the ANDs run at `0xfff019c0-0xfff01a5c`). Recomputed: every data bit is in exactly three rows, the 32 columns are distinct, so the code is odd-weight-column SEC-DED (inferred). "Copied to both halves" is right (`0xfff01a66` copies bits 6:0 to 13:7) and holds because all ten patterns have equal halves.
+- Expected-log constants and masks, mask walks (sub-test 1: 1 to `0x2000`; sub-test 2: 3, 6, ..., `0x60`, then second pass 3, 12, 48; group 11 sub-test 1: 1 to `0x200`; sub-test 2: `3<<k`, k 0..8), msr numbers (1505 to 1508, 1509 to 1512, 1558), entries, skip bits 16 to 23 and 24 to 31, flag bits 0 to 7 and 8 to 15, and failure constants.
+- Skip word `0x803058081000` = bits 12, 19, 27, 28, 30, 36, 37, 47: bits 19, 27, 28 and 30 are the always-skipped sub-tests. Bit 12 is group 11 sub-test 5's flag (moot, it is skipped). Flags 0 to 7 are clear, so group 10 runs both passes.
+- msr[1552] bit 4 cleared, flush, then set and bit 2 polled: 18 sites (the two group drivers `0xfff005f0`, `0xfff051c0` and the 16 sub-tests), each a three-instruction self-loop with no counter, no timeout and no other exit.
+- Group 11: way mask msr[1536] bits 59:48 (the PAL scans for clear bits, two ways per bit, four ways kept); ten check bits per 256-bit line (ten mask values; sub-test 3 builds ten parities over four dwords and compares `r14 & 0x3ff`); tag ECC is seven parities over `(tag32<<3)|state` = 35 bits with state 3.
+- Loop quirk (established): sub-tests 4, 6 and 7 issue `cmp.lt p2,p1=r47,8` (or `r42,0x80`) and branch on `p1`, which is true only when the value is 8 or more (0x80 for r42). Raw bytes: A6 op `0xc`, first predicate field 2, second field 1, `r2` = r47, `r3` = the limit; branch B1 `qp` 1 to the loop top. No `br.ctop`, `br.cloop`, `br.wtop`, `rrb` or rotating register (`alloc` sor 0) is in these functions; `p16` is a plain predicate there. Executed: sub-tests 4 and 6 run r47 = 1 once for each way 0 to 7 (eight passes). Sub-test 7 runs r42 = 2 with valid 0, then r42 = 1, which selects no pattern predicate, so valid 1 runs with pattern 1's stale r47, r43 and r44. Under the SAL skip word sub-tests 6 and 7 run, 4 does not.
+- The tag write word is the 35-bit bit reversal of the tag (table at `0xffe9b910`).
+- The "array 10 clear" word equals the tag read command. Payload is written before the command. The array 9 mask write uses the previous index. The tag read helper also writes the way at 15:13. Group 11 sub-tests 1 and 2 use all-zero data over four dwords, not four patterns. Group 11 sub-tests write msr[1559] bit 1 and msr[1558] bits 4 and 30. Sub-test 7 has a second pass.
 
-**Loop quirk (item 5): confirmed.** Sub-tests 4, 6 and 7 issue `cmp.lt p2,p1=r47,8` (or `r42,0x80`) and branch on `p1`, which is true only when the value
-is 8 or more (0x80 for r42). Raw bytes: A6 op `0xc`, first predicate field 2, second field 1, `r2` = r47, `r3` = the limit; branch B1 `qp` 1 to the
-loop top. No `br.ctop`, `br.cloop`, `br.wtop`, `rrb` or rotating register (`alloc` sor 0) is in these functions; `p16` is a plain predicate there.
-Executed: sub-tests 4 and 6 run r47 = 1 once for each way 0 to 7 (eight passes). Sub-test 7 runs r42 = 2 with valid 0, then r42 = 1, which
-selects no pattern predicate, so valid 1 runs with pattern 1's stale r47, r43 and r44. Under the SAL skip word sub-tests 6 and 7 run, 4 does not.
+**Not yet checked.** Meaning of msr bits and what the masks do in hardware; the group 11 helpers' internals and the 256-bit data-code masks (read as 40 constants at `0xfff078c6-0xfff07efc`, not tabulated); sub-tests 5 and 8 of group 10 beyond their entries; that `psr.mc` and the masked `cmcv` and `tpr` stop every interruption; what `0xffe89f20`, `0xffe96bd0`, `0xffe88970` do.
 
-**Changed.**
-- Tag write word is the 35-bit bit reversal of the tag (table at `0xffe9b910`); the page said only "three lookups".
-- The "array 10 clear" word equals the tag read command; payload-before-command order exists; array 9 mask write uses the previous index; the tag
-  read helper also writes the way at 15:13; failure constants of group 11; group 11 sub-tests 1 and 2 use all-zero data over four dwords, not four
-  patterns; group 11 sub-tests write msr[1559] bit 1 and msr[1558] bits 4 and 30; sub-test 7's second pass.
+### Group 11 second-level cache array port and cache geometry
 
-**Not checked.** Meaning of msr bits and what the masks do in hardware; the group 11 helpers' internals and the 256-bit data-code masks (read as 40
-constants at `0xfff078c6-0xfff07efc`, not tabulated); sub-tests 5 and 8 of group 10 beyond their entries; that `psr.mc` and the masked
-`cmcv` and `tpr` stop every interruption; what `0xffe89f20`, `0xffe96bd0`, `0xffe88970` do.
+Read with the repository's IA-64 reference decoder (the table the Ghidra processor is generated from, so Ghidra itself was not run as a second check) on `shub1snprom.bin` 10.54 over `0xfff04ff0-0xfff0b000`, the helpers `0xffe92ff0-0xffe94800`, `0xffe8fbc0`, `0xffe89f20` and a whole-image listing for the site searches. Every `movl` constant was also decoded from the raw bundle bytes with a separate bit-field decoder. Table bytes at `0xffe9d910` were read directly. SDM vol 2 and Itanium 2 Processor Reference Manual 251110-003 were read from the PDFs. No model run was made.
 
-### Review of the group 11 second-level cache array port
-
-Independent review of `8a407ef`, by a reader who did not write it. Re-read in the repository's IA-64 reference decoder (the table the
-Ghidra processor is generated from, not a separate decoder) on `shub1snprom.bin` 10.54 over `0xfff04ff0-0xfff0b000`, the helpers
-`0xffe92ff0-0xffe94800`, `0xffe8fbc0`, `0xffe89f20` and a whole-image listing for the site searches. Every `movl` constant was also decoded
-from the raw bundle bytes with a separate bit-field decoder. Ghidra itself was not run: the decoder shares its instruction table.
-Table bytes at `0xffe9d910` were read directly. SDM vol 2 and Itanium 2 Processor Reference Manual 251110-003 were read from the PDFs. Nothing was run.
-
-**Confirmed.**
+**Checked and matching.**
 - Failure code `(1 << (50 + n)) | 1` at `0xfff05296` and the seven following sites; bits 51 and 0 mean sub-test 1 (`0xfff056a0`). Each call is predicated on its skip bit (24 to 31).
 - All 40 data-code masks match the page table cell for cell (the ten blocks deposit check bits 9 down to 0 at `0xfff0795c`..`0xfff07efc`, `r66..r69` are dwords 0 to 3, parity is the XOR of four `popcnt`s, low bit). Recomputed: 256 distinct nonzero columns, 120 of weight 3 and 136 of weight 5, dword 1 all weight 3, dword 2 all weight 5, none a unit column, and the ten four-way folds equal the page values.
 - Sub-test 3 runs patterns 1 to 8 (`shl r42`, limit 256, `0xfff07fcc`), granule start 0, 4, 8, 12, six ways from three clear way bits; it writes one pattern into all four dwords and compares `r14 & 0x3ff`.
@@ -1123,76 +1028,71 @@ Table bytes at `0xffe9d910` were read directly. SDM vol 2 and Itanium 2 Processo
 - `msr[1558]` compares: mask `0x1c1f2000`, expected `0x080a2000` (`0xfff05e26`..`5e5c`) and `0x080b2000` (`0xfff06d06`..`6d3c`); mask walks 1..`0x200` and `3<<k` for k 0..8 (stop above `0x300`); zeroing of `msr[1558]` at `0xfff05e70`; bit 13 cleared by the handler at `0xfffca410`..`30`; `extr.u 16,5` followed by compares against 7 to 12, 19 and 27 in many handlers (grouped `{8,10,11}` against 12 in one, `{11,7}` in another; meanings stay inferred).
 - Command words: all six computed from the builder fields and match; rows 12 (array 4, `0x296`), 14 (array 6, `0xc0`) and 13 (array 7, `0xc0`) read from the table bytes; row 12 cfg sweep matches. Bits 52:46 are a 7-bit deposit (`0x60` or `0x20`). `0xffe938b0` issues the plain read, patches four data registers, writes the check register only when injecting, and then sends the `0x20` (bit 51 only) word; otherwise the `0x60` word. `0xffe92ff0` reads data, then issues the bit 51 read and reads the check word. `msr[1544]` = index | way << 11 (`dep ...,11,5` in every helper); way = address bits 22:18.
 - `msr[1536]` bits 59:48 are read at the 11 listed sites and no constant-numbered write changes them.
-- Sub-test 3, 6 and 8 protocols as stated (6: ten patterns, states 0,1,0,3,3,3,3,3,2,3, indices 0 and `0x3ff`, ways cycle when fewer than eight are clear; 8: ways 0..23, data `0x0101.. * way`, extra `r51 | waymask`, check word not compared).
-
-**Changed (corrected in place above).**
-- Sub-tests 3, 6 and 8 do not touch `msr[1559]` or `msr[1558]`; only 1, 2, 4, 5 and 7 do.
-- `0xffe89f20` polls `msr[1552]` bit 2 with no timeout; the page said the only polls follow cache clears.
-- Way numbers reach 23 (sub-tests 3 and 8); sub-tests 1, 2 and 6 use only the even way of a pair. State 3 is written in sub-tests 1, 2 and 8, not 3.
-- Row 14 listing was garbled. The invalidate helper does not write `msr[1547]`. The tag-error mask in sub-tests 4 and 5 covers bits 39:36, 28:16 and 14:13, not just the bits named.
-- `msr[1536]`: PAL_A also sets bits 0 and 3 (`0xfffc43d0`), clears bits 7:4 and bit 3; sub-tests 4 and 5 clear bit 7; sub-tests 3, 6 and 8 leave bit 0 set. Still nothing touches 59:48 (computed register numbers not searched).
-- `cfg` (`msr[1559]` 26:22) was presented as 16; nothing in the PAL shows its value. Only bit 43 and the 41:29 field depend on it.
+- Sub-tests 3, 6 and 8 protocols as stated (6: ten patterns, states 0,1,0,3,3,3,3,3,2,3, indices 0 and `0x3ff`, ways cycle when fewer than eight are clear; 8: ways 0..23, data `0x0101.. * way`, extra `r51 | waymask`, check word not compared).
+- Sub-tests 3, 6 and 8 do not touch msr[1559] or msr[1558]; only 1, 2, 4, 5 and 7 do.
+- `0xffe89f20` polls msr[1552] bit 2 with no timeout.
+- Way numbers reach 23 (sub-tests 3 and 8); sub-tests 1, 2 and 6 use only the even way of each pair. State 3 is written in sub-tests 1, 2 and 8.
+- Row 14 listing: the invalidate helper does not write msr[1547]. The tag-error mask in sub-tests 4 and 5 covers bits 39:36, 28:16 and 14:13, not just the bits named.
+- msr[1536]: PAL_A sets bits 0 and 3 (`0xfffc43d0`) and clears bits 7:4 and bit 3. Sub-tests 4 and 5 clear bit 7; sub-tests 3, 6 and 8 leave bit 0 set. Nothing in the searched code touches 59:48 (computed register numbers were not searched).
+- `cfg` (msr[1559] 26:22): nothing in the PAL shows its value. Only bit 43 and the 41:29 field depend on it.
 
 **Cache level and L3 geometry.** No string and no table in the image names a cache level for any array. The strings found are the SAL's PAL_CACHE_SUMMARY and "cache level %d config_info" messages; no literal `config_info_1` word for 12, 18 or 24 ways was found, and the PAL_CACHE_INFO handler was not traced. By geometry alone (inferred, 251110-003 Table 6-4 p. 48): group 10's array is 256 sets x 8 ways x 128 B = 256 KB, the L2 (256 KB, 8-way, 128 B); group 11's is 2048 sets x up to 24 ways x 128 B = 6 MB. Table 2-5 (p. 21) gives 4 ways per MB for parts up to 6 MB, so 3 MB is 12-way x 2048 sets and 6 MB is 24-way x 2048 sets; 9 MB is 18-way and would need 4096 sets, more than the 11-bit index here. So 2048 x 24 x 128 B is a 6 MB part, not 3 MB. A 3 MB part would show only 12 ways (way mask bits 59:54 set if a set bit means absent, still inferred). SDM vol 2 gives no Madison geometry; its PAL_CACHE_INFO format (Figures 11-2 and 11-3, p. 2:374) is the shape the PAL would return.
 
-**Not checked.** Ghidra's own listing and decompile (decoder only). Computed `msr` numbers and range loops (a save/restore loop at `0xffe88da0` skips 1536). Helpers `0xffe943a0`, `0xffe94270` and `0xffe945f0` and sub-test 7. Sub-tests 4 and 5 beyond their compares and the bit 7 write. The meaning of `msr[1558]` codes, check-word fields 1 to 3, and what `cfg` encodes. The seven ECC masks' other users outside group 11. Whether the hardware, not the PAL, chooses check bits on the `0x60` write.
+**Not yet checked.** Ghidra's own listing and decompile (decoder only). Computed `msr` numbers and range loops (a save/restore loop at `0xffe88da0` skips 1536). Helpers `0xffe943a0`, `0xffe94270` and `0xffe945f0` and sub-test 7. Sub-tests 4 and 5 beyond their compares and the bit 7 write. The meaning of `msr[1558]` codes, check-word fields 1 to 3, and what `cfg` encodes. The seven ECC masks' other users outside group 11. Whether the hardware, not the PAL, chooses check bits on the `0x60` write.
 
+### ALAT capacity in group 4
 
-### Review of the ALAT capacity note (group 4)
+Checked in the Ghidra IA-64 listing of 10.54 over `0xffef9160` to `0xffef9790`.
 
-Independent re-read of the group 4 paragraph (`91800e4`) in the Ghidra IA-64 listing of 10.54 over `0xffef9160` to `0xffef9790`.
+**Checked and matching.** `invala` (`0xffef93c0`), 32 `ld8.a` r37 to r68, 32 `chk.a.nc`, `r15` = 0 test (`0xffef95d6`); block 1 count 3; block 3 count 32; 70 `chk.a.nc` and 37 `ld8.a` in the function. Itanium 2 Reference Manual 251110-003 section 5.1 (p. 37, 32 entries, fully associative, register number, type, low 20 address bits) and 5.1.1 (p. 38, same register, first invalid, M0/M1 pointers) say the same.
 
-**Confirmed.** `invala` (`0xffef93c0`), 32 `ld8.a` r37 to r68, 32 `chk.a.nc`, `r15` = 0 test (`0xffef95d6`); block 1 count 3; block 3 count 32; 70 `chk.a.nc` and 37 `ld8.a` in the function.
-Itanium 2 Reference Manual 251110-003 section 5.1 (p. 37, 32 entries, fully associative, register number, type, low 20 address bits) and 5.1.1 (p. 38, same register, first invalid, M0/M1 pointers).
+Block 4 inserts r32 and f32 while r37 to r68 are live, so the model must evict an old entry and keep the newest. The SDM "implementation dependent" sentence is on printed p. 1:67. See [the reserved words and ALAT section of pal-instructions.md](pal-instructions.md#reserved-words-alat-group-4-and-the-halt-path) for the rest.
 
-**Changed.** "Never a 33rd insert" was wrong: block 4 inserts r32 and f32 while r37 to r68 are live, so the model must evict an old entry and keep the newest. Printed page of the
-"implementation dependent" sentence is 1:67. See [pal-instructions.md](pal-instructions.md) section 6 review for the rest.
+**Not yet checked.** The Itanium 2 behaviour of the speculation fault count in `r15`; hardware ALAT behaviour.
 
-**Not checked.** The Itanium 2 behaviour of the speculation fault count in `r15`; hardware ALAT behaviour.
+### PALE_CHECK: entry, classifier and hand-off
 
-### Review of the PALE_CHECK section
+Checked against `shub1snprom.bin` 10.54 (sha256 `51ccf9ad...`): the flat-image objdump listing (`ia64-linux-gnu-objdump -D -b binary -m ia64-elf64 --adjust-vma=0xffa00000`) and Ghidra with the IA-64 processor (`--sn2-prom --no-analysis`, instruction and pcode listings of the ranges below). SDM rev 2.3 vol 2 section 11.3 and vol 3 `tbit` (p. 3:261).
 
-Independent re-read of `66008b4` against `shub1snprom.bin` 10.54 (sha256 `51ccf9ad...`): the flat-image objdump listing (`ia64-linux-gnu-objdump -D -b binary -m ia64-elf64 --adjust-vma=0xffa00000`) and Ghidra with the IA-64 processor (`--sn2-prom --no-analysis`, instruction and pcode listings of the ranges below). SDM rev 2.3 vol 2 section 11.3 and vol 3 `tbit` (p. 3:261).
-
-**Changed (branch sense).** SDM vol 3 `tbit.z p1,p2 = r,n` writes p1 = (bit == 0) and p2 = bit; Ghidra's pcode agrees (`0xffeca8b6`). The first version read every `tbit.z p0,pN` as "pN = bit clear", so these were inverted:
+**Branch sense.** SDM vol 3 `tbit.z p1,p2 = r,n` writes p1 = (bit == 0) and p2 = bit; Ghidra's pcode agrees (`0xffeca8b6`). Every branch in this section is read with that sense:
 - The three feature bits msr[1152] bit 18, msr[1237] bit 2 and msr[1572] bit 18 skip the msr[1728] and msr[1730] strobe loops when **set**; the loops run when all three are clear (`0xffeca5cc` to `0xffeca62c`, `0xffeca830`). A model that reads them as zero must let the strobe nibbles step or this spins.
-- Stage 1: msr[1640] bit 57 **set** branches to `0xffed47f0` (PAL-internal recovery, ends at `0xffed4a8c`), not clear; bit 53 **set** takes the uncontained `0xffec9e50` arm, not clear. Bit 56 (required set) and bit 4 (set = nested) were already right.
-- `cr.ipsr` bit 13 set (or msr[1283] bit 63 clear) goes to `0xffed3920`. That path, not the fall-through, reaches the classifier `0xffec9b50` (`0xffed44fc` is its only caller). The statement that `0xffed3920` always ends uncontained is withdrawn. The fall-through arm was not read to its end.
-- The contained-bus-check requirement is now: msr[1640] bit 56 set, bits 57, 53 and 4 clear, a registered min-state pointer, interrupted `psr.ic` = 1.
+- Stage 1: msr[1640] bit 57 **set** branches to `0xffed47f0` (PAL-internal recovery, ends at `0xffed4a8c`), not clear; bit 53 **set** takes the uncontained `0xffec9e50` arm, not clear. Bit 56 (required set) and bit 4 (set = nested) are as stated.
+- `cr.ipsr` bit 13 set (or msr[1283] bit 63 clear) goes to `0xffed3920`. That path, not the fall-through, reaches the classifier `0xffec9b50` (`0xffed44fc` is its only caller). `0xffed3920` does not always end uncontained.
+- The contained-bus-check requirement: msr[1640] bit 56 set, bits 57, 53 and 4 clear, a registered min-state pointer, interrupted `psr.ic` = 1.
 
-**Changed (smaller).** Result 2 of the classifier at `0xffa07230` also reaches PAL_MC_RESUME (new_context = 1); only results 2 and 4 do (`0xffa030d0` to `0xffa0310c`). The PSP builder clears all predicates first, so the decoders' predicates do not leak into the PSP; it also sets `tr` (bit 23) when `r15` & `0x0c01d80000000000` is zero and has a `me` side path through msr[1237] bit 4. The last word of PAL_MC_RESUME is the B-slot word `0x48000000` (four arms), not an M-slot word; it is the known reserved word of [the B-unit section](pal-instructions.md#62-the-b-unit-word-0x48000000).
+**Smaller facts.** Result 2 of the classifier at `0xffa07230` also reaches PAL_MC_RESUME (new_context = 1); only results 2 and 4 do (`0xffa030d0` to `0xffa0310c`). The PSP builder clears all predicates first, so the decoders' predicates do not leak into the PSP; it also sets `tr` (bit 23) when `r15` & `0x0c01d80000000000` is zero and has a `me` side path through msr[1237] bit 4. The last word of PAL_MC_RESUME is the B-slot word `0x48000000` (four arms), not an M-slot word; it is the known reserved word of [the B-unit section](pal-instructions.md#62-the-b-unit-word-0x48000000).
 
-**Confirmed (instruction level).** Vector `0xFFFFFF90` to `0xFFFF8A80` to `0xffe88080` to `0xffeca570`; the stub's saves (`r29`, `r30`, `r31` to msr[1643], msr[0], msr[1641], predicates to msr[1642] with bit 0 cleared when `r29` is NaT; the four p1/p2 arms rebuild them) and the msr[1640] bit 56 error exit with `r30` = 2; the FIT walk (type 1, error 12 above it, family and model against `cpuid[3]`, revision against msr[1715] bits 15:8); min-state pointer mask bits 49:9 and the zero-pointer exit (`r13` = 10); the 58-doubleword save layout at the offsets named; stage-1 PSP constants `0xff721020` (pointer) and `0x11721000` (none); the eight status-word masks; the PSP builder masks (bc = bits 5 to 19, 29, 55; ex = msr[1558] bit 30; r14/r13/r12 to us|ci = 12, ci = 4, ci|co = 6, else cm); ra/rz at `0xffeca4f0`; hand-off `r20` = 1, `r16`/`r17` with bit 63, `r18` = PSP, `r19`, branch through `[0xffffffe8]`; SAL_A reason to SAL_B +0x20 (`0xffc4e4e0` to `0xffc4e50c`), SAL_B stores of `r16` to `r20` at record +0x568 to +0x588 and `r4` to `r7` at +0x538; the copy-back of 58 doublewords and PAL_MC_RESUME call (`r28` = 0x1a, `r29` = new_context, `r30` = `[record + 0x570]`, `r31` = 0); PAL_MC_RESUME argument checks, msr[1664] bit 0, msr[1640] bit 6 into msr[1416] bit 16 with the bit 40 poll, and the msr[1776], msr[1464], msr[1283] restores.
+**Checked and matching (instruction level).** Vector `0xFFFFFF90` to `0xFFFF8A80` to `0xffe88080` to `0xffeca570`; the stub's saves (`r29`, `r30`, `r31` to msr[1643], msr[0], msr[1641], predicates to msr[1642] with bit 0 cleared when `r29` is NaT; the four p1/p2 arms rebuild them) and the msr[1640] bit 56 error exit with `r30` = 2; the FIT walk (type 1, error 12 above it, family and model against `cpuid[3]`, revision against msr[1715] bits 15:8); min-state pointer mask bits 49:9 and the zero-pointer exit (`r13` = 10); the 58-doubleword save layout at the offsets named; stage-1 PSP constants `0xff721020` (pointer) and `0x11721000` (none); the eight status-word masks; the PSP builder masks (bc = bits 5 to 19, 29, 55; ex = msr[1558] bit 30; r14/r13/r12 to us|ci = 12, ci = 4, ci|co = 6, else cm); ra/rz at `0xffeca4f0`; hand-off `r20` = 1, `r16`/`r17` with bit 63, `r18` = PSP, `r19`, branch through `[0xffffffe8]`; SAL_A reason to SAL_B +0x20 (`0xffc4e4e0` to `0xffc4e50c`), SAL_B stores of `r16` to `r20` at record +0x568 to +0x588 and `r4` to `r7` at +0x538; the copy-back of 58 doublewords and PAL_MC_RESUME call (`r28` = 0x1a, `r29` = new_context, `r30` = `[record + 0x570]`, `r31` = 0); PAL_MC_RESUME argument checks, msr[1664] bit 0, msr[1640] bit 6 into msr[1416] bit 16 with the bit 40 poll, and the msr[1776], msr[1464], msr[1283] restores.
 
-**Not checked.** The decoders `0xffe99bc0` to `0xffe9b6c0` (only the entry and exit were looked at), the arm after `0xffeca8dc` beyond its first blocks, `0xffed47f0` beyond its first 60 instructions, which exits the earlier text meant by "psr.ic = 0" in the cm/us paragraph, the 58-doubleword copy into the SAL record, and whether msr[1640] bits 53 and 57 are hardware-latched. The branch-sense audit of the other pages: six `tbit` prose claims (this page's FIT bit 25, `r13` skip table and bit 56, and the bit 40 loops, msr[1225] and `r35` bit 2 claims in pal-instructions.md, pal-msrs.md and boot-sequence.md) were checked against the SDM sense rule; the msr[1640] bit 56, msr[1225] and `r35` bit 2 ones also against the listing. None was inverted. The other `tbit` mentions were not checked.
+**Not yet checked.** The decoders `0xffe99bc0` to `0xffe9b6c0` (only the entry and exit were looked at), the arm after `0xffeca8dc` beyond its first blocks, `0xffed47f0` beyond its first 60 instructions (the exit the cm/us paragraph's "psr.ic = 0" wording refers to), the 58-doubleword copy into the SAL record, and whether msr[1640] bits 53 and 57 are hardware-latched.
 
-## Review (independent, chips 052c599 and e2ba0d1: PAL_TEST_PROC group 9, results and the test buffer)
+**Other pages.** Six `tbit` prose claims were checked against the SDM sense rule: this page's FIT bit 25, `r13` skip table and bit 56, and the bit 40 loops, and the msr[1225] and `r35` bit 2 claims in pal-instructions.md, pal-msrs.md and boot-sequence.md. The msr[1640] bit 56, msr[1225] and `r35` bit 2 claims were also checked against the listing. None was inverted. Other `tbit` mentions are not yet checked.
 
-Re-read of "Group 9 (`0xffef98f0`)" and "PAL_TEST_PROC results and the test buffer" against a flat `ia64-linux-gnu-objdump` listing of `shub1snprom.bin` (SAL 5.04, sha256 `51ccf9ad...`), SDM rev 2.3 vols 1 and 2 and Itanium 2 Processor Reference Manual 251110-003. The reviewer wrote none of it and read no restricted source. Nothing ran.
+## Group 9 and the PAL_TEST_PROC results buffer
 
-**Verdict: group 9 holds as written. The results decode holds. One statement about the SDM is wrong, and one list is incomplete.**
+Checked against a flat `ia64-linux-gnu-objdump` listing of `shub1snprom.bin` (SAL 5.04, sha256 `51ccf9ad...`), SDM rev 2.3 vols 1 and 2, and Itanium 2 Processor Reference Manual 251110-003. No model run was made.
 
-**Group 9, confirmed.**
-- Entry `0xffef98f0`. It exits to `0xffefa200` when `r35` bit 42 is set, and when msr[1714] bit 50 is set (`tbit.z p0,p1` then `(p01) br`). The polarity correction is right.
+**Group 9: checked and matching.**
+- Entry `0xffef98f0`. It exits to `0xffefa200` when `r35` bit 42 is set, and when msr[1714] bit 50 is set (`tbit.z p0,p1` then `(p01) br`).
 - Handler `0xffe7d900` adds `1 << 32` (ISR bit 32, x), `1 << 16` (bit 33, w) or 1 (bit 34, r), sets IPSR.id for x and IPSR.dd for r or w, toggles `r14` bit 24 or 47, and for none adds `1 << 48` and skips one bundle. The helper loops 22 times after storing -1 to `r32`. With four code breakpoints on three-slot bundles (12 faults) and data breakpoints at `r32 + 8, 40, 72, 104`, iterations 1, 2, 5, 6, 9, 10, 13 and 14 touch those addresses: 4 stores and 4 loads, so `r15` = `0xc00040004`. The ISR values in the table are right arithmetic for x, w and r with ei = 0, 1, 2.
 - Single-step handler `0xffe7e000`: `r30 = 0x6000`, `ei = ISR[42:41]`, `(1 << 57) == r(8 + ei)` else `br 0xffe7ec10`, `xor` clears the register, IPSR.ss is cleared in the written IPSR only when `ei = 2`. Three traps follow.
-- SDM: Table 3-7 (p. 2:37) "For traps, ISR.ei defines the slot of the excepting instruction"; Single Step Trap vector text (p. 2:208) says the same, says the trap is not taken on `rfi`, and gives ISR.code bit 3; section 7.1 (p. 2:151) puts IIPA and ISR.ei on the trapped instruction. So the ISR.ei rule for the third trap is established from the SDM plus the handler code, and only the reading of the model trace is inferred. That grade split is right.
-- Group 9's failure constant `0x2000000002` (low bits 2) is at the epilogue as described; `0xffebf000` extracts `r9[1:0]` and compares it with 3 (`0xffebf076`, `0xffebf096`), which is the test the page relies on; the arm it then selects was not read to its end.
+- SDM: Table 3-7 (p. 2:37) "For traps, ISR.ei defines the slot of the excepting instruction"; the Single Step Trap vector text (p. 2:208) says the same, says the trap is not taken on `rfi`, and gives ISR.code bit 3; section 7.1 (p. 2:151) puts IIPA and ISR.ei on the trapped instruction. So the ISR.ei rule for the third trap is established from the SDM plus the handler code, and only the reading of the model trace is inferred.
+- Group 9's failure constant `0x2000000002` (low bits 2) is at the epilogue as described; `0xffebf000` extracts `r9[1:0]` and compares it with 3 (`0xffebf076`, `0xffebf096`), and the arm it then selects was not read to its end.
 - Table 7-1 (p. 2:153) confirms the IBR/DBR layout used (x, r, w, plm, mask all ones; IBR address bits 3:0 ignored).
+- PSR.id and PSR.dd are cleared by the successful execution of each Itanium instruction (section 7.1, p. 2:151). The "disabled on the first restart instruction" rule is in Table 3-2 (pp. 2:27 and 2:29).
 
-**PAL_TEST_PROC results, confirmed.**
+**PAL_TEST_PROC results: checked and matching.**
 - `r9 = 0x0000000400080006` decodes per Figure 11-9 (p. 2:293): state 2, te 1, mf (bit 19) 1, test_status 4. The code at `0xffefc372` to `0xffefc48e` sets mf for `r9` bits 34 to 37 and vm and mf for bit 33, so bit 34 gives mf alone. `r8` = `r41[1:0]` = 2, hence -3.
 - Group 4: the one failure arm is `0xffef975e` (`r8 = -1`, `r9 = 0x400000002`); only three branches reach it (`0xffef93be`, `0xffef95de`, `0xffef96fe`) and they test `r15` = 3 (block 1: four `chk.a`, three expected misses), 0 (block 2: 32 advanced loads) and 32 (block 3 after `invala`). Block 4 sets `r14 = 16`; the speculation handler `0xffe7d700` goes to `0xffe7ec10` unless `r14` = 111. Address formula at `0xffef9322` to `0xffef9352` is right.
 - `r10`: `0xffb20a70` sets 55 or 193 by `r8`. PAL 37 body `0xffea8bf0` checks `r29` <= 1 and `r30`, `r31` = 0 and returns 6 MiB, 8 MiB and the two `r11` values. The table-entry address `0xfff30bf0` is a link address (the page's `0x88000` convention) and reads zero in flash.
 - SAL's formula: `(sxt2 nasid << 38) + 0x3000000000`, OR `0x3000000`, plus `0x400000`, rounded to 8 MiB, then `aligned_size * lid[26:23]` (`0xffac6fc0` to `0xffac7140`); the `0xf800000` limit with mask `0x7fffffcfffffffff` is at `0xffac7260`. NASID 0 gives `0x3003800000`, `0x3004000000`, `0x3004800000`, `0x3005000000`. PAL 520 and 530 run before PAL_TEST_PROC when the packed argument's low 16 bits are not `0xfffe`.
 - `cr.lid` appears once in `0xffef9000` to `0xfff0c000` (`0xffef9328`, group 4). The semaphore sites listed are right.
-- Itanium 2 manual section 5.1 (p. 37): 32 entries, fully associative, partial 20-bit physical compare. Confirmed.
+- Itanium 2 manual section 5.1 (p. 37): 32 entries, fully associative, partial 20-bit physical compare.
 
-**Findings.**
-1. Wrong statement about the SDM. The page says the SDM "lets another processor's store invalidate an entry only if it overlaps the entry's memory region, or removes the line from the cache (vol 1 section 4.4.5.3.2, p. 1:67)". The same page of the SDM says the opposite for permissions: an implementation may invalidate over areas larger than required, "more generally, to invalidate any ALAT entry at any time", and may have an ALAT with zero entries. So the model's whole-ALAT flush on another vCPU's store is allowed by the SDM; what fails is PAL_TEST_PROC, whose group 4 needs the Itanium 2 behaviour (no spurious invalidation across a window of about 60 bundles, 32 entries held). Fix: reword to "the SDM requires invalidation on overlap and permits more; group 4 needs no spurious invalidation, which is a requirement of this PAL on silicon (inferred from the code), not of the SDM". The suggested fix in the model (clear only on overlap) is still right.
-2. Incomplete list. "All three are small per-processor offsets inside one buffer" names groups 1, 4 and 7. Groups 2 (`0xffefa4de`) and 5 (`0xffefe1be`) also add `msr[1559][21:19] << 16` to `r32`, like group 7. Fix: list groups 2, 5 and 7 (64 KiB per index), group 1 (1 KiB), group 4 (`cr.lid` index). It matters because a model must give the two processors different `msr[1559]` values or groups 2, 5 and 7 share addresses.
-3. Citation. Group 9 says PSR.id and PSR.dd "are cleared by the successful execution of each instruction (Table 3-2, pp. 2:27 and 2:29...)". Table 3-2 gives that sentence for IA-32 only; for Itanium it says "disabled on the first restart instruction". The Itanium statement is section 7.1 p. 2:151: "The successful execution of an Itanium instruction clears PSR.id". Fix: cite p. 2:151 for the clearing, Table 3-2 for the first-restart rule. The grade (software expectation) is unaffected.
-4. Add to the buffer section: PAL_TEST_PROC text (p. 2:464) says the buffer must not be shared with other processors running the procedure and is used "in a non-coherent manner". That supports giving each vCPU a private buffer and weakens any argument that the procedure depends on cross-processor coherence.
-5. The group 9 table row still reads "(skipped if msr[1714] bit 50 is set)" and the "What SAL passes" text now says "bit 50 clear". Both are right after 052c599; other pages that carry the old polarity were not searched.
+**Buffer and per-processor offsets.**
+- Groups 1, 2, 4, 5 and 7 take per-processor offsets inside the one buffer: group 1 adds `1024 * msr[1559][21:19]`, groups 2, 5 and 7 add `msr[1559][21:19] << 16` (64 KiB per index), and group 4 uses the `cr.lid` index. A model must give the two processors different `msr[1559]` values, or groups 2, 5 and 7 share addresses.
+- PAL_TEST_PROC text (p. 2:464) says the buffer must not be shared with other processors running the procedure and is used "in a non-coherent manner". That supports a private buffer per processor and weakens any argument that the procedure depends on cross-processor coherence.
 
-**Not verified.** The model's ALAT code (`arch/alat.c`, commit `adba709e740`) and the MTTCG trace; Itanium 2 manual pages 97 to 100 on debug registers and PMC13/PMC14; SDM Table 8-3 beyond the ISR.code bit 3; the SDM debug vector page 2:200; msr[1440] and msr[1046]; the PAL 520 handler's lack of a flush (`0xffea42a0`); the PAL zeroing of `r10` at `0xffeaaa40`; the `0x1000000` overlay behaviour.
+**Polarity.** The group 9 table row says the group is skipped if msr[1714] bit 50 is set, and the "What SAL passes" text says bit 50 clear; both are consistent. Other pages were not searched for the polarity.
+
+**Not yet verified.** The model's ALAT code (`arch/alat.c`, commit `adba709e740`) and the MTTCG trace; Itanium 2 manual pages 97 to 100 on debug registers and PMC13/PMC14; SDM Table 8-3 beyond the ISR.code bit 3; the SDM debug vector page 2:200; msr[1440] and msr[1046]; the PAL 520 handler's lack of a flush (`0xffea42a0`); the PAL zeroing of `r10` at `0xffeaaa40`; the `0x1000000` overlay behaviour.
