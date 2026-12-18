@@ -8,12 +8,17 @@ This page records the system control block (SCB) interrupt contract that a model
 ## Sources
 
 - *Intel 8255x 10/100 Mbps Ethernet Controller Family Open Source Software Developer Manual*, Revision 1.3,
-  January 2006 (first issued January 2003 as revision 1.0). A copy was read for the SCB interrupt bytes (SHA-256
-  `0c5d54f6e3b215fc49b875c7e1a2a9c36244136a58aa93fa3d7d8c0326b417fa`, 341 pages; page numbers below are its printed
-  ones). That copy is not in the Library now. The same revision was fetched again from an Internet Archive snapshot of Intel's download address (SHA-256
-  `66fc8feab0e57ca6743c857da26bc05f184641cfcbab21c69115510c9323ac76`, 175 PDF pages, same printed numbering) to recheck Table 14 and the status tables. The Library now holds a copy of the same revision (`datasheets/intel-8255x-open-source-sw-dev-manual-r1.3-200601.pdf`, SHA-256 `25380343c521f411c4ab10d4d1fc615941f42ab5604a153847977d855fc89e65`, 175 PDF pages, same printed numbering for the tables cited here; its bytes differ from both hashes above). The per-bit CSR map below
-  does not rest on it. The manual does not carry the 82557-only differences everywhere; where a bit is "not in the
-  82557" it says so.
+  January 2006 (first issued January 2003 as revision 1.0; the cover reads "Revision 1.3, January 2006"). Library copy:
+  `datasheets/intel-8255x-open-source-sw-dev-manual-r1.3-200601.pdf`, SHA-256
+  `25380343c521f411c4ab10d4d1fc615941f42ab5604a153847977d855fc89e65`, 175 PDF pages (re-read 2026-12-17: hash and cover
+  checked against the held file). Page numbers below are its printed ones. Two other copies of the same revision were read
+  earlier and their bytes differ from the Library copy: a 341-page copy (SHA-256
+  `0c5d54f6e3b215fc49b875c7e1a2a9c36244136a58aa93fa3d7d8c0326b417fa`, no longer held, read for the SCB interrupt bytes) and an
+  Internet Archive snapshot of Intel's download address (SHA-256
+  `66fc8feab0e57ca6743c857da26bc05f184641cfcbab21c69115510c9323ac76`, 175 pages). The printed numbering of the tables cited
+  here is the same in the snapshot, so those citations were rechecked there; they were not re-compared page by page against
+  the 341-page copy. The per-bit CSR map below does not rest on it. The manual does not carry the 82557-only differences
+  everywhere; where a bit is "not in the 82557" it says so.
 - *Intel 82557 Fast Ethernet PCI Bus Controller*, data sheet, order number 644346-004, October 1996 (Library:
   `datasheets/intel-82557-ethernet.pdf`, SHA-256 `8b475fb33f6a2713f7cb2a4fbeb1e57cebac7e5389e4fd26fc2fb7475ecd4205`,
   57 pages), cited as "data sheet" with its printed page or section. Reset values, device identification and byte order below come from it.
