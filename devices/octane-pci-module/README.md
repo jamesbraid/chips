@@ -60,8 +60,8 @@ means a reading of one. **Unknown** means no source here settles it.
 | Property | Value | Grade | Source |
 |---|---|---|---|
 | SGI name | "OCTANE PCI Module"; the Technical Report calls it the "PCI Card cage" | established | 007-3547-001 title and text; *OCTANE Technical Report* printed page 3-10 and section 3.1.5.2 |
-| Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 26 of 28 distinct module barcodes in public `hinv -mv` captures of Octane and Octane2 machines (39 of 270 IP30 captures print a module line); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
-| Revisions seen | `-005` revisions A (1 barcode), B (3), C (4), D (3), E (15); `-007` rev B; `-009` rev A | observed, as a set of specimens; later or other revisions unknown | the same captures |
+| Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 38 of 40 distinct module barcodes in public `hinv -mv` captures of Octane and Octane2 machines (53 inventories print a module line, in the project's hinv archive of 2026-12-17); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
+| Revisions seen | `-005` revisions A (2 barcodes), B (4), C (7), D (6), E (18); `-007` rev B (1); `-009` rev A (1) and rev B (1) | observed, as a set of specimens; later or other revisions unknown | the same captures |
 | Barcode form | three letters and three digits, for example `KLA035` | observed | the same captures |
 | Marketing number | `013-2304-001` | inferred, weak | one reseller title; not legible on a photographed unit |
 | One-wire record | a fixed-offset record with the name `XTALKPCI` and the part and revision above | name, part and revision observed through `hinv`; that the module uses the Bridge's one-wire part is inferred from the adapter and Origin 2000 carriers; no dump held | [Bridge page](../bridge/README.md) for the record layout |
@@ -71,7 +71,7 @@ the module there is no `xtalk/13` entry.
 
 ## Crossbow port and the Bridge on the module
 
-- **Port 13.** The module's own Crossbow port is 13; the four XIO slots are 9 to 12. **Established**: all 28 barcodes sit at `/hw/node/xtalk/13`;
+- **Port 13.** The module's own Crossbow port is 13; the four XIO slots are 9 to 12. **Established**: all 40 barcodes sit at `/hw/node/xtalk/13`;
   007-3547-001 Table 3-1 shows `ioconfig.conf` rows `/hw/node/xtalk/13/pci/N`; *OCTANE Technical Report* printed page 7-5 ("one port to PCI bus and four
   ports are open"). One XIO link joins port 13 to the rest of the machine (Technical Report printed page 2-19 and its block diagram). The machine-level
   view is on the [XBow family page](../xbow/family.md).
@@ -81,7 +81,9 @@ the module there is no `xtalk/13` entry.
   1997 report describes, Bridge rather than XBridge is **inferred** from "Bridge ASIC". For `-007` and `-009` it is **unknown**.
 - **Revision.** **Unknown.** `hinv -mv` prints no ASIC line for any board. The onboard Bridge is revision 3 (revision field 3 is revision C), which says
   nothing about this one: the photographed PCI shoehorn carries revision D, so Bridges on one machine need not match, and the assembly spans revisions A to E.
-  The settling route is the first item under "Unknown" below.
+  The settling route is the first item under "Unknown" below. IRIX maps a card's PCI I/O window only on a Bridge whose revision word is at least `0xc0024`
+  (revision 4, D; [the window rules](../../software/kernel/bridge-pci-driver-windows.md)), a **software expectation**. A model that reports revision 3 for this widget therefore makes IRIX fail
+  I/O-window mappings on the module; the value is a model-author choice, not evidence for the hardware.
 
 ## Slot device numbers
 
@@ -91,7 +93,7 @@ the module there is no `xtalk/13` entry.
 | PCI ID #2 | middle, full size | 2 | inferred |
 | PCI ID #3 | bottom, half size | 3 | inferred |
 
-Six public Cad Duo `hinv` captures show a card at `/hw/node/xtalk/13/pci/1`, `pci/2` and `pci/3`, so all three software slots are observed populated, which supports the numbering but does not prove the IDSEL wiring.
+Nine public `hinv` captures show a Cad Duo (`PCI_ENET`) at `/hw/node/xtalk/13/pci/1` (three captures, two distinct barcodes), `pci/2` (two) or `pci/3` (four). One of the `pci/3` captures also shows a `PCI_SIO_UFC` board at `pci/2`. So all three software slots are observed populated, which supports the numbering but does not prove the IDSEL wiring.
 That is the software name for a slot, not the Bridge configuration device it is wired to; the step from one to the other rests on the onboard Bridge,
 where IRIX's `PCI slot N` equals the known device number. The Technical Report's "four PCI bus slots" (page 2-19) conflicts with every other
 source; no capture shows a card outside `pci/1` to `pci/3`, so a fourth slot is not established. Devices 0 and 4 to 7: **unknown**; Linux assumes eight
@@ -114,8 +116,9 @@ a software expectation for Linux's code and unknown for IRIX. The Bridge's own i
   **unknown**: the installation guide and the Technical Report, both searched for it, say only that the bus takes "32- or 64-bit wide devices" (Technical Report page 2-21) and state no per-slot width. A photograph of the cage's connectors, or the 64-bit-capable status a card reports in a configuration read of each slot, would settle it. Established as published ratings, not reported by the hardware. A model that needs a per-slot width can use 32 bit for every slot, the width every card needs to work; that is an approximation, not evidence.
 - `hinv`: `PCI Adapter ID (vendor V, device D) PCI slot N` for each card, N from 1 to 3; the onboard Bridge's devices are slots 0 to 3, so a module card
   repeats a number the onboard devices use. A card with an identity record gets its own `Location: /hw/node/xtalk/13/pci/N` line (a Cad Duo shows `PCI_ENET`). **Observed.**
+- Flash window: the IRIX flash driver probes `0xc00000`, then `0xe00000`, of the Bridge it is pointed at ([IP30 flash page](../../platforms/ip30/flash.md#address-window-and-size)). Whether this module fits a flash part on either select, and what a Bridge with nothing fitted answers there, is **unknown**: no source held names a part on the module and the Bridge specification does not state an unpopulated select's answer ([the Bridge page](../bridge/README.md)). A read of widget 13 offset `0xc00000` on a module would settle it, with the repository owner's approval.
 - `/etc/ioconfig.conf` rows `/hw /node /xtalk /13 /pci /N` (007-3547-001 Table 3-1, **established**).
-- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 held inventories that print `XTALKPCI` are all IRIX `hinv` output, searched 2026-12-17). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The shipped IP30 PROM image
+- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 archived `hinv` files that print `XTALKPCI` are all IRIX `hinv` output, none with an `ASIC BRIDGE` line, searched 2026-12-17; the same search finds that line in other captures, so it can hit). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The shipped IP30 PROM image
   (`IP30prom.bin`) carries a chip listing under "Chips/NICs" with the formats `bridge(rev %c)`, `xbow(rev ...)`, `heart(rev %c)` and
   `ioc3(rev %d)`, and the text `unknown widget partno=0x%x` (software expectation, strings only; the routine was not read). So that
   PROM prints a Bridge revision letter, not the IP27 PROM's `ASIC BRIDGE Rev N` line, and whether it lists widget 13
