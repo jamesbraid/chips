@@ -330,7 +330,7 @@ Reachability:
 Compared by locating each SGI component in the file by bundle match and re-running the same decode.
 
 - Generic PAL_A: 2043 of 2048 bundles identical (the differing ones are the first bundle, `0xffff8000`, and the last four, `0xffffffc0` to `0xfffffff0`, which hold the pointers); the reset stub, the `br.ia` sites and all 52 MSR sites are the same. Established.
-- PAL_A 5.37 and PAL_A 1.27: byte-identical, all MSR sites the same (msr[1225] read, msr[1640] 11 sites each). Established.
+- PAL_A 5.37 and PAL_A 1.27: each SGI image is byte-identical to Intel's copy of the same version (5.37 is found by content, 1.27 at its FIT address; see the end of this page), all MSR sites the same (msr[1225] read, msr[1640] 11 sites each). The two versions are different builds and are not identical to each other. Established by a byte comparison of the two files; the Intel file is not in the shipped-binary root, so the comparison was not repeated for this page.
 - PAL_B 2.20 (Intel) against PAL_B 2.25 (SGI): the same set of (index, read or write) pairs with the same counts for all 250 pairs, including 212 (7 sites), 1225 (3), 1640 (about 260), 1641 to 1643. Established. So the 212, 1225 and 1640 to 1643 uses are Intel common code, not SGI additions.
 - PAL_A 7.46 (Intel) is a different build from SGI's 7.31 and uses a different index set (392, 432, 480 to 484, 514 to 522 and others), with none of 212, 1225 or 1640 to 1643. PAL_B 7.79 and 5.73 have no counterpart in this file (its FIT lists one PAL_B, 2.20). So the 1000-and-up indices
   are shown as Intel code only through the shared 5.37, 1.27 and 2.2x images; whether the Madison 7.x images use them for the same purpose cannot be checked against Intel's file.
@@ -383,7 +383,7 @@ msr[1728] is read-modify-written only, with the three bit pairs and 72 sites of 
 `T` and clear above), then clears 48 after a fresh read; no other nibble bit is touched; all 144 copies share one instruction mix, exit only through the `cmp.eq` on the nibble and loop on an
 unpredicated `br.few`, with no counter. The 3:0 and 11:8 skip tests, the bit 43 and 36 windows and the `T` of 0 at `0xffe9ddb0` and `0xffe9de80` hold.
 
-Counts and values now stated: PAL_A 1.27 has 6 copies. PAL_A 5.37 has a `T` = 0 pair, so it is not 15 / 15, and 1.27's 11:8 field takes 0 as well as 8. The second pair in 5.37 and 1.27 has an `r28` gate. The predicated clear of bit 42 runs in the 30 sites with `T` 0. 5.37 and 1.27 differ in these loops (their `T` values differ), so the byte-identical statement in the PAL_A comparison list above does not hold for them.
+Counts and values now stated: PAL_A 1.27 has 6 copies. PAL_A 5.37 has a `T` = 0 pair, so it is not 15 / 15, and 1.27's 11:8 field takes 0 as well as 8. The second pair in 5.37 and 1.27 has an `r28` gate. The predicated clear of bit 42 runs in the 30 sites with `T` 0. 5.37 and 1.27 differ from each other in these loops (their `T` values differ); that does not conflict with the Intel comparison above, which matches each version to Intel's copy of the same version.
 
 Not yet checked: computed-index sites (`add`, `ld8`, `extr` derived) could in principle touch 1728 or 1730.
 
