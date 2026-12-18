@@ -86,7 +86,7 @@ the codec (data sheet page 28), which NT avoids by reading register 0 first.
 3. `ad1843_init` reads register 0 once, through `li_read_ad1843_reg`: poll the busy bit (bit 15 of `+0x18`) clear for at most two ticks, store `0x80 | register` to `+0x18`, poll busy clear again
    for at most two ticks, read `+0x1c` once. The first poll happens about 1 microsecond (the one `udelay` after the release store) plus bus time after the release.
 4. It fails with "AD1843 won't initialize" if bit 15 of the returned value is set. A busy timeout returns `-EBUSY`, which is negative, so its bit 15 is set too: a command that stays busy for the whole wait
-   prints the same message. The earlier reading, one read of register 0 and no retry, is right; it missed that a busy that lasts too long and an INIT that lasts too long look the same to the driver.
+   prints the same message. One read of register 0 and no retry; a busy that lasts too long and an INIT that lasts too long look the same to the driver.
 
 So the first read is no earlier than about 1 microsecond after release (later by the busy wait and the command), against an INIT of 400 to 800 microseconds from release (data sheet). Linux works only if either INIT is already clear at that read, or the command is held busy
 until INIT clears and for less than the poll limit (no more than about 1 ms to be safe at `HZ` 1000, whatever the poll start within a tick). Which of the two real hardware does is unknown. One possibility the data sheet might settle:
@@ -125,7 +125,7 @@ register 1 clears it on any access (data sheet p. 28), which is moot since nothi
 
 ## 3. DMA: ring format and addressing
 
-Everything here is already on the [Lithium page](README.md#the-dma-engine-as-the-nt-driver-programs-it-second-reading); only the
+Everything here is already on the [Lithium page](README.md#the-dma-engine-as-the-nt-driver-programs-it); only the
 additions are listed (all software expectation, `sndInitializeWaveSpec` `0x11954`, `sndStartDMA` `0x10b62`):
 
 - Each channel has one ring, flat and contiguous, 8 KiB (`0x2000`) fixed: the driver sets the size unconditionally, so the
@@ -281,8 +281,8 @@ No driver shows what the engine does with a codec command while the link is in r
 
 ## The system time counter and the public driver's line references
 
-Added from a re-read of the public driver (linux-mips 2.4 branch `8ef7d46c94d5`, `drivers/sound/vwsnd.c`, 3,477 lines; the same
-file as in 2.6.33). Linux is a software expectation. Nothing here comes from a re-read of the NT binaries.
+Read from the public driver (linux-mips 2.4 branch `8ef7d46c94d5`, `drivers/sound/vwsnd.c`, 3,477 lines; the same
+file as in 2.6.33). Linux is a software expectation. Nothing here comes from the NT binaries.
 
 **The counter at `0xff001200` (`ust_low` `+0x200`, `ust_high` `+0x204`).**
 

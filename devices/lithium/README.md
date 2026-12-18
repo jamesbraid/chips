@@ -15,7 +15,7 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   Cobalt chip "interfaces ... the I/O system in the Lithium ASIC" ([cobalt](../cobalt/README.md)). A user in 1999
   compared it to the Octane's crossbar; no code supports that and it is not repeated as a fact.
 - **Two PCI host bridges, A and B (software expectation).** The kernel finds both by reading a standard PCI vendor and device
-  identification from a fixed physical window each: vendor `0x10a9` (SGI), device `0x1002`. Bridge A's window is at
+  identification from a fixed physical window each: vendor `0x10a9` (SGI), device `0x1002` (these constants appear in no Windows binary read, so they rest on Linux alone: inferred). Bridge A's window is at
   `0xfc000000` and carries the Ethernet device (the header says "Enet is dev 3"). Bridge B's is at `0xfd000000` and has
   the PIIX4 behind it. Each is a PCI bus of its own, with a bus number the kernel reads from the bridge. The owner's guides say the machines' slots are 64-bit, 33 MHz; on the 540 slots 1 to 4 take 5 V and universal cards and
   slots 5 and 6 take 3.3 V and universal cards (guide 007-3882-001, table A-5); a 1999 post from SGI's Belgian office says
@@ -46,7 +46,7 @@ Each bridge's window starts with a standard PCI configuration header (the kernel
 0 and 2). Two bridge-specific registers are used, both 16 bits, both outside the standard header (the kernel's comment
 is "Not a standard PCI?"):
 
-- **Bus number** at `0x44`. The NT HAL *writes* this word (second reading: [nt-hal.md](../../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)): when the byte at window `+0x08` is above zero, the low byte gets the HAL's bus number for the bridge and the next byte the highest bus behind it, and the status halfword at `+0x06` is cleared with `0xf800`; when that byte is zero the bus number goes in the top byte of `+0x40` instead. So the number is the OS's to set; the HAL gives bridge B (window `0xfd000000`) bus 0 and bridge A bus 1 (software expectation for the NT HAL). The low byte is the bus the kernel scans for this bridge. The code reads only the low
+- **Bus number** at `0x44`. The NT HAL *writes* this word ([nt-hal.md](../../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)): when the byte at window `+0x08` is above zero, the low byte gets the HAL's bus number for the bridge and the next byte the highest bus behind it, and the status halfword at `+0x06` is cleared with `0xf800`; when that byte is zero the bus number goes in the top byte of `+0x40` instead. So the number is the OS's to set; the HAL gives bridge B (window `0xfd000000`) bus 0 and bridge A bus 1 (software expectation for the NT HAL). The low byte is the bus the kernel scans for this bridge. The code reads only the low
   byte. The 2.4 scan reads bridge B's value and scans bus 0 and that bus; the 2.6 scan reads both and scans both. The
   two disagree about which bridge is bus 0: 2.6 treats bridge B's number as the PIIX4's bus and bridge A's as the other,
   and 2.4 prints B's number as the second bus. A post by an SGI engineer says "the second PCI bus, normally bus one". So
@@ -146,7 +146,7 @@ Read in Ghidra for its hardware access only ([driver inventory](../../software/v
 - It never connects an interrupt (the driver imports no connect-interrupt call): it uses a timer and a deferred call, so
   NT does not depend on Cobalt entry 22 for audio. Whether entry 22 is the audio line is therefore still Linux's word only.
 
-### The DMA engine as the NT driver programs it (second reading)
+### The DMA engine as the NT driver programs it
 
 Read in Ghidra with SGI's debug symbols (`sgisound.sys` 5.2.2, build time 2001-10-29: `sndStartDMA` at `0x113f2` in the NT 4.0 build and `0x10b62` in the Windows 2000 build, `sndStopDMA`,
 `sndLoadDMABuffer`, `sndIoctlGetPosition`, `HwAssignDmaOffsets`, `HwInitializeCodec`, `GetLiUstMscPair`). All register access goes
@@ -224,22 +224,6 @@ Bridge B's device 4 is the PIIX4 and only its INTD is wired, to line 7: the USB 
 | Meaning of the undocumented audio words; the rest of the audio register file | The NT audio driver, the specification |
 | Other functions of the chip, including any memory or video role | Same |
 
-## Review
-
-Independent review of the audio DMA section (chips commits 7990dc9..7a40091) read the 1999 `sgisound.sys` and its symbol file from the SGI 320 NT 4.0
-install CD (Disk 2), because the 5.2.2 build the section cites sits in an InstallShield cabinet that could not be unpacked then. In the 1999 build the
-seven-row register table, `sndStartDMA`, `HwCheckLink`, `GetLiUstMscPair` and the counter zeroing all matched the text; the driver imports
-no interrupt-connect call. The vendor and device id constants appear in no Windows binary read, so their `inferred` grade stands.
-
-The 5.2.2 build (build time 2001-10-29, from the Digital Media 5.2.2 pack, unpacked with an InstallShield extractor) was then read directly, with
-its symbols, and the same items checked: the three page addresses; the codec command and data words and the busy loop (36,000 stalls of
-10 microseconds); the seven-row table (the table's bytes were dumped: base `0x100 + 0xc * n`, control `+4`, configuration `+8`, time stamp
-`0x300 + 8 * n`, counter `+4`, pointer bytes at control `+1` and `+0`); `sndStartDMA`'s order and bit values (base `address >> 8` with bit 29,
-configuration bits 1:0, 2 and 3, size code 7 or 6, silence word, enable bit 27 set in the same control store, the output-only zeroing of `+0x98` and `+0x9c`);
-the byte-wide pointers; `HwCheckLink` (bit 2 clear); `GetLiUstMscPair` (high word at `+0x204`, counters at `+0x304` and `+0x30c`); and the absence
-of any interrupt connection. No difference from the text was found. The two builds' register table is the same table. The
-`sgilivid.sys` and `sgiust.sys` windows and addresses in the section above were re-read the same way.
-
 ## Reset values and the bridge words nobody documents: what the shipped code settles
 
 **What an emulator should reset to.** No shipped code depends on a bridge value read before its first write (they are read-modify-writes or read-and-restore tests), so no guest read here observes a reset value. Use zero for every
@@ -294,7 +278,7 @@ through a stored pointer elsewhere was not searched.
 | reset values | [what the shipped code settles](#reset-values-and-the-bridge-words-nobody-documents-what-the-shipped-code-settles) |
 | bring-up sequence | [codec access](#codec-access) and [the NT driver's sequence](#what-sgis-nt-audio-driver-confirms-sgisoundsys-522) |
 | interrupts | [the audio interrupt](#interrupt) and [PCI interrupts](#interrupts-from-pci-devices-software-expectation-with-a-caveat) |
-| DMA and descriptor formats | [audio DMA](#dma) and [the NT driver's reading](#the-dma-engine-as-the-nt-driver-programs-it-second-reading) |
+| DMA and descriptor formats | [audio DMA](#dma) and [the NT driver's reading](#the-dma-engine-as-the-nt-driver-programs-it) |
 | byte order | [byte order and widths](#byte-order-and-widths) |
 | error behaviour | Unknown: only the audio overflow and underflow bits and the bridge master-abort bit are used by any code, see [the unknowns table](#unknown-and-what-would-settle-it); would be settled by the Lithium specification or a hardware trace |
 | timing and ordering | [per-period traffic and ordering](audio.md#5-per-period-traffic-and-ordering-the-cost-of-hosting) |
