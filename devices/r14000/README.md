@@ -95,7 +95,7 @@ CP1 control register 0 reads `0x00000900` on two R14000 revision 2.4 processors 
 
 - Config bits 24:0 load from the boot mode word at power-on or cold reset (see the Config section above); IC and DC read 3; reserved bits read zero. Established for the R10000 and R12000, inferred for the R14000.
 - A cold reset also sets Random to 63, Wired and FrameMask to zero, Status.ERL and BEV, clears TS, SR and the CacheErr EW bit, and clears pending cache errors and interrupts; every other register is undefined until written. Established for the R10000 (R10000 manual printed pp. 336 to 337), inferred for the R14000.
-- Performance control and counter reset values are unknown for the R14000; public software writes them to zero before use. Branch-prediction bits are cleared at reset (R10000 text). Whether the Diagnostic register has a defined reset value is not stated.
+- The performance control Event field is set to zero by a cold reset and branch-prediction bits are cleared; the counters, enable bits and interrupt enable are not listed, so they are undefined. Established for the R10000 and R12000 (NEC UM4 p. 306, the cold-reset list), inferred for the R14000; [the counters page](../r14000_perf_counters/README.md#interrupt-reset-and-errors) has the detail. Public software writes the controls to zero before use. Whether the Diagnostic register has a defined reset value is not stated.
 
 ## Bring-up
 
@@ -155,7 +155,7 @@ The processor's boot mode word comes from the board: the Origin 300's 500 MHz an
 - **R14000 partial LWR upper word.** The manual permits both results. Settled by an R14000 manual's instruction description, or a register test on a part that loads a partial word with bit 31 clear and reads bits 63:32 before and after.
 
 - **Reserved bits and side effects** that the VR10000 manual does not name for any family member. Settled by an R14000 manual or write-and-readback tests.
-- **Power-on and reset values of the four performance controls and counters.** Settled by a read before any write after power-on, on a part.
+- **Power-on and reset values of the four performance controls and counters beyond the Event field.** The Event field resets to zero for the R10000 and R12000 (inferred for the R14000). Settled by a read before any write after power-on, on a part.
 - **R14000-specific cache diagnostics, error injection and CacheErr differences.** Settled by an R14000 manual or a CacheErr capture after a known fault.
 - **The reset mode word of a 600 MHz Origin 300 or an Origin 350.** No `flash` or `ip27conf` dump from either has been found posted anywhere searched. Settled by such a dump.
 - **How the processor itself resets and latches its mode word in a multiprocessor node.** The PROM side is read: no PROM store starts the other processors, all fitted ones leave reset together and run the same PROM, and the lowest present one is elected master ([multiprocessor start](../../platforms/ip35/prom-multiprocessor-start.md), established for the stores, inferred that they leave reset on the same clock). What drives each processor's mode word and reset input on the board is not recorded. Settled by a processor reset specification or a board schematic.
