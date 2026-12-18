@@ -1609,6 +1609,7 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3211,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3212,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3213,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":3216,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3217,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":3220,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3221,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -2165,6 +2166,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":4477,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":4480,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":4481,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":4483,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":4484,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":4486,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":4497,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -2648,7 +2650,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":7145,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":7147,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":7148,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
-{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":7160,"section":"4. The switch parts","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":7160,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":7174,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7175,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7206,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -4953,6 +4955,7 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17440,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17441,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17442,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":17445,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17446,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":17449,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17450,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -6772,7 +6775,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":25136,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":25138,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":25139,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
-{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":25151,"section":"4. The switch parts","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":25151,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":25165,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":25166,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":25197,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -7445,6 +7448,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27577,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":27580,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":27581,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":27583,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":27584,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27586,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":27590,"section":"Reads during discovery (software expectation)","state":"To do"}
@@ -8949,6 +8953,7 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34911,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34912,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34913,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":34916,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34917,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":34920,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34921,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -9510,6 +9515,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36343,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":36346,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":36347,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":36349,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":36350,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36352,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":36354,"section":"Reads during discovery (software expectation)","state":"To do"}
@@ -9937,7 +9943,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":38685,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":38687,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":38688,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
-{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":38700,"section":"4. The switch parts","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":38700,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":38714,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":38715,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":38746,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -12031,6 +12037,7 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49038,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49039,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49040,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":49043,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49044,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":49047,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49048,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -13265,7 +13272,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":55325,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":55327,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":55328,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
-{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":55340,"section":"4. The switch parts","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":55340,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":55354,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":55355,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":55386,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -16470,48 +16477,48 @@
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68257,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68258,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68259,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68260,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68261,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68262,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68263,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68264,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68265,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68266,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68267,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68268,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68269,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68270,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68271,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68272,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68273,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68274,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68275,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68277,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68278,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68279,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68280,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68281,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68282,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68284,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68285,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68286,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68287,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68288,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68289,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68290,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68291,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68292,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68260,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68261,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68262,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68263,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68264,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68265,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68266,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68267,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68268,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68269,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68270,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68271,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68272,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68273,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68274,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68275,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68277,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68278,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68279,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68280,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68281,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68282,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68284,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68285,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68286,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68287,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68288,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68289,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68290,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68291,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68292,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68293,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68296,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68297,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68296,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68297,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68303,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
@@ -16868,7 +16875,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":71879,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":71881,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":71882,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
-{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":71894,"section":"4. The switch parts","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":71894,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":71908,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":71909,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":71939,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -17205,6 +17212,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":73994,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":73997,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":73998,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":74000,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":74001,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":74003,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-software-expectation","grade":"named-only","row":74007,"section":"Reads during discovery (software expectation)","state":"To do"}
@@ -18617,6 +18625,7 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82092,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82093,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82094,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":82097,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82098,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5704/README.md#errata-and-driver-workarounds","grade":"named-only","row":82101,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82102,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -20602,7 +20611,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":89915,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":89917,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":89918,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
-{"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":89930,"section":"4. The switch parts","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":89930,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":89944,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":89945,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":89976,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -21862,6 +21871,7 @@
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106426,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106428,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":106429,"section":"Memory descriptors (established)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":106431,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":106432,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106437,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":106440,"section":"1. Checkpoints and the pollers","state":"To do"}
@@ -22057,6 +22067,7 @@
 {"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":107324,"section":"Inputs of the table writer","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":107326,"section":"Accesses, in order, on a lone node","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":107328,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":107340,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":107341,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":107342,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":107351,"section":"6. How the Discreet video layer selects the board","state":"To do"}
