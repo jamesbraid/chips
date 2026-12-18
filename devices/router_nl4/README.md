@@ -29,8 +29,8 @@ Linux platform code or a published manual), **inferred** (reasoned, reasoning gi
 - **The held SN2 PROM images** (SNPROM 10.54 build 70399, both the SHub 1 and the SHub 2 image; 10.40, 10.11, 4.43
   checked for the same strings). Each carries the register description tables its error and dump code uses, one table
   per chip family. The NUMAlink 4 router's table (names prefixed `R4_`) gives 242 register groups, 753 registers
-  counting the eight ports, with every field's bit range. I parsed the record layout by hand (see below), decoded the
-  SHub 2 vector send routine with Ghidra (`--sn2-prom`) and checked every constant in it against objdump. Ghidra
+  counting the eight ports, with every field's bit range. The record layout was parsed by hand (see below), the
+  SHub 2 vector send routine decoded with Ghidra (`--sn2-prom`) and every constant in it checked against objdump. Ghidra
   readings are the vector routine and the chip-match functions; the table parse is plain Python over the image.
 
 The register description table (established as a structure, read in full): a register record is a 16-byte entry (name
@@ -137,7 +137,10 @@ neighbour table `+0x1800`, parameters `+0x1840`, spray direction and four spray 
 link-layer configuration `+0x1888`, test control `+0x1890`, link state `+0x1898`, the two error words `+0x18a0` and
 `+0x18a8`, capture words `+0x18b0` to `+0x18c0`, credit `+0x18c8`, debit `+0x18d0`, credit state `+0x18d8`, packet
 count `+0x18e0`; error summary, first error, report mask `+0x2200` to `+0x2218`, error detail `+0x2000`, detail clear
-`+0x2100`; test-point select `+0x2700`; performance configuration `+0x7000` with 37 counters to `+0x7138`.
+`+0x2100`; test-point select `+0x2700`; performance configuration `+0x7000` with 37 counters to `+0x7138`. The SHub 1 PROM's first-contact
+routine also writes 1 to `+0x2208` of each port, which the register table does not list (the PROM's own comment names it the
+error-summary clear; the role is inferred from where it sits between `+0x2200` and `+0x2210`, global-config.md); a model should
+accept it as storage.
 
 Table sizes are **software expectation** from the loop bounds of the PROM's table writer and table dump: the local table 512
 doublewords (`+0x0` to `+0x1000`), the global table 256, the neighbour table 8 ([global-config.md](global-config.md)).
@@ -247,8 +250,10 @@ What the PROM programs into a router, in order, and how the Altix 350 attaches m
 - The vector routine's constants (`0x10067080`, `0x10067100`, `0x10074000`, `0x10074100`, the `0x1c8` operation code,
   the poison value written to the read-data register, the 1,024-try polls) were read twice, once in the decompiler
   output and once in the objdump listing of the image.
-- The SHub 1 PROM's vector registers sit at the same relative positions with a `0x1_0000_0000` bias (node-access.md);
-  the field layouts agree except the status register's source field, which is 14 bits in SHub 1 and 16 in SHub 2.
+- The SHub 1 PROM's `VEC_RDDATA`, `VEC_RETURN` and `VEC_STATUS` sit at the same relative positions as SHub 2's with a
+  `0x1_0000_0000` bias, but `VEC_DATA`, `VEC_PARMS` and `VEC_ROUTE` are `0x1000` lower (`0x1_1006_6000` against
+  `0x1006_7000`; node-access.md). The field layouts agree except the status register's source field, which is 14 bits in
+  SHub 1 and 16 in SHub 2.
 
 ## Review
 

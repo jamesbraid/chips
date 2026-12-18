@@ -3,13 +3,13 @@
 A router has no address of its own. A node sends it a "vector" request: a read or write of one 64-bit register, carried
 along a route of output-port nibbles, with the reply captured in registers of the node's SHub (or TIO). The names and
 numbers below are the SN2 PROM's own register tables; they are not in any Linux header
-([README.md](README.md) explains the table format and why). Grades as in [AGENTS.md](../../AGENTS.md). I did not edit
-[../shub/](../shub/README.md); the register list here is what that page should absorb (see the last section).
+([README.md](README.md) explains the table format and why). Grades as in [AGENTS.md](../../AGENTS.md). The register list here is
+what [../shub/](../shub/README.md) absorbs (see the last section for what it still lacks).
 
 ## Vector registers (established: names, numbers, field positions from the PROM tables; both generations)
 
 Offsets are node offsets. In the SHub 1 image they carry the bias `0x1_0000_0000` that the rest of that chip's registers
-carry in the PROM's listings; in the SHub 2 image they do not. TIO has the same vector block in its own space (the
+carry in the PROM's listings; in the SHub 2 image they do not. `VEC_DATA`, `VEC_PARMS` and `VEC_ROUTE` also sit `0x1000` lower on SHub 1 than on SHub 2 once the bias is removed (`0x1006_6000` against `0x1006_7000`); the other three are at the same relative offset. TIO has the same vector block in its own space (the
 PROM's vector routine builds a TIO address for an odd NASID).
 
 | Register | SHub 1 | SHub 2 | Fields |
@@ -72,8 +72,8 @@ Established, read in full in `shub1snprom.bin`: the read `0xffa0bd20(route, nasi
 `0xffa0c560(route, nasid, address, data)`, decompiled in Ghidra and checked against an `ia64-linux-gnu-objdump` listing at
 every constant below. They are the SHub 1 counterparts of the SHub 2 routines described above (`0xff419e80`,
 `0xff41ad30`). Differences from the SHub 2 sequence: the SHub 1 routines poll the local block's error summary between
-sends, the SHub 2 routines poll the vector registers only, and the SHub 1 vector registers carry the `0x1_0000_0000` bias
-(the global-window form is `0x8000_0009_0000_0000 + offset | nasid << 38`).
+sends, the SHub 2 routines poll the vector registers only, and the SHub 1 vector registers carry the `0x1_0000_0000` bias and
+three of them (`VEC_DATA`, `VEC_PARMS`, `VEC_ROUTE`) a different base (the global-window form is `0x8000_0009_0000_0000 + offset | nasid << 38`).
 
 **Route 0.** No vector request; the address goes to the node's own window. Not covered here.
 
@@ -174,14 +174,14 @@ Error and status registers for the two ports (`NI0_ERROR_SUMMARY_1`, `_2`, `_OVE
 to `0x5004_0690` (SHub 2). The PROM's error decoder prints bit names for them, for example "Hub NI saw too many link
 errors" and "Hub chip's llp interface is down". Bit meanings were not extracted here.
 
-## Changes for the SHub page (not made here)
+## What the SHub page still lacks
 
-1. Add the vector block, the NI link block, the two node routing tables and the NI error registers above to
-   `devices/shub/registers.toml` and `registers.shub2.toml`, with the offsets as listed (SHub 1 with its `0x1_` bias).
-2. Replace the unnamed readings of `0x1_5000_0000`, `0x1_5000_0048` and the counters in
-   [boot-sequence.md](../../software/firmware/snprom/boot-sequence.md) with the names above, noting that the match is by
-   offset and bit position (inferred) except where a routine's use is read.
-3. The firmware state word the PROM keeps at `0x1_101d_0080` has an analogue in the router: the chip-match routines pass
-   a register number to the PROM's shared code, `0x101d0080` for the SHub 2 entry, `0x901d0080` for TIO and 4096 for the
-   NUMAlink 4 router, which is `SCRATCH0` (`0x1000`). So the router keeps the firmware's state word in `SCRATCH0`
-   (inferred from the three match routines; the shared code that uses the number was not read).
+[../shub/registers.toml](../shub/registers.toml) now has `VEC_DATA`, `VEC_ROUTE`, `VEC_PARMS`, `VEC_RDDATA`, `VEC_STATUS`, the
+`NI_LLP_*` block and the SHub 1 node routing tables; [../shub/registers.shub2.toml](../shub/registers.shub2.toml) has the SHub 2
+vector and link registers it adds. Not found in either: `VEC_RETURN`, `VEC_STATUS_ALIAS`, the node's `NI_ERROR_*` registers and the
+SHub 2 node routing tables listed above.
+
+The firmware state word the PROM keeps at `0x1_101d_0080` has an analogue in the router: the chip-match routines pass
+a register number to the PROM's shared code, `0x101d0080` for the SHub 2 entry, `0x901d0080` for TIO and 4096 for the
+NUMAlink 4 router, which is `SCRATCH0` (`0x1000`). So the router keeps the firmware's state word in `SCRATCH0`
+(inferred from the three match routines; the shared code that uses the number was not read).

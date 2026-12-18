@@ -22,7 +22,7 @@ Software takes a router-wide lock before changing it. The lock method is slot `0
 - **Acquire (software expectation as code).** Repeat a vector read of register `0x1038`, the alias one doubleword above
   `SCRATCH3` (`0x1030`). If the read fails, or bit 0 of the value is 0, stop and return the read's status. Otherwise
   fetch the time; if the time is at or past the start plus the timeout (10,000,000 in every call read) fail with -9,
-  else sleep and read again. The units of the timeout are unknown (the time source was not identified).
+  else sleep and read again. The SHub 1 reading below takes the unit to be microseconds (10 s); the SHub 2 time source was not identified, so the unit there is inferred from it.
 - **Release (software expectation).** Write 0 to `0x1030`.
 - **What this implies (inferred).** The loop never stores a 1. A read of `0x1038` that returns bit 0 clear must
   therefore also set it: the alias is a read-and-set variant of `SCRATCH3`, and `0x1030` is the plain register that
