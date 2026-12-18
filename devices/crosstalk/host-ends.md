@@ -32,8 +32,10 @@ Technical Report section 2.3.2; a search of that report for "widget" finds nothi
 gives no names for Octane's PIO address spaces, so the Octane window names below are IRIX
 and OpenBSD software names and are labelled as such.
 
-**Grades.** *established* = read in a shipped binary, a published SGI document, or a public
-driver file. *inferred* = a reading, with the reasoning given. *unknown* = not settled, with
+**Grades.** *established* = read in a shipped binary or a published SGI document, or stated
+the same way by public driver files that agree. *software expectation* = what a shipped
+header or driver sets or assumes, which is not a statement of what the silicon does.
+*inferred* = a reading, with the reasoning given. *unknown* = not settled, with
 a discriminating test. A fact that no shipped binary, published document or public driver
 supports is left **unknown**.
 
@@ -50,9 +52,10 @@ supports is left **unknown**.
   widget identity, status, request-timeout, error-type and error-mask slots.
 
 
-Disassembly read: the IP35 `0xff` store to `0x4003b8` and the `0x200000` stores at offset
-`0x38` (three bases, one zero). Not independently re-read: the owner reads, the part `0xc110`
-consumer search, the manual page citations and the widget-status pending-field position.
+**Unverified claims.** The IP35 `0xff` store to `0x4003b8` and the `0x200000` stores at offset
+`0x38` (three bases, one zero) are the claims read from the disassembly directly. The owner
+reads, the part `0xc110` consumer search, the manual page citations and the widget-status
+pending-field position come from the census and the cited documents and were not re-read from the binaries.
 
 ---
 

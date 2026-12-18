@@ -10,10 +10,12 @@ covered in [crosstalk-link.md](README.md); this page goes deeper on the
 packets and does not repeat that page's register tables.
 
 Every fact carries a label from [AGENTS.md](../../AGENTS.md): **established**
-(read in full from a shipped binary, a published specification page or a public
-driver file), **inferred** (a reasoned reading, with the reasoning given) or
-**unknown** (with the measurement that would settle it). Section 11 collects the
-points only a capture on a real link could settle.
+(read in full from a published specification page or a shipped binary),
+**software expectation** (what a shipped header, a shipped binary or a public driver
+sets or assumes, which says what software relies on and not what the silicon does),
+**inferred** (a reasoned reading, with the reasoning given) or **unknown** (with the
+measurement that would settle it). Section 11 collects the points only a capture on
+a real link could settle.
 
 ## Names
 
@@ -24,7 +26,7 @@ and where they come from:
 | Name | Source of the name |
 |---|---|
 | widget, XIO, Crossbow (XBOW), LLP | SGI manuals: *Origin and Onyx2 Theory of Operations* 007-3439-002 printed pp. 17, 53, 82, 84 |
-| Bridge, HEART, Hub, Bedrock | SGI manuals and the *OCTANE Technical Report* (see the naming audit) |
+| Bridge, HEART, Hub, Bedrock | SGI manuals and the *OCTANE Technical Report* (see [interconnect-naming.md](../../references/interconnect-naming.md)) |
 | Little Window, big window | *Origin Family Memory Map* 007-3410-001 printed pp. 23, 25 |
 | DIDN, SIDN, PACTYP, TNUM, CT, DS, GBR, VBPM, ERROR, BO | field names in the Crossbow and Bridge ASIC specifications and in the shipped IRIX headers |
 | XB_CTRL_*, XBCMDTYP_*, WIDGET_* | symbol names in the shipped IRIX headers and Linux headers, cited as software names |
@@ -571,9 +573,9 @@ repeated in the data (**inferred**: an interrupt is an ordinary write packet).
 |---|---|---|---|
 | HEART (Octane, Octane2) | offset `0x80` of HEART's own widget space, where the IRIX 6.5 base-release HEART header places an interrupt status register | OpenBSD `sys/arch/sgi/xbow/xheart.c` (`xbow_intr_address = 0x80`); Linux `arch/mips/sgi-ip30/ip30-xtalk.c` (`HEART_INTR_ADDR 0x80`) | software expectation (two public drivers agree on the value; that it is an interrupt status register is the IRIX header's statement, inferred here) |
 | Hub (Origin 200/2000/Onyx2) | address bit 47 set, plus `0x0180_0000`, plus offset `0x90`, the processor interface's "write to set pending interrupts" register; the node number is merged in through each Bridge pin register | Linux `arch/mips/sgi-ip27/ip27-xtalk.c` (`BIT_ULL(47) + 0x01800000 + PI_INT_PEND_MOD`), `arch/mips/pci/pci-xtalk-bridge.c`, `asm/sn/sn0/hubpi.h` | software expectation (the public Linux sources; not cross-checked against a shipped binary) |
-| Bedrock | not examined for this page | | unknown. Settling test: in the Origin 350 generation kernel object, read the routine that programs a Bedrock's interrupt destination (the I/O interface register at `0x138`, devices/bedrock/README.md) for the address it hands each widget |
+| Bedrock | processor interface 0 at `0x0180_0090` or processor interface 1 at `0x01A0_0090`, with the node number at bit 39 and bit 47 set; which one a widget is told is a software choice | a note on the I/O-interface error destination register in the shipped IRIX SN1 I/O header; OpenBSD `sys/arch/sgi/xbow/` aims every widget at the first one with the node shift raised to 39 ([host-ends.md](host-ends.md) section 4.3) | software expectation (public and shipped header statements agree; not cross-checked against a shipped Bedrock binary's per-widget programming) |
 
-**Software expectation** for the first two rows above as software settings (public driver statements); the Bedrock row is unknown. What the host does
+**Software expectation** for all three rows, as software settings (public driver and header statements). What the host does
 with the packet (decode vector, set a pending bit, raise a processor interrupt)
 is host-specific.
 
@@ -613,11 +615,13 @@ word "credit", which causes mix-ups.
 
 This count is stored by each widget in its control register ("crossbar credit"):
 bits 15:12 in the common widget block and in a Bridge (reset 3), bits 15:13 in a
-Hub (reset 2). The IRIX PROM and kernel write 4 into widgets behind a Crossbow
-whose revision code is above 2, and 3 behind revision codes 1 and 2 (Crossbow
-revisions 1.0 and 1.1); a Hub writes 3 or 4 by the same rule, and the Hub header
-says 3 is required by Crossbow 1.1 (IRIX 6.5.30 `<sys/xtalk/xbow.h>` and
-`<sys/SN/SN0/hubio.h>`, the Crossbow credit constants of 4, 3 and 4).
+Hub (reset **unknown**; the Hub's reset is host-ends.md section 3.6). The IRIX PROM and
+kernel write 4 into widgets behind a Crossbow whose revision code is above 2, and
+3 behind revision codes 1 and 2 (Crossbow revisions 1.0 and 1.1). The Hub header
+says 3 is required by Crossbow 1.1 and defines the same constants of 4, 3 and 4
+(IRIX 6.5.30 `<sys/xtalk/xbow.h>` and `<sys/SN/SN0/hubio.h>`); whether the IP27
+PROM or kernel actually stores them to a Hub's field is **unknown** (no held code
+read; route in host-ends.md section 1), while the Bedrock PROM's store is read.
 **Software expectation** for the values. That the early revisions have three usable input
 buffers rather than four is **inferred** from the "required by" comment; the
 Crossbow spec describes four.
@@ -790,19 +794,19 @@ bits at `0x28`) and its tick size outside the Bridge are **unknown** (settling t
 
 ### 8.2 What a receiver does with a bad packet
 
-**Established** from the Bridge (Tables 53, 54, printed pp. 78-80), the Crossbow
-(Tables 4 and 5, pp. 67-70), and IRIX handlers.
+**Established** from the Bridge (Tables 53, 54, printed pp. 78-80) and the Crossbow
+(Tables 4 and 5, pp. 67-70); the IRIX handlers (8.3) agree.
 
 | Fault | Bridge | Crossbow widget 0 | Grade |
 |---|---|---|---|
-| Write response where none was asked | unexpected response; command word saved | "invalid packet type": register-access error | software expectation |
-| Fetch, store, special request, or a response aimed at it | "unsupported operation"; address and command word saved | register-access error; address and command word saved | software expectation |
-| Response with TNUM above 15, or buffer not armed | unexpected response | n/a | software expectation |
-| Data size disagrees with the head and tail framing | bad request packet (request) or a flag in the read buffer, later bad response packet when the PCI device reads it (response) | register-access error | software expectation |
-| Command-word ERROR bit set, or sideband invalid during data | request: "request crosstalk error", and a write is **not performed**; reads do not check it. Response: flag in the buffer, "response crosstalk error" when read | "crosstalk error" in widget-0 status | software expectation |
-| Request address the widget does not support | "invalid address" | register-access error | software expectation |
-| Request arrives when the request FIFO is full | request FIFO overflow (credit misprogramming) | n/a (input overallocation on the link) | software expectation |
-| Request to a read-only register | n/a | register-access error | software expectation |
+| Write response where none was asked | unexpected response; command word saved | "invalid packet type": register-access error | established |
+| Fetch, store, special request, or a response aimed at it | "unsupported operation"; address and command word saved | register-access error; address and command word saved | established |
+| Response with TNUM above 15, or buffer not armed | unexpected response | n/a | established |
+| Data size disagrees with the head and tail framing | bad request packet (request) or a flag in the read buffer, later bad response packet when the PCI device reads it (response) | register-access error | established |
+| Command-word ERROR bit set, or sideband invalid during data | request: "request crosstalk error", and a write is **not performed**; reads do not check it. Response: flag in the buffer, "response crosstalk error" when read | "crosstalk error" in widget-0 status | established |
+| Request address the widget does not support | "invalid address" | register-access error | established |
+| Request arrives when the request FIFO is full | request FIFO overflow (credit misprogramming) | n/a (input overallocation on the link) | established |
+| Request to a read-only register | n/a | register-access error | established |
 
 The ERROR bit in a command word is how a responder reports "I could not do it";
 the Bridge sets it on a response when its SSRAM has a parity error (Bridge spec
