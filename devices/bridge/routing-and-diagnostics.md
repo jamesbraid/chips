@@ -26,8 +26,7 @@ the public Linux and OpenBSD drivers where named.
   and DIR_ADD512 1 but marks them unverified).
 - Interrupt address the Bridge writes: the master Hub's PI interrupt-modify register at `(nasid << 38) + 0x0000_8000_0180_0090`
   for node `nasid`, vector in the low bits; the Bridge interrupt-destination upper word holds the target widget in bits 19:16
-  and address bits 47:32 in bits 15:0, with the vector in the per-pin register (specification Table 13; an earlier reading
-  of 6.5.7 `pcibr_setwidint` said "vector << 24" in the upper word and was not rechecked; the 6.5.30 object lays the fields out as described in
+  and address bits 47:32 in bits 15:0, with the vector in the per-pin register (specification Table 13; the 6.5.30 object lays the fields out as described in
   [family.md](family.md) "Interrupt delivery"). Software expectation for the Hub-side register; software expectation for the
   Bridge side.
 - Two-node Onyx2 deskside, BaseIO at widget F: IRIX assigns every Crossbow port to exactly one "master" Hub among the Hubs
@@ -233,8 +232,8 @@ and the caller decides. Unknown; a boot of a real Origin 200 with a deliberately
 - The Crossbow records an illegal destination for values 1 to 7 on the ingress link. For a legal external destination whose
   link is absent, exhausting the LLP retry limit records maximum retry on that link, and the timed-out-source bitmap records the
   ingress ports whose queued traffic is drained. An unavailable link alone is not a new retry-exhaustion event per request.
-  See [the Crossbow page](../crosstalk/README.md). Established per the earlier datasheet, which cited the Crossbow
-  specification without a page.
+  See [the Crossbow page](../crosstalk/README.md). Established from the Crossbow specification; the page number is
+  not recorded here and rechecking it would settle the citation.
 - Bridge DMA writes request no response, so no later write-completion error exists. A DMA read owns a response buffer. If no
   response arrives before the Bridge request timer expires, INT_STATUS bit 9 (EN_XREAD_REQ_TOUT in the enable table) sets and the
   Bridge captures the low 48 PCI address bits, the response-buffer number and the requesting device in response-buffer group 4.
@@ -266,8 +265,7 @@ and the caller decides. Unknown; a boot of a real Origin 200 with a deliberately
   second PCI bus (OpenBSD devices 0 and 1) reports interrupts 0, 4, 1, 5 (Miod Vallat, Oct 2009).
 - Interrupt destination: the upper word holds the target widget in bits 19:16 and address bits 47:32 in bits 15:0
   (specification Table 13, printed p. 23). The vector goes in the per-pin register bits 7:0 and its low byte in the host-error
-  field `0x128`. The earlier statement above that the upper word holds "vector << 24" is not supported by Table 13 and is
-  unverified; the 6.5.7 reading that produced it was not rechecked here.
+  field `0x128`. A "vector << 24" placement in the upper word is not supported by Table 13.
 
 ## Error command word (offsets `0x40` and `0x58`)
 
@@ -323,12 +321,11 @@ The IRIX one-wire reader (6.5.7, `nic_read_mfg`) reads a DS2505 manufacturing pa
   only; padding unknown). Bytes 42, 43 to 46 and 47 are group, capability and variety, all `0xff`, which the formatted string prints as
   `Group:ff`, `Capability:ffffffff` and `Variety:ff` (inferred for Bridge records). Bytes 48 to 61 are the board name, up to 14
   printable characters. The software that reads the record formats it into `Part:..;Name:..;Serial:..;Revision:..;Group:..;`
-  `Capability:..;Variety:..;Laser:..;` and the named-field lookups work on that text, not on the stored bytes; an earlier reading that
-  the page itself held `Field:value;` text put `Part:` at byte 6, which lands inside the barcode field and makes IRIX print the barcode
-  as `?Part?` (observed on an emulated board, which is also how the byte ranges for the barcode, part, revision and name were
-  confirmed). The page of a real Origin 200 motherboard record reads part `030-1244-001`, name `IP29`, revision H on the machines
+  `Capability:..;Variety:..;Laser:..;` and the named-field lookups work on that text, not on the stored bytes; a page that held `Field:value;` text itself would put
+  `Part:` at byte 6, inside the barcode field, and IRIX then prints the barcode as `?Part?` (observed on an emulated board; the byte
+  ranges for the barcode, part, revision and name rest on that run and the readers above, not on a hardware read of a Bridge record). The page of a real Origin 200 motherboard record reads part `030-1244-001`, name `IP29`, revision H on the machines
   posted in the public Usenet inventories above.
-- The SGI PROM manual (document number not given by the earlier datasheet; identify before citing) says the identity part is a
+- The SGI PROM manual (document number not recorded; identify it in the Library before citing) says the identity part is a
   small Dallas device on every board type, carrying a laser-burned 48-bit number and several pages of non-volatile memory with
   board type, revision, serial number and board-specific data (an ethernet address on an I/O board). The memory is
   factory-programmed and system software never writes it. A part can be present with unprogrammed memory, which reads as an

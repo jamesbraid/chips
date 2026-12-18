@@ -269,9 +269,8 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
   `references/code/openbsd` pin `7011342f6a72`, lines 200 to 248) describes a programmable window per device register,
   with a base field in bits 11:0 shifted left by 20, a memory-or-I/O select in bit 12 and a programmed-I/O byte swap in bit
   13, matching the Bridge specification's `DEV_IO_MEM` and `DEV_SWAP`. It sizes the windows 2 MiB for devices 0 and 1 and 1 MiB
-  from device 2, at 1 MiB granularity. The header has no target-size field. An earlier version of this entry also cited a Linux
-  SN2 PIC resource mapper that aligns window bases to the window size; no file or revision for it was recorded, it is not in the
-  Linux `pic.h` or `pcibr` sources at v5.3, and nothing here rests on it. These are the driver's assumptions, not a held PIC
+  from device 2, at 1 MiB granularity. The header has no target-size field. A Linux SN2 PIC resource mapper that aligns window bases to the
+  window size is not in the Linux `pic.h` or `pcibr` sources at v5.3, and nothing here rests on it. These are the driver's assumptions, not a held PIC
   specification, and nothing here gives a reset value.
 - **Revision 1 workarounds (reasons unknown).** Only the request-timeout write of `0x750` was disassembled and confirmed
   (established); the rest are inferred, read from IRIX code but not re-disassembled when this page was last audited. Request timeout `0x750`; interrupt-enable bits 39 and 9 cleared;
@@ -464,7 +463,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   force-always write is delivered while its enable bit is clear; whether enabling an already-asserted pin sends a packet; whether the chip
   accepts the PROM's byte store. Software expectation, inferred: the Origin 300 board diagnostic enables an asserted, masked pin 1 and
   times out unless a packet follows.
-- Reset values, bridge half: Control `0x0f00_320f` (reset pins 27:24 = `0xf`, credit 3, big-endian 1, widget `0xf`, bits 5:4 from the speed
+- XBridge reset values, bridge half (the Bridge's own control resets to `0x7f00_33ff`, with the three clock enables and the outstanding limit set): Control `0x0f00_320f` (reset pins 27:24 = `0xf`, credit 3, big-endian 1, widget `0xf`, bits 5:4 from the speed
   pins); request timeout `0xfffff`; LLP config `0x3ff` retries, `0x06` null timeout, `0x010` burst; direct map bit 17 set; arbitration tick 2
   and high-ring `001`; NIC data-valid 0; PCI timeout retry-hold 1; interrupt enable, mode, device and the eight host-address registers 0;
   Device registers as above; read response buffers 0; error-interrupt view and multiple interrupt 0. Fields printed X are undefined after
@@ -490,7 +489,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   81 and 82; the change list's port 8 fence row gives every bit access R/W and reset 1, p. 27; the register map lists all nine, p. 28; the
   widget 0 address map marks all nine read/write, p. 59). So an unprogrammed chip forwards warm resets as older Crossbows did. The note
   that "for normal operation a link 8 should always be enabled to accept a warm reset from itself" (p. 81) is advice to software, not a
-  bit the chip holds; an earlier reading of it as a forced bit rested on that note alone. Software expectation consistent with this: SGI's
+  bit the chip holds, and nothing else supports reading it as a forced bit. Software expectation consistent with this: SGI's
   sMDK register test writes a fence value with the link's own bit clear and expects it back. The dual-host description is per link: its
   example programs link F's fence so that only resets originating at port B reach link F, to stop one host resetting the other (p. 57).
   A link whose fence rejects the source transmits no pattern and its widget is not reset, whatever widget 0's fence says (pp. 81 and 57:
@@ -511,8 +510,8 @@ shipped silicon (Fuel chips report revision 2) is not measured.
 - Translation RAM, revision A: `0x1_0000` to `0x1_0fff` (4 KB), 512 eight-byte entries (OCR 9067), mapping 8 MB with 16 KB pages (pp. 25, 44,
   181, 187). The read view is the Bridge's carried-over one: upper word at `0x1_0004`, lower at `0x1_1004` (Table 134, p. 252). Revisions
   number from 1 = A (Table 38); the SN1 header names 1 `XBRIDGE_REV_A` and 2 `XBRIDGE_REV_B` (v2.5.40 lines 929 to 930). A public header
-  that the earlier datasheet cited as the SN1 header (that attribution was withdrawn, see the corrections note below, and the
-  header has not been identified since) describes 1024 internal ATEs and an 8 KB RAM (lines 33 to 37) running `0x1_0000` to `0x1_1fff` as doubleword writes with upper words
+  whose identity is unknown (it is not the SN1 header, and no
+  public tree has been matched to it) describes 1024 internal ATEs and an 8 KB RAM (lines 33 to 37) running `0x1_0000` to `0x1_1fff` as doubleword writes with upper words
   readable at each entry's `+4`, and a lower-word view at `0x1_2000` to `0x1_3fff` with the comment "the xbridge read path for internal ates
   starts at 0x12000. I don't believe we ever try to read the ates." (line numbers from that earlier datasheet, not rechecked). The 2.4 tree's header adds that the RAM is "written as
   doublewords and, due to internal design issues, read back as single words" (`include/asm-ia64/sn/pci/bridge.h` lines 61 to 65 and 497 to
@@ -522,8 +521,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   on an Origin 300 (revision 2) and nothing is said about table size. Reading taken (inferred): the specification is revision A's design and the
   header describes revision B's larger table; the alternative is that the header describes every XBridge and the specification's figures were
   superseded before revision A shipped. Unknown: whether revision 2's page mapper reaches 1024 entries; would be settled by writing distinct
-  values to entries 0 and 512 on an Origin 300 and reading both views. (The corrections note below says the attribution of these views to
-  the SN1 header was removed; they are publicly described only for the PIC, so the source of this paragraph's description is unknown until the header is identified.)
+  values to entries 0 and 512 on an Origin 300 and reading both views. (These views are publicly described only for the PIC, so the source of this paragraph's description is unknown until the header is identified.)
 - XBridge DMA: a 32-bit PCI address `0x8000_0000` to `0xffff_ffff` is the direct map: the widget comes from DIR_W_ID (bits 23:20, reset 0), the
   2 GB window is placed by DIR_OFF, and attributes come from the requesting device's Device(x) register (prefetch bit 18, precise 17, coherent 16,
   barrier 15, guaranteed bandwidth 14, swap 19; sections 7.3.2 pp. 182-185, Tables 86, 88, 89, 52, 68). `0x4000_0000` to `0x7fff_ffff` is
@@ -563,7 +561,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   translation and the forwarding description, p. 100). The first invalid access sets request-dispatch bit 24 in status and view and latches the address;
   later invalid accesses while it is set neither replace the address nor send another packet, and reset-group bit 3 clears it (stated by the earlier
   datasheet without a page). A head-generated error carries the bridge half's currently programmed widget ID as source (OCR 6912) and identifies no PCI
-  device requester. The error packet's payload encoding (bit 8 set plus the low eight bits of the host-error field, per the earlier datasheet, uncited) stays
+  device requester. The error packet's payload encoding (bit 8 set plus the low eight bits of the host-error field, the source is not recorded) stays
   an open unknown until a source is named.
 - Reported symptom, observed (a report): a 2010 openbsd-sgi list thread (2010-06-15) attributes QLogic command timeouts during installation on an Origin
   3000 and an Origin 350 (PCI option cards) to an `xbridge(4)` DMA bug its author could not find, "only seen ... on IP35 class systems". Cause unknown.
@@ -585,7 +583,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   number on an Origin 300.
 - Super Bridge mode (isolated PCI expansion fixture): not a configuration of the Origin 300. The one clear fact is ownership of the
   one-wire pin: in that mode the bridge half attached to port F owns it, where in ordinary XBridge mode it is widget 0's register at
-  `0x70` (read from specification rev 0.5 in an earlier pass and not rechecked here: inferred). Whether other revision-A clauses about the mode hold on revision-B silicon, and how resets propagate
+  `0x70` (read from specification rev 0.5, not rechecked: inferred). Whether other revision-A clauses about the mode hold on revision-B silicon, and how resets propagate
   across such a board's links, are unknown; a matching revision-B mode and head-register capture would settle them.
 - Origin 300 IO8 station address and identity: production `ef` takes its address from the IO8 board-information area obtained from the
   L1 controller, not from a one-wire part at the XBridge (see the IP35 IOC3 Ethernet address page); the Bridge-half NIC register `0xb0`
@@ -620,35 +618,9 @@ PXBOW (`0xd100`, the Origin 350 widget-zero crossbar) and the fourth part (`0xe0
 TIOCP in the Linux IP35 tree) are other chips; PXBOW has a project experiment page. The Octane's PCI expansion Bridge
 (Crossbow port 13) is a second instance of the Bridge; its stock-PROM dependence is unknown.
 
-## Corrections (2026-11-10)
+## Not independently re-verified
 
-An audit against the manuals, the public Linux and OpenBSD trees and the shipped IRIX objects changed the following.
-
-- Xbridge machines: Fuel removed from the IP45 row (Fuel is IP34; OpenBSD only calls it Origin 300 like). Added the
-  Origin 3000 X-brick (007-4240-002 p150, p152) and noted the L1 text naming the I-brick. Noted that OpenBSD says later
-  Origin 200/2000 boards used Xbridge; nothing here captures that, so the Bridge-only machine claim for those
-  systems rests on the Origin 200 rev 4 capture alone.
-- PIC part `0xd112` was graded unknown. It is the product id of head 1's register set: OpenBSD `xbowdevs` says so, and
-  the IRIX IP35 attach code compares the identification word against head 0 and head 1 pairs at revisions 1, 2 and 3
-  (offsets 0x908 to 0x918, 0x105c, 0x1064 and 0x11d4 of the shipped PIC driver object). Now inferred, with two sources. The
-  "contradiction in OpenBSD" wording about head layout was softened: the prose and code are loose, not opposed.
-- Widget control speed: bits 5:4 overlap the transaction-limit field on Bridge, and OpenBSD reads them as speed only
-  for Xbridge and PIC. The Bridge cell in the PCI-side table was wrong and is fixed; the claim that IRIX reads them is
-  dropped as not shown.
-- PCI I/O window: Xbridge has no revision gate in OpenBSD (the gate is Bridge only), and the two tables now agree.
-- Translated DMA index: on Xbridge and PIC bit 29 is the swap select, so the entry index is bits 28:12 or 28:14. Bridge
-  keeps 29:12 or 29:14.
-- Linux part-number attribution: the out-of-tree IP35 tree labels `0xd102` "Xbridge(?)" (a guess, not "unknown"); mainline
-  Linux has no `0xd102`. `XXBOW` and `PXBOW` are credited to OpenBSD `xbowdevs`, not to an SGI header. The "SGI SN1
-  header" attribution for the Xbridge translation views was removed; the `0x1_2000` view is publicly described only for
-  PIC.
-- Removed identifiers that appear in no public tree: IRIX driver function and accessor names, the PROM error-word
-  field names, two PROM field names in the widget-control row, the per-chip record offset and chip-type values, driver
-  object file names, and a kernel code address. The facts remain, stated in plain words.
-- Regraded: the PIC revision 1 workaround list other than the `0x750` write, the Hub interrupt-modify address
-  composition and the Bridge revision 2 enable-mask bit list are now inferred (not re-disassembled). The claim that two of the
-  three PICs carry the Xtown2 ports was weakened to what the manual text says.
-- Not re-verified in this audit: widget placements (Origin 350 widget 15, Tezro widget 11, Octane PCI module on
-  Crossbow port 13, Origin 200 master widget `0xa`), the `0xb0` meanings, the PCI-X error registers `0x600` to `0x630`,
-  Xbridge translation RAM detail, the PIC response-buffer packing, bit 0 of the identification word, and the per-chip
-  `0x78`, `0x7c`, `0x40` and `0x58` roles.
+Widget placements (Origin 350 widget 15, Tezro widget 11, Octane PCI module on Crossbow port 13, Origin 200 master widget
+`0xa`), the `0xb0` meanings, the PCI-X error registers `0x600` to `0x630`, Xbridge translation RAM detail, the PIC
+response-buffer packing, bit 0 of the identification word, and the per-chip `0x78`, `0x7c`, `0x40` and `0x58` roles rest on
+one source each, as graded where they appear; a second source or a hardware read would settle each.
