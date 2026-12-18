@@ -806,7 +806,7 @@ Setup-word bits with a VL control: 5 outputblank, 14 inputround, 15 outputexpand
 | decimation (value D - 1, 1 to 7) | AB 7 | AB 0x17 | AB 0x17 (table entry) |
 | freeze | AB 6 b0 (0x8a) | AB 22 b0 (0x98) | AB 38 b0 (0xa6) |
 | x offset high, low | AB 0, 1 | AB 0x10, 0x11 | AB 0x20, 0x21 |
-| y offset high, low | AB 2, 3 (the first-group masks make AB 2 the two-bit high part and AB 3 the eight-bit low part, which is the order README 21.5 reads from the code; the bit table lists AB 3 before AB 2, which an earlier reading took for a swap, and it is not) | AB 0x12, 0x13 | AB 0x22, 0x23 |
+| y offset high, low | AB 2, 3 (the first-group masks make AB 2 the two-bit high part and AB 3 the eight-bit low part, which is the order README 21.5 reads from the code; the bit table lists AB 3 before AB 2, which looks like a swap, and it is not) | AB 0x12, 0x13 | AB 0x22, 0x23 |
 | vertical start offset, bit 8 / low byte | CC 0x0d / 0x0e | CC 0x15 / 0x16 | CC 0x1d / 0x1e |
 | request +8 (flag 0x2) | CC 1 | CC 3 | CC 3 |
 
