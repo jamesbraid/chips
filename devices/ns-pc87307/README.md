@@ -76,7 +76,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Linux trees 2.2.0, 2.4.0, 2.4.37.11, 2.6.23 and 2.6.39.
 
-**The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that the earlier reading counted and did not decode). Software expectation (PROM disassembly):
+**The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that was counted and not decoded). Software expectation (PROM disassembly):
 
 | Logical device | What the table writes | Notes |
 |---|---|---|

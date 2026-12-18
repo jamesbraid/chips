@@ -43,10 +43,7 @@ datasheet p. 29), so a board sets it in hardware and software can only read it.
 The datasheet does not say which address a given board uses.
 
 One PHY answers at MII address 1 on one Octane2 (observed, below). Whether the part is an ICS1890 and reads
-back identity `0x15f42` (model 2, revision 3), and which address the other Octane boards use, is **unknown** here. An
-earlier version of this page recorded the address and identity as observed in three public Linux boot captures,
-but those captures are not held in this repository and could not be re-read, so that claim rested only on a
-note from another project. The route that settles the identity is a read of registers 2 and 3 on a board, or a
+back identity `0x15f42` (model 2, revision 3), and which address the other Octane boards use, is **unknown** here. The address and identity are attributed to three public Linux boot captures, but those captures are not held in this repository and could not be re-read, so that claim rests only on a note from another project. The route that settles the identity is a read of registers 2 and 3 on a board, or a
 public Octane boot log that prints the PHY address and identifier, kept with its source. The datasheet
 values above show what the part reports by default, which is consistent with
 model 2, revision 3, but do not show what an Octane board's part does.

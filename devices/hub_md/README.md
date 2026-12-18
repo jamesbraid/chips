@@ -446,7 +446,7 @@ connector contact and copper route to the Hub; public photographs do not settle 
 for Bridge, Crossbow and XBridge). Would be settled by an IP29 or PIMM schematic, assembly drawing, bill of materials, package close-ups or a
 continuity measurement. Also unknown: the pulse width and sample offset a real part needs, and what the two phase fields shape; the same documents or a bus measurement would settle them.
 
-## More from the reviewed memory and directory datasheet
+## Further facts from the memory and directory datasheet
 
 Software expectation from IRIX 6.5.7 firmware source and the public Linux header unless stated.
 

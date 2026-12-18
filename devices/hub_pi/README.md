@@ -101,7 +101,7 @@ kernel writes while it services one, is on [interrupt-delivery.md](../hub/interr
 
 ## Not imported
 
-- **The second interrupt-modify offset.** An earlier version recorded `0x200090` as the offset a processor with slice bit 1 set uses for the pending-modify register, on the word of a note from another project. No public source states it and it was not re-read from the kernel binaries, so it is removed. The window bases and node shift are now cited to the Linux address headers.
+- **The second interrupt-modify offset.** A note from another project gave `0x200090` as the offset a processor with slice bit 1 set uses for the pending-modify register. No public source states it and it was not re-read from the kernel binaries, so it is not imported. The window bases and node shift are cited to the Linux address headers.
 - **Stock PROM and IRIX kernel behaviour**: the processor rendezvous, the deliberate bus-error probe, the status-record check and the
   graphics credit sequences are in [Firmware and driver evidence](#firmware-and-driver-evidence-for-the-processor-interface-software-expectation).
 
@@ -302,7 +302,7 @@ stop the pipe draining, read counters at intervals, write count 1 and issue two 
 and a code for 8 KB on additional nodes; IRIX writes 2; the PROM writes 1. `PI_REGION_PRESENT`: OpenBSD writes all ones during setup;
 Linux a computed mask with the low bit forced on.
 
-## More from the reviewed processor-interface datasheet
+## Further facts from the processor-interface datasheet
 
 Software expectation from the public Linux and OpenBSD sources and IRIX 6.5.30 disassembly unless stated.
 

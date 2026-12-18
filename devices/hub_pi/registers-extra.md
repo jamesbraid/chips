@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606 -->
+<!-- input sha256 8e10096617e3c2dbbea0f3d632317127f1a046c5b099f4a3d69c21fe2349871b -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
@@ -151,7 +151,7 @@ Built-in self-test read data, named PI_BIST_READ_DATA in the header. The IRIX re
 
 ### Register `pi_bist_count_targ`
 
-Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.
+Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the Linux header reads as read and write.
 
 ### Register `pi_bist_ready`
 
@@ -415,11 +415,11 @@ Error spool compare for processor B, named PI_SPOOL_CMP_B in the header. The IRI
 
 ### Register `pi_crb_timeout_a`
 
-Timed-out CRB entries for processor A, named PI_CRB_TIMEOUT_A in the header. The header gives no field layout. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.
+Timed-out CRB entries for processor A, named PI_CRB_TIMEOUT_A in the header. The header gives no field layout. The IRIX register table gives write-only access; the Linux header reads as read and write.
 
 ### Register `pi_crb_timeout_b`
 
-Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.
+Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the Linux header reads as read and write.
 
 ### Register `pi_sysad_errchk_en`
 

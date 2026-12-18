@@ -11,7 +11,7 @@ IOC4 driver files `include/linux/ioc4.h`, `drivers/misc/ioc4.c`, `drivers/ide/sg
 `drivers/serial/ioc4_serial.c` (a 2.6.33-era history tree, merge commit `981a2edd1922`, and the out-of-tree Linux IP35 port
 branch of 2015 for its `drivers/rtc/rtc-ioc4.c`). A driver is a driver author's naming, not a measurement.
 
-## Settled by this pass
+## Settled questions
 
 ### `0x24`: a PCI bus speed field (inferred)
 
@@ -72,7 +72,7 @@ begin offset, in bytes, and the word at +0xa8 is the sector size times `fp` minu
 zero; so they are the unwanted bytes at the start and at the end of the first and last device block, and `xide_getmap` turns each nonzero
 one into a list entry that points at the end-of-transfer area. The routine stores 0 to +0xa8 when the end offset is zero but does not write +0xa4 when
 the begin offset is zero, so that word keeps the zero it was given at allocation (stores at `xide_return_co_resources` 0x2a5c and `xide_alloc_cmd_object` 0x457c). **Unknown**: which of the two
-entries comes first in transfer order. The earlier reading puts +0xa8 first and +0xa4 last, but the leading bytes are the begin offset (+0xa4),
+entries comes first in transfer order. One reading puts +0xa8 first and +0xa4 last, but the leading bytes are the begin offset (+0xa4),
 and the list is walked from its end in places (`xide_getmap` 0x53d4 starts at the base plus 16 times the count minus 16), so the order was not
 reconciled here. Route: follow the entry stores in `xide_getmap` from 0x5350 to 0x56f8 against the walk direction. Afterwards it sets bit 31 (`0x80000000`) of the second word of the
 last entry (`xide_getmap` 0x54ac to 0x54c8), which is the Linux end-of-list bit. The count word carries no other flag in this
@@ -92,7 +92,7 @@ The IRIX bit meanings follow from the tests the code makes, read in full; the na
 header, which agree with each other. Per-bit grade, re-read in this pass in the IP35 `ide.o` (sha256
 `1e61f46697355749673539c0b4a90a3112f7f87d95c5b47d99e45e0ab74baa8c`): bit 1 (stop) is software expectation, `xide_pktDMA_start` stores the value 2
 through the index 7 accessor at two places on the branch for this part, each followed by index 7 reads, and `xide_pktDMA_complete` stores 2 and reads index 7; that
-the poll runs at most 100 times and the polled bit is bit 1 were taken from the earlier reading and not re-derived. Bit 0 (start) is
+the poll runs at most 100 times and the polled bit is bit 1 were taken from one reading and not re-derived. Bit 0 (start) is
 software expectation from the earlier full reading (a single store of start ORed with the direction bit, computed from a record halfword) and the
 combined value was not re-derived here; the names are inferred from the public driver (`generated/c/ioc4_extra.h` carries them). The direction convention (what IRIX's flag means for a read or a write) rests on
 the Linux driver's comments and was not independently derived from the IRIX request structure: **inferred**.

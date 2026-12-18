@@ -40,9 +40,9 @@ What a bitstream other than SGI's Core Services looks like on this port, and whe
 come from the controller header with no product name. Bitstream-dependent behaviour (reset values, the algorithm registers, the SSP packet format) is recorded as unknown on the
 [MBCS page](../mbcs/README.md) and in [the open questions](../../questions/tiocx-rasc-open.md).
 
-## Review
+## Evidence check: FPGA-port driver
 
-An independent review (2026-11-14) checked the page against the Linux v5.3 FPGA-port driver and header: bus type name, match on part and probe on part plus manufacturer, the odd-NASID and board-type scan, skipping part `0xce00`, corelet reset and conveyor enable at attach, device registration with no bitstream, the control file's values 1, 2 and 3, the interrupt-allocation arguments and both DMA macros. It corrected the clear mask of `TIOCX_DMA_ADDR` (bits 37:36 and every bit above 55). Its two judgement findings are resolved above: the zero-part wording, and the note that the three board types are two brick types and one board type in the controller header. The "What sits behind the port" section and the MBCS and RASC pages were reviewed on 2026-11-15 ([MBCS page](../mbcs/README.md)). Not cleared: the product list above and the interrupt-vector statement, both added later.
+An independent reader checked the page (2026-11-14) against the Linux v5.3 FPGA-port driver and header: bus type name, match on part and probe on part plus manufacturer, the odd-NASID and board-type scan, skipping part `0xce00`, corelet reset and conveyor enable at attach, device registration with no bitstream, the control file's values 1, 2 and 3, the interrupt-allocation arguments and both DMA macros. The clear mask of `TIOCX_DMA_ADDR` is bits 37:36 and every bit above 55. Judgements: the zero-part wording, and the three board types, which are two brick types and one board type in the controller header. The "What sits behind the port" section and the MBCS and RASC pages were reviewed on 2026-11-15 ([MBCS page](../mbcs/README.md)). Not cleared: the product list above and the interrupt-vector statement.
 
 ## Behaviour checklist
 

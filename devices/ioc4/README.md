@@ -696,7 +696,7 @@ Checklist: complete
   published register description would settle it.
 - **Error address master field**: [Error behaviour](#error-behaviour).
 
-## Review
+## Evidence check: Altix SN2 cross-check and comparison table
 
 Independent review on 2026-11-14 by a reviewer who did not write these pages. Revisions: chips commits 4924130..b536f7d, read at main 15a5a4e484. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md` (SGI's Linux platform code ranks first for this generation, and a fact it defines is `established` as a software definition). Sources: the Linux v5.3 files the page cites, fetched singly from the tagged tree (`drivers/misc/ioc4.c` and `include/linux/ioc4.h` at v4.19, where they still exist).
 
@@ -712,7 +712,7 @@ Independent review on 2026-11-14 by a reviewer who did not write these pages. Re
 
 **Cleared scope.** The card-variant row and the driver claims it makes. Not cleared: the guide page citation.
 
-## Review: field layouts and SGI Linux driver notes
+## Field layouts and SGI Linux driver notes
 
 Independent review on 2026-11-15 by a reviewer who did not write these pages. Revisions: chips commits eaceba1, 3038dc9, 46ebe57 and 23e3238 (parent 7d9a943). Sources re-fetched at Linux v5.3: `include/linux/ioc4.h`, `drivers/misc/ioc4.c`, `drivers/tty/serial/ioc4_serial.c`, `drivers/ide/sgiioc4.c`. No binary was read: every claim in these pages rests on the Linux files, so Ghidra was not needed; the IRIX cross-references (`xide_pktDMA_*`, the PROM value `0x1000f0`) predate these commits and were not re-derived.
 
@@ -737,7 +737,7 @@ Independent review on 2026-11-15 by a reviewer who did not write these pages. Re
 
 **Cleared scope.** The field layouts in `registers-extra.toml`, the constants and `linux-driver-notes.md` as statements of what the SGI Linux v5.3 drivers define and do. Not cleared: any IRIX or PROM cross-reference (not re-read), and chip behaviour beyond what a driver shows.
 
-## Review (Altix PROM section, 2026-11-21)
+## Evidence check: the Altix PROM section
 
 Independent review of the section "What the Altix PROM does to the IOC4" (chips commit 80f1819). The 4.43 SAL runtime
 decompile confirms every register write listed (command `|= 6`, latency `0xff`, `0x20` pulse to `0xf`, `0x38` zero, `0x30`

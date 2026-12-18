@@ -137,7 +137,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":307,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":309,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":310,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":315,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":315,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":319,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":320,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":321,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -591,7 +591,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":943,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":946,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":947,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":948,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":948,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":949,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":952,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"understood","row":953,"section":"Readings: `IP27/unix`","state":"Done"}
@@ -5515,7 +5515,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18742,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":18744,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18745,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":18750,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":18750,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18754,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":18755,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18756,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -5969,7 +5969,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19378,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19381,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19382,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":19383,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":19383,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19384,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":19387,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19388,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -7878,7 +7878,7 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32355,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":32356,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32357,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":32358,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":32358,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32360,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32361,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32362,"section":"Other rows","state":"To do"}
@@ -7926,7 +7926,7 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32424,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":32427,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32428,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":32429,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":32429,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32430,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":32433,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"understood","row":32434,"section":"Readings: `IP30/unix`","state":"Done"}
@@ -12449,7 +12449,7 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":50026,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":50027,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50028,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":50029,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":50029,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50031,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50032,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":50033,"section":"Other rows","state":"To do"}
@@ -12497,7 +12497,7 @@
 {"doc":"","grade":"named-only","row":50095,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":50098,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":50099,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":50100,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":50100,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":50101,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":50104,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50105,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
@@ -15980,7 +15980,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66390,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":66391,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66392,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66393,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":66393,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66396,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66397,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66398,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -16039,7 +16039,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66535,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66536,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":66537,"section":"What decides it (established)","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66539,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":66539,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66541,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":66542,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":66543,"section":"Timer (`0x38`)","state":"To do"}
@@ -16068,7 +16068,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":66593,"section":"Sources","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66598,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":66602,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66607,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":66607,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":66609,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":66611,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":66612,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -19262,7 +19262,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83649,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":83651,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83652,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":83657,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":83657,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83661,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":83662,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":83663,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -19629,7 +19629,7 @@
 {"doc":"","grade":"named-only","row":84161,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":84164,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":84165,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":84166,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/pic1/README.md#evidence-check-pic1-page-and-register-map","grade":"named-only","row":84166,"section":"Evidence check: PIC1 page and register map","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":84167,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84170,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84171,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}

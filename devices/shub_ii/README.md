@@ -164,7 +164,7 @@ byte order choose the half.
 Not covered: the Crossbow's own endian behaviour (the same reading applies to widget 0 `+0`, `+8` and `+0xc0`, but no
 crossbow-specific swap control was looked for), and TIO.
 
-### Review
+### Evidence check: how the Itanium sees widget registers
 
 Independent check of the section, with Ghidra (our IA-64 module) on `shub1snprom.bin` and Linux v5.3 `arch/ia64/sn`,
 `arch/ia64/include/asm/sn`.
@@ -582,7 +582,7 @@ What a model must implement for the PROM:
 Unknown: what the hardware stores in the notification word on success (the Linux kernel's own status word is the only
 evidence, and the kernel-side waiter treats anything but its busy marker as done); the engine's timing; the `0x0141` decode above.
 
-### Review (the BTE operations table and the two-engine copy test, commit 660e005)
+### Evidence check: BTE operations table and two-engine copy test
 
 Independent re-read, 2026-11-16, by a reviewer who wrote none of it. Ghidra (IA-64 module, `--sn2-prom --no-analysis`) decompiles of `0xffa96980`, `0xffa0ff30`, `0xffa17b90`, `0xffa97660`, `0xffa975e0`, `0xffa952f0`, `0xffa7a960`, `0xffa736d0`, `0xffa73640` and `main_two`; the `ia64-linux-gnu-objdump` listing only for call slots, immediates and the memset helper. IBCT, IBLS and the bit positions against Linux v5.3 `shubio.h` and `bte.h`.
 
@@ -594,7 +594,7 @@ Independent re-read, 2026-11-16, by a reviewer who wrote none of it. Ghidra (IA-
 
 **Model requirements.** None change. The self-test needs IBCT `0x10` accepted on both engines and IBLS bit 20 not required to be anything; the mbist routine still needs IBLS bit 20 to read clear after IBCT `0x11`. A model that serves bits 5:0 of `0x81_2006_0980` as 8 never reaches the `0x0141` window.
 
-### Review (II and BTE set-up)
+### Evidence check: II and BTE set-up
 
 Independent check, 2026-11-16, by a reviewer who wrote none of it: snprom 10.54 `shub1snprom.bin`, flat at `0xffa00000`, in
 Ghidra (IA-64 module, `--no-analysis`) with the `ia64-linux-gnu-objdump` listing as the instruction check, and the 2.4
@@ -674,7 +674,7 @@ local I/O" and calls `0xffab15c0` (crossbow walk, rows C1 to C8). Between this h
 `main` runs the memory phases; nothing in that range touches the II or widget 0 (established for the code read earlier; the
 `main` text between `0xffa1a40c` and the memory phases was not re-read at instruction level here).
 
-### Review (widget-0 handshake)
+### Evidence check: widget-0 handshake
 
 Same check and date. Confirmed in the listing: the part test (`extr.u` bits 27:12, `0xd000` or `0xd100`, else a message and
 return 0); `0xffaaf8b0` reading WCR bits 3:0 through `0xffab3720`; the W0 `+0x08` read keeping bits 9:6; the `+0xc0` loop (4-byte
@@ -775,7 +775,7 @@ specification, or by reading an empty port on real hardware with the machine-che
 only valid links, a model that gives block L `+0x38` bit 5 clear for every link except the hub's own link and the PIC's link never has
 the PROM read an absent window, except row 14's re-read of W0.
 
-### Review (I/O discovery in `main_three`)
+### Evidence check: I/O discovery in `main_three`
 
 Independent re-read of the rows above and of the PIC set-up they call, on 2026-11-16, in the Ghidra decompiles of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`, `--sn2-prom --sal-runtime`) with a Ghidra instruction listing of `0xffab0040`, `0xffab0560` to `0xffab0840`, `0xffab0c00` to `0xffab0f10`, `0xffab0130` and the II control-word helpers; no IA-64 objdump was available, so the listing is Ghidra's. The 2.4 widget and crossbar headers were not re-read; names are as graded above. At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
 
@@ -858,7 +858,7 @@ rule, and none was found in the PROM code on this path (**unknown** for hardware
 modified by the II). The lane rule lives in the PIC: Device(n) bit 13 for the device windows and Control bit 22 for the memory alias. Sizes 1, 2, 4 and 8 occur: the PROM uses 4-byte widget accesses and 8-byte II register accesses, EFI
 a 2-byte store through a big window. The swap rules that matter are the PIC's own, in [the PIC page](../pic/README.md#pic-widget-space-and-pio-windows).
 
-### Review (PIO windows, 2026-11-16)
+### Evidence check: PIO windows
 
 Independent re-read by a reviewer who wrote none of it, of commit e664785, in Ghidra with the repository's IA-64 module on `shub1snprom.bin` of snprom 10.54
 (`--sn2-prom --no-analysis`, addresses `0xffab1cc0`, `0xffb70960`, `0xffb70ba0`, `0xffb71110`, `0xffb31010`, `0xffb31fb0`,
@@ -891,7 +891,7 @@ is a hypothesis from a sibling chip and fills no field here; every entry rests o
 
 See [questions/shub-ii-reset-and-roles.md](../../questions/shub-ii-reset-and-roles.md).
 
-## Review
+## Evidence check: whole page and registers.toml
 
 Independent review of this page and [registers.toml](registers.toml) at chips commit 87e1291, against Linux v5.3 `shubio.h` and the SN2 BTE, BTE error and hub error code. The reviewer did not write the page.
 
@@ -912,7 +912,7 @@ Independent review of this page and [registers.toml](registers.toml) at chips co
 
 Finding 1 (the notification word holds the busy marker until the transfer completes) was fixed in the BTE section and re-reviewed below. Finding 2 (the Bedrock overlap) is now a scripted count in [Consistency with Bedrock](#consistency-with-bedrock).
 
-### Renewed review
+### Evidence check: changed claims
 
 Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Sources were fetched as single files from Linux v5.3 into scratch and compared with the changed text. 
 
@@ -922,7 +922,7 @@ Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote n
 
 **Cleared:** the BTE sequence wording. **Not cleared:** real-hardware behaviour.
 
-## Review (PROM II setup)
+## Evidence check: PROM II setup
 
 Independent review of the "PROM II setup" section above, the note added to [the reset and roles question](../../questions/shub-ii-reset-and-roles.md) (commit 88a9411) and the register notes and constants in [registers.toml](registers.toml) (commit 8fff0ff). The reviewer wrote none of it. Image: SAL 5.04, snprom 10.54, `shub1snprom.bin` (sha256 `51ccf9ad...`). Method: Ghidra with the IA-64 module (retools at da7f0c0 or later); each function was decompiled and its listing re-read, with a whole-image listing used to search constants and call sites. Nothing was run. Register meanings were checked against Linux v5.3 `arch/ia64/include/asm/sn/shubio.h`, fetched as one file.
 

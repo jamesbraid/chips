@@ -958,7 +958,7 @@ vendor or device constant appears in the runtime, so a Vitesse SATA controller (
 ### BAR sizing and window assignment (`0xffb36020`, `0xffb37520`, `0xffb37e70`)
 
 Run in `pic_attach2` for each slot in the record's range, as three loops (slot info, address space, Device register), before the ioboard switch above.
-Configuration accesses use the wrappers in the previous section (4-byte reads and writes). `0xffb3bec0`, which an earlier reading took for the
+Configuration accesses use the wrappers in the previous section (4-byte reads and writes). `0xffb3bec0`, which one reading took for the
 mapping step, is only a lookup-then-allocate wrapper over the bus provider's resource methods at `+0x28`, `+0x10`, `+0x20` and `+0x18`.
 
 Sizing, per function (`0xffb36020`; functions 1 to 7 only if the header type, register `0xe`, has bit 7 set; functions 1 only, on a chip of record type 3 (a TIO bridge) at revision 1):

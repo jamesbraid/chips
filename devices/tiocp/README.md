@@ -127,7 +127,7 @@ Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.
   32-bit identification word, requires manufacturer 36 in bits 11:1, and returns bridge type 2 for parts `0xd102` and `0xd112` and **type 3 for parts
   `0xe000` and `0xe010`**. Linux numbers the PIC 2 and the TIOCP 3 and says its values "must agree with what prom thinks they are". With the IRIX
   accessors that makes `0xe000` and `0xe010` the TIOCP in every shipped reader. That the silicon part field holds those numbers is still no measurement.
-  (The PROM page's earlier reading of `0xd112` as the TIOCP is wrong: `0xd112` is the second PIC head.)
+  (`0xd112` is the second PIC head, not the TIOCP.)
 - **Boards (unknown; weak inference only).** The PROM routine `tiocp_widget_to_bus` (Ghidra, `0xffb47210`, read in full) maps a TIO widget to a bus number from the
   I/O board value of the widget's record (its error text calls it the ioboard): values 123, 102 and 108 take the base number and **every other value** adds twice the slab. In the PROM's
   brick-name table 102 is the Opus TIO brick and 108 is on-board I/O; 123 is not in that table (which table value the routine reads is inferred from the matching numbers).
@@ -146,9 +146,9 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
 - The `+0x14000` manual-parity translation RAM and the `+0x18000` and `+0x1c000` write-request and read-response RAMs
   exist only in the public header. No IRIX accessor reaches them. They are now named registers of the extra unit.
 
-## Review
+## Evidence check: extra unit and provider sections
 
-Two independent reviews (2026-11-14 and 2026-11-15) compared the extra unit's 35 registers and 12 constants with `struct tiocp` and the provider headers, every word, field, mask and shift of the provider sections, and the PV907516 test in four kernel trees (the 2.6.33-era files were not available to the first reviewer, so the claim that they match v5.3 rests on the earlier reading). They re-ran the decompiler on the 5.04 image's bridge classifier (`0xffab3f40`: type 3 for parts `0xe000` and `0xe010`) and widget-to-bus routine (`0xffb47210`), and counted 178 `TIO_CP_` names in each of the 4.43 and 5.04 images. Findings are resolved above: the board paragraph is narrowed to unknown, the interrupt-status layout is stated as the enable register's, and the intro names only the routine that was read. Left as judgements: the kernel skips a flush read on revision 1 while the header comment says "do not write", so read it as the kernel's behaviour; the `ATE.pio` and `bar` names come from the PIC page; the field-name grouping under registers follows pool order. Not cleared: board and Altix model mapping, field positions, any hardware statement about revision 1, and the sections added since the reviews (the TIO register address, errors, posted writes).
+Two independent reviews (2026-11-14 and 2026-11-15) compared the extra unit's 35 registers and 12 constants with `struct tiocp` and the provider headers, every word, field, mask and shift of the provider sections, and the PV907516 test in four kernel trees (the 2.6.33-era files were not available, so the claim that they match v5.3 rests on one reading). They re-ran the decompiler on the 5.04 image's bridge classifier (`0xffab3f40`: type 3 for parts `0xe000` and `0xe010`) and widget-to-bus routine (`0xffb47210`), and counted 178 `TIO_CP_` names in each of the 4.43 and 5.04 images. Left as judgements: the kernel skips a flush read on revision 1 while the header comment says "do not write", so read it as the kernel's behaviour; the `ATE.pio` and `bar` names come from the PIC page; the field-name grouping under registers follows pool order. Not cleared: board and Altix model mapping, field positions, any hardware statement about revision 1, and the sections added since the reviews (the TIO register address, errors, posted writes).
 
 ## Behaviour checklist
 

@@ -158,7 +158,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "IRIX software (source not cited), PI_BIST_COUNT_TARG"
-doc = "Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write."
+doc = "Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the Linux header reads as read and write."
 
 [registers.pi_bist_ready]
 offset = 0x218
@@ -347,7 +347,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "IRIX software (source not cited), PI_CRB_TIMEOUT_A"
-doc = "Timed-out CRB entries for processor A, named PI_CRB_TIMEOUT_A in the header. The header gives no field layout. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write."
+doc = "Timed-out CRB entries for processor A, named PI_CRB_TIMEOUT_A in the header. The header gives no field layout. The IRIX register table gives write-only access; the Linux header reads as read and write."
 
 [registers.pi_crb_timeout_b]
 offset = 0x488
@@ -355,7 +355,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "IRIX software (source not cited), PI_CRB_TIMEOUT_B"
-doc = "Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write."
+doc = "Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the Linux header reads as read and write."
 
 [registers.pi_sysad_errchk_en]
 offset = 0x490

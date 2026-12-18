@@ -121,7 +121,7 @@ arguments the load path uses:
 | stores to `0x6c` | 1 | 5 | 6 | 15 | 20 | 50 | 200 | 250 | 8800 | 200000 |
 
 The elapsed time per store is **U** (it depends on the XIO write latency; the code assumes about 1 per 20
-units and names the unit nothing). The scoping datasheet's "microseconds by **I**" is withdrawn: the argument
+units and names the unit nothing). The scoping datasheet's "microseconds by **I**" does not hold: the argument
 is a store count in disguise.
 
 ## 3. GIF load (kind 1, record 0), through `0x120000` **E**

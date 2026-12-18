@@ -61,7 +61,7 @@ in Linux, and the parallel-port control and status registers come in the opposit
   widget attach routine (0x1fc4d20c) writes the 32-bit control word at widget offset 0x24 as `(value & ~0xf) | widget` and has three
   callers, passing `0x0f003200` (0x1fc4bdb4, every crossbar-port widget), `0x7f0033ff` (0x1fc4c808) and `0x04003200` (0x1fc4dc1c). All three
   have bits 23 and 22 clear, and the store replaces the whole word. If those bits are the swap bits the Linux probe clears (they
-  are by the Bridge and XBridge specifications' Control register, inferred from this page's earlier reading), the PROM leaves them
+  are placed there by the Bridge and XBridge specifications' Control register, inferred), the PROM leaves them
   clear, and IRIX never sets them (no `pcibr_endian_set` call, above). OpenBSD does not touch the widget control register either, and
   it too sees the mirrored order. So the natural order IRIX reads is not produced by bit 13 or bits 23:22 on this evidence, and the
   remaining candidate is fixed lane mirroring in the Bridge-family hardware, which no software source states. Grade: unknown. Settling

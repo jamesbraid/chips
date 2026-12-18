@@ -31,7 +31,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "IRIX software (source not cited), MD_MEM_DIMM_INIT; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_MEM_DIMM_INIT (offset and name)"
-doc = "Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write."
+doc = "Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRIX register table gives write-only access; the Linux header reads as read and write."
 
 [registers.md_mem_dimm_init.fields]
 select = { bits = [35, 32], grade = "established", doc = "Four-bit select field, named MDI_SELECT in the header.", from = "public Linux SN0 Hub memory/directory header: MDI_* masks" }
@@ -43,7 +43,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "IRIX software (source not cited), MD_DIR_DIMM_INIT; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_DIR_DIMM_INIT (offset and name)"
-doc = "Directory DIMM mode initialisation. Same layout as the memory register. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write."
+doc = "Directory DIMM mode initialisation. Same layout as the memory register. The IRIX register table gives write-only access; the Linux header reads as read and write."
 
 [registers.md_dir_dimm_init.fields]
 select = { bits = [35, 32], grade = "established", doc = "Four-bit select field, named MDI_SELECT in the header.", from = "public Linux SN0 Hub memory/directory header: MDI_* masks" }

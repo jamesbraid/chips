@@ -150,7 +150,7 @@ at `0x5000_0000`, NI1 at `0x5000_2000` (a 0x2000 stride in both).
 | `+0x48` | `LLP_ERR` | SHub 1: `WIRE_OVERFLOW` 52, `WIRE_CNT` 51:28, `POWER_NOT_OK` 27, `SQUASH` 26, `RCV_LINK_RESET` 25, `RETRY_TIMEOUT` 24, `RETRY_COUNT` 23:16, `RX_CB_ERR_COUNT` 15:8, `RX_SN_ERR_COUNT` 7:0. SHub 2: `WIRE_OVERFLOW` 60, `WIRE_CNT` 59:36, `POWER_NOT_OK` 35, `SQUASH` 34, `RCV_LINK_RESET` 33, `RETRY_TIMEOUT` 32 (the PROM's own table, [registers.shub2.md](../shub/registers.shub2.md)), and the three counters moved to `LLP_ERR1` (`+0x50`: `RETRY_COUNT` 63:48, `RX_SN_ERR_COUNT` 47:0) and `LLP_ERR2` (`+0x58`: `RX_CB_ERR_COUNT` 47:0) |
 | `+0x60` | `LLP_PKT` (SHub 2 only) | `COUNT` 47:0 |
 
-These resolve some earlier readings of the SHub 1 PROM ([boot-sequence.md](../../software/firmware/snprom/boot-sequence.md)):
+These settle open points in the SHub 1 PROM reading ([boot-sequence.md](../../software/firmware/snprom/boot-sequence.md)):
 the register at `0x1_5000_0000 + 0x2000 * p` whose low nibble must be 9 is `LLP_STAT`; the one at `+0x48` whose bit 27 the
 PROM clears and re-reads is `LLP_ERR`'s `POWER_NOT_OK`, and bits 7:0 and 15:8 are the two error counters. The
 register-to-name step is inferred from offset and bit position matching, not from a reference in the code.

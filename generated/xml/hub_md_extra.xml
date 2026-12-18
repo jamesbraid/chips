@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305 -->
+<!-- input sha256 4b4b507619bdf082045cdc767ef8ff5760e952279f8a5aab7fdc0085d86c637e -->
 <genxml unit="hub_md_extra" prefix="HUB" title="Hub memory and directory register layouts and constants outside the census" from="public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants)">
   <enum name="md_bank_size">
     <value name="size_empty" value="0" grade="established"/>
@@ -115,12 +115,12 @@
     <field name="bad_data" start="0" size="2" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MMCE_* masks"/>
   </struct>
   <struct name="MD_MEM_DIMM_INIT" size="8" grade="established" register="yes" offset="0x200090" access="w" reset="unknown">
-    <doc>Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.</doc>
+    <doc>Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRIX register table gives write-only access; the Linux header reads as read and write.</doc>
     <field name="select" start="32" size="4" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MDI_* masks"/>
     <field name="mode" start="0" size="12" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MDI_* masks"/>
   </struct>
   <struct name="MD_DIR_DIMM_INIT" size="8" grade="established" register="yes" offset="0x200098" access="w" reset="unknown">
-    <doc>Directory DIMM mode initialisation. Same layout as the memory register. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.</doc>
+    <doc>Directory DIMM mode initialisation. Same layout as the memory register. The IRIX register table gives write-only access; the Linux header reads as read and write.</doc>
     <field name="select" start="32" size="4" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MDI_* masks"/>
     <field name="mode" start="0" size="12" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MDI_* masks"/>
   </struct>

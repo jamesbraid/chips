@@ -351,8 +351,7 @@ All **software expectation** (instruction reads); name guesses are **inferred**.
 ## DMA request
 
 - The IP30 driver's memory-to-PCI helper (`Mem_to_PCI_DMA`, `.text` `0x4fb0` to
-  `0x4ff4`, which is file offsets `0x7268` to `0x72ac`; an earlier version gave the file
-  offsets as `.text` offsets) converts a kernel address to a physical address, asks the
+  `0x4ff4`, which is file offsets `0x7268` to `0x72ac`) converts a kernel address to a physical address, asks the
   PCI I/O layer for a DMA translation with flags `0x50` (`pciio_dmatrans_addr`), and
   returns the result. **Software expectation** from the IP30 `rad_dd.o` object. The helper does not
   itself write the descriptor. That its callers store the returned address in the
@@ -635,17 +634,16 @@ Analog RAD exists only as the Octane and Octane2 onboard part (board 12) and the
 Onyx2 and Origin 2000 MediaIO daughtercard (board 7). A RAD on a Tezro, Origin 350
 or Onyx 350 therefore never plays analog.
 
-### Correction: the Tezro tower's onboard audio
+### The Tezro tower's onboard audio
 
-[drivers.md](../../software/kernel/audio-drivers.md) and [survey.md](../../software/kernel/audio-survey.md) said the Tezro
-tower's onboard audio was probably a RAD at board 13. That is withdrawn. Review of
-the published Tezro hinv records (11 single-module records from 10 captures that
-list adapter IDs and carry an IO9) finds the tower's onboard audio is the ICE1724
+[drivers.md](../../software/kernel/audio-drivers.md) and [survey.md](../../software/kernel/audio-survey.md) suggest the Tezro
+tower's onboard audio is probably a RAD at board 13, which the records do not support. The published Tezro hinv records (11 single-module records from 10 captures that
+list adapter IDs and carry an IO9) show the tower's onboard audio is the ICE1724
 (`1412:1724`, see [dm8.md](../dm8/README.md)). It sits behind a TI PCI2050 bridge
 (`104c:ac28`) with the IO9 bus devices, and `hinv` prints `MAD revision 1, number 1`
 for it. The RAD 13.0 seen on Tezro is an optional PCI card. The ICE1724's place
 behind the bridge is **inferred** from listing order alone. The raw captures were
-not re-read for this update, so the ICE1724 placement stays **inferred** until a
+not re-read, so the ICE1724 placement stays **inferred** until a
 capture settles it.
 
 ## The DA1100 as a PCI card on the Visual Workstation's host

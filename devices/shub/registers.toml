@@ -1247,7 +1247,7 @@ reset_from = "SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_MD_RP_C
 from = "SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name"
 doc = "Memory controller register, unnamed; the name is ours. Written once with the constant 0x24; never read. The 2.4 header names this offset SH_PI_MD_RP_CRD_CTL (pi_md_rp credit circulation control, DEPTH bits 5:0, total depth of buffering in sic packets, INIT 4), so 0x24 would set a depth of 36 (inferred). See memory-init.md."
 
-# Found in the review of the registers above; read in full at the sites given. Names are ours; roles are unknown.
+# Found while checking the registers above; read in full at the sites given. Names are ours; roles are unknown.
 
 [registers.md_reg_0003_0400]
 offset = 0x100030400

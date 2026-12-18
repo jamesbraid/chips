@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606 -->
+<!-- input sha256 8e10096617e3c2dbbea0f3d632317127f1a046c5b099f4a3d69c21fe2349871b -->
 <genxml unit="hub_pi_extra" prefix="HUB" title="Hub processor interface registers, bit layouts and constants outside the census" from="public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts)">
   <enum name="pi_calias_size">
     <value name="size_none" value="0" grade="established"/>
@@ -81,7 +81,7 @@
     <doc>Built-in self-test read data, named PI_BIST_READ_DATA in the header. The IRIX register table confirms the access.</doc>
   </struct>
   <struct name="PI_BIST_COUNT_TARG" size="8" grade="established" register="yes" offset="0x210" access="w" reset="unknown">
-    <doc>Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.</doc>
+    <doc>Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the Linux header reads as read and write.</doc>
   </struct>
   <struct name="PI_BIST_READY" size="8" grade="established" register="yes" offset="0x218" access="r" reset="0x0">
     <doc>Built-in self-test ready indicator, named PI_BIST_READY in the header. The IRIX register table confirms the access.</doc>
@@ -286,10 +286,10 @@
     <doc>Error spool compare for processor B, named PI_SPOOL_CMP_B in the header. The IRIX register table confirms the access.</doc>
   </struct>
   <struct name="PI_CRB_TIMEOUT_A" size="8" grade="established" register="yes" offset="0x480" access="w" reset="unknown">
-    <doc>Timed-out CRB entries for processor A, named PI_CRB_TIMEOUT_A in the header. The header gives no field layout. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.</doc>
+    <doc>Timed-out CRB entries for processor A, named PI_CRB_TIMEOUT_A in the header. The header gives no field layout. The IRIX register table gives write-only access; the Linux header reads as read and write.</doc>
   </struct>
   <struct name="PI_CRB_TIMEOUT_B" size="8" grade="established" register="yes" offset="0x488" access="w" reset="unknown">
-    <doc>Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.</doc>
+    <doc>Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the Linux header reads as read and write.</doc>
   </struct>
   <struct name="PI_SYSAD_ERRCHK_EN" size="8" grade="established" register="yes" offset="0x490" access="rw" reset="0x0">
     <doc>Enables for the processor bus checks, named PI_SYSAD_ERRCHK_EN in the header. Six enable bits, each named in the header's constants. The IRIX register table confirms the access.</doc>

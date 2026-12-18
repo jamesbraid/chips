@@ -147,7 +147,7 @@ The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revis
 
 The service parts lists for the R3000 board name two audio gate arrays, HAL1 (a programmed part, first assembly only) and AUD1 (every later R3000 assembly and the R4000 board); **inferred** that revision 3 is HAL1 and 10 AUD1 ([board revisions](../../platforms/ip12/board-revisions.md)).
 
-## Review (2026-11-23)
+## Evidence check: PROM tables and audio diagnostic
 
 Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its
 host-side test source, and the manual. Not re-checked then: the PROM's tune player and the DSP diagnostic's remaining DSP-side tests; the IRIX microcode's stores were read later (see "What the production microcode adds").

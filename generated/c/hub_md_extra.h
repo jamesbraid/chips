@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305 */
+/* input sha256 4b4b507619bdf082045cdc767ef8ff5760e952279f8a5aab7fdc0085d86c637e */
 /* Hub memory and directory register layouts and constants outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -310,8 +310,8 @@
 
 /*
  * Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The
- * IRIX register table gives write-only access; the earlier reading of the Linux
- * header assumed read and write.
+ * IRIX register table gives write-only access; the Linux header reads as read
+ * and write.
  */
 /* md_mem_dimm_init: w64, reset unknown */
 #define HUB_MD_MEM_DIMM_INIT_OFFSET                  0x200090u /* established */
@@ -324,8 +324,8 @@
 
 /*
  * Directory DIMM mode initialisation. Same layout as the memory register. The
- * IRIX register table gives write-only access; the earlier reading of the Linux
- * header assumed read and write.
+ * IRIX register table gives write-only access; the Linux header reads as read
+ * and write.
  */
 /* md_dir_dimm_init: w64, reset unknown */
 #define HUB_MD_DIR_DIMM_INIT_OFFSET                  0x200098u /* established */

@@ -27,7 +27,7 @@ software uses the part. **Unknown** means the sources do not settle it.
   and a calendar clock module with a serial number and Ethernet address.
 - **Public NetBSD** at the `references/code/netbsd` pin (`0747dc050541`): `sys/arch/sgimips/mace/mace.c` (line 126, the
   MACE match function, which accepts only the O2 machine type) and `sys/arch/sgimips/mace/if_mec.c` (lines 512 to 516, the
-  comment about the DS2502 on the PCI riser). The commit named in earlier versions, `07004b2a9dac`, is not a submodule here and was not checked.
+  comment about the DS2502 on the PCI riser). The commit `07004b2a9dac` is not a submodule here and was not checked.
 - **Public Linux** at the `references/code/linux` pin (`c339f4010dea`): `arch/mips/sgi-ip32/ip32-setup.c` (lines 82 to 83),
   which takes the Ethernet address from the firmware `eaddr` variable.
 - **Public OpenBSD** SGI port, at the `references/code/openbsd` pin (`7011342f6a72`), reads the same firmware variable:

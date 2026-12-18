@@ -389,7 +389,7 @@ are under Open questions.
 
 Checklist: complete
 
-## Review (2026-11-23)
+## Evidence check: objects, PROMs and data sheet
 
 Examined revision `05015b92`. Independent re-read against the shipped objects and sources: `wd93.o` and `kernel.o` of the 6.5 IP20 boot directory disassembled with relocations; the 4.0.5D and 4.0.5G PROMs freshly disassembled and compared with absolute addresses and data offsets masked; the data sheet text; the public IRIX header and NetBSD files. Nothing ran on a board or in an emulator.
 

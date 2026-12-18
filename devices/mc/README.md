@@ -472,7 +472,7 @@ interrupt output; a physical transfer to a window with no memory sets `phys_not_
 fields; which registers the defaults registers load; whether the GIO substitution applies per address; whether `pte_not_dirty` is checked
 for both directions; the exact register values after a stop; the meaning of unspecified bits.
 
-#### Review (2026-11-23)
+#### Evidence check: graphics DMA registers and engine
 
 Independent review of `df81bb3e` and `5334beae` (and the wording fix `b701af68`) on chips main. The reviewer did not open the public IRIX
 source tree, so every fact below tagged `[source]` was **not** re-read and keeps its author's reading. Binaries read: the 6.5 IP20 kernel
@@ -620,7 +620,7 @@ Everything below is **unknown** after the held sources; each says what would set
 - **`sysid` bit 4 on the Indy and Indigo2**, and revisions 2 and 4 ([SYSID](#sysid-on-the-indy-and-indigo2)). Settled by a read of the read-only register on an Indy and an Indigo2 (physical test, proposal required) or a boot capture that prints it.
 - **Whether the graphics window is exempt from the GIO timeout** (short answers above). Settled by a read of an empty graphics window with `abort_en` set.
 
-## Review (2026-11-23)
+## Evidence check: registers, address map and sizing
 
 Independent evidence review of commits `d6723f08` (registers and page), `f2d9873e` (address map and questions) and `b6b9bf88` (sizing checklist) on chips main.
 Sources read: the MC specification (revision 1.15) pages 22 and 24 to 38; the IP20 PROM `070-8116-004` (4.0.5D) disassembled at the addresses below; NetBSD `sgimips/dev/imcreg.h`

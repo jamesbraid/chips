@@ -898,7 +898,7 @@ is generated from the binaries alone; the field tables are the words in [registe
   At boot `ioconfig` walks the hardware graph and treats each serial port vertex as one controller. It looks the vertex's `/hw` path up in `/etc/ioconfig.conf`; a path already listed keeps its number. A new path takes one more than the highest number already listed against a path with a `tty` component, never below 3, and is appended to the file. So the numbers follow hardware-graph walk order on the first boot after a board appears, then stay with the path. Which board a given number lands on therefore depends on that walk order and on what the file already held, which no source here fixes (**unknown**): `/etc/ioconfig.conf` and `ls -l /dev/ttyd*` from a system with an MIO or MENET/MSER board would settle it. Also unsettled: which of the two IOC3s on
   an IO6G bridge serves `tty3` and `tty4`; a `hinv -v` with hardware-graph paths from an Onyx2 with an MIO would settle it, and the same file's rows would too. In the held public inventories of boards with an MIO (about ten) the serial ports print as bare `tty` lines with no graph path, so none of them settles it. A public Fuel write-up that edits `/etc/ioconfig.conf` to renumber ports agrees with the persistence described above.
 
-## More from the project's reviewed IOC3 datasheet (software expectation unless marked)
+## Further facts from the IOC3 datasheet (software expectation unless marked)
 
 The datasheet these sections draw on is the project's own earlier working note, not a published specification, so the mode above stays no-spec. Each statement names its basis (a shipped object and address, a public driver, or a published document by number); a statement that names none is inferred.
 

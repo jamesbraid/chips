@@ -1,7 +1,7 @@
 // @generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0d4ac3738320c00e39bdbd9a742d145c70298e023e2de6e000d40ac790048606
+// input sha256 8e10096617e3c2dbbea0f3d632317127f1a046c5b099f4a3d69c21fe2349871b
 // Hub processor interface registers, bit layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -259,7 +259,7 @@ pub mod pi_bist_read_data {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x208;
 }
-/// Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the earlier reading of t (established)
+/// Built-in self-test count and target, named PI_BIST_COUNT_TARG in the header. The IRIX register table gives write-only access; the Linux header reads a (established)
 pub mod pi_bist_count_targ {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x210;
@@ -1724,7 +1724,7 @@ pub mod pi_crb_timeout_a {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x480;
 }
-/// Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the earlier reading of t (established)
+/// Timed-out CRB entries for processor B, named PI_CRB_TIMEOUT_B in the header. The IRIX register table gives write-only access; the Linux header reads a (established)
 pub mod pi_crb_timeout_b {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x488;

@@ -343,7 +343,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
 | Mapping of transaction numbers onto device bits | The II specification, or a device-to-bit capture on an Origin 300 |
 | Node bits of a DMA address | A second node, or the II specification |
 
-## Review
+## Evidence check: Bedrock I/O and crossbar
 
 Independent review of the Bedrock I/O and crossbar additions at chips commit 603bf52: the 16 newly named I/O offsets, the I/O and crossbar field layouts and rsvd masks, the manufacturer constant and the 60-bit resets. The reviewer wrote none of them. Sources were the SN1 `hubio.h` and `hubxb.h` of the Linux 2.5.40 tree at the pinned commit (fetched as single files), and the stock IP35 PROM 6.210 image for the register table.
 

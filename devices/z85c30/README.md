@@ -332,7 +332,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 
 Checklist: complete
 
-## Review (2026-11-23)
+## Evidence check: write registers against the Zilog specification
 
 Independent review against the Zilog specification, both PROMs and the IRIX objects. Corrected: the write register 8 entry said the Indigo
 never uses pointer 8, which the PROM's early console contradicts; the PROM's write register 15 values were given as `0x01` (they are `0x81`,

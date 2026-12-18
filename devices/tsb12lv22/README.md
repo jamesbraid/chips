@@ -217,7 +217,7 @@ paths; no PROM image addresses were recorded, see the verification note above):
 - Self-ID wait after the bus reset: it ends when raw IntEventSet (`080`) bit 16 is set or when the elapsed time-of-day seconds
   reach the bound. The comparison in the loops at `0x8f104` to `0x8f11c`, `0x94c4c` to `0x94c5c` and `0x98168` to `0x98180` is an
   unsigned less-than on the elapsed seconds, so a reading that jumps past the bound still ends the wait. The bound in the first
-  two is a per-controller word divided by 100, plus one; its value was not traced, so an earlier reading of exactly five is not
+  two is a per-controller word divided by 100, plus one; its value was not traced, so a reading of exactly five is not
   confirmed (unknown).
 - Self-ID packet checks, in full: after the header quadlet come packet and inverse pairs; each packet has bits 31:30 = `10` and
   its inverse XORs to all ones; port-connection counts form a tree (as many parent ports as child ports, one root, fewer than

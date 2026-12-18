@@ -292,9 +292,8 @@ The same register can appear under three offsets, and none of them is a conflict
     prints "Fatal NUMAlink error" (level 20) with one line per set error field and takes the fatal path.
   So the NOTICE text comes from this check, not from a processor-interface or I/O-interface error record, and only when error bit 52 is set, the partition ID is zero or negative (`<= 0`) and reset enable (`+0x680010`) reads 0. Which error record real
   silicon latches for a read that no widget answers is **unknown**: no shipped code depends on it. Port errors 0 and port status 1
-  (bit 0 set, bit 1 clear) on an uncabled one-node machine are **unknown**. An earlier reading took them from a one-node Fuel console whose
-  installation kernel took a read bus error with none of these messages, but no held capture shows that (the cached Fuel
-  console pages show a PROM bus-error dump and a normal IRIX boot only), so it cannot be cited. A held console of an
+  (bit 0 set, bit 1 clear) on an uncabled one-node machine are **unknown**. A one-node Fuel console whose
+  installation kernel took a read bus error with none of these messages does not show them: the cached Fuel console pages show a PROM bus-error dump and a normal IRIX boot only, so it cannot be cited. A held console of an
   IP35 kernel taking a bus error on a one-node machine, or a read of `+0x680000` and `+0x680100` on one, would settle it. With port status bit 1 clear the clock-tick
   statistics read of `+0x680120` is skipped; the boot-time reads of `+0x680120` discard their value, so the reset values of
   `+0x680100` and `+0x680120` are not constrained by boot (the statistics paths were not re-read in this pass; inferred).

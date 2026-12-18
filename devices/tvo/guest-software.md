@@ -25,7 +25,7 @@ The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.9
 (checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`
 plus `0x23` gives `0x3bf0a3` = 3928227.
 
-Rules the X module applies to the TVO (read from the module's listing by an earlier pass; the module is not in the registry, so
+Rules the X module applies to the TVO (read from the module's listing; the module is not in the registry, so
 there is no firmware-registry citation): it refuses a TVO on a first-generation Onyx and on any target whose channel count is not
 2; the combination tool needs an external sync source for an hdgvo channel. The display board's channel count is its identity
 word bits 18 to 16 plus one: software expectation (a firmware parse); nothing read observes the hardware's channel count.

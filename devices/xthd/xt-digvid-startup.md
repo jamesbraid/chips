@@ -16,8 +16,7 @@ what the guest asks for, never what hardware does; the [README](README.md) uses 
 "XT-DIGVID" is the DMediaPro DM2 (Octane2) and DM3 (Onyx 350, Onyx 3000 family and Tezro): one XIO card with one IRIX driver and
 one inventory line. Its driver keeps the older internal prefix `xthd`, but "XT-HD" and "XTHD" name another board, the HD I/O
 option of the Onyx2 and Origin 2000, which `hinv` prints on its own line, `XT-HDIO Video`, under a different inventory type
-([README](README.md) section 2). An earlier version of this page treated XT-HD, XTHD and XT-DIGVID as one board; that was
-wrong, and sections 1 and 6 are corrected. What Discreet calls `XTHD` in its video layer is the Video Library path for the HD I/O
+([README](README.md) section 2). XT-HD, XTHD and XT-DIGVID are not one board. What Discreet calls `XTHD` in its video layer is the Video Library path for the HD I/O
 option and does not open this board (section 6). The guest-visible chain is short: a widget with part `0xc102`
 and manufacturer 682 and a one-wire ID text naming `XT-DIGVID` makes the stock driver attach; the `ioconfig` step gives it a
 unit number; `mldaemon` finds `/hw/video/xt-digvid/<n>`, loads the eight FPGAs through the board and registers the ML device

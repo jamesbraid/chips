@@ -255,7 +255,7 @@ What the PROM programs into a router, in order, and how the Altix 350 attaches m
   `0x1006_7000`; node-access.md). The field layouts agree except the status register's source field, which is 14 bits in
   SHub 1 and 16 in SHub 2.
 
-## Review
+## Evidence check: held images and Linux files
 
 **Reviewed.** Commits 35b9caf and 6843841 on chips main, checked from the held images and the cited Linux files. Binary
 claims were re-run: Ghidra (`--sn2-prom`) on SHub 2 SAL 10.54 for the vector routine at `0xff419e80` and the

@@ -317,7 +317,7 @@ Checklist: complete
 - Whether a Hub with no cabled peer reports its link as down for the reason the header names (bit 28 one); no register read
   from such a machine is held.
 
-## More from the reviewed network-interface datasheet
+## Further facts from the network-interface datasheet
 
 - **Request and reply queues (established, Theory of Operations 007-3439-002 Figure 3-2, printed pp. 78 to 79).** The unit converts
   Hub requests and replies to and from the CrayLink message format. Input and output FIFOs keep request and reply traffic in separate

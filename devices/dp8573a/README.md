@@ -325,7 +325,7 @@ HPC1 window at `0x1fb80e00`, four-byte stride, register `n` on byte lane 3 ("Win
 (schematic sheet 16, public). The chip's `INTR` goes to the HPC1 sheet on the R3000 board; whether `INTR`, `MFO` or `PFAIL` reach INT2 is **Unknown**
 on both boards ("Interrupt routing (unknown)"). The part number on the R4000 board is unknown ("Unknown", below).
 
-## Review (2026-11-23)
+## Evidence check: firmware listings
 
 Examined revision `d75106aa`. An independent re-read of the claims below against the held images and sources; the 4.0.5D and 4.0.5G listings were produced by a fresh disassembly (Capstone, MIPS64 big-endian) of the images in the Library and compared with absolute addresses masked, `kernel.o` was disassembled with relocations. Nothing ran on a board or in an emulator.
 

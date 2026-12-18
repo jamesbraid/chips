@@ -226,9 +226,9 @@ For a PIC bus master (an IOC4 ATA engine, a QLogic SCSI controller) to read and 
 | Whether a forced interrupt flushes the device's buffered writes | a PIC specification |
 | Number of DMA writes in flight and the credit arithmetic in the II | an SHub specification |
 
-## Reviews
+## Evidence check: inbound DMA
 
-### Independent review, 2026-11-16
+### Disassembly checks, 2026-11-16
 
 Reviewer wrote none of it. Method: Ghidra (IA-64 module, `--sn2-prom --no-analysis`) decompiles of `0xffb6bd50`, `0xffab7af0`, `0xffab7850`, `0xffab7e50`, `0xffab8110`, `0xffab0c00`, `0xffac0420`, `0xffa788b0`, `0xffb37e70`, `0xffab1cc0`, `0xffaad720`, `0xffab30e0`, `0xffab33e0`, `0xffab3580`, `0xffab34b0` and `0xffb6d9c0`, plus a whole-image listing for immediates; the specifications' text; Linux `pcibr_dma.c`, `pcibr_provider.h`, `addrs.h` and the 2.4 SN2 `shubio.h` (revision `8ef7d46c94d5`).
 

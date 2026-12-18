@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 379fcd3fc0620476db37cc292cc7b97757f049bc392750ba5d18010c3c209305 -->
+<!-- input sha256 4b4b507619bdf082045cdc767ef8ff5760e952279f8a5aab7fdc0085d86c637e -->
 
 # Hub memory and directory register layouts and constants outside the census
 
@@ -196,7 +196,7 @@ Layout of the miscellaneous error latch. The header's valid mask covers bits 9:0
 
 ### Register `md_mem_dimm_init`
 
-Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.
+Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRIX register table gives write-only access; the Linux header reads as read and write.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -205,7 +205,7 @@ Memory DIMM mode initialisation. Layout in the MD_DIMM_INIT_FORMAT word. The IRI
 
 ### Register `md_dir_dimm_init`
 
-Directory DIMM mode initialisation. Same layout as the memory register. The IRIX register table gives write-only access; the earlier reading of the Linux header assumed read and write.
+Directory DIMM mode initialisation. Same layout as the memory register. The IRIX register table gives write-only access; the Linux header reads as read and write.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

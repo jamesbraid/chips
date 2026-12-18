@@ -9,7 +9,7 @@ Method. Ghidra (IA-64 module, `--sn2-prom`, no auto-analysis, decompile of each 
 (`shub2snprom.bin`, snprom 10.54) and SHub 1 SAL 5.04 (`shub1snprom.bin`, snprom 10.54). Every constant quoted was
 read again in an `ia64-linux-gnu-objdump` listing of the same image (run in the re-run container); the two agree
 unless a line says otherwise. Names are the PROM's own strings and register table. The SHub 1 4.43 image
-(`snprom.bin`, snprom 4.43) was compared by its listing only. Reviewed: see [Review](#review).
+(`snprom.bin`, snprom 4.43) was compared by its listing only. Reviewed: see [the evidence check](#evidence-check-global-configuration).
 
 Grades follow [AGENTS.md](../../AGENTS.md). **software expectation**: the whole routine read; **inferred**: reasoned, reasoning
 given; **unknown**: not settled. Addresses are the SHub 2 image's unless marked SHub 1.
@@ -471,7 +471,7 @@ The router registers above (`RTC_SOURCE`, `RTC_INTRN_CNTRL`) carry the clock bet
 - Whether a SHub 1 Altix 350 PROM has a different path for the three-node-and-fewer case (rings need no router) than
   for the router case: the route calculation is the same routine, and it was read only for a lone node.
 
-## Review
+## Evidence check: global configuration
 
 Independent review, 2026-11-21, by a reviewer who wrote none of this page. Reviewed chips revision fee9859. Method: a
 fresh `ia64-linux-gnu-objdump` listing of `shub2snprom.bin` (snprom 10.54, base `0xff400000`) and `shub1snprom.bin`

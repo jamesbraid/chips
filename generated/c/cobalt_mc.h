@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 dac040f4543a0c28e76b862a6f27d1098486b98d6c3e713ac34f72f22d91f7de */
+/* input sha256 a22191f969b44b38b8cba4ab4dd43ad9fc5f0663a4874c1d79b4db95ea7ef6a7 */
 /* Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC
  * control, error reporting and the bank registers */
 #ifndef COBALT_MC_GEN_H
@@ -153,10 +153,10 @@
  * partial result) or 0 (nothing there; slot 0 is never stored as 0). It reads
  * all sixteen back into CMOS, and the main module counts only slots at 3 as 128
  * MiB banks. The registers must read back what was written. Whether any bit has
- * a hardware meaning beyond those three codes is unknown: an earlier reading of
- * bit 0 as populated, bit 1 as 128 MiB and bit 2 as absent or bad does not fit
- * the stored code 2, so only the codes are stated. The write side is inferred;
- * the read side is established as a value the main module compares.
+ * a hardware meaning beyond those three codes is unknown: a reading of bit 0 as
+ * populated, bit 1 as 128 MiB and bit 2 as absent or bad does not fit the
+ * stored code 2, so only the codes are stated. The write side is inferred; the
+ * read side is established as a value the main module compares.
  */
 /* bank: rw32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3 (Recovery
  * CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see

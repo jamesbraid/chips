@@ -126,7 +126,7 @@ a read of PI pending 1 bit 62 on hardware before and after the error counts are 
   count under 2 then waits 500,000 us, `0x1fc5f500`). So by reading the code a lone node polls discovery for a second time, and two
   nodes whose PROMs start within about 2 s of each other can still see each other (inferred from the disassembly; not
   executed on hardware). The published emulator boot captures show one `Local hub NUMAlink is down` and `Found 1 objects`
-  within a few milliseconds; they are model runs, so they neither confirm nor refute a second pass. Settled by: a timed
+  within a few milliseconds; they are model runs, so they neither confirm nor refute the second discovery poll. Settled by: a timed
   console capture of a lone Origin 300 on hardware. A link that comes up later is picked up only by a rediscovery
   pass or the next boot. The manual's advice to reset the L1 if the slave was not discovered fits a link that can miss that
   window (007-4365-002 printed page 38).
