@@ -279,7 +279,7 @@ A sibling statement is never **established** for this chip; where the page leans
   `PBCLK` is 256x or 64x fs, `PSYNC` is fs and `PMCLK` is 256x or 128x fs. The figures were read as images, so the ratio lists are as drawn.
 - **Inferred** (arithmetic on the figure's ratio lists and the MT01 rate codes, p. 4-14; the figures do not print a code-to-ratio table). The 256x clock is the crystal divided by the one ratio that gives 256 x fs. XIN1 at 24.576 MHz: code 7 (96 kHz) divides by 1, 0 (48k) by 2, 1 (24k) by 4, 2 (12k) by 8, 4 (32k) by 3, 5 (16k) by 6, 3 (9.6k) by 10, 6 (8k) by 12. XIN2: code 11 (88.2k) by 1, 8 (44.1k) by 2, 9 (22.05k) by 4, 10 (11.025k) by 8. Code 14 (192 kHz) is 49.152 MHz by 1, or 24.576 MHz by 1 with the 128x output (MT02 bit 3), as the register text says. Code 15 (64 kHz) needs 49.152 MHz by 3: no ratio on the 24.576 MHz list gives it, and the figure as drawn does not show a path for it from 49.152 MHz either, so the 64 kHz path is unknown.
 - **Established as drawn** (figure 4-3, p. 4-15). With CCS04 bit 6 set, XIN1 passes through a divide-by-two stage before the ratio list, except for one rate-select condition the figure prints as `MT01[3:0] = 08h`. That code selects the XIN2 chain, so the label cannot be meant for XIN1; it is probably `0Eh`, the 192 kHz code (**inferred**, a figure typo). With bit 6 clear XIN1 goes to the ratio list directly.
-- **Unknown.** Codes 12 and 13 are not listed in the datasheet (the IRIX driver and Linux use 12 for 176.4 kHz; Linux's rate table has code 13 as unused and code 15 as 64 kHz); what they select is unknown. Linux sets the 128x master-clock bit (MT02 bit 3) for every rate above 96 kHz, and 128 x 176.4 kHz is 22.5792 MHz, the XIN2 frequency, so code 12 is inferred to be XIN2 divided by 1 with the 128x output, by the same pattern as code 14. Code 13 and the 64 kHz path stay unknown. Would be settled by a later datasheet or a clock measurement on a real part.
+- **Established** (p. 4-13). Code 12 is 176.4 kHz and "forces to 128X mode only" (MT02 bit 3); code 15 is 64 kHz; the codes not listed, which include 13, are "reserved". **Inferred.** Linux sets the 128x master-clock bit (MT02 bit 3) for every rate above 96 kHz, and 128 x 176.4 kHz is 22.5792 MHz, the XIN2 frequency, so code 12's clock is XIN2 divided by 1 with the 128x output, by the same pattern as code 14. **Unknown.** What code 13 selects (neither the IRIX driver nor Linux writes it) and the 64 kHz clock path. Would be settled by a later datasheet or a clock measurement on a real part.
 - **Established.** Every stream, record and S/PDIF output included, runs at one rate (p. 4-1).
 - **Established.** In slave mode the highest accepted master clock is 256x. AC'97 needs 512x.
 
@@ -298,7 +298,7 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Unknown.** Whether the terminal count reloads after zero, and what its register reads back. The datasheet does not say.
 - **Unknown.** The record burst length. The playback stereo burst is eight cycles, and record is assumed to match (inferred).
 - **Unknown.** The converter output while a stream is stopped, and what stopping mid-buffer does to the address and the count.
-- **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**software expectation**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c` v5.3, lines 773 to 779), OpenBSD (`envy.c`, line 2137) and FreeBSD
+- **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**software expectation**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c`, lines 827 to 829 at the commit named under the public-driver cross-check), OpenBSD (`envy.c`, line 2137) and FreeBSD
   (`envy24ht.c`, lines 2082 to 2083) all write dwords less one.
 - **Inferred.** The IRIX driver never writes a terminal-count register and polls the position instead. The notes show no such write.
 - **Established.** Start and stop are read-modify-write only; the datasheet insists (p. 4-20). Pause and resume are in MT1B (p. 4-21).
@@ -315,7 +315,7 @@ A sibling statement is never **established** for this chip; where the page leans
 ### GPIO pins and the converter bus
 
 - **Established.** 23 GPIOs. Each is bidirectional with a weak pull-up and 8 mA drive (p. 4-8).
-- **Established.** A GPIO data bit takes a write only while its write-mask bit is 0. The mask resets to all ones.
+- **Established.** A GPIO data bit takes a write only while its write-mask bit is 0. The mask resets to all ones. The pin table lists every GPIO as bidirectional with a pull-up (pp. 2-3, 2-4), so an input bit with nothing driving it reading 1 is **inferred**; the register text says only that a bit reads the pin.
 
 - **Established for outputs, inferred for inputs (datasheet p. 4-8, CCS14; p. 4-10, CCS1E).** When a GPIO bit's direction is output, a read returns the last value written. The datasheet does not say what an input bit reads; the pin level is the natural reading (inferred).
 - **Established.** GPIO 0 is the AC-link or I2S strap at reset, with AC-link as the default (p. 2-4). GPIO 3 is the EEPROM-present strap, with present as the default (p. 2-4).
@@ -323,7 +323,7 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Established (datasheet pp. 4-5, 4-6, 4-12, 4-17).** The pins that carry reset-time or reset-control state: GPIO 0 is pin 50 and CCS05 bit 7 reflects its power-up level in reverse polarity (p. 4-5); `SPDTX` is pin 92 and CCS07 bit 6 reflects it during reset in reverse polarity: the board's pull-down on the pin reads as bit 6 set, meaning the internal S/PDIF output is implemented (p. 4-6); `SPMCLKIN` is pin 111 (MT01 bit 4, p. 4-12); `PRST#` is pin 105 and MT05 bit 7 asserts it when written to one (p. 4-17).
 - **Established.** GPIO direction bit 2 is forced to input while the test-enable pin (`TESTEN#`) is active (p. 4-9).
 - **Expectation (public Linux board table, inferred for the DM8).** GPIO 1 is the converter serial clock, GPIO 3 the data out, GPIO 5 and 6
-  the active-low chip selects, and GPIO 22 the mute line. The DM8 board wiring is not documented; see [devices/dm8/README.md](../dm8/README.md).
+  the active-low chip selects of the two converters (GPIO 4 is a third select, below), and GPIO 22 the mute line. The DM8 board wiring is not documented; see [devices/dm8/README.md](../dm8/README.md).
 - **Established (converter datasheets, not the ICE1724).** The converter frame is 16 bits: two chip address bits, a fixed write bit, a
   five-bit register address and eight data bits, most significant bit first. Converters take no reads. A write is latched on the rising
   clock edge and takes effect when the select rises. The minimum clock period is 200 ns. The converters ignore writes while their power-down
@@ -353,7 +353,7 @@ A sibling statement is never **established** for this chip; where the page leans
 
 ### AC'97 port
 
-- **Established.** The datasheet defines the AC'97 port: MT04 to MT06, and CCS05 bit 1 for split or packed slots.
+- **Established.** The datasheet defines the AC'97 port: MT04 to MT06, and CCS05 bit 1 for split or packed slots. MT04 is listed as "bits 6:0 read/write" only. AC'97 register numbers are even (`0x18`, `0x1a`, `0x0e`, `0x1c` in the IRIX driver), so whether bit 0 is stored or ignored is unknown; a register read-back on a real part would settle it.
 - **Inferred.** The DM8 is an I2S design, so the AC'97 path is not used on it.
 
 ### Datasheet defects and the working reading for each
@@ -431,7 +431,7 @@ Index 0 is silence and index 255 is `0xff`. Above about index 0xa0 the values ri
 ## Questions
 
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the
-read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits (software expectation only, above), the clock path for rate codes 13 and 15, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
+read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits (software expectation only, above), what rate code 13 selects, the clock path for code 15, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
 
 ## Register and DMA cross-check against public drivers
 
