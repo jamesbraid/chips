@@ -460,7 +460,7 @@ delay 300; GAL indirect 38 = `0x80`.
 (low two bits of the register that showed a signal, else 0) is written to **GAL indirect 0**, and its bit 0 is stored in board-record
 byte +261 (a flag the CC and AB init read).
 
-**Step 4, `_srv_init_xpoint`**: GAL indirect table (the crosspoint registers, ids 240 to 255):
+**Step 4, `_srv_init_xpoint`**: GAL indirect table (the crosspoint registers 240 to 255, bit ids 222 to 235):
 `f8=8 f7=8 f5=7 f6=7 f0=7 f1=7 f2=7 f3=7 f4=7 fb=7 f9=7 fa=7 fe=0e ff=0f`.
 
 **Step 5, `_srv_init_videoin`**: GAL indirect 2 = 3.
@@ -473,9 +473,9 @@ byte +261 (a flag the CC and AB init read).
 `0x40`; CC direct 4 = 0; CC direct 0 = the first value | `0x40`. When board-record byte +260 equals 1 (set by `SET_CONFIG`; zero at attach) the
 defaults for CC indirect 1 and 3 become `0x11`, 36 becomes `0x22`, 10 becomes 8, 12 becomes `0x3f` and CC direct 0 gets bit 0.
 
-CC indirect defaults (register=value): `00=00 01=09 02=01 03=09 04=00 08=00 09=8f 0a=04 0b=00 0c=e9 0d=00 0e=82 10=00
+CC indirect defaults (register=value, register numbers in hex except the last range): `00=00 01=09 02=01 03=09 04=00 08=00 09=8f 0a=04 0b=00 0c=e9 0d=00 0e=82 10=00
 11=00 12=10 13=00 14=00 15=00 16=00 18=00 19=00 1a=10 1b=00 1c=00 1d=00 1e=00 20=0a 21=00 22=1e 23=04 24=01 25=00 26=a0
-27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. Note
+27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The final range cannot be hex (register 0x40 is above CC indirect 59, the highest the bit table names) and as decimal it overlaps the entries before it, so it is a notation the extraction did not resolve; the entries before it number 54, not the 66 that README 10.4 cites. U; settled by re-reading the default table in `_srv_init_CC`. Note
 register `0x26` (38) = `0xa0`: field-interrupt enable bits 7 and 5 are set at reset.
 
 **Step 9, `_srv_init_AB`**: AB direct 6 written `10`, `21`, `42`, `83` in turn; AB direct 5 = `(rec+260 != 1) | (rec+261 == 0 ? 0x20 : 0)`
@@ -790,7 +790,7 @@ Window request (64 bytes, ioctl `0x03`): +0 window 0..2, +4 mode, +12 left, +16 
 
 Horizontal edge = 5 x coarse (CC) + fine (AB), range 0..1279; top and bottom are 10-bit lines 0..1023 (CC `0x0a` bits 1:0 and 3:2 hold bits 9:8 of top and bottom). Screen pixel units, top-left origin (inferred).
 
-**Answer for the live-preview window (Octane Digital Video, Galileo).** Layout and units: the window request carries left, right, top and bottom as plain integers (request +12, +16, +20, +24); the driver turns each horizontal edge into a coarse count of five-pixel steps in the window's CC register pair plus a fine remainder of 0 to 4 in three-bit fields of the AB register (left in bits 2:0, right in bits 5:3), and each vertical edge into a 10-bit line number split between a high register (bits 9:8) and a low register. Units are screen pixels and lines with a top-left origin (inferred from the 0..1279 and 0..1023 ranges against the 1280-wide screen). The window-set request is ioctl `0x03` (`srvSetWin`, the table above); it also carries enable, deinterlace, freeze, zoom and decimation in the control bits listed in section 11. Established for the register positions and arithmetic (read from the driver); the pixel-unit reading is inferred.
+**Live-preview window.** Layout and units: the window request carries left, right, top and bottom as plain integers (request +12, +16, +20, +24); the driver turns each horizontal edge into a coarse count of five-pixel steps in the window's CC register pair plus a fine remainder of 0 to 4 in three-bit fields of the AB register (left in bits 2:0, right in bits 5:3), and each vertical edge into a 10-bit line number split between a high register (bits 9:8) and a low register. Units are screen pixels and lines with a top-left origin (inferred from the 0..1279 and 0..1023 ranges against the 1280-wide screen). The window-set request is ioctl `0x03` (`srvSetWin`, the table above); it also carries enable, deinterlace, freeze, zoom and decimation in the control bits listed in section 11. Software expectation for the register positions and arithmetic (read from the driver); the pixel-unit reading is inferred.
 Compositing path (software expectation, read from the window code and not from a published document; [README](README.md#203-compositing-key-source-and-the-x-window)): the video board's CC and AB register blocks composite the overlay as a window-rectangle key, set through the display control bus; the window code touches no VC3 or XMAP register, and the keyer write (ioctl `0x15`) is a separate effect that the window path never calls. What the registers do not show is where the video board's output meets the graphics board's output on the way to the monitor; that is **unknown** and would be settled by a capture of the display-control-bus writes during a live preview together with a screen read-back with the window enabled and disabled.
 
 Setup-word bits with a VL control: 5 outputblank, 14 inputround, 15 outputexpand, 46 roundtype, 47 dynroundmode (README 20.4). VL event numbering: reason = wire type; 11 is `VLTransferComplete`, 13 to 15 are the vertical-retrace events; select masks include bit (reason - 2) (README 20.5).
@@ -814,7 +814,7 @@ Request +32: low nibble N - 1 (zoom 2x to 7x), next nibble D - 1 (decimation 1/2
 
 ## 12. Capture start/end rules and drop counting (README 22)
 
-Channel state (`srv_interrupt_check_loop`): C = starts seen (+464), F = in flight (+468). C=0: `0x21` -> C=1; EOD -> error. C>=1, F=0: EOD consumed first (C-1); vertical -> F=1 (and C+1 if bit 5). F=1: any vertical = error; EOD alone -> F=0, C-1. So the next request's `0x21` may sit on the field right after the second vertical only if its end-of-DMA arrived earlier as a separate interrupt.
+Channel state (`srv_interrupt_check_loop`, original-6.5 build; README 16.2 gives +472 and +476 for the 6.5.30 build): C = starts seen (+464), F = in flight (+468). C=0: `0x21` -> C=1; EOD -> error. C>=1, F=0: EOD consumed first (C-1); vertical -> F=1 (and C+1 if bit 5). F=1: any vertical = error; EOD alone -> F=0, C-1. So the next request's `0x21` may sit on the field right after the second vertical only if its end-of-DMA arrived earlier as a separate interrupt.
 
 Request programming (`srv_dma_start_dma`): write `+0x1210`/`+0x2210` (dataaddr) then `+0x1220`/`+0x2220` (descaddr, bit 48 set when not in count mode); no `trig` write. Called on status bit 1 and on the first vertical after an empty-queue enqueue; not from end-of-DMA.
 
