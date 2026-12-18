@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf -->
+<!-- input sha256 b3a2496f14f9cc22174244c9227c894effb6037a1685939f69773b97e3b0dbd2 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -98,6 +98,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `scratch24` | 0x101d0c00 | rw | 64 |  |  | unknown | established |  |
 | `crb_message_control` | 0x20000000 | rw | 64 |  |  | unknown | established |  |
 | `crb_timeout_skid` | 0x20000180 | rw | 64 |  |  | unknown | established |  |
+| `fsb_power_on_config` | 0x20010008 | r | 64 |  |  | unknown | established |  |
 | `fsb_symmetric_agent_status` | 0x20020010 | r | 64 |  |  | unknown | established |  |
 | `pi_error_summary` | 0x20060680 | r | 64 |  |  | unknown | established |  |
 | `pi_uncorrected_detail_4` | 0x20060c00 | r | 64 |  |  | unknown | established |  |
@@ -888,6 +889,14 @@ Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's registe
 | 63 | `reset_skid_count` | inferred |  |  | The PROM clears it; the name RESET_SKID_COUNT is in the PROM name table and SHub 1's header has the same bit. |
 | 11:8 | `timeout_enables` | inferred |  |  | Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not looked up in the field table (the entries of record 835 would settle it). |
 | 5:0 | `skid` | inferred |  |  | Skid limit; the PROM deposits 6. |
+
+### Register `fsb_power_on_config`
+
+Front-side-bus power-on configuration; the name is the PROM's register-name table. The node set-up method's clock helper reads it and takes the bus clock from bits 63:60: 0 gives 200,000,000 Hz, 2 gives 266,000,000, 4 gives 333,500,000, 6 gives 400,000,000, and any other value prints a message and gives 200,000,000. The method then picks the PI_CRB_STALL_SKID value (0x2005_1100) from the clock. A model returns 0 in bits 63:60. The meaning of the other bits is unknown. Offset in the local window (add 0x2_0000_0000).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:60 | `clock` | inferred |  |  | Bus clock code the PROM decodes to 200, 266, 333.5 or 400 MHz. The position is read from the code; the meaning is inferred from the use. |
 
 ### Register `fsb_symmetric_agent_status`
 

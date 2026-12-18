@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf -->
+<!-- input sha256 b3a2496f14f9cc22174244c9227c894effb6037a1685939f69773b97e3b0dbd2 -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="MMRBIST_ERR" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
@@ -486,6 +486,10 @@
     <field name="reset_skid_count" start="63" size="1" type="uint" grade="inferred"/>
     <field name="timeout_enables" start="8" size="4" type="uint" grade="inferred"/>
     <field name="skid" start="0" size="6" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="FSB_POWER_ON_CONFIG" size="8" grade="established" register="yes" offset="0x20010008" access="r" reset="unknown">
+    <doc>Front-side-bus power-on configuration; the name is the PROM's register-name table. The node set-up method's clock helper reads it and takes the bus clock from bits 63:60: 0 gives 200,000,000 Hz, 2 gives 266,000,000, 4 gives 333,500,000, 6 gives 400,000,000, and any other value prints a message and gives 200,000,000. The method then picks the PI_CRB_STALL_SKID value (0x2005_1100) from the clock. A model returns 0 in bits 63:60. The meaning of the other bits is unknown. Offset in the local window (add 0x2_0000_0000).</doc>
+    <field name="clock" start="60" size="4" type="uint" grade="inferred"/>
   </struct>
   <struct name="FSB_SYMMETRIC_AGENT_STATUS" size="8" grade="established" register="yes" offset="0x20020010" access="r" reset="unknown">
     <doc>Which processor slices of the node are present. The firmware tests bit 0 and bit 1 for slices 0 and 1 and wants two equal non-zero reads in a row. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>

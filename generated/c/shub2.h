@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf */
+/* input sha256 b3a2496f14f9cc22174244c9227c894effb6037a1685939f69773b97e3b0dbd2 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1614,6 +1614,22 @@
 #define SHUB2_CRB_TIMEOUT_SKID_SKID_SHIFT            0 /* inferred */
 #define SHUB2_CRB_TIMEOUT_SKID_SKID_MASK             0x3full
 #define SHUB2_CRB_TIMEOUT_SKID_SKID_INPLACE (SHUB2_CRB_TIMEOUT_SKID_SKID_MASK << SHUB2_CRB_TIMEOUT_SKID_SKID_SHIFT)
+
+/*
+ * Front-side-bus power-on configuration; the name is the PROM's register-name
+ * table. The node set-up method's clock helper reads it and takes the bus clock
+ * from bits 63:60: 0 gives 200,000,000 Hz, 2 gives 266,000,000, 4 gives
+ * 333,500,000, 6 gives 400,000,000, and any other value prints a message and
+ * gives 200,000,000. The method then picks the PI_CRB_STALL_SKID value
+ * (0x2005_1100) from the clock. A model returns 0 in bits 63:60. The meaning of
+ * the other bits is unknown. Offset in the local window (add 0x2_0000_0000).
+ */
+/* fsb_power_on_config: r64, reset unknown */
+/* established */
+#define SHUB2_FSB_POWER_ON_CONFIG                    0x20010008
+#define SHUB2_FSB_POWER_ON_CONFIG_CLOCK_SHIFT        60 /* inferred */
+#define SHUB2_FSB_POWER_ON_CONFIG_CLOCK_MASK         0xfull
+#define SHUB2_FSB_POWER_ON_CONFIG_CLOCK_INPLACE (SHUB2_FSB_POWER_ON_CONFIG_CLOCK_MASK << SHUB2_FSB_POWER_ON_CONFIG_CLOCK_SHIFT)
 
 /*
  * Which processor slices of the node are present. The firmware tests bit 0 and

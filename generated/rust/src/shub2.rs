@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf
+// input sha256 b3a2496f14f9cc22174244c9227c894effb6037a1685939f69773b97e3b0dbd2
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2785,6 +2785,21 @@ pub mod crb_timeout_skid {
     pub mod skid { // bits 5:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x3f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Front-side-bus power-on configuration; the name is the PROM's register-name table. The node set-up method's clock helper reads it and takes the bus cl (established)
+pub mod fsb_power_on_config {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x20010008;
+    pub mod clock { // bits 63:60, inferred
+        pub const SHIFT: u32 = 60;
+        pub const MASK: u64 = 0xf;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }

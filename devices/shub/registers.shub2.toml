@@ -539,6 +539,18 @@ doc = "Which processor slices of the node are present. The firmware tests bit 0 
 cpu_0_active = { bits = [0, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425bb0 (k = 0)", doc = "Slice 0 present (meaning from the PROM name)." }
 cpu_1_active = { bits = [1, 1], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425bb0 (k = 1)", doc = "Slice 1 present (meaning from the PROM name)." }
 
+[add.registers.fsb_power_on_config]
+offset = 0x20010008
+access = "r"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) clock helper 0xff420ce0 (read; bits 63:60 decoded), called from the node set-up method 0xff4a9aa0 at 0xff4ab3fc"
+doc = "Front-side-bus power-on configuration; the name is the PROM's register-name table. The node set-up method's clock helper reads it and takes the bus clock from bits 63:60: 0 gives 200,000,000 Hz, 2 gives 266,000,000, 4 gives 333,500,000, 6 gives 400,000,000, and any other value prints a message and gives 200,000,000. The method then picks the PI_CRB_STALL_SKID value (0x2005_1100) from the clock. A model returns 0 in bits 63:60. The meaning of the other bits is unknown. Offset in the local window (add 0x2_0000_0000)."
+
+[add.registers.fsb_power_on_config.fields]
+clock = { bits = [63, 60], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) clock helper 0xff420ce0 (the decode of 0, 2, 4 and 6); field name not read from the name table's field list", doc = "Bus clock code the PROM decodes to 200, 266, 333.5 or 400 MHz. The position is read from the code; the meaning is inferred from the use." }
+
 [add.registers.junk_bus_led_data]
 offset = 0x10030000
 count = 4
