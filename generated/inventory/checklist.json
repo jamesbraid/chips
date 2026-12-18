@@ -1,22 +1,22 @@
 {
-  "elf_images": 3108,
+  "elf_images": 3112,
   "families": {},
-  "images": 3373,
-  "key": "1973f9dbdd6d733858444eae9524e4e8a3ce6ac842ae1eb27cf5b0b37aeb677c",
+  "images": 3377,
+  "key": "372d8a8672fdc50e83163d751ba4ab23432a20c1b616be1aa1ed7d95dee4e750",
   "parts": {
-    "config": "66cf2628f5b07ffce98312a91d35864660a111a93f81325e2d404283f324b8bf",
+    "config": "cd7db0e1e8aa40381e7cccbae4c2ce0eb7aa8f4d40187252c436aaf5e09dc08c",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "manifest": "612e957d2f21899098b5f70e3d8ee73cacafaa342f776fdc44c2c1e2d798a186",
+    "manifest": "00d20d1cc781c7fa12ff41e8a32c8e9e689e52f10f36887853e723642e1d3cd7",
     "schema": 2,
     "tool": "27a090eb69d59d06f835b7277e8b23402412e6b047f1089c0ffa55b3d4acd571",
     "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32; pefile 2024.8.26; capstone 5.0.6"
   },
   "resolved_sites": 1258,
-  "root_files": 1034,
+  "root_files": 1038,
   "rows": {
-    "binaries": 3373,
-    "functions": 239498,
+    "binaries": 3377,
+    "functions": 283236,
     "ioctls": 6,
     "mmio": 87,
     "spec-registers": 174,
@@ -180,12 +180,36 @@
       "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
       "rows": 11007,
       "rule": 26
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP20",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 10612,
+      "rule": 27
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP21",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11082,
+      "rule": 28
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP22",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11231,
+      "rule": 29
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP26",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 10527,
+      "rule": 30
     }
   ],
   "sha256": {
-    "binaries.jsonl": "e89415150bd9ee81bb30dbef98deeab7a2ad16e31eb315cd6cb1834886211169",
+    "binaries.jsonl": "af7d50c0b44a5880d950f5fb138b34648179e30a5a634cff2c2db588b762dab0",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "functions.jsonl": "75838bd3319526181a42503196a5245397da6b3595bfcda5fe0eeccaab0f2ef9",
+    "functions.jsonl": "de3f5f70b1b0fbbb008c36644371fc0ce32303b01742b3255526cb40df81b053",
     "ioctls.jsonl": "4f4a3c94135932cee0f8787ef9967f65114f4116c54c03c7fb655a44a1dd883a",
     "mmio.jsonl": "1b072cccea64c68a0bdfab06152b4d2f69e120996619b43876a85224a4220aca",
     "spec-registers.jsonl": "ec52a9ba394bff63f706a415ce3f26dbd24789a244f5213d5594864ad55b33d6",

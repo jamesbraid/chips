@@ -9,7 +9,11 @@ file system, plus `spec/` (text extractions of the published specifications, see
 
 ```files
 6.5.22/miniroot/unix.IP19
+6.5.22/miniroot/unix.IP20
+6.5.22/miniroot/unix.IP21
+6.5.22/miniroot/unix.IP22
 6.5.22/miniroot/unix.IP25
+6.5.22/miniroot/unix.IP26
 6.5.22/miniroot/unix.IP28
 6.5.22/miniroot/unix.IP32
 6.5.22/unix.IP27
@@ -57,10 +61,11 @@ What is held (each remaining gap is a question in questions/README.md):
 - More kernels (all ELF with symbols and line tables). Linked kernels: `IP35/unix` (6.5.30, sha256
   `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa`) and, for 6.5.22, `6.5.22/unix.IP27`
   (`40e3f624...`), `6.5.22/unix.IP30` (`e913b702...`) and `6.5.22/unix.IP35` (`87563dbc...`). Installation-disc
-  kernels from the miniroot: `6.5.22/miniroot/unix.IP19` (`07f6a18e...`), `unix.IP25` (`97940413...`), `unix.IP28`
-  (`ddf8728b...`) and `unix.IP32` (`d83f181a...`), and for 6.5.30 `6.5.30/miniroot/unix.IP27` (`cbdb02ea...`) and
+  kernels from the miniroot: `6.5.22/miniroot/unix.IP19` (`07f6a18e...`), `unix.IP20` (`03bc26e0...`), `unix.IP21`
+  (`b522f5aa...`), `unix.IP22` (`d813d1a5...`), `unix.IP25` (`97940413...`), `unix.IP26` (`01315309...`),
+  `unix.IP28` (`ddf8728b...`) and `unix.IP32` (`d83f181a...`), and for 6.5.30 `6.5.30/miniroot/unix.IP27` (`cbdb02ea...`) and
   `unix.IP35` (`8404e226...`). They differ from the linked kernels of the same board, so cite the path with the hash.
-  The root holds no linked IP32, IP19, IP25 or IP28 kernel.
+  The root holds no linked IP19, IP20, IP21, IP22, IP25, IP26, IP28 or IP32 kernel.
 - PROMs: IP27, IP30, IP32 and IP35 CPU PROMs and the I/O-board PROM (`io6prom.img`), all in `firmware/`, with
   `ip27prom.img` the 6.156 build from 6.5.30 and `ip27prom-6.11.img` the 6.11 build (29 April 1998) from the 6.5
   base media (sha256 `2247a76e51d9dff359315974b25c6ba9daabdc8745caadf7756836a23072fdfe`). The

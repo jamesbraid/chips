@@ -156,6 +156,34 @@
    ]
   },
   {
+   "group": "kernel-IP20",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP20"
+   ]
+  },
+  {
+   "group": "kernel-IP21",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP21"
+   ]
+  },
+  {
+   "group": "kernel-IP22",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP22"
+   ]
+  },
+  {
+   "group": "kernel-IP26",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP26"
+   ]
+  },
+  {
    "group": "standalone",
    "role": "diagnostic",
    "paths": [
@@ -3617,6 +3645,42 @@
    "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
    "patterns": [
     "(?!(?:eaddr_ok|early_ecc_init|early_ecc_page|early_pckminit|eisa_init|nmi_dump|setgiovector|xconn_close|xconn_freedev|xconn_getdev|xconn_ioctl|xconn_lockconn|xconn_lockpair|xconn_open|xconn_poll|xconn_start)$).+"
+   ]
+  },
+  {
+   "binaries": [
+    "6.5.22/miniroot/unix.IP20"
+   ],
+   "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+   "patterns": [
+    "(?!(?:dsp_activate|dsp_calculate_rate_frac|dsp_cg_update_device|dsp_commit_clockgen_params|dsp_commit_device_params|dsp_create_clockgen|dsp_create_device|dsp_create_ifs|dsp_create_mclks|dsp_destroy_devices|dsp_get_analog_in_if_params|dsp_get_analog_out_if_params|dsp_init|dsp_initial_val|dsp_post_trans_ops|dsp_pre_connect|dsp_probe|dsp_reset|dsp_set_analog_in_if_params|dsp_set_analog_out_if_params|dsp_set_clockgen_params|dsp_set_device_params|dsp_set_pvlist|dsp_shutdown|dsp_start_dma|dsp_stop_dma|dsp_update_dev|dsp_update_subsys|eaddr_ok|epc_in_pcb|heart_led_control|hpc_hwgraph_lookup|indigo_edtinit|seeq_init|seeq_ioctl|setgiovector|wd93_cmdabort|wd93_ctlr_add|wd93_ctlr_vhdl_get|wd93_dma|wd93_earlyinit|wd93_getchanmap|wd93_go|wd93_init|wd93_inq|wd93_int_present|wd93_ioctl|wd93_reqsense|wd93_resetbus|wd93_timeout|wd93_transfer|xconn_close|xconn_freedev|xconn_getdev|xconn_ioctl|xconn_lockconn|xconn_lockpair|xconn_open|xconn_poll|xconn_start)$).+"
+   ]
+  },
+  {
+   "binaries": [
+    "6.5.22/miniroot/unix.IP21"
+   ],
+   "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+   "patterns": [
+    "(?!(?:early_counter_intr|early_init_wg|epc_error_clear|epc_error_log|epc_error_show|epc_in_pcb|epc_init|epc_intr_error|epc_intr_init|epc_intr_proftim|epc_intr_reinit|epc_probe|epc_xadap2slot|everest_du_init|everest_du_portinit|everest_dump_dport_info|everest_error_clear|everest_error_dump|everest_error_handler|everest_error_intr|everest_error_log|everest_error_sendintr|everest_error_show|everest_fru_analyzer|everest_reset_dport_info|fchip_error_clear|fchip_error_log|fchip_error_show|fchip_init|fchip_intr|fchip_tlbflush|fchip_tlbflushall|intr_currently_using_urb|intr_is_done_using_urb|intrgroup_alloc|intrgroup_free|intrgroup_init|intrgroup_join|intrgroup_unjoin|io4_check_badaddr|io4_config_read|io4_error_clear|io4_error_log|io4_error_show|io4_flush_cache|io4_hwgraph_lookup|io4_intr|io4_virtopfn|mc3_clr_sbe_count|mc3_decode_addr|mc3_decode_err|mc3_ebus_error_log|mc3_error_clear|mc3_error_show|mc3_get_sbe_count|mc3_init|mc3_intr_ebus_error|mc3_intr_mem_error|mc3_ma_revision|mc3_mem_error_log|mc3_memerr_intr_enable|mc3_memerr_intr_set|mc3_memerr_read|mc3_memerr_readclear|mc3_sbe_analyze|mc3_single_bank_enabled|nmi_dump|wd93_earlyinit|wd93_getchanmap|wd93_go|wd93_init|wd93_int_present|wd93_resetbus|xconn_close|xconn_freedev|xconn_getdev|xconn_ioctl|xconn_lockconn|xconn_lockpair|xconn_open|xconn_poll|xconn_start)$).+"
+   ]
+  },
+  {
+   "binaries": [
+    "6.5.22/miniroot/unix.IP22"
+   ],
+   "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+   "patterns": [
+    "(?!(?:eaddr_ok|early_pckminit|eisa_init|epc_in_pcb|hal2_calculate_rate_frac|hal2_cg_update_device|hal2_commit_clockgen_params|hal2_commit_device_params|hal2_configure_dma|hal2_configure_pbus_dma|hal2_configure_pbus_pio|hal2_configure_pio|hal2_create_clockgen|hal2_create_device|hal2_create_ifs|hal2_create_mclks|hal2_destroy_devices|hal2_get_analog_in_if_params|hal2_get_analog_out_if_params|hal2_init|hal2_init_aesrx|hal2_init_aestx|hal2_init_descriptor|hal2_initial_val|hal2_pre_connect|hal2_probe|hal2_process_aesrx_subcode|hal2_set_analog_in_if_params|hal2_set_analog_out_if_params|hal2_set_channel_mode|hal2_set_clockgen_params|hal2_set_device_params|hal2_shutdown|hal2_start_dma|hal2_stop_dma|hal2_update_aes_mclk|hal2_update_dev|hal2_update_subsys|hal2_volumectrl|hal2_write_aes_out_subcode|hal2_write_aestx_csbyte|hal2_write_clockgen|hal2_write_dma_config|hal2_write_source_and_gain|hpc_hwgraph_lookup|seeq_init|seeq_ioctl|setgiovector|wd93_cmdabort|wd93_ctlr_add|wd93_ctlr_vhdl_get|wd93_dma|wd93_earlyinit|wd93_getchanmap|wd93_go|wd93_hpc1init|wd93_init|wd93_inq|wd93_int_present|wd93_ioctl|wd93_reqsense|wd93_resetbus|wd93_timeout|wd93_transfer|xconn_close|xconn_freedev|xconn_getdev|xconn_ioctl|xconn_lockconn|xconn_lockpair|xconn_open|xconn_poll|xconn_start)$).+"
+   ]
+  },
+  {
+   "binaries": [
+    "6.5.22/miniroot/unix.IP26"
+   ],
+   "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+   "patterns": [
+    "(?!(?:eaddr_ok|early_pckminit|eisa_init|epc_in_pcb|hal2_calculate_rate_frac|hal2_cg_update_device|hal2_commit_clockgen_params|hal2_commit_device_params|hal2_configure_dma|hal2_configure_pbus_dma|hal2_configure_pbus_pio|hal2_configure_pio|hal2_create_clockgen|hal2_create_device|hal2_create_ifs|hal2_create_mclks|hal2_destroy_devices|hal2_get_analog_in_if_params|hal2_get_analog_out_if_params|hal2_init|hal2_init_aesrx|hal2_init_aestx|hal2_init_descriptor|hal2_initial_val|hal2_pre_connect|hal2_probe|hal2_process_aesrx_subcode|hal2_set_analog_in_if_params|hal2_set_analog_out_if_params|hal2_set_channel_mode|hal2_set_clockgen_params|hal2_set_device_params|hal2_shutdown|hal2_start_dma|hal2_stop_dma|hal2_update_aes_mclk|hal2_update_dev|hal2_update_subsys|hal2_write_aes_out_subcode|hal2_write_aestx_csbyte|hal2_write_clockgen|hal2_write_dma_config|hal2_write_source_and_gain|hpc_hwgraph_lookup|seeq_init|seeq_ioctl|setgiovector|wd93_cmdabort|wd93_ctlr_add|wd93_ctlr_vhdl_get|wd93_dma|wd93_earlyinit|wd93_getchanmap|wd93_go|wd93_init|wd93_inq|wd93_int_present|wd93_ioctl|wd93_reqsense|wd93_resetbus|wd93_timeout|wd93_transfer|xconn_close|xconn_freedev|xconn_getdev|xconn_ioctl|xconn_lockconn|xconn_lockpair|xconn_open|xconn_poll|xconn_start)$).+"
    ]
   }
  ]
