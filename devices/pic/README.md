@@ -3,7 +3,7 @@
 Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a PROM or hinv listing prints), "pic" in IRIX pcibr code.
 
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). Every fact below comes from the
-IRIX 6.5.30 IP35 objects `pic.o` and `pcibr.o`, the IP35 CPU PROM and the IP27/IP30 kernels as cited.
+IRIX 6.5.30 IP35 objects `pic.o` and `pcibr.o`, the IP35 CPU PROM, the IP27/IP30 kernels, SGI's Linux 5.3 and 2.4-era platform code and the SN2 SAL images, as cited.
 Hypothesis, not evidence: PIC descends from Bridge and XBridge, so a Bridge-like layout is a guess to test, never a
 fill for a gap. Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`,
 `census-sites.tsv`, and `shim-run.txt` from `retools/tools/chips/run_routine.py`).
@@ -46,7 +46,7 @@ non-PIC path (see Reset expectations).
 **Device registers (`+0x200` to `+0x218`) on any PIC, including the second and third PIC of an IX-brick or the one behind widget 0xb on a Tezro.** The IRIX
 kernel's accessors (`device_set`, `device_get`, `device_bit_set`, `device_bit_clr`) read and write the whole 64-bit doubleword at `+0x200 + 8n`, never
 a half, and nothing in the code distinguishes an outer PIC from a host-side one. The only 32-bit accesses are the PROM bridge diagnostic's, at
-the low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c` (offset 8n + 4), which compare each register's reset value. A
+the low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c` (offset 8n + 4), which compare each register with a fixed value (whether those values are reset values is unknown, see the bridge diagnostic section). A
 model should therefore take 64-bit stores as the normal case and accept 32-bit accesses at the low word addresses; what the hardware does with a
 32-bit store at the upper word (`+0x200 + 8n`) is unknown. Established for the code; unknown for the hardware. The header's erratum (PV854697: the chip does not take a write of only the low word) conflicts with the PROM's 32-bit stores on the PIC path of the diagnostic; settles it: a PIC specification, or a 32-bit store to the low word of one Device register on a chip followed by a 64-bit read.
 
@@ -146,7 +146,7 @@ attach sequence below; no routine names what they hold.
   request-error attribute and request-error address, in that order (inferred from the accessor names
   `pcix_bus_err_addr_get` ... `pcix_req_err_addr_get`; read-only).
 - `+0x10000 + 8n` internal address translation entries: 1024 entries cleared one by one in the attach
-  (`pcireg_int_ate_set(i, 0)`, software expectation).
+  (`pcireg_int_ate_set(i, 0)`, software expectation). That the silicon maps 1024 entries, not fewer, and what an entry reads before software writes it, are unknown; a PIC specification or a read-back past entry 511 on a chip would settle them.
 - `+0x18000`, `+0x18800`, `+0x19000`: three banks of 256 doublewords cleared with zero in the attach
   (software expectation: `pic_attach2` at 0x954, 0x958 and 0x95c of `pic.o`; the loop, unrolled by two, stores a doubleword
   zero at base + 8i for i below 256, in each pass in the order +0x18000, +0x18800, +0x19000). They are the only accesses to the range in any
@@ -743,13 +743,9 @@ did not follow, so none of these sites were in the census. Read in full, 0xc0000
 - With mode bit 0x40 clear the routine first reads +0x2c, +0x24, +0x204, +0x20c, +0x214 and +0x21c (all `lw`) and compares
   them with fixed values (see above); the instructions in the routine store nothing to +0x24.
 
-## Against the PIC datasheet (reported after the reading above)
+## No specification to check the slot list against
 
-The datasheet lists ranges for the PIC map, not slots. IRIX touches six slots the ranges do not cover as
-registers (+0x90, +0xa0, +0xb0, +0xc0, +0xc8, +0xd8) and the external translation RAM window +0x80000; the
-datasheet does list +0x0 to +0x78, +0x80, +0x100 to +0x1f8, +0x200 to +0x298, +0x600 to +0x638 and the entry
-arrays, and nothing here contradicts those ranges. The +0x18000 banks and the 0x20000 configuration windows agree
-with its address list.
+No PIC specification is held (see the mode line), so nothing here is checked against one. IRIX accesses +0x90, +0xa0, +0xb0, +0xc0, +0xc8 and +0xd8 as registers, and the external translation RAM window at +0x80000. They are in the [register table](registers.md) under these names (`ssram_parity`, `arbitration`, `parity_err`, `timeout`, `type1_cntr`, `pci_bus_addr`). The write-request RAM banks at +0x18000 are in the same table, and the configuration windows at 0x20000 are in [the extra unit](registers-extra.md) and the [widget space section](#pic-widget-space-and-pio-windows). Which of these slots exist on the PIC silicon, as against the header's layout, is unknown; a PIC specification or a read of an unwritten PIC would settle it.
 
 ## PROM set-up of a PIC in `main_three` (`0xffab0c00`)
 
@@ -1496,7 +1492,7 @@ Independent re-read of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`) in
 | Section | Answer |
 |---|---|
 | register map | [Register inventory](README.md#register-inventory) (census-derived table), [registers.md](registers.md#registers) and [field layouts](README.md#register-field-layouts-sgis-24-era-linux-pic-header). |
-| reset values | Unknown: no reset value is read before it is written ([Reset expectations](README.md#reset-expectations)) and no PIC specification is held (Library search 2026-12-13 found only the Linux header); would be settled by a PIC ASIC specification or a register dump taken straight after reset, which needs the owner's approval for a physical read. |
+| reset values | Unknown, except the interrupt enable (zero, by the header's own statement) and three values inferred from the PROM's self-test ([Reset values](README.md#register-field-layouts-sgis-24-era-linux-pic-header)): no reset value is read before it is written ([Reset expectations](README.md#reset-expectations)) and no PIC specification is held (Library search 2026-12-13 found only the Linux header); would be settled by a PIC ASIC specification or a register dump taken straight after reset, which needs the owner's approval for a physical read. |
 | bring-up sequence | [Access sequences](README.md#access-sequences) (the attach order), [PROM set-up of a PIC](README.md#prom-set-up-of-a-pic-in-main_three-0xffab0c00) and [SAL runtime attach and PCI scan](README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0), both software expectations read from shipped firmware. |
 | interrupts | [Interrupt packets: edge-only delivery, recovery by software](README.md#interrupt-packets-edge-only-delivery-recovery-by-software) and [interrupt allocation](README.md#interrupt-allocation-and-the-pic-registers-it-writes). |
 | DMA and descriptor formats | [DMA address attributes and byte placement](README.md#dma-address-attributes-and-byte-placement-what-public-software-says); the translation and direct-mapped forms are in [bridge family DMA windows](../bridge/family.md#dma-windows). |
