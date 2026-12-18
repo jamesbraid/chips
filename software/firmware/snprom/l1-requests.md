@@ -28,7 +28,7 @@ step 13 of [after the jump](#after-the-jump-to-ram-main_two-0xffa1ade0) (an IPMI
 ## Conventions used below
 
 - **Frame.** The PROM builds a request with `sysctl_cmd_construct_req` (`0xffa81f40`; 23 call sites, all accounted for in the table
-  at the end) and sends it with `sysctl_cmd_command` (`0xffa82c10`, which is `0xffa82a10` with a timeout of `0x2dc6c0` ticks). Payload:
+  at the end) and sends it with `sysctl_cmd_command` (`0xffa82c10`, which is `0xffa82a10` with a timeout of `0x2dc6c0`, 3,000,000 microseconds of the PROM's clock `0xffa0da70`, so long as the RTC period field is in nanoseconds (inferred; the Units paragraph in [boot-sequence.md](boot-sequence.md)). Waits quoted for the runtime code (`rt:`) are counts of that code's own clock, which was not traced). Payload:
   bytes 0 to 3 big-endian destination word, bytes 4 and 5 request code, then, **only when the request has arguments**, byte 6 argument
   count and the arguments (tag `0` plus 4-byte big-endian integer; tag `1` plus NUL-terminated string; tag `0x80|n` plus n raw bytes).
   A request with no arguments is exactly six payload bytes with no count byte: the builder's sixth parameter (argument slots, two
@@ -48,6 +48,7 @@ step 13 of [after the jump](#after-the-jump-to-ram-main_two-0xffa1ade0) (an IPMI
   (`0xffa7d34c`, and `0xffa7d8ac` through `0xffa7cbe0` in the `0x0013` wrapper) passes `0x0ffff000`. Established for the constants
   (objdump, all seven `movl ...0x4ffff000` sites); the `0x4ffff000` literal also appears at `0xffa819d6`, `0xffa855b6`, `0xffa910a6`
   (the `0x100b` twin) and `0xffb5efc6`.
+  So the `0x4ffff006` form is not limited to one wrapper: the I/O board type request `0x0003` (`0xffa7e3b0`, whose answer fills the I/O board type in the [klconfig](../../../platforms/sn2/klconfig.md) record), the `0x0013` wrapper, the riser EEPROM read (`0xffa85550`) and the `0x100b` twin all open `0x4ffff000`. `sysctl_cmd_open` (`0xffa819c0`) rewrites that to `0x0ffff000` only when the node's cached type is `m` or `o`, so the others go out as `0x4ffff006`.
   The L1 ignores everything but the task number.
 - **Wire framing** (established, `0xffa86c90`): flag `0x7e`, one header byte, the payload with `0x7e` and `0x7d` escaped as `0x7d`
   plus the byte xor `0x20`, the complemented CRC-16 (initial `0xffff`, reflected `0x8408`, standard table at `0xffbe1190`; it runs over the
@@ -61,8 +62,8 @@ step 13 of [after the jump](#after-the-jump-to-ram-main_two-0xffa1ade0) (an IPMI
   expected arguments; a tag that differs from the expected type gives `-32` and a count that differs from the expected count gives
   `-33`. So a reply with the wrong number of arguments is an error, never ignored. Reply header byte: `0x20` plus the request's header
   index.
-- **No reply, send failure.** `0xffa82a10` retries a partial send up to 50 times (500 ticks apart; status `-26`), any other send error
-  returns at once. If no reply frame arrives before the deadline (`0x2dc6c0` ticks after the send), the receive returns `-24` and the
+- **No reply, send failure.** `0xffa82a10` retries a partial send up to 50 times (500 microseconds apart; status `-26`), any other send error
+  returns at once. If no reply frame arrives before the deadline (`0x2dc6c0` microseconds after the send), the receive returns `-24` and the
   routine calls the node-die routine `0xffad2cb0` with progress code `0x8d` ("Critical system controller transaction failed").
   Every request below goes through this routine (`0xffa82c10` is `0xffa82a10` with the timeout), so the die call precedes whatever the
   request's own caller does with the `-24`. The die routine shows `ERR 8d` on the display, then writes
@@ -87,11 +88,11 @@ Established unless stated; functions read in Ghidra, constants cross-checked.
    `0x4363`; the table is at `0xffbd7c18`. The state object's flag word at offset `0x50` is set to bits 1 and 3 (not bit 5), so the
    UART is driven by direct SHub junk-bus accesses, not through the alternate accessor.
 2. **Software lock.** `0xffa93cd0` (method `+0x238`) takes a lock bit 6 in the SHub scratch register at `0x81_5003_1540` through
-   `0xffa0f1a0` (spin with a `10000000`-tick limit; on timeout it releases and retries); `0xffa93d80` (`+0x240`) releases it. Plain
+   `0xffa0f1a0` (spin with a `10000000`-microsecond limit; on timeout it releases and retries); `0xffa93d80` (`+0x240`) releases it. Plain
    read/write storage is enough (inferred from the access pattern).
 3. **UART programming** (`sc_uart_init` `0xffa937b0`, method `+0x228`). Runs only if bits 41:39 of `0x81_101d_0100` read 7 (the
    value SAL_A set when this processor won the election). Registers are 16550-style at `0x8000000ffed40000 | nasid << 38` with an
-   8-byte stride. In order: poll line status (`+0x28`) until bit 6 is set, or give up after `100000` ticks (10-tick delays);
+   8-byte stride. In order: poll line status (`+0x28`) until bit 6 is set, or give up after `100000` microseconds (10-microsecond delays);
    read line control (`+0x18`); write it back with bit 7 set; write `0` to the divisor high byte (`+0x08`), `1` to the divisor low
    byte (`+0x00`; the divisor comes from method `+0x280`, `0xffa94340`, which returns 1); write line control with the original
    value and bit 7 clear; write line control `3` (8 data bits, no parity, one stop); write modem control `+0x20` = `0x22`; write the
@@ -124,10 +125,10 @@ record (sysco pages above). Function addresses are in the SAL_B flash image.
 - **Reply read:** `sysctl_cmd_command` is run, then the reply is parsed with an expected list of zero arguments. The result of
   the routine is ignored by `sysctl_init`.
 - **Needs:** status 0 and argument count 0 (a different count only changes a status the caller drops). The ARM L1 sends no reply
-  (next bullet) and the 3,000,000-tick wait then ends in the `0x8d` die path above; the ColdFire `2MB image` L1 sends exactly this frame.
+  (next bullet) and the 3,000,000-microsecond wait then ends in the `0x8d` die path above; the ColdFire `2MB image` L1 sends exactly this frame.
 - **Repeats:** once per node object; no retries.
 - **L1 handler:** `L1ReqIRouter` code `0x100b`, `0xcb474`. It checks four arguments (counting the code) and **sends no reply on success**
-  (sysco `12e3608`, section "The 0x100b reply": established, L1 1.62.1). The PROM waits the full timeout (`0x2dc6c0` ticks through
+  (sysco `12e3608`, section "The 0x100b reply": established, L1 1.62.1). The PROM waits the full timeout (`0x2dc6c0` microseconds through
   `0xffa82c10` and `0xffa82a10`), calls `0xffad2cb0` with progress `0x8d`, and `sysctl_init` ignores the `-24` it gets back: the
   caller at `0xffa1f62c` is followed at once by the return (established). **Resolved against sysco's first
   reading:** `0xffad2cb0` does not return for the boot processor, so the PROM parks (see "Resolution of the sysco conflict" below, and
@@ -375,7 +376,7 @@ unknown one to "WEIRDIO") and looks that name up (`0xffabf7c0`, `0xffaed410`).
   "io_mfg_info: Could not retrieve EEPROM info on nasid %d" and zeroes the board string. **Not fatal, and no brick or widget is skipped**:
   `0xffabfb10` goes on with the type-derived name, finds no `Laser:`, and I/O discovery continues. The caller never checks the result.
 - Bad version/length/checksum: same, return 3.
-- No reply: `0xffa82c10` returns `-24` after `0x2dc6c0` ticks, but the node-die routine `0xffad2cb0` (progress `0x8d`) has already
+- No reply: `0xffa82c10` returns `-24` after `0x2dc6c0` microseconds, but the node-die routine `0xffad2cb0` (progress `0x8d`) has already
   parked the boot processor (see "Silence"). This is the stop the model hit: its reply for id 98 was missing.
 - A send error, other than the partial-send retries, returns 1 at once (non-fatal).
 
@@ -789,7 +790,7 @@ has no object bound; which UART device on the L1 is which node (hardware).
 | Order | Code | Arguments | Reply the PROM needs | Grade |
 |---|---|---|---|---|
 | 0 | none (link start) | UART at `0x8000000ffed40000`, divisor 1, 8N1, FIFO `0xc7`, MCR `0x22`; state register `0x81_101d_0100` bits 41:39 = 7 | no handshake | established |
-| 1 | `0x100b` | ints 1, 5, 4 | status 0, 0 args accepted; an ARM L1 sends none, so the PROM times out (3,000,000 ticks) and runs the `0x8d` die routine, which parks the boot processor (SAL 4.55 to 5.04; SAL 4.43 and earlier return `-24` without the die call; 4.04 not examined); a ColdFire `2MB image` L1 sends exactly this frame | established for the code and for both L1 families; which L1 a brick carries: unknown |
+| 1 | `0x100b` | ints 1, 5, 4 | status 0, 0 args accepted; an ARM L1 sends none, so the PROM times out (3,000,000 microseconds) and runs the `0x8d` die routine, which parks the boot processor (SAL 4.55 to 5.04; SAL 4.43 and earlier return `-24` without the die call; 4.04 not examined); a ColdFire `2MB image` L1 sends exactly this frame | established for the code and for both L1 families; which L1 a brick carries: unknown |
 | 2 | `0x1005` | string "Prom starting..." | status 0, 0 args (errors ignored) | established |
 | 3 | `0x0003` | none | status 0, 2 ints (module word, type letter) | established |
 | 4 | `0x000e` | none | status 0, 1 int (slab; 0 turns type `f` into `c`) | established |
@@ -839,10 +840,10 @@ Checked in the retools IA-64 Ghidra export of `shub1snprom.bin` (SAL 5.04; the s
 
 - Census: exactly 23 `br.call` sites reach the frame builder `0xffa81f40`. Request codes read at 21 of them match the page's list (task-3 commands at `0xffa0d52c` and `0xffa0d80c`; `0x0003`, `0x0013`, `0x000e`, `0x0001`, `0x0009`, `0x0008`, `0x1005`, `0x000a`, `0x0012`, `0x1007`, `0x100a`, `0x200e`, `0x200f`, `0x0015`, `0x0006`, `0x100b` twice, `0x0010`, and `0x1005` in `0xffb5ead0`). The code constants at `0xffa7f59c` (`0x200d`) and `0xffb5ee7c` were not read. The twin `0xffa91060` and `0xffb5ed50` have no direct callers; `0xffa7e1d0`, `0xffa7ed60`, `0xffa7efe0`, `0xffa7f190`, `0xffa7f430`, `0xffa7f6b0` and `0xffb5ead0` have one direct caller each, none in `main`, `main_two` or `main_three`.
 - Order in `main` before the jump: `0x100b` (inside `sysctl_init`, progress `0xd`), `0x1005` "Prom starting..." (master), then `0xffaac4b0(2, nasid)`, which calls `0xffa80210` (`0x0003`, then the type switch in `0xffa7d510`: `0x000e` for types `f`, `l`, `b`, `{`; slab 0 or -1 turns the type into `c`), then `0xffa80270` (`0x0013`), then `0xffa802f0` (slab, cached). Then `0x0009`, progress `0xe`, `0x0001` (master stores the low 16 bits in the scratch register and sets flag 11), progress `0x10`, `0x0010` through `main_early_disable` (only if debug bit 8 is clear), the DIMM probe (`0xffa78100` calls `0xffa77bb0`) after progress `0x14` and before progress `0x15`, "Init memory..." at progress `0x16`, then `0x0015` (master, after the "DEX POD" test). The PROM then goes to RAM through `0xffac6bb0` at progress `0x19`. `0x000e` before `0x0013` and the slab-0 type change are confirmed.
-- Link start: `sc_uart_init` writes, in this order, line control with bit 7 set, divisor high byte 0, divisor low byte 1 (method `0xffa94340` returns 1), line control with bit 7 cleared, line control 3, modem control `0x22`, interrupt enable 0, FIFO control `0xc7`, then reads scratch; registers at `0x8000000ffed40000` with stride 8 and the nasid shifted by 38; the first step polls line status bit 6 for up to 100000 ticks. The test is bits 41:39 equal to 7 on the state register (`0xffa94300` returns `0x1_101d_0100`), and `0xffa8b5d0` then clears them, bumps bits 49:42 and clears bit 63.
+- Link start: `sc_uart_init` writes, in this order, line control with bit 7 set, divisor high byte 0, divisor low byte 1 (method `0xffa94340` returns 1), line control with bit 7 cleared, line control 3, modem control `0x22`, interrupt enable 0, FIFO control `0xc7`, then reads scratch; registers at `0x8000000ffed40000` with stride 8 and the nasid shifted by 38; the first step polls line status bit 6 for up to 100000 microseconds. The test is bits 41:39 equal to 7 on the state register (`0xffa94300` returns `0x1_101d_0100`), and `0xffa8b5d0` then clears them, bumps bits 49:42 and clears bit 63.
 - `0x0010`: limits (nodes at most 4, CPUs at most 16, else `-100`), reply order status, node count, CPU count, then presence and enable per node, and the arrays indexed by slab.
 - DIMM reads: device id for bank b and position p is `8 + ((p & 1) * 4 + b) * 2 + (p >> 1)`, bank-major (`0xffa7bd60` passes p>>1, p&1 and b to `0xffa85470`); selector 4, offset 0, length 48 fixed in `0xffa84680`; expected reply int then raw (size 5 in the parser); a negative status gives return 1, `-107` gives 3, and nothing aborts the loop. Board area read: chunks of 64 bytes until the bytes-left integer is 0.
-- The `-24` and send-retry arithmetic (50 tries, 500 ticks, `-26`), the `0x2dc6c0` timeout constant in `0xffa82c10`, the status `-106` second-status rule, and `-32`/`-33` on tag and count mismatch in `0xffa82270`.
+- The `-24` and send-retry arithmetic (50 tries, 500 microseconds, `-26`), the `0x2dc6c0` timeout constant in `0xffa82c10`, the status `-106` second-status rule, and `-32`/`-33` on tag and count mismatch in `0xffa82270`.
 - Frame builder: destination word is the open target `0x0ffff000` ORed with task 6, the open handle is `5 + slice`, and the CRC table at `0xffbe1190` is the standard reflected `0x8408` table (all 256 entries compared).
 - After the jump: "Init Intercon..." (master) comes first at `0xffa1b41c`, then `0xffa1a980` (not traced), then `0xffa9fe80` (board area read, then `0x0010`), as listed; the `0x0012`, `0x0010` per node and `0x0008` group runs from `main_three` only when the master test and flag 1 pass (`0xffad761c`, `0xffad765c`, `0xffaa03f0`). `0x0008` goes through `0xffaa9d60`, which then repeats `0x0009` (cached unless it failed).
 
@@ -904,7 +905,7 @@ owner-site captures held, and the Altix and ProPack manuals were searched for th
 In 4.43 a retry wrapper (`0xffa329d0`, six callers) already ended in this die routine's counterpart (`0xffa58380` with `0x8d`); the
 version report (`0x100b`) was among the other call sites of the plain routine (20 call sites in all). Between SAL 4.43 (2005-12-02) and SAL 4.55
 (2006-06-05) the two were merged, so from 4.55 on the version report is no longer fire-and-forget. The send routine passes the same
-3,000,000-tick timeout (`0x2dc6c0`) in every build checked (4.43, 4.55, 4.56, 4.65, 4.80, 4.90, 5.04). The die chain in 4.56, 4.65 and 4.80 is the 5.04 one under other addresses: the die routine
+3,000,000-microsecond timeout (`0x2dc6c0`) in every build checked (4.43, 4.55, 4.56, 4.65, 4.80, 4.90, 5.04). The die chain in 4.56, 4.65 and 4.80 is the 5.04 one under other addresses: the die routine
 (`0xffad1f70`, `0xffad2b00`, `0xffad37d0`) calls a routine that writes `0x1_0001_0000_0000` to `0x1_2000_0000`, tests the local node
 and the slice in `cr.lid`, and enters the halt routine.
 
@@ -913,7 +914,7 @@ stages changes the outcome; the only state read is hardware:
 
 - the simulator signature, `cpuid[2] == 0xaeeeeeee8badbeef` (`0xffa82a10`): the send returns `-24` at once and never reaches the wait;
 - the slot's reply-ready byte (`slot * 0x98 + 0x211`, set by the receiver on a good frame for slot `5 + slice`) and the node timer
-  (`0xffa0da70`): no frame for 3,000,000 ticks gives `-24` (`0xffa82730`);
+  (`0xffa0da70`): no frame for 3,000,000 microseconds gives `-24` (`0xffa82730`);
 - the die routine `0xffad2cb0(nasid, 0x8d)`: the node's state object (nasid from its first halfword; the object found through
   `0xffa7fcb0`) for the `ERR 8d` display text, which is shown only if the object's tag at `+0xeb0` is `0x4c015343` and then clears flag bit 6;
   four progress-indicator writes (`0xffa0e0d0`); then `0xffa9fc70(nasid, 0, 0)`;
@@ -948,7 +949,7 @@ real first boot whose wait times out (established for the code). What the write 
 
 **Open:** the hardware effect of the `0x100b` silence path (the sysco conflict is resolved above), the console frame headers, the requests after the jump beyond their order and gates, and anything that depends on indirect calls through the node operations tables.
 
-**Not yet checked.** The L1 program (the sysco pages were taken as given); the tick unit of the timeout; the hardware effect of the write to `0x1_2000_0000`; the callees `0xffa9f750` and `0xffa1a980`; the code of `0xffa7f59c` and `0xffb5ee7c`; the chip match value and the lock routines in the link start; the board-area bytes the parsers require; any run of the PROM.
+**Not yet checked.** The L1 program (the sysco pages were taken as given); the hardware effect of the write to `0x1_2000_0000`; the callees `0xffa9f750` and `0xffa1a980`; the code of `0xffa7f59c` and `0xffb5ee7c`; the chip match value and the lock routines in the link start; the board-area bytes the parsers require; any run of the PROM.
 
 ## The 0x100b wait in each build
 
@@ -1033,7 +1034,7 @@ Checked on 2026-11-16 in Ghidra (IA-64, `--sn2-prom --no-analysis`) against snpr
 - Chain `0xffab38b0` -> `0xffab15c0` -> `0xffab0f10`; `0xffab0f10` dispatches only a widget id part `0xd102`, runs `0xffab0c00` on `W` and `W + 0x80_0000`, then calls `0xffabfb10` once; `0xffabfb10` calls `io_mfg_info` (`0xffaf1ee0`, site `0xffac01fc`); even node to `0xffaecd80` -> `0xffa85550` -> `0xffa84990` -> `0xffa843f0` (builder `0xffa81f40`, send `0xffa82c10`), odd node to `0xffaeccd0` -> `0xffa84fd0` (always id 1). Once per PIC widget on this path.
 - Arguments: four tag-0 integers 98, selector 2, offset 0, length 64 (`0xffa843f0` stores them in that order and adds 64 to the offset and the destination each pass). Id 98 (`0x62`) is built only in `0xffa85550`, when the cached type letter is `o` (0x6f); the only other callers of `0xffa84990` are in `0xffa84fd0`, which passes 1. Target `0x4ffff000` is rewritten to `0x0ffff000` in `0xffa819c0` for cached type `m` or `o`; the builder ORs in task 6, giving `0x0ffff006`, request code 6, then the count byte 4. The type letter is lowercased in `0xffa7ca10` (`A` to `Z` add 0x20).
 - Reply grammar in `0xffa82270`: status word, count byte that must equal the number of arguments read (else -33), an int with tag byte 0 (else -32), then a raw block whose length is the low 7 bits of its tag byte. Status -107 makes `0xffa843f0` return 3; every other negative status returns 1; both end in the "error reading info area" message, `io_mfg_info` zeroes the board string, and the caller ignores the result. A zero length byte prints "eeprom length byte of ZERO" and returns 1; a nonzero checksum prints "bad checksum" and returns 3.
-- Silence: `0xffa82c10` waits 3,000,000 (`0x2dc6c0`) ticks, returns -24 and calls `0xffad2cb0` with 0x8d first. Send errors other than -26 return at once; -26 is retried 50 times with a 500 us wait, then returns -26.
+- Silence: `0xffa82c10` waits 3,000,000 (`0x2dc6c0`) microseconds, returns -24 and calls `0xffad2cb0` with 0x8d first. Send errors other than -26 return at once; -26 is retried 50 times with a 500 us wait, then returns -26.
 - Name for type `o` is "onboardIO"; an unmapped letter gives "WEIRDIO" (string bytes read at `0xffbb83a0`, `0xffbb83f8`).
 - Whether `0xffad2cb0` parks the boot processor was not re-traced here; the "Silence" section above covers that.
 
@@ -1088,7 +1089,7 @@ Requests the runtime makes after the console is up. Frames are as in "Convention
 | `0x100a` event subchannel clear | `0xffa7efe0` | `5 + slice` | `0x0ffff006` | none | none read (the L1 sends no reply); only the type `l` power-down path sends it | established |
 
 - **Strings sent (established).** `version`; `p <partition> rst` (L2) and `* rst` (L1) for reset; `p <partition> pwr d` and `* pwr d` for power-down. The `*` form is the L1's send-to-all command; `p <n>` is routed by an L2.
-- **Timeouts and the L2 probe.** The reset text is sent and waited for with the standard wait (`0xffa82c10`, 3,000,000 ticks); the `version` probe and the power-down texts wait 20,000,000 ticks (`0xffa82a10`, `0xffa0d760`). A silent `version` probe takes the `0x8d` die path after 20,000,000 us, and the die routine does not return for the boot processor: it parks it (see "Resolution of the sysco conflict"; `0xffad2cb0` calls `0xffa9fc70` at `0xffad2dbc`, re-read in the disassembly). So a model must answer the probe. The probe's destination word is `0x1ffff003` and counts as an L2 only for reply status exactly 0. The ColdFire `O` L1 does not route that word to its command task: it sends a routing-error reply when no L2 is attached (sysco `sn2-power-time-requests-1.62.1.md`), so the PROM sends `* rst` to `0x0ffff003`, but only when request `0x0009` returned partition 0: reset `0xffa0d3d0` and power-down `0xffa0d610` test the partition and, when it is non-zero and no L2 answered, print `WARNING: system is partitioned but L2 is unreachable` (strings at `0xffba6110`, `0xffba6120`, `0xffba61e8`, `0xffba61f8`) and send nothing (established, disassembly). On the node link the no-L2 reply is status `0xffffffff` (-1) followed by a four-byte code of 8 (error builder `0xffea7fc8` in the ColdFire L1, per review; "status byte 8" is the L2-to-L1 router-packet form, a different thing); either way the status is non-zero. A model answers the probe with a non-zero reply, never 0 and never silence.
+- **Timeouts and the L2 probe.** The reset text is sent and waited for with the standard wait (`0xffa82c10`, 3,000,000 microseconds); the `version` probe and the power-down texts wait 20,000,000 microseconds (`0xffa82a10`, `0xffa0d760`). A silent `version` probe takes the `0x8d` die path after 20,000,000 us, and the die routine does not return for the boot processor: it parks it (see "Resolution of the sysco conflict"; `0xffad2cb0` calls `0xffa9fc70` at `0xffad2dbc`, re-read in the disassembly). So a model must answer the probe. The probe's destination word is `0x1ffff003` and counts as an L2 only for reply status exactly 0. The ColdFire `O` L1 does not route that word to its command task: it sends a routing-error reply when no L2 is attached (sysco `sn2-power-time-requests-1.62.1.md`), so the PROM sends `* rst` to `0x0ffff003`, but only when request `0x0009` returned partition 0: reset `0xffa0d3d0` and power-down `0xffa0d610` test the partition and, when it is non-zero and no L2 answered, print `WARNING: system is partitioned but L2 is unreachable` (strings at `0xffba6110`, `0xffba6120`, `0xffba61e8`, `0xffba61f8`) and send nothing (established, disassembly). On the node link the no-L2 reply is status `0xffffffff` (-1) followed by a four-byte code of 8 (error builder `0xffea7fc8` in the ColdFire L1, per review; "status byte 8" is the L2-to-L1 router-packet form, a different thing); either way the status is non-zero. A model answers the probe with a non-zero reply, never 0 and never silence.
 - **`0x200e` with no L2 or chip.** The reply must carry six integers; a different count gives `-33` and the clock falls back to 1998-01-01 (section 6.4 of [runtime-services.md](../../sal/runtime-services.md)).
 - **Order seen on a 350 (inferred).** `0x200e` once at the first `GetTime` and again after 300 s of elapsed RTC; `0x200d` only from `SetTime`; `0x0000` only on `reset`; nothing on `poweroff`.
 
