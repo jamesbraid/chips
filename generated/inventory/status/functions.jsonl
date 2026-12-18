@@ -1346,7 +1346,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"located","row":2313,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":2314,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2315,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":2316,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2316,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":2317,"section":"1. Identity","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":2318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2319,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
@@ -8771,7 +8771,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"located","row":33902,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":33903,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33904,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":33905,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33905,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":33906,"section":"1. Identity","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":33907,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
@@ -15966,6 +15966,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66339,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66340,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66341,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":66344,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66345,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66347,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -17029,64 +17030,64 @@
 {"doc":"software/kernel/ip32/readings/IP32-pciio.o.md#readings-ip32usrcpusysgenip32bootpciioo","grade":"located","row":72263,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pciio.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-pciio.o.md#readings-ip32usrcpusysgenip32bootpciioo","grade":"located","row":72264,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pciio.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-pciio.o.md#readings-ip32usrcpusysgenip32bootpciioo","grade":"located","row":72265,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pciio.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72266,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72267,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72268,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72269,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72270,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72266,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72267,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72268,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72269,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72270,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72271,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72272,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72272,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72273,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72274,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72275,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72274,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72275,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72277,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72278,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72279,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72280,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72281,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72281,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72282,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72284,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72284,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72285,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72286,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72287,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72286,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72287,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72288,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72289,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72290,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72291,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72292,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72293,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72291,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72292,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72293,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72294,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72296,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72296,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72297,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72300,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72301,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72302,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72303,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72305,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72306,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72306,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72307,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72308,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72309,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72310,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72311,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72308,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72309,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72310,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72311,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72312,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72313,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72314,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72315,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72316,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72317,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72318,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72319,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72320,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72321,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72322,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":72323,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72314,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72315,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72316,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72317,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72318,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72319,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72320,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72321,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72322,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":72323,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72324,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"understood","row":72325,"section":"PCI host layer (`pcimh.o`)","state":"Done"}
 {"doc":"devices/mace/README.md#pci-host-layer-pcimho","grade":"located","row":72326,"section":"PCI host layer (`pcimh.o`)","state":"Partial"}
@@ -18688,7 +18689,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82174,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82176,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":82178,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":82179,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"understood","row":82179,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Done"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82180,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82185,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82186,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
