@@ -1,7 +1,7 @@
 """generated from devices/mace_isa_ext/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 0492c01116b988804a150b9ced6f69004851d15107c3c262332d48d6e5bc874d
+input sha256 3d5f89dc9f783d6852fffd792affe9fe758e430acb5cf33abc37bb99948e2c25
 O2 MACE external ISA space: parallel port, ECP registers and calendar clock"""
 
 UNIT = 'mace_isa_ext'

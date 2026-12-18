@@ -1,6 +1,6 @@
 # mace_isa_ext
 
-The external ISA space of MACE: the Centronics/EPP parallel port at block offset 0x0, the ECP1284 registers at 0x8000, the two 16550-compatible serial ports at 0x10000 and 0x18000 (mace_uart) and the Dallas calendar clock at 0x20000 (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice, in byte lane 7 of its 64-bit slot. This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device, inferred from the shipped routines calling the part a Dallas clock; the register number is the offset divided by 0x100.
+The external ISA space of MACE: the Centronics/EPP parallel port at block offset 0x0, the ECP1284 registers at 0x8000, the two 16550-compatible serial ports at 0x10000 and 0x18000 (mace_uart) and the Dallas calendar clock at 0x20000 (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice. The clock code and Linux address it at byte lane 7 of the slice, the IRIX parallel-port driver at lane 0 (devices/mace/README.md, Byte order). This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device, inferred from the shipped routines calling the part a Dallas clock; the register number is the offset divided by 0x100.
 
 Also known as: O2 external ISA bus, MACE Super I/O window, the O2 parallel port, ECP1284, the O2 calendar clock and NVRAM window (`0x1f3a0000`), `0xbf3a0000`.
 
@@ -58,9 +58,10 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 
 ## Byte order
 
-- Each 8-bit register occupies a 256-byte slice of the internal view, and the register sits in byte lane 7 of its
-  64-bit slot, so a register at offset `n` is read at `n + 7` (established for the 256-byte stride, [mace] 133;
-  lane 7 is inferred from the shipped routines' addresses, see [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip)).
+- Each 8-bit register occupies a 256-byte slice of the internal view (established, [mace] 133). The clock code (and
+  Linux and OpenBSD, for the clock and the serial ports) reads a register at offset `n` at `n + 7`; the IRIX parallel-port
+  driver reads at `n` itself (software expectation, [the MACE page](../mace/README.md#byte-order)). Which lanes of a slice decode
+  as the register is unknown; settled by reading lanes 0 to 7 of one slice on hardware.
 - The bus is big-endian ([mace] 170).
 
 ## Error behaviour
