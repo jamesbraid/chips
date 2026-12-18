@@ -44,14 +44,16 @@ Every software body read uses `0x48`:
 - NetBSD `crime.c` reads and clears `CRIME_CPU_ERROR_STAT`, defined as `0x48`.
 - Linux `crime_cpuerr_intr` reads and clears `cpu_error_stat`, the structure member at `0x48`, and masks it to three bits.
 
-**Established:** three independent kernels, each written to run on the whole O2 line (which includes CRIME 1.5), read the
+**Established:** three independent kernels, each written to run on the whole O2 line, read the
 three-bit status from `0x48`. **Unknown:** whether `0x48` on a CRIME 1.5 is an alias of the register at `0x4048` or the specification's move
 was not carried into the shipped part. Either way a model that implements the status register at both offsets with
 one backing store satisfies all three kernels and the specification. Test on a CRIME 1.5 part: write a known error
 state, then read `0x48` and `0x4048`; and write 0 to `0x48` and read `0x4048`.
 
-(The statement that IRIX runs on CRIME 1.5 rests on the product line: the R10000 and R12000 O2 systems use CRIME 1.5 per the
-specification's own scope. No ID value was read from a running system here.)
+(Whether any shipped O2 carries a CRIME 1.5 is open: the specification's scope is the O2 line, but the public OpenBSD and NetBSD
+boot reports show a low ID byte of `0xa1`, the 1.1 value, on an R10000 and an R12000 O2, and NetBSD's report shows an upper word of
+`0x1000` on the R12000 (observed for those two machines, as read in the QEMU manual page for CRIME; the reports were not re-read here). No ID value
+was read from a running system by this project. Settled by a read of the ID doubleword on an O2 whose graphics probe refuses it.)
 
 ## Not touched
 

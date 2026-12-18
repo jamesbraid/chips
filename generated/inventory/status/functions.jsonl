@@ -574,7 +574,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":925,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":926,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":927,"section":"Sources","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":928,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":928,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":929,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":931,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":932,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -5959,7 +5959,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":19360,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19361,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":19362,"section":"Sources","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":19363,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":19363,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":19364,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19366,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19367,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -7923,7 +7923,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":32406,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32407,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":32408,"section":"Sources","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":32409,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":32409,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":32410,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32412,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":32413,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -12502,7 +12502,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":50077,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":50078,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":50079,"section":"Sources","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":50080,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":50080,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"","grade":"named-only","row":50081,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50083,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":50084,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -15945,7 +15945,7 @@
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":66300,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#o2-prom-memory-sizing-how-the-first-stage-probes-orders-and-programs-the-crime-banks","grade":"named-only","row":66301,"section":"O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
-{"doc":"devices/crime/README.md#what-identifies-the-chip-established","grade":"named-only","row":66304,"section":"What identifies the chip (established)","state":"To do"}
+{"doc":"devices/crime/README.md#what-identifies-the-chip","grade":"named-only","row":66304,"section":"What identifies the chip","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66305,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"devices/crime/README.md#interrupt-and-bus-routines-kernelo","grade":"understood","row":66306,"section":"Interrupt and bus routines (`kernel.o`)","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66307,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -16070,7 +16070,7 @@
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66539,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66541,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":66542,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66543,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":66543,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66544,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66545,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":66550,"section":"Clock, timer and processor identity","state":"To do"}
@@ -19652,7 +19652,7 @@
 {"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":84144,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":84145,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":84146,"section":"Sources","state":"To do"}
-{"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":84147,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"devices/crime/README.md#timer-0x38","grade":"named-only","row":84147,"section":"Timer (`0x38`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84148,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84150,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":84151,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -21993,7 +21993,7 @@
 {"doc":"","grade":"named-only","row":106953,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":106955,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":106956,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/crime/README.md#against-the-published-specification","grade":"named-only","row":106966,"section":"Against the published specification","state":"To do"}
+{"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":106966,"section":"Graded register table","state":"To do"}
 {"doc":"devices/tio/README.md#widget-numbering-and-windows-software-expectation-addrsh-v53","grade":"named-only","row":106968,"section":"Widget numbering and windows (software expectation, `addrs.h` v5.3)","state":"To do"}
 {"doc":"","grade":"named-only","row":106972,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106973,"section":"","state":"To do"}
