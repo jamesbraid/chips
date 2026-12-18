@@ -151,7 +151,7 @@ accesses). Each 8-bit register of the external ISA block spans 256 bytes in the 
 | `0x2800b0` | ETH_MCAST_FILTER | read/write | Multicast Filter |
 | `0x2800b8` | ETH_TX_RING_BASE | read/write | Transmit Ring Base |
 | `0x2800c0` to `0x2800f8` | ETH_TX_DIAG | read only | Transmit packet 1 and 2 command header and concatenation pointers (diagnostic) |
-| `0x280100` to `0x2801f8` | ETH_INTERNAL_RAM | read/write | Internal RAM |
+| `0x280100` to `0x2801f8` | ETH_MCL_RX_FIFO | read/write | MCL Receive FIFO (receive message cluster FIFO data port) |
 
 ## Video
 
