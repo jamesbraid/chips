@@ -137,7 +137,7 @@ them except where the image prints one.
 | `0x90000980`, `0x90000a00` | W, RMW | interrupt destination `(pid << 4) | 0x0e90_0000_0000_0000` and its enable bits 13 and 16 (slots `0x228`, `0x248`, `0x250`) | software expectation (access), inferred (meaning) |
 | `0x90010000`, `0x90010008` | R, W | status, with bits 0, 2 and 3 treated as pending (`& 0xd`) in slots `0x2c0` and `0x2c8`; `0x90010008` is written with the pending bits that were handled (slot `0x2c8`) and `0x0090_0000` in slot `0x228` | software expectation (access), inferred (meaning) |
 | `0x90010080`, `0x90010088` | R, W | the second copy of the same pair, `0x90010088` := `0x0090_0000` | software expectation (access), inferred (meaning) |
-| `0x90038080`, `0x90038180` | R | read by the status helper `0xff4a47b0`; the base `0x9003_8000` is the one the TIO page puts the system controller UART at (inferred there) | software expectation (access), unknown (meaning) |
+| `0x90038080`, `0x90038180` | R | read by the status helper `0xff4a47b0`; the base `0x9003_8000` is the system-controller word link ([word-link page](word-link-shub1.md#register-contract), SHub 1 firmware; the SHub 2 copy is not re-read there) | software expectation (access), unknown (meaning) |
 | `0x90071a00` | W 0 | written 0 when a TIOCA corelet is attached (`0xff4caf50`, `0xff585010`) | software expectation (access) |
 | `0x9005_0xxx`, `0x9007_1xxx` | W | error clear and enable writes from the table above | software expectation (access), inferred (meaning) |
 
@@ -238,7 +238,7 @@ software expectation here: no image was run, and the TIO is only one of the chip
 | 8 | ITTE `0xb000_8800`..`0xb000_8838` | eight read/write words, zeroed by the constructor; an allocator writes valid entries `(addr >> 30 & 0xff) | (widget << 12) | 0x10000` and a release routine writes 0 (whether boot reaches the allocator is not traced); Linux never writes them | software expectation |
 | 9 | `0xb000_6100` bit 12 and `0xb000_8100` bit 61 | read-modify-write storage (clear bits); `0xb000_8100` is the kernel's `ice_frz_cfg` | software expectation |
 | 10 | Corelet windows `0x0`, `0x1000_0000`, `0x2000_0000` (chiplet 0) | an identification word per corelet, read as 4 bytes (`ld4.acq`, `tio_init` and the widget scan) and as 8 bytes (the klconfig component builder's `ld8` at `0xff4cb3f0`; corelet 3 in the scan): part `0xe000`/`0xe010` (TIOCP) or `0xe020` (TIOCA), manufacturer `0x24` (tested by the widget scan's match registry, not by `tio_init`); an absent corelet answers 0, or any part that matches none of these (what hardware returns is unknown; [the SHub 1 table](prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)) | established (code), unknown (hardware) |
-| 11 | `0xb000_be18` | reads `0xf` only when an FPGA port is present; any other value skips the CX port silently | software expectation |
+| 11 | `0xb000_be18` | reads `0xf` only when an FPGA port is present; any other value skips the CX port silently | software expectation (access), inferred (that `0xf` means a port is present) |
 | 12 | SHub target register at global offset `0x1000_0380` | accept a 64-bit store when the TIO's interrupt is forwarded by hand | inferred |
 | 13 | The vector path registers `0x1006_7000/7080/7100`, `0x1007_4000/4100` on the TIO | needed only when a node's route word is non-zero; unknown whether it is for a TIO | unknown |
 
