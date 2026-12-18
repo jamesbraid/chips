@@ -17,7 +17,7 @@ Labels follow [AGENTS.md](../../AGENTS.md), with one addition: **software expect
   routines), `sduart.a` (`zduart.o`), `gr2.a`, `lg1.a`, `io.a` (`vdma.o`), `wd93.o`, `hpcplp.o`, `if_ec2.o`. Addresses below are
   `.text` offsets in the object as linked for relocation; they are stable for that object.
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A IP20, Aug 19 1992 (sha256 `e6e1f1ed...ba97f82f`), addresses in the `0xbfc00000` window.
-  The 4.0.5G image (070-8116-005, sha256 `ae35c097...`) is held: its INT2 init, delay routine and Express test, cited below at 4.0.5G addresses, were read in it, and a scan of every constant-address access to the INT2 window in it found nothing else. The 4.0.5D image is not on the host, so no address-by-address comparison of the two was made.
+  The 4.0.5G image (070-8116-005, sha256 `ae35c097...`) is held in the Library too, and both images were disassembled and scanned for every constant-address access to the INT2 window (a `lui`/`ori` pair on the `0xbfb8` base, then a byte load or store). Addresses below say which image they come from; the two images' accesses agree site by site (the two differences are in "Bring-up, errors and workarounds" and the vertical-blanking section).
 - **Shipped header** `usr/include/sys/IP20.h` (revision 1.50) for names, addresses and bit masks.
 - **NetBSD sgimips** `sys/arch/sgimips/dev/int2reg.h` and `int.c` (the offsets, the Indy-generation names, and the claim of a 1 MHz
   master clock); **Linux** `arch/mips/include/asm/sgi/ioc.h` (`struct sgint_regs`, the 8254 control word, the INT3 layout).
@@ -42,7 +42,7 @@ access. The PROM's one exception is that it writes the first 8254 counter at `+0
 | `0x1b` | VME 1 mask | rw | which VME levels reach local 1 bit 3 |
 | `0x1f` | port config | rw | five bits: serial port select, retrace latch, power |
 | `0x23` | timer acknowledge | w | write-1 strobe per timer interrupt |
-| `0x27` | error status | unknown | NetBSD's Indy-generation name. No constant-address access to it in the 4.0.5G PROM or the 6.5 IP20 `kernel.o` (scans of every `lui`/`ori` pair on the `0xbfb8` base; indirect accesses not enumerated), and no Indigo header names it: unused (**inferred**). Would be settled by enumerating the indirect accesses through the `0xbfb8` base in the IP20 `kernel.o` (not in this checkout's `root/`) |
+| `0x27` | error status | unknown | NetBSD's Indy-generation name. No constant-address access to it in either PROM image (4.0.5D and 4.0.5G) or the 6.5 IP20 `kernel.o` (scans of every `lui`/`ori` pair on the `0xbfb8` base; indirect accesses not enumerated), and no Indigo header names it: unused (**inferred**). Would be settled by enumerating the indirect accesses through the `0xbfb8` base in the IP20 `kernel.o` (not in this checkout's `root/`) |
 | `0x33`,`0x37`,`0x3b`,`0x3f` | 8254 counters 0 to 2 and control | rw / w | the timer block |
 
 ## Status and mask behaviour
@@ -53,7 +53,7 @@ The reading that a masked source still shows rests on four things. IRIX computes
 local 1 at +0x2a1c, each reading the status and mask bytes and ANDing them; source: the IP20 kernel board code, `lcl0_intr` and `lcl1_intr`), which a status that the part masks would not need. The
 interrupt-mask diagnostic (the standalone diagnostic source's INT2 mask test) writes both masks to zero and then requires no pending
 bit except the GIO ones, which its comments say may float: a floating input shows in status with the mask clear. The PROM tolerates some set
-status bits with both masks zero (`0xbfc03824`). And the Entry board's FIFO handler (`lg1.a` `lightFIFO`, +0x0 of `light.o`) clears local 0
+status bits with both masks zero (4.0.5D `0xbfc03824`, 4.0.5G `0xbfc03908`): it reports an error only when local 0 bits 1 to 5 or 7, or local 1 bits 0, 2, 3 or 4, are set, so local 0 bits 0 and 6 and local 1 bits 1, 5, 6 and 7 may read set. And the Entry board's FIFO handler (`lg1.a` `lightFIFO`, +0x0 of `light.o`) clears local 0
 mask bit 0 and then polls local 0 status bit 0 until it falls, which only waits for something if a masked source shows. None of the four
 proves it (a masked status would also pass the PROM's check), so the reading stays **inferred**. One
 exception is recorded in the IRIX kernel source: the handler for local 0 notes that INT2 does not show the FIFO-full (GIO line 0) condition in
@@ -156,8 +156,8 @@ while lines are being scanned out.** Three independent software uses agree:
   handler would otherwise burn 10 microseconds every frame).
 - The 4.0.5D PROM waits for the bit before its XMAP5 setup, with a bound (`[binary]` `0xbfc0ea9c`, taken when its second argument is 1; loop `0xbfc0ead0` to
   `0xbfc0eaf0`: at most 20000 polls with the delay routine `0xbfc0a9cc` called with 1 in between) and carries on when the bound runs out. The 4.0.5G PROM's
-  Express power-on test (`0xbfc0687c`; loops at `0xbfc068f4`, `0xbfc06908`, `0xbfc06a24`, `0xbfc06a38`) has **no bound**: it spins until the bit reads 0,
-  then until it reads 1, and hangs if the bit never changes.
+  Express power-on test (`0xbfc0687c`, which prints "GR2:  XMAP test ..." and has no counterpart text in 4.0.5D) has **no bound**: five times (pairs of loops at `0xbfc068f4` and `0xbfc06908`, `0xbfc06a24` and `0xbfc06a38`, `0xbfc06b68` and `0xbfc06b7c`, `0xbfc06c7c` and `0xbfc06c90`, `0xbfc06ec0` and `0xbfc06ed4`) it spins until the bit reads 0,
+  then until it reads 1, and hangs if the bit never changes. These ten reads and the one bounded 4.0.5D poll are the only constant-address reads of `0x1fb801d3` in either image.
 
 How long it stays high: the blanking interval of the frame. The only numbers in the tree are a diagnostic's: it treats lines 1059 onwards, and lines up to
 about 29, as safe for XMAP5 writes (`[source]` the XMAP5 test: `HI_FRNTPORCH_START` 1059, `HI_BCKPORCH_END` 34 less a margin of 5) with a 1024-line active
@@ -260,7 +260,6 @@ All **unknown** after the held sources, each with what would settle it.
 - **What the 4.0.5D stores to `+0x30` do.** Settled by an 8254 data sheet (none held in the Library) for the address decode, plus the board schematic for how INT2 forms the part's address lines.
 - **The 8254 master clock.** 1 MHz is inferred from kernel and PROM constants and the public drivers' statements; no document states the crystal or divider. Settled by the board schematic or an oscillator photograph.
 - **Edge or level latch of the timer interrupts, and a read of the acknowledge register.** Settled by the 8254 data sheet and the INT2 gate-array logic (schematic).
-- **4.0.5G compared with 4.0.5D for INT2.** The control-byte lane difference above is known, and the 4.0.5G init, delay routine and Express test match the 4.0.5D descriptions; a full address-by-address comparison was not made because the 4.0.5D image is not on the host. Settled by scanning both images' INT2 accesses side by side.
 - **VME status bits 1 to 7 and local 0 bit 7 behaviour.** No IP20 code reads `0x13` for VME. Settled by an IP20 board with a VME option, or the V30/35 guide.
 - **What a write to local 0 status does, and how bit 0 latches.** Whether the write clears a latched bit, and whether other bits have hidden latches. Settled by the schematic or an INT2 data sheet.
 - **Which pin produces local 1 bit 1** (case interlock or GR1 mode) and its level on a shipped Indigo. Settled by the board schematic.
