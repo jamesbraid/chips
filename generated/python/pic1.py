@@ -1,7 +1,7 @@
 """generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 7af4a9779463700043d26a09b47ecb051fa725e459c85a1dd663f0a5ef952090
+input sha256 bf91b0063612355b1e21a171faaf335480757f2cb84aa7142451ebfff1505bd7
 PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)"""
 
 UNIT = 'pic1'

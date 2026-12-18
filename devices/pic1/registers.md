@@ -1,7 +1,7 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7af4a9779463700043d26a09b47ecb051fa725e459c85a1dd663f0a5ef952090 -->
+<!-- input sha256 bf91b0063612355b1e21a171faaf335480757f2cb84aa7142451ebfff1505bd7 -->
 
 # PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 
@@ -164,11 +164,11 @@ GIO slot 1 arbitration configuration, same two bits as gio_slot0.
 
 ### Register `gio_burst`
 
-GIO arbiter burst register: the length of a long-burst bus tenure. The header gives the period as the complement of the register value times 150 ns and quotes 38.4 microseconds for the default of 1. Eight bits are implemented and read back (the diagnostic tests through a mask of 0xff). Values written: the PROM writes 1; the IRIX kernel writes the dma_burst variable (initially 0x5f) when it leaves the interrupt path and i_dma_burst on interrupt entry; the diagnostic writes 0xfd. Every write is followed by a dummy read of cpuctrl. A qtest can discriminate: write 0xa5 and read 0xa5.
+GIO arbiter burst register: the length of a long-burst bus tenure. The header gives the period as the complement of the register value times 150 ns and quotes 38.4 microseconds for the default of 1. Eight bits are implemented and read back (the diagnostic tests through a mask of 0xff); that is established, the 150 ns unit is inferred (see GIO_PERIOD_STEP_NS). Values written: the PROM writes 1; the IRIX kernel writes the dma_burst variable (initially 0x5f) when it leaves the interrupt path and i_dma_burst on interrupt entry; the diagnostic writes 0xfd. Every write is followed by a dummy read of cpuctrl. A qtest can discriminate: write 0xa5 and read 0xa5.
 
 ### Register `gio_delay`
 
-GIO arbiter delay register: the period for which the bus is granted back to real-time devices (the header's 'bus grant period', 2 microseconds for the default 0xf2), in the same 150 ns units as gio_burst. Same width and test. Values written: the PROM 0xf2; the IRIX dma_delay variable (initially 0xf0), which mlreset also copies into i_dma_burst; i_dma_delay, which mlreset sets to dma_burst or, on a VME-based board (board id bit 15 clear and board revision 7 or more), to 0xaf.
+GIO arbiter delay register: the period for which the bus is granted back to real-time devices (the header's 'bus grant period', 2 microseconds for the default 0xf2), in the same 150 ns units as gio_burst (the unit is inferred, see GIO_PERIOD_STEP_NS). Same width and test. Values written: the PROM 0xf2; the IRIX dma_delay variable (initially 0xf0), which mlreset also copies into i_dma_burst; i_dma_delay, which mlreset sets to dma_burst or, on a VME-based board (board id bit 15 clear and board revision 7 or more), to 0xaf.
 
 ### Register `tw_trig`
 

@@ -227,7 +227,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "IP12.h GIO_BURST_ADDR and GDMA_BURST_DEFAULT; PROM 0xbfc00f1c and 0xbfc0a73c (write 1); kernel.o intrnorm 0x776c and the VEC_int path 0x7b88; IRIX 5.3 field diagnostic 0x800ad7f0 (eight-bit pattern test)"
-doc = "GIO arbiter burst register: the length of a long-burst bus tenure. The header gives the period as the complement of the register value times 150 ns and quotes 38.4 microseconds for the default of 1. Eight bits are implemented and read back (the diagnostic tests through a mask of 0xff). Values written: the PROM writes 1; the IRIX kernel writes the dma_burst variable (initially 0x5f) when it leaves the interrupt path and i_dma_burst on interrupt entry; the diagnostic writes 0xfd. Every write is followed by a dummy read of cpuctrl. A qtest can discriminate: write 0xa5 and read 0xa5."
+doc = "GIO arbiter burst register: the length of a long-burst bus tenure. The header gives the period as the complement of the register value times 150 ns and quotes 38.4 microseconds for the default of 1. Eight bits are implemented and read back (the diagnostic tests through a mask of 0xff); that is established, the 150 ns unit is inferred (see GIO_PERIOD_STEP_NS). Values written: the PROM writes 1; the IRIX kernel writes the dma_burst variable (initially 0x5f) when it leaves the interrupt path and i_dma_burst on interrupt entry; the diagnostic writes 0xfd. Every write is followed by a dummy read of cpuctrl. A qtest can discriminate: write 0xa5 and read 0xa5."
 
 [registers.gio_delay]
 offset = 0x2000c
@@ -236,7 +236,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "IP12.h GIO_DELAY_ADDR and GDMA_DELAY_DEFAULT; PROM 0xbfc00f24 and 0xbfc0a74c (write 0xf2); kernel.o intrnorm 0x776c and 0x7ba4; IRIX 5.3 field diagnostic 0x800ad7f0"
-doc = "GIO arbiter delay register: the period for which the bus is granted back to real-time devices (the header's 'bus grant period', 2 microseconds for the default 0xf2), in the same 150 ns units as gio_burst. Same width and test. Values written: the PROM 0xf2; the IRIX dma_delay variable (initially 0xf0), which mlreset also copies into i_dma_burst; i_dma_delay, which mlreset sets to dma_burst or, on a VME-based board (board id bit 15 clear and board revision 7 or more), to 0xaf."
+doc = "GIO arbiter delay register: the period for which the bus is granted back to real-time devices (the header's 'bus grant period', 2 microseconds for the default 0xf2), in the same 150 ns units as gio_burst (the unit is inferred, see GIO_PERIOD_STEP_NS). Same width and test. Values written: the PROM 0xf2; the IRIX dma_delay variable (initially 0xf0), which mlreset also copies into i_dma_burst; i_dma_delay, which mlreset sets to dma_burst or, on a VME-based board (board id bit 15 clear and board revision 7 or more), to 0xaf."
 
 [registers.tw_trig]
 offset = 0x70000
