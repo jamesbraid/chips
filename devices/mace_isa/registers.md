@@ -1,14 +1,14 @@
 <!-- generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e -->
+<!-- input sha256 904996c3da7666904d1f72dab8e12b8bc30f2b55f41844ed935ac1c486c98ba9 -->
 
 # O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA
 
 MACE ISA control block (peripheral controller sub-block 001): the ring base with the external reset, the miscellaneous control, the interrupt status and mask, the DP-RAM and the parallel port DMA channel. Offsets are from the block base (constant BASE). The serial port DMA pages of the same block are in mace_serial_dma.
 
 Unit `mace_isa`, macro prefix `MACE_ISA`.
-Default source: published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
+Default source: published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -20,9 +20,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `misc` | 0x8 | rw | 64 |  |  | 0x20 (MACE 2.0 I/O ASIC specification, Table 54 (flash-ROM and NIC control register, green LED disable reset to 1)) | established | census: 30 sites, 14 routines |
 | `int_status` | 0x10 | rw | 64 |  |  | unknown | established | census: 9 sites, 7 routines |
 | `int_mask` | 0x18 | rw | 64 |  |  | unknown | established | census: 24 sites, 12 routines |
-| `dp_ram` | 0x2000 | rw | 64 | 1024 |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers |
-| `par_context_a` | 0x4000 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers |
-| `par_context_b` | 0x4008 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers |
+| `dp_ram` | 0x2000 | rw | 64 | 1024 |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers |
+| `par_context_a` | 0x4000 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers |
+| `par_context_b` | 0x4008 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers |
 | `par_cntl_stat` | 0x4010 | rw | 64 |  |  | 0x4 (MACE 2.0 I/O ASIC specification, Table 66) | established | census: 23 sites, 6 routines |
 | `par_diagnostic` | 0x4018 | r | 64 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 67) | established | census: 5 sites, 2 routines |
 
@@ -47,7 +47,7 @@ Flash-ROM, Number-In-a-Can line, LED, DP-RAM and test control. Bits 8:0 are defi
 | 5 | `led_green` | established |  | census: 30 sites, 14 routines | Active low: 0 lights the green LED colour, 1 turns it off. Resets to 1 (printed page 124). The NetBSD header comment says 1 lights it: questions/mace-register-conflicts.md. |
 | 4 | `led_red` | established |  | census: 30 sites, 14 routines | Active low: 0 lights the red LED colour, 1 turns it off. Resets to 0 (printed page 124). The NetBSD header comment says 1 lights it: questions/mace-register-conflicts.md. |
 | 3 | `nic_data` | established |  | census: 30 sites, 14 routines | Read-only. The current level of the Number-In-a-Can line: 0 is low, 1 is high. The reset column prints 0 (printed page 124). |
-| 2 | `nic_deassert` | established |  | census: 30 sites, 14 routines | Drives the Number-In-a-Can line. 0 holds the bidirectional line low. 1 is no operation, so the line is released. Resets to 0 (printed page 124). |
+| 2 | `nic_deassert` | established |  | census: 30 sites, 14 routines | Drives the Number-In-a-Can line. 0 holds the bidirectional line low. 1 is no operation, so this bit does not hold the line. Resets to 0 (printed page 124). |
 | 1 | `pwd_clear` | established |  | census: 30 sites, 14 routines | Read-only. 1 means the external password clear is enabled (printed page 124). |
 | 0 | `flash_we` | established |  | census: 30 sites, 14 routines | 1 enables writes to the external Flash-ROM. 0 sends writes into a bit bucket (printed page 124). |
 
@@ -106,9 +106,9 @@ Parallel DMA buffer context A. The hardware consumes it and sets the matching va
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `last` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | 1 pulses terminal count to the parallel device after the buffer is filled or drained (printed page 132, table 65). |
-| 43:32 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Byte length of the data minus one (printed page 132, table 65). |
-| 31:0 | `base_address` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Base address of the buffer (printed page 132, table 65). |
+| 63 | `last` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | 1 pulses terminal count to the parallel device after the buffer is filled or drained (printed page 132, table 65). |
+| 43:32 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Byte length of the data minus one (printed page 132, table 65). |
+| 31:0 | `base_address` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Base address of the buffer (printed page 132, table 65). |
 
 ### Register `par_context_b`
 
@@ -116,9 +116,9 @@ Parallel DMA buffer context B, same layout as context A (established, printed pa
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `last` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | 1 pulses terminal count to the parallel device after the buffer is filled or drained (printed page 132, table 65). |
-| 43:32 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Byte length of the data minus one (printed page 132, table 65). |
-| 31:0 | `base_address` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Base address of the buffer (printed page 132, table 65). |
+| 63 | `last` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | 1 pulses terminal count to the parallel device after the buffer is filled or drained (printed page 132, table 65). |
+| 43:32 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Byte length of the data minus one (printed page 132, table 65). |
+| 31:0 | `base_address` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | Base address of the buffer (printed page 132, table 65). |
 
 ### Register `par_cntl_stat`
 
@@ -146,4 +146,4 @@ Parallel DMA diagnostic, bits 13:0, read-only (established, printed page 132, ta
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BASE` | 0x1f310000 | established | published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | physical base of the peripheral ring and status block (printed page 123) |
+| `BASE` | 0x1f310000 | established | published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers | physical base of the peripheral ring and status block (printed page 181, tables 91 and 92: peripheral controller sub-block 001) |

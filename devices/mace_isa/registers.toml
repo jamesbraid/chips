@@ -5,7 +5,7 @@ name_source = "ours"
 name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
 title = "O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA"
 doc = "MACE ISA control block (peripheral controller sub-block 001): the ring base with the external reset, the miscellaneous control, the interrupt status and mask, the DP-RAM and the parallel port DMA channel. Offsets are from the block base (constant BASE). The serial port DMA pages of the same block are in mace_serial_dma."
-from = "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+from = "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
 public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
 
 [registers.ringbase]
@@ -41,7 +41,7 @@ Flash-ROM, Number-In-a-Can line, LED, DP-RAM and test control. Bits 8:0 are defi
 [registers.misc.fields]
 flash_we = { bits = [0, 0], grade = "established", doc = "1 enables writes to the external Flash-ROM. 0 sends writes into a bit bucket (printed page 124)." }
 pwd_clear = { bits = [1, 1], grade = "established", doc = "Read-only. 1 means the external password clear is enabled (printed page 124)." }
-nic_deassert = { bits = [2, 2], grade = "established", doc = "Drives the Number-In-a-Can line. 0 holds the bidirectional line low. 1 is no operation, so the line is released. Resets to 0 (printed page 124)." }
+nic_deassert = { bits = [2, 2], grade = "established", doc = "Drives the Number-In-a-Can line. 0 holds the bidirectional line low. 1 is no operation, so this bit does not hold the line. Resets to 0 (printed page 124)." }
 nic_data = { bits = [3, 3], grade = "established", doc = "Read-only. The current level of the Number-In-a-Can line: 0 is low, 1 is high. The reset column prints 0 (printed page 124)." }
 led_red = { bits = [4, 4], grade = "established", doc = "Active low: 0 lights the red LED colour, 1 turns it off. Resets to 0 (printed page 124). The NetBSD header comment says 1 lights it: questions/mace-register-conflicts.md." }
 led_green = { bits = [5, 5], grade = "established", doc = "Active low: 0 lights the green LED colour, 1 turns it off. Resets to 1 (printed page 124). The NetBSD header comment says 1 lights it: questions/mace-register-conflicts.md." }
@@ -185,4 +185,4 @@ context_active = { bits = [1, 1], grade = "established", doc = "1 when the DMA e
 counter = { bits = [13, 2], grade = "established", doc = "Bytes left in the context being processed (printed page 132, table 67)." }
 
 [constants]
-BASE = { value = 0x1f310000, grade = "established", doc = "physical base of the peripheral ring and status block (printed page 123)" }
+BASE = { value = 0x1f310000, grade = "established", doc = "physical base of the peripheral ring and status block (printed page 181, tables 91 and 92: peripheral controller sub-block 001)" }

@@ -4,19 +4,33 @@ MACE ISA control block (peripheral controller sub-block 001): the ring base with
 
 Also known as: MACE peripheral controller, MACE ISA interface, the peripheral ring base, MACE interrupt status and mask (`MACE_ISA_INT_STAT`, `perif.ctrl`), O2 LED and flash-write control, the parallel port DMA channel.
 
-Source: published MACE 2.0 I/O ASIC specification (printed pages 121 to 133, 147, 167, 170 and 179), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
+Source: published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
 In the sections below, [mace] is SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16, 1996 (printed
-pages are cited; the block is chapter 5, printed pages 121 to 133, plus pages 170 and 179). The IRIX and Linux
+pages are cited; the block is chapter 5, printed pages 121 to 135, plus pages 170, 179 and 181). The IRIX and Linux
 facts are software expectations from their public source.
+
+## Register layout
+
+- All registers are 64-bit aligned and are read and written with 64-bit programmed I/O; undefined bits read zero
+  (established, [mace] 122). The block is four 16 KiB register pages: the control registers and DP-RAM at `0x0`, the
+  parallel DMA registers at `0x4000`, the serial 1 and serial 2 ring registers at `0x8000` and `0xc000`. Gaps and unused
+  space inside a page alias existing registers (established, [mace] 122; the block is at `0x1f310000`, [mace] 181,
+  tables 91 and 92). Which register a given gap offset aliases is not printed (unknown; would be settled by reading a gap
+  offset after writing distinct values to the registers, on a part).
+- DP-RAM (`0x2000` to `0x3ff8`, 1024 doublewords): PIO writes need miscellaneous control bit 6 (established, [mace] 122
+  and 124). What it holds, who else reads it and its reset contents are not stated, and no shipped routine reaches it by
+  a constant address (the census, [the MACE page](../mace/README.md)); unknown. It would be settled by the routines that
+  take the address from a driver record (open question in questions/README.md) or the MACE logic description (not held).
 
 ## Reset values
 
 - Ring base and external reset: reset 1 (bit 0 set), reserved bits and base field zero (established, [mace] 123,
   table 53).
-- Miscellaneous control: reset `0x20`, only the green LED disable bit set (established, [mace] 124, table 54).
+- Miscellaneous control: reset `0x20`, only bit 5 set, which the table defines as the green LED disabled (established,
+  [mace] 124, table 54).
 - Parallel DMA control and status: reset `0x4`, channel reset set, enable and direction clear; the two context
   registers reset to unspecified (printed X) (established, [mace] 132, tables 65 and 66). The diagnostic register
   resets to zero (established, [mace] 132, table 67).
@@ -28,8 +42,16 @@ facts are software expectations from their public source.
 
 ## Bring-up sequence
 
-- The specification gives none beyond the reset bit: the external serial and parallel controller stays in reset
-  while bit 0 of the ring base is set, and software releases it by writing zero (established, [mace] 123).
+- The specification's start-up statement is the reset bit: the external serial and parallel controller stays in reset
+  while bit 0 of the ring base is set, and software releases it by writing zero (established, [mace] 123). It gives
+  no rule for when the ring base may change while a ring channel is enabled (unknown; would be settled by writing a new
+  base on a part with a serial channel enabled and reading the ring traffic).
+- Its software appendix (printed pages 134 and 135) has a parallel output example: write the control register with the
+  reset bit and then zero, build context A (and context B when the buffer crosses a 4 KiB page, the last context with the
+  last flag set, an unused context zero), then write the enable bit (established as the specification's example, not as
+  a hardware rule). The example puts the byte count in the length field where table 65 says count minus one; which the
+  part decodes is unknown. No shipped software is known to drive this engine, so only a one-byte transfer on a part,
+  or a parallel driver found through the driver-record route above, would settle it.
 - IRIX allocates an eight-page contiguous buffer, writes its 32 KiB-aligned physical address as one 64-bit store
   (bit 0 clear) and flushes the bus; the diagnostic monitor also writes zero and prints "ISA Bus and Parallel Port
   reset negated" (software expectation; [the MACE page](../mace/README.md#other-sequences-software-expectation)).
@@ -46,6 +68,10 @@ facts are software expectations from their public source.
   listed bit is read-only and cleared at its source (established, [mace] 125).
 - Linux treats the edge-triggered sources by reading the status register and writing it back with that bit cleared,
   and unmasks by setting the mask bit; the others only mask (software expectation, `ip32-irq.c`).
+- The keyboard and mouse poll flags (bits 10 and 12) exist so that the hard clock interrupt handler can service those
+  ports without taking their interrupts; the specification's handler example tests them (established, [mace] 133 and
+  134, section 5.7.1). Whether the polls also raise the slot 5 group when unmasked is not stated (unknown); see
+  [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests).
 - The per-source meanings and which block owns each: audio in [mace_audio](../mace_audio/mace-audio.md#interrupts),
   PS/2 in [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests), serial in
   [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#interrupt-causes), timers in [mace_timer](../mace_timer/README.md).
@@ -102,15 +128,18 @@ facts are software expectations from their public source.
 - IRIX `mace_intr` reads the status register, calls each registered handler whose mask intersects it, or for a
   threaded handler clears its bits in the mask and wakes the thread; nothing writes the status (software
   expectation, [the MACE page](../mace/README.md#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_)).
-- IRIX sets the LEDs by clearing or setting the red and green bits of the miscellaneous register; clear lights, set
-  extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md). The evidence for
-  active low: the standalone PROM's LED-on routine sets both bits and then clears the requested ones, and its LED-off
+- The specification names bit 4 "Red LED Enable" and bit 5 "Green LED Enable", 0 enabled (colour active) and 1
+  disabled, so the bits are active low (established as the specification's statement, [mace] 124, table 54; the public
+  Linux header agrees). IRIX sets the LEDs by clearing or setting the red and green bits of the miscellaneous register;
+  clear lights, set extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md). The
+  code evidence for active low: the standalone PROM's LED-on routine sets both bits and then clears the requested ones, and its LED-off
   routine sets them; the kernel's `set_leds(0)` sets only the red bit and any other argument clears both, which makes
   its stated rule (the kernel never lights red alone and never turns the LED off) hold only if clear means lit; the PROM
   debug-card diagnostics also set a bit to turn that LED off. Against it: the register's header comment in the same
-  source says 1 illuminates, and NetBSD's header comments say the same. The code outweighs the comments, so active
-  low is the better reading (software expectation); which physical colour each bit drives is not stated by any source
-  held (unknown; a photograph of the front LED in a known boot phase would settle it).
+  source says 1 illuminates, and NetBSD's header comments say the same. The code agrees with the specification, so active
+  low stands (software expectation for the code, established for the specification's table); that the board wires each
+  bit to the colour the table names is not shown by any source held (unknown; a photograph of the front LED in a known
+  boot phase would settle it).
 - Linux reads and writes these registers for its interrupt chip and for the audio ring base only (software
   expectation).
 

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e",
+ "input_sha256": "904996c3da7666904d1f72dab8e12b8bc30f2b55f41844ed935ac1c486c98ba9",
  "schema": "defs-flat/1",
  "source": "devices/mace_isa/registers.toml",
  "profile": "public",
@@ -461,7 +461,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -475,7 +475,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -484,7 +484,7 @@
    "hi": 63,
    "lo": 63,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -493,7 +493,7 @@
    "hi": 43,
    "lo": 32,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -502,7 +502,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -516,7 +516,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -525,7 +525,7 @@
    "hi": 63,
    "lo": 63,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -534,7 +534,7 @@
    "hi": 43,
    "lo": 32,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -543,7 +543,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   },
   {
    "unit": "mace_isa",
@@ -652,7 +652,7 @@
    "value": 523304960,
    "count": 1,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
   }
  ]
 }

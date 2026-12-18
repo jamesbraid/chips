@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fdfcd3ba78d7696f1c55192769dea9d4ae6f329cdd9cd00a5e34f957da5e156e */
+/* input sha256 904996c3da7666904d1f72dab8e12b8bc30f2b55f41844ed935ac1c486c98ba9 */
 /* O2 MACE ISA control block: ring base, miscellaneous control, interrupt status
  * and mask, DP-RAM and parallel DMA */
 #ifndef MACE_ISA_GEN_H
@@ -194,8 +194,8 @@
  * stated (unknown).
  */
 /* dp_ram: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD
- * and NetBSD O2 MACE drivers */
+ * (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2
+ * interrupt code, and OpenBSD and NetBSD O2 MACE drivers */
 #define MACE_ISA_DP_RAM_OFFSET                       0x2000u /* established */
 #define MACE_ISA_DP_RAM_COUNT                        1024
 #define MACE_ISA_DP_RAM_STRIDE                       8
@@ -209,8 +209,8 @@
  * 132).
  */
 /* par_context_a: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD
- * and NetBSD O2 MACE drivers */
+ * (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2
+ * interrupt code, and OpenBSD and NetBSD O2 MACE drivers */
 #define MACE_ISA_PAR_CONTEXT_A_OFFSET                0x4000u /* established */
 #define MACE_ISA_PAR_CONTEXT_A_LAST_SHIFT            63 /* established */
 #define MACE_ISA_PAR_CONTEXT_A_LAST_MASK             0x1ull
@@ -227,8 +227,8 @@
  * page 132, table 65). The reset value is printed as unknown (X).
  */
 /* par_context_b: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD
- * and NetBSD O2 MACE drivers */
+ * (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2
+ * interrupt code, and OpenBSD and NetBSD O2 MACE drivers */
 #define MACE_ISA_PAR_CONTEXT_B_OFFSET                0x4008u /* established */
 #define MACE_ISA_PAR_CONTEXT_B_LAST_SHIFT            63 /* established */
 #define MACE_ISA_PAR_CONTEXT_B_LAST_MASK             0x1ull
