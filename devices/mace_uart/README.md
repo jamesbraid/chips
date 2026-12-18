@@ -1,6 +1,6 @@
 # mace_uart
 
-One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is in platforms/ip32/mace-base.md.
+One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is on [the TL16PIR552 page](../tl16pir552/README.md).
 
 Also known as: O2 serial ports, MACE COM1 and COM2, `ttyS0` and `ttyS1`, the 16550 behind the MACE ISA window (`0x1f390000`, `0x1f398000`), `tty/1` and `tty/2` (IRIX), the O2 UART scratch and prescaler register.
 
@@ -29,6 +29,14 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - After reset, UART 0 is in infrared mode and UART 1 is in ordinary UART mode ([ti] 33). Which UART of the part is
   O2 serial port 1 is not established (unknown; would be settled by an O2 schematic or a read of the infrared select
   bit before any write).
+- The infrared select is bit 7 of the scratch position with DLAB set and bit 6 is reserved ([mace] 126, table 55, which
+  types every field of that register read-only although the prescaler must be written); [ti] 33 says only "the seventh
+  bit", and its register figure numbers the scratch bits 0 to 7, so bit 6 or 7 are both possible readings (unknown;
+  would be settled by reading the position with DLAB set after a reset, where the select resets to 1 on UART 0 and 0
+  on UART 1).
+- What a register access does while MACE holds the part in reset (ring-base bit 0 set) is not stated by either
+  document; [ti] gives the pin's pulse width only (unknown; would be settled by reading a UART register on an O2 with
+  that bit set).
 
 ## Bring-up sequence
 
@@ -71,6 +79,8 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 - The UART clock is the 22 MHz input divided by the prescaler value (0 to 31.5 in half steps); the baud rate is that
   clock divided by 16 times the divisor latch ([ti] 33, prescaler description and table 9). The divisor and prescaler loading rules and the FIFO timeout are on [the TL16PIR552 page](../tl16pir552/README.md).
+- Each UART's transmit and receive FIFOs hold 16 bytes (established: [mace] section 1.1, "16 byte FIFOs"; the [ti] feature
+  list and description).
 
 ## Revision differences
 

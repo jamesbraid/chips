@@ -4,7 +4,7 @@ prefix = "MACE_UART"
 name_source = "ours"
 name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
 title = "O2 MACE external 16550-compatible serial port: modem control and scratch registers"
-doc = "One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is in platforms/ip32/mace-base.md."
+doc = "One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is on the TL16PIR552 page, devices/tl16pir552/README.md."
 from = "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
 public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:", "TI TL16PIR552PH data sheet"]
 

@@ -1,7 +1,7 @@
 """generated from devices/mace_uart/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 44bd198b84a94775480bb82080661f75c0f85e570a972e202e1c92da4e1cf335
+input sha256 5fe541118615730ea41637c493d88e08372d6e00e9a878093e57ffc3b5480033
 O2 MACE external 16550-compatible serial port: modem control and scratch registers"""
 
 UNIT = 'mace_uart'
