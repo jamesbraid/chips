@@ -1976,7 +1976,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3991,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3992,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3995,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":3999,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4000,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4013,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#before-the-request-established","grade":"named-only","row":4041,"section":"Before the request (established)","state":"To do"}
@@ -2060,7 +2059,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4241,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4242,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4243,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4244,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":4244,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4245,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4251,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4252,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -2365,7 +2364,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":5258,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5259,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5262,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":5263,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5264,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":5267,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":5268,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -2529,6 +2527,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5925,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":5935,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":5936,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5937,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5943,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":5945,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -3554,7 +3553,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13632,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13633,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13636,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":13640,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":13641,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13645,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13646,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -3564,7 +3562,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13653,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13654,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13655,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13656,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":13656,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13658,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13661,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":13664,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -6152,7 +6150,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":19952,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":19953,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":19956,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":19957,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":19958,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19961,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19962,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -6189,7 +6186,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":20078,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20079,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20082,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":20083,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20084,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20087,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20088,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -6670,6 +6666,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24335,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24338,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":24345,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":24346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24347,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24353,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":24355,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -9320,7 +9317,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35692,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35693,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35696,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":35700,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35701,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35714,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#before-the-request-established","grade":"named-only","row":35742,"section":"Before the request (established)","state":"To do"}
@@ -9404,7 +9400,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35942,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35943,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35944,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35945,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":35945,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35946,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35952,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35953,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -9678,7 +9674,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":36858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":36859,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":36862,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":36863,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":36864,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":36867,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":36868,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -9835,6 +9830,7 @@
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":37486,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":37489,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":37495,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":37496,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":37502,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":37504,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":37506,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -10840,7 +10836,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":45490,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":45491,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":45494,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":45498,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":45499,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":45503,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":45504,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -12719,7 +12714,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":50788,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50789,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50792,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":50793,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50794,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50797,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50798,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -12756,7 +12750,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":50907,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50908,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50911,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":50912,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50913,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50916,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50917,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -13177,6 +13170,7 @@
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":54570,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":54573,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":54579,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":54580,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":54586,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":54588,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":54590,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -14246,7 +14240,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61622,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61623,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61624,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":61628,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":61629,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61633,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61634,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -14256,7 +14249,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61641,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61642,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61643,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61644,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":61644,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61646,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61649,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":61652,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -15456,46 +15449,46 @@
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"understood","row":64873,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"understood","row":64874,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"understood","row":64875,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64876,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64877,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64878,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64879,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64880,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64881,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64882,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64883,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64884,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64885,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64886,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64887,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64888,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64889,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64890,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64891,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64892,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64893,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64894,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64895,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64896,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64897,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64898,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64899,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64900,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64901,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64902,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64903,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64904,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64905,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64906,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64907,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64908,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64909,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64910,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64911,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64912,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64913,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64914,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64915,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64876,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64877,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64878,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64879,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64880,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64881,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64882,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64883,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64884,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64885,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64886,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64887,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64888,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64889,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64890,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64891,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64892,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64893,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64894,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64895,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64896,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64897,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64898,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64899,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64900,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64901,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64902,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64903,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64904,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64905,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64906,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64907,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64908,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64909,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64910,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64911,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64912,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64913,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64914,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":64915,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":64917,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64921,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64931,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -16102,8 +16095,6 @@
 {"doc":"","grade":"named-only","row":66681,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":66686,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":66687,"section":"Caches and Status.IsC, SwC","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":66688,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":66689,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":66694,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":66723,"section":"Interrupts","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66731,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
@@ -16161,7 +16152,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":66958,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66959,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66962,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":66963,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66964,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66967,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66968,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -16198,7 +16188,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":67078,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":67079,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":67082,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":67083,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":67084,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67087,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67088,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -16787,6 +16776,7 @@
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":71116,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":71119,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":71125,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":71126,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":71132,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":71140,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":71142,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -17405,7 +17395,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77913,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77914,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77917,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":77921,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":77922,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77926,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77927,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -19883,7 +19872,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":84798,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84799,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84802,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":84803,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84804,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84807,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84808,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -19920,7 +19908,6 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":84924,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84925,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84928,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":84929,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84930,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84933,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84934,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -20509,6 +20496,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89140,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89143,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":89150,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":89151,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89152,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89158,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":89160,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
