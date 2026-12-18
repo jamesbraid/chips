@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 23bc4b1422bf23733039582ef6eb5bb22fed1c9df2a0450c0f3f4b719b420c7c -->
+<!-- input sha256 e987c2dea994751e52050236f3fefdf4d5975961577b48edaefcdf4fc810bc34 -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -358,7 +358,7 @@ The auxiliary byte: the console LED and the four wires of the serial EEPROM. Bit
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `eeprom_do` | established |  | shipped code; NetBSD register header; Indigo PROM | Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished, and stays ready until a start bit (DI 1 on an SK rise) or CS low clears it, not on any other clock edge (data sheet page 8). Software decides write success from this bit alone. |
+| 4 | `eeprom_do` | established |  | shipped code; NetBSD register header; Indigo PROM | Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished, and stays ready until a start bit (DI 1 on an SK rise) clears it, not on any other clock edge (data sheet page 8; whether CS low alone clears it is not stated). Software decides write success from this bit alone. |
 | 3 | `eeprom_di` | established |  | shipped code; NetBSD register header; Indigo PROM | Data from the CPU to the EEPROM. |
 | 2 | `eeprom_sk` | established |  | shipped code; NetBSD register header; Indigo PROM | EEPROM serial clock; left high between cycles. |
 | 1 | `eeprom_cs` | established |  | shipped code; NetBSD register header; Indigo PROM | EEPROM chip select. |

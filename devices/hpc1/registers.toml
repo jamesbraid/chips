@@ -605,7 +605,7 @@ led_pre = { bits = [0, 0], grade = "established", doc = "Console LED, and the FM
 eeprom_cs = { bits = [1, 1], grade = "established", doc = "EEPROM chip select." }
 eeprom_sk = { bits = [2, 2], grade = "established", doc = "EEPROM serial clock; left high between cycles." }
 eeprom_di = { bits = [3, 3], grade = "established", doc = "Data from the CPU to the EEPROM." }
-eeprom_do = { bits = [4, 4], grade = "established", doc = "Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished, and stays ready until a start bit (DI 1 on an SK rise) or CS low clears it, not on any other clock edge (data sheet page 8). Software decides write success from this bit alone." }
+eeprom_do = { bits = [4, 4], grade = "established", doc = "Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished, and stays ready until a start bit (DI 1 on an SK rise) clears it, not on any other clock edge (data sheet page 8; whether CS low alone clears it is not stated). Software decides write success from this bit alone." }
 
 # ---------------------------------------------------------------- windows behind the controller
 

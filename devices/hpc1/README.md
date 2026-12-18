@@ -316,10 +316,10 @@ clock chip's registers are not covered here.
 
 `+0x1bc` (byte at `+0x1bf` big-endian) drives a serial EEPROM, an FM93CS56 or compatible 2 Kbit part wired as 128 words of 16 bits. The part's own
 specification is held: the Fairchild FM93CS56 data sheet, Rev. C.1 (July 2000); page numbers below are its own. That the Indigo board carries this part and
-not a compatible one is **inferred**: every instruction the PROM issues matches this part's set and nothing else is known of the board. The four
+not a compatible one is **inferred**: every instruction the PROM issues matches this part's set and nothing else is known of the board (a board photograph or parts list would settle it). The four
 wires are bits 1 to 4 and bit 0 is the part's PRE pin, shared with the console LED. IRIX names the bits `CONSOLE_LED`/`NVRAM_PRE` (0x01),
 `CONSOLE_CS` (0x02), `SERCLK` (0x04), `CPU_TO_SER` (0x08) and `SER_TO_CPU` (0x10). **Software expectation** (header, kernel `get_nvreg` and `set_nvram`,
-PROM routines `0xbfc2a7c8` to `0xbfc2b300`). The fifth control, bit 4, is read-only.
+PROM routines `0xbfc2a7c8` to `0xbfc2b300`). Bit 4 (the part's DO output) is read-only.
 
 **Cycle** (PROM `0xbfc2aa78`, `0xbfc2aac8`, `0xbfc2ab18`; kernel `+0x5364`, `+0x53e8`, `+0x5450`). All software expectation.
 
@@ -385,8 +385,8 @@ byte with bit 0 (PRE) clear, bits 1 CS, 2 SK, 3 DI, 4 DO.
   reads the aux byte at once: **bit 4 must read 1 there** (CS high, SK high, DI 0, no start bit seen yet). If it reads 0 the PROM waits 100
   microseconds and reads again about 200 times (about 20 ms), then gives up. The ready state must survive the SK rising edge of that start step.
   A part that finishes instantly satisfies this; a model that reports busy until a start bit arrives, or clears ready on the first clock, fails every write.
-  Data sheet page 8 says what clears ready: only a start bit (DI 1 on an SK rising edge) or CS going low; with CS high DO shows busy (0) while the internal cycle runs
-  and ready (1) after it, and CS may be pulsed any number of times without disturbing the cycle. The PROM's first rising edge carries DI 0, so it does not clear ready.
+  Data sheet page 8 says a start bit (DI 1 on an SK rising edge) clears ready and that CS can then be brought low to reset the part; it does not say whether CS low alone clears it. With CS high DO shows busy (0) while the internal cycle runs
+  and ready (1) after it, and CS may be pulsed any number of times during programming without disturbing the cycle. The PROM's first rising edge carries DI 0, so it does not clear ready.
   A write is valid only if the part is write-enabled, the address is not protected and PE is high and PRE low (page 6). With CS low DO is tri-stated (page 8), so what bit 4 reads then
   is **unknown**; the PROM never samples it that way.
 - **What a failed ready costs.** The only failure path of a PROM word write is that poll timing out (`0xbfc2abcc` returns -1, `0xbfc2a8f4` skips
@@ -395,8 +395,8 @@ byte with bit 0 (PRE) clear, bits 1 CS, 2 SK, 3 DI, 4 DO.
   So **write success is decided by DO alone.** A write that the part ignores (not enabled, protected address) cannot be told apart by the PROM; whether the real
   part still shows ready then is unknown.
 - **Protect register** (PRE bit set; data sheet page 7: PRREAD returns the 8-bit register after a dummy 0, MSB first, and the register is the address of the first
-  protected word; PRCLEAR programs all ones, so it reads `0xff` and nothing is protected). `0xb2b0` (4.0.5G `0xbfc31060`) saves bit 0, sets it, runs a start, sends `0xc000`, samples **8** bits (not 16) the same way, restores bit 0, and returns nonzero
-  unless the value read is `0xff`. A power-on value of `0xff` for the protect register keeps every PROM path working.
+  protected word; PRCLEAR programs all ones, so it reads `0xff` and nothing is protected). `0xbfc2b2b0` (4.0.5G `0xbfc31060`) saves bit 0, sets it, runs a start, sends `0xc000`, samples **8** bits (not 16) the same way, restores bit 0, and returns nonzero
+  unless the value read is `0xff`. A power-on value of `0xff` for the protect register keeps every PROM path working. The data sheet says only the low 7 bits of the register are valid (page 7), so whether bit 7 reads 1 after PRCLEAR, which the PROM's `0xff` test needs, is **unknown** (the data sheet's own PRCLEAR text says the register is programmed with all ones; a read of a cleared part would settle it).
 - **When the protect register is read, and what refuses an Ethernet address change** (4.0.5D read in full; 4.0.5G checked at the table row, the read routine and its call site;
   **software expectation**). The read has one caller, the variable-store routine `0xbfc093e8` (4.0.5G `0xbfc0c0b8`), in its branch for NVRAM offset 250, the Ethernet address. That
   branch first parses the address text (a parse failure returns 7), then calls the protect read: a nonzero result returns 2 and nothing is written; zero lets the six
@@ -410,16 +410,15 @@ byte with bit 0 (PRE) clear, bits 1 CS, 2 SK, 3 DI, 4 DO.
   below) that read returns 2 too, and the same "informative only" message is printed, now after a PRE-high read cycle.
   The initialiser's pass over the variable table (`0xbfc08f44`) treats offset 250 separately: it only reads the stored bytes through the NVRAM cache (PRE low) into the RAM
   environment, so a boot that reaches the menu issues no PRE-high cycle.
-- **Where PRCLEAR and PRWRITE run.** `0xb130` is called only from the old-layout migration `0xbfc2b530` (calls at `0xbfc2b574` and `0xbfc2b5a8`), which the NVRAM initialiser enters
+- **Where PRCLEAR and PRWRITE run.** `0xbfc2b130` is called only from the old-layout migration `0xbfc2b530` (calls at `0xbfc2b574` and `0xbfc2b5a8`), which the NVRAM initialiser enters
   when the store fails the validity gate below but passes the older layout's checksum probe (`0xbfc2b4b4`: the same seed and rotate over 64 words, compared with byte `0x31`). The routine runs WEN with PRE clear, then PREN, PRCLEAR (`0xffff`) and a
   ready poll with PRE set, and with argument 1 also PREN, PRWRITE at address 125 and a ready poll, then WDS with PRE clear; the two "did not complete" messages come
   from those polls. The migration calls it with 0 first (protect register cleared), then does a forced `eaddr` set with the old address (`0xbfc2b5a0`, which passes the protect read
   because the register is now `0xff`), then calls it with 1 to protect words 125 to 127 again. On 4.0.5G the protect-write at address 125 is at `0xbfc30fd4`.
-- **Validity gate.** `0xb044` accepts the store when byte 0 equals the computed checksum (it recomputes and compares a second time before giving up) **and** byte 1 is 6. Otherwise
-  the PROM prints "NVRAM checksum is incorrect: reinitializing the NVRAM.", rewrites every variable, sets byte 1 to 6 (`0xb0e4`) and writes the
-  recomputed checksum to byte 0 (`0xadf8` with offset 0 skips its own checksum update). Nothing loops: init ends whether or not those writes stuck, and a store that never
-  accepts writes is re-initialised on every boot. Test vector: word 0 `0xa306`, words 1 to 127 zero is valid (checksum `0xa3`). The cycle sequences above were replayed against a small
-  reference model (round trip of word reads, enabled writes, ready poll); the model is not committed.
+- **Validity gate.** `0xbfc2b044` accepts the store when byte 0 equals the computed checksum (it recomputes and compares a second time before giving up) **and** byte 1 is 6. Otherwise
+  the PROM prints "NVRAM checksum is incorrect: reinitializing the NVRAM.", rewrites every variable, sets byte 1 to 6 (`0xbfc2b0e4`) and writes the
+  recomputed checksum to byte 0 (`0xbfc2adf8` with offset 0 skips its own checksum update). Nothing loops: init ends whether or not those writes stuck, and a store that never
+  accepts writes is re-initialised on every boot. Test vector: word 0 `0xa306`, words 1 to 127 zero is valid (checksum `0xa3`).
 
 **Words and bytes.** Byte `2n` is the high byte of word `n`, byte `2n+1` the low byte (PROM `0xbfc2acac`, kernel `get_nvreg` byte routines). The
 PROM caches the 128 words in RAM after the first read. **Software expectation.**
@@ -467,11 +466,11 @@ and re-initialises from the defaults (string "NVRAM checksum is incorrect: reini
 Open point: the R4000 start-up flip routine (see the [Indigo PROM page](../../platforms/ip20/prom-software.md)) reads word 0, XORs `0x8400` into
 it and writes it back through the MC's EEPROM register. Word 0's high byte is this layout's checksum byte, which the checksum itself does not
 include, so after a flip the stored byte no longer equals the computed one and the PROM's next check would report the NVRAM invalid. Whether
-the PROM or IRIX rewrites it: nothing in the flip path does, and the next boot's validity gate (below, `0xb044`) finds the byte wrong and runs the reinitialisation, whose variable writes recompute the checksum and store it over the whole high byte of word 0 (**inferred** from the validity gate and the initialiser read above; no boot was traced). So a flipped store always costs one "NVRAM checksum is incorrect" reinitialisation, and afterwards bits 15 and 10 of word 0 hold checksum bits, not mode bits (**inferred**; why the MC still reads a sane mode from them is the contradiction below, **unknown**). The code
-reading holds (byte 0 is the high byte of word 0, the checksum skips it, `0xb044` would reject the flipped store), and the flip routine is identical in 4.0.5G. A sharper
+the PROM or IRIX rewrites it: nothing in the flip path does, and the next boot's validity gate (above, `0xbfc2b044`) finds the byte wrong and runs the reinitialisation, whose variable writes recompute the checksum and store it over the whole high byte of word 0 (**inferred** from the validity gate and the initialiser read above; no boot was traced). So a flipped store always costs one "NVRAM checksum is incorrect" reinitialisation, and afterwards bits 15 and 10 of word 0 hold checksum bits, not mode bits (**inferred**; how the MC still gets a sane mode from them is the open contradiction below, **unknown**). The code
+reading holds (byte 0 is the high byte of word 0, the checksum skips it, `0xbfc2b044` would reject the flipped store), and the flip routine is identical in 4.0.5G. The open
 contradiction: the [MC page](../mc/README.md) says CPUCTRL0 bit 18 and an HPC width bit are loaded from the EEPROM at reset, yet a rewritten checksum would put arbitrary
 values in bits 15 and 10 of word 0. Either the MC loads from elsewhere or the mode bits are not those. The flip runs only when the CPU leaves reset little-endian, so a model that resets
-big-endian never reaches it. Route: the MC specification's text on which EEPROM bits are loaded.
+big-endian never reaches it. The MC specification (section 2.9) already says which bits are the MC's (the first three; see [Open](#open)), so the route is a read of word 0 on a board after a flip and after the following boot, which shows whether the mode bits survive the checksum rewrite.
 
 QEMU qtest hooks: write the EEPROM instruction stream bit by bit through `+0x1bf` and read word 0; a write without write-enable must not stick; the
 checksum of an image the PROM wrote validates; the protected tail rejects writes once the protect register is set.
@@ -483,6 +482,12 @@ bit 1 of `+0xb4` (parallel pending) and the three bits of `+0x1a0` (DSP). They a
 (header): 0 FIFO or GIO 0, 1 parallel, 2 SCSI, 3 Ethernet, 4 graphics DMA, 5 serial, 6 GIO 1 and the second HPC, 7 VME 0, and in the second
 register 12 DSP and 13 AC-fail. A second or third HPC reaches the CPU through the GIO slot interrupts (`setgiovector`) rather than through the on-board local
 vector. **Software expectation** (header, `if_ec2.o+0x31c`, `wd93.o` and `hpcplp.o` vector numbers).
+
+The vector numbers for SCSI, Ethernet and serial are read from the driver objects (see the interrupt page); the parallel one is the header's, because
+`hpcplp.o` registers a handler but its vector argument was not read (graded **inferred** on the [interrupt page](../../platforms/ip20/interrupts.md)). Software
+clears each flag at its own register: write bit 1 of `+0x3c` for Ethernet, bit 1 of `+0xb4` for parallel, and the `+0x1a0` bits for the DSP (write zero to clear, **inferred**).
+Whether the SCSI and Ethernet channels raise a separate interrupt at the end of a chain is **unknown** (see [SCSI DMA channel](#scsi-dma-channel-and-the-wd33c93-window)); an
+HPC1 specification, or a read of INT2 local 0 status after a transfer with the peripheral chip's own interrupt masked, would settle it.
 
 ## What the IP20 PROM touches in the HPC1 window, and who owns each register
 
@@ -503,7 +508,7 @@ holds the register's contents.
 | `+0xd03` to `+0xd2b` (every fourth byte), `+0xd33`, `+0xd37` | Z85C30 control and data bytes; the console is the block at `+0xd10` (`+0xd13` control, `+0xd17` data) by the NetBSD log; headphone converters written zero | Z85C30 and headphone converters; the window is HPC1's, the chip registers are on [the Z85C30 page](../z85c30/README.md) | window software expectation |
 | `+0xe00` to `+0xe74` | clock block: word read/write at `+0xe00 + 4n`, byte test at `+0xe57`, `+0xe5b` (`0xbfc02a00`) | the real-time clock behind HPC1 (the shipped header's clock structure is `dp8573_clk`, NetBSD's `dp8573areg.h`; the part is driven as a DP8573A, see the [DP8573A page](../dp8573a/README.md) for the part question); the chip's register meanings are on that page | window software expectation |
 | `+0x50000` (`0xbfbd0000`) | word read of the board revision | board, see [address map](../../platforms/ip20/address-map.md) | software expectation |
-| `+0x60000`.. (`0xbfbe0000`, `0xbfbe8000`..`0xbfbe8e2c`, `0xbfbf8000`..) | DSP SRAM: word 0 written -1, tables copied into SRAM at `0xbfbe8000` (a 1584-byte table, then 80 pairs whose first word goes after it and whose second word goes 64 KiB higher), words 0 and 1 read back after the DSP is released | HPC1 window, DSP SRAM: this is the DSP's memory, not Seeq or SCSI buffer RAM and not a second HPC. The 4.0.5D copy loop ends near `0xbfbe8770`; a model run that stops at `0xbfbe8e2c` is running different table lengths and is a lead to check, not a PROM fact | window software expectation; purpose of the tables: unknown (DSP code or sample data) |
+| `+0x60000`.. (`0xbfbe0000`, `0xbfbe8000`..`0xbfbe876c`, `0xbfbf8630`..`0xbfbf876c`) | DSP SRAM: word 0 written -1, tables copied into SRAM at `0xbfbe8000` (a 1584-byte table, then 80 pairs whose first word goes after it and whose second word goes 64 KiB higher), words 0 and 1 read back after the DSP is released | HPC1 window, DSP SRAM: this is the DSP's memory, not Seeq or SCSI buffer RAM and not a second HPC. The 4.0.5D copy loop ends at `0xbfbe876c`, the last word of the second table; an emulator run that stops at `0xbfbe8e2c` is running different table lengths and is a lead to check, not a PROM fact | window software expectation; purpose of the tables: unknown (DSP code or sample data) |
 | SCSI chip table at `0xbfc52f80` | one entry: address `+0x122`, data `+0x126`, control `+0x94`, count `+0x88`, current pointer `+0x8c`, next descriptor `+0x90`, pointer `+0x98`, FIFO `+0x9c`, flags `0x60800000` | HPC1 SCSI channel; the PROM has one channel entry, so it never uses a second HPC's SCSI | software expectation |
 
 **SCSI channel reset as the PROM performs it** (the "controller didn't reset correctly" message, `0xbfc14940`). The PROM's chip reset routine
@@ -581,7 +586,7 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 - **DSP interface.** Folded mode (`+0x190` bit 2), the fields of the burst register `+0x1b4` (the DSP programs store `0x4100`), the rate of the counter `+0x194`, the meaning of interrupt-configuration bits 7 to 9 and whether a pre-1.5 part has the handshake pair. The other fields are settled by the DSP programs ([table](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)). Settled by an HPC1 specification, or a hardware read of the counter against a known clock.
 - **Reset values.** None of the HPC1 registers has a known reset value: no PROM or kernel path reads one before writing it. Settled by a read of a never-written register on a board.
 - **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) settles the instruction set, the ready rule and the 8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (**inferred** yes, since PRWRITE and PRDS are self-timed programming cycles), or how the board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it. Settled by a board photograph for the part and the PE strap, or a read of an unwritten part's protect register.
-- **EEPROM word 0 after the byte-order flip.** The flip XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the checksum algorithm excludes that byte, so the stored checksum would no longer validate. The MC specification says the first three EEROM bits are the MC's (endian mode, HPC interface width, one reserved) and that the endian bit is duplicated later for the processor, so `0x8400` is consistent with flipping the MC's bit 15 and the processor's copy (**inferred**; MC specification 1.15, section 2.9, page 15). The checksum byte is rewritten by the reinitialisation that the next boot's validity gate triggers (see the open point above; 4.0.5G has the same routine). What is still unknown is how the MC takes its mode from bits that the checksum then overwrites. Settled by the MC specification's text on which EEPROM bits are loaded, or a trace of a flipped part's next two boots.
+- **EEPROM word 0 after the byte-order flip.** The flip XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the checksum algorithm excludes that byte, so the stored checksum would no longer validate. The MC specification says the first three EEROM bits are the MC's (endian mode, HPC interface width, one reserved) and that the endian bit is duplicated later for the processor, so `0x8400` is consistent with flipping the MC's bit 15 and the processor's copy (**inferred**; MC specification 1.15, section 2.9, page 15). The checksum byte is rewritten by the reinitialisation that the next boot's validity gate triggers (see the open point above; 4.0.5G has the same routine). What is still unknown is how the MC takes its mode from bits that the checksum then overwrites. Settled by a read of word 0 on a board after a flip and again after the next boot (the MC specification text is already used above), or a trace of those two boots.
 
 ## PROM and driver cross-checks
 
@@ -590,22 +595,22 @@ full), the IP20 `kernel.o`, `if_ec2.o`, `wd93.o`, `hpcplp.o` and `zduart.o`, and
 
 | Claim | Result |
 |---|---|
-| `+0xac` takes a walking one from bit 27 to bit 0 and reads it back | **CONFIRMED** at `0xbfc02908`..`0xbfc02930` (the brief's `0xbfc02940`..`0xbfc02958` is the failure spin loop). "Holds 28 bits" is a lower bound: a 32-bit register passes. Width and reset otherwise unknown |
-| `+0xc0` first read, bit-0 test, zero store | **CONFIRMED** (`0xbfc003fc`). Nothing compared; no value is required. The `+0xc3` access is a guarded byte store of zero first (added above) |
+| `+0xac` takes a walking one from bit 27 to bit 0 and reads it back | **CONFIRMED** at `0xbfc02908`..`0xbfc02930` (`0xbfc02940`..`0xbfc02958` is the failure spin loop). "Holds 28 bits" is a lower bound: a 32-bit register passes. Width and reset otherwise unknown |
+| `+0xc0` first read, bit-0 test, zero store | **CONFIRMED** (`0xbfc003fc`). Nothing compared; no value is required. The `+0xc3` access is a guarded byte store of zero first ([endian byte](#endian-and-revision-byte-0xc0)) |
 | `+0xc3` set `0x1f` / mask `0xe0` after the PROM's little-endian test | **CONFIRMED** (`0xbfc08e00`), identical in 4.0.5G (`0xbfc0ba00`) |
-| EEPROM bit layout, 11-bit instruction, opcodes, 16-bit read, write, enable, disable | **CONFIRMED**; start-bit and dummy-bit behaviour added |
+| EEPROM bit layout, 11-bit instruction, opcodes, 16-bit read, write, enable, disable | **CONFIRMED**; the start-bit and dummy-bit behaviour is in the EEPROM section |
 | EEPROM ready poll "bit 4 reads one, up to 200 reads, 100 us" | **CONFIRMED**; the only write failure path (see above) |
-| NVRAM layout, checksum algorithm | **CONFIRMED** (`0xbfc2a6d0` seed `0xa5`, word 0 low byte only, rotate left 1 per word); validity also needs byte 1 = 6 (`0xbfc2b044`), which the page omitted |
-| Protect register read | **WRONG as implied**: it is an 8-bit read, passes on `0xff` |
-| Word 0 flip vs checksum | **UNVERIFIED**, sharpened (contradiction with the MC page's EEPROM-loaded bits) |
-| SCC `+0xd00` block layout | **CONFIRMED**; channel order and clock expectation added. INT2 line: local source 5 (**software expectation**, see [interrupts](../../platforms/ip20/interrupts.md)) |
+| NVRAM layout, checksum algorithm | **CONFIRMED** (`0xbfc2a6d0` seed `0xa5`, word 0 low byte only, rotate left 1 per word); validity also needs byte 1 = 6 (`0xbfc2b044`) |
+| Protect register read | It is an 8-bit read, not 16, and passes on `0xff` |
+| Word 0 flip vs checksum | **UNVERIFIED**: contradiction with the MC page's EEPROM-loaded bits, open |
+| SCC `+0xd00` block layout | **CONFIRMED** (channel order and clock expectation in the serial section). INT2 line: local source 5 (**software expectation**, see [interrupts](../../platforms/ip20/interrupts.md)) |
 | RTC window `+0xe00`, `+0xe57`/`+0xe5b` byte test | **CONFIRMED** (writes `0xa5` and `0x5a`, restores both, flags a failure bit on mismatch) |
 | 8254 | Not an HPC1 matter. the same three byte stores (`0x02`, `0x42`, `0x42`) go to `+0x1f0` in 4.0.5D (the lane-0 exception the INT2 page already notes) and to `+0x1ff`, the 8254 control byte, in 4.0.5G (`0xbfc00938`..`0xbfc00954`). Belongs to the INT2 page |
 | Board revision word `+0x50000` | **CONFIRMED** read; the HPC decoding it is unknown as stated |
-| DSP SRAM, 396-word copy, 80 pairs | **CONFIRMED**; pass criterion written out above. The QEMU-observed end `0xbfbe8e2c` is **not** reached by either PROM's copy loops (they end at `0xbfbe8770`): it comes from something else, a model fault or a different image |
+| DSP SRAM, 396-word copy, 80 pairs | **CONFIRMED**; pass criterion written out above. A copy that ends at `0xbfbe8e2c` is **not** what either PROM's loops do (they end at `0xbfbe876c`): it comes from a different image or an emulator fault |
 | SCSI/Ethernet descriptors: flags and count in word 0, buffer in word 1, end of chain bit 31 of word 1, 13-bit count | **CONFIRMED** against `kernel.o` (`wd93dma_flush` masks `0x1fff` and `0x0fffffff`), `if_ec2.o` and NetBSD (`SQ_INIT_RXDESC`) |
 | SCSI start `0x90`/`0x80`, flush bit 1, poll bit 7 up to 512 | **CONFIRMED** (`wd93_go`, `wd93dma_flush`) |
-| `enet_ctl` bit 2 "both drivers keep it set" | **WRONG**: NetBSD writes 3 then 0 (`sq_reset`), leaving it clear, while IRIX writes 7 then 4. The public header names the bit loopback-enable. Polarity is unknown; field downgraded |
+| `enet_ctl` bit 2 "both drivers keep it set" | **Not kept set by both drivers**: NetBSD writes 3 then 0 (`sq_reset`), leaving it clear, while IRIX writes 7 then 4. The public header names the bit loopback-enable. Polarity is unknown |
 | Register offsets in `registers.toml` against NetBSD | **CONFIRMED** for SCSI (`+0x88`..`+0x9c`), parallel (`+0xa8`..`+0xbc`), Ethernet `+0x10`..`+0x5c`. NetBSD calls `+0x54` and `+0x20` the current buffer pointers where the page, following the IRIX dump labels, calls them current descriptor pointers |
 
 **4.0.5D against 4.0.5G.** The whole EEPROM block (`0xbfc2a6d0`..`0xbfc2b3c8` in 4.0.5D, base `0xbfc30490` in 4.0.5G) matches instruction for instruction after masking addresses;
