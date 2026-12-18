@@ -18,8 +18,13 @@ Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unk
 
 - **Zilog, Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification, PS011708-0115 (2015)**, held in the Library.
   Cited by figure: the write register bit figures 15 to 18 (pages 34 to 37), the read register figures 19 and 20 (pages 39 and 40), the
-  programming text on page 32, the baud rate generator text (page 26). **The specification has no table of register values after reset**
-  and does not say how write register 7 prime is reached or which read register returns it. Those are marked below.
+  programming text on page 32, the baud rate generator text (page 26). The specification has no table of register values after reset
+  and does not say which read register returns write register 7 prime; the two manuals below cover both.
+- **Zilog, SCC/ESCC User's Manual (1992 edition, 324 pages)** and **Zilog, Z8030/Z8530 SCC Technical Manual, 00-2057-03 (September 1986)**: public copies from
+  the bitsavers mirror at Stuttgart (`components/zilog/_dataBooks/`), SHA-256 `200c9309...6eb42` and `82401324...0b33a`; not held in the Library. Cited by
+  section and printed page: the 1992 manual's reset-value table (Table 2-7, p. 2-15), register enhancements (2.3.5 and 2.3.6), test functions (2.6, p. 2-39),
+  baud rate generator and WR14 text (Chapter 5, write register 14); the 1986 manual's reset figure (3-8, p. 3-9). Both describe the NMOS Z8530, the CMOS
+  Z85C30 and, in the 1992 manual, the ESCC family, so they are family descriptions; which part the Indigo boards carry is unknown (below).
 - **IRIX 6.5 Indigo serial driver object** (`zduart.o` in the IP20 serial archive) and the **Indigo PROM 4.0.5D** (070-8116-004; the
   4.0.5G image 070-8116-005 carries the same initialisation sequence at shifted addresses, checked for the sequences cited here).
 - **NetBSD sgimips `zs.c`** (public driver) for the channel layout and the clock constant.
@@ -59,10 +64,11 @@ console routine (`0xbfc03e00`..`0xbfc03fec`) writes `9 <- 0xc0`, `4 <- 0x44`, `3
 `5 <- 0xea` and never writes 0 to WR14; IRIX writes WR14 `0` before the time constant (`zduart.o` `0x406c`..`0x4080`). Linux
 `ip22zilog.c` (`ZS_CLOCK 3672000`, divisor 16, `R14 = BRENAB`) and NetBSD `sgimips/dev/zs.c` (`PCLK 3672000`, "PCLK pin input clock rate") agree. The
 frequency is therefore a software expectation: what every program assumes. Which pin carries it: every shipped write leaves WR14 bit 1 clear and WR11 bit 7 clear, and the
-held data sheet text does not fix the polarity (see Board wiring below). The public NetBSD `sys/dev/ic/z8530reg.h`
+held data sheet text does not fix the polarity, but the 1992 user's manual does (WR14 bit 1 text, Chapter 5; baud rate generator chapter): clear selects the
+RTxC pin (or the crystal oscillator, per WR11 bit 7), set selects PCLK, and hardware reset sets it clear. Established for the Z85X30 family. The public NetBSD `sys/dev/ic/z8530reg.h`
 names that bit "BRG clock taken from PCLK" when set and "from RTxC* pin or xtal osc" when clear (WR11 bit 7 chooses between a crystal and a TTL oscillator on RTxC), and
 Linux `drivers/net/hamradio/scc.c` sets the same bit with the comment "BRG source = PCLK". By those names the shipped code selects the **RTxC pin, with a TTL
-oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **inferred** from those names (the same driver serves the Indigo, Indy and Indigo2; which board net feeds RTxC is a schematic matter, not held). The public driver names also agree,
+oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **established** (the manual's polarity and the observed writes, which never set bit 1) (the same driver serves the Indigo, Indy and Indigo2; which board net feeds RTxC is a schematic matter, not held). The public driver names also agree,
 and NetBSD `sgimips/dev/zs.c` calls 3.672 MHz "PCLK" while programming the bit clear, so that label disagrees with the bit's own name. A model that takes the frequency
 is unaffected. Nothing was measured. Read again for this pass: PROM 5.3 Rev E `0xbfc03f6c` to `0xbfc03f88` (WR14 `1`) and `0xbfc242b0` to `0xbfc242f0`
 (time constant from `0x3807c0` = 3672000).
@@ -97,15 +103,19 @@ WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
   synchronous and SDLC modes. Established.
 - CTS is ignored as a transmitter enable; CTS transitions can still interrupt if enabled. Established.
 - The transmitter is bypassed, and the programmer must disable transmit interrupts and WAIT/REQUEST on transmit. Established. What RR0's transmit-buffer-empty
-  bit reads, and what a write to the transmit buffer does, while the bit is set: unknown (the text is silent).
+  bit reads, and what a write to the transmit buffer does, while the bit is set: unknown (the text is silent). The 1992 user's manual (2.6.2 and WR14 bit 3 text) adds
+  that the transmitter output connects to nothing, so transmitted data is never seen inside or outside the SCC in this mode, and that RxD feeds both TxD and the receiver
+  (established for the Z85X30 family).
 - Whether the receiver still delivers characters to the CPU: inferred yes (the text says it "echoes everything it receives" and bypasses only the transmitter).
 
 **Local loopback (page 28).**
-- The internal transmit data is tied to the internal receive data; RxD is ignored except to be echoed out through TxD. Established as wording. One sentence
-  is garbled in the held text ("TxD or RxD is similar to Auto Echo Mode"); the reading that TxD carries the RxD pin and not the transmitter's own output is
-  **inferred**.
-- What TxD drives when nothing is connected to RxD (marking, or the transmitted data): unknown. WR7 prime bit 3 ("force TxD high", page 36, 85C30
-  only) exists; how it interacts with loopback is not stated: unknown.
+- The internal transmit data is tied to the internal receive data. The held text says RxD is ignored except to be echoed out through TxD, with one sentence garbled
+  ("TxD or RxD is similar to Auto Echo Mode"). The 1992 user's manual (2.6.1 and the WR14 bit 4 text) says the opposite on that point: the transmitter's output is routed
+  to the receiver and the TxD pin stays connected to the transmitter, and the DPLL input stays on RxD (so no DPLL in this mode). The manual's wording covers the
+  whole family and is stated twice, so TxD carries the transmitted data (established for the family; the product specification's wording disagrees and which text
+  is right for the 85C30 die is unresolved).
+- What TxD drives when nothing is connected to RxD: the transmitted data, per the manual (a transmitter that is not enabled sends continuous ones, WR5 bit 3 text). WR7 prime bit 3
+  ("force TxD high", page 36, 85C30 only; the manual's ESCC layout of that register has no such bit) and how it interacts with loopback: unknown; would be settled by a bare-metal test.
 - CTS and DCD are ignored as transmit and receive enables (auto enables); transitions on them can still interrupt. Established.
 - Works in asynchronous, synchronous and SDLC modes with NRZ, NRZI or FM coding. Established.
 - The transmitter is not described as bypassed, so transmit-buffer-empty, transmit interrupts and all-sent behave as in normal operation: **inferred**.
@@ -113,12 +123,14 @@ WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
 - Whether the transmit enable (WR5 bit 3), receive enable (WR3 bit 0) and a running baud rate generator are still required: the text does not say
   (unknown). Every program found sets all three.
 
-**Both bits set.** The text does not describe it: unknown. The pin level would not differ (both echo RxD on TxD), but which source feeds the receiver
-(RxD or the internal transmitter) and whether the transmitter is bypassed cannot be taken from the text.
+**Both bits set.** The product specification does not describe it. The 1992 user's manual does (2.6.2): auto echo is selected, and both CTS and DCD are ignored as auto enables;
+it is "not a normal operating mode". Established for the family.
 
-**Reset state of D3 and D4:** unknown (see the reset section).
+**Reset state of D3 and D4:** both clear, established for the family: the 1992 manual's WR14 bit 3 and bit 4 text says a channel or hardware reset clears them, Table 2-7 agrees
+for bit 3 and for bit 4 on a channel reset, and the 1986 manual's figure 3-8 prints 0 for both. Only the 1992 table's hardware-reset cell for bit 4 prints 1, which contradicts
+its own text and channel-reset column (a misprint; unconfirmed, no third source).
 
-Unknown: the WR14 loopback and echo points marked unknown above; would be settled by the Zilog user manual (not held in the Library) or a bare-metal test on a real chip.
+Unknown: the loopback and echo points still marked unknown above (the manuals are silent on them); would be settled by a bare-metal test on a real chip.
 
 **What an emulator has to provide.** Local loopback (WR14 bit 4) is the only mode a held program sets: the `ide.IP20` diagnostic below, in asynchronous mode. No held program sets auto echo (WR14 bit 3), so an
 emulator that leaves it out breaks no software found here (the search above covers IRIX 6.5.22 IP22 `zduart.o`, the stock PROMs and `ide.IP20`; not the IP28 PROM or user programs). The QEMU model implements local loopback in asynchronous mode only and leaves
@@ -168,30 +180,57 @@ in the order the PROM and IRIX exercise them:
 | WR9 `0xc0` (hardware reset) then `0x08` (master enable), or `0xc8` in one write | both channels return to reset state; no interrupt output until bit 3 is set (IRIX 6.5-base `du_init` writes `0xc8` once per chip pair and has a separate `0x08` store; PROM writes `0xc0` only) |
 | WR9 `0xc0`, WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12 `0x0a`, WR13 `0`, WR14 `1` | the Indigo PROM's console bring-up (`0xbfc023e0`, [IP20 serial page](../../platforms/ip20/serial.md#console-bring-up-in-the-prom-established); the 0 is write register 13's, the PROM never writes 0 to WR14); afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
 | WR12 time constant 10 | about 9562 baud with a 3.672 MHz generator source and x16 clock |
-| WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection, **inferred** path) |
+| WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection; RR14 is the extended-read register per the 1992 user's manual, **inferred** for the boards) |
 | WR15 written, then RR15 | reads the WR15 value with bits 0 and 2 as zero: Figure 20 (page 40) shows those two bits as 0 and bits 1, 3, 4, 5, 6 and 7 as the zero count, DCD, sync/hunt, CTS, transmit underrun and break interrupt enables (established for the figure; the QEMU model masks a WR15 read-back with `0xfa`). The FIFO text on page 29 says bit 2 of RR15 reports the SDLC FIFO enable, which the figure does not show; the part is never put in SDLC mode here, so both readings give 0 (no held software reads RR15) |
-| WR15 `0x81` (`0x09` on the mouse channel), WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper, **inferred**; the data sheet does not name the read register) |
+| WR15 `0x81` (`0x09` on the mouse channel), WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper; the product specification does not name the read register, the 1992 user's manual names RR5: **inferred** for the boards) |
 | WR9 `0xc0` then WR5 `0x00` on the third chip's channel A (`0x1fb80d2b`) | the only direct accesses to that chip in the R3000-board PROM (Rev C `0xbfc02a00` to `0xbfc02a4c`); the PROM also stores a pointer to it in RAM at `0xbfc215d8`, and no reader of that pointer was traced; WR5 `0x02` (RTS only) after WR9 `0xc0` on the first chip's channel A (`0x1fb80d0b`), and, when bit 15 of the word at `0xbfbd0000` is set, an earlier WR5 `0x6a` there (pointer at `0xbfc00588`, value at `0xbfc00590`) |
 | pointer 8 then a byte, both to the control port | the byte is transmitted as a data-port write is (PROM early console, **established**: data sheet programming text, page 32) |
 | WR0 command `0x10` / `0x28` / `0x38` | reset external/status, reset transmit interrupt pending, reset highest IUS (IRIX interrupt handler) |
 | RR3 | pending bits for the two channels; transmit-pending is set when the transmit buffer empties with WR1 bit 1 set |
 
-## Reset values (unknown unless noted)
+## Reset values
 
-The specification gives no per-register reset table (all 84 pages searched; its table list, Tables 1 to 13, has none) and no shipped program reads a register before writing it, so **no register reset value
-is established**. Two behaviours are relied on: after any reset the pointer is clear (every program writes the number first) and the
-transmit buffer reads empty once the transmitter is enabled (the PROM's console loop at `0xbfc0270c` polls RR0 bit 2 straight after
-enabling it; **inferred** from that loop). What the specification does state: RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part, without naming them (page 2); the SDLC FIFO enable, write register 15 bit 2, is zero after reset or power-on, which makes the part Z8530-compatible (page 29; **established**); the wait/request outputs reset to the wait function (pin description). The write register 9 reset field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named but no table says which bits each reset clears, so every other reset value stays unknown. The status FIFO pointer logic is cleared by a channel or power-on reset (page 29), and WR9 `0xc0` is a force-hardware-reset
-(Figure 17, page 37).
-Unknown: every other register's value after a hardware or channel reset; would be settled by the Zilog user manual (not held in the Library) or a read of
-the chip before its first write on a board, which needs the repository owner's approval. The QEMU model assumes all zeros: a write to WR9 with `0xc0` clears every register of both channels and the shared ones, and `0x40` or `0x80` clears every write register of that one channel and leaves WR2 and WR9 alone (an approximation, with no source behind the zero; the only value this page establishes is WR15 bit 2). Only two assumptions matter to shipped software: the pointer is clear and the transmit buffer reads empty once the transmitter is enabled (above).
+The product specification gives no per-register reset table (all 84 pages searched). The 1992 user's manual does, for the whole Z85X30 family (Table 2-7, p. 2-15); the 1986
+Z8530 manual's figure 3-8 (p. 3-9) agrees except for two cells (WR14 bit 4 on a hardware reset, and RR1 bit 0, which the 1992 table leaves undefined and the 1986 figure prints as 0). **Established** for the
+family; the Indigo boards' part number is unknown, so for the boards it is **inferred**. No shipped program reads a register before writing it, so no value was seen on a board. X is undefined.
+
+| Register | Hardware reset (bits 7 to 0) | Channel reset |
+|---|---|---|
+| WR0 | `00000000` | `00000000` |
+| WR1 | `00X00X00` | same |
+| WR2, WR6, WR7, WR12, WR13 | X | X |
+| WR3 | `XXXXXXX0` | same |
+| WR4 | `XXXXX1XX` | same |
+| WR5 | `0XX0000X` | same |
+| WR7 prime (ESCC layout, "ESCC only" in the manual) | `00100000` | same |
+| WR9 | `110000XX` | `XX0XXXXX` |
+| WR10 | `00000000` | `0XX00000` |
+| WR11 | `00001000` | X |
+| WR14 | `XX110000` as printed; bit 4 is 0 by the text (above) | `XX1000XX` |
+| WR15 | `11111000` | `11111000` |
+| RR0 | `X1XXX100` | `X1XXX100` |
+| RR1 | `0000011X` | `0000011X` |
+| RR3 | `00000000` | `00000000` |
+| RR10 | `0X000000` (bit 7 cell hard to read in the downloaded copy) | `0X000000` |
+
+What this settles for software: after any reset RR0 bit 2 (transmit buffer empty) and bit 6 (transmit underrun/EOM) read 1 and bits 1 and 0 (zero count, receive character
+available) read 0, whether or not the transmitter is enabled, so the PROM's console loop at `0xbfc0270c` (poll RR0 bit 2 straight after enabling the transmitter) is consistent
+with the family table. The pointer is clear after any reset (every program writes the number first). WR15 resets to `0xf8`: all six external/status interrupt enables on and bit 2 (SDLC FIFO enable) clear, which
+agrees with the specification's own statement that bit 2 is zero after reset or power-on, making the part Z8530-compatible (page 29; **established**). WR14 bit 1 (baud rate generator source) is
+clear after a hardware reset (RTxC). The specification also says RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part without naming them (page 2); the table leaves both X, so
+those two defaults are unknown; would be settled by a read of a CMOS chip right after reset. The manual's WR7 prime layout is the ESCC's and differs from figure 17 in bits 3 to 5
+(Rx FIFO half full, DTR/REQ timing, Tx FIFO empty against force TxD high, DTR/REQ timing and complete CRC reception), so its reset value `0x20` is not carried to this page's WR7 prime. The WR9 reset
+field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named by the specification; the manual adds (2.3.7) that the other WR9 bits can be written in the same access because only a hardware reset affects them. The status FIFO pointer logic is cleared by a channel or power-on reset (page 29), and WR9 `0xc0` is a force-hardware-reset
+(Figure 17, page 37). The wait/request outputs reset to the wait function (pin description).
+
+The QEMU model resets every register to zero (an approximation, with no source behind it at the time it was written): the table differs on WR4 bit 2, WR11 (`0x08`), WR14 bit 5, WR15 (`0xf8`), RR0 bits 6 and 2 and RR1 (`0x06`). A model that follows the table resets those to the values above.
 
 ## Revision differences
 
 Established by the specification (pages 1 and 2): the CMOS part is pin-compatible with the NMOS one and adds the software interrupt acknowledge, the
 SDLC status FIFO and byte counter, write register 7 prime with its extended read and other SDLC improvements, a 3 to 3.6 PCLK access recovery time, a
 programmable DTR/REQ timing, and defaults for RR0 bit 7 and RR10 bit 6. With the FIFO off the part reads as the NMOS Z8530 (RR4 to RR7 are images of RR0
-to RR3, page 29). Unknown: which read register returns write register 7 prime and the other extended-read values; would be settled by the Zilog user manual (not held in the Library). What the Indigo, Indy and Indigo2 software expects of the part is in the next section.
+to RR3, page 29). The 1992 user's manual (2.3.6, Table 2-5 footnote) says that with WR7 prime bit 6 set, write registers 3, 4, 5, WR7 prime and 10 read back as RR9, RR4, RR5, RR14 and RR11 (stated for the ESCC; the product specification names the feature without naming registers). For the Indigo parts that is **inferred**, and it agrees with IRIX's read of RR14 and the PROM's read of RR5. What the Indigo, Indy and Indigo2 software expects of the part is in the next section.
 
 ## What a plain NMOS Z8530 would change (inferred)
 
@@ -261,8 +300,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 - Indigo: HPC1 windows for three chips at `+0xd00`, `+0xd10` and `+0xd20` (the R3000 board's PROM reads and writes the third; shipped code on the R4000 board never does, so two chips is the inference there), all serial interrupts ORed to INT2 local 0 bit 5; Indy and Indigo2: one chip at
   `0x1fbd9830` on the IOC behind HPC3 with its interrupt on INT3 mappable 0 bit 5 ([IP20 serial page](../../platforms/ip20/serial.md), [INT2 page](../int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24)).
   The keyboard is channel A and the mouse channel B of the first Indigo chip.
-- Unknown: which board net feeds the RTxC pin and the PCLK pin, and the polarity of WR14 bit 1 from the Zilog text itself; would be settled by the Zilog user
-  manual (not held) or the Indigo schematic. Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
+- Unknown: which board net feeds the RTxC pin and the PCLK pin; would be settled by the Indigo schematic (the polarity of WR14 bit 1 is settled, see the clock section). Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
   ports from a routine that always returns 1, so it is inferred absent; would be settled by a hardware read or by the R3000 board's use of it.
 - The IRIS Indigo Owner's Guide (007-9065-050, printed p. 83) says the serial connectors on the back are labelled 1 and 2 and warns against using the keyboard connector for serial devices; it gives no mapping from those labels to the chip's channels or to the software's port numbers. Unknown: which of ports 2 and 3 is the connector labelled 1; would be settled by a loopback test on a board or the Indigo schematic.
 
@@ -278,7 +316,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | Section | Answer |
 |---|---|
 | register map | [Access scheme](#access-scheme-established) |
-| reset values | Unknown: every register's value after a hardware or channel reset, except write register 15 bit 2 (zero after reset, printed page 29). The held product specification (PS011708-0115, `library/cache/datasheets/sgi/indy/z85c30.pdf`) gives no per-register reset table on any of its 84 pages (full text searched); would be settled by the Zilog user manual (not held in the Library), or a read before the first write on a board, which needs the repository owner's approval. See [Reset values](#reset-values-unknown-unless-noted) |
+| reset values | Established for the Z85X30 family by the 1992 user's manual (Table 2-7), inferred for the boards (part unknown); registers with undefined bits (WR1 and others) have only their defined bits. Nothing read on a board. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |

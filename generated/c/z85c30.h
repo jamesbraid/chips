@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9aeb1de1d85417eac9b588f176435b8672506a164f5e9ba0f08b200b2c448d28 */
+/* input sha256 9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b */
 /* Zilog Z85C30 serial communications controller (one dual-channel chip), as
  * wired on the Indigo */
 #ifndef Z85C30_GEN_H
@@ -16,7 +16,10 @@
  * before writing a data byte and bit 0 before reading one. A qtest can
  * discriminate: bit 2 reads one with the transmitter enabled and idle; writing
  * a byte makes it read zero until sent; a received byte sets bit 0 until the
- * data port is read.
+ * data port is read. After any reset bits 6 (transmit underrun/EOM) and 2
+ * (transmit buffer empty) read one and bits 1 and 0 read zero; the other bits
+ * are undefined (SCC/ESCC User's Manual 1992, Table 2-7), so a poll of bit 2
+ * succeeds before the transmitter is enabled.
  */
 /* rr0: r8, space z85c30_rr, reset unknown */
 #define Z85C30_RR0_OFFSET                            0x0u /* established */
@@ -86,7 +89,7 @@
  * channel's receive pending bit; the reset-highest-IUS command and the data
  * read clear it.
  */
-/* rr3: r8, space z85c30_rr, reset unknown */
+/* rr3: r8, space z85c30_rr, reset 0x0 */
 #define Z85C30_RR3_OFFSET                            0x3u /* established */
 #define Z85C30_RR3_A_RX_IP_SHIFT                     5 /* established */
 #define Z85C30_RR3_A_RX_IP_MASK                      0x1u
@@ -117,7 +120,8 @@
  * register 15 bit 0, write 7 prime 0x40, write 5 0x6a, then read pointer 5:
  * 0x6a, not the read register 1 image. Without the feature the PROM's helper
  * writes back a status byte as write register 5 and can switch the keyboard
- * channel's transmitter off.
+ * channel's transmitter off. The 1992 SCC/ESCC User's Manual names RR5 as the
+ * read-back of write register 5 (ESCC; inferred for the board's part).
  */
 /* rr5: r8, space z85c30_rr, reset unknown */
 #define Z85C30_RR5_OFFSET                            0x5u /* inferred */
@@ -155,14 +159,16 @@
  * register number; IRIX writes 0x60 to write register 7 prime and expects to
  * read 0x60 here, and otherwise sets a flag that marks the chip as a plain
  * Z8530. A qtest can discriminate: write register 15 gets 0x01, write register
- * 7 prime gets 0x60, read register 14 returns 0x60.
+ * 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's
+ * Manual names RR14 as the read-back of write register 7 prime when extended
+ * read is on (stated for the ESCC; inferred for the board's part).
  */
 /* rr14: r8, space z85c30_rr, reset unknown */
 #define Z85C30_RR14_OFFSET                           0xeu /* inferred */
 
 /*
  * External/status interrupt enables as written (zero count, DCD, sync/hunt,
- * CTS, transmit underrun, break/abort).
+ * CTS, transmit underrun, break/abort). Bits 0 and 2 read zero (figure 20).
  */
 /* rr15: r8, space z85c30_rr, reset unknown */
 #define Z85C30_RR15_OFFSET                           0xfu /* established */
@@ -212,7 +218,7 @@
  * second write leaves the pointer clear, so a third write is again to write
  * register 0.
  */
-/* wr0: w8, space z85c30_wr, reset unknown */
+/* wr0: w8, space z85c30_wr, reset 0x0 */
 #define Z85C30_WR0_OFFSET                            0x0u /* established */
 #define Z85C30_WR0_CRC_SHIFT                         6 /* established */
 #define Z85C30_WR0_CRC_MASK                          0x3u
@@ -416,7 +422,7 @@
  * Miscellaneous transmitter and receiver control: NRZ, no loop, as the IRIX
  * driver writes zero after every reconfiguration. The PROM does not write it.
  */
-/* wr10: w8, space z85c30_wr, reset unknown */
+/* wr10: w8, space z85c30_wr, reset 0x0 */
 #define Z85C30_WR10_OFFSET                           0xau /* established */
 
 /*
@@ -425,7 +431,7 @@
  * writes 0x28 instead (both clocks from the TRxC pin). A qtest can
  * discriminate: with 0x50 the channel's baud rate follows the time constant.
  */
-/* wr11: w8, space z85c30_wr, reset unknown */
+/* wr11: w8, space z85c30_wr, reset 0x8 */
 #define Z85C30_WR11_OFFSET                           0xbu /* established */
 #define Z85C30_WR11_RTXC_XTAL_SHIFT                  7 /* established */
 #define Z85C30_WR11_RTXC_XTAL_MASK                   0x1u
@@ -464,9 +470,10 @@
  * Miscellaneous control. The IRIX driver writes 0 while changing the time
  * constant, then 1 (generator enabled, source bit clear); the PROM writes only
  * 1, after the time constant (the 0 in its sequence is write register 13). The
- * source bit is never set. Which clock pin carries the 3.672 MHz that bit 1
- * clear selects is not stated by the data sheet text; a model needs only the
- * frequency.
+ * source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal
+ * oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC
+ * User's Manual 1992, write register 14 text); which board net carries the
+ * 3.672 MHz is not known, and a model needs only the frequency.
  */
 /* wr14: w8, space z85c30_wr, reset unknown */
 #define Z85C30_WR14_OFFSET                           0xeu /* established */
@@ -496,7 +503,7 @@
  * bit 0) on the mouse channel. Bit 0 is labelled zero in the data sheet figure
  * and the Indigo drivers set it before writing pointer 7; see wr7p.
  */
-/* wr15: w8, space z85c30_wr, reset unknown */
+/* wr15: w8, space z85c30_wr, reset 0xf8 */
 #define Z85C30_WR15_OFFSET                           0xfu /* established */
 #define Z85C30_WR15_BREAK_ABORT_IE_SHIFT             7 /* established */
 #define Z85C30_WR15_BREAK_ABORT_IE_MASK              0x1u

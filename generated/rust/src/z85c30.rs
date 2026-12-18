@@ -1,7 +1,7 @@
 // @generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9aeb1de1d85417eac9b588f176435b8672506a164f5e9ba0f08b200b2c448d28
+// input sha256 9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b
 // Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -257,7 +257,7 @@ pub mod rr14 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xe;
 }
-/// External/status interrupt enables as written (zero count, DCD, sync/hunt, CTS, transmit underrun, break/abort). (established)
+/// External/status interrupt enables as written (zero count, DCD, sync/hunt, CTS, transmit underrun, break/abort). Bits 0 and 2 read zero (figure 20). (established)
 pub mod rr15 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xf;

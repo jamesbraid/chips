@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9aeb1de1d85417eac9b588f176435b8672506a164f5e9ba0f08b200b2c448d28",
+ "input_sha256": "9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b",
  "schema": "defs-flat/1",
  "source": "devices/z85c30/registers.toml",
  "profile": "public",
@@ -167,7 +167,7 @@
    "count": 1,
    "stride": 1,
    "space": "z85c30_rr",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -371,7 +371,7 @@
    "count": 1,
    "stride": 1,
    "space": "z85c30_wr",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -789,7 +789,7 @@
    "count": 1,
    "stride": 1,
    "space": "z85c30_wr",
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -802,7 +802,7 @@
    "count": 1,
    "stride": 1,
    "space": "z85c30_wr",
-   "reset": "unknown",
+   "reset": 8,
    "grade": "established"
   },
   {
@@ -942,7 +942,7 @@
    "count": 1,
    "stride": 1,
    "space": "z85c30_wr",
-   "reset": "unknown",
+   "reset": 248,
    "grade": "established"
   },
   {

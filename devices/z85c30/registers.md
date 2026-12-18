@@ -1,11 +1,11 @@
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9aeb1de1d85417eac9b588f176435b8672506a164f5e9ba0f08b200b2c448d28 -->
+<!-- input sha256 9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b -->
 
 # Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 
-One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. The specification gives no register reset-value table, so reset values stay unknown unless shipped code depends on one. Nothing was measured on a board. The prose is in devices/z85c30/README.md.
+One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. Reset values are from the SCC/ESCC User's Manual (1992) Table 2-7 for the Z85X30 family and only where every bit is defined; registers with undefined bits stay unknown (README, Reset values). Nothing was measured on a board. The prose is in devices/z85c30/README.md.
 
 Unit `z85c30`, macro prefix `Z85C30`.
 
@@ -27,7 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `rr0` | 0x0 | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr1` | 0x1 | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr2` | 0x2 | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr3` | 0x3 | r | 8 |  | z85c30_rr | unknown | established |  |
+| `rr3` | 0x3 | r | 8 |  | z85c30_rr | 0x0 | established |  |
 | `rr5` | 0x5 | r | 8 |  | z85c30_rr | unknown | inferred |  |
 | `rr8` | 0x8 | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr10` | 0xa | r | 8 |  | z85c30_rr | unknown | established |  |
@@ -39,7 +39,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `data_b` | 0x7 | rw | 8 |  | z85c30_window | unknown | established |  |
 | `ctrl_a` | 0xb | rw | 8 |  | z85c30_window | unknown | established |  |
 | `data_a` | 0xf | rw | 8 |  | z85c30_window | unknown | established |  |
-| `wr0` | 0x0 | w | 8 |  | z85c30_wr | unknown | established |  |
+| `wr0` | 0x0 | w | 8 |  | z85c30_wr | 0x0 | established |  |
 | `wr1` | 0x1 | w | 8 |  | z85c30_wr | unknown | established |  |
 | `wr2` | 0x2 | w | 8 |  | z85c30_wr | unknown | established |  |
 | `wr3` | 0x3 | w | 8 |  | z85c30_wr | unknown | established |  |
@@ -49,17 +49,17 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `wr7` | 0x7 | w | 8 |  | z85c30_wr | unknown | established |  |
 | `wr8` | 0x8 | w | 8 |  | z85c30_wr | unknown | established |  |
 | `wr9` | 0x9 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr10` | 0xa | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr11` | 0xb | w | 8 |  | z85c30_wr | unknown | established |  |
+| `wr10` | 0xa | w | 8 |  | z85c30_wr | 0x0 | established |  |
+| `wr11` | 0xb | w | 8 |  | z85c30_wr | 0x8 | established |  |
 | `wr12` | 0xc | w | 8 |  | z85c30_wr | unknown | established |  |
 | `wr13` | 0xd | w | 8 |  | z85c30_wr | unknown | established |  |
 | `wr14` | 0xe | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr15` | 0xf | w | 8 |  | z85c30_wr | unknown | established |  |
+| `wr15` | 0xf | w | 8 |  | z85c30_wr | 0xf8 | established |  |
 | `wr7p` | 0x7 | w | 8 |  | z85c30_wr_prime | unknown | inferred |  |
 
 ### Register `rr0`
 
-Transmit and receive status and external status. The PROM and IRIX poll bit 2 before writing a data byte and bit 0 before reading one. A qtest can discriminate: bit 2 reads one with the transmitter enabled and idle; writing a byte makes it read zero until sent; a received byte sets bit 0 until the data port is read.
+Transmit and receive status and external status. The PROM and IRIX poll bit 2 before writing a data byte and bit 0 before reading one. A qtest can discriminate: bit 2 reads one with the transmitter enabled and idle; writing a byte makes it read zero until sent; a received byte sets bit 0 until the data port is read. After any reset bits 6 (transmit underrun/EOM) and 2 (transmit buffer empty) read one and bits 1 and 0 read zero; the other bits are undefined (SCC/ESCC User's Manual 1992, Table 2-7), so a poll of bit 2 succeeds before the transmitter is enabled.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Interrupt pending bits, channel A only (always zero from channel B per the figur
 
 ### Register `rr5`
 
-With extended read enabled (write register 7 prime bit 6) this returns write register 5 as last written; with it off the data sheet makes it an image of read register 1. The data sheet says only that extended read lets the written value be read back, not which read register returns which, so the mapping is inferred from the PROM's read-modify-write of RTS, which makes sense only if the read returns write register 5. A qtest can discriminate: set write register 15 bit 0, write 7 prime 0x40, write 5 0x6a, then read pointer 5: 0x6a, not the read register 1 image. Without the feature the PROM's helper writes back a status byte as write register 5 and can switch the keyboard channel's transmitter off.
+With extended read enabled (write register 7 prime bit 6) this returns write register 5 as last written; with it off the data sheet makes it an image of read register 1. The data sheet says only that extended read lets the written value be read back, not which read register returns which, so the mapping is inferred from the PROM's read-modify-write of RTS, which makes sense only if the read returns write register 5. A qtest can discriminate: set write register 15 bit 0, write 7 prime 0x40, write 5 0x6a, then read pointer 5: 0x6a, not the read register 1 image. Without the feature the PROM's helper writes back a status byte as write register 5 and can switch the keyboard channel's transmitter off. The 1992 SCC/ESCC User's Manual names RR5 as the read-back of write register 5 (ESCC; inferred for the board's part).
 
 ### Register `rr8`
 
@@ -124,11 +124,11 @@ Baud rate generator time constant, high byte.
 
 ### Register `rr14`
 
-Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sets a flag that marks the chip as a plain Z8530. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60.
+Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sets a flag that marks the chip as a plain Z8530. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60. The 1992 SCC/ESCC User's Manual names RR14 as the read-back of write register 7 prime when extended read is on (stated for the ESCC; inferred for the board's part).
 
 ### Register `rr15`
 
-External/status interrupt enables as written (zero count, DCD, sync/hunt, CTS, transmit underrun, break/abort).
+External/status interrupt enables as written (zero count, DCD, sync/hunt, CTS, transmit underrun, break/abort). Bits 0 and 2 read zero (figure 20).
 
 ### Register `ctrl_b`
 
@@ -266,7 +266,7 @@ Baud rate generator time constant, high byte. Zero for every rate at or above 30
 
 ### Register `wr14`
 
-Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Which clock pin carries the 3.672 MHz that bit 1 clear selects is not stated by the data sheet text; a model needs only the frequency.
+Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Bit 1 clear selects the RTxC pin (or the crystal oscillator, per write register 11 bit 7) and set selects PCLK (SCC/ESCC User's Manual 1992, write register 14 text); which board net carries the 3.672 MHz is not known, and a model needs only the frequency.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -274,7 +274,7 @@ Miscellaneous control. The IRIX driver writes 0 while changing the time constant
 | 4 | `local_loopback` | established |  |  |  |
 | 3 | `auto_echo` | established |  |  |  |
 | 2 | `dtr_req_function` | established |  |  |  |
-| 1 | `brg_source` | established |  |  | Baud rate generator source: RTxC pin or PCLK. Clear in every shipped write. |
+| 1 | `brg_source` | established |  |  | Baud rate generator source: 0 the RTxC pin or crystal oscillator, 1 PCLK (SCC/ESCC User's Manual 1992). Clear after hardware reset and in every shipped write. |
 | 0 | `brg_enable` | established |  |  |  |
 
 ### Register `wr15`
