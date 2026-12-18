@@ -164,10 +164,13 @@ The node's own routing tables are in the same block (established as names and nu
 | `NI0_OVER_RIDE_TABLE` | `0x1_5002_2480` | `0x5002_5000` | `ENABLE` 63, `V0` 4, `DIR0` 3:0 |
 | `NI1_*` | `+0x1000` | `+0x2000` | same |
 
-Table lengths are inferred from the spacing: SHub 1 local table 128 doublewords (to the global table at `+0x400`),
-global 16 (to the override table at `+0x480`); SHub 2 local 256 and global 256. The node's `DIR0` is four bits plus
-a `V0` bit; the router's port tables use a five-bit `DIR0` (4:0). What a value selects is **unknown** (no loop that
-fills them was read); a route through a router needs the router's ports 0 to 7, which fit in either.
+SHub 1 local table 128 doublewords (to the global table at `+0x400`), global 16 (to the override table at `+0x480`),
+from the spacing and the SHub 1 header. SHub 2 local 256 and global 256, established as the bounds of the PROM's write loops
+with the fields inferred ([routing-table page](../shub/shub2-ni-routing-tables.md)). The node's `DIR0` is four bits plus
+a `V0` bit; the router's port tables use a five-bit `DIR0` (4:0). What a value selects is **unknown**: the PROM's SHub 2
+loop is read, but the route arrays it copies are built by a routine that was not traced (same page); a route through a
+router needs the router's ports 0 to 7, which fit in either. The SHub 2 override entry's `ENABLE` field is the SHub 1 header's;
+the SHub 2 field table was not traced.
 
 Error and status registers for the two ports (`NI0_ERROR_SUMMARY_1`, `_2`, `_OVERFLOW`, `_MASK`, `_FIRST_ERROR`,
 `_ERROR_DETAIL_1` to `3`, and the alias registers) sit at `0x1_5004_0500` to `0x1_5004_0690` (SHub 1) and `0x5004_0500`
