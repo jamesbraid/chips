@@ -13,7 +13,7 @@ unknown. A fact that rests on a reading across several pieces is I.
 | V | Same release, product `DLviodso16`, member `usr/discreet/lib32/DlVIO/16/libDlVideoDeviceMl.so` (n32, sha256 `7e512d6493dc8727c4d3d7ce0d1b10264ef1aa2762500cbcce8c63a429546a51`, 265,296 bytes), Ghidra export for navigation, every quoted value re-read in the `objdump` disassembly or data dump | the library that turns Flame's video setup into OpenML controls for the DM2 module |
 | B | SGI DMediaPro DM2 OpenML module `libdigvid.so` (sha256 `aacf8d4a…c2ca`), already read in [the FPGA note](fpga-load.md) | the packing table and the image names |
 | G1 | SGI DMediaPro DM2 and DM3 Board Owner's Guide 007-4317-001, Table 5-2 (printed p. 55 to 56) and Table 5-4 (printed pp. 73 and 74) | the packing and sampling controls, and the map from VL to DM names |
-| G2 | SGI HD I/O Option Board Owner's Guide 007-3968-002, Appendix C (printed pp. 58 to 72; the diagrams are images and were read as images) | bit layouts |
+| G2 | SGI HD I/O Option Board Owner's Guide 007-3968-002 (held in the Library techpubs mirror), Appendix C (printed pp. 58 to 72; the diagrams are images and were read as images) | bit layouts |
 
 ## 1. What the DM2 offers
 
