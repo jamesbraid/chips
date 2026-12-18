@@ -8,8 +8,7 @@ The only public pointer to a PIC specification is a comment in SGI's 2.4-era Lin
   lines 1425 to 1426: "section 5.2.1 Figure 4 of the 'PCI Interface Chip (PIC) Volume II Programmer's Reference'
   (Revision 0.8 as of this writing)". The same header (lines 14 to 31) quotes "the PIC manual" for the word and
   doubleword access rules, and `pic.h` (line 29 on) quotes it again for the device-0 numbering. Neither gives a document
-  number or page. This is the identity the PIC README already records as the missing programmer's reference; the title
-  and volume are added here.
+  number or page. This is the missing programmer's reference the PIC README records. The pinned `linux-2.4.37` tree has the same text at the same lines.
 - Public hosts of SGI hardware documents list only three ASIC specifications that could be siblings: *Bridge ASIC
   Specification*, revision 4.0 for Rev D silicon (dated 1998-04-26 in its file name), *XBridge ASIC Specification*,
   revision 0.5 for Rev A silicon (1998-06-11) and *Crossbow ASIC Specification*, revision 12.0 (1996-10-18). A bounded

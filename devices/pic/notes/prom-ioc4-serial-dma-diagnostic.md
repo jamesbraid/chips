@@ -1,8 +1,8 @@
 # What the IP35 PROM's IOC4 serial-DMA diagnostic programs and expects
 
 The IP35 CPU PROM 6.210 `serial_dma` diagnostic loops UART port 0 of an IOC4 back to itself through DMA rings behind a
-PIC and checks 126 received ring entries against a fixed pattern; this page records every store it issues and every value
-it waits for. Grades follow [AGENTS.md](../../../AGENTS.md): **established** (code read in full), **inferred**,
+PIC and checks 126 received ring entries against a fixed pattern; this page records every store its IOC4 path issues and every value
+it waits for. A second path, which reads as the IOC3 variant, is summarised at the end. Grades follow [AGENTS.md](../../../AGENTS.md): **established** (code read in full), **inferred**,
 **unknown**. Nothing was run.
 
 Image: unpacked IP35 PROM segment (sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, load address
@@ -74,13 +74,10 @@ In order, from `0x1fc47578` (IOC4 base `a0`, PIC window `a1`, `B` in `a2`):
   Linux header (line 183), so the PROM expects loopback data to arrive with data-valid and modem-valid both set;
   the Linux driver itself accepts either (`RING_ANY_VALID`, line 603) and does not say which a loopback receive sets. It
   prints "Serial DMA uart%c exp: %lx recv: %lx (offset %02x)" for each mismatch and stops after four.
-- A second poll of the same shape is reached on the other mode-dependent path (`0x1fc47390` to `0x1fc473d0`, same
-  `0x80808080` test at `+0x7e8` of a second buffer, same `0xc350` bound; a timeout there prints the same message and
-  jumps to `0x1fc47a00`). That path was not read in full.
 - If the checker reports a mismatch and the saved flag at stack `+168` is zero, the diagnostic returns status 75
   (`0x4b`, `0x1fc479f8`); this is the `diag_rc = 75` a failed run prints.
 
-## What is established about the hardware from this
+## What this shows about the hardware
 
 - The PROM drives only port 0. The other three ports are programmed and reset but sent no data.
 - The expected order of events is: DMA of the TX ring through the PIC direct window (`DIR_MAP` offset plus bit 31 of the
@@ -90,13 +87,19 @@ In order, from `0x1fc47578` (IOC4 base `a0`, PIC window `a1`, `B` in `a2`):
 - Unknown: the receive status byte a real IOC4 writes for a loopback byte (`0x80`, `0xc0`, or something else). The PROM
   expects `0xc0` in all 126 entries but polls only for `0x80` in entry 125, so a part that wrote `0xc0` for data bytes and
   `0x80` for the polled entry would also pass the poll. Route: a bus capture of one run on hardware.
-- Unknown: what the second path (`0x1fc4716c` to `0x1fc4732c`) programs and why; it writes a different set of
-  registers through a second pointer. Route: read `0x1fc47190` to `0x1fc47800` and the helpers `0x1fc45ae0`,
-  `0x1fc45a2c` and `0x1fc45990`.
+
+## The second path (inferred to be the IOC3 variant)
+
+The code from `0x1fc4716c` to `0x1fc47390` and its poll to `0x1fc473d0` is a second implementation of the same test. Read from the listing (**established** for what the instructions do, **inferred** for the part it serves):
+
+- It does not allocate. It takes the buffer pointer from the global where the path above stores its allocation (`0x1fc47528`), rounds it the same way, passes 4 to the zeroing helper `0x1fc45c08` where the path above passes 8, and fills only port 0's TX ring (one call to `0x1fc45b90`; the path above makes four).
+- Its IOC register offsets are the IOC3's, not the IOC4's: it clears bit 30 of `+0x2c` (`int_out` in [devices/ioc3](../../ioc3/registers.toml)), writes `0x7805e` to `+0x28` (`sio_cr`), `0x3000c0` to `+0x34` (`gpcr_s`), `0xfff7f` to `+0x38` (`gpcr_c`), zero to `+0x3c`, and its UART byte stores sit at `+0x20179` and following (the IOC3's UART A is at `+0x20178`). The IOC4 path uses `+0x20`, `+0x28`, `+0x30` to `+0x38` and UART blocks at `+0x380`.
+- The wait is the same shape as above: the 64-bit word at `+0x7e8` of the buffer must have bit 7 set in all four status bytes (`0x80808080`), polled up to `0xc350` times with a delay of 100 between polls; a timeout prints the same message and goes to `0x1fc47a00`. It then calls the receive checker `0x1fc4572c` on the buffer.
+- Unknown: which identification dword and helper result select this path (the helpers `0x1fc45f7c` and `0x1fc45d10` were not read), and what the IOC3 DMA ring layout it assumes is. Route: read `0x1fc45f7c`, `0x1fc45d10` and `0x1fc45ae0`, `0x1fc45a2c`, `0x1fc45990` (the register writers it calls), then compare with the IOC3 page.
 
 ## Sources
 
 - IP35 CPU PROM 6.210 (unpacked segment sha256 above): `0x1fc454f4` to `0x1fc45710`, `0x1fc4572c` to `0x1fc458d4`,
-  `0x1fc46fa0` to `0x1fc47a50`, strings `0x1fc85790` to `0x1fc85968`.
+  `0x1fc46fa0` to `0x1fc47a50` (the second path was read for its stores and polls only), strings `0x1fc85790` to `0x1fc85968`.
 - Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `drivers/tty/serial/ioc4_serial.c` lines 177 to 195
   and 600 to 603.

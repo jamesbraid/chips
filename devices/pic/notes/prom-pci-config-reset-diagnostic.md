@@ -88,6 +88,6 @@ initialisation.
   unpacked segment sha256 above): `0x1fc4247c` to `0x1fc42d90`, strings at `0x1fc84a48` and `0x1fc84c28` to `0x1fc84d18`.
 - Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `include/uapi/linux/pci_regs.h`,
   `drivers/misc/ioc4.c`.
-- PCI Local Bus Specification, revision 2.1, section 6.2.3 (Status register). Carried from a prior note; not re-read here.
+- PCI Local Bus Specification, revision 2.1, section 6.2.3 (Status register). Carried from a prior note; not re-read, and no PCI specification is among the manuals in `references/documents`. Unchecked: the Status bit meanings above are the public Linux header's names; section 6.2.3 of the PCI specification (revision 2.1 or 2.2) would confirm them and the read-only claim.
 - Linux-kernel mailing list, 2005-03-10, "Re: AGP bogosities" (`lspci -v` transcript). Carried from a prior note.
 - OpenBSD on SGI, part 5 ("Hardware galore"), 2009, Origin 350 dmesg. Carried from a prior note.
