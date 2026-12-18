@@ -25,19 +25,19 @@ Established (datasheet pp. 17 to 19). The control port is write-only; addresses 
 | 04H to 09H | ATT of LOUT1, ROUT1, LOUT2, ROUT2, LOUT3, ROUT3 | ATT7 to ATT0 | | | | | | | |
 | 0AH | Control 3 | 0 | 0 | 0 | 0 | 0 | DZFB | ATS1 | ATS0 |
 
-Three DACs, each fed by its own data pin (SDTI1 to SDTI3), give six channels. PW1 to PW3 power the DACs down individually. Attenuation is 0.5 dB per step from FFH (0 dB) down to 01H (-127 dB), 00H mute (p. 13, Table 9); ATS1 to ATS0 pick the transition speed: 7424, 1061 or 256 sample periods for a full-scale move.
+Three DACs, each fed by its own data pin (SDTI1 to SDTI3), give six channels. PW1 to PW3 power the DACs down individually. Attenuation is 0.5 dB per step from FFH (0 dB) down to 01H (-127 dB), 00H mute (p. 13, Table 9); ATS1 to ATS0 pick the transition speed: 7424, 1061 or 256 sample periods for a full-scale move (code 3 is listed reserved in Table 10, though the text gives it 256).
 
 ## Audio data and arithmetic
 
-Established (datasheet pp. 10 to 14). Same five input formats as the AK4381 (16-bit LSB, 20-bit LSB, 24-bit MSB justified default, 24-bit I2S, 24-bit LSB), MSB first, two's complement, latched on the rising edge of BICK. The attenuator is logarithmic, 0.5 dB per step, and is independent of the soft-mute; ATT returns to FFH while RSTN is 0 and to the written value when RSTN returns to 1. This differs from the AK4381, whose attenuator is linear in amplitude (`20 log10(ATT / 255)`): a table that maps a level to attenuator data for one part does not suit the other. The IRIX driver's level table `mad_revo_logtolin` is on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path); which converter registers it feeds is not decoded.
+Established (datasheet pp. 10 to 14). Same five input formats as the AK4381 (16-bit LSB, 20-bit LSB, 24-bit MSB justified default, 24-bit I2S, 24-bit LSB), MSB first, two's complement, latched on the rising edge of BICK. The attenuator is logarithmic, 0.5 dB per step, and is independent of the soft-mute; The ATT registers act as FFH while RSTN is 0 and return to the written value when RSTN returns to 1 (there is no read path, so this is visible only on the analog output). This differs from the AK4381, whose attenuator is linear in amplitude (`20 log10(ATT / 255)`): a table that maps a level to attenuator data for one part does not suit the other. The IRIX driver's level table `mad_revo_logtolin` is on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path); which converter registers it feeds is not decoded.
 
 ## Reset values
 
-Established (datasheet pp. 18 and 19): PDN low sets 00H = `0x95` (ACKS 1, DIF `010`, DZFE 1, RSTN 1), 01H = `0x01`, 02H = `0x0f` (all three DACs powered, normal speed, RSTN 1), 03H = `0x01` (de-emphasis off), 04H to 09H = `0xff`, 0AH = `0x00`. RSTN low does not initialise the registers, except that the ATT registers read FFH while it is low (p. 13).
+Established (datasheet pp. 18 and 19): PDN low sets 00H = `0x95` (ACKS 1, DIF `010`, DZFE 1, RSTN 1), 01H = `0x01`, 02H = `0x0f` (all three DACs powered, normal speed, RSTN 1), 03H = `0x01` (de-emphasis off), 04H to 09H = `0xff`, 0AH = `0x00`. RSTN low does not initialise the registers (p. 17), except that the attenuators act as FFH while it is low (p. 13).
 
 ## Bring-up sequence
 
-Established (datasheet pp. 15 and 17): reset by PDN low once after power-up with the clocks running; writes are inhibited while PDN is low or MCLK is absent; a change of MCLK ratio or DFS needs a reset by PDN or RSTN.
+Established (datasheet pp. 10, 15 and 17): reset by PDN low once at power-up after MCLK, LRCK and BICK are present; the part stays in power-down until MCLK and LRCK arrive; writes are inhibited while PDN is low or MCLK is absent; a change of MCLK ratio or DFS needs a reset by PDN or RSTN.
 
 Software expectation (IRIX 6.5.30 `mad_init_revolution`, [values](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) decoded against the datasheet): register 1 `0x02` (soft-mute, RSTN clear), register 0 `0x06` (manual clock mode, 24-bit I2S, zero detect off), register 2 `0x0e` (three DACs powered, normal speed), register 3 `0x01`, the six attenuators `0xff`, register 0AH `0`, then register 1 `0x03` (RSTN set, still muted); the driver unmutes by clearing SMUTE afterwards. The public Linux table `inits_ak4355` (`sound/i2c/other/ak4xxx-adda.c`, Linux commit `db2ddb871435`) has the same order, with the attenuators muted (`0x00`) and the last register-1 write `0x01` (un-reset and unmute); its comments call registers 0 and 2 "RSTN#=0" and register 1 the un-reset.
 
@@ -55,11 +55,11 @@ Established (datasheet pp. 11 and 17): audio is MSB first. The control frame is 
 
 ## Error behaviour
 
-Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent are inhibited, and the port has no acknowledgement or read path to say so. Click noise occurs at PDN, RSTN and PW edges. Unknown: what a write to 0BH to 1FH does; the datasheet only says not to write them. The QEMU model logs a guest error and drops such a write (approximation, no hardware basis); a bench write to 0BH to 1FH with a read of the analog outputs and DZF would discriminate.
+Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent are inhibited, and the port has no acknowledgement or read path to say so. Click noise occurs at PDN, RSTN and PW edges. Unknown: what a write to 0BH to 1FH does; the datasheet only says not to write them. The QEMU model logs a guest error and drops such a write (approximation, no hardware basis); a bench write to 0BH to 1FH with a read of the analog outputs and DZF would discriminate. Also unknown: what the part does with a frame of other than 16 clocks, a frame with the read bit clear, or a chip address other than `11`. The datasheet says only that the read command and chip address are not supported (p. 17). The QEMU model refuses and counts all three, which is an approximation; the same bench setup settles them.
 
 ## Timing and ordering
 
-Established (datasheet p. 6 and pp. 16 and 17): CCLK period at least 200 ns, CSN high at least 150 ns, PDN pulse at least 150 ns; RSTN takes 3 to 4 sample periods to reset internal timing and 2 to 3 to release; ATT transition times above. After RSTN rises DZF falls 4 to 5 LRCK later.
+Established (datasheet p. 6 and pp. 16 and 17): CCLK period at least 200 ns, CSN high at least 150 ns, PDN pulse at least 150 ns; RSTN takes 3 to 4 sample periods to reset internal timing and 2 to 3 to release; ATT transition times above. After RSTN rises DZF falls 4 to 5 LRCK later per the zero-detect text (p. 14), but the reset figure says 2 sample periods (p. 16 note 5); the datasheet disagrees with itself and a DZF trace on a bench part would settle it.
 
 Unknown: whether the RSTN bit in registers 00H, 01H and 02H is one bit or three; the datasheet lists a separate RSTN in each and does not say. The driver writes registers 0 and 2 with RSTN clear (`0x06`, `0x0e`) and register 1 with RSTN set last, and the rate values the driver later writes to register 2 (`14`, `30`, `46`) also have bit 0 clear. If both drivers run correctly on a real board, the three bits are not simply ANDed (inferred; no source held shows either driver working on a DM8 or Revolution board). Whether they alias one bit or only register 1's counts is not stated. Would be settled by a bench test: write each RSTN alone and watch DZF.
 
@@ -77,7 +77,7 @@ No erratum is published in the datasheet held. The IRIX driver rewrites the conv
 
 ## Board wiring
 
-Software expectation ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Inferred: the driver does not drive PDN. The Revolution path it reads in full (`mad_init_revolution` and its GPIO helpers) writes only GPIO 1, 3, 4 to 6 and 22, so no listed pin is a power-down line; no other routine's GPIO writes were searched. Unknown: the DZF and PDN connections and the output stage; would be settled by a board photograph or schematic.
+Software expectation ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Inferred: the driver does not drive PDN. The Revolution path it reads in full (`mad_init_revolution` and its GPIO helpers) writes only GPIO 1, 3, 4 to 6 and 22, so no listed pin is a power-down line; no other routine's GPIO writes were searched; listing every GPIO write in the driver would settle it. Unknown: the DZF and PDN connections and the output stage; would be settled by a board photograph or schematic.
 
 ## Behaviour checklist
 
