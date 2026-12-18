@@ -1,7 +1,7 @@
 """generated from devices/uv3/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 5c437cf690d531645ab3f1a050cd3b59e371e15af2d1f9bd24f8e5fa67647e1a
+input sha256 c222d2ddbcfa28c8fdea8e72660bc51809f9e42e7ee65142d6a9c1ef0293e801
 UV3 (UV 300 generation) hub MMR map"""
 
 UNIT = 'uv3'

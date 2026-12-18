@@ -2,8 +2,8 @@ unit = "uv5"
 prefix = "UV5"
 title = "UV5 (UV 500 generation) hub MMR map"
 doc = "Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none."
-from = "Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin; UV5 rows from the references/code/linux pin"
-public_from = ["Linux 5.3 SGI UV platform", "Linux SGI UV platform (current mainline)"]
+from = "Linux SGI UV platform MMR header (GPL), the references/code/linux pin (v6.6 era)"
+public_from = ["Linux SGI UV platform (current mainline)"]
 
 [c]
 offset_macro = "bare"
@@ -222,7 +222,7 @@ offset = 0x70100
 access = "rw"
 width = 64
 grade = "established"
-doc = "Header name UVH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here."
+doc = "Header name UVH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here."
 [registers.event_occurred2.fields]
 rtc_interval_int = { bits = [0, 0], grade = "established", doc = "Access RW in the header." }
 bau_dashboard_int = { bits = [1, 1], grade = "established", doc = "Access RW in the header." }

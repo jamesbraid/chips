@@ -2,7 +2,7 @@
 <!-- generated from devices/uv2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7d6d5d58670b27bd537eebe3a4a400d4c2dd38fa60ff4fd22db299f9b65dde19 -->
+<!-- input sha256 bf50b386b2825998182ab87ba5da485ed9b99b186e4441d091c00a024f81dcff -->
 <genxml unit="uv2" prefix="UV2" title="UV2 (UV 2000 and 3000 generation) hub MMR map">
   <doc>Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -179,7 +179,7 @@
     <doc>Header name UVH_EVENT_OCCURRED0_ALIAS. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
   <struct name="EVENT_OCCURRED2" size="8" grade="established" register="yes" offset="0x70100" access="rw" reset="unknown">
-    <doc>Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here.</doc>
+    <doc>Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here.</doc>
     <field name="rtc_31" start="31" size="1" type="uint" grade="established"/>
     <field name="rtc_30" start="30" size="1" type="uint" grade="established"/>
     <field name="rtc_29" start="29" size="1" type="uint" grade="established"/>

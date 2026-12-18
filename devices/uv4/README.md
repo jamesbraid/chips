@@ -2,7 +2,7 @@
 
 Also known as / searched as: UV4, UV 400, UV400, UV4A, hub part 0x99a1, `uv_mmrs.h` UV4 section.
 
-Per-generation hub MMR map: part number 0x99a1. Moves the BAU and RTC groups, drops the MMR32 window and the UV1 to UV3 payload queue (replaced by the proc interrupt queue), fills all 64 bits of event register 0 and adds event register 1. See the UV4A notes in the address map page.
+Per-generation hub MMR map: part number 0x99a1. Moves the BAU and RTC groups, keeps the MMR32 window at a smaller 16 MiB (the v6.6 header sets it to none) and drops the UV1 to UV3 payload queue (replaced by the proc interrupt queue), fills all 64 bits of event register 0 and adds event register 1. The RTC comparator pending bit moves to bit 19 of event register 2 (0x70100; bit 1 on UV2 and UV3). See the UV4A notes in the address map page.
 
 The map is generated mechanically from SGI's Linux platform header by [tools/uv-import](../../tools/uv-import/parse.py):
 offsets and field positions come from the header's address macros and field masks and are **established** as

@@ -2341,7 +2341,7 @@
 "U1":["u serves buses # and #"],
 "U2":["u serves buses # and #"],
 "U3900":["u sgi origin # server user s guide id october # chapter # printed pp", "u sgi origin # server user s guide id printed pages # to # ix chapter and # px chapter"],
-"UV1":["offsets and field positions come from the header s address macros and field masks and are established as definitions", "registers toml registers md", "uv a hardware bug limits the number of concurrent requests so the driver counts active descriptors per hub and spins when it reaches a configured maximum", "uv to uv take m and n from id m skt in bits # # n skt in # #", "uv uv # uv ip blade hub part # id uv section"],
+"UV1":["offsets and field positions come from the header s address macros and field masks and are established as definitions", "registers toml registers md", "uv a hardware bug limits the number of concurrent requests so the driver counts active descriptors per hub and spins when it reaches a configured maximum", "uv to uv take m and n from id m skt in bits # # n skt in # #", "uv uv # uv uv ip blade hub part # id uv section"],
 "UV1_BAU_DATA_BROADCAST":["rw reset unknown established"],
 "UV1_BAU_DATA_CONFIG":["rw reset unknown established"],
 "UV1_EVENT_OCCURRED0":["rw reset unknown established"],

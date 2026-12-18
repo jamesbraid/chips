@@ -1,7 +1,7 @@
 <!-- generated from devices/uv3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5c437cf690d531645ab3f1a050cd3b59e371e15af2d1f9bd24f8e5fa67647e1a -->
+<!-- input sha256 c222d2ddbcfa28c8fdea8e72660bc51809f9e42e7ee65142d6a9c1ef0293e801 -->
 
 # UV3 (UV 300 generation) hub MMR map
 
@@ -309,7 +309,7 @@ Header name UVH_EVENT_OCCURRED0_ALIAS. Alias of the preceding register used by s
 
 ### Register `event_occurred2`
 
-Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here.
+Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -694,7 +694,7 @@ Array of 128 registers, stride 8.
 
 ### Register `rh_gam_mmioh_overlay_config1`
 
-Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), a copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register.
+Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), an apparent copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

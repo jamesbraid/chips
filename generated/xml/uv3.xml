@@ -2,7 +2,7 @@
 <!-- generated from devices/uv3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5c437cf690d531645ab3f1a050cd3b59e371e15af2d1f9bd24f8e5fa67647e1a -->
+<!-- input sha256 c222d2ddbcfa28c8fdea8e72660bc51809f9e42e7ee65142d6a9c1ef0293e801 -->
 <genxml unit="uv3" prefix="UV3" title="UV3 (UV 300 generation) hub MMR map">
   <doc>Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -181,7 +181,7 @@
     <doc>Header name UVH_EVENT_OCCURRED0_ALIAS. Alias of the preceding register used by software to clear or acknowledge bits; the header defines no fields for it.</doc>
   </struct>
   <struct name="EVENT_OCCURRED2" size="8" grade="established" register="yes" offset="0x70100" access="rw" reset="unknown">
-    <doc>Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here.</doc>
+    <doc>Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here.</doc>
     <field name="rtc_31" start="31" size="1" type="uint" grade="established"/>
     <field name="rtc_30" start="30" size="1" type="uint" grade="established"/>
     <field name="rtc_29" start="29" size="1" type="uint" grade="established"/>
@@ -436,7 +436,7 @@
     <field name="nasid" start="0" size="15" type="uint" grade="established"/>
   </struct>
   <struct name="RH_GAM_MMIOH_OVERLAY_CONFIG1" size="8" grade="established" register="yes" offset="0x1604000" access="rw" reset="unknown">
-    <doc>Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), a copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register.</doc>
+    <doc>Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), an apparent copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register.</doc>
     <field name="enable" start="63" size="1" type="uint" grade="established"/>
     <field name="n_io" start="52" size="4" type="uint" grade="established"/>
     <field name="m_io" start="46" size="6" type="uint" grade="established"/>

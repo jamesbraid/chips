@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7d6d5d58670b27bd537eebe3a4a400d4c2dd38fa60ff4fd22db299f9b65dde19 */
+/* input sha256 bf50b386b2825998182ab87ba5da485ed9b99b186e4441d091c00a024f81dcff */
 /* UV2 (UV 2000 and 3000 generation) hub MMR map */
 #ifndef UV2_GEN_H
 #define UV2_GEN_H
@@ -495,7 +495,7 @@
 #define UV2_EVENT_OCCURRED0_ALIAS                    0x070008 /* established */
 
 /*
- * Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the
+ * Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the
  * real-time clock comparator interrupt here.
  */
 /* event_occurred2: rw64, reset unknown */

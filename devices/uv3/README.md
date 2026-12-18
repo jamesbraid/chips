@@ -2,7 +2,7 @@
 
 Also known as / searched as: UV3, UV 300, UV300, hub part 0x9578 or 0x4321, `uv_mmrs.h` UV3 section.
 
-Per-generation hub MMR map: part numbers 0x9578 and 0x4321. Adds the router select bit in the node id register, the MMIOH overlay pair (0 and 1) and a GRU GAM configuration whose m_skt field the kernel uses to place the gnode in global addresses. The BAU gains the prefetch hint bit.
+Per-generation hub MMR map: part numbers 0x9578 and 0x4321. Adds the router select bit in the node id register, the MMIOH overlay pair (0 and 1) and a GRU GAM configuration register (`gr0_gam_gr_config`). The BAU misc control register gains the prefetch hint bit (bit 37). The kernel uses that register's m_skt as the left shift that places the node number in a global physical address (linux-5.3 `x2apic_uv_x.c`, software expectation). The RTC comparator pending bit is bit 1 of event register 2 (0x70100), as on UV2. The 5.3 header gives the second MMIOH overlay register (`rh_gam_mmioh_overlay_config1`) the first one's address, 0x1603000, which looks like a copy error (inferred): the v6.6 header gives 0x1604000, which this map uses (it sits 0x1000 above the first, as the two MMIOH redirect tables do and as UV4 does). A hub reference would settle whether the 5.3 value was ever correct.
 
 The map is generated mechanically from SGI's Linux platform header by [tools/uv-import](../../tools/uv-import/parse.py):
 offsets and field positions come from the header's address macros and field masks and are **established** as

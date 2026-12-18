@@ -1,7 +1,7 @@
 <!-- generated from devices/uv1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a3a99fe1d223ff11edae6879151f41b786b92b753856f368a9a46352fa931f68 -->
+<!-- input sha256 0608562a5d2ec4208c91ad5e597d94f6d5d7b474a5446ebfddae26efc34c129a -->
 
 # UV1 (UV 1000 generation) hub MMR map
 

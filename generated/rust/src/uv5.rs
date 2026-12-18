@@ -1,7 +1,7 @@
 // @generated from devices/uv5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 eec1c2754f25535128793a2094c1ca09f19de90f3feadd3a9b5a9fae53ef1d7b
+// input sha256 feb1159b543c80fed63c7ac18a6a748a76371da7ddd2903865668e23767b9ae1
 // UV5 (UV 500 generation) hub MMR map
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1293,7 +1293,7 @@ pub mod event_occurred1_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x70088;
 }
-/// Header name UVH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here. (established)
+/// Header name UVH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here. (established)
 pub mod event_occurred2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x70100;

@@ -2,7 +2,7 @@ unit = "uv3"
 prefix = "UV3"
 title = "UV3 (UV 300 generation) hub MMR map"
 doc = "Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none."
-from = "Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin; UV5 rows from the references/code/linux pin"
+from = "Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin"
 public_from = ["Linux 5.3 SGI UV platform", "Linux SGI UV platform (current mainline)"]
 
 [c]
@@ -269,7 +269,7 @@ offset = 0x70100
 access = "rw"
 width = 64
 grade = "established"
-doc = "Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here."
+doc = "Header name UVXH_EVENT_OCCURRED2. Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here."
 [registers.event_occurred2.fields]
 rtc_0 = { bits = [0, 0], grade = "established", doc = "Access RW in the header." }
 rtc_1 = { bits = [1, 1], grade = "established", doc = "Access RW in the header." }
@@ -708,7 +708,7 @@ offset = 0x1604000
 access = "rw"
 width = 64
 grade = "established"
-doc = "Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), a copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register."
+doc = "Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), an apparent copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register."
 [registers.rh_gam_mmioh_overlay_config1.fields]
 base = { bits = [45, 26], grade = "established", doc = "Access RW in the header." }
 m_io = { bits = [51, 46], grade = "established", doc = "Access RW in the header." }

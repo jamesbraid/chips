@@ -10,7 +10,7 @@ ROLE = {
  'NODE_ID': 'Hub identity: part number, revision, manufacturer and the node id the hub was given. Software reads it at offset 0 to tell the hub generation.',
  'EVENT_OCCURRED0': 'Pending hub events (error and interrupt summary bits). The ALIAS register at +8 clears bits when written.',
  'EVENT_OCCURRED1': 'Second event word (UV4 and UV5 only).',
- 'EVENT_OCCURRED2': 'Third event word. UV2 to UV4 carry the real-time clock comparator interrupt here.',
+ 'EVENT_OCCURRED2': 'Third event word. UV2 to UV5 carry the real-time clock comparator interrupt here.',
  'IPI_INT': 'Send an inter-processor interrupt: the sender writes the target apic id, vector and a send bit in the target hub global MMR window.',
  'RTC': 'Real-time clock counter, replicated across the cache lines of its page from UV2 on so sockets can read it in parallel.',
  'RTC1_INT_CONFIG': 'Delivery configuration (vector, apic id) for the RTC comparator interrupt.',
