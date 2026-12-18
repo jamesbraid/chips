@@ -13,6 +13,8 @@ SAL 4.65 (snprom 10.15) and SAL 4.90 (10.40): those images were not in the works
 `ca_discover` and `tioca_space_to_xtalk` the same code and `tioca_attach` the same up to the closest-node loop; the register rows below
 are therefore 5.04 rows, and 4.65 is inferred to match.
 
+**Unchecked in this repository.** The SHub 1 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub1snprom.bin` (sha256 above) in the reference root, disassemble it flat at `0xffa00000`, and compare the cited addresses.
+
 Kernel side: the public linux-sn2 tree (`arch/ia64/sn/pci/tioca_provider.c`, `include/asm/sn/tioca.h`, `tioca_provider.h`,
 `pcibus_provider_defs.h`, `addrs.h`, `sn_sal.h`, branch `master-epic-sn2`) and the 2.6.5-7.308 reading on
 [the Prism page](../../platforms/sn2/prism.md#tioca-kernel-expectations-265-7308-read-2026-11-21). Grades as in [AGENTS.md](../../AGENTS.md):
@@ -626,6 +628,8 @@ sets bit 0 on a read of 0 and clears it on a write to `0x901d_0180`. The timeout
 Question. An emulator run of the Prism model (two SHub 1 nodes and a TIO) stops in "Erecting partition fences" on an 8-byte store of 0 to TIO NASID 1 at offset `0xd000_2010` (`0x8000_0048_d000_2010`). What is the register, what does the step write on the TIO and the SHubs, in which order, is anything read back, and what does the "io_mfg_info" line before it need?
 
 **Image and method.** `shub1snprom.bin` (snprom 10.54, SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`), read in an `ia64-linux-gnu-objdump` listing of the whole image; slot addresses are bundle +0, +6 or +c. Register names from the PROM's own name table. The order of the stores was taken from one emulator run of the stock image on the Prism model with a debugger skipping the two TIO stores it cannot yet answer (model behaviour, not hardware evidence). The SHub half of the routine, on a lone node, is in [the SHub reset page](../shub/prom-reset.md#partition-fences-0xffa51200-intcon_pttn_erect_reset_fences). Nothing was run on hardware.
+
+**Unchecked in this repository.** The SHub 1 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub1snprom.bin` (sha256 above) in the reference root, disassemble it flat at `0xffa00000`, and compare the cited addresses.
 
 **Answer (established unless marked).**
 

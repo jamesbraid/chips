@@ -7,6 +7,8 @@ the route, what does the PROM do on a reply and on silence, and what does the PR
 for every address and constant quoted. Nothing was run and no hardware was read. The SHub 2 image's copy of this layout was not re-read. Grades: established is the instruction-level fact; a software expectation
 is a value the code needs, never a silicon measurement. Companion pages: [what the PROM does to a TIO](prom-access-shub1.md), [the L1 request list](../../software/firmware/snprom/l1-requests.md).
 
+**Unchecked in this repository.** The SHub 1 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub1snprom.bin` (sha256 above) in the reference root, disassemble it flat at `0xffa00000`, and compare the cited addresses.
+
 ## Answer in brief
 
 - **It is a word link, not a UART (established).** Four 8-byte registers 0x80 apart: transmit word `0x9003_8000`, transmit status `0x9003_8080`, receive word `0x9003_8100`, receive status `0x9003_8180`. Bit 0 of
