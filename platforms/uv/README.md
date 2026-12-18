@@ -21,7 +21,7 @@ every physical NUMAlink fact are unknown unless a sentence says otherwise.
 
 | Generation | Part number (node id register) | Kernel product string | Notes |
 |---|---|---|---|
-| UV1 | 0x88a5 | none (v5.4 calls the generation by its revision only) | MMR windows are twice the size of later ones; no longer in the current kernel (established: `v3.10:arch/x86/include/asm/uv/uv_mmrs.h`, `v5.4:.../uv_hub.h`) |
+| UV1 | 0x88a5 | "UV100/1000" (established: `v5.4:arch/x86/kernel/apic/x2apic_uv_x.c`) | MMR windows are twice the size of later ones; no longer in the current kernel (established: `v3.10:arch/x86/include/asm/uv/uv_mmrs.h`, `v5.4:.../uv_hub.h`) |
 | UV2 | 0x8eb8, also 0x1111 | "UV2000/3000" | the second part number is accepted as the same generation (established: `v6.6:arch/x86/kernel/apic/x2apic_uv_x.c`) |
 | UV3 | 0x9578, also 0x4321 | "UV300" | |
 | UV4 | 0x99a1 | "UV400" | UV4A is the same part number at a later revision |

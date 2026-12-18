@@ -91,8 +91,8 @@ control registers move from 0x401080 (UV1) to 0xc01080 (UV2 and UV3) to 0x601080
 | `gr0_gam_gr_config` | - | - | 0xc00028 | - | - |
 | `rh_gam_mmioh_overlay_config` | 0x1600030 | 0x1600030 | - | - | - |
 
-Addresses also carry 32-bit aliases in the header for the MMR32 window on UV1 to UV3 (for example the BAU descriptor
-base at 0x9a0 on UV1 to UV3 and 0x9c0 on UV4, and the activation control at 0x9a8); the register maps carry the 64-bit
+Addresses also carry 32-bit aliases in the v5.4 header for the MMR32 window on UV1 to UV4 (v6.6 removes it from UV4; for example the BAU descriptor
+base at 0x9a0 on UV1 to UV3 and 0x9c0 on UV4, and the activation control at 0x9a8 on UV1 to UV3 and 0x9c8 on UV4); the register maps carry the 64-bit
 offsets only. The UV5 node-present register pair replaces the 16-entry (UV1 to UV3) and 4-entry (UV4) node present
 table at 0x1400.
 
