@@ -34,8 +34,12 @@ lines.append(f'unit = "uv{gen}"')
 lines.append(f'prefix = "UV{gen}"')
 lines.append(f'title = "{TITLE[gen]} hub MMR map"')
 lines.append('doc = "Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none."')
-lines.append('from = "Linux v5.4 SGI UV platform MMR header (GPL); UV5 rows from the v6.6 header"')
-lines.append('public_from = ["Linux v5.4 SGI UV platform", "Linux v6.6 SGI UV platform"]')
+if gen == '5':
+    lines.append('from = "Linux SGI UV platform MMR header (GPL), the references/code/linux pin (v6.6 era)"')
+    lines.append('public_from = ["Linux SGI UV platform (current mainline)"]')
+else:
+    lines.append('from = "Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin"')
+    lines.append('public_from = ["Linux 5.3 SGI UV platform", "Linux SGI UV platform (current mainline)"]')
 lines.append('')
 lines.append('[c]')
 lines.append('offset_macro = "bare"')
@@ -81,7 +85,7 @@ if gen == '3':
     lines.append('access = "rw"')
     lines.append('width = 64')
     lines.append('grade = "established"')
-    lines.append('doc = "Second MMIOH overlay register. The v5.4 header gives it the same address as the first (0x1603000), a copy error; the v6.6 header gives 0x1604000, which is used. Fields are the header struct for this register."')
+    lines.append('doc = "Second MMIOH overlay register. The 5.3 header gives it the same address as the first (0x1603000), an apparent copy error; the later header at the linux pin gives 0x1604000, which is used. Fields are the header struct for this register."')
     lines.append('[registers.rh_gam_mmioh_overlay_config1.fields]')
     for fn, hi, lo, a in d['UVH_RH_GAM_MMIOH_OVERLAY_CONFIG1']['3']['fields']:
         lines.append(f'{fn} = {{ bits = [{hi}, {lo}], grade = "established", doc = "Access {a} in the header." }}')

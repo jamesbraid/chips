@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mechanical import of the UV MMR header into per-generation maps.
-usage: parse.py v5.4-header v6.6-header out.json ; then gen.py out.json devices/uvN/registers.toml N"""
+usage: parse.py uv_mmrs.h-at-linux-5.3-pin uv_mmrs.h-at-linux-pin out.json ; then gen.py out.json devices/uvN/registers.toml N"""
 import re, sys, json
 
 RENAME = {
