@@ -6,12 +6,12 @@ Status: **unknown** for everything below. What is established is on [the Prism o
 
 - **SHub generation.** No Prism guide for the deskside, Power or Team states it. The Extreme guide's CR-brick figure labels its
   nodes "SHUB 1.2" and "IP57 Node Card" (007-4774-001 p.60), the same label as the Altix 3700 Bx2 guide's CR-brick figure (SHub 1 with NUMAlink 4). A boot log or `/proc/sgi_sn` capture, or the `shub2` flag the PROM returns to
-  `ia64_sn_get_sn_info`, settles it per shape. Checked: the two 2019 public boot logs (SAL 4.65) and the held T2/Linux image name no SHub.
+  `ia64_sn_get_sn_info`, settles it per shape. Checked 2026-11-21: the two 2019 public boot logs (SAL 4.65) and the held T2/Linux image name no SHub.
 - **TIOCA wiring.** How many TIOCA chips an XG2N has, which SHub I/O port each pipe's bridge uses, and why `gfxtopology` lists a
   different brick's CPUs as closest for the second pipe of each XG2N (007-4751-001 p.18). The parts index names a "dual TIO
   riser" (inferred two TIOCAs). The deskside's wiring of AGP-5 and AGP-6, and what bridges the four deskside PCI-X buses, are
   unstated. Route: kernel boot log of a Prism (PCI bus numbers and `TIOCA` lines), a ProPack disk image's `dmesg` or
-  `/proc/bus/pci`, ProPack kernel DWARF. Checked: the 2019 public logs enumerate no AGP or TIOCA device, and the
+  `/proc/bus/pci`, ProPack kernel DWARF. Checked 2026-11-21: the 2019 public logs enumerate no AGP or TIOCA device, and the
   held image has no log. Partly answered (one AGP bridge per PROM-reported TIOCA bus; the count is open); see the kernel-source section below.
 - **GPU part.** Partly answered. X2PRO-256: R350 (FireGL X2, likely `1002:4e4b`), **inferred**: all four editions of
   the Prism user's guide (007-4701-001 to -004) print a sample `lspci` naming `Radeon R350 NG [FireGL X2]` and its
@@ -63,7 +63,7 @@ disc members. They sit inside the `km-rtgfx-fglrx` and `fglrx` RPMs. The disc's 
   Route: `/proc/sgi_sn/sn_topology` or `lspci` output from a running Prism.
 - **TIOCA count and pipe wiring.** The count per XG2N is unknown. Software expectation: one AGP bridge per TIOCA instance, bound
   to the last VGA-class AGP device on that instance's device list (`patches.rtgfx/sgi-agp`, from the patch text). The
-  2.6.5 and 2.6.16 `sgi-agp.c` read bind to the last device on the list whatever its class; see the
+  2.6.5 and 2.6.16 `sgi-agp.c` read on 2026-11-21 bind to the last device on the list whatever its class; see the
   kernel-source section below. The disc's `sgi-agp.ko` imports `tioca_list`, `tioca_gart_found` and `tioca_fastwrite_enable` (observed with `nm -u`).
   `gfxtopology` reads one `pcibus` line per pipe and prints the brick and closest CPU brick for each pipe (script text,
   established), which does not give a count. The dual TIO riser, the AGP-5 and AGP-6 wiring, and any bridge on the deskside

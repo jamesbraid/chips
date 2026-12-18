@@ -1,21 +1,6 @@
 # Ranked worklist of open questions
 
-Last audited 2026-11-27, from [README.md](README.md) and the question files in this directory. An entry is one bullet of README.md or one question file not already covered by a bullet. Line numbers are of README.md as last audited; they drift as entries are edited, so search by title.
-
-## Counts
-
-| State | Rows |
-|---|---:|
-| Open, software route | 54 |
-| Open, other or mixed routes | 13 |
-| Narrowed | 12 |
-| Settled-unknown (not worked) | 13 |
-| Settled, struck through | 8 |
-| Total numbered rows | 100 |
-| Settled-unknown table below | 80 |
-| Reopened with a route, listed below | 23 |
-
-Counts by entry, not by sub-question: a question file such as [shub2-reset-open.md](shub2-reset-open.md) holds a dozen sub-items under one README entry, and the open sub-items are listed in the file itself.
+Last audited 2026-11-27, from [README.md](README.md) and the question files in this directory. An entry is one bullet of README.md or one question file not already covered by a bullet. Line numbers are of README.md as last audited and have drifted since (most no longer match), so search by title. README.md holds entries added after that audit that this list does not rank, and it carries no counts: counting its entries again would be a new audit.
 
 ## How to read the ranking
 
@@ -168,7 +153,7 @@ Same ranking rules; each file states its own open items.
 
 ## Settled-unknown: needs hardware or a document we do not hold
 
-Each entry carries a settled-unknown line naming what would settle it. They are not worked.
+Each entry carries a settled-unknown line naming what would settle it. They are not worked. The Library and tree searches named in the Needs column were run on 2026-11-26.
 
 | Entry | Where | Needs |
 |---|---|---|
