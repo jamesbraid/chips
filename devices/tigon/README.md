@@ -83,21 +83,31 @@ For Tigon revision 5 and later:
   Memory Read Multiple in place of Memory Read Line for DMA reads.
 - **Established.** The DMA maximum fields (PCI State bits 7 to 5 for writes, 4 to 2 for reads) use the
   same list of boundaries: disable, 4 or 8, 16, 32, 64, 128, 256 and 1k (Alteon p. 77).
+- **Established.** Bit 16 enables a PCI retry of target accesses to the FIFO when the FIFO cannot complete them ("not used for normal operation"), bits 15 to 8
+  are the minimum number of PCI words a DMA channel keeps the bus before the other channel may have it, and bit 1 selects a non-standard PCI command that gives
+  the transfer length (Alteon p. 77; the PCI interface chapter was not read for bit 1). IRIX's value `0x760600b4` leaves all three clear.
 - **Software expectation.** The manual gives the list without numeric codes. Reading the field value five as 128 bytes comes from the Linux acenic driver (drivers/net/acenic.h v2.4.37, lines 236 to 249), which also matches the `0xa0` write and `0x14` read maximum bits in IRIX's PCI State value; the mapping from field value to byte count is not in a card document.
 - **Established.** Writing PCI State bit 20 from revision 5 forces 32-bit PCI operation, as in the
   bus-width section above. The manual says every PCI State bit is zero at reset and that the Miscellaneous
   Host Control reset leaves the register alone (Alteon p. 77).
+- **Established** (Alteon section 9.6, pp. 81 to 87). The host DMA registers sit at `0x080` to `0x0bb`: write and read host address (64-bit pairs; only the low
+  32 bits count, so one transfer cannot cross a 4 GiB boundary), a 16-bit length (at most 65535 bytes; a zero length with the low three host address bits zero
+  completes at once), a 23-bit local address (the first 8 MB of card memory) and a 16-bit checksum total for each channel. The firmware drives them; the IRIX driver never touches them.
+  The manual's ordering rules disagree: the state register "must be written prior to" the length register (pp. 82 and 84), but the length "should be initialized after
+  both of the host and local addresses are written, but before the DMA is activated" (p. 85), and activation is the state register's Active bit. **Unknown:** the order
+  of the Active write against the length write on silicon; settled by a firmware reference or a bus capture of the firmware's DMA setup.
 
 ## Host mailboxes
 
 - **Established.** The mailbox area is 256 bytes at 0x500 to 0x5ff, holding 32 eight-byte locations
   (Alteon p. 62, Table 19; p. 21; p. 111). The architecture chapter says a write to the upper half of a location
   raises an event to the internal processor, naming the location, with a separate event bit per location (Alteon p. 21).
-  The register chapter says the opposite: a host write to the least significant word sets the event bit and the most
-  significant word can be written without an event (Alteon p. 111, section 9.12.3). The manual contradicts itself.
-  The Linux acenic driver (drivers/net/acenic.h v2.4.37) writes its producer indexes to the word at offset 4 of
-  each location, which supports the register chapter if the least significant word is at the higher address.
-  That reading is **inferred**; the unit lists 0x504 as the event word of mailbox 0 on that basis.
+  The Mailbox Event register text agrees: only writes to the second half of a location set an event (p. 79, section 9.5.9).
+  The register chapter words it by significance: a host write to the least significant word sets the event bit and the most
+  significant word can be written without an event (p. 111, section 9.12.3). The three statements agree if a mailbox is a big-endian 64-bit field (the manual calls the adapter
+  "naturally big endian", pp. 82 and 85), which puts the least significant word at the higher address; the manual never states that placement for mailboxes. The Linux acenic driver
+  (drivers/net/acenic.h v2.4.37) writes its producer indexes to the word at offset 4 of each location, which matches that reading. It is **inferred**, and the unit lists 0x504 as the event
+  word of mailbox 0 on that basis. Not stated: whether the target word-swap bit of Miscellaneous Host Control (bit 5) moves the word that latches; the drivers set it and still write offset 4.
 - **Software expectation** (IRIX source, mailbox macros; driver object, `eg_docmd`, `eg_transmit`, `eg_fill_std`, `eg_fill_jmb`).
   The eg driver uses the word at offset 4 of each location it touches, matching the Linux driver: mailbox 0
   (0x504) interrupt mask and acknowledge, mailbox 1 (0x50c) command producer, mailbox 2 (0x514) send producer,
@@ -131,8 +141,9 @@ For Tigon revision 5 and later:
   5 as Tigon I and 6 as Tigon II, while the manual's Table 28 (p. 73) defines that field as gate-array release 3 (Chip
   Express), 4 (LSI gate array) and 5 (LSI standard cell) and lists no 6. Which value the SGI board reports would settle it,
   and whether the per-ring receive-producer mailboxes exist.
-- **Unknown.** Reset values of Miscellaneous Local Control, the general communication block and the mailboxes on the
-  selected revision (only the chip-revision nibble is sourced). The on-card SRAM size of the SGI board (512 KB, 1 MB or
+- **Unknown.** Reset values of the general communication block and the mailboxes (the manual gives none), of Miscellaneous Host Control (only the read-only gate-array field is
+  defined) and of the CPU A State bits other than ROM fail. Miscellaneous Local Control and PCI State are zero at reset (pp. 74 and 77, established; see [Reset values](#reset-values))
+  and the receive clock select of Miscellaneous Configuration is 11 (p. 75). The on-card SRAM size of the SGI board (512 KB, 1 MB or
   2 MB) is unknown; IRIX sets the bank size to 512 KB (a bank size, not the memory amount).
 - **Unknown.** The exact command and event opcode set the SGI `eg` firmware uses against the BSD/Linux set: the public
   interface is the same specification, but the SGI firmware image is its own build.
@@ -243,6 +254,9 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   firmware runs, the boot ROM clears CPU State bit 4 once it has loaded firmware from the serial EEPROM or flash;
   the driver reads it one second after reset. After start, the firmware posts the firmware-operational event
   and moves the host-memory producer word. Nothing else is needed to bring the card up.
+- **Established** (Alteon section 3.12, Table 8, p. 32). The boot ROM reads a magic value at serial EEPROM offset `0x10`, then four words and a CRC (at `0x20`), loads the code and clears ROM fail;
+  if that fails it repeats the sequence on the flash space, and it halts if both fail. From revision 5 it also leaves a progress code at local address `0xC03FFC` (1 reading EEPROM, 2 reading flash, 3 neither
+  found, 4 CRC failed, 5 loading, 6 finished with ROM fail cleared). Revision 4 and earlier have the ROM fail bit without the progress code. The shipped driver reads only ROM fail (see Firmware-up).
 - **Software expectation.** The event does not depend on receive or send coalescing. The driver writes the
   coalescing parameters and the general information block before it starts the processor.
 - **Software expectation.** The driver does not use a status tag. That is a later Broadcom feature. Interrupt gating
@@ -529,7 +543,7 @@ forms and `PROMISC_SET` and `_UNSET`, none of them jumbo.
 
 ## Reset values
 
-Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, the Miscellaneous Host Control hard-reset bit or the watchdog, does not alter the register file or the internal scratch pad, though later ROM code changes some of their locations. A reset halts the second processor, and only the processor with ROM code runs. Every PCI State bit is zero at reset and the Miscellaneous Host Control reset leaves that register alone. The watchdog is disabled after a reset. The register-by-register values are the tables in the manual; the registers the IRIX driver programs and their addresses are in [registers.md](registers.md).
+Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, the Miscellaneous Host Control hard-reset bit or the watchdog, does not alter the register file or the internal scratch pad, though later ROM code changes some of their locations. A reset halts the second processor, and only the processor with ROM code runs. Every PCI State bit is zero at reset and the Miscellaneous Host Control reset leaves that register alone. The watchdog is disabled after a reset. The manual states these register values: Miscellaneous Local Control all zero (p. 74), PCI State all zero (p. 77; bit 20 still has to follow the bus, see above), Miscellaneous Configuration receive clock select 11 so that the RClk1 pin needs a clock (p. 75), CPU A State ROM fail set (p. 99) and the Ethernet SERDES configuration `0x01DB` (p. 107). The register-by-register values are the tables in the manual; the registers the IRIX driver programs and their addresses are in [registers.md](registers.md).
 
 ## Error behaviour
 
@@ -685,18 +699,19 @@ Checklist: complete
 |---|---|
 | When after reset bit 20 shows the host-selected width | A manual revision that defines the point, or a capture with a stated reset sequence |
 | Which Origin 300 slots supply the 64-bit host indication | A board wiring document, or a physical transaction capture |
+| Order of the DMA state write that sets Active against the length write | A firmware reference, or a bus capture of the firmware's DMA setup |
 | What the descriptor word swap bit swaps exactly | The Host/NIC software interface definition, or a trace in the held 12.4.3 image of where the firmware tests the descriptor flag word (not traced) |
 | Swap bits in the slot's Device register when the eg driver maps | A PROM listing of the Device setup, or a register read after the PROM has run |
 | Which ring-control-block fields set the standard and mini routing thresholds | The ring-control-block read in the 12.4.3 image (the routing itself is under [Receive rings with nothing posted](#receive-rings-with-nothing-posted)), or a capture of a mixed-size receive |
 | The EEPROM contents of the SGI board | A capture of its serial EEPROM |
 | Which Tigon revision the board's card is (the model presents revision 6; IRIX is built for 5; the shipped firmware image is labelled Tigon II) | A read of Miscellaneous Host Control bits 31 to 28 and the PCI revision byte on a real board |
 | Word placement of a 64-bit data phase with the DMA word swap off, and the board's data-phase width in an Origin 300 slot | A PCI trace of one DMA with distinct words on a real board, or a firmware reference for the mode word |
-| Which word of an eight-byte mailbox latches the event (the manual contradicts itself; the page's reading is inferred from Linux) | A PCI-level write of each word on a real board, watching the processor's event bit, or the Host/NIC interface definition |
+| Which word of an eight-byte mailbox latches the event (three manual statements agree if the mailbox is a big-endian doubleword; whether the target word-swap bit moves it is not stated) | A PCI-level write of each word on a real board, watching the processor's event bit, or the Host/NIC interface definition |
 | Whether link-up is posted without a driver request and when it lands against firmware-up (the model posts it after the driver's negotiation request) | Host-memory capture of the event ring from reset on a real board with the link already up |
 | The error event's second word and the other error codes (invalid command is decoded under [Error behaviour](#error-behaviour)) | The Host/NIC definition, or provoking a fault on a real board and reading the event |
 | What the firmware does with a frame whose ring has no buffer, and which counter moves | Read the counter block while a driver stops replenishing one ring on a real board |
 | How often the firmware refreshes the head of the statistics block, and whether it writes the interface type, description, last-change, high-speed and promiscuous fields | Sample the host block at fixed intervals against known traffic on a real board |
-| Reset values of Miscellaneous Local Control, the general communication block and the mailboxes; the on-card SRAM size | A register and SRAM dump taken straight after a hard reset on a real board, before the driver loads firmware |
+| Reset values of Miscellaneous Host Control, Miscellaneous Configuration (except the receive clock select), the general communication block and the mailboxes; the on-card SRAM size | A register and SRAM dump taken straight after a hard reset on a real board, before the driver loads firmware |
 | The shipped 6.5.30 firmware's opcode set (the 12.4.3 image's command set is in [Error behaviour](#error-behaviour)); the event opcodes it posts | Extract the image from the shipped `egconfig` and compare, or decode the image's event-posting sites |
 | Whether the board's SRAM is synchronous and whether the firmware avoids the three Tigon II errata | The SRAM part number on the board, or the firmware's DMA setup in the extracted image |
 

@@ -2,7 +2,7 @@
 <!-- generated from devices/tigon/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5ff5ec6069d90fee3ba50bd2a7115512161496b4511c99c0c562dee13adde267 -->
+<!-- input sha256 2abdc7ac8338b9b9b070e384dc111fd58883636959a17c2d8f8cf1f3e35b04cd -->
 <genxml unit="tigon" prefix="TIGON" title="Alteon Tigon PCI/Gigabit Ethernet controller (SGI IRIS Gigabit Ethernet board)">
   <doc>Offsets are byte offsets in the chip's PCI memory window, as the manual's register tables give them. Fields are the bit positions the register descriptions name. Grades say how each item was derived: established means read in the Alteon Tigon/PCI Ethernet Controller manual, revision 1.04, or, where an item's from line says so, read in the IRIX eg driver (public IRIX source and the shipped driver object); inferred means a public driver's use or a reading the manual does not state. Reset values come only from the manual's reset statements. Nothing here was measured on a board. The prose and the sources the register rules rest on are in devices/tigon/README.md.</doc>
   <struct name="MISC_HOST_CTL" size="4" grade="established" register="yes" offset="0x40" access="rw" reset="unknown">
@@ -17,14 +17,43 @@
   </struct>
   <struct name="MISC_LOCAL_CONTROL" size="4" grade="established" register="yes" offset="0x44" access="rw" reset="0x0">
     <doc>Miscellaneous Local Control. The IRIX eg driver sets the SRAM bank size field to 512 KB at start-up and uses the four serial EEPROM bits to clock the station address out of the card.</doc>
+    <field name="pci_interrupt_attn" start="27" size="1" type="uint" grade="established"/>
+    <field name="uart_rx_overrun" start="26" size="1" type="uint" grade="established"/>
+    <field name="uart_rx_ready" start="25" size="1" type="uint" grade="established"/>
+    <field name="uart_tx_done" start="24" size="1" type="uint" grade="established"/>
     <field name="eeprom_data_in" start="23" size="1" type="uint" grade="established"/>
     <field name="eeprom_data_out" start="22" size="1" type="uint" grade="established"/>
     <field name="eeprom_data_out_enable" start="21" size="1" type="uint" grade="established"/>
     <field name="eeprom_clock_out" start="20" size="1" type="uint" grade="established"/>
+    <field name="mii_data_in" start="19" size="1" type="uint" grade="established"/>
+    <field name="mii_data_out" start="18" size="1" type="uint" grade="established"/>
+    <field name="mii_data_out_enable" start="17" size="1" type="uint" grade="established"/>
+    <field name="mii_clock_out" start="16" size="1" type="uint" grade="established"/>
+    <field name="misc_pin_out" start="14" size="2" type="uint" grade="established"/>
+    <field name="misc_pin_out_enable" start="12" size="2" type="uint" grade="established"/>
+    <field name="misc_pin_in" start="10" size="2" type="uint" grade="established"/>
     <field name="sram_bank_size" start="8" size="2" type="uint" grade="established"/>
+    <field name="misc_out_2" start="7" size="1" type="uint" grade="established"/>
+    <field name="traffic_led" start="6" size="1" type="uint" grade="established"/>
+    <field name="link_led" start="5" size="1" type="uint" grade="established"/>
+    <field name="enable_flash_writes" start="4" size="1" type="uint" grade="established"/>
+    <field name="fast_flash" start="3" size="1" type="uint" grade="established"/>
     <field name="set_interrupt" start="2" size="1" type="uint" grade="established"/>
     <field name="clear_interrupt" start="1" size="1" type="uint" grade="established"/>
     <field name="interrupt_state" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="MISC_CONFIG" size="4" grade="established" register="yes" offset="0x50" access="rw" reset="unknown">
+    <doc>Miscellaneous Configuration, an extension of Miscellaneous Local Control for the timer and UART. The only stated reset value is the receive clock select, 11 (the RClk1 pin must carry a clock). The IRIX eg driver writes only the synchronous SRAM timing bit, so its receive clock select is 00 (internal SERDES).</doc>
+    <field name="tx_clock_output_enable" start="28" size="1" type="uint" grade="established"/>
+    <field name="tx_clock_select" start="26" size="2" type="uint" grade="established"/>
+    <field name="rx_clock_select" start="24" size="2" type="uint" grade="established"/>
+    <field name="sync_sram" start="20" size="1" type="uint" grade="established"/>
+    <field name="split_mailbox_events" start="19" size="1" type="uint" grade="established"/>
+    <field name="pci_interrupt_input_enable" start="18" size="1" type="uint" grade="established"/>
+    <field name="uart_serial_input" start="17" size="1" type="uint" grade="established"/>
+    <field name="uart_local_clock" start="16" size="1" type="uint" grade="established"/>
+    <field name="uart_half_bit_timer" start="8" size="8" type="uint" grade="established"/>
+    <field name="timer_prescaler" start="0" size="7" type="uint" grade="established"/>
   </struct>
   <struct name="PCI_STATE" size="4" grade="established" register="yes" offset="0x5c" access="rw" reset="0x0">
     <doc>PCI State. All bits are zero at reset. The Miscellaneous Host Control reset does not change this register. Bit 20 and the bits under it are the ones the host-bus rules turn on.</doc>
@@ -37,31 +66,111 @@
     <field name="pci_66mhz_bus" start="19" size="1" type="uint" grade="established"/>
     <field name="no_word_swap_dma" start="18" size="1" type="uint" grade="established"/>
     <field name="use_mem_read_multiple" start="17" size="1" type="uint" grade="established"/>
+    <field name="fifo_retry_enable" start="16" size="1" type="uint" grade="established"/>
+    <field name="min_dma" start="8" size="8" type="uint" grade="established"/>
     <field name="dma_write_max" start="5" size="3" type="uint" grade="established"/>
     <field name="dma_read_max" start="2" size="3" type="uint" grade="established"/>
+    <field name="provide_length" start="1" size="1" type="uint" grade="established"/>
     <field name="force_reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="WINDOW_BASE" size="4" grade="established" register="yes" offset="0x68" access="rw" reset="unknown">
     <doc>Window Base Address, the card-local address that the 2 KB memory window shows; the low 11 bits are ignored for window use. The eg driver parks it at the send ring pointer address (hex 3800) after each firmware download or EEPROM read and moves it to load firmware text, rodata and data. The manual gives no reset value.</doc>
   </struct>
+  <struct name="DMA_WRITE_HOST_ADDR_HIGH" size="4" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
+    <doc>DMA Write Host Address, bits 63 to 32. A plain register, not a counter; if zero only a single address cycle is used. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_WRITE_HOST_ADDR_LOW" size="4" grade="established" register="yes" offset="0x84" access="rw" reset="unknown">
+    <doc>DMA Write Host Address, bits 31 to 0: the counter pointing at the next host location to be written. Its low three bits and those of the local address decide whether byte alignment is needed. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_READ_HOST_ADDR_HIGH" size="4" grade="established" register="yes" offset="0x90" access="rw" reset="unknown">
+    <doc>DMA Read Host Address, bits 63 to 32. A plain register, not a counter. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_READ_HOST_ADDR_LOW" size="4" grade="established" register="yes" offset="0x94" access="rw" reset="unknown">
+    <doc>DMA Read Host Address, bits 31 to 0: the counter pointing at the next host location to be read. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_READ_LENGTH" size="4" grade="established" register="yes" offset="0x9c" access="rw" reset="unknown">
+    <doc>DMA Read Length: a 16-bit byte counter (upper 16 bits unused), at most 65535 bytes per DMA. Initialise it after both addresses and before activating the DMA; do not write it during an active DMA. The DMA ends when it reaches zero and the FIFO has drained. A zero length with the low three host address bits zero completes at once. The manual gives no reset value.</doc>
+  </struct>
   <struct name="DMA_WRITE_STATE" size="4" grade="established" register="yes" offset="0xa0" access="rw" reset="unknown">
     <doc>DMA Write State, the state of the write channel that moves data from the card to the host. The manual gives no reset value.</doc>
+    <field name="fifo_local_error" start="31" size="1" type="uint" grade="established"/>
+    <field name="fifo_underrun" start="30" size="1" type="uint" grade="established"/>
+    <field name="fifo_overrun" start="29" size="1" type="uint" grade="established"/>
+    <field name="host_address_overflow" start="27" size="1" type="uint" grade="established"/>
+    <field name="pci_parity_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="pci_master_abort" start="25" size="1" type="uint" grade="established"/>
+    <field name="pci_target_abort" start="24" size="1" type="uint" grade="established"/>
+    <field name="dma_progress" start="23" size="1" type="uint" grade="established"/>
+    <field name="set_interrupt" start="21" size="1" type="uint" grade="established"/>
+    <field name="no_pci_mastering" start="20" size="1" type="uint" grade="established"/>
+    <field name="update_receive_producer" start="19" size="1" type="uint" grade="established"/>
+    <field name="byte_bucket" start="18" size="1" type="uint" grade="established"/>
+    <field name="disable_producer_compare" start="17" size="1" type="uint" grade="established"/>
+    <field name="valid_words" start="12" size="5" type="uint" grade="established"/>
+    <field name="save_checksum" start="11" size="1" type="uint" grade="established"/>
+    <field name="clear_checksum" start="10" size="1" type="uint" grade="established"/>
+    <field name="enable_checksum" start="9" size="1" type="uint" grade="established"/>
+    <field name="threshold" start="4" size="5" type="uint" grade="established"/>
     <field name="force_32bit_pci" start="3" size="1" type="uint" grade="established"/>
     <field name="dma_active" start="2" size="1" type="uint" grade="established"/>
     <field name="dma_no_swap" start="1" size="1" type="uint" grade="established"/>
     <field name="dma_reset" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="DMA_WRITE_LOCAL_ADDR" size="4" grade="established" register="yes" offset="0xa4" access="rw" reset="unknown">
+    <doc>DMA Write Local Address: a 23-bit counter into the first 8 MB of local memory, where data is read from. Does not change the receive or transmit consumer indexes. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_WRITE_CHECKSUM" size="4" grade="established" register="yes" offset="0xa8" access="rw" reset="unknown">
+    <doc>DMA Write TCP/IP Checksum: 16-bit checksum total of data entering the FIFO from local memory. Cleared by writing zero or by a clear bit in the state register. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_WRITE_LENGTH" size="4" grade="established" register="yes" offset="0xac" access="rw" reset="unknown">
+    <doc>DMA Write Length: a 16-bit byte counter, same rules as the read length. The manual gives no reset value.</doc>
   </struct>
   <struct name="DMA_READ_STATE" size="4" grade="established" register="yes" offset="0xb0" access="rw" reset="unknown">
     <doc>DMA Read State, the state of the read channel that moves data from the host to the card. The manual gives no reset value.</doc>
+    <field name="fifo_local_error" start="31" size="1" type="uint" grade="established"/>
+    <field name="fifo_underrun" start="30" size="1" type="uint" grade="established"/>
+    <field name="fifo_overrun" start="29" size="1" type="uint" grade="established"/>
+    <field name="host_address_overflow" start="27" size="1" type="uint" grade="established"/>
+    <field name="pci_parity_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="pci_master_abort" start="25" size="1" type="uint" grade="established"/>
+    <field name="pci_target_abort" start="24" size="1" type="uint" grade="established"/>
+    <field name="dma_progress" start="23" size="1" type="uint" grade="established"/>
+    <field name="no_pci_mastering" start="20" size="1" type="uint" grade="established"/>
+    <field name="invert_checksum" start="19" size="1" type="uint" grade="established"/>
+    <field name="byte_bucket" start="18" size="1" type="uint" grade="established"/>
+    <field name="update_transmit_producer" start="17" size="1" type="uint" grade="established"/>
+    <field name="empty_words" start="12" size="5" type="uint" grade="established"/>
+    <field name="save_checksum" start="11" size="1" type="uint" grade="established"/>
+    <field name="clear_checksum" start="10" size="1" type="uint" grade="established"/>
+    <field name="enable_checksum" start="9" size="1" type="uint" grade="established"/>
+    <field name="threshold" start="4" size="5" type="uint" grade="established"/>
     <field name="force_32bit_pci" start="3" size="1" type="uint" grade="established"/>
     <field name="dma_active" start="2" size="1" type="uint" grade="established"/>
     <field name="dma_no_swap" start="1" size="1" type="uint" grade="established"/>
     <field name="dma_reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
+  <struct name="DMA_READ_LOCAL_ADDR" size="4" grade="established" register="yes" offset="0xb4" access="rw" reset="unknown">
+    <doc>DMA Read Local Address: a 23-bit counter into the first 8 MB of local memory, where data is written. Does not change the receive or transmit producer indexes. The manual gives no reset value.</doc>
+  </struct>
+  <struct name="DMA_READ_CHECKSUM" size="4" grade="established" register="yes" offset="0xb8" access="rw" reset="unknown">
+    <doc>DMA Read TCP/IP Checksum: 16-bit checksum total of data entering local memory from the FIFO; reads inverted when the Invert Checksum bit of the read state register is set. The manual gives no reset value.</doc>
+  </struct>
   <struct name="CPU_STATE" size="4" grade="established" register="yes" offset="0x140" access="rw" reset="unknown">
     <doc>CPU A State. The eg driver halts the processor before loading firmware, writes the start address to the CPU A program counter, clears halt to start it, and one second after a reset tests the ROM fail bit to decide whether the card passed its own start-up. The manual gives no reset value for the whole register; the ROM fail bit alone is stated to be set by reset.</doc>
+    <field name="bad_memory_alignment" start="24" size="1" type="uint" grade="established"/>
+    <field name="invalid_instruction_fetch" start="23" size="1" type="uint" grade="established"/>
+    <field name="invalid_data_fetch" start="22" size="1" type="uint" grade="established"/>
+    <field name="page0_instruction_reference" start="21" size="1" type="uint" grade="established"/>
+    <field name="page0_data_reference" start="20" size="1" type="uint" grade="established"/>
+    <field name="invalid_instruction" start="19" size="1" type="uint" grade="established"/>
+    <field name="halt_instruction_executed" start="18" size="1" type="uint" grade="established"/>
+    <field name="hardware_breakpoint" start="17" size="1" type="uint" grade="established"/>
     <field name="halt_cpu" start="16" size="1" type="uint" grade="established"/>
+    <field name="flush_icache" start="15" size="1" type="uint" grade="established"/>
+    <field name="enable_watchdog" start="5" size="1" type="uint" grade="established"/>
     <field name="rom_fail" start="4" size="1" type="uint" grade="established"/>
+    <field name="enable_dcache" start="3" size="1" type="uint" grade="established"/>
+    <field name="enable_page0_halt" start="2" size="1" type="uint" grade="established"/>
     <field name="single_step" start="1" size="1" type="uint" grade="established"/>
     <field name="reset_cpu" start="0" size="1" type="uint" grade="established"/>
   </struct>

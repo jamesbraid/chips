@@ -1,7 +1,7 @@
 <!-- generated from devices/tigon/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5ff5ec6069d90fee3ba50bd2a7115512161496b4511c99c0c562dee13adde267 -->
+<!-- input sha256 2abdc7ac8338b9b9b070e384dc111fd58883636959a17c2d8f8cf1f3e35b04cd -->
 
 # Alteon Tigon PCI/Gigabit Ethernet controller (SGI IRIS Gigabit Ethernet board)
 
@@ -17,10 +17,21 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|---|---|---|
 | `misc_host_ctl` | 0x40 | rw | 32 |  |  | unknown | established |  |
 | `misc_local_control` | 0x44 | rw | 32 |  |  | 0x0 | established |  |
+| `misc_config` | 0x50 | rw | 32 |  |  | unknown | established |  |
 | `pci_state` | 0x5c | rw | 32 |  |  | 0x0 | established |  |
 | `window_base` | 0x68 | rw | 32 |  |  | unknown | established |  |
+| `dma_write_host_addr_high` | 0x80 | rw | 32 |  |  | unknown | established |  |
+| `dma_write_host_addr_low` | 0x84 | rw | 32 |  |  | unknown | established |  |
+| `dma_read_host_addr_high` | 0x90 | rw | 32 |  |  | unknown | established |  |
+| `dma_read_host_addr_low` | 0x94 | rw | 32 |  |  | unknown | established |  |
+| `dma_read_length` | 0x9c | rw | 32 |  |  | unknown | established |  |
 | `dma_write_state` | 0xa0 | rw | 32 |  |  | unknown | established |  |
+| `dma_write_local_addr` | 0xa4 | rw | 32 |  |  | unknown | established |  |
+| `dma_write_checksum` | 0xa8 | rw | 32 |  |  | unknown | established |  |
+| `dma_write_length` | 0xac | rw | 32 |  |  | unknown | established |  |
 | `dma_read_state` | 0xb0 | rw | 32 |  |  | unknown | established |  |
+| `dma_read_local_addr` | 0xb4 | rw | 32 |  |  | unknown | established |  |
+| `dma_read_checksum` | 0xb8 | rw | 32 |  |  | unknown | established |  |
 | `cpu_state` | 0x140 | rw | 32 |  |  | unknown | established |  |
 | `mailbox_0_low` | 0x504 | rw | 32 |  |  | unknown | inferred |  |
 | `mailbox_1_low` | 0x50c | rw | 32 |  |  | unknown | established |  |
@@ -67,14 +78,47 @@ Miscellaneous Local Control. The IRIX eg driver sets the SRAM bank size field to
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 27 | `pci_interrupt_attn` | established |  |  | PCI IntA asserted interrupt, useful for detecting interrupts from external devices. Read-write; first implemented in Tigon revision 5. |
+| 26 | `uart_rx_overrun` | established |  |  | UART receive FIFO (2 bytes) overran and the oldest byte was dropped. |
+| 25 | `uart_rx_ready` | established |  |  | UART receive has a byte available. |
+| 24 | `uart_tx_done` | established |  |  | UART transmit finished sending a byte and is ready for another. |
 | 23 | `eeprom_data_in` | established |  |  | Read-only. Level on the serial EEPROM data pin. The driver samples it in the middle of each high clock to read data bits and to see the EEPROM acknowledge (low). |
 | 22 | `eeprom_data_out` | established |  |  | Value driven on the serial EEPROM data pin while the output is enabled. |
 | 21 | `eeprom_data_out_enable` | established |  |  | When one, the chip drives the data pin with the data-out bit; when zero the pin is an input so the EEPROM can answer. |
 | 20 | `eeprom_clock_out` | established |  |  | Drives the serial EEPROM clock pin directly. |
+| 19 | `mii_data_in` | established |  |  | Read-only. Input from the bidirectional MII management data pin. |
+| 18 | `mii_data_out` | established |  |  | Value driven on the MII management data pin when the output is enabled. |
+| 17 | `mii_data_out_enable` | established |  |  | When set, the chip drives the MII management data output. |
+| 16 | `mii_clock_out` | established |  |  | Directly controls the MII management clock output pin. |
+| 15:14 | `misc_pin_out` | established |  |  | Outputs for Misc. Pins 1 and 0, defined by board design. Tigon revision 4 called these outputs LAddr[22:21]. |
+| 13:12 | `misc_pin_out_enable` | established |  |  | When set, the chip drives the Misc. Pin outputs. First implemented in Tigon revision 5. |
+| 11:10 | `misc_pin_in` | established |  |  | Input from the bidirectional Misc. Pins. First implemented in Tigon revision 5. |
 | 9:8 | `sram_bank_size` | established |  |  | Size of each SRAM bank: 0 disabled, 1 for 1 MB, 2 for 512 KB, 3 for 256 KB. The value 2 is first implemented in Tigon revision 5. The eg driver selects 2 and writes no other bit of this register at start-up. |
+| 7 | `misc_out_2` | established |  |  | Misc_Out[2], defined by board design. Tigon revision 4 uses it for PHY loopback. |
+| 6 | `traffic_led` | established |  |  | Controls the Traffic LED. |
+| 5 | `link_led` | established |  |  | Controls the Link LED. |
+| 4 | `enable_flash_writes` | established |  |  | Enables writing to the flash region. |
+| 3 | `fast_flash` | established |  |  | Flash region uses fast one-cycle accesses. |
 | 2 | `set_interrupt` | established |  |  | Write-only. Writing one sets the host PCI interrupt IntA. |
 | 1 | `clear_interrupt` | established |  |  | Write-only. Writing one clears the host PCI interrupt IntA. |
 | 0 | `interrupt_state` | established |  |  | Read-only. Reflects the state of the PCI IntA pin. |
+
+### Register `misc_config`
+
+Miscellaneous Configuration, an extension of Miscellaneous Local Control for the timer and UART. The only stated reset value is the receive clock select, 11 (the RClk1 pin must carry a clock). The IRIX eg driver writes only the synchronous SRAM timing bit, so its receive clock select is 00 (internal SERDES).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 28 | `tx_clock_output_enable` | established |  |  | Transmit clock output enable. |
+| 27:26 | `tx_clock_select` | established |  |  | Transmit MAC clock source: 0 no external SERDES (TClk_in 62.5 MHz), 1 MII (RClk0 2.5 or 25 MHz), 2 external SERDES (125 MHz), 3 GMII (125 MHz). Set before resetting the MAC. |
+| 25:24 | `rx_clock_select` | established |  |  | Receive MAC clock source: 0 internal SERDES, 1 GMII (RClk1 125 MHz), 2 external SERDES (62.5 MHz), 3 MII (2.5 or 25 MHz). Reset value 3. Set before resetting the MAC. |
+| 20 | `sync_sram` | established |  |  | Enables synchronous SRAM timing. The IRIX eg driver sets it. |
+| 19 | `split_mailbox_events` | established |  |  | Lower 16 mailbox events go to Mailbox Event A and upper 16 to Mailbox Event B. First implemented in Tigon revision 5. |
+| 18 | `pci_interrupt_input_enable` | established |  |  | Enables the PCI interrupt input attention (Miscellaneous Local Control bit 27). First implemented in Tigon revision 5. |
+| 17 | `uart_serial_input` | established |  |  | Read-only. Reflects the UART serial input pin. First implemented in Tigon revision 5. |
+| 16 | `uart_local_clock` | established |  |  | Forces the UART to send and receive each bit for one local clock cycle. |
+| 15:8 | `uart_half_bit_timer` | established |  |  | Timer advances per UART half bit: 0x34 for 9600 baud, 0x1d for 19200, 0x0d for 38400 at a one-microsecond timer. |
+| 6:0 | `timer_prescaler` | established |  |  | Local clock frequency in MHz minus one for each advance of the Timer (47 for 48 MHz, 99 for 100 MHz). |
 
 ### Register `pci_state`
 
@@ -91,13 +135,36 @@ PCI State. All bits are zero at reset. The Miscellaneous Host Control reset does
 | 19 | `pci_66mhz_bus` | established |  |  | Read-only. One when the bus runs between 33 and 66 MHz, zero for 33 MHz or less. Before Tigon revision 5 this bit behaved like bit 18, for the write DMA channel only. |
 | 18 | `no_word_swap_dma` | established |  |  | Disables word swapping for all DMA transactions. Before Tigon revision 5 it affected only the read DMA channel. |
 | 17 | `use_mem_read_multiple` | established |  |  | Uses the Memory Read Multiple PCI command in place of Memory Read Line for DMA reads. |
+| 16 | `fifo_retry_enable` | established |  |  | Enables a PCI retry response to target accesses to the FIFO when the FIFO cannot complete the operation. Not used for normal operation. |
+| 15:8 | `min_dma` | established |  |  | Minimum number of PCI words each DMA channel keeps the bus before the other channel may use it, instead of alternating per burst. |
 | 7:5 | `dma_write_max` | established |  |  | Forces termination of PCI write operations at a byte boundary. Boundaries the manual lists: disable, 4 or 8 (one bus width), 16, 32, 64, 128, 256, 1k. The manual gives no numeric encodings; the public Linux Alteon driver (v2.4.37) defines the write limits as 0x01 through 0x07 shifted into bits 7 to 5, which puts 128 bytes at encoding five. |
 | 4:2 | `dma_read_max` | established |  |  | Forces termination of PCI read operations at a byte boundary, with the same boundary list as the write field. The public Linux Alteon driver (v2.4.37) likewise puts 128 bytes at encoding five. |
+| 1 | `provide_length` | established |  |  | Use the non-standard PCI command that provides a transfer length indication. |
 | 0 | `force_reset` | established |  |  | Write-only and self-clearing. Forces an immediate reset of the PCI interface and loses its state. |
 
 ### Register `window_base`
 
 Window Base Address, the card-local address that the 2 KB memory window shows; the low 11 bits are ignored for window use. The eg driver parks it at the send ring pointer address (hex 3800) after each firmware download or EEPROM read and moves it to load firmware text, rodata and data. The manual gives no reset value.
+
+### Register `dma_write_host_addr_high`
+
+DMA Write Host Address, bits 63 to 32. A plain register, not a counter; if zero only a single address cycle is used. The manual gives no reset value.
+
+### Register `dma_write_host_addr_low`
+
+DMA Write Host Address, bits 31 to 0: the counter pointing at the next host location to be written. Its low three bits and those of the local address decide whether byte alignment is needed. The manual gives no reset value.
+
+### Register `dma_read_host_addr_high`
+
+DMA Read Host Address, bits 63 to 32. A plain register, not a counter. The manual gives no reset value.
+
+### Register `dma_read_host_addr_low`
+
+DMA Read Host Address, bits 31 to 0: the counter pointing at the next host location to be read. The manual gives no reset value.
+
+### Register `dma_read_length`
+
+DMA Read Length: a 16-bit byte counter (upper 16 bits unused), at most 65535 bytes per DMA. Initialise it after both addresses and before activating the DMA; do not write it during an active DMA. The DMA ends when it reaches zero and the FIFO has drained. A zero length with the low three host address bits zero completes at once. The manual gives no reset value.
 
 ### Register `dma_write_state`
 
@@ -105,10 +172,40 @@ DMA Write State, the state of the write channel that moves data from the card to
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 31 | `fifo_local_error` | established |  |  | Read-only. FIFO error on the local-memory side of the FIFO. |
+| 30 | `fifo_underrun` | established |  |  | Read-only. FIFO underrun; bit 31 says which side saw it. |
+| 29 | `fifo_overrun` | established |  |  | Read-only. FIFO overrun; bit 31 says which side saw it. |
+| 27 | `host_address_overflow` | established |  |  | Read-only. The host address incremented across a 32-bit address boundary. |
+| 26 | `pci_parity_error` | established |  |  | Read-only. PCI parity error during the host write. |
+| 25 | `pci_master_abort` | established |  |  | Read-only. The channel generated a PCI master abort. |
+| 24 | `pci_target_abort` | established |  |  | Read-only. The channel received a PCI target abort. |
+| 23 | `dma_progress` | established |  |  | Set when the channel writes any words to local memory. To clear it: read the state register, clear bit 2, write the result back. |
+| 21 | `set_interrupt` | established |  |  | Set the host interrupt when this DMA completes. First implemented in Tigon revision 5. |
+| 20 | `no_pci_mastering` | established |  |  | Blocks the channel from performing any PCI bus master operation. |
+| 19 | `update_receive_producer` | established |  |  | Before the DMA starts, update the receive buffer producer to the local address. |
+| 18 | `byte_bucket` | established |  |  | Send all data to the byte bucket, not to the PCI interface. |
+| 17 | `disable_producer_compare` | established |  |  | Disables the default pause when the local read pointer reaches the receive buffer producer. |
+| 16:12 | `valid_words` | established |  |  | Read-only. Number of valid 64-bit FIFO entries, up to 31; the normal empty value is 0. |
+| 11 | `save_checksum` | established |  |  | Save the checksum after the DMA completes, with Long-format descriptors. |
+| 10 | `clear_checksum` | established |  |  | Write-only. Clears the checksum before the DMA starts. |
+| 9 | `enable_checksum` | established |  |  | Enables checksum calculation on the data. |
+| 8:4 | `threshold` | established |  |  | Number of valid 64-bit FIFO entries before the channel requests the PCI bus; once the last word is in the FIFO the bus is requested until it empties. Must be 1 to 31; Tigon revision 5 maps 0 to 32 entries. |
 | 3 | `force_32bit_pci` | established |  |  | Forces PCI operation as if on a 32-bit bus. |
 | 2 | `dma_active` | established |  |  | Starts the channel. The hardware clears the bit when the DMA finishes. |
 | 1 | `dma_no_swap` | established |  |  | Disables the endian byte swap on data sent to the PCI bus. The swap is normally applied in groups of four bytes. The table's field text says data 'from the PCI bus', which the section's text contradicts for the write channel; the section text is followed here. |
 | 0 | `dma_reset` | established |  |  | Write-only. Clears the write FIFO and the write DMA. |
+
+### Register `dma_write_local_addr`
+
+DMA Write Local Address: a 23-bit counter into the first 8 MB of local memory, where data is read from. Does not change the receive or transmit consumer indexes. The manual gives no reset value.
+
+### Register `dma_write_checksum`
+
+DMA Write TCP/IP Checksum: 16-bit checksum total of data entering the FIFO from local memory. Cleared by writing zero or by a clear bit in the state register. The manual gives no reset value.
+
+### Register `dma_write_length`
+
+DMA Write Length: a 16-bit byte counter, same rules as the read length. The manual gives no reset value.
 
 ### Register `dma_read_state`
 
@@ -116,10 +213,35 @@ DMA Read State, the state of the read channel that moves data from the host to t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 31 | `fifo_local_error` | established |  |  | Read-only. FIFO error on the local-memory side of the FIFO. |
+| 30 | `fifo_underrun` | established |  |  | Read-only. FIFO underrun; bit 31 says which side saw it. |
+| 29 | `fifo_overrun` | established |  |  | Read-only. FIFO overrun; bit 31 says which side saw it. |
+| 27 | `host_address_overflow` | established |  |  | Read-only. The host address incremented across a 32-bit address boundary. |
+| 26 | `pci_parity_error` | established |  |  | Read-only. PCI parity error during the host read. |
+| 25 | `pci_master_abort` | established |  |  | Read-only. The channel generated a PCI master abort. |
+| 24 | `pci_target_abort` | established |  |  | Read-only. The channel received a PCI target abort. |
+| 23 | `dma_progress` | established |  |  | Set when the channel writes any words to local memory. To clear it: read the state register, clear bit 2, write the result back. |
+| 20 | `no_pci_mastering` | established |  |  | Blocks the channel from performing any PCI bus master operation. |
+| 19 | `invert_checksum` | established |  |  | Invert the checksum on reads of the checksum register. First implemented in Tigon revision 5. |
+| 18 | `byte_bucket` | established |  |  | Drop all data before writing to local memory. |
+| 17 | `update_transmit_producer` | established |  |  | When the DMA completes, write the local address to the transmit buffer producer register. |
+| 16:12 | `empty_words` | established |  |  | Read-only. Number of empty 64-bit FIFO entries, up to 31; the normal empty value is 0x1f. |
+| 11 | `save_checksum` | established |  |  | Save the checksum after the DMA completes, with Mini-format descriptors not in use. |
+| 10 | `clear_checksum` | established |  |  | Write-only. Clears the checksum before the DMA starts. |
+| 9 | `enable_checksum` | established |  |  | Enables checksum calculation on the data. |
+| 8:4 | `threshold` | established |  |  | Number of empty 64-bit FIFO entries before the channel requests the PCI bus. Must be 1 to 31; Tigon revision 5 maps 0 to 32 entries. |
 | 3 | `force_32bit_pci` | established |  |  | Forces PCI operation as if on a 32-bit bus. |
 | 2 | `dma_active` | established |  |  | Starts the channel. The hardware clears the bit when the DMA finishes. |
 | 1 | `dma_no_swap` | established |  |  | Disables the endian byte swap on data received from the PCI bus. The swap is normally applied in groups of four bytes. |
 | 0 | `dma_reset` | established |  |  | Write-only. Clears the read FIFO and the read DMA. |
+
+### Register `dma_read_local_addr`
+
+DMA Read Local Address: a 23-bit counter into the first 8 MB of local memory, where data is written. Does not change the receive or transmit producer indexes. The manual gives no reset value.
+
+### Register `dma_read_checksum`
+
+DMA Read TCP/IP Checksum: 16-bit checksum total of data entering local memory from the FIFO; reads inverted when the Invert Checksum bit of the read state register is set. The manual gives no reset value.
 
 ### Register `cpu_state`
 
@@ -127,8 +249,20 @@ CPU A State. The eg driver halts the processor before loading firmware, writes t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 24 | `bad_memory_alignment` | established |  |  | Read-only. A load or store ran with address bits 1:0 invalid for its width. |
+| 23 | `invalid_instruction_fetch` | established |  |  | Read-only. The program counter's upper two bits indicate flash or internal register access, or bits 29 to 24 are non-zero. |
+| 22 | `invalid_data_fetch` | established |  |  | Read-only. A data reference with bits 29 to 24 non-zero. |
+| 21 | `page0_instruction_reference` | established |  |  | Read-only. When enabled, the program counter is in the lower 128 bytes of SRAM. |
+| 20 | `page0_data_reference` | established |  |  | Read-only. When enabled, a data reference went to the lower 128 bytes of SRAM. |
+| 19 | `invalid_instruction` | established |  |  | Read-only. An invalid instruction was fetched. |
+| 18 | `halt_instruction_executed` | established |  |  | Read-only. The CPU halt instruction ran. |
+| 17 | `hardware_breakpoint` | established |  |  | Read-only. When enabled, the hardware breakpoint was reached. |
 | 16 | `halt_cpu` | established |  |  | Set by the host to halt the processor. The eg driver sets it before touching card memory and clears it (with single step) to start firmware. |
+| 15 | `flush_icache` | established |  |  | Write-only, self-clearing; flushes the instruction cache. First implemented in Tigon revision 5. |
+| 5 | `enable_watchdog` | established |  |  | Enables the watchdog reset state machine, used with the Watchdog Clear register. Disabled after a reset. |
 | 4 | `rom_fail` | established |  |  | Set by reset and cleared by the boot ROM after it has loaded code from the serial EEPROM or flash. The eg driver reads it one second after a reset and gives up on the card if it is still set. |
+| 3 | `enable_dcache` | established |  |  | Enables the data cache. |
+| 2 | `enable_page0_halt` | established |  |  | References to the first 128 bytes of SRAM force the CPU to halt. |
 | 1 | `single_step` | established |  |  | Advances the program counter one cycle. |
 | 0 | `reset_cpu` | established |  |  | Self-clearing. Resets the internal processor. |
 

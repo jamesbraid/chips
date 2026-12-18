@@ -36,6 +36,9 @@ from = "Alteon manual, Table 20 (offset 0x05c, printed p. 63) and Table 31, prin
 doc = "PCI State. All bits are zero at reset. The Miscellaneous Host Control reset does not change this register. Bit 20 and the bits under it are the ones the host-bus rules turn on."
 
 [registers.pci_state.fields]
+fifo_retry_enable = { bits = [16, 16], grade = "established", from = "Alteon manual, Table 31, printed p. 77", doc = "Enables a PCI retry response to target accesses to the FIFO when the FIFO cannot complete the operation. Not used for normal operation." }
+min_dma = { bits = [15, 8], grade = "established", from = "Alteon manual, Table 31, printed p. 77", doc = "Minimum number of PCI words each DMA channel keeps the bus before the other channel may use it, instead of alternating per burst." }
+provide_length = { bits = [1, 1], grade = "established", from = "Alteon manual, Table 31, printed p. 77", doc = "Use the non-standard PCI command that provides a transfer length indication." }
 default_pci_write_command = { bits = [31, 28], grade = "established", from = "Alteon manual, Table 31, printed p. 77", doc = "Command used for all PCI write transactions. The manual says it should normally be initialized to seven." }
 default_pci_read_command = { bits = [27, 24], grade = "established", from = "Alteon manual, Table 31, printed p. 77", doc = "Command used for PCI reads of fewer than three words. The manual says it should normally be initialized to six." }
 assert_all_pbe_on_writes = { bits = [23, 23], grade = "established", from = "Alteon manual, Table 31, printed p. 77", doc = "During DMA writes, drives all byte enables, which forces doubleword alignment without adjusting the channel addresses and lengths. Present from Tigon revision 5." }
@@ -59,6 +62,24 @@ from = "Alteon manual, Table 20 (offset 0x0a0, printed p. 63) and Table 35, prin
 doc = "DMA Write State, the state of the write channel that moves data from the card to the host. The manual gives no reset value."
 
 [registers.dma_write_state.fields]
+fifo_local_error = { bits = [31, 31], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. FIFO error on the local-memory side of the FIFO." }
+fifo_underrun = { bits = [30, 30], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. FIFO underrun; bit 31 says which side saw it." }
+fifo_overrun = { bits = [29, 29], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. FIFO overrun; bit 31 says which side saw it." }
+host_address_overflow = { bits = [27, 27], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. The host address incremented across a 32-bit address boundary." }
+pci_parity_error = { bits = [26, 26], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. PCI parity error during the host write." }
+pci_master_abort = { bits = [25, 25], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. The channel generated a PCI master abort." }
+pci_target_abort = { bits = [24, 24], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. The channel received a PCI target abort." }
+dma_progress = { bits = [23, 23], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Set when the channel writes any words to local memory. To clear it: read the state register, clear bit 2, write the result back." }
+no_pci_mastering = { bits = [20, 20], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Blocks the channel from performing any PCI bus master operation." }
+byte_bucket = { bits = [18, 18], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Send all data to the byte bucket, not to the PCI interface." }
+save_checksum = { bits = [11, 11], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Save the checksum after the DMA completes, with Long-format descriptors." }
+clear_checksum = { bits = [10, 10], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Write-only. Clears the checksum before the DMA starts." }
+enable_checksum = { bits = [9, 9], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Enables checksum calculation on the data." }
+threshold = { bits = [8, 4], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Number of valid 64-bit FIFO entries before the channel requests the PCI bus; once the last word is in the FIFO the bus is requested until it empties. Must be 1 to 31; Tigon revision 5 maps 0 to 32 entries." }
+set_interrupt = { bits = [21, 21], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Set the host interrupt when this DMA completes. First implemented in Tigon revision 5." }
+update_receive_producer = { bits = [19, 19], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Before the DMA starts, update the receive buffer producer to the local address." }
+disable_producer_compare = { bits = [17, 17], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Disables the default pause when the local read pointer reaches the receive buffer producer." }
+valid_words = { bits = [16, 12], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Read-only. Number of valid 64-bit FIFO entries, up to 31; the normal empty value is 0." }
 dma_active = { bits = [2, 2], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Starts the channel. The hardware clears the bit when the DMA finishes." }
 dma_no_swap = { bits = [1, 1], grade = "established", from = "Alteon manual, Table 35, printed p. 84; section 9.6.4 text, printed p. 85", doc = "Disables the endian byte swap on data sent to the PCI bus. The swap is normally applied in groups of four bytes. The table's field text says data 'from the PCI bus', which the section's text contradicts for the write channel; the section text is followed here." }
 force_32bit_pci = { bits = [3, 3], grade = "established", from = "Alteon manual, Table 35, printed p. 84", doc = "Forces PCI operation as if on a 32-bit bus." }
@@ -74,6 +95,23 @@ from = "Alteon manual, Table 20 (offset 0x0b0, printed p. 64) and Table 34, prin
 doc = "DMA Read State, the state of the read channel that moves data from the host to the card. The manual gives no reset value."
 
 [registers.dma_read_state.fields]
+fifo_local_error = { bits = [31, 31], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. FIFO error on the local-memory side of the FIFO." }
+fifo_underrun = { bits = [30, 30], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. FIFO underrun; bit 31 says which side saw it." }
+fifo_overrun = { bits = [29, 29], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. FIFO overrun; bit 31 says which side saw it." }
+host_address_overflow = { bits = [27, 27], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. The host address incremented across a 32-bit address boundary." }
+pci_parity_error = { bits = [26, 26], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. PCI parity error during the host read." }
+pci_master_abort = { bits = [25, 25], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. The channel generated a PCI master abort." }
+pci_target_abort = { bits = [24, 24], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. The channel received a PCI target abort." }
+dma_progress = { bits = [23, 23], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Set when the channel writes any words to local memory. To clear it: read the state register, clear bit 2, write the result back." }
+no_pci_mastering = { bits = [20, 20], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Blocks the channel from performing any PCI bus master operation." }
+byte_bucket = { bits = [18, 18], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Drop all data before writing to local memory." }
+save_checksum = { bits = [11, 11], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Save the checksum after the DMA completes, with Mini-format descriptors not in use." }
+clear_checksum = { bits = [10, 10], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Write-only. Clears the checksum before the DMA starts." }
+enable_checksum = { bits = [9, 9], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Enables checksum calculation on the data." }
+threshold = { bits = [8, 4], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Number of empty 64-bit FIFO entries before the channel requests the PCI bus. Must be 1 to 31; Tigon revision 5 maps 0 to 32 entries." }
+invert_checksum = { bits = [19, 19], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Invert the checksum on reads of the checksum register. First implemented in Tigon revision 5." }
+update_transmit_producer = { bits = [17, 17], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "When the DMA completes, write the local address to the transmit buffer producer register." }
+empty_words = { bits = [16, 12], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Read-only. Number of empty 64-bit FIFO entries, up to 31; the normal empty value is 0x1f." }
 dma_active = { bits = [2, 2], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Starts the channel. The hardware clears the bit when the DMA finishes." }
 dma_no_swap = { bits = [1, 1], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Disables the endian byte swap on data received from the PCI bus. The swap is normally applied in groups of four bytes." }
 force_32bit_pci = { bits = [3, 3], grade = "established", from = "Alteon manual, Table 34, printed p. 83", doc = "Forces PCI operation as if on a 32-bit bus." }
@@ -99,6 +137,22 @@ from = "Alteon manual, offset table (printed p. 63) and Table 29, printed p. 74;
 doc = "Miscellaneous Local Control. The IRIX eg driver sets the SRAM bank size field to 512 KB at start-up and uses the four serial EEPROM bits to clock the station address out of the card."
 
 [registers.misc_local_control.fields]
+pci_interrupt_attn = { bits = [27, 27], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "PCI IntA asserted interrupt, useful for detecting interrupts from external devices. Read-write; first implemented in Tigon revision 5." }
+uart_rx_overrun = { bits = [26, 26], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "UART receive FIFO (2 bytes) overran and the oldest byte was dropped." }
+uart_rx_ready = { bits = [25, 25], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "UART receive has a byte available." }
+uart_tx_done = { bits = [24, 24], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "UART transmit finished sending a byte and is ready for another." }
+mii_data_in = { bits = [19, 19], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Read-only. Input from the bidirectional MII management data pin." }
+mii_data_out = { bits = [18, 18], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Value driven on the MII management data pin when the output is enabled." }
+mii_data_out_enable = { bits = [17, 17], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "When set, the chip drives the MII management data output." }
+mii_clock_out = { bits = [16, 16], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Directly controls the MII management clock output pin." }
+misc_pin_out = { bits = [15, 14], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Outputs for Misc. Pins 1 and 0, defined by board design. Tigon revision 4 called these outputs LAddr[22:21]." }
+misc_pin_out_enable = { bits = [13, 12], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "When set, the chip drives the Misc. Pin outputs. First implemented in Tigon revision 5." }
+misc_pin_in = { bits = [11, 10], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Input from the bidirectional Misc. Pins. First implemented in Tigon revision 5." }
+misc_out_2 = { bits = [7, 7], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Misc_Out[2], defined by board design. Tigon revision 4 uses it for PHY loopback." }
+traffic_led = { bits = [6, 6], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Controls the Traffic LED." }
+link_led = { bits = [5, 5], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Controls the Link LED." }
+enable_flash_writes = { bits = [4, 4], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Enables writing to the flash region." }
+fast_flash = { bits = [3, 3], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Flash region uses fast one-cycle accesses." }
 interrupt_state = { bits = [0, 0], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Read-only. Reflects the state of the PCI IntA pin." }
 clear_interrupt = { bits = [1, 1], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Write-only. Writing one clears the host PCI interrupt IntA." }
 set_interrupt = { bits = [2, 2], grade = "established", from = "Alteon manual, Table 29, printed p. 74", doc = "Write-only. Writing one sets the host PCI interrupt IntA." }
@@ -127,6 +181,18 @@ from = "Alteon manual, offset table (printed p. 65) and Table 41, printed pp. 98
 doc = "CPU A State. The eg driver halts the processor before loading firmware, writes the start address to the CPU A program counter, clears halt to start it, and one second after a reset tests the ROM fail bit to decide whether the card passed its own start-up. The manual gives no reset value for the whole register; the ROM fail bit alone is stated to be set by reset."
 
 [registers.cpu_state.fields]
+bad_memory_alignment = { bits = [24, 24], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. A load or store ran with address bits 1:0 invalid for its width." }
+invalid_instruction_fetch = { bits = [23, 23], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. The program counter's upper two bits indicate flash or internal register access, or bits 29 to 24 are non-zero." }
+invalid_data_fetch = { bits = [22, 22], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. A data reference with bits 29 to 24 non-zero." }
+page0_instruction_reference = { bits = [21, 21], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. When enabled, the program counter is in the lower 128 bytes of SRAM." }
+page0_data_reference = { bits = [20, 20], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. When enabled, a data reference went to the lower 128 bytes of SRAM." }
+invalid_instruction = { bits = [19, 19], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. An invalid instruction was fetched." }
+halt_instruction_executed = { bits = [18, 18], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. The CPU halt instruction ran." }
+hardware_breakpoint = { bits = [17, 17], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Read-only. When enabled, the hardware breakpoint was reached." }
+flush_icache = { bits = [15, 15], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Write-only, self-clearing; flushes the instruction cache. First implemented in Tigon revision 5." }
+enable_watchdog = { bits = [5, 5], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Enables the watchdog reset state machine, used with the Watchdog Clear register. Disabled after a reset." }
+enable_dcache = { bits = [3, 3], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "Enables the data cache." }
+enable_page0_halt = { bits = [2, 2], grade = "established", from = "Alteon manual, Table 41, printed pp. 98 to 99", doc = "References to the first 128 bytes of SRAM force the CPU to halt." }
 reset_cpu = { bits = [0, 0], grade = "established", from = "Alteon manual, Table 41, printed p. 99", doc = "Self-clearing. Resets the internal processor." }
 single_step = { bits = [1, 1], grade = "established", from = "Alteon manual, Table 41, printed p. 99", doc = "Advances the program counter one cycle." }
 rom_fail = { bits = [4, 4], grade = "established", from = "Alteon manual, Table 41, printed p. 99, and section 3.12, printed p. 32", doc = "Set by reset and cleared by the boot ROM after it has loaded code from the serial EEPROM or flash. The eg driver reads it one second after a reset and gives up on the card if it is still set." }
@@ -167,6 +233,117 @@ reset = "unknown"
 grade = "established"
 from = "IRIX source, mailbox macros; shipped driver object, eg_fill_jmb; Linux acenic.h v2.4.37 (RxJumboPrd at 0x524)"
 doc = "Word the eg driver writes with its jumbo receive ring producer index after posting buffers. The late driver build writes it directly; the earlier source sends a set-jumbo-producer-index command instead."
+
+[registers.misc_config]
+offset = 0x050
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 30, printed p. 75"
+doc = "Miscellaneous Configuration, an extension of Miscellaneous Local Control for the timer and UART. The only stated reset value is the receive clock select, 11 (the RClk1 pin must carry a clock). The IRIX eg driver writes only the synchronous SRAM timing bit, so its receive clock select is 00 (internal SERDES)."
+
+[registers.misc_config.fields]
+tx_clock_output_enable = { bits = [28, 28], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Transmit clock output enable." }
+tx_clock_select = { bits = [27, 26], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Transmit MAC clock source: 0 no external SERDES (TClk_in 62.5 MHz), 1 MII (RClk0 2.5 or 25 MHz), 2 external SERDES (125 MHz), 3 GMII (125 MHz). Set before resetting the MAC." }
+rx_clock_select = { bits = [25, 24], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Receive MAC clock source: 0 internal SERDES, 1 GMII (RClk1 125 MHz), 2 external SERDES (62.5 MHz), 3 MII (2.5 or 25 MHz). Reset value 3. Set before resetting the MAC." }
+sync_sram = { bits = [20, 20], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Enables synchronous SRAM timing. The IRIX eg driver sets it." }
+split_mailbox_events = { bits = [19, 19], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Lower 16 mailbox events go to Mailbox Event A and upper 16 to Mailbox Event B. First implemented in Tigon revision 5." }
+pci_interrupt_input_enable = { bits = [18, 18], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Enables the PCI interrupt input attention (Miscellaneous Local Control bit 27). First implemented in Tigon revision 5." }
+uart_serial_input = { bits = [17, 17], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Read-only. Reflects the UART serial input pin. First implemented in Tigon revision 5." }
+uart_local_clock = { bits = [16, 16], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Forces the UART to send and receive each bit for one local clock cycle." }
+uart_half_bit_timer = { bits = [15, 8], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Timer advances per UART half bit: 0x34 for 9600 baud, 0x1d for 19200, 0x0d for 38400 at a one-microsecond timer." }
+timer_prescaler = { bits = [6, 0], grade = "established", from = "Alteon manual, Table 30, printed p. 75", doc = "Local clock frequency in MHz minus one for each advance of the Timer (47 for 48 MHz, 99 for 100 MHz)." }
+
+[registers.dma_write_host_addr_high]
+offset = 0x080
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Write Host Address, bits 63 to 32. A plain register, not a counter; if zero only a single address cycle is used. The manual gives no reset value."
+
+[registers.dma_write_host_addr_low]
+offset = 0x084
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Write Host Address, bits 31 to 0: the counter pointing at the next host location to be written. Its low three bits and those of the local address decide whether byte alignment is needed. The manual gives no reset value."
+
+[registers.dma_read_host_addr_high]
+offset = 0x090
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Read Host Address, bits 63 to 32. A plain register, not a counter. The manual gives no reset value."
+
+[registers.dma_read_host_addr_low]
+offset = 0x094
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Read Host Address, bits 31 to 0: the counter pointing at the next host location to be read. The manual gives no reset value."
+
+[registers.dma_read_length]
+offset = 0x09c
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Read Length: a 16-bit byte counter (upper 16 bits unused), at most 65535 bytes per DMA. Initialise it after both addresses and before activating the DMA; do not write it during an active DMA. The DMA ends when it reaches zero and the FIFO has drained. A zero length with the low three host address bits zero completes at once. The manual gives no reset value."
+
+[registers.dma_write_local_addr]
+offset = 0x0a4
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Write Local Address: a 23-bit counter into the first 8 MB of local memory, where data is read from. Does not change the receive or transmit consumer indexes. The manual gives no reset value."
+
+[registers.dma_write_checksum]
+offset = 0x0a8
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Write TCP/IP Checksum: 16-bit checksum total of data entering the FIFO from local memory. Cleared by writing zero or by a clear bit in the state register. The manual gives no reset value."
+
+[registers.dma_write_length]
+offset = 0x0ac
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Write Length: a 16-bit byte counter, same rules as the read length. The manual gives no reset value."
+
+[registers.dma_read_local_addr]
+offset = 0x0b4
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Read Local Address: a 23-bit counter into the first 8 MB of local memory, where data is written. Does not change the receive or transmit producer indexes. The manual gives no reset value."
+
+[registers.dma_read_checksum]
+offset = 0x0b8
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "Alteon manual, Table 33, printed p. 81; section 9.6, pp. 81 to 87"
+doc = "DMA Read TCP/IP Checksum: 16-bit checksum total of data entering local memory from the FIFO; reads inverted when the Invert Checksum bit of the read state register is set. The manual gives no reset value."
 
 # ---- general communication block (firmware convention, 0x600 to 0x7ff of the shared area; not in the Alteon manual)
 

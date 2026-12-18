@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5ff5ec6069d90fee3ba50bd2a7115512161496b4511c99c0c562dee13adde267",
+ "input_sha256": "2abdc7ac8338b9b9b070e384dc111fd58883636959a17c2d8f8cf1f3e35b04cd",
  "schema": "defs-flat/1",
  "source": "devices/tigon/registers.toml",
  "profile": "public",
@@ -91,6 +91,38 @@
   {
    "unit": "tigon",
    "kind": "field",
+   "name": "misc_local_control.pci_interrupt_attn",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.uart_rx_overrun",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.uart_rx_ready",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.uart_tx_done",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
    "name": "misc_local_control.eeprom_data_in",
    "hi": 23,
    "lo": 23,
@@ -123,9 +155,105 @@
   {
    "unit": "tigon",
    "kind": "field",
+   "name": "misc_local_control.mii_data_in",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.mii_data_out",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.mii_data_out_enable",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.mii_clock_out",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.misc_pin_out",
+   "hi": 15,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.misc_pin_out_enable",
+   "hi": 13,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.misc_pin_in",
+   "hi": 11,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
    "name": "misc_local_control.sram_bank_size",
    "hi": 9,
    "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.misc_out_2",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.traffic_led",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.link_led",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.enable_flash_writes",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_local_control.fast_flash",
+   "hi": 3,
+   "lo": 3,
    "grade": "established"
   },
   {
@@ -149,6 +277,99 @@
    "kind": "field",
    "name": "misc_local_control.interrupt_state",
    "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "misc_config",
+   "offset": 80,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.tx_clock_output_enable",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.tx_clock_select",
+   "hi": 27,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.rx_clock_select",
+   "hi": 25,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.sync_sram",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.split_mailbox_events",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.pci_interrupt_input_enable",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.uart_serial_input",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.uart_local_clock",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.uart_half_bit_timer",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "misc_config.timer_prescaler",
+   "hi": 6,
    "lo": 0,
    "grade": "established"
   },
@@ -240,6 +461,22 @@
   {
    "unit": "tigon",
    "kind": "field",
+   "name": "pci_state.fifo_retry_enable",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "pci_state.min_dma",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
    "name": "pci_state.dma_write_max",
    "hi": 7,
    "lo": 5,
@@ -251,6 +488,14 @@
    "name": "pci_state.dma_read_max",
    "hi": 4,
    "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "pci_state.provide_length",
+   "hi": 1,
+   "lo": 1,
    "grade": "established"
   },
   {
@@ -277,6 +522,71 @@
   {
    "unit": "tigon",
    "kind": "register",
+   "name": "dma_write_host_addr_high",
+   "offset": 128,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_write_host_addr_low",
+   "offset": 132,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_read_host_addr_high",
+   "offset": 144,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_read_host_addr_low",
+   "offset": 148,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_read_length",
+   "offset": 156,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
    "name": "dma_write_state",
    "offset": 160,
    "access": "rw",
@@ -285,6 +595,150 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.fifo_local_error",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.fifo_underrun",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.fifo_overrun",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.host_address_overflow",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.pci_parity_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.pci_master_abort",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.pci_target_abort",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.dma_progress",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.set_interrupt",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.no_pci_mastering",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.update_receive_producer",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.byte_bucket",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.disable_producer_compare",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.valid_words",
+   "hi": 16,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.save_checksum",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.clear_checksum",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.enable_checksum",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_write_state.threshold",
+   "hi": 8,
+   "lo": 4,
    "grade": "established"
   },
   {
@@ -322,6 +776,45 @@
   {
    "unit": "tigon",
    "kind": "register",
+   "name": "dma_write_local_addr",
+   "offset": 164,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_write_checksum",
+   "offset": 168,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_write_length",
+   "offset": 172,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
    "name": "dma_read_state",
    "offset": 176,
    "access": "rw",
@@ -330,6 +823,142 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.fifo_local_error",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.fifo_underrun",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.fifo_overrun",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.host_address_overflow",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.pci_parity_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.pci_master_abort",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.pci_target_abort",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.dma_progress",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.no_pci_mastering",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.invert_checksum",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.byte_bucket",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.update_transmit_producer",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.empty_words",
+   "hi": 16,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.save_checksum",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.clear_checksum",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.enable_checksum",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "dma_read_state.threshold",
+   "hi": 8,
+   "lo": 4,
    "grade": "established"
   },
   {
@@ -367,6 +996,32 @@
   {
    "unit": "tigon",
    "kind": "register",
+   "name": "dma_read_local_addr",
+   "offset": 180,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
+   "name": "dma_read_checksum",
+   "offset": 184,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "register",
    "name": "cpu_state",
    "offset": 320,
    "access": "rw",
@@ -380,6 +1035,70 @@
   {
    "unit": "tigon",
    "kind": "field",
+   "name": "cpu_state.bad_memory_alignment",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.invalid_instruction_fetch",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.invalid_data_fetch",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.page0_instruction_reference",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.page0_data_reference",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.invalid_instruction",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.halt_instruction_executed",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.hardware_breakpoint",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
    "name": "cpu_state.halt_cpu",
    "hi": 16,
    "lo": 16,
@@ -388,9 +1107,41 @@
   {
    "unit": "tigon",
    "kind": "field",
+   "name": "cpu_state.flush_icache",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.enable_watchdog",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
    "name": "cpu_state.rom_fail",
    "hi": 4,
    "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.enable_dcache",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tigon",
+   "kind": "field",
+   "name": "cpu_state.enable_page0_halt",
+   "hi": 2,
+   "lo": 2,
    "grade": "established"
   },
   {
