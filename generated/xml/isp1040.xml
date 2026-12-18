@@ -2,7 +2,7 @@
 <!-- generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e -->
+<!-- input sha256 d65d34962266b268b6e4a152619e0f9a94232153b124a1099d45eb6dc8759d79 -->
 <genxml unit="isp1040" prefix="ISP1040" title="QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract">
   <doc>The single-channel QLogic SCSI host adapter on the BaseIO and BaseIO-G boards (PCI 1077:1020), as the public drivers use it. Grades say how each item was derived: established means the public driver file or the published standard states it, and inferred means agreeing driver code, a driver's own default, or a reading of the drivers' use of a value. No QLogic programming manual for this part is held here, so the register contract rests on driver agreement, and the reset state of every register is unknown unless a row says otherwise. The bus-reset and selection timing values are the driver's requests, not measured chip behaviour.</doc>
   <struct name="ID_L" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0x0" access="r" reset="unknown">
@@ -34,7 +34,7 @@
     <doc>Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt; bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows these bits; other bits and the reset value are unknown.</doc>
     <field name="sxp_error_int" start="3" size="1" type="uint" grade="established"/>
     <field name="risc_int" start="2" size="1" type="uint" grade="established"/>
-    <field name="pci_int" start="1" size="1" type="uint" grade="inferred" from="Linux qla1280 interrupt handler"/>
+    <field name="pci_int" start="1" size="1" type="uint" grade="inferred" from="Linux qla1280 interrupt handler; NetBSD isp driver header (BIU_ISR_IPEND)"/>
   </struct>
   <struct name="SEMAPHORE" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0xc" access="rw" reset="unknown">
     <doc>Semaphore register. Bit 0 is the mailbox-result lock: set means mailbox 0 holds a posted status, and the interrupt handler writes 0 to release it. Bit 1 is named by IRIX and its meaning is unknown.</doc>

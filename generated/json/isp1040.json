@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e",
+ "input_sha256": "d65d34962266b268b6e4a152619e0f9a94232153b124a1099d45eb6dc8759d79",
  "schema": "defs-flat/1",
  "source": "devices/isp1040/registers.toml",
  "profile": "public",
@@ -196,7 +196,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "inferred",
-   "from": "Linux qla1280 interrupt handler"
+   "from": "Linux qla1280 interrupt handler; NetBSD isp driver header (BIU_ISR_IPEND)"
   },
   {
    "unit": "isp1040",

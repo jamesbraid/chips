@@ -451,7 +451,7 @@ manual rescan of that controller, which is what an administrator sees.
 
 Software expectation, from Linux `qla1280` (the ISP1040 is device `0x1020` there) and the IRIX `ql` driver's interrupt path; no manual for the part states it.
 
-- Interface status (`0x0a`) bit 2 is the RISC interrupt (IRIX source) and bit 1 the PCI interrupt (Linux). A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
+- Interface status (`0x0a`) bit 2 is the RISC interrupt (IRIX source) and bit 1 the global interrupt pending (NetBSD names it; Linux calls it the PCI interrupt). A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
 - Semaphore (`0x0c`) bit 0 says the interrupt carries a mailbox result. When set, the handler reads mailboxes 0 to 2 (and 3, 4, 6, 7 unless mailbox 0 is `0x8020`, a command completion), writes 0 to the semaphore to release the mailboxes and writes host command `0x7000` to clear the RISC interrupt. When clear, only the host command `0x7000` is written and the response ring is walked.
 - Mailbox 0 values at or above `0x8000` are asynchronous events: `0x8001` bus reset, `0x8002` system error, `0x8003` request transfer error, `0x8004` response transfer error, `0x8005` request queue wake-up, `0x8006` execution timeout reset, `0x8007` bus device reset, `0x800e` bus mode change, `0x8020` command completion (mailbox 1 and 2 carry a handle). Values below `0x8000` are the completion status of a mailbox command (`0x4000` good).
 - Mailbox 5 carries the response queue in-pointer on every interrupt; the driver walks its ring up to that index and writes its out-pointer back to the same register. An index at or above the ring size is ignored.

@@ -76,9 +76,9 @@ from = "Linux qla1280 driver header device register layout"
 doc = "Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt; bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows these bits; other bits and the reset value are unknown."
 
 [registers.istatus.fields]
-pci_int = { bits = [1, 1], grade = "inferred", from = "Linux qla1280 interrupt handler", doc = "PCI interrupt request. Only Linux names it; the conditions that set it are unknown." }
+pci_int = { bits = [1, 1], grade = "inferred", from = "Linux qla1280 interrupt handler; NetBSD isp driver header (BIU_ISR_IPEND)", doc = "Global interrupt pending (Linux calls it the PCI interrupt). IRIX does not name it; the conditions that set it are unknown." }
 risc_int = { bits = [2, 2], grade = "established", from = "IRIX 6.5.7 standalone driver header (BUS_ISR_RISC_INT) and interrupt routine; Linux qla1280", doc = "RISC interrupt request: a mailbox result or a response-queue entry is waiting. Cleared by host command 0x7000." }
-sxp_error_int = { bits = [3, 3], grade = "established", from = "IRIX 6.5.7 standalone driver header (BUS_SXP_ERR_INT)", doc = "SXP error interrupt. Named by the header; no driver reads it." }
+sxp_error_int = { bits = [3, 3], grade = "established", from = "IRIX 6.5.7 standalone driver header (BUS_SXP_ERR_INT)", doc = "SXP error interrupt (NetBSD calls it SXP interrupt pending). Named by the headers; no IRIX driver reads it." }
 
 [registers.semaphore]
 offset = 0x0c

@@ -1,7 +1,7 @@
 // @generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e
+// input sha256 d65d34962266b268b6e4a152619e0f9a94232153b124a1099d45eb6dc8759d79
 // QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
