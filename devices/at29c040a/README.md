@@ -179,6 +179,9 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
   with none.
 - A write with software data protection on and no prefix starts the write timers, changes no byte and polls like a program
   cycle for the write cycle time (p. 3, established).
+  Unknown: which data those polling reads return (the sheet does not say whether I/O7 is the complement of the written byte or of
+  the stored one), and whether I/O7 of a read at an address other than the last loaded byte is true data or complemented during
+  a cycle; would be settled by a read of a physical part, or an Atmel statement not in revision 0333I.
 - A locked boot block cannot be erased or programmed (p. 4, established). Unknown: whether an attempted program of a locked block
   shows a polling cycle or returns at once; would be settled by a read of a physical part with a lockout set.
 - A gap of more than 150 microseconds between byte loads ends the load and starts programming whatever has been loaded (p. 2,
