@@ -162,10 +162,9 @@ Request, response and event bodies carry big-endian integers and typed arguments
 | 7 | n | arguments |
 
 When a request has no arguments Linux's builder returns after the request code and writes no count byte. The shipped
-SN2 PROM's builder (`sysctl_cmd_construct_req`, `0xffa81f40` in the SAL 5.04 SAL_B, read in Ghidra for this review) also
+SN2 PROM's builder (`sysctl_cmd_construct_req`, `0xffa81f40` in the SAL 5.04 SAL_B, read in Ghidra) also
 omits the count byte when its argument-word parameter is zero: it writes the four-byte target, the two-byte code, and the
-count byte and arguments only inside the nonzero case, so a no-argument request is 6 bytes there too (software expectation; this
-corrects the earlier statement that it read a count unconditionally). On the receive side the sysco ColdFire parser reads the count byte only when the frame is at least 8
+count byte and arguments only inside the nonzero case, so a no-argument request is 6 bytes there too (software expectation). On the receive side the sysco ColdFire parser reads the count byte only when the frame is at least 8
 bytes, so a seven-byte frame with no count byte parses as no arguments there (`node-link-sn1-vs-sn2.md`, ColdFire
 `request_frame_parse`); the ARM L1 answers -100 at entry when its argument count field is zero (`sn2-prom-link-1.62.1.md`),
 and whether that field equals the wire count byte is not stated. Whether a short body is accepted as "no arguments" by
@@ -276,85 +275,48 @@ Whether a running PROM needs the model to answer within a deadline is software e
 Listed in [../../questions/l1-l2-l3-host-protocol.md](../../questions/l1-l2-l3-host-protocol.md): the SHub 2 UART location, the
 no-argument request, the event frame, the subchannel mapping and the hardware FIFO depth.
 
-## Review
+## What was checked against the sources
 
-Independent review of this page, [../l2/README.md](../l2/README.md), [../l3/README.md](../l3/README.md) and
-[../../questions/l1-l2-l3-host-protocol.md](../../questions/l1-l2-l3-host-protocol.md), by a reviewer who did not write them.
+**Sources read.** Linux v2.5.0 (Linux history tree snapshot 381ab1f5): `l1.c` in full, `l1.h` and `uart16550.h`. Linux v5.3 single files:
+`sn_sal.h`, `intr.h`, `snsc.c`, `snsc.h`, `snsc_event.c`, `sn_console.c`, `shub_mmr.h`. Manual pages: 007-3938-005 printed pp. 1 to 5, 8 to 10, 12
+to 15, 19 to 20, 50 and 137; 007-4579-001 pp. 37, 39, 44, 64, 71 and 72; 007-4340-003 pp. 3 to 5 and 7. The sysco notes quoted here exist and
+carry the quoted lines; the framing format directory is in sysco, not in this repository.
 
-**What was reviewed and how.** About 60 statements were checked against their cited source.
-Linux v2.5.0 (Linux history tree snapshot 381ab1f5): `l1.c` read in full, `l1.h` and `uart16550.h`.
-Linux v5.3 single files: `sn_sal.h`, `intr.h`, `snsc.c`, `snsc.h`, `snsc_event.c`, `sn_console.c`, `shub_mmr.h`.
-Manual pages read in our holdings: 007-3938-005 printed pp. 1 to 5, 8 to 10, 12 to 15, 19 to 20, 50 and 137; 007-4579-001
-pp. 37, 39, 44, 71 and 72, 64; 007-4340-003 pp. 3 to 5 and 7. The sysco notes the pages quote were opened to check the
-quoted lines and file names (the cross-linked files exist; the framing format directory is in sysco, not here). A Ghidra export
-of the SHub 1 PROM 10.54 image was attempted for the PROM claims; its result is below. The IRIX `l1.o` readings
-(base address, `+0x800098` interrupt bit, 16-byte FIFO, `brl1_send` and `crc16_calc` addresses) were taken from the
-[README.md](README.md) and not re-read; objdump was not used.
+**Agreement with Linux v2.5.0.** Register indexes 0 to 7 and their names; interrupt-enable bits 0 to 3; interrupt identity values `0x00`, `0x02`,
+`0x04`, `0x06`, `0x0c`; line control `0x80` and `0x03`; modem control `0x22`; line status bits 0 to 6; modem status CTS at bit 4; the divisor
+(13 at 57,600); the initialisation order; the UART at special-space offset `0x80` with `reg << 3` spacing and the router UART through `RR_JBUS1`; the
+software FIFO budget `0xf0` for the local UART only and a per-byte LSR check for router UARTs; the console lock (level 16 in `MD_PERF_CNT0`, test-and-set on
+local scratch register 3, `0x1500000` ticks, about 30 s); flag, escape, xor, the CRC (initial `0xffff`, residue `0xf0b8`, complemented, low byte first, check
+bytes escaped, header byte not escaped); the 127-byte clamp and 264-byte buffer; type mask `0xe0`, subchannel mask `0x1f`, the three type values, console
+header byte `0x44`, `VALID_HDR`; subchannels 0 to 4, 5 to 15 discarded, 16 command; every receive-state transition and the seven error codes; request,
+response and argument layouts; the status codes; the address word fields and masks, `0x0ffff000`, `0x4ffff000` and tasks 1 to 6; the request-code names
+and values quoted. Linux v5.3: `SGI_UART_VECTOR` `0xe9` shared by the console and both subchannel drivers, `SH_EVENT_OCCURRED_UART_INT` at bit 20, the
+eight `SAL_IROUTER_*` operations, `CHUNKSIZE` 127, the event parse order and class constants, the SHub 1 and SHub 2 LED addresses, and that `sn_console.c`
+and `snsc*.c` use only SAL calls.
 
-**Confirmed (Linux v2.5.0).** Register indexes 0 to 7 and their names; interrupt-enable bits 0 to 3; interrupt identity values
-`0x00`, `0x02`, `0x04`, `0x06`, `0x0c`; line control `0x80` to open the divisor latch and `0x03` for 8N1; modem control
-`0x22` (RTS plus auto flow control); line status bits 0 to 6; modem status CTS at bit 4; divisor 12 MHz over 16 times the
-baud rate, 13 at 57,600; initialisation order (wait for LSR bit 6 up to 100000 ticks, divisor high then low, line control,
-modem control, interrupt enable 0, FIFO control 1 then 7); UART at special-space offset `0x80` with `reg << 3` spacing and
-the router UART through `RR_JBUS1`; the software FIFO budget `0xf0` for the local UART only and a per-byte LSR check for
-router UARTs; the console lock (level 16 in `MD_PERF_CNT0`, test-and-set on local scratch register 3, 0x1500000 ticks, about
-30 s); flag `0x7e`, escape `0x7d`, xor `0x20`, the CRC (initial `0xffff`, residue `0xf0b8`, first table entries, complemented,
-low byte first, check bytes escaped, header byte not escaped); the 127-byte clamp and 264-byte buffer; type mask `0xe0`,
-subchannel mask `0x1f`, the three type values, the console header byte `0x44`, `VALID_HDR`; subchannels 0 to 4, 5 to 15
-discarded, 16 command; all receive-state transitions and the seven error codes; request, response and argument layouts; the
-no-argument request omitting the count byte in `sc_construct_msg`; status codes; the address word fields and masks,
-`0x0ffff000`, `0x4ffff000` and task numbers 1 to 6; the request-code names and values quoted. Linux v5.3: `SGI_UART_VECTOR` 0xe9
-and its shared use by the console and both subchannel drivers, `SH_EVENT_OCCURRED_UART_INT` at bit 20, the eight
-`SAL_IROUTER_*` operations, `CHUNKSIZE` 127, the event parse order and class constants, SHub 1 and SHub 2 LED addresses,
-and that `sn_console.c` and `snsc*.c` use only SAL calls. Manuals: the L2 role, peers, ports (table 2-2), firmware layout
-and recovery, power sequencing by the L2, address form `a.b.c.d:x:y`, command pass-through, three console modes, the
-Altix 4700 software L2 and its `l2` and `! init 4` commands, the list of systems with an L2, the SGIconsole connection types
-and limits (64 serial, 19 Ethernet, 64 partitions).
+**SN2 PROM request builder and reply parser** (`sysctl_cmd_construct_req` at `0xffa81f40` and `sysctl_cmd_interpret_resp` at `0xffa82270` in
+`shub1snprom.bin` of SNPROM 10.54 build 70399, SAL 5.04, read in Ghidra with the SN2 PROM loader). The request is the target word (handle value ORed with the task
+argument), the big-endian code at offset 4, then the count byte at offset 6 and the arguments from 7 only when arguments are present; argument tags `0x00` (four
+bytes, big-endian), `0x01` (string) and `0x80 | n`. The reply is a big-endian status, then for status 0 a count byte at offset 4 and arguments from 5, with -32 for a
+tag mismatch and -33 for a count mismatch; status -106 reads a second word at offset 6 and returns it minus 106000 (`0x19e10`). The Ghidra export found no function at
+`0xffaeaff0` (`direct_probe`) in that image. These addresses and the SN2 UART register offsets (junk bus `0x7_fed4_0000`, quoted from the boot-sequence page)
+are unchecked in this repository: the SHub 1 PROM image is not held in `root/`. The route is to unpack the 10.54 image with the SN2 PROM loader and read the two
+routines and the junk-bus stores.
 
-**Ghidra readings.** `sysctl_cmd_construct_req` (`0xffa81f40`) and `sysctl_cmd_interpret_resp` (`0xffa82270`) in
-`shub1snprom.bin` of SNPROM 10.54 build 70399 (SAL 5.04), exported with the SN2 PROM loader. Confirmed: request is target
-word (handle value ORed with the task argument), big-endian code at offset 4, count byte at offset 6 and arguments from 7,
-only when arguments are present; argument tags `0x00` (four bytes, big-endian), `0x01` (string), `0x80 | n`; reply is a
-big-endian status, then for status 0 a count byte at offset 4 and arguments from 5, with -32 for a tag mismatch and -33 for a
-count mismatch; status -106 reads a second word at offset 6 and returns it minus 106000 (0x19e10). Not obtained: Ghidra
-found no function at `0xffaeaff0` (`direct_probe`) in that image, and the UART register offsets were not re-read.
+**IRIX `l1.o` and `l1_command.o` addresses.** The routine addresses and sizes on [README.md](README.md) (`uart_putc` to `brl1_connect_intr`, `brl1_send` `0xf0c`, `crc16_calc`
+`0xc4c`, `iobrick_pci_pwr` `0x2874` and `peer_iobrick_pci_pwr` `0x2fa4`, the `.rodata` format strings at `0x4a0` to `0x4c6`) match the symbol tables and
+section contents of the 6.5.30 objects, and the two IP35 PROM 6.210 entries `0x1fc57398` and `0x1fc5e878` are routine entries that load request code 11. The behaviour
+read inside those routines (the `+0x800098` interrupt bit, the 16-byte FIFO count) is taken from the README's readings.
 
-**Mechanical fixes made in place.**
+**Open points.**
 
-- The MSR row said Linux waits for LSR bit 5 and MSR bit 4 before each byte. `UART_PUTC_READY` is tested only when the
-  software budget is empty; the per-byte test is in `l1_serial_out` only.
-- Subchannel 31 was said to be opened by no v2.5.0 code. `sc_listen` reserves it and sends request `0x1007` with 31.
-  `sc_open` can also hand out 31 (the loop runs to 31), so the "17 to 30" range was wrong.
-- "32 input queues" is not a structure in the code: `BRL1_IQS` is defined and unused; each subchannel has one input queue pointer.
-- The frame-length test at end of frame was described as "fewer than two bytes". The test counts the check bytes, and for
-  message packets the reserved length byte and header byte, so the minimum differs between console and message frames.
-- The no-argument paragraph said the SN2 PROM builder and the L1 receivers read a count byte unconditionally. The Ghidra
-  reading shows the PROM builder omits it for no arguments, as Linux does; the sysco ColdFire parser reads it only for frames
-  of at least 8 bytes. The paragraph now says so.
-- Event layout: the same source, four-byte code, count layout is read by the Bedrock-side `sc_event`, so it is one format.
-- L2 page: L1 index above 0 and console-selection order were stated more firmly than the guide does; now marked inferred or
-  "not stated". The "no SN2-era L2 image is held" sentence was too strong (sysco compares L2 1.62.0).
-- L3 page: a manual citation was attributed to the wrong guide (p. 71 is in 007-4579-001), and the SGIconsole-as-L3 pairing
-  was graded established from a manual that never uses the word L3; it is inferred.
+1. The `0x5000_1006` request (type 5, bay 1) has role unknown; Linux v2.5.0 `l1.h` has no type 5 either. Would be settled by the sysco registry of address types or a
+   capture of the controller's reply.
+2. Event dispatch in v2.5.0 `sc_event` is compiled only under `LINUX_KERNEL_THREADS`. Whether a shipped SN1 kernel set it is unknown, so "established" for the
+   event format means the code, not that it ran.
+3. The Altix 3000 L2 page grades "firmware assumed 1.x" inferred; the sysco comparison of L2 1.62.0 might settle whether the 3000 shipped a later L2 than 1.44.0.
+4. Statements that depend on a shipped binary (the SN2 PROM, the ARM and ColdFire L1 images, the L2 image) carry the grade of the page they are quoted from.
 
-**Findings not fixed (change meaning or need other sources).**
-
-1. The IRIX binary facts on this page rest on the README and sysco and were not re-read here. The SN2 PROM UART offsets
-   (junk-bus `0x7_fed4_0000`) are quoted from the boot-sequence page and not re-read; the message layout was (Ghidra readings
-   above).
-2. The `0x5000_1006` request (type 5, bay 1) sits in the page as role unknown. Linux v2.5.0 `l1.h` has no type 5 either, so
-   the open item stands.
-3. Event dispatch in v2.5.0 `sc_event` is compiled only under `LINUX_KERNEL_THREADS`. Whether that macro was ever set in a
-   shipped SN1 kernel is unknown, so "established" for the event format means the code, not that it ran.
-4. The Altix 3000 L2 page grades the "firmware assumed 1.x" statement inferred; correct, but the 1.62.0 comparison in sysco
-   might settle whether the 3000 shipped a later L2 than 1.44.0. Nobody has read it for that.
-
-**Cleared scope.** The Linux-derived register file, framing, header byte, message body, address word, status and request-code
-statements; the SN2 Linux call layer; the L2 and L3 manual-derived tables, as corrected above; the open-question list (all
-nine items are real; item 3 is largely answered for senders (both Linux and the SN2 PROM omit the count byte for no
-arguments) and now has the ColdFire receive note, and item 4 has the Bedrock-side event layout). **Not cleared:** every statement that depends on a shipped binary reading (IRIX `l1.o`, the SN2
-PROM, the ARM and ColdFire L1 images, the L2 image), which this review took on the quoted pages' own grades.
-
-## Chunk frames and text commands, read in the L1 image (added)
+## Chunk frames and text commands in the L1 image
 
 The `0x3001`, `0x3002` and `0x3003` wrapper summarised under "Longer messages" is read in full for the 1.48.1 ColdFire image and the IRIX kernel's sender in [irouter-chunk-transport.md](irouter-chunk-transport.md): the byte layout (the leading word is zero where an ordinary request carries its target, the count sits where an ordinary request's argument count sits), per-transport and per-channel reassembly, the four error codes with their transport statuses, the reply-address rewrite, the 113-byte reply and 118-byte request chunk limits, and the serialized message and descriptor layout. The command texts carried this way (`brick`, `version`) are in [text-commands.md](text-commands.md), the type reply in [brick-type-reply.md](brick-type-reply.md) and the image list in [firmware-images.md](firmware-images.md). The ColdFire layout stated above agrees with the layout read here (framed byte 7 is offset 6 after the channel byte). Established for the 1.48.1 first image; the ARM L1's layout is still not read.

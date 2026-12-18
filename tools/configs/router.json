@@ -159,5 +159,5 @@
    }
   ]
  },
- "name_source": "the register names of the public Linux router header, matched by offset, except for three Origin 2000 names taken from the IRIX register description (global parameters, one-wire master, per-port histogram); the offsets, widths and roles were read from the shipped routines first"
+ "name_source": "the register names of the public Linux router header, matched by offset, except for three names of the Origin 2000 unit (global parameters, one-wire master, per-port histogram) that come from the IRIX register description; the offsets, widths and roles were read from the shipped routines first"
 }

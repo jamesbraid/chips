@@ -1,7 +1,7 @@
 """generated from devices/router_origin2000/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 bc9107e7457a268c437566bd553ab07fe48fcf33c69945df8d1e3b069c86d33d
+input sha256 0c3177ef22ef6db8474d83f53f6fa2768cd06f765e299ce1df66b6e2903b1a0a
 network router as the Origin 2000 kernel reaches it (register numbers of a vector access)"""
 
 UNIT = 'router_origin2000'

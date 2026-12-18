@@ -3,7 +3,7 @@ unit = "router_origin3000"
 prefix = "ROUTER_ORIGIN3000"
 title = "network router as the Origin 3000 kernel reaches it (register numbers of a vector access)"
 doc = "Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown throughout."
-from = "census: loads and stores in the shipped binaries; names from the register names of the public Linux router header, matched by offset, except for three Origin 2000 names taken from the IRIX register description (global parameters, one-wire master, per-port histogram); the offsets, widths and roles were read from the shipped routines first"
+from = "census: loads and stores in the shipped binaries; names from the register names of the public Linux router header, matched by offset, except for three names of the Origin 2000 unit (global parameters, one-wire master, per-port histogram) that come from the IRIX register description; the offsets, widths and roles were read from the shipped routines first"
 public_from = ["census:"]
 
 [c]
