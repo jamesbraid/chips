@@ -1,6 +1,6 @@
 # SHub 2: NL4 routers in the PROM's discovery (identity, controller mailbox, crawl through a router, outcomes)
 
-Question. When a SHub 2 node's network port leads to NL4 routers (an Altix 4700 router board carries four router chips and one controller, per the Altix 4700 user's guide 007-4823-001 printed p.61) and the routers have no system controller behind them, what does the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`) read, write and wait for between "Discovering NUMAlink connectivity" and the numbering step, and what does it do when an answer is wrong or never comes? [The neighbour page](shub2-numalink-neighbour.md) covers one TIO cabled straight to the node; [the object-count page](shub2-object-count.md) covers what makes two objects one. This page adds the router class, the router's identity requests, and an outcome table (success, mismatch, timeout) for the three steps discovery is made of: the router identity, the vector engine, and the loop-back crawl.
+Question. When a SHub 2 node's network port leads to NL4 routers (an Altix 4700 IRU has two router boards with two router ASICs each, 007-4823-001 printed pp.47 and 48; the optional dense router module has four boards of one ASIC each and one L1 controller, pp.61 to 66; [the IRU page](../../platforms/sn2/altix-4700-iru.md#routers-and-the-numalink-ports)) and the routers have no system controller behind them, what does the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`) read, write and wait for between "Discovering NUMAlink connectivity" and the numbering step, and what does it do when an answer is wrong or never comes? [The neighbour page](shub2-numalink-neighbour.md) covers one TIO cabled straight to the node; [the object-count page](shub2-object-count.md) covers what makes two objects one. This page adds the router class, the router's identity requests, and an outcome table (success, mismatch, timeout) for the three steps discovery is made of: the router identity, the vector engine, and the loop-back crawl.
 
 **Method.** A flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listing of the whole image (2,305,563 lines) read through `retools/tools/re-run`; Ghidra decompiles of the router functions were used to find structure, and every address, constant, width and compare quoted here was then read in the listing. The three class tables were dumped from the image (router `0xff5fd188`, TIO `0xff5fd508`; each slot a pointer to an entry/gp pair). Nothing was run and no hardware was read. The controller's reply layouts are from the sysco repository (`software/firmware/l1/sn2-prom-link-1.62.1.md`, commit `07ed0009be8e`); the SHub 1 account of the same router code is [numalink-neighbours.md](../../software/firmware/snprom/numalink-neighbours.md#s2-a-stand-in-nl4-router-on-a-linked-port) (read of a different image: nothing from it is assumed here without a listing address).
 
@@ -134,7 +134,7 @@ Not read: the numbering of routers (`0xff455e80`: `RtrRoutes`, fat-tree depth) a
 
 The first discovery is the pass at progress `0x1c` on the master's lowest present slice (`0xff450350`). Steps are in the order the PROM reaches them. Ratings are those of the page that holds the evidence, named in each step; nothing in this section is a hardware reading.
 
-**One node (the landed one-SHub 2, four uncabled routers, no TIO, as modelled today):**
+**One node (one SHub 2, four uncabled routers, no TIO):**
 
 1. `0x2_101d_0080` (SCRATCH1) is plain 64-bit storage that keeps what the PROM writes in `main` (bits 55:54 the live port mask, bit 20). Established for the access, software expectation for "plain storage suffices" ([neighbour page](shub2-numalink-neighbour.md#step-1-the-local-nodes-own-network-interface-established)).
 2. Both ports test down, by the PROM's own test: `0x2_5000_0000 + 0x2000 p` low nibble not `0xe` (0 is fine) and `+0x48` bit 35 clear. A down port prints a "failed" line and is not an error. Established for offsets and tests, software expectation for the values ([shell page, section 4a](shub2-to-shell.md)).
@@ -142,7 +142,7 @@ The first discovery is the pass at progress `0x1c` on the master's lowest presen
 4. With no port up the crawl runs no discovery step: no vector engine access, no chip word read, no router or TIO touched, no controller request about a neighbour. The line is "Found 1 objects (1 chipsets, 0 routers, 0 iochipsets)". The four uncabled routers are never read (section 8). Established for the code.
 5. The count goes to SCRATCH1 bits 15:0 and bit 22 is set; the wait for peers (300 s limit at `0xff4506e6`) does not run with one object (the loop starts at index 1 and needs a count above 1). Established.
 6. `nl4r_mip_clear` (`0xff468640`) reads and writes back `0x2_5003_0490` and `0x2_5003_0690` twice: plain storage. Established.
-7. The numbering stage that follows (`0x1d`) needs `0x1006_0f00` stable and gives the node number 0. Established for the accesses, inferred for the outcome ([shell page, section 4](shub2-to-shell.md)).
+7. The numbering stage that follows (`0x1d`) needs `0x1006_0f00` stable and gives the node number 0, and the distribution that follows it writes the node's own routing-table block at `0x5002_0000` to `0x5002_9fff` through the global window (route 0; [routing-table page](shub2-ni-routing-tables.md)). Established for the accesses, inferred for the outcome ([shell page, section 4](shub2-to-shell.md)).
 8. Not a model answer but a requirement that stays: every system-controller (L1) request must be answered within 3,000,000 units, because a silent one stops the calling processors (section 8b). Established for the code.
 
 **N nodes (SHub 2 nodes, with or without NL4 routers and TIOs between them).** Steps 1 to 3 hold on every node, since each master runs this PROM. Then, per neighbour reached:
@@ -155,7 +155,7 @@ The first discovery is the pass at progress `0x1c` on the master's lowest presen
 6. The link counters of each crossed link do not rise by more than 50 between reads (error `0xce` for a router, `0x96` for the others). Established.
 7. The line then reads "Found N objects" with the true count. Established for the code.
 8. Each node publishes its object count in SCRATCH1 bits 15:0 and sets bit 22, and the master waits up to 300 s for the other chipsets. The loop is at `0xff450750` to `0xff45085c`; the test of the peer's flag word (`0xff450830`, mask in `r47`, compare against `r48`) was not decoded, so what counts as "peer done" is unknown.
-9. The numbering `0xff455e80` and distribution `0xff467320` that follow through routers are unread (section 8), so "the first discovery passes" is only defined here up to step 8.
+9. The numbering `0xff455e80` through routers and the router's own table writer `0xff471a80` are unread (section 8; the SHub 2 and TIO writers are on the [routing-table page](shub2-ni-routing-tables.md) and the [neighbour page](shub2-numalink-neighbour.md)), so "the first discovery passes" is only defined here up to step 8.
 
 ## 8b. The halt branch at `0xff4b7c66`
 
@@ -175,7 +175,7 @@ The branch is in the stop tail `0xff4b7b60(node, slice, route)`. `cmp.eq p7,p6=0
 
 Established for the control flow of the tail and its tests; inferred for the node the silence site passes; unknown for the sites not decoded.
 
-## 9. TIO mailbox registers (new fact for the neighbour page's open item)
+## 9. TIO mailbox registers
 
 The TIO class uses the same transfer entries as the router (`0xff4a2d20`, `0xff4a29a0`, `0xff4a30b0`, `0xff4a3930`) but its slot `0x268` (`0xff4a63d0`) maps controller index i to the TIO register `0x9003_8000 + 0x80 * i` (`dep.z r8=r32,7,25`, `movl r14=0xffffffff90038000`, `zxt4`). So the four identity requests about a TIO's module reach `0x9003_8000` (send data), `0x9003_8080` (send status), `0x9003_8100` (receive data) and `0x9003_8180` (receive status), with the same word protocol and the same 5 s, 3 s and halt rules as the router's. Established (entry and constants); what a TIO answers is the neighbour page's open item.
 

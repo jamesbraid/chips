@@ -5,8 +5,7 @@ counted once, and does the loop-back (the node meeting itself through a TIO or r
 are on [the SHub 1 page](../../software/firmware/snprom/numalink-object-count.md); the SHub 2 crawl is on [the neighbour page](shub2-numalink-neighbour.md).
 
 Image: `shub2snprom.bin` (snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`), read in a
-flat `ia64-linux-gnu-objdump` listing at base `0xff400000` (slots are bundle +0, +6, +c). Nothing was run and no hardware was read. An independent reviewer re-derived the
-comparison, the builders and the failure path from the listings; the corrections are in the commit history. **Grades** as on the neighbour page: *established* is read in the listing, *inferred* is reasoned, *unknown* is not settled.
+flat `ia64-linux-gnu-objdump` listing at base `0xff400000` (slots are bundle +0, +6, +c). Nothing was run and no hardware was read. **Grades** as on the neighbour page: *established* is read in the listing, *inferred* is reasoned, *unknown* is not settled.
 
 ## The code is the SHub 1 code (established)
 
@@ -85,5 +84,5 @@ decode fixes it at 99, `0xff4a159c`) and the partition byte are not compared. Co
 The request numbers of the SHub 2 helpers are read: `0xff4924e0`, `0xff492540` and `0xff4925c0` call `0xff48f3d0`, `0xff48f620` and `0xff48f810`, and `0xff4931e0`,
 `0xff4933a0` and `0xff493580` call the same three; those reach `0xff48e9e0` (request 3, `mov r44=3` at `0xff48ea66`), `0xff48ebb0` (`mov r43=19`) and `0xff48ee60` (`mov r41=14`),
 the SHub 2 routines of the same frame shape as the SHub 1 `0xffa7ca10`, `0xffa7cbe0` and `0xffa7ce90` (their bodies were not diffed), so module id, slot and slab are requests `0x0003`, `0x0013` and `0x000e` here too (the
-SHub 2 helpers differ from the SHub 1 ones in the processor-id field width they read from `cr.lid` and in their call targets only). `0xff493750` was not read. The source of the TIO's `SCRATCH1` word for the type byte (`0xff46e386`) was not traced. The ports and the TIO's later use of the
+SHub 2 helpers differ from the SHub 1 ones in the processor-id field width they read from `cr.lid` and in their call targets only). `0xff493750` leads to `0xff48f9c0`, the partition request `0x0009` ([shell page, section 7](shub2-to-shell.md#7-the-last-stage-and-the-console)); its own body was not read. The source of the TIO's `SCRATCH1` word for the type byte (`0xff46e386`) was not traced. The ports and the TIO's later use of the
 partition byte are as on the neighbour page.
