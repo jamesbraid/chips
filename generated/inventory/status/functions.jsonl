@@ -7467,7 +7467,7 @@
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27697,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27698,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":27699,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":27704,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
+{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":27704,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":27807,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":27903,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":27904,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -10250,7 +10250,7 @@
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":42274,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":42275,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-nfs.a-nfs_subr.o.md#readings-ip27usrcpusysgenip27bootnfsanfs_subro","grade":"named-only","row":42287,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nfs.a(nfs_subr.o)`","state":"To do"}
-{"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":42672,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
+{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":42672,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":42793,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":42823,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":42827,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -13862,7 +13862,7 @@
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":57637,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":57639,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":57655,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":57671,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
+{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":57671,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":57774,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":57863,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":57864,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -17213,7 +17213,7 @@
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":74021,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":74037,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/router_sn1/README.md#link-counter-output","grade":"named-only","row":74072,"section":"Link-counter output","state":"To do"}
-{"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":74096,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
+{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":74096,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":74196,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":74254,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":74255,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -21344,7 +21344,7 @@
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":92368,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":92384,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":92400,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/pic/README.md#review-field-layouts-revision-differences-altix-comparison","grade":"named-only","row":92413,"section":"Review (field layouts, revision differences, Altix comparison)","state":"To do"}
+{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":92413,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":92516,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":92605,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":92606,"section":"File-system objects in the kernel builds","state":"To do"}
