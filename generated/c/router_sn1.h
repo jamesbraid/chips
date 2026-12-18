@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c9ec96db7b76977c2e346eb6ba24175b09cc247b427454f9c878185e6fdebd02 */
+/* input sha256 da7e8844568946be846df9933650b7aca9dac4031e625f8552c4244e4ead2337 */
 /* SN1 network router: port block, local routing table and remote reset mask
  * (public header positions) */
 #ifndef ROUTER_SN1_GEN_H
@@ -26,7 +26,9 @@
  * Local routing table of one port: entry x sits at 0x200 plus 8 times x from
  * the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields,
  * one per link. The header gives no meaning for a field value, and the 4-bit
- * stride leaves bits 31 to 63 unnamed. Reset unknown.
+ * stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into
+ * each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf)
+ * though the header names only three bits. Reset unknown.
  */
 /* local_table: rw64, reset unknown; Linux v2.5.0 ia64 SN router header
  * (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT,

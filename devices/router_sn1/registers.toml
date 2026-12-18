@@ -1,15 +1,15 @@
 unit = "router_sn1"
 prefix = "ROUTER_SN1"
 title = "SN1 network router: port block, local routing table and remote reset mask (public header positions)"
-doc = "Addresses are port-relative: a port's block starts at the base the header computes from the link number L (1 to 8), ((L+1) & 0xe) << 15 | ((L+1) & 1) << 11. Field positions, entry counts and offsets come from the public Linux v2.5.0 ia64 SN router header, so they are established as header positions, following the convention for the other SN1 units. What a header macro computes is established only as arithmetic; what the hardware does with a table value is not stated by the header and is unknown. No router specification is held, so every reset is unknown. The census of the kernels does not reach the routing tables; their layout here comes from the header alone. The prose is in devices/router/README.md."
+doc = "Addresses are port-relative: a port's block starts at the base the header computes from the link number L (1 to 8), ((L+1) & 0xe) << 15 | ((L+1) & 1) << 11. Field positions, entry counts and offsets come from the public Linux v2.5.0 ia64 SN router header, so they are established as header positions, following the convention for the other SN1 units. What a header macro computes is established only as arithmetic; what the hardware does with a table value is not stated by the header and is unknown. No router specification is held, so every reset is unknown. The census of the kernels does not reach the routing tables; their layout here comes from the header alone. The prose is in devices/router/README.md and devices/router_sn1/README.md."
 from = "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
 public_from = ["Linux v2.5.0 ia64 SN router header"]
 
 [constants]
 MAX_PORTS = { value = 8, grade = "established", doc = "Ports on one router, from MAX_ROUTER_PORTS. Port and link numbers run from 1 to 8." }
 LOCAL_ENTRIES = { value = 128, grade = "established", doc = "Entries in one port's local routing table, from RR_LOCAL_ENTRIES." }
-META_ENTRIES = { value = 16, grade = "established", doc = "Entries in the meta routing table, from RR_META_ENTRIES. The header gives no offset for the meta table, so its address is unknown." }
-RTABLE_FIELD_BITS = { value = 3, grade = "established", doc = "Width of one routing-table field, from RTABLE_MASK (0x7)." }
+META_ENTRIES = { value = 16, grade = "established", doc = "Entries in the meta routing table, from RR_META_ENTRIES. The header names no offset under the meta name; its global table macro sits at 0x100 from the port base and the PROM writes 16 words there, so they are inferred to be the same table." }
+RTABLE_FIELD_BITS = { value = 3, grade = "established", doc = "Width of one routing-table field, from RTABLE_MASK (0x7). The PROM writes whole 4-bit values (0xf marks an unset entry), which a 3-bit field cannot hold, so the width the silicon uses is unknown." }
 RTABLE_FIELD_STRIDE_BITS = { value = 4, grade = "established", doc = "Bit distance between successive routing-table fields, from RTABLE_SHFT (4 times L minus 1)." }
 
 [registers.reset_mask]
@@ -27,7 +27,7 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-doc = "Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. Reset unknown."
+doc = "Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. Reset unknown."
 
 [registers.local_table.fields]
 link1 = { bits = [2, 0], grade = "established", doc = "Field for link 1, bits 2 to 0 (RTABLE_SHFT for L=1)." }
