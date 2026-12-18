@@ -141,7 +141,7 @@ attach sequence below; no routine names what they hold.
   `do_pcibr_rrb_alloc` (devices/bridge/README.md, "Response buffer fields"): eight 4-bit fields per register, the register chosen by
   slot parity (`slot & 1`: +0x280 even, +0x288 odd), and for the PIC each field is bit 3 valid, bits 2:1 virtual channel (0 to 3), bit 0 the device
   pair `slot >> 1` (slots 0 to 3 only). The revision-1 constant 0xf000f therefore marks fields 0 and 4 of each register valid, on virtual channel 3,
-  for device pair 1 (slots 2 and 3); why the workaround reserves exactly those is not read.
+  for device pair 1 (slots 2 and 3); the driver comment for the revision-1 workaround says those buffers are unusable on revision A (see the PV856866 row under revision differences).
 - `+0x600` to `+0x630` (seven registers): PCI-X error address, attribute, data, split-address, split-attribute,
   request-error attribute and request-error address, in that order (inferred from the accessor names
   `pcix_bus_err_addr_get` ... `pcix_req_err_addr_get`; read-only).
@@ -153,8 +153,7 @@ attach sequence below; no routine names what they hold.
   of the three images the census covers (`pcibr.o`, `pic.o` and the IP35 PROM, the last with no unresolved window pointer), and no
   accessor names them, so nothing the shipped software does depends on their contents. What they hold is unknown; the end state is
   "no software dependency beyond the zeroing".
-- `+0x20000` configuration windows and `+0x80000` external translation RAM accessors exist in the shared code
-  (`pcireg_type0_cfg_addr`, `pcireg_type1_cfg_addr`, `pcireg_ext_ate_*`); whether they apply to PIC: unknown.
+- `+0x20000` configuration windows: used by the PIC's PCI scan (type 0 window for device `d` at `+0x20000 + d * 0x1000`, device 0 skipped; [PCI configuration access](#pci-configuration-access-0xffb6afc0-pcireg_type0_cfg_addr-0xffabed10), and `CFG_TYPE0_BASE` in [the extra unit](registers-extra.md), SGI's Linux header). `+0x80000` external translation RAM accessors (`pcireg_ext_ate_*`) exist in the shared code; whether the PIC has that RAM is unknown (a PIC specification would settle it).
 
 ## Access sequences
 
@@ -641,7 +640,7 @@ Settles it: a PIC specification, or a write-ones and read-back on a chip.
 SGI's driver of the same generation as the IRIX code carries a table of PIC workarounds, each a mask over part
 revisions where revision 1 is "A", 2 is "B" and 3 is "C" (`(1 << revision) & mask`; the `PV` numbers are SGI's erratum
 identifiers as printed in `include/asm-ia64/sn/pci/pcibr_private.h`, with the uses in `arch/ia64/sn/io/sn2/pcibr/pcibr_dvr.c`, `pcibr_error.c`, `pcibr_intr.c`, `pcibr_rrb.c` and `pcibr_slot.c`, same pinned tree). The IRIX objects use the same revision test, so these entries explain code this
-page already read. All eight are **software expectation** as what that driver does; why the chip needs them is as SGI's comments
+page already read. All nine are **software expectation** as what that driver does; why the chip needs them is as SGI's comments
 say, and none is a measurement.
 
 | Erratum | Applies to | What the driver does | Matches the IRIX attach |

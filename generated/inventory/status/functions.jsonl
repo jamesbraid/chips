@@ -7131,7 +7131,7 @@
 {"doc":"","grade":"named-only","row":25707,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":25708,"section":"","state":"To do"}
 {"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":25709,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":25710,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":25710,"section":"Answer","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":25711,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":25712,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":25713,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -13568,7 +13568,7 @@
 {"doc":"","grade":"named-only","row":55826,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55827,"section":"","state":"To do"}
 {"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55828,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":55829,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":55829,"section":"Answer","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":55830,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":55831,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":55832,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -21001,7 +21001,7 @@
 {"doc":"","grade":"named-only","row":90494,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":90495,"section":"","state":"To do"}
 {"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90496,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
-{"doc":"devices/pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code","grade":"named-only","row":90497,"section":"Registers whose use is software expectation by reading the code","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":90497,"section":"Answer","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":90498,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":90499,"section":"Arrays","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":90500,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
