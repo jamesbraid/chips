@@ -2,9 +2,9 @@
   "elf_images": 3108,
   "families": {},
   "images": 3373,
-  "key": "84b42bcbbd9a3adfe5f030111ca1b7ec9a54301a8e3e1d013297235297effada",
+  "key": "1973f9dbdd6d733858444eae9524e4e8a3ce6ac842ae1eb27cf5b0b37aeb677c",
   "parts": {
-    "config": "0bbe47cb68a5a182ffe9d6f1ab8ffae0b52b152ebe772b84a2ae5e765c1c52c4",
+    "config": "66cf2628f5b07ffce98312a91d35864660a111a93f81325e2d404283f324b8bf",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "manifest": "612e957d2f21899098b5f70e3d8ee73cacafaa342f776fdc44c2c1e2d798a186",
@@ -120,12 +120,72 @@
       "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
       "rows": 721,
       "rule": 16
+    },
+    {
+      "binaries": "6.5.22/unix.IP27",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 12635,
+      "rule": 17
+    },
+    {
+      "binaries": "6.5.30/miniroot/unix.IP27",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 12951,
+      "rule": 18
+    },
+    {
+      "binaries": "6.5.22/unix.IP30",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11502,
+      "rule": 19
+    },
+    {
+      "binaries": "IP35/unix",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 14163,
+      "rule": 20
+    },
+    {
+      "binaries": "6.5.22/unix.IP35",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 13548,
+      "rule": 21
+    },
+    {
+      "binaries": "6.5.30/miniroot/unix.IP35",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 14913,
+      "rule": 22
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP32",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11186,
+      "rule": 23
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP19",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11481,
+      "rule": 24
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP25",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11477,
+      "rule": 25
+    },
+    {
+      "binaries": "6.5.22/miniroot/unix.IP28",
+      "reason": "routines of a linked kernel or debug monitor whose names carry no chip or chip-error name and hold no census access site: machine-independent kernel code",
+      "rows": 11007,
+      "rule": 26
     }
   ],
   "sha256": {
     "binaries.jsonl": "e89415150bd9ee81bb30dbef98deeab7a2ad16e31eb315cd6cb1834886211169",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "functions.jsonl": "03a0d6509b3c6469a95642b136a7f26e06bed357395ad2c965127dbad0ff1002",
+    "functions.jsonl": "75838bd3319526181a42503196a5245397da6b3595bfcda5fe0eeccaab0f2ef9",
     "ioctls.jsonl": "4f4a3c94135932cee0f8787ef9967f65114f4116c54c03c7fb655a44a1dd883a",
     "mmio.jsonl": "1b072cccea64c68a0bdfab06152b4d2f69e120996619b43876a85224a4220aca",
     "spec-registers.jsonl": "ec52a9ba394bff63f706a415ce3f26dbd24789a244f5213d5594864ad55b33d6",
