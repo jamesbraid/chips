@@ -51,7 +51,7 @@ The manual permits both results and names neither as the R14000's. Established t
 
 ## Config words at 500 and 600 MHz in the IP35 PROM
 
-The IP35 PROM 6.210 speed table ([the table](../../platforms/ip35/ip35-prom-cpu-config-table.md), read in full, offset `0x152020`) holds these 500 and 600 MHz words. Bits 24:0 are the mode bits the processor latches at reset, and the PROM's early check writes the flashed word to Config and compares the readback (`0x1fc006ac` to `0x1fc006f4`: bits 15:0, then bits 24:16, so the clock-divisor fields are inside the compare, and a mismatch disables the processor). Nothing in the table names the processor type, so tying a row to the R14000 rests on the clock, cache size and printed tap: **inferred**.
+The IP35 PROM 6.210 speed table ([the table](../../platforms/ip35/ip35-prom-cpu-config-table.md), read in full, offset `0x152020`) holds these 500 and 600 MHz words. Bits 24:0 are the mode bits the processor latches at reset, and the PROM's early check writes the flashed word to Config and compares the readback (`0x1fc006ac` to `0x1fc006f4`: bits 15:0, then bits 24:16, so the clock-divisor fields are inside the compare, and a mismatch disables the processor). Nothing in the table names the processor type, so tying a row to the R14000 rests on the clock, cache size and printed tap: **inferred**. The table rows (500 and 600 MHz words at the listed row numbers), the flash-header word at payload offset `0x64`, the Config write and compare addresses and the configuration-entry builder range were re-read on 2026-12-17 in the PROM payload (segment sha256 `554924380189a03a...`, image `ip35prom.img` sha256 `d74b4b7ef9c11c66...`).
 
 | Clock, L2 | Row | Word | Bits 24:0 | Tap |
 | --- | --- | --- | --- | --- |
