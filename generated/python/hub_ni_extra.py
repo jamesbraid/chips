@@ -1,7 +1,7 @@
 """generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 fa66adae7602bc12de3cf374f75b0e46b0df078354f05de12755322cfb713510
+input sha256 1c9cb7ccb09a6d91d5500195895498db58639119dd7ff0224d9464f429544d1a
 Hub network interface field layouts, port and vector fields, and register offsets outside the census"""
 
 UNIT = 'hub_ni_extra'

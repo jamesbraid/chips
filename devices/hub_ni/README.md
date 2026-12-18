@@ -106,11 +106,15 @@ link down and reading `NI_VECTOR_STATUS` at once.
 These are recorded in the unit rather than resolved.
 
 - **Null-packet timeout.** The header gives this field a shift of 10 and a mask of six bits at bit 16.
-  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (software expectation). No shipped routine of the IP27 kernel or the IP27 PROM reaches `NI_PORT_PARMS` (no census row in either image), so no code settles the width against the header's bit-16 mask; a Hub document would. The header also carries two software default words for this register, `0x1bf0` and `0x7f0` (null-packet timeout 1, for Hub 2.0), which IRIX writes by Hub revision; they are values software writes, not resets, and the table's reset is `0x1bf0`.
+  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (software expectation). No shipped routine of the IP27 kernel or the IP27 PROM reaches `NI_PORT_PARMS` (no census row in either image), so no code settles the width against the header's bit-16 mask; a Hub document would. The header also carries two software default words for this register, `0x1bf0` and `0x7f0` (null-packet timeout 1, for Hub 2.0), which the IRIX source has software write by Hub revision (no shipped routine in the census reaches the register); they are values software writes, not resets, and the table's reset is `0x1bf0`.
 - **Vector parameters, access identifier.** The header's mask covers 49:40. Another source places the
   top bit at 50. This unit follows the header. The three identifiers the 6.5.30 kernel writes (123, 456 and 789) all fit in ten bits, and its reply check masks the status identifier with `0x3ff`, so shipped software never uses bit 50 of either word (software expectation, `vector_write_node`, `vector_read_node` and `vector_exch_node` in [the Hub page](../hub/README.md)); it cannot tell 49:40 from 50:40.
 - **Vector status, source field.** The header's mask covers 60:51. Another source gives it one more
   bit. This unit follows the header. None of the three vector routines examines the source field (they check the identifier, the write id and the address only), so the held kernel cannot tell 60:51 from 61:51; a Hub document or a captured reply with a nonzero source would.
+- **Timeout nibbles of the port error.** The shipped IRIX decode text reads bits 27:24 as one tail-timeout flag per virtual channel
+  (0 to 3) and bits 31:28 as one credit-timeout flag per virtual channel; the public header names them as four-bit counts. Position and width
+  agree, the meaning does not. Unknown: whether each nibble is a count or four flags; a Hub specification, or a link forced into credit timeout
+  with the register read at once, would settle it.
 - **Credit-timeout comment.** The header's comment on the credit-timeout field repeats the comment on
   the field above it. The name used here is the mask's own name.
 - **Stability.** The header says every register in it is subject to change until tapeout. The
