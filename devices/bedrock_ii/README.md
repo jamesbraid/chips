@@ -170,7 +170,7 @@ register that firmware provably never wrote.
 |---|---|---|
 | local access protection | `0x0fffffffffffffff` | software expectation (PROM 6.210 register table); the header says only that every region is permitted |
 | scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
-| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred (but an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
+| widget identification | part `0xc110`, manufacturer `0x24`, revision 1 (the local block's revision register resets to 2) | software expectation for the word `0x1c110049` (PROM 6.210 register table); inferred for the manufacturer decode and the revision (an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
 | widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master. The PROM register table's reset is `0x4011` (port field 1, tag mode set, destination credits 2, bit 17 clear; software expectation), so `0xa` is what the PROM leaves, not the table's reset |
 | link control and status | `0x3fc03ff040a` | software expectation (PROM 6.210 register table, entry `II_ILCSR`): null timeout 10, link enable set, maximum retry `0x3ff`, maximum burst `0x3fc`, link status clear. The printed values below are a later state |
 | outbound widget access, inbound widget access | 0 and 0 | software expectation (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
@@ -180,7 +180,7 @@ register that firmware provably never wrote.
 
 The link control and status word the PROM prints is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (observed, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
 
-Settled by: a read of the three registers before the PROM's first store, or a Bedrock specification. (The table gives the values the PROM expects; it is not a read of the chip.)
+Settled by: a read of these registers before the PROM's first store, or a Bedrock specification. (The table gives the values the PROM expects; it is not a read of the chip.)
 
 ### Manufacturer code: `0x24` or `0x036`
 
@@ -334,14 +334,17 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
 | Whether busy is visible after a start, and engine throughput | A busy read after a start and a timed transfer on an Origin 300 |
 | Whether the inbound device error mask clears by write-one-to-set or by write-back | A read of the mask after the same write on an Origin 300 |
 | Reset values of the misc error mask and the inbound device error mask | A read of both after PROM hand-off on an Origin 300 |
-| Direct-connect (widget control bit 17): whether anything sets it | PROM 6.210 has no store to widget control (below), so only a run-time-built address, a path not decoded or the module controller could; a read of the register after PROM hand-off on an Origin 300 would settle it |
-| Whether a PIO aimed at the Bedrock's own crossbar port reaches the Bedrock | An Origin 300 console log showing which port OpenBSD attached at the hub, or the II specification; the PROM's port records do not say (below) |
+| Direct-connect (widget control bit 17): whether anything sets it | PROM 6.210 has no store to widget control ([Processor PIO and widget access](#processor-pio-and-widget-access)), so only a run-time-built address, a path not decoded or the module controller could; a read of the register after PROM hand-off on an Origin 300 would settle it |
+| Whether a PIO aimed at the Bedrock's own crossbar port reaches the Bedrock | An Origin 300 console log showing which port OpenBSD attached at the hub, or the II specification; the PROM's port records do not say ([Processor PIO and widget access](#processor-pio-and-widget-access)) |
 | Link status field values, and bit 14 | A link-status print with the brick off, or the II specification's status-field text |
 | The response to a refused inbound request | A capture of a refused DMA on hardware, or the II specification |
 | Poison bit behaviour | The vendor's own diagnostic output, or the II specification |
 | Protection override field width | The II specification; nothing public writes the register |
 | Mapping of transaction numbers onto device bits | The II specification, or a device-to-bit capture on an Origin 300 |
 | Node bits of a DMA address | A second node, or the II specification |
+| What bits 4 and 5 of scratch 1 mean to the IRIX kernel | A read of `+0x158` after IRIX boots on an Origin 300, or a disassembly of the kernel's uses of the register (not yet done) |
+| Which widget-status layout (II or generic) a crosstalk read of widget 1 returns | A read of widget 1 offsets `0x8` and `0x20` from a second node's crosstalk window, or the II specification |
+| What the chip does with a graphics-widget response that no graphics-map entry names | The II specification, or a capture of such a response on an Origin 300 or 350 |
 
 ## Evidence check: Bedrock I/O and crossbar
 
@@ -355,13 +358,12 @@ Independent review of the Bedrock I/O and crossbar additions at chips commit 603
 - The inventory's 21 mismatches: no register's offset, access, width, reset or grade changed in these commits (generated JSON compared before and after); only `MANUFACTURER_BEDROCK` changed value, which resolves inventory item B1 and moves it onto the reset values as that item recommended. ci-check exits 0.
 
 **Findings.**
-1. **Duplicate definitions.** Offsets 0x400008, 0x400220 and 0x400228 are now defined twice: `bedrock_extra` as `ii_widget_status`, `ii_error_header_1`, `ii_error_header_2` (access r, graded established, reset from the PROM table) and `bedrock_ii` as `widget_status`, `incoming_error_header_1`, `incoming_error_header_2` (the first r, the other two rw, all inferred, with fields). The pair at 0x4001e8 (`ii_shutdown_status` and `misc_error_mask`) was already a duplicate. The export has both: unit `extra` and unit `ii`, so iris would see two names for one register, and two access letters for the error headers. The field constants in `extra` (for example `II_ERROR_HEADER_1_PRINT_GATE`, bit 44) are the same bits as the `ii` fields (`valid`). Recommendation, not applied because it removes names a consumer may use: keep the `ii` unit as the single definition; delete the four `bedrock_extra` register rows and move its field constants onto the `ii` registers (or mark them as aliases); set the two error headers to r in `ii` to agree with the established row, or drop the established claim. Until then iris should read these four registers from unit `ii` only.
-2. **The 60-bit resets stay.** The author kept 0x0fffffffffffffff and recorded the decode, but the stated reason was wrong: "no other 64-bit field in the table has an all-ones reset". The table also has single 64-bit fields that reset to all 64 bits set, in the processor interface block (offsets 0x0, 0x10 and 0x18) and for the first register of the memory-directory block. So the table can write 64 set bits, and the three 60-bit records are deliberate. That strengthens the decision to keep the value; the docs of the three registers now say it (fixed in this review). Whether silicon reads the top four bits clear is still unknown, and no change of value or grade is warranted: the reset is a table value, graded established as the others from that table are.
+1. **Duplicate definitions.** The four registers at `0x400008`, `0x4001e8`, `0x400220` and `0x400228` are each defined once, in this unit.
+2. **The 60-bit resets stay.** The author kept 0x0fffffffffffffff and recorded the decode, but the stated reason was wrong: "no other 64-bit field in the table has an all-ones reset". The table also has single 64-bit fields that reset to all 64 bits set, in the processor interface block (offsets 0x0, 0x10 and 0x18) and for the first register of the memory-directory block. So the table can write 64 set bits, and the three 60-bit records are deliberate. That strengthens the decision to keep the value; the docs of the three registers now say it (fixed in this review). Whether silicon reads the top four bits clear is still unknown, and no change of value is warranted. Like every reset taken from that table, it is graded software expectation: the PROM states the value, no read of silicon confirms it.
 3. The cited tree is the 2.5.40 pin; our copy of the same header sits under a different revision label and was not used.
 
-Resolved after review: devices/bedrock_ii: keep one definition of the four registers named twice
 
-**Cleared:** the 126 field positions, 25 rsvd masks, 16 names and offsets, the manufacturer decode and the 60-bit decode. **Not cleared:** access types of the new registers (inferred), the second-instance crossbar layouts (graded inferred), and the resolution of finding 1.
+**Cleared:** the 126 field positions, 25 rsvd masks, 16 names and offsets, the manufacturer decode and the 60-bit decode. **Not cleared:** access types of the new registers (inferred) and the second-instance crossbar layouts (graded inferred).
 
 ## Behaviour checklist
 

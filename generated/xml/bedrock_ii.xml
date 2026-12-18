@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 245f8667d16103c5aefd94d425426ebfb094885f1f55f12309e39c9a7774c397 -->
+<!-- input sha256 95176e2390c7d03231f5a06c3c296bd1a0b3f2b7d062970503011a0e67f0b690 -->
 <genxml unit="bedrock_ii" prefix="BEDROCK_II" title="Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts">
   <doc>Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.</doc>
   <struct name="WIDGET_ID" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x400000" access="r" reset="0x1c110049">

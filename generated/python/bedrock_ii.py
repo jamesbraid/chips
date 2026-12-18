@@ -1,7 +1,7 @@
 """generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 245f8667d16103c5aefd94d425426ebfb094885f1f55f12309e39c9a7774c397
+input sha256 95176e2390c7d03231f5a06c3c296bd1a0b3f2b7d062970503011a0e67f0b690
 Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values"""
 
 UNIT = 'bedrock_ii'
