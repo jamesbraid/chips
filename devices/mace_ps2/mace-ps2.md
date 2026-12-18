@@ -37,9 +37,12 @@ Sources:
 - The auxiliary device polls the clock at 100 microsecond intervals, so software
   must allow settling time after it changes clock enable (established, [mace] 141).
   The specification does not give a full clock period. The clock frequency and
-  bit timing are unknown.
+  bit timing are unknown. The attached device supplies the clock, so a logic-analyser
+  capture of the clock and data lines with a keyboard on an O2 would settle the
+  frequency; the port's own limits would need the MACE hardware description's pin
+  timing table (not held).
 
-- The four registers are defined on 64-bit aligned boundaries and are read or written with 64-bit programmed I/O. Every bit the specification does not define reads as zero (established, [mace] 140, table 70). What a narrower access does is unknown (see Unknown).
+- The four registers are defined on 64-bit aligned boundaries and are read or written with 64-bit programmed I/O. Every bit the specification does not define reads as zero (established, [mace] 140, table 70). What a narrower access does is unknown (see Unknown); byte, halfword and word reads and writes of each register from the PROM monitor on an O2 would settle it.
 
 
 ## Receive, transmit and flow control
@@ -150,7 +153,8 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   one (established, [mace] 142). The two tables conflict on bit 9 after reset.
   Which level the silicon takes is unknown (the design source has no alias); the same status read would settle it.
 - The reset behaviour of the external device clock line at power-up is
-  unknown.
+  unknown. A scope on the clock line from power-on, with status read as early as the PROM allows
+  and before any control write, would settle it.
 
 ## Design source in the specification
 
@@ -265,15 +269,20 @@ programmed I/O.
 
 ## Unknown
 
-- The clock frequency and the bit-level timing of the serial stream.
+- The clock frequency and the bit-level timing of the serial stream. A logic-analyser capture of a keyboard
+  on a real O2, or the MACE hardware description's pin timing table (not held), would settle them.
 - Whether the transmit-enable timeout the table mentions exists: the design source has none (inferred). The IRIX
-  20834-poll idle wait is the driver's patience, not the part's timeout.
+  20834-poll idle wait is the driver's patience, not the part's timeout. Would be settled by setting transmit
+  enable with the buffer empty and the device silent, then watching whether the bit clears by itself.
 - What a narrower access than 64 bits does, and what a read or write in the
-  wrong direction does.
+  wrong direction does. Smallest test: byte, halfword and word reads of every register and a write to the
+  read-only receive and status registers, from the PROM monitor on a real O2, recording the data returned
+  and any bus error.
 - Whether the shipped chip clears the parity and framing flags only at the next frame, as the design source does.
   A received bad frame on a part, then reads of status with the line idle, would settle it.
 - The reset level of the transmit-empty bit at power-up (see Reset).
-- Revision-specific reset behaviour of the port.
+- Revision-specific reset behaviour of the port. Would be settled by status and control reads straight
+  after reset on a first-revision O2, or a MACE 1.0 specification (not held).
 - How software tells the two causes apart: the peripheral status register has one request bit per port, so it reads the
   port's own status bits 3 and 4. The design source clears the causes by writing the transmit buffer and reading the
   receive buffer (inferred for the chip).
@@ -284,9 +293,12 @@ programmed I/O.
   type a second key, read the buffer and Status twice, and write the Transmit
   Buffer twice in a row with a status read between; record what each read returns.
   Receive-full clearing on the read is a software expectation above.
-- What happens when reset is asserted during a frame in flight.
+- What happens when reset is asserted during a frame in flight. Smallest test: hold a key so the device is
+  mid-frame, write control `0x20`, then `0x10`, and read status, control and the receive buffer, with the
+  lines on a logic analyser.
 - Whether a register or width the specification does not define causes a bus
-  error. The specification defines no fault for these accesses.
+  error. The specification defines no fault for these accesses. The same width test as above, plus reads of
+  the unused slots in the bank, would settle it.
 - The host's inhibit and resume sequence on the clock line, as a hardware
   contract. The send sequence of two drivers is above; the IBM PS/2 electrical
   or protocol source that would confirm it is not in the repository.
