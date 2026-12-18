@@ -82,7 +82,7 @@ listed. "Free" means the code stores or reads the value but no branch depends on
 | 1 | widget ID: part `0xc102`, manufacturer 682 | the kernel matches the driver on it | no attach | E |
 | 2 | 16 MiB PIO window at offset 0 | mappable | attach fails (-1) | E |
 | 3 | word at `0x64` | free (printed only at debug level above 0) | | E |
-| 4 | one-wire ID text through the accessor at `0x9c` | the text the kernel builds from the board's one-wire part contains `Name:XT-DIGVID`, or the reader's own `page A data not available` | attach fails (-1); the message "board is not a XT-DIGVID" is printed only when the debug level is above 0 | E (re-read in this pass: both `strstr` misses branch to the common return of -1) |
+| 4 | one-wire ID text through the accessor at `0x9c` | the text the kernel builds from the board's one-wire part contains `Name:XT-DIGVID`, or the reader's own `page A data not available` | attach fails (-1); the message "board is not a XT-DIGVID" is printed only when the debug level is above 0 | E (re-read: both `strstr` misses branch to the common return of -1) |
 | 5 | widget status word `0x0c`, bit 5 | free: set prints a "400MB/s XIO slot" warning | | E |
 | 6 | three interrupt objects, then `xtdigvid_init_xg` (control `0x24`, destinations, vectors, water mark, read of the cause word `0x6c`, expected 0) | cause word reads 0 | a message and the error interrupt is armed anyway | E ([fpga-load.md](../dm2/fpga-load.md) section 12) |
 | 7 | map RAM invalidated entry by entry | stores accepted | | E |
@@ -199,7 +199,7 @@ handshake, the second VBOB link, and any register the guest never touches. E for
 | Unknown | Route |
 |---|---|
 | What the Discreet `XTHD` library opens beyond the Video Library device list | the board is the HD I/O option by the Video Library API and the guides ([README](README.md) section 5); read the open path of `libDlVideoDeviceXthd` and `libDlVideoDeviceVl` to confirm |
-| Which module Flame 7.6 OCT2 uses for a DM2 (dmSDK `libDlVideoDeviceDmsdk` or `Xthd`) | read that release's device selection; its media is not unpacked in this pass |
+| Which module Flame 7.6 OCT2 uses for a DM2 (dmSDK `libDlVideoDeviceDmsdk` or `Xthd`) | read that release's device selection; its media is not unpacked |
 | DM3 against DM2: assembly `030-1927-003`, any register or NIC difference | a DM3 capture, or the Tezro and Onyx 350 objects compared function by function (constants match; bodies were not diffed) |
 | What the `pipe-input` and `pipe-output` edges are used for | the code that adds them (not found in the attach, ioconfig or open paths read here) |
 | Whether the daemon's initialiser, not the first client, runs the FPGA download | read `libML`'s initialiser and `ddConnect` |

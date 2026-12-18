@@ -12,7 +12,7 @@ This is the processor's interface, not an SGI board's. Nothing here was read fro
 - MIPS Technologies, *MIPS R5000 Microprocessor Technical Backgrounder*, an undated 13-page overview. Its pages 1 to 9 agree with the manual on the core, cache, TLB, ISA and clock interface facts on this page.
 - *MIPS IV Instruction Set*, revision 3.2, SGI 007-2597-001, September 1995. Only its identity was checked. Per-instruction rounding and exception cases are not taken from it.
 - NEC, *VR5000, VR10000 64-bit Microprocessor Instruction User's Manual*, U12754EJ1V0UMJ1, first edition, August 2000. Used only for the MIPS IV instruction list and each instruction's listed exceptions.
-- One public `hinv` capture of an O2 (R5000 180 MHz): `CPU: MIPS R5000 Processor Chip Revision: 2.1` and `FPU: ... Revision: 1.0`. It prints revision numbers only, so the full PRId and FCR0 words are composed with the manual's implementation byte and graded inferred. The earlier text cited Usenet owner reports with no message identifiers; those could not be found and are not relied on.
+- One public `hinv` capture of an O2 (R5000 180 MHz): `CPU: MIPS R5000 Processor Chip Revision: 2.1` and `FPU: ... Revision: 1.0`. It prints revision numbers only, so the full PRId and FCR0 words are composed with the manual's implementation byte and graded inferred. Usenet owner reports cited without message identifiers could not be found and are not relied on.
 
 The QED RM5271 on the O2's 300 MHz module is on [its own page](../rm5271/README.md). Nothing here carries to it unless that page says so: the QED data sheet gives no CP0 layouts and points to a family manual that is not held.
 

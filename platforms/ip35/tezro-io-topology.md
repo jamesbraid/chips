@@ -108,7 +108,7 @@ diagnostic only (item 7). Nothing was run.
      the strap word at `+0x106c`, or a Buzz register). I tried to find the code in the nested base-I/O image: the format
      string's address is built by pool offsets and the two direct address pairs I found in the image are table entries, not code, so the
      reader was not located. A single shipped version of that image is held.
-8. **Not settled by this pass; not changed.** One-processor widget placement (widget 12, one PIC or two); whether the
+8. **Not settled.** One-processor widget placement (widget 12, one PIC or two); whether the
    second PIC has its own crossbar; the second PIC's part; link-status values beyond alive and present at widgets 11, 12 and
    15; whether PXBOW has all eight link blocks and the Crossbow revision-5 fences and lock. Each keeps its existing
    test in the two pages above.

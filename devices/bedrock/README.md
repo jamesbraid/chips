@@ -296,7 +296,7 @@ The same register can appear under three offsets, and none of them is a conflict
   installation kernel took a read bus error with none of these messages does not show them: the cached Fuel console pages show a PROM bus-error dump and a normal IRIX boot only, so it cannot be cited. A held console of an
   IP35 kernel taking a bus error on a one-node machine, or a read of `+0x680000` and `+0x680100` on one, would settle it. With port status bit 1 clear the clock-tick
   statistics read of `+0x680120` is skipped; the boot-time reads of `+0x680120` discard their value, so the reset values of
-  `+0x680100` and `+0x680120` are not constrained by boot (the statistics paths were not re-read in this pass; inferred).
+  `+0x680100` and `+0x680120` are not constrained by boot (the statistics paths were not re-read; inferred).
 - **Migration threshold.** `0xfc0040` in `bedrock.h` is `+0x1fc0040`, which by the alias rule above is hub register offset
   `0x7c0040` (inferred), and `+0x40` of the block that starts at `+0x1fc0000`. `migr_effthreshold_diff_set` stores one doubleword
   there (`sd` at `0xc00000000032b5f0` in the IP35 `unix`) and the census has no load of it, so the kernel's access is
@@ -306,7 +306,7 @@ The same register can appear under three offsets, and none of them is a conflict
 
 The census config lists the IP35 CPU PROM (`ip35prom.img`, unpacked to a flat image at `0xc00000001fc00000`; the
 scanner cuts it into pseudo-functions after each `jr $31`). The 2026-11-10 rerun adds 17 rows and removes none, and
-changes five. The earlier note that the PROM's window base is built at run time does not hold for these sites: the PROM
+changes five. For these sites the PROM's window base is not built at run time: the PROM
 builds the window literal with `lui`/`daddiu`/`dsll`/`ori` sequences, which `retools/tools/hostfacts.py` resolves
 to a constant (for example `0x9200000001000000` plus the displacement). That is software expectation from the instructions.
 Every PROM row is reached only from such constant-built bases, except the `window-18` sites listed after the table.

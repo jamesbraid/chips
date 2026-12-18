@@ -561,7 +561,7 @@ board-13 points the driver shows:
   register; a field of 79 gives 800 ns. **Software expectation** for both values. The
   condition is the one that picks the `6`/`2` writes: the flag set or the brick type 55, 56, 57, 69 or 81 gives
   960 ns, and any other type reads the Bedrock register and gives the computed tick (IP35 `rad_reset_ust`,
-  `0x1148` to `0x1250`, read in this pass; software expectation). What a Fuel or Tezro holds at `0x604200` stays
+  `0x1148` to `0x1250`, read; software expectation). What a Fuel or Tezro holds at `0x604200` stays
   **unknown**.
 - The position read path depends on the same flag and brick type. If the flag is
   set or the brick type is 55, 56, 69 or 81, the driver reads the 32-bit position

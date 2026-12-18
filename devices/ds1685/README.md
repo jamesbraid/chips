@@ -30,7 +30,7 @@ not settled, with the route that would settle it. No fact here was measured on a
   Extended Control 4A and 4B and the SMI stack (pages 21 to 23) and the timing tables (pages 25 to 32).
   Pages 33 and 34 are package drawings and revision history.
 - **Linux `drivers/rtc/rtc-ds1685.c`** and `include/linux/rtc/ds1685.h`, read from the Library's mainline copy
-  (the pinned `linux-5.3` submodule was not initialised for this pass; the header's register names are the
+  (the pinned `linux-5.3` submodule was not initialised; the header's register names are the
   ones the unit cites). The
   IP30 platform data is in `drivers/mfd/ioc3.c`, which the pinned trees do not contain, so that placement fact was not rechecked. The IP32 platform data is in
   `arch/mips/sgi-ip32/ip32-platform.c`.

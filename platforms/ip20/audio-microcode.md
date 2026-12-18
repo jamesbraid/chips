@@ -233,7 +233,7 @@ parameter table above was right; the one refinement is that the go bit is taken 
   nibble down (DSP56001 manual, section 9.2.2 and figure 9-10). So the **external SRAM has zero wait states in all three spaces and external I/O has four**. Established for the
   register value and the manual's layout **[PROM] [lod]**. The I/O wait states apply to the HPC1 interface, the Z85C30s, the clock chip and the converters at `y:$ffc0` and above.
 - **DSP clock.** No source states the crystal. The PROM source gives its 100-iteration `do` loop of `nop` as a 10 microsecond delay, which makes an instruction cycle 100 ns and the clock
-  20 MHz, the figure the earlier note took from a third-party emulator. The audio diagnostic times a 99,996-cycle loop against the HPC1 counter, but its comment, its variable name and its arithmetic imply three different durations (0.1 s, 10 ms and 20 ms), so it
+  20 MHz, the figure of a third-party emulator. The audio diagnostic times a 99,996-cycle loop against the HPC1 counter, but its comment, its variable name and its arithmetic imply three different durations (0.1 s, 10 ms and 20 ms), so it
   gives no usable figure; no source is a measurement. **Inferred 20 MHz.**
 - **The 50 microsecond probe.** The PROM's chime program reaches its first store to SRAM word 1 after about 150 instruction cycles including a 100-cycle delay, so it finishes
   well inside 50 microseconds at either clock figure: **inferred**.

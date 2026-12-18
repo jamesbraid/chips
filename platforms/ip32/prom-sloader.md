@@ -38,8 +38,7 @@ The firmware patcher at `0x81000530` ([prom-software.md](prom-software.md), "ARC
 `lui`/`ori` pairs at `0x81000538` to `0x8100055c` and stores them into its firmware vector at `0x81000560` to `0x81000574`. Vector offset `0x1c` (EnterInteractiveMode) gets `0xbfc015f0` and
 reason 2; `0x0c` (Halt) gets `0xbfc0161c` and reason 3; `0x10` (PowerDown) `0xbfc01648`, reason 4; `0x14` (Restart)
 `0xbfc01674`, reason 5; `0x18` (Reboot) `0xbfc016a0`, reason 6. The offsets and addresses are read from the stores; the
-operation names come from the ARCS vector order and are **inferred** here (the order is not re-read from a public header
-in this pass).
+operation names come from the ARCS vector order and are **inferred** here (the order is not re-read from a public header).
 
 The firmware also calls into the segment itself: the routine at `0x8100033c` calls `0xbfc00100` with reason 7 (`jalr` at
 `0x81000350`), and the routine at `0x81000820` builds `0xbfc00000` (`lui` only) and calls it with reason 7 (`jalr` at

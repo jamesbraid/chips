@@ -281,7 +281,7 @@ the wake variable, `0x80`, `0x40`, `0x10` flag tests, the field counter at +2720
 the init constants `0x8ff`, `0x7ff`, `0x900`, `0x800` lui forms, the `0x64` and `0x74` ori forms and four `li 2048` appear the same number of
 times. This is **I** that the logic and the base programming are the same on the three builds; the K27 and K35 bodies were not read
 instruction by instruction (a function-by-function diff of the three objects would settle it). The counts are not all equal: K35 references the extended-MSC offset (+2736) ten times against six in K27
-and K30, a difference this pass did not explain.
+and K30, a difference the page does not explain.
 
 ## 10. Disagreements with the other DM2 pages
 

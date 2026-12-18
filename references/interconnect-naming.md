@@ -431,7 +431,7 @@ package marking.
 - **SHub.** The Altix hub: "scalable hub (SHub) ASIC ... acts as a crossbar
   between the processors, local SDRAM memory, the network interface, and the I/O
   interface" (M 007-4520-007 p13). Part 0xc120 (L `shubio.h`); SHub1 and SHub2
-  (L `arch.h`, `shub_mmr.h`; not re-checked in this pass). IRIX shows one name:
+  (L `arch.h`, `shub_mmr.h`; not re-checked here). IRIX shows one name:
   a SHub-prefixed piomap function in the 6.5.30 IP35 kernel's debug name table,
   next to the Hub equivalents. Established as SGI's Altix name. That IRIX
   drives an SHub: not shown; **inferred** not, from a single name. Test: any

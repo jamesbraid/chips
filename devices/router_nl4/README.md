@@ -309,9 +309,9 @@ printed page numbers.
 
 **Not checked.** The 10.40, 10.11 and 4.43 tables (only the strings were confirmed present); the SHub 1 dispatch table
 and its four entries; the name pointer returned by the router match function; SAL `hwperf_op` and any ProPack module
-use of router registers; 2.6.x and ProPack kernel files. A later pass read the Altix 4700 guide (007-4823-001) printed pp.61, 65 and 66 and
+use of router registers; 2.6.x and ProPack kernel files. A read of the Altix 4700 guide (007-4823-001) printed pp.61, 65 and 66 and
 found them to support the dense router module's link LEDs and its 32 NUMAlink channels at 3.2 GB/s each way
-(reported by that pass, not re-read here). `nl4r_config_global` is read in [global-config.md](global-config.md).
+(taken from that read's report, not re-read here). `nl4r_config_global` is read in [global-config.md](global-config.md).
 
 **Cleared scope.** Register numbers, names, bit ranges and flags (established as table contents, 10.54 SHub 2 image); vector
 send and read sequence; node link and vector registers; what Linux does and does not do with routers; open

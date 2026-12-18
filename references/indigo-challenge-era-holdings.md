@@ -110,7 +110,7 @@ follow.
 | Everest Core-Board Revision History, 108-0141-001 | revision history | Library cache copy | `67eca22f7fd0c3abe0e35b3f056f28a12539ac5ba92070a436ccc4aa54ea8ab2` | Only Everest document held. Board revision list, not a technical reference |
 | Sirius Video Installation Instructions, 108-0109-004 | field document | Library cache copy | `94344ba45c463430d10f07563ae8ac935479f4b294ec8544da85b5b5e479482b` | VME video option; era not in title |
 | VideoCreator Installation Instructions, VME version, 108-0108-001 | field document | Library cache copy | `a45ee2aed58bc8540bb6a20de928cff12e0e0f6cb1e41823501962e7d6160d2f` | VME video option; era not in title |
-| VME/ISA Synchronous Communications Administrator's Guide, 007-2278-001 | administrator's guide | techpubs mirror copy | not recorded | In the techpubs catalogue; not resolved as a file in this pass |
+| VME/ISA Synchronous Communications Administrator's Guide, 007-2278-001 | administrator's guide | techpubs mirror copy | not recorded | In the techpubs catalogue; not resolved as a file |
 | VME Sync Communications Board Installation Instructions, 108-0112-002 | field document | Library cache copy | `5a906bcf59a54f47082789f3112362c6689b1f0d023d3ac626d06bc9a3ccf87b` | VME board |
 | 100Base-T VME Board Installation Instructions, 108-0148-001 | field document | Library cache copy | `bf09f7ce20b65abb34b270315105a5e9fe2bbee4ba4afaeda6d327264b16abf0` | VME board |
 | HIPPI Installation Instructions, 108-0106-003 | field document | Library cache copy | `619d4c736f0d74ca4e7b0cab035079a121053b55f33eebaf16ca0b53bef93c1a` | Era not in title |
@@ -124,7 +124,7 @@ follow.
 | CHALLENGE RAID Owner's Guide, 007-2532-004 | owner's guide | Library cache copy | `be2104fda813a88a67f48302dda4c3716dbaff50de741b5798725372d2220a76` | Challenge storage. The -006 (`64ee8061dff1355672ffd87abbcacab3a4c0a4124ca1dfbb94f4eca95c97ea1d`) and -007 (`8bbcff9e5580eb4255bf1ed7e162210db816dbda5cc0c96dce4413a2644d22d8`) editions are also in the cache manifest |
 | CHALLENGE Vault L Installation Instructions, 108-0124-001 | field document | Library cache copy | `76fd858793e742ea8e8f8f2461e7312d9488c5fd00223fbb937a81c5630b620b` | Challenge storage |
 | Vault Rack and SCSIBox 2 Installation Instructions, 108-7044-040 | field document | Library cache copy | `7966f7270ea196b6b6db3dfcef43438ab1f9d35ab08253b1594f780e1bca40b6` | Challenge storage |
-| CHALLENGE Vault L Owner's Guide, 007-2443-001 and -002 | owner's guide | techpubs mirror copy | not recorded | In the techpubs catalogue (-001 and -002); not resolved as files in this pass |
+| CHALLENGE Vault L Owner's Guide, 007-2443-001 and -002 | owner's guide | techpubs mirror copy | not recorded | In the techpubs catalogue (-001 and -002); not resolved as files |
 | CHALLENGE Vault Rack and SCSIBox 2 Owner's Guide, 007-1762-030 | owner's guide | Library cache copy | `59e2065bc43982e5bfa4af06b655c5cc808852af0f5edcd8b6798456927b2e80` | Storage. The -040 edition is also in the cache manifest |
 | CHALLENGEvault M Owner's Guide, 007-2155-001 | owner's guide | Library cache copy | `5bbb267756803878d34cbb7e38c018f6ce7c64190999714742a6a2e68d906dc9` | Storage |
 | Multi-Channel Option Installation Instructions, 108-7047-040 | field document | Library cache copy | `256cacf25c1e528353bb8795d98f91d462852d16ee73dd35d73b81c71ab12d57` | Option; era not in title |

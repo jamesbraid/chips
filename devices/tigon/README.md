@@ -21,7 +21,7 @@ facts. **Unknown** means not settled, with the route that would settle it.
 - **SGI IRIS Gigabit Ethernet Board User's Guide**, 007-3819-004. Cited as `007-3819-004 p. N` by
   printed page. The page numbers for the board facts below are the ones the source citation gives for
   the group.
-- **IRIS Gigabit Ethernet Owner's Guide**, 007-3819-002 (held in the Library, technical publications set). Cited once below for the card being a 64-bit-capable PCI master; the page number was not recorded and the guide was not re-read for this pass, so treat that sentence as carried over.
+- **IRIS Gigabit Ethernet Owner's Guide**, 007-3819-002 (held in the Library, technical publications set). Cited once below for the card being a 64-bit-capable PCI master; the page number was not recorded and the guide was not re-read, so treat that sentence as carried over.
 
 The first two carry no confidentiality marking; the markings of 007-3819-002 were not checked.
 

@@ -29,7 +29,7 @@ The routine at `0x1fc5a204` walks the record table for the routers of one module
 
 The four format strings are at file offsets `0x7ebe0` (ft), `0x7ec00` (repeater), `0x7ec28` (meta) and `0x7ec48` (HUBless); the routine addresses each as an offset from one base, which fixes the branch-to-string pairing. Bit 1 is tested first, so `0xc` is a repeater, never a meta router. Nothing in `discover_router` sets bits 14:12; where they come from is unknown.
 
-The routine at `0x1fc52e98` also tests bits 0 and 1 (`0x1fc52f58` to `0x1fc52f68`), while it builds a sorted list of each router's neighbours. A router with both bits set branches straight to the add-to-list path (`0x1fc52efc`). An earlier note read this test as "a both-bit router is skipped as a MetaRouter peer"; the instructions do not show a skip for that case. What the list is for was not traced: **unknown**.
+The routine at `0x1fc52e98` also tests bits 0 and 1 (`0x1fc52f58` to `0x1fc52f68`), while it builds a sorted list of each router's neighbours. A router with both bits set branches straight to the add-to-list path (`0x1fc52efc`). The instructions show no skip of a router with both bits set as a MetaRouter peer. What the list is for was not traced: **unknown**.
 
 ## What the L1 reports (established)
 

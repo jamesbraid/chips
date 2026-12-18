@@ -66,7 +66,7 @@ node and previous tail sit at `0x81060a60` to `0x81060a6c`.
   parent of 0 links nowhere: the root is made this way). Returns the node.
 - **DeleteComponent**, **SaveConfiguration** (`0x8100c3a0`, prints `CRASH calling cpu_savecfg` and spins) and the searches by type,
   key and class are read but not re-read (inferred). The type search is depth first, node then children then peers; a
-  routine the earlier notes call a search by key counts nodes of a given type; the class search writes up to 16 results to a table
+  search-by-key routine counts nodes of a given type; the class search writes up to 16 results to a table
   at `0x81072f78` with its count at `0x81072fb8` and does not check the end.
 
 ## The IP32 board's tree (inferred in detail; the root and fields were re-read)

@@ -19,7 +19,7 @@ The TVO's format record is the 383-word load-format payload. The words the nine 
 (frame rate times 65536), 20 (fields per frame), 21 (total lines), 22 (total pixels per line), 24 (active pixels per line),
 25 (pixel-clock divisor), 275 (the flag that makes the hdgvo channel send the packets), 303 (field 0 line count) and 304
 (the next line-count word). Software expectation (display-generator firmware `arm1`, IRIX 6.5.30m, read as a listing; not
-re-disassembled in this pass).
+re-disassembled).
 
 The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
 (checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`

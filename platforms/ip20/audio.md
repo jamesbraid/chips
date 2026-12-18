@@ -172,7 +172,7 @@ C5 523.25 Hz, F#4 369.99 Hz) **when the frame rate is 48 kHz**. Which frame rate
 **A model measurement, and a trap in it (2026-11-26).** A run of the PROM chime in the QEMU model (model behaviour, not hardware evidence; the model clocks source 3 at 48 kHz) wrote a WAV whose header says 44,100 Hz, because the
 QEMU WAV backend defaults to that rate and resamples the model's 48 kHz voice to it. Read at the header's rate the file shows one stretch of 1.4312 s (68,700 samples at 48 kHz: the tune minus its silent first note, as expected) with
 spectral peaks at 261.8, 329.7, 392.3 and 523.5 Hz, which agrees with the table. Read as if it were a 48 kHz file the same samples show 284.9, 358.9, 427.0 and 569.8 Hz and a 1.315 s stretch: a factor of 48/44.1 on
-both, which is 146.7 cents (about 1.47 semitones) sharp and is not a property of the chime. The earlier note that the model found 260, 328, 392 and 524 Hz agrees with the corrected reading.
+both, which is 146.7 cents (about 1.47 semitones) sharp and is not a property of the chime.
 
 **Who calls it** (public source, the IP20 PROM source (board code) and the standalone diagnostic source (IP20 power-on test), flag 0):
 
@@ -325,8 +325,8 @@ What runs when, in 6.5 (**[6.5 indigo_dd.o] [kdsp_di.o]**, read on 2026-11-25): 
 framework; `kdspstart` calls the driver's `dsp_init` (store 9 to `+0x1b0`, clear the status, hook local source 12, store 6 to `+0x1a4`). `dsp_activate` is reached only from the framework's ioctl
 handler. **Established [kdsp_di.o]**: the jump table behind `kdspioctl` sends request 0 to the subsystem table's `+0x11c` operation and request 1 to `+0x120`, each only for the control minor, and
 `dsp_probe` allocates that table and fills it by copying `indigo_dd.o`'s `.data` template (`kdsp_init_resource`), whose `+0x11c` and `+0x120` are `dsp_reset` and `dsp_activate`; `dsploader` issues requests 0 and 1. The caller is therefore the same user program as in 5.3: `/etc/rc2.d/S83audio` (the same script, hash above) runs `dsploader -a hdsp.lod`, which opens
-`/dev/hdsp/hdsp0control` and issues ioctl 1. A 6.5 boot with the audio package installed and an audio node present runs the same wait with no timeout. The earlier note expected the open to fail on 6.5; the framework's
-`kdspopen` is part of `kdsp.a`, so that expectation had no support. Whether a given 6.5 install lays the device nodes and the `dmedia_eoe` package is a property of the install.
+`/dev/hdsp/hdsp0control` and issues ioctl 1. A 6.5 boot with the audio package installed and an audio node present runs the same wait with no timeout. The open is not expected to fail on 6.5; the framework's
+`kdspopen` is part of `kdsp.a`, so nothing supports a failure. Whether a given 6.5 install lays the device nodes and the `dmedia_eoe` package is a property of the install.
 
 ### Can a DSP56300-family core run the PROM chime?
 

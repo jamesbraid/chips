@@ -58,8 +58,7 @@ Tezro with 1.0 GHz R16000 processors under PROM 6.210, posted to a public IRIX f
    0x70348 and 0x70360 (6.211: 0x70308, 0x70320, 0x70338, 0x70350): "SN12 2U Server.", "SN12 Graphics Blade.", "SN12
    Workstation." and "SN12 Rackmounted Workstation." There is no text for class 4 (type `0`). **Inferred:** they are the
    banners for classes 1, 2, 3 and 5, from their order and from the capture below; the routine that prints them from
-   the class was not traced (the strings are reached through the global-pointer table, which this pass did not
-   resolve). Whether other code (the base I/O image's console setting) consumes the class was not read in this pass.
+   the class was not traced (the strings are reached through the global-pointer table, which is not resolved). Whether other code (the base I/O image's console setting) consumes the class is not read.
 4. **Agreement with a real tower.** The public capture above prints "hubii_link_good: 9-brick attached to module 001c01."
    three times (the format string is at 6.210 offset 0x852cb, with a `%c` for the character) and the banner "SN12
    Workstation." on a four-processor, 16 MB-cache, 1.0 GHz Tezro tower. Under the classifier of item 1 that is type
@@ -82,7 +81,7 @@ controller's type reply says about the interface board reaches the PROM only thr
 **Established.** Six 16-byte rows at 0x8a970 in both PROMs, each a 64-bit pointer then a mask byte at +8 and seven zero
 bytes: `IP53_4CPU` 0x0f, `IP53_2CPU` 0x05, `IP53_1CPU` 0x01, `IP59_4CPU` 0x0f, `IP59_2CPU` 0x05, `IP59_1CPU` 0x01. The
 names sit at 6.210 offsets 0x6efa8 to 0x6eff8 (stride 16) and, in 6.211, 0x6ef98 to 0x6efe8. The consumer is the
-per-socket routine at `0x1fc66d8c` (6.210). Re-read in this pass: it returns at once when the class in bits 15:12 of the
+per-socket routine at `0x1fc66d8c` (6.210). Re-read: it returns at once when the class in bits 15:12 of the
 local board word is `0x4000` (`0x1fc66dc0`); otherwise it walks all six rows (the loop bound is 0x1fc8a9b8, six rows from
 0x1fc8a958 stepping 16, with the name pointer at +0x18 and the mask byte at +0x20 from the running pointer), compares the
 node's EEPROM product name with each row name, and on a name match leaves the socket alone only if bit (1 << socket) of
@@ -97,7 +96,7 @@ segment: 6.210 format strings at 0x843a0 (`DataValid`), 0x843c0 (`HubModeBits`),
 (`MinIrixVer`), 0x84449 (`MinPromVer`), 0x84459 (`MinL1Ver`); the name table that goes with them at 0x89438 to 0x894e0.
 In 6.211 each is 0x18 lower in the format block (`DataValid` at 0x84388 to `MinL1Ver` at 0x84441) and 0x18 lower in the
 name block (0x89420 to 0x894c8). These are the first byte of each key.
-The nested image carries its own copies at 0x10aea0 to 0x10aef0 and 0x1168c0 to 0x1168e8. How a binary board record becomes these texts, and the parser's field order, were not re-derived in this pass.
+The nested image carries its own copies at 0x10aea0 to 0x10aef0 and 0x1168c0 to 0x1168e8. How a binary board record becomes these texts, and the parser's field order, were not re-derived.
 
 ## Not settled
 

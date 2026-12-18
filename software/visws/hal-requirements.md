@@ -22,7 +22,7 @@ the HAL must do, and what the guest sees. A gap is graded *unknown* and links an
   [nt-hal.md](nt-hal.md#interrupt-delivery-in-the-hal) are SGI's choices, not hardware facts. Our HAL may pick its own, within the
   constraints in HR-INT-04.
 - **Binary reading.** Claims with an address in this page were re-read in an `objdump` listing of `halborg.dll` 1.3 (sha-256 `0926cd50…`)
-  by a follow-up pass that checked the points an independent review raised and the routines in the further-routines section. The rest are the
+  including the points an independent review raised and the routines in the further-routines section. The rest are the
   established claims of the existing pages. Where those pages call a point inferred or unread, it stays so here. Addresses are the image's.
 
 ## Sources
@@ -35,7 +35,7 @@ Hardware facts: [nt-hal.md](nt-hal.md), [hal-hot-path.md](hal-hot-path.md), [boo
 [visws-open.md](../../questions/visws-open.md), [visws-firmware-open.md](../../questions/visws-firmware-open.md). New ones from this
 page: [visws-hal-requirements-open.md](../../questions/visws-hal-requirements-open.md).
 
-Microsoft material (checked in this pass) is cited in [the XP section](#what-xp-and-xp-x64-expect-that-nt-40-did-not). The Library
+Microsoft material (checked for this page) is cited in [the XP section](#what-xp-and-xp-x64-expect-that-nt-40-did-not). The Library
 held none of it, so the pages were fetched from the public web.
 
 ## Requirement count by grade

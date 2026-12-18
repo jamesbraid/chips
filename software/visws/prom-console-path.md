@@ -187,8 +187,8 @@ device 4, function 0.
 **`0x13` "PCI Bus B".** Byte walks of PIIX4 function 0 configuration registers, through the Lithium B window at `+0xf8`
 (address word `0x80002000 | register`, bit 31 set, the register number's low two bits included) and `+0xfc`: register
 `0x09` once with its result discarded, then `0x90`, `0x95`, `0xb2` and `0x93`, in that order. The byte lane is
-`register & 3` (a mask of `0xff` rotated by it at `test+0x959d`); an independent reviewer read the lane as always 0, which
-the rotate contradicts. Each walk reads the containing dword and, for the patterns all ones, all zeros and then a single bit
+`register & 3` (a mask of `0xff` rotated by it at `test+0x959d`); a reading of the lane as always 0 is contradicted by
+the rotate. Each walk reads the containing dword and, for the patterns all ones, all zeros and then a single bit
 walked from `0x01` to `0x80` in the lane, writes the whole dword back with only that lane changed, does a dummy read of bus 0
 device 4 register 0 (through `+0xf8` and `+0xfc` again) and re-reads the dword; the masked difference is the failure. The
 original dword is restored last. If the window ignores the low two address bits, the aligned dwords are `0x08`, `0x90`,

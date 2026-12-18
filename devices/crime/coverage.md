@@ -57,6 +57,6 @@ was read from a running system by this project. Settled by a read of the ID doub
 
 ## Not touched
 
-The other CRIME open entries need work this pass did not do: the registers no scanned image reaches (`0x248`, `0x4048`) wait for
+The other CRIME open entries need work that is not done yet: the registers no scanned image reaches (`0x248`, `0x4048`) wait for
 a routine that touches them (the IP32 PROM segment is scanned and does not), the write-error behaviour has a hardware residue, and the rendering engine field layouts need a renderer or
 X server module that is not held.

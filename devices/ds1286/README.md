@@ -150,8 +150,8 @@ century.
   picks its base at attach by comparing the firmware's year with the chip's year byte: 1970 or 1940, falling back to 1940 for any other result, and then reads and writes
   `year - base` with no pivot at 45. OpenBSD's comment records that an older Indy PROM (5.1) used 1970 and the 5.3 PROM uses 1940, consistent with the IP22 and IP24 5.3 PROM read above.
 - **IP35 (for comparison, not a DS1286 part).** The IP35 IOC4 base of 1968 is on
-  [the IOC4 clock page](../ioc4/bytebus-clock.md). This pass confirmed its `rtodc` constant
-  (`addiu a5,v0,1968` at kernel.o `0x2a434`). It did not re-check the `wtodc` subtraction.
+  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is confirmed
+  (`addiu a5,v0,1968` at kernel.o `0x2a434`). The `wtodc` subtraction is not re-checked.
 
 ## Register map (data sheet)
 

@@ -248,7 +248,7 @@ The PROM takes a crossbar lock before step 1: bit 1 of link `0xf`'s arbitration-
 It then sets the bit, and prints "Failed to lock xbow" if the bit does not read back set. The
 routine has an exception path that prints "Took an exception" and fails the check. That the
 exception path guards these accesses is inferred. The sequence of writes and read-backs in steps 1 to 5 was re-read in the 6.210 PROM image
-(the 32-bit stores of `0x5a5a5a5a`, `0xa5a5a5a5` and `0xdeadbeef`, the `0x20` test of the clearing alias, the status shift and the `0x20` control write). The stores and reads of the lock bit and the polling constants were not re-derived in that pass; that the bit works as a lock is inferred.
+(the 32-bit stores of `0x5a5a5a5a`, `0xa5a5a5a5` and `0xdeadbeef`, the `0x20` test of the clearing alias, the status shift and the `0x20` control write). The stores and reads of the lock bit and the polling constants were not re-derived; that the bit works as a lock is inferred.
 
 **A real deskside Tezro passes the check (established, public capture).** The verbose PROM
 capture of a four-processor Tezro (IRIXNet "Tezro IO9/Configuration Oddities", July 2022, PROM
@@ -686,33 +686,3 @@ So widget F is present in the second node's Crossbow view (the crossbar does not
 - Captures: public `hinv -v` outputs and PROM transcripts of Octane, Origin 2000, Origin
   300, Fuel, Origin 350, Onyx 350 and Tezro systems, and one PROM Command Monitor session
   on an Octane2 (2026-10-02), described by counts, not reproduced.
-
-## Corrections (2026-11-10)
-
-An independent check found problems; each was re-verified against the primary source.
-
-- Confirmed: the machine table put every Origin 3000 I/O brick under the PIC. The Origin
-  300/3000 generation (I-brick, V-brick) uses the Xbridge; only the IX/PX-class bricks and
-  the Origin 350/3500 generation are PIC. Split the row.
-- Confirmed: the code 5 label conflict is closed, not unknown. The IP30 PROM prints 1.4 for
-  code 5 because its comparison is off by one against the kernel table. Rewritten as
-  established; the matching open question removed.
-- Confirmed: XXBOW's Xbridge-only additions were understated. Added the receive-timeout and
-  arbiter-timeout status bits, the matching control interrupt enables, and the watchdog and
-  widget-0 timeout counter enables.
-- Confirmed: "crossbar section of the Xbridge" is not the shipped header's wording (it says
-  only "Xbridge"). Attributed to the public Linux comment and regraded to inferred.
-- Confirmed: link auxiliary status 31:24 is a receive error count, not a receive retry
-  count (the specification's own table label says retry; its bit 7 overflow flag says error).
-- Confirmed: the fence and lock block is Xbridge-only in the headers. No longer called
-  common to all three parts; for the Crossbow the Octane2 measurement is the only evidence.
-  Also noted that the "graphics port's bit" explanation of fence bit 3 is unconfirmed.
-- Confirmed: removed internal routine, macro and string names taken from IRIX binaries and
-  headers, quoted header comments, and PROM message strings; the facts are restated in
-  prose.
-- Confirmed: removed all content taken from the proprietary Crossbow ASIC Specification
-  (reset values, training handshake, errata remarks, the "Crossbow 2.0" statement). The
-  reset-value section now lists only measured or software-observed values.
-- Unchecked items followed up: the Tezro/Origin 350 port `0xb` PIC claim, the Origin 200
-  GIGAchannel link map and the master/slave Crossbow claim are regraded to inferred; the
-  Hub credit comparison and the IP27 PROM hub-link strings are flagged as not re-checked.

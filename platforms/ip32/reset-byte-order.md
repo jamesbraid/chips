@@ -83,7 +83,7 @@ SGI hardware reference that lists the mode word per module (none held).
 **CRIME 1.1 and the `Big_Endian` pin.** The specification calls the 17 pins "removed from CRIME 1.1 because no R5K/RM7K support": the R5000
 system-bus check lines, `ValidIn`, `ValidOut`, `ExtRqst`, the secondary-cache control lines and `ColdReset_n` (section 5.2.4.2, printed
 pp. 5-8 and 5-9). `Big_Endian` is not on that list and is still in the 1.5 pin list (printed p. 2-5), where a note says it "could be eliminated" because
-CRIME now reads the byte order from the R10000 mode stream. So CRIME 1.1 had the pin: **inferred** (by omission from the removed-pin list),
+CRIME reads the byte order from the R10000 mode stream. So CRIME 1.1 had the pin: **inferred** (by omission from the removed-pin list),
 *inferred*. How a CRIME 1.1 board wired it is **unknown**. The specification's reset chapter says CRIME 1.1 supported a warm reset for the
 R5000 that 1.5 drops (section 8.1, established, *established*), and CRIME 1.1 had a cold-reset pin to the processor that 1.5 removed, so CRIME 1.1
 probably sequenced the R5000's resets while the R5000 read its mode stream itself (section 2 above): *inferred*. CRIME 1.1 has ID `0xA`, revision 1; "Petty Crime" was revision

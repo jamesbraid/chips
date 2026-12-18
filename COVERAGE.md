@@ -226,4 +226,4 @@ Grades:
 
 ### Scope of this audit
 
-The audit read chip pages and register maps only. It ran no binary analysis and did not open the vendor source tree. Some public-source lookups were not completed, so "missing" means not found in the sources searched. A row's grade is the auditors' judgement, not a review. A few units still appear in two families with the same or matching grades (VICE, IOC4, Crossbow, the Bridge and XBridge pair, Newport and the PCI board rows); they were not merged in this pass.
+The audit read chip pages and register maps only. It ran no binary analysis and did not open the vendor source tree. Some public-source lookups were not completed, so "missing" means not found in the sources searched. A row's grade is the auditors' judgement, not a review. A few units still appear in two families with the same or matching grades (VICE, IOC4, Crossbow, the Bridge and XBridge pair, Newport and the PCI board rows); they are not merged.

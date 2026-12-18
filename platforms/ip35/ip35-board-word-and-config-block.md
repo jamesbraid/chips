@@ -200,7 +200,7 @@ and `hubni.h` / `hubni_next.h` (SN1 headers); OpenBSD `sys/arch/sgi/sgi/ip27_mac
   `pcibr_ate_free`) make no distinction between indices 512 to 1023 and 0 to 511, and the attach routine
   zeroes all of them. Other users of the entries were not searched. Whether silicon returns written values
   from them is the question the bridge page already marks open for the read view.
-- **Memory-controller bank fields.** Not traced in this pass. The outer segment carries a refusal text for 256 MB
+- **Memory-controller bank fields.** Not traced. The outer segment carries a refusal text for 256 MB
   DIMM banks "on IP27 node boards" (outer offset 0x86aa8); how it is selected on an IP35 board was not read.
   Unknown; route: read the memory-configuration routine that calls it.
 

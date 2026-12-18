@@ -257,7 +257,7 @@ repository rules call an approximation. DM2 has no such layer. On RE load alone 
 PCI-bridge reuse. Settling DIVO needs: the Bridge writes in `divo_init_bridge` matched to the Bridge register tables, the `divo_ioctl`/`divo_dma`/`divo_intr` bodies, and a read of `divofw` itself (a 0x37240-byte MIPS program, readable with the existing MIPS tooling) to recover the
 mailbox protocol and the board bus map.
 
-## Not done in this pass
+## Not yet done
 
 - No hinv program, no `libvl` device-dependent source other than the shipped `DIVO.so` strings, and no Discreet binaries were read here.
 - The inventory tables of this repository were not regenerated: the new binaries are outside the configured scope.

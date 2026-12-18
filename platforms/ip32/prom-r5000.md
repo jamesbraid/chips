@@ -157,7 +157,7 @@ Tag with state 0 to drop a line with no DRAM update. A flat model where cached a
 on the return from the 4 KiB test itself: the test routine saves its registers on the cached stack, the test then
 overwrites that DRAM, and the reloads come back as test patterns.
 
-This confirms the earlier note that the copy is `0x1008` bytes from `0x80000000` to `0xa0000000`. It adds that the copy is
+The copy is `0x1008` bytes from `0x80000000` to `0xa0000000`. It is
 a loop of doubleword loads and stores with no writeback, and that the stack switch does not put the stack pointer at
 `0x1000`: it sets the KSEG1 bit on the old pointer, and only the saved copy of that pointer sits at `0x1008`.
 

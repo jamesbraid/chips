@@ -800,7 +800,7 @@ Independent re-read on 2026-11-16 in the Ghidra decompiles of snprom 10.54 (`shu
 **Confirmed.** Accessor offsets from the decompiled stores: control `+0x20`, direct map `+0x80`, response buffers `+0x280 + 8 * index`, LLP configuration `+0x48`, interrupt enable `+0x108`, reset `+0x110`, host error `+0x128`. Values: control bits 3:0 = `n` (bits 27:24 of the window pointer for an even NASID, bits 29:28 for an odd one); the reset block (when the brick-type byte is neither `0x23` nor `0x3d`) clears bits 27:24, waits 2000 us, sets them to `0xf`, waits `0xf5c08` = 1,006,600 us; control bit 9 cleared with a read-modify-write; direct map written 0, then its widget field (bits 23:20) from the WCR `wid` as two read-modify-writes; response buffers 0 and 1 each `0x88889999`; LLP configuration bits 9:0 replaced by `0x3e0`. The bus-0 writes (enable 0, reset all ones, host error 0, in that order) run only when bit 23 of the window pointer is clear. The brick-type byte tested in row 3 is bits 15:8 of the word `0xffa7e5e0` returns: the listing shows `extr.u r8=r8,8,8` and the two compares.
 **Every accessor re-checks the id.** Confirmed for all the accessors read (`0xffab3f40`, `0xffab41f0`, `0xffab44a0`, `0xffab75a0`, `0xffab7850`, `0xffab5d90`, `0xffab6030`, `0xffabcfb0`, the three interrupt accessors): same 4-byte read of the word at `+0`, same type decode, a silent return for a type that is neither 2 nor 3 after the message for -1.
 
-**Changed.** (1) Execution order: the bus-0 interrupt writes (row 10) run between rows 5 and 6, not last; the listing shows the branch out of `0xffab0d36` and back to `0xffab0d50`. The row is annotated. (2) Row 3: the L1 reply is lower-cased by the parser (`0xffa7ca10`), so an `F` reply is `0x66`; the earlier text gave `0x7e`, which is the KLCONFIG board type the byte maps to. (3) Row 4: the masks are 64-bit and keep the upper bits. (4) The accessor paragraph notes the soft-state-pointer exception.
+**Notes.** (1) Execution order: the bus-0 interrupt writes (row 10) run between rows 5 and 6, not last; the listing shows the branch out of `0xffab0d36` and back to `0xffab0d50`. The row is annotated. (2) Row 3: the L1 reply is lower-cased by the parser (`0xffa7ca10`), so an `F` reply is `0x66`. (3) Row 4: the masks are 64-bit and keep the upper bits. (4) The accessor paragraph notes the soft-state-pointer exception.
 
 **Not confirmed.** Whether the reset of row 4 is seen by a model as anything but writes: the PCI reset pins are not read back anywhere here.
 
@@ -855,8 +855,7 @@ mask 1; `0x6d` mask 3 on the bus index 0 and mask `0xb` on bus index 1; `0x23`, 
 brick-bus word (`+0xbc`) is 1 and the test `0xffb32470` (a klconfig board on this node, or on the node a node-table halfword names, has flag bit 4 set) is true
 (software expectation for the stores; [what sets the flag and `+0xbc`](#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504)). `+0xbc` is `pci_widget_to_bus` (`0xffb6adb0`, a 19-row table at `0xffc2b2d8` keyed by ioboard type and the widget
 number at record `+4`) plus record `+0x108` (`0xffb6d550`: the table result is added to `+0x108`, the bus index, only when it is above zero); for `0x6f` the table gives 1 for widget 15 and 0 for the others, and 0 prints "pci_widget_to_bus() bad
-ioboard %d widget %d slab %d" and leaves `+0xbc` zero. Earlier text on this page and in the base I/O page said bus 0 gets 2 slots and bus 1 gets 4: the
-test is on `+0xbc`, not on the bus index alone, so for type `0x6f` only, whose table value is 1 for widget 15, it is the bus-index-0 PIC bus on widget 15 that gets slots 0 to 3 (inferred: the widget number
+ioboard %d widget %d slab %d" and leaves `+0xbc` zero. The slot test is on `+0xbc`, not on the bus index alone, so for type `0x6f` only, whose table value is 1 for widget 15, it is the bus-index-0 PIC bus on widget 15 that gets slots 0 to 3 (inferred: the widget number
 read at record `+4` is the PIC's widget, not decoded from the bus-list builder). For `0x3d` and `0x23` it is widget 12, head 0.
 
 ### Where the ioboard type comes from, and what an unaccepted one does
@@ -1263,8 +1262,8 @@ Independent re-read on 2026-11-16 on `shub1snprom.bin` 10.54 (flat at `0xffa0000
 - Lock spin: `0xffb5d040` retries the lock until the microsecond clock `0xffa0da70` has advanced by 100000 (100 ms), with a table of 32 entries; the wrapper ignores a failed registration.
 - IOC3/IOC4 and QLogic special-casing, BAR sizing and the command register (bits 2:0 ORed in, or 2 and 0 for `0x9004:0x1160`, written only if a bit is missing and as command value only).
 
-**Changed.**
-- Slot ranges: the scan covers slots 0 to 3 on both buses (see Order); the earlier text gave bus 1 only slots 0 and 1, which is the later ioboard range.
+**Notes.**
+- Slot ranges: the scan covers slots 0 to 3 on both buses (see Order).
 - The entry point: ids `0x55`, `0x5f` and `0x5e` share one SAL handler; which of the two call sites each id takes was not separated. The indirect hop to `pic_attach` is through a method table, not a traced call.
 - The two saved instruction-pointer offsets `0x1a0` and `0x1b8` are in the check handler's own saved-state record (the instruction pointer and its status word follow at `0x1a8` and `0x1c0`); the code does not show that this record is the architected minimal state.
 - Absent slot: a successful read of `0xffffffff` (or any vendor `0xffff`) also marks the slot in the valid-device mask; only a faulted read leaves it unmarked. Vendor 0 is not absent: it gets header and BAR probing, a device record and an interrupt record.
@@ -1307,7 +1306,7 @@ Origin 350 or Tezro followed by reads of the same head's `+0x104` and `+0x174` (
 The PROM registers a recovery range because the read can machine-check; with a plain all-ones return it would not need one. The check path (`0xffa01020` to `0xffa02ff0` to `0xffa07230`, read in Ghidra again for this section) recovers only when all of these hold:
 
 - the check is type 0 (a machine check, not an INIT);
-- the processor state parameter (r18 at the SAL check entry, saved at record `+0x578`) has bit 9 (`us`, uncontained storage damage) clear and bit 18 (`cm`, corrected) clear. Bits named from `pal_processor_state_info_t` in Linux `arch/ia64/include/asm/pal.h`; the [earlier text](#pci-scan-and-the-protected-read-stop-at-0xffb5cf50) gave the numbers without names;
+- the processor state parameter (r18 at the SAL check entry, saved at record `+0x578`) has bit 9 (`us`, uncontained storage damage) clear and bit 18 (`cm`, corrected) clear. Bits named from `pal_processor_state_info_t` in Linux `arch/ia64/include/asm/pal.h`; the [PCI scan section](#pci-scan-and-the-protected-read-stop-at-0xffb5cf50) gives the numbers without names;
 - either saved instruction pointer (`+0x1a0`, `+0x1b8`) lies in a registered range. `0xffa05610` then replaces it with the resume address and clears the restart-instruction bits of the saved status.
 
 Another condition, PSR.ic clear at the fault with the bus-error assertion flag (`0x1_2001_0100` bit 3) set, rewrites the parameter to "uncontained" and ends in the unrecovered path. A hardware bus check on a normal read is not that. Nothing else in the check path reads the PIC; the PSP.mi bit (12) only makes SAL call `PAL_MC_ERROR_INFO` (`0xffa1d870(0x19)`) to fill its record, and a failure there does not stop recovery. A machine check has no ISR; PAL builds the parameter and min-state itself, so a model that raises the check must run the PAL_B code or hand SAL an equivalent state. What the Madison PAL puts in the parameter for a bus check from a hard-error response is unknown here.

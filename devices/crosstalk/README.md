@@ -72,7 +72,7 @@ defaults differ from the reset values, so a software default is not a reset valu
 
 **Link error log.** The Hub's I/O interface has an LLP log word at hub-relative
 `0x400130` (named in the Linux Hub header). Register existence at that address: software expectation (Linux). The 6.5.30 kernel reads it and
-evaluates an error rate (inferred from the census). Re-read in this pass: the link-error monitor routine (the same 104-byte routine in the
+evaluates an error rate (inferred from the census). Re-read: the link-error monitor routine (the same 104-byte routine in the
 Origin 200 generation kernel, sha256 `567474674eaa83d36431e70f079a35819d0bc3ce1d4b4a2758b8e891b5acc463`, and in the Origin 350 generation kernel
 object, sha256 `2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4`) loads the doubleword, stores zero back to it (read and
 clear), isolates the 16 bits at 15:0 and the 16 bits at 31:16, compares each with `0xffff`, and adds one to a separate byte counter in the

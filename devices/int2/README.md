@@ -17,7 +17,7 @@ Labels follow [AGENTS.md](../../AGENTS.md), with one addition: **software expect
   routines), `sduart.a` (`zduart.o`), `gr2.a`, `lg1.a`, `io.a` (`vdma.o`), `wd93.o`, `hpcplp.o`, `if_ec2.o`. Addresses below are
   `.text` offsets in the object as linked for relocation; they are stable for that object.
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A IP20, Aug 19 1992 (sha256 `e6e1f1ed...ba97f82f`), addresses in the `0xbfc00000` window.
-  The 4.0.5G image (070-8116-005, sha256 `ae35c097...`) is held: its INT2 init, delay routine and Express test, cited below at 4.0.5G addresses, were read in it, and a scan of every constant-address access to the INT2 window in it found nothing else. The 4.0.5D image is not on the host for this pass, so no address-by-address comparison of the two was made.
+  The 4.0.5G image (070-8116-005, sha256 `ae35c097...`) is held: its INT2 init, delay routine and Express test, cited below at 4.0.5G addresses, were read in it, and a scan of every constant-address access to the INT2 window in it found nothing else. The 4.0.5D image is not on the host, so no address-by-address comparison of the two was made.
 - **Shipped header** `usr/include/sys/IP20.h` (revision 1.50) for names, addresses and bit masks.
 - **NetBSD sgimips** `sys/arch/sgimips/dev/int2reg.h` and `int.c` (the offsets, the Indy-generation names, and the claim of a 1 MHz
   master clock); **Linux** `arch/mips/include/asm/sgi/ioc.h` (`struct sgint_regs`, the 8254 control word, the INT3 layout).

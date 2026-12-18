@@ -24,7 +24,7 @@ No VBOB operating code is shipped. The package carries the VBOB's 68000-family b
 
 ## 0. Vocabulary the library uses
 
-**Path index** (ctx word 0x410, called "selector" in earlier drafts of this page). E, from the jack and path lookups (L 0x4114f0, 0x411540 give the SD flag; 0x411590 and 0x411620 the records) and the `*PathIndexes` words (L 0x41fa18 sdInput 3, 0x41fa1c sdGfxInput 5, 0x41fa20 sdOutput 4, 0x41fab8 hdGfxInput 2, 0x41fabc hdOutput 1):
+**Path index** (ctx word 0x410). E, from the jack and path lookups (L 0x4114f0, 0x411540 give the SD flag; 0x411590 and 0x411620 the records) and the `*PathIndexes` words (L 0x41fa18 sdInput 3, 0x41fa1c sdGfxInput 5, 0x41fa20 sdOutput 4, 0x41fab8 hdGfxInput 2, 0x41fabc hdOutput 1):
 
 | Index | Path | Direction | Definition |
 |---|---|---|---|
@@ -170,7 +170,7 @@ Codes 18 (MAX) and above map to UNKNOWN. No wire code maps to 1080 25PsF (ML 21)
 | 1 (HD output) | byte 4 | byte 5 | byte 8 |
 | 4 (SD output) | byte 6 | byte 7 | byte 9 |
 
-Any other pair returns status 4 (E, L 0x40ee90 and D 0x4170c0). An earlier draft printed "4 -> [5]" in the HD column; the source value is JACK_B = 1. The input paths' own notifications use the same slots: HD input byte 4 or 5, SD input byte 6 or 7 (section 3). So the six slots are [4] and [5] the HD-side detector on digital input A and B, [6] and [7] the SD-side detector on A and B, [8] the HD-side and [9] the SD-side analog reference detector. E for how the library assigns slots; reading them as per-side detectors is **I**.
+Any other pair returns status 4 (E, L 0x40ee90 and D 0x4170c0). In the HD column the source value is JACK_B = 1. The input paths' own notifications use the same slots: HD input byte 4 or 5, SD input byte 6 or 7 (section 3). So the six slots are [4] and [5] the HD-side detector on digital input A and B, [6] and [7] the SD-side detector on A and B, [8] the HD-side and [9] the SD-side analog reference detector. E for how the library assigns slots; reading them as per-side detectors is **I**.
 
 **Special-routing reply (kind 6).** Byte 0 non-zero required; byte 4 is stored into the library's route state (ctx words 0x0c or 0x10 by mode) and used on the next call (E, L 0x40f910).
 

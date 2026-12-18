@@ -230,7 +230,7 @@ Consequences for the questions that keep coming up:
 
 ## What the XBridge diagnostic expects of the data paths (software expectation)
 
-Source: the shipped XBridge diagnostic (SHA-256 `340c250c7156c0af210b01e9c03c65dc3cbc40323bcbbaac427adb2c427fce11`, run under the sMDK monitor `4dc74ee3f5cb17dba2d086dd866632c9b1a9a2a99278ab1b8dc5e9aada67c272`) as read in an earlier binary reading that an independent reviewer cleared for targeted observations, not instruction by instruction. These are what the program requires on an Origin 300 expansion head with a Tigon 2 card; they are not measurements of hardware. The tables below were carried from that reading and not re-derived for this page.
+Source: the shipped XBridge diagnostic (SHA-256 `340c250c7156c0af210b01e9c03c65dc3cbc40323bcbbaac427adb2c427fce11`, run under the sMDK monitor `4dc74ee3f5cb17dba2d086dd866632c9b1a9a2a99278ab1b8dc5e9aada67c272`) as read in a binary reading that an independent reviewer cleared for targeted observations, not instruction by instruction. These are what the program requires on an Origin 300 expansion head with a Tigon 2 card; they are not measurements of hardware. The tables below were carried from that reading and not re-derived for this page.
 
 For an eight-byte unit `X = 10 21 32 43 54 65 76 87` (ascending addresses), write W4 for each four-byte word reversed (`43 32 21 10 87 76 65 54`), H4 for the two four-byte halves exchanged (`54 65 76 87 10 21 32 43`) and R8 for the whole unit reversed (`87 76 65 54 43 32 21 10`). W4 then H4 is R8 for a complete aligned unit.
 
