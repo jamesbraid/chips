@@ -464,7 +464,7 @@ Asked as: do node-number, cached-alias size (`PI_CALIAS_SIZE`), region-present (
   writes `PI_REGION_PRESENT` (bit 0 forced on) and `PI_CALIAS_SIZE` (code 2) once per node from `mlreset` on the boot
   processor with plain doubleword stores, no `sync`, no read-back and no polling. That nothing is in flight to the affected
   windows then is inferred from the routine's position in boot.
-- **After `mlreset` nothing stores to these registers (established for every store site the census resolves).** IRIX changes only
+- **After `mlreset` nothing stores to the node number, region-present, cached-alias size, or the memory configuration's bank sizes and directory format (established for every store site the census resolves).** Two routines rewrite the memory controller's timing fields at run time, only when a program maps the PROM space ([runtime-address-decode-changes.md](runtime-address-decode-changes.md)). IRIX changes otherwise only
   the I/O block's big-window entries and widget masks (each PIO map), per-page directory state, and the protection of the first two
   pages of each node. Partitioning calls are stubs, there is no memory hot-plug, and the one bank-disable routine records a PROM
   environment variable for the next boot, so nothing changes an address's meaning at run time.
