@@ -3,7 +3,7 @@
 Status: **scoping draft, not independently reviewed.** Part of the DM2 contract set that hangs off
 [xio-dmediapro-dm2.md](README.md) (its section 2 lists what the kernel driver touches; its section 9 sized
 this item). Labels follow [AGENTS.md](../../AGENTS.md): **E** established (read in full from a shipped binary),
-**I** inferred (reasoning given), **U** unknown (route to settle it given). Only the hardware and the shipped software's use of it are described here.
+**I** inferred (reasoning given), **U** unknown (route to settle it given); a cell that says software expectation uses that rating (what shipped software does, not proof of the hardware). Only the hardware and the shipped software's use of it are described here.
 
 ## 1. Sources and method
 
@@ -73,7 +73,7 @@ Of the other common-block slots (`0x10`/`0x18` error address, `0x28` request tim
 stored 0 once, by the routine the XG init routine calls just before it enables the error interrupt (K30 `0x5534`, store at `0x5550`;
 K27 `0x548c`, store `0x54a8`; K35 `0x5438`, store `0x5454`). That routine reads the error cause word `0x6c`, prints
 `%v: XG ERR_STAT==0x%x after reset.` through `cmn_err` (level 4) when it is non-zero, stores 0 to `0x2c`, then reads `0x6c` again and
-writes the value back (the same write-back the error handler uses) (E, read in full). Nothing reads `0x2c`. The other four slots
+writes the value back (the same write-back the error handler uses) (E, read in full). Nothing reads `0x2c`. The other five slots
 are never touched by the three kernel objects, the library or the diagnostic. For them the register address is **I**
 (section 3.0) and the contents **U** for the XG (settle: a capture of a real board's block, which is a physical test under the
 repository's agreement rule).
@@ -96,10 +96,10 @@ Question: are the common-block registers at the slot bases (`0x10`, `0x18`, `0x2
   unchanged: the library's delay helper stores to `0x6c` (L `0x4164f0`); the diagnostic's `hdXgPioRead32` and `hdXgPioWrite32`
   (T `0x1000e540`, `0x1000e5f0`) hand the caller's offset to the ioctl unmodified and their callers pass `0x24`, `0x64` and `0x6c`
   (T `hdtv_xgram` `0x1000d03c`, `0x1000d0d4`, `0x1000d104`, `0x1000d130`).
-- **I.** The six slots the shipped software never reaches follow the same rule (error address upper `0x14`, lower `0x1c`, request timeout
-  `0x2c`, error command `0x44`, LLP configuration `0x4c`, target flush `0x54`). The reasoning is the uniform layout of the block
+- **I.** The five slots the shipped software never reaches follow the same rule (error address upper `0x14`, lower `0x1c`, error command
+  `0x44`, LLP configuration `0x4c`, target flush `0x54`); the sixth, request timeout `0x2c`, is the one stored word above. The reasoning is the uniform layout of the block
   (every register the software does reach, in slots `0x00`, `0x08`, `0x20`, `0x28`, `0x30`, `0x38`, `0x58`, is its slot's odd word),
-  plus the common-block description in [crosstalk-link.md](../crosstalk/README.md) section 3.3. Settled for the six by a transaction
+  plus the common-block description in [crosstalk-link.md](../crosstalk/README.md) section 3.3. Settled for the five by a transaction
   capture or the XG specification.
 - The scoping datasheet's list of slot bases is the slot list, not a register list. Register offsets are slot base plus 4.
 
@@ -196,7 +196,7 @@ pipe is **I** (names, not a traced data path). The names `IDMA_OV` (output video
 |---|---|---|---|---|---|
 | `0x00` | `0x800004` | reset/enable | `init_gif` stores 0 when asked to reinitialise (K30 `0x709c`); the FPGA load path polls it for `0x80` (see the scoping datasheet section 6) | meaning of bits U; software only ever stores 0 and polls for 0x80 | E (accesses); U (bits) |
 | `0x08` | `0x80000c` | per-FPGA program control | bit 7 set and cleared around each FPGA download (scoping datasheet section 6) | | E; U |
-| `0x10` | `0x800014` | **IDMA control** (pipe 0 DMA control) | `configure_raster` (K30 `0x7d40`) stores the shadow `gif_dma_control_shadow` (`2568(s7)`); `dma_abort` ORs `0x10` into the shadow and stores it (`0x14bcc`); `init_gif` stores the initial shadow `0xea040` (`lui a3,0xe; ori a3,a3,0xa040` at `0x67b0`, `0x7048`; the other pipe gets `0xa040`) and separately stores 0 (`0x6848`) | T mask `0x1e7fe0` (bits 20:17 and 14:5); raster code sets and clears bits 12, 10 and 9; bits 3:0 are per-slot valid latches, bit 4 abort and bit 16 interrupt enable are written but never kept in the shadow ([DMA part](dma.md) section 6, the object's own assertion on `DMA_VALID_MASK` and `DMA_ABORT_MASK`); all of 4:0 and 16 are outside the T mask, so the diagnostic cannot store them | E (offset, shadow, initial value); E for bits 3:0 and 4 per the DMA part; I (other bit roles) |
+| `0x10` | `0x800014` | **IDMA control** (pipe 0 DMA control) | `configure_raster` (K30 `0x7d40`) stores the shadow `gif_dma_control_shadow` (`2568(s7)`); `dma_abort` ORs `0x10` into the shadow and stores it (`0x14bcc`); `init_gif` stores the initial shadow `0xea040` (`lui a3,0xe; ori a3,a3,0xa040` at `0x67b0`, `0x7048`; the other pipe gets `0xa040`) and separately stores 0 (`0x6848`) | T mask `0x1e7fe0` (bits 20:17 and 14:5); raster code sets and clears bits 12, 10 and 9; bits 3:0 are per-slot valid latches and bit 4 is abort, both written but never kept in the shadow ([DMA part](dma.md) section 3.1, the object's own assertion on `DMA_VALID_MASK` and `DMA_ABORT_MASK`); bit 16 is the interrupt enable, which the driver ORs into each write from a separate pipe word, while the shadow's own bit 16 is the flag the event-mask ioctl toggles for event `0x100` ([pipes note](pipes-timing.md) section 1 step 5); whether those are one hardware bit is **U** (route: the operand of the masked-update helper at the event-mask ioctl, K30 `0xa45c` and its callers); bits 4:0 and 16 are outside the T mask, so the diagnostic cannot store them | E (offset, shadow, initial value); E for bits 3:0 and 4 per the DMA part; I (other bit roles) |
 | `0x18` | `0x80001c` | IDMA start address 1 | `configure_raster` (`0x7dd4`) stores `start_addr1`, value must be below `0x1000000` ("start_addr1 out of range: 0x%x" at K30 rodata `+0x1228`) | 24 bits; T mask `0xfffff8` (low 3 bits not storing) | E; I (8-byte alignment) |
 | `0x20` | `0x800024` | IDMA start address 2 | `0x7dec`; same range test ("start_addr2 out of range" `+0x1248`) | same | E; I |
 | `0x28` | `0x80002c` | **IDMA_OV**, pipe 0 video control (the kernel's `vid_control`) | `0x7d9c`: `(a & 0xfff) \| ((b << 12) & 0xfff000) \| (lhu 2652(s7) == 0) << 24 \| (lhu 2654(s7) != 0) << 25` | 26 bits (T mask `0x3ffffff`), exactly the bits the formula sets: bits 11:0 from a 16-bit field of the pipe record (`2646(s7)`), bits 23:12 from a 12-bit argument of `configure_raster`, bit 24 set when the 16-bit field at `2652(s7)` is zero, bit 25 set when the one at `2654(s7)` is nonzero | E (formula and width); U (what the two counts and flags mean in the video path) |
@@ -205,7 +205,7 @@ pipe is **I** (names, not a traced data path). The names `IDMA_OV` (output video
 | `0x40`, `0x48` | `0x800044`, `0x80004c` | ODMA start address 1, 2 | as `0x18`, `0x20` | T mask `0xfffff8` for `0x40` | E |
 | `0x50` | `0x800054` | **ODMA_IV**, pipe 1 video control | as `0x28` | T mask `0x3ffffff` | E |
 | `0x58` | `0x80005c` | ODMA video control 2 | as `0x30` | | E |
-| `0x60`, `0x68` | `0x800064`, `0x80006c` | pipe 1 per-pipe words | `0x800064` is stored 0 by the ioctl that resets a pipe's status buffer (`xtdigvid_ioctl` at K30 `0xbfc4`: `movz t8,ra,t9` picks `0x64` when the pipe index is not 0) and by `init_gif` (`0x6184`); `0x80006c` is stored 0 at DMA start (`xtdigvid_dma`, K30 `0x16bf4`) | status-buffer related (the pipe's status DMA address is `0x9000000`) | E (stores); I (role) |
+| `0x60`, `0x68` | `0x800064`, `0x80006c` | pipe 1 per-pipe words | `0x800064` is stored 0 by `init_gif` (`0x6184`) and by the clink-timeout path of the VBOB send ioctl, which resets the pipe's status ring (`xtdigvid_ioctl` at K30 `0xbfc4`: `movz t8,ra,t9` picks `0x64` when the pipe index is not 0; [DMA part](dma.md) section 8 item 3); `0x80006c` is stored 0 at DMA start (`xtdigvid_dma`, K30 `0x16bf4`) | status-buffer related (the pipe's status DMA address is `0x9000000`) | E (stores); I (role) |
 | `0x70`, `0x78` | `0x800074`, `0x80007c` | pipe 0 per-pipe words | same code, index 0 selects `0x74` and `0x7c`; status DMA address `0x8000000` | | E; I |
 | `0x80` | `0x800084` | GIF identification | read in `init_gif` (K30 `0x5c48`); upper 24 bits must be `0x474946` (`lui ra,0x47; ori ra,ra,0x4946`), low byte is the GIF version | read-only | E |
 | `0x88` | `0x80008c` | UST/MSC counter (inferred) | stored 0 by `xtdigvid_init_ust` (K30 `0xa060`) just before the host UST is sampled | | E (store); I (role) |
@@ -280,7 +280,7 @@ status register again in `xhdCommitPathControls` (`0x40ac24`, `0x40b07c`).
 | `0x2068` | resync_wndw | `0x7fffff` | `0x409588`: the same position moved by +7 samples with carry into the line count and a wrap at the line total | window around the resync point | E |
 | `0x2070` | data_rden | `0xffffff` | `(active_width + (flag ? 1 : 2)) & 0xfff \| (flag ? 0x1000 : 0x2000)` | | E |
 | `0x2078`, `0x2080` | `FIFOA_WEN_SEL`, `FIFOB_WEN_SEL` | `0xffffff` | not written by the library | | name, mask E |
-| `0x20b0` to `0x20e8` | `LFIFO_TEST_PATTEN`, `OXCC_DATA_HI/LO`, `LFIFO_DATA`, `VIF_LB_TEST_PATTERN_LO/HI`, `DEFAULT_Y` (`0x20e0`), `DEFAULT_C` (`0x20e8`) | 0 | diagnostic only | | names E; roles U |
+| `0x20b0` to `0x20e8` | `LFIFO_TEST_PATTEN`, `OXCC_DATA_HI/LO`, `LFIFO_DATA`, `VIF_LB_TEST_PATTERN_LO/HI`, `DEFAULT_Y` (`0x20e0`), `DEFAULT_C` (`0x20e8`) | 0 | diagnostic only | | names E; the name-to-number pairing is E for the last two and I (table order) for the other six, so a reader must not rely on which of the six sits at which offset; roles U. Route: re-read the diagnostic's 25-entry HDOC table entry by entry (12-byte entries: name, number, mask) |
 
 `flag` in the formulas is the second output of `mlToVlTiming` (L `0x407680`, a dynamic symbol of the library), which maps an ML timing
 number (0 to 28) to a row of the format table and stores 1 through its second argument only for the two rows that return 2 and 3

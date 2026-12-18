@@ -2,9 +2,8 @@
 
 Status: **draft, not independently reviewed.** Part of the [DM2 scoping datasheet](README.md). It records which memory pixel
 formats the DM2 (XT-DIGVID) data path takes, how software selects one, how the pixels are laid out, and which format
-Discreet Flame 9.0 requests by default. Grades follow [AGENTS.md](../../AGENTS.md): **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited), **I** inferred, **U**
-unknown. A fact read from a shipped binary's code or table is E; a fact read from a published manual's text or figure is E and
-named as such; a fact that rests on a reading across several pieces is I.
+Discreet Flame 9.0 requests by default. Grades follow [AGENTS.md](../../AGENTS.md): **E** read from shipped code or a table (a software expectation), or from a published manual's text or figure (established; named as such), **I** inferred, **U**
+unknown. A fact that rests on a reading across several pieces is I.
 
 ## Sources
 
@@ -14,7 +13,7 @@ named as such; a fact that rests on a reading across several pieces is I.
 | V | Same release, product `DLviodso16`, member `usr/discreet/lib32/DlVIO/16/libDlVideoDeviceMl.so` (n32, sha256 `7e512d6493dc8727c4d3d7ce0d1b10264ef1aa2762500cbcce8c63a429546a51`, 265,296 bytes), Ghidra export for navigation, every quoted value re-read in the `objdump` disassembly or data dump | the library that turns Flame's video setup into OpenML controls for the DM2 module |
 | B | SGI DMediaPro DM2 OpenML module `libdigvid.so` (sha256 `aacf8d4a…c2ca`), already read in [the FPGA note](fpga-load.md) | the packing table and the image names |
 | G1 | SGI DMediaPro DM2 and DM3 Board Owner's Guide 007-4317-001, Table 5-2 (printed p. 55 to 56) and Table 5-4 (printed pp. 73 and 74) | the packing and sampling controls, and the map from VL to DM names |
-| G2 | SGI HD I/O Option Owner's Guide 007-3968-002, Appendix C (printed pp. 58 to 72; the diagrams are images and were read as images) | bit layouts |
+| G2 | SGI HD I/O Option Board Owner's Guide 007-3968-002, Appendix C (printed pp. 58 to 72; the diagrams are images and were read as images) | bit layouts |
 
 ## 1. What the DM2 offers
 
@@ -52,12 +51,12 @@ and `10in16R` for the padded ones, and `10_10_10_2`.
 | `0x2119310a` | 3214 | `422_10in16l_3214` | DM_PACKING_10in16L_3214, 422 | 242_10_in_16_L |
 | `0x2121b10a` | natural | `422_10in16r` / - / `444_10in16r` / - | DM_PACKING_10in16R, 422 | R242_10_in_16_R |
 | `0x2129310a` | 3214 | `422_10in16r_3214` | DM_PACKING_10in16R_3214, 422 | 242_10_in_16_R |
-| `0x2111b20c` | natural | - / - / `444_12in16l` / - | DM_PACKING_S12in16L, 444 | 444_12_in_16L |
+| `0x2111b20c` | natural | - / - / `444_12in16l` / - | DM_PACKING_S12in16L, 444 | 444_12_in_16_L |
 | `0x2121b20c` | natural | - / - / `444_12in16r` / - | DM_PACKING_S12in16R, 444 | 444_12_in_16_R |
 | `0x4001b001` | natural | - / `4224_10_10_10_2` / `4444_10_10_10_2` / `4444_10_10_10_2` | DM_PACKING_10_10_10_2, 4224 or 4444 | R2424_10_10_10_2Z, 4444_10_10_10_2 |
 | `0x400e4001` | reversed | - / - / `4444_10_10_10_2_r` / same | DM_PACKING_10_10_10_2_R, 4444 | R4444_10_10_10_2 |
 | `0x40093001` | 3214 | - / `4224_10_10_10_2_3214` | DM_PACKING_10_10_10_2_3214, 4224 | 2424_10_10_10_2Z |
-| `0x1001b20c` | natural | - / - / - / `4444_12` | not in G1's table | 4444_12 (G2 text only) |
+| `0x1001b20c` | natural | - / - / - / `4444_12` | not in G1's table | 4444_12 (G2 text; layout in the DIVO guide, Figure C-27, 6 bytes per pixel, four 12-bit components MSB first) |
 
 The names and the packing and sampling values are E (B). The DM and VL columns are E for the rows G1 Table 5-4 lists; the
 pairing of each constant with its DM name goes through the image name, so it is I. The two 12-bit rows are the DM
@@ -85,9 +84,9 @@ zero. The guide letters the components R G B or V Y U (V is Cr, U is Cb, "for ty
 | 4224 10_10_10_2 natural (`0x4001b001`, 4224) | 8 per 2 pixels, two big-endian 32-bit words | word 0 `[Cb 31:22][Y 21:12][A 11:2][00]`, word 1 `[Cr][Y][A][00]` | G2 Figure C-15 for the VL name DM maps it to (E); the order Cb then Cr follows Table 5-4's pairing (I) |
 | 422 8-bit (`0x1001b108`, 4220) | 4 per 2 pixels | Cb, Y, Cr, Y | G2 Figure C-3 (E); DM_IMAGE_PACKING_CbYCrY |
 | 422 10-bit packed (`0x1001b10a`) | 5 per 2 pixels | Cb, Y, Cr, Y of 10 bits each, back to back, MSB first | G2 Figure C-5 (E) |
-| 422 10 in 16, left (`0x2111b10a`) | 8 per 2 pixels, four big-endian 16-bit words | Cb, Y, Cr, Y, each sample in bits 15 to 6, six `p` bits below | G2 Figure C-16 draws the V Y U Y (3214) variant; the natural order is the same words with the order swapped, I |
-| 422 10 in 16, right (`0x2121b10a`) | 8 per 2 pixels | Cb, Y, Cr, Y, each in bits 9 to 0, six zero bits above | G2 Figure C-17, same remark, I |
-| 444 12 in 16, left or right (`0x2111b20c`, `0x2121b20c`) | 6 per pixel, three big-endian 16-bit words | R, G, B (or the CbYCr set) as signed 12-bit samples, left variant in bits 15 to 4 | the guides draw no figure for it; I from the name and the `p` and `s` conventions. The signed range and whether the padding is a sign extension on the right variant are U |
+| 422 10 in 16, left (`0x2111b10a`) | 8 per 2 pixels, four big-endian 16-bit words | Cb, Y, Cr, Y, each sample in bits 15 to 6, six `p` bits below | G2 Figure C-18 (VL R242_10_in_16_L, E); Figure C-16 draws the V Y U Y variant that goes with the `_3214` image. That the natural constant is the R token is I (section 1) |
+| 422 10 in 16, right (`0x2121b10a`) | 8 per 2 pixels | Cb, Y, Cr, Y, each in bits 9 to 0, six zero bits above | G2 Figure C-19 (VL R242_10_in_16_R, E); Figure C-17 is the V Y U Y variant. Same pairing remark, I |
+| 444 12 in 16, left or right (`0x2111b20c`, `0x2121b20c`) | 6 per pixel, three big-endian 16-bit words | R, G, B (or the CbYCr set) as signed 12-bit samples; left variant in bits 15 to 4 with four `p` bits below, right variant in bits 11 to 0 with four sign-extension bits above | no guide draws the three-component form. The DIVO guide draws the four-component siblings, 4444_12_in_16_L and _R (007-3524-004 Figures C-31 and C-32, printed pp. 103 and 104; [capture-data.md](../divo/capture-data.md)), with signed components and sign extension on the right variant (E for those tokens); the three-component form is the same words without the alpha word (I) |
 
 The 3214 variants (`_3214`) swap the order of the components inside the repeating pattern; G2's non-R figures show them (C-2, C-4,
 C-14, C-16, C-17). They are not drawn here because no Flame or shipped program asks for one by default.
@@ -171,7 +170,8 @@ matching standard for any index; clear, it returns the RGB full-range value (`0x
 |---|---|
 | Which Flame project depth is coded 0x82, 0x86 and 0x88, and the default project depth | the executable's depth table (its strings name only the movie-library packings); a project-creation trace |
 | Flame's default colour-space number and standard for a new project | the configuration reader's default values in the executable |
-| Signed range and padding of the 444 12 in 16 formats, and the 3214 layouts | a figure in the DM2 guide's appendix if one exists in an edition not held here; otherwise a loaded packer image's behaviour |
+| Whether the DM2's 444 12 in 16 formats use the signed range and sign-extended right variant that the DIVO guide draws for the four-component siblings (the three-component layout itself is I) | a figure in a DM2 guide edition not held here; otherwise a loaded packer image's behaviour |
+| Which VL token each `_3214` constant is (the non-R figures C-2, C-4, C-14, C-16, C-17 draw the layouts; the pairing goes through the image name, section 1) | the VL header, or a capture of one transfer per constant |
 | Whether the DM2 interprets the `4:4:4` memory side exactly as the HD I/O figures draw it | the guides only state that the DM names map onto the VL names; the board's own documentation of the pixel path is not held |
 | Flame 7.6 and later releases (9.2.5, 9.5.1) | the same two routines in those releases' `libDlVideoDeviceMl.so`; only 9.0 was read |
 | Hardware: which image bytes differ between `packer_444_8` and `packer_422_8` | not needed unless a model runs the images |

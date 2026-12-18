@@ -1,7 +1,7 @@
 <!-- generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 534766be60c23e754f44497a1ac59c97d036d7a9c9fb7fc107d2d08156f5526b -->
+<!-- input sha256 58809a3fe2e83051ce8f84040fa248e73a22b43ce7e665398badedb6dfe01b4b -->
 
 # DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -184,7 +184,7 @@ XG interrupt vectors. In the common widget block this slot is an error command w
 
 ### Register `xg_config`
 
-XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the table from size code to real size is unknown. The type code indexes a three-string table (order established).
+XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), a software expectation that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -252,12 +252,14 @@ Offending map-RAM entry address, read after a map-RAM parity or invalid error an
 
 ### Register `xg_nic`
 
-Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established; the bit protocol is not in the driver object (unknown). The diagnostic stores bits 15:2 as plain storage; bits 1:0 are inferred to be the one-wire pulse and sample bits.
+Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is a software expectation, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:2 | `storage` | established |  | shipped diagnostic tables |  |
-| 1:0 | `onewire` | inferred |  | shipped kernel driver and media library readings |  |
+| 11:10 | `pulse` | software expectation |  | shipped kernel driver and media library readings |  |
+| 3:2 | `sample` | software expectation |  | shipped kernel driver and media library readings |  |
+| 1 | `done` | software expectation |  | shipped kernel driver and media library readings |  |
+| 0 | `data` | software expectation |  | shipped kernel driver and media library readings |  |
 
 ### Register `fpga_prog`
 
@@ -523,7 +525,7 @@ VIF lines per frame (register number 0x1890): the format row's total line count 
 
 ### Register `hdoc_status`
 
-HDOC status (register number 0x2000). The library sets bit 24 as a hold-off before writing the other HDOC registers and clears it after; the final value is built from pipe flags and ORs bit 17 last, except that on a board whose NIC part number is 1653 with revision 3 or later bit 17 is cleared instead (the inferred reading of which NIC fields hold part and revision comes from the GET_NIC ioctl result). The constant part is 0xc8008, or 0x2c8008 by a path flag. Formula established; field meanings unknown. 26 bits.
+HDOC status (register number 0x2000). The library sets bit 24 as a hold-off before writing the other HDOC registers and clears it after; the final value is built from pipe flags and ORs bit 17 last, except that on a board whose NIC part number is 1653 with revision 3 or later bit 17 is cleared instead (the two values are the last and middle dash groups of the NIC part-number text, parsed by the library at init: the assembly dash number, not the revision letter). The constant part is 0xc8008, or 0x2c8008 by a path flag. Formula established; field meanings unknown. 26 bits.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

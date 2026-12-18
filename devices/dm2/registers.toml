@@ -101,7 +101,7 @@ offset = 0x64
 access = "r"
 width = 32
 grade = "established"
-doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the table from size code to real size is unknown. The type code indexes a three-string table (order established)."
+doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), a software expectation that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established)."
 fields = { subsystem = { bits = [2, 0], grade = "established" }, mapram_size_code = { bits = [5, 3], grade = "established" }, mapram_type = { bits = [7, 6], grade = "established", enum = "xg_mapram_type" } }
 
 [registers.xg_error_cause]
@@ -134,8 +134,8 @@ offset = 0x9c
 access = "rw"
 width = 32
 grade = "established"
-doc = "Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established; the bit protocol is not in the driver object (unknown). The diagnostic stores bits 15:2 as plain storage; bits 1:0 are inferred to be the one-wire pulse and sample bits."
-fields = { onewire = { bits = [1, 0], grade = "inferred" }, storage = { bits = [15, 2], grade = "established", from = "shipped diagnostic tables" } }
+doc = "Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is a software expectation, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test."
+fields = { pulse = { bits = [11, 10], grade = "software expectation" }, sample = { bits = [3, 2], grade = "software expectation" }, done = { bits = [1, 1], grade = "software expectation" }, data = { bits = [0, 0], grade = "software expectation" } }
 
 [registers.fpga_prog]
 offset = 0x120000
@@ -447,7 +447,7 @@ offset = 0x802004
 access = "rw"
 width = 32
 grade = "established"
-doc = "HDOC status (register number 0x2000). The library sets bit 24 as a hold-off before writing the other HDOC registers and clears it after; the final value is built from pipe flags and ORs bit 17 last, except that on a board whose NIC part number is 1653 with revision 3 or later bit 17 is cleared instead (the inferred reading of which NIC fields hold part and revision comes from the GET_NIC ioctl result). The constant part is 0xc8008, or 0x2c8008 by a path flag. Formula established; field meanings unknown. 26 bits."
+doc = "HDOC status (register number 0x2000). The library sets bit 24 as a hold-off before writing the other HDOC registers and clears it after; the final value is built from pipe flags and ORs bit 17 last, except that on a board whose NIC part number is 1653 with revision 3 or later bit 17 is cleared instead (the two values are the last and middle dash groups of the NIC part-number text, parsed by the library at init: the assembly dash number, not the revision letter). The constant part is 0xc8008, or 0x2c8008 by a path flag. Formula established; field meanings unknown. 26 bits."
 fields = { sel_1_0 = { bits = [1, 0], grade = "established" }, sel_6_5 = { bits = [6, 5], grade = "established" }, sel_9_7 = { bits = [9, 7], grade = "established" }, flag10 = { bits = [10, 10], grade = "established" }, flag11 = { bits = [11, 11], grade = "established" }, flag12 = { bits = [12, 12], grade = "established" }, flag17 = { bits = [17, 17], grade = "established", doc = "set last; cleared instead on the one board-revision case above" }, hold_off = { bits = [24, 24], grade = "established" } }
 
 [registers.hdoc_enable]
