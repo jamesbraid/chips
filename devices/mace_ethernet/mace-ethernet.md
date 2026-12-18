@@ -431,8 +431,8 @@ read from the IRIX Ethernet driver's hardware-init path):
 6. Write a random seed to the backoff register.
 7. Write DMA control last: transmit enable, ring size 16 KiB, receive enable, receive interrupt enable, the
    receive start offset and a receive threshold equal to the number of clusters posted.
-8. Scan MDIO addresses 0 to 31 for a PHY by reading its identifier registers 2 and 3 (the identifier is register 2 followed by the high twelve bits of register 3); the first known one wins. IRIX knows four identifiers: Quality
-   QS6612X `0x0181440`, ICS1889 `0x0015F41`, ICS1890 `0x0015F42` and National DP83840 `0x20005C0`.
+8. Scan MDIO addresses 0 to 31 for a PHY by reading its identifier registers 2 and 3 (the identifier is register 2 followed by the high twelve bits of register 3); the first known one wins. The 6.5.30 object knows five identifiers: Quality
+   QS6612X `0x0181440`, ICS1889 `0x0015F41`, ICS1890 `0x0015F42`, ICS1892 `0x0015F43` (named only in the dump helper; the probe treats it like the other ICS parts) and National DP83840 `0x20005C0`.
    The low nibble of register 3 is the PHY revision, and per-revision fix-ups are applied by read-modify-write.
 9. Unless a PROM setting overrides speed and duplex, start autonegotiation (PHY register 0 autonegotiate-enable) on revision 1 or later; on revision 0 force
    100 Mbit by writing the speed-select and duplex bits of PHY register 0.
@@ -454,7 +454,7 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
   resynchronises both ring pointers to the hardware read pointer; on abort of a revision 0 or 1 part it resets
   the MAC and reinitialises everything, and on a later revision it only sets transmit enable again; on receive
   FIFO overflow it reinitialises everything; on cluster FIFO underflow it counts the error and shortens the
-  interrupt delay by one tick; on link failure it prints a no-carrier message and drops the ring.
+  interrupt delay by one tick; on link failure, only if the link was previously up, it prints a no-carrier message and drops the ring.
 - A stuck transmitter is caught by a software watchdog, not by hardware (software expectation).
 
 ## Revision differences
