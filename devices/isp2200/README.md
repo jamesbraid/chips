@@ -76,15 +76,6 @@ The table in the generated page lists each register with its offset, width, acce
   bank. The other values select a frame buffer and two FPM diagnostic banks, as the table below shows (software
   expectation: OpenBSD `qlareg.h:74-77`, NetBSD `ispreg.h:204-207` and Linux `qla_init.c:3159` and `3173` agree).
   OpenBSD writes an FPM bank during its reset sequence.
-
-CSR bits 5:4 choose the bank behind the window at `0x80` to `0xBF`:
-
-| CSR bits 5:4 | CSR value | Bank |
-|---|---|---|
-| 0 | `0x00` | RISC registers (the drivers leave it here) |
-| 1 | `0x10` | frame buffer registers |
-| 2 | `0x20` | FPM 0 registers |
-| 3 | `0x30` | FPM 1 registers |
 - **Interrupt control (`0x08`).** The drivers write `0x8008` to enable and `0` to disable. Bit 15 is the global
   enable and bit 3 the RISC interrupt enable.
 - **Interrupt status (`0x0A`).** Bit 3 is the RISC interrupt pending. Bit 15 is also a pending bit. OpenBSD tests it
@@ -104,6 +95,15 @@ CSR bits 5:4 choose the bank behind the window at `0x80` to `0xBF`:
   the host interrupt set (command pending), bit 5 the RISC paused, and bit 6 the RISC held in reset. NetBSD names bit
   6 "reset in progress". Whether it clears by itself when a soft reset ends is unknown.
 
+CSR bits 5:4 choose the bank behind the window at `0x80` to `0xBF`:
+
+| CSR bits 5:4 | CSR value | Bank |
+|---|---|---|
+| 0 | `0x00` | RISC registers (the drivers leave it here) |
+| 1 | `0x10` | frame buffer registers |
+| 2 | `0x20` | FPM 0 registers |
+| 3 | `0x30` | FPM 1 registers |
+
 Linux does not describe offsets `0x20` to `0x94`. NetBSD writes DMA-engine reset values to `0x20`, `0x40` and `0x60` right after a soft reset, and that is the only use of the range in the sources. The flash address and data words at the start of the window and the GPIO words at `0xCC` and `0xCE` are named by the drivers and are out of scope for the host interface.
 
 Banked registers at `0x80` to `0xBF` are diagnostic or timing registers and are not described here.
@@ -114,7 +114,9 @@ The drivers start a soft reset by writing CSR bit 0, then poll the bit until it 
 six million iterations of 5 µs. No consumer needs a particular duration. Linux and OpenBSD both do this, and NetBSD
 does the same from its own reset routine.
 
-After the poll, each driver writes the HCCR reset command and then releases the RISC: - Linux's chip-diagnostic path writes reset then release back to back. Its reset path writes reset, clears the semaphore, then releases.
+After the poll, each driver writes the HCCR reset command and then releases the RISC:
+
+- Linux's chip-diagnostic path writes reset then release back to back. Its reset path writes reset, clears the semaphore, then releases.
 - OpenBSD writes reset, clears the semaphore, writes `0x4000`, then releases the RISC.
 - NetBSD writes reset, clears the semaphore, writes `0x4001`, then releases.
 
@@ -262,6 +264,28 @@ state codes. None of this is a firmware document, and what real firmware returns
   (Linux; NetBSD reads mailboxes 1, 2, 3 and 6). Topology codes (OpenBSD): 0 loop (NL_Port), 1 FL_Port, 2 N_Port, 3 F_Port, 4 N_Port
   with no target. Not ready: Linux treats status `0x4005` (command error) with mailbox 1 equal to `7` as "loop is in a transition
   state" and tries again later, so that pair is the not-ready answer. Inferred: one consumer, and no source says firmware returns it.
+- **Loop ID and AL_PA.** NetBSD derives a loop ID from an AL_PA with a fixed 127-entry table (`alpa_map`, NetBSD `isp.c`, software
+  expectation): index 0 is AL_PA `0xef`, then `0xe8`, `0xe4`, `0xe2`, `0xe1`, `0xe0`, `0xdc`, `0xda` and so on in descending order of the
+  126 AL_PA values a loop can assign, with `0x01` at index `0x7d` and `0x00` at index `0x7e`, the fabric loop port. Linux, which asks the
+  adapter instead, never tabulates it. That the firmware numbers loop IDs by the same table is inferred from NetBSD using it to correct
+  a returned loop ID.
+- **Get FC-AL position map (`0x63`).** Input: DMA address in mailboxes 2, 3, 6 and 7 (the usual split). The reply is a 128-byte buffer
+  whose first byte is the number of entries that follow, one AL_PA byte each; Linux reads only that count and the buffer (Linux
+  `qla2x00_get_fcal_position_map`; IRIX and the PROM send the command and parse the reply, not decoded here). Mailbox 1 is requested
+  back and unused by Linux. Inferred, one decoded consumer; what real firmware puts in the buffer for a loop of one port is unknown.
+- **Get port name (`0x6a`).** Input: mailbox 1 with the loop ID in the high byte and the option in the low byte, 0 for the port name and 1
+  for the node name (NetBSD; Linux passes its option the same way). Reply: the eight name bytes in mailboxes 2, 3, 6 and 7, two bytes to
+  a mailbox. The drivers disagree on the byte order inside a mailbox: Linux takes the high byte of each mailbox first, and NetBSD, for
+  the parts before the 24xx, takes the low byte first. Which is right for this part is unknown; a read of the command for a port whose
+  name is known (for example the adapter's own, from the NVRAM) would settle it.
+- **Get port and node name list (`0x75`).** Input: mailbox 1 options (OpenBSD sets `0x08`, include initiators, and adds `0x02`, return
+  every loop ID, when it wants fabric ports) and a DMA address in mailboxes 2, 3, 6 and 7. Reply: mailbox 1 the byte count, and in the
+  buffer one packed 10-byte entry per port, an 8-byte port name and a 16-bit loop ID (OpenBSD; NetBSD's table only gives the mailbox
+  masks). Inferred, one consumer. The byte order of the name within the entry is not stated by any source, and the option bits' meanings
+  are OpenBSD's own comments.
+- **Get port ID list (`0x7c`).** Linux only. Input: a DMA address (see Firmware download for the split Linux uses here). Reply: mailbox 1
+  the entry count; each entry is 4 bytes on the ISP2100 and ISP2200, AL_PA, area, domain and an 8-bit loop ID (Linux `gid_list_info`, which
+  widens it to 6 bytes for the 23xx and 8 for the 24xx). Inferred, one driver.
 - **Get retry count and delay (`0x22`).** Mailbox 1 is the retry count and mailbox 2 the retry delay; IRIX copies both back unchanged
   into `0x32` (see the IRIX paragraph below). Mailbox 3 is read only by Linux, which calls it a time "in 100 ms" units, halves it to a
   Fibre Channel R_A_TOV and divides by ten for seconds; it keeps its own larger retry and timeout values over these. Inferred (one
@@ -543,8 +567,7 @@ When the image validates, OpenBSD copies the firmware options, frame payload, IO
 count and delay, hard address, inquiry data, login timeout, extra firmware options and special options into the control
 block (`qla.c:573-584`). The shipped PROM and IRIX drivers read bytes 18 to 25 and the checksum only.
 
-The EEPROM part is a 256-byte microwire device. Its class, 93C66 or another, is inferred from the command format and
-no part list was read. Whether a real part drives a dummy zero before the first data bit is unknown; it would be settled by the EEPROM's datasheet once its part number is known (the 93C66 family drives one in its read cycle), or by a logic-analyser capture of the NVRAM data line during a read.
+The drivers read 128 words, 256 bytes, which is the NVRAM size the board guide gives. The eight-bit address field of the read command can address 256 words, which fits a 93C66-class part of 512 bytes read in 16-bit mode, but no part list was read, so the part's size and class are inferred from the command format alone and the board guide's 256 bytes may be only the part of it the drivers use. Whether a real part drives a dummy zero before the first data bit is unknown; it would be settled by the EEPROM's datasheet once its part number is known (the 93C66 family drives one in its read cycle), or by a logic-analyser capture of the NVRAM data line during a read.
 
 The contents of the I-brick card's own NVRAM are unknown. No public source records them.
 
@@ -601,7 +624,7 @@ disks behind it. It does not name the slot, the interrupt route or the bridge's 
 Those are in the I-brick contract, not here.
 
 The QLA2200 board family has 128 KiB of RAM and 256 bytes of NVRAM, and uses interrupt line A on a PC slot. The
-installation guide is about PC boards, so those figures describe the family, not the I-brick card. The I-brick card's RAM extent is unknown; the QEMU model maps the family's figure (64K 16-bit words) as an approximation until a read of the card's RAM or its board documentation settles it.
+installation guide is about PC boards, so those figures describe the family, not the I-brick card. The I-brick card's RAM extent is unknown, and a read of its RAM or its board documentation would settle it; the family's figure is 64K 16-bit words.
 
 ## Byte order
 
@@ -668,7 +691,7 @@ register write, which is not part of the contract): eleven command bits most sig
 each bit D written as `(D << 2) | 2`, `(D << 2) | 3`, `(D << 2) | 2`; then sixteen data bits, most significant first, each as write 3, read the register and take
 bit 3, write 2; then deselect (write 0). Both shipped drivers read words 0 to 127 on this part (IRIX starts at word 128 only for the later device id `0x2312`,
 function 1). A word is stored little-endian (the PROM stores the halfword big-endian and swaps the eight name bytes it uses, with the same result). The part is a
-256-byte microwire EEPROM (93C66 class inferred). Unknown: whether a real part drives a dummy zero before the first data bit; settled by the EEPROM part's datasheet or a logic-analyser capture of the data line.
+microwire EEPROM of which the drivers read the first 256 bytes (93C66 class inferred from the eight address bits; see NVRAM). Unknown: whether a real part drives a dummy zero before the first data bit; settled by the EEPROM part's datasheet or a logic-analyser capture of the data line.
 
 **Image layout and what each driver checks.** Bytes 0 to 3 `ISP ` and byte 4 version at least 1 (Linux only); bytes 18 to 25 the port name, big-endian (PROM, IRIX,
 Linux); bytes 250 to 253 the subsystem vendor and device (nobody here reads them; inferred from Linux's structure); byte 255 the checksum (IRIX and Linux as part of
@@ -822,7 +845,7 @@ Linux's default firmware transfer size for the 2100 and 2200 is `0x1FFFF` bytes 
 | Section | Answer |
 |---|---|
 | register map | [Registers](#registers) and [registers.md](registers.md) |
-| reset values | Unknown: the reset value of every register other than the mailboxes the drivers check, which no held source gives; would be settled by the QLogic ISP2200 data sheet (not in the Library) or a register read after reset on a real board. What the drivers check after reset is under [Product ID and reset mailboxes](#product-id-and-reset-mailboxes) |
+| reset values | Unknown: the reset value of every register other than the mailboxes the drivers check, which no held source gives; would be settled by a QLogic programming manual (not held; the short data sheet in the Library has no register map) or a register read after reset on a real board. What the drivers check after reset is under [Product ID and reset mailboxes](#product-id-and-reset-mailboxes) |
 | bring-up sequence | [Reset and RISC control](#reset-and-risc-control), [Firmware download](#firmware-download) and [Initialization control block](#initialization-control-block) |
 | interrupts | [Semaphore and interrupts](#semaphore-and-interrupts) |
 | DMA and descriptor formats | [Request and response rings](#request-and-response-rings) and [DMA and byte order](#dma-and-byte-order) |
