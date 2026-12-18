@@ -75,7 +75,8 @@ Steps 17 to 24 are `0xff47b270` (writes), `0xff47b7a0` (poll) and the check at t
 
 **No pattern or error-port word is read back on a pass.** The pattern registers and `XBIST_ERR_H/L`, `YBIST_ERR_H/L` are read only by the error report `0xff4809e0` through `0xff47d260` (called from `0xff480e1c`), which runs when bit 41 reads set or the poll times out. `MMRBIST_ERR` is the exception: after command `0x10` the engine wrapper reads it and tests `DETECTED`, as above. `XBIST_MASK` (`0x3_8040`, `COMP_DIS` 31:0) is never named by an immediate in the image (no immediate equals any of the eight port mask offsets `0x3_8040`, `0x3_8840`, `0x4_8040`, and so on).
 
-## 3. The credit raise is a bracket (correction to [shub2-to-shell.md](shub2-to-shell.md))
+<a id="3-the-credit-raise-is-a-bracket-correction-to-shub2-to-shellmd"></a>
+## 3. The credit raise is called twice with different targets
 
 `0xff48b420` is entered twice on a normal run, with different targets:
 
@@ -84,7 +85,7 @@ Steps 17 to 24 are `0xff47b270` (writes), `0xff47b7a0` (poll) and the check at t
 | memory test `0xff48c840`, always, before the level test | 4 | 2 (SAL_A) | old < target (`0xff48b990`) | zero-fill the top 1/32 of the first populated bank (`0xff479880`, step 17 to 24), write `0x1_00d8` = 4, run the BTE, poll bit 20 |
 | "Initializing memory" `0xff48c8d0`, from `0xff486c40` | 2 | 4 (the PROM's own write) | old > target (`0xff48b840`) | write `0x1_00d8` = 2, then `0xff479880(node, bank << 36, (4 - 2) << 5)`: a zero fill of 64 units from the bank base (512 bytes if a unit is 8 bytes, inferred; the matching BTE word is 4 lines of 128 bytes, the same 512 bytes), control word `0x4_0130_0000_0040` |
 
-An earlier version of the shell page said the second call returns at once because the register reads 2. That holds only if the memory test did not run, which it always does (the fill precedes the level test). With the simulator marker (CPUID register 2 = `0xaeee_eeee_8bad_beef`) the routine returns first (`0xff48b46c`); that is a different path from hardware's.
+The second call does not return at once: the register reads 4 by then (the memory test's call wrote it), not 2. It would return at once only if the memory test had not run, and the fill always runs before the level test. With the simulator marker (CPUID register 2 = `0xaeee_eeee_8bad_beef`) the routine returns first (`0xff48b46c`); that is a different path from hardware's.
 
 ## 4. The test proper: engine and processor
 
