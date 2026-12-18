@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3e3c5e5f3726853db0240ab88d73a5b10ad46a4e3618ecb8cd64b1f91612a0a4 */
+/* input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1597,8 +1597,10 @@
  * (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table
  * lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC,
  * DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges
- * of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62,
- * which the PROM clears, may belong to one of them).
+ * of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT are in the name table's field
+ * table (record 835) and were not looked up for this register (bit 62, which
+ * the PROM clears, may belong to one of them; reading those field entries would
+ * settle it).
  */
 /* crb_timeout_skid: rw64, reset unknown */
 /* established */
@@ -2261,7 +2263,7 @@
  * advance. Its tick period comes from rtc_ctl (SHub 1: 10 ns times the field
  * plus one, 50 ns after the PROM's own write). See prom-reset.md.
  */
-/* rtc: r64, reset unknown; Linux v5.3 SGI SN2 platform MMR header (GPL): name
+/* rtc: rw64, reset unknown; Linux v5.3 SGI SN2 platform MMR header (GPL): name
  * and offset */
 /* established */
 #define SHUB2_RTC                                    0x2101c0000

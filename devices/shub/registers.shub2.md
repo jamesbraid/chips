@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3e3c5e5f3726853db0240ab88d73a5b10ad46a4e3618ecb8cd64b1f91612a0a4 -->
+<!-- input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -141,7 +141,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `lbi_control` | 0xf0040000 | rw | 8 |  |  | unknown | established |  |
 | `lbi_status` | 0xf0040008 | r | 8 |  |  | unknown | established |  |
 | `ptc` | 0x170000000 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `rtc` | 0x2101c0000 | r | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `rtc` | 0x2101c0000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 
 ### Register `mmrbist_err`
 
@@ -881,12 +881,12 @@ The CRB message control word. The firmware reaches it several ways: the node set
 
 ### Register `crb_timeout_skid`
 
-Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62, which the PROM clears, may belong to one of them).
+Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT are in the name table's field table (record 835) and were not looked up for this register (bit 62, which the PROM clears, may belong to one of them; reading those field entries would settle it).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 63 | `reset_skid_count` | inferred |  |  | The PROM clears it; the name RESET_SKID_COUNT is in the PROM name table and SHub 1's header has the same bit. |
-| 11:8 | `timeout_enables` | inferred |  |  | Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not decoded. |
+| 11:8 | `timeout_enables` | inferred |  |  | Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not looked up in the field table (the entries of record 835 would settle it). |
 | 5:0 | `skid` | inferred |  |  | Skid limit; the PROM deposits 6. |
 
 ### Register `fsb_symmetric_agent_status`

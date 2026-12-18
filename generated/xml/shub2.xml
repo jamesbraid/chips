@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3e3c5e5f3726853db0240ab88d73a5b10ad46a4e3618ecb8cd64b1f91612a0a4 -->
+<!-- input sha256 cda0a450fecbd553d7f4bd59bdf9c59a790e78e44c85bffeef044737e64968bf -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="MMRBIST_ERR" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
@@ -482,7 +482,7 @@
     <field name="flush_interval" start="32" size="16" type="uint" grade="inferred"/>
   </struct>
   <struct name="CRB_TIMEOUT_SKID" size="8" grade="established" register="yes" offset="0x20000180" access="rw" reset="unknown">
-    <doc>Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid &lt;&lt; (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62, which the PROM clears, may belong to one of them).</doc>
+    <doc>Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid &lt;&lt; (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT are in the name table's field table (record 835) and were not looked up for this register (bit 62, which the PROM clears, may belong to one of them; reading those field entries would settle it).</doc>
     <field name="reset_skid_count" start="63" size="1" type="uint" grade="inferred"/>
     <field name="timeout_enables" start="8" size="4" type="uint" grade="inferred"/>
     <field name="skid" start="0" size="6" type="uint" grade="inferred"/>
@@ -647,7 +647,7 @@
     <field name="ps" start="2" size="2" type="uint" grade="inferred"/>
     <field name="type_bit" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="RTC" size="8" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset" register="yes" offset="0x2101c0000" access="r" reset="unknown">
+  <struct name="RTC" size="8" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset" register="yes" offset="0x2101c0000" access="rw" reset="unknown">
     <doc>Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock source rating 450, mask 55 bits) and for microsecond delays, because the CPU cycle counters are not synchronised across processors. The frequency is not in a register; the kernel asks firmware for it. The driver comment says the clock registers sit alone on a 64 KiB page, which is what lets user space map it read-only. The SHub 1 PROM (SAL 5.04) writes 0 to it at the SAL_B reset entry (0xffa94d20) and again to a node's counter in the interconnect phase, then reads it on every delay and timeout, so it must advance. Its tick period comes from rtc_ctl (SHub 1: 10 ns times the field plus one, 50 ns after the PROM's own write). See prom-reset.md.</doc>
     <field name="counter" start="0" size="55" type="uint" grade="established"/>
   </struct>

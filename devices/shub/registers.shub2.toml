@@ -36,7 +36,7 @@ EVENT_OCCURRED_EXTIO_INT3 = { value = 0x400000000, grade = "established", from =
 [patch."registers.rtc"]
 from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
 offset = 0x2101c0000
-access = "r"
+access = "rw"
 
 [patch."registers.rtc_int_config"]
 from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
@@ -215,11 +215,11 @@ width = 64
 grade = "established"
 reset = "unknown"
 from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) node set-up method 0xff4a9aa0 (read at 0xff4a9c3c, write at 0xff4a9dbc); name SH2_CRB_TIMEOUT_SKID is record 835 of the register-name table at 0xff61bd38 (name pool offset in each record; 1274 records, Linux v5.3 shub_mmr.h agrees on 24 of the 25 SH2_ names it shares with the table, among them SH2_RTC, SH2_IPI_INT, SH2_EVENT_OCCURRED, SH2_EVENT_OCCURRED_ALIAS and SH2_BT_ENG_CSR_0; SH2_PTC differs)"
-doc = "Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62, which the PROM clears, may belong to one of them)."
+doc = "Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT are in the name table's field table (record 835) and were not looked up for this register (bit 62, which the PROM clears, may belong to one of them; reading those field entries would settle it)."
 
 [add.registers.crb_timeout_skid.fields]
 skid = { bits = [5, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4a9cb6 (dep of 6 into bits 5:0); field name SKID is in the PROM name table after SH2_CRB_TIMEOUT_SKID", doc = "Skid limit; the PROM deposits 6." }
-timeout_enables = { bits = [11, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff4a9c80 to 0xff4a9ca6 (or of 0x800, 0x400, 0x200, 0x100)", doc = "Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not decoded." }
+timeout_enables = { bits = [11, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff4a9c80 to 0xff4a9ca6 (or of 0x800, 0x400, 0x200, 0x100)", doc = "Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not looked up in the field table (the entries of record 835 would settle it)." }
 reset_skid_count = { bits = [63, 63], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4a9c60 (and with 0x7fff...; bit 62 at 0xff4a9c7c)", doc = "The PROM clears it; the name RESET_SKID_COUNT is in the PROM name table and SHub 1's header has the same bit." }
 
 [add.registers.scratch1]
