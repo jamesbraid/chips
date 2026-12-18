@@ -10,8 +10,9 @@ board: its identity, where it fits, its slot, its interrupt wiring as software e
 print for it, and what is unknown.
 
 Grades: **established** means a hinv or PROM capture, a photograph of the board's label or ASIC, or a published
-specification states the fact. **Inferred** means a reasoned reading, usually of a public driver. **Unknown** means
-no held source settles it. The captures are public forum and Usenet transcripts. They are counted here, not quoted.
+specification states the fact. **Software expectation** means a shipped binary or public driver does it, which shows
+what software assumes, not what the board wires. **Inferred** means a reasoned reading, usually of a public driver.
+**Unknown** means no held source settles it. The captures are public forum and Usenet transcripts. They are counted here, not quoted.
 
 Status: draft, not independently reviewed.
 
@@ -50,7 +51,7 @@ Platform attribution (three sources, reconciled). The 030-1275 board is a cross-
 
 `030-1275-004` appears on both an Octane and an Origin 2000, the same revision on both platforms. Which platform a given physical unit came from, and the exact nic-to-board mapping in the Origin 2000 transcript, are unknown (a fuller capture would settle them). On Origin 2000 the reserved PCI-expansion XIO slot is io2, XIO widget 12 (physical port 4) per the Origin/Onyx2 Hardware Quick Reference Booklet and SGI 108-0175-001; a real shoehorn was seen at io5 and, per one listing, io3, so the board fits any empty XIO slot.
 
-The IP27 PROM's board part-number prefix table has no entry for `030-1275`, so the PROM types the board as unknown and `hinv` lists it only through its PCI functions; no "PCI XIO board" line is printed for it (software expectation, PROM disassembly). In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
+The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at file offset `0x72008`; the classifier and its types are in [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)) has no `030-1275-` entry, so the classifier returns no type for this board (software expectation, string table read in full). The PROM still prints the board as `XTALK_PCI IO Board`, so that name comes from the board record's own name text, not from the classifier (inferred). IRIX's plain `hinv` lists the board only through its PCI functions, and no "PCI XIO board" line is printed for it. The IP35 PROM (`ip35prom.img`, version 6.210, Origin 300, Fuel and Tezro; file offset `0x87290`) lists `030-1275-` in its table, after `030-0956-`; which type its classifier returns has not been traced (software expectation for the string; the type is unknown, and reading the IP35 classifier's compare for that prefix would settle it). In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
 
 
 ## Slot and card
@@ -66,10 +67,10 @@ The IP27 PROM's board part-number prefix table has no entry for `030-1275`, so t
 
 ## Interrupts
 
-- **Inferred.** A card at device 1 reaches Bridge input 1 on INTA and INTC, and Bridge input 5 on INTB and INTD.
-  The software expectation is: IRIX 6.5.30's `pcibr_intr_bits` (`pcibr.o` 0x7534, read in full) maps INTA and INTC to the slot's input and
+- **Software expectation for the rule; unknown for this board's wiring.** A card at device 1 reaches Bridge input 1 on
+  INTA and INTC, and Bridge input 5 on INTB and INTD, if the board follows the rule software assumes. IRIX 6.5.30's `pcibr_intr_bits` (`pcibr.o` 0x7534, read in full) maps INTA and INTC to the slot's input and
   INTB and INTD to `slot ^ 4`, and the OpenBSD `xbridge.c` interrupt comment states the same rule, as [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md) records. What this board
-  wires to what has not been traced or captured. The [Cad Duo page](../cad-duo-pci-card/README.md#interrupts) rates the same
+  wires to what has not been traced or captured; an interrupt-enable read under IRIX with a card that uses INTB, or a board trace, would settle it. The [Cad Duo page](../cad-duo-pci-card/README.md#interrupts) rates the same
   wiring question unknown. That grade stands there until a trace or capture settles it.
 - **No IRIX hint overrides the pin rule for this board (software expectation, IRIX 6.5.7 source and the shipped IP30 kernel).** The kernel's per-part board callbacks (the NIC-string matches) register hints for the BaseIO, MENET, MIO, Origin 200 base board, PCI shoebox, Fibre Channel and VME XIO boards, and the one hint that replaces the interrupt-pin rule is registered only by the VME XIO board; there is no callback for `030-1275-`, which only gets a read-response buffer allocation special case in the Bridge attach. In the IP30 kernel the function that sets that hint (`pcibr_hints_intr_bits`, `0xa8000000200499c8`) has no call site, and the kernel's strings hold `030-1275-` and `030-1062-` but not `030-0952-`. So on IRIX the default rule applies: a card's INTA and INTC reach the input equal to its device number, INTB and INTD reach that number XOR 4.
 
@@ -95,7 +96,8 @@ The IP27 PROM's board part-number prefix table has no entry for `030-1275`, so t
 - Octane ports 9, 11 and 12: only widget 10 is captured.
 - The board's own wiring of its slot's interrupt inputs, including whether a card's INTB reaches Bridge input 5
   here.
-- Whether the board fits Origin 3000 or later machines (the Origin 200 GIGAchannel cabinet is observed).
+- Whether the board fits Origin 3000 or later machines (see [Where it fits](#where-it-fits): the IP35 PROM lists the part prefix, but no capture or manual places the board in an Origin 3000 XIO slot; an Origin 3000 capture with the board, or the IP35 classifier's type for the prefix, would settle it).
+- Whether an empty flash window read faults or returns ones (see Identity); the Bridge page does not say either.
 
 ## Related products
 

@@ -71,8 +71,8 @@ Published Octane inventories place IMPACT boards at widgets 10, 11 and 12, one w
   already uses D, so the second head is in B or C.
 - Octane2 second head: widget 10, as above.
 - PCI module: widget 13 on its own link. It uses no XIO slot, so it never competes with a head.
-- PCI-XTALK adapter (single-slot, `hinv` name `XTALK_PCI`, part 030-1275): fits one XIO slot. In the one Octane2 capture below it sits at 10 (slot
-  D) beside the module at 13 and a V12 at 11. No manual names its slot. The Origin 2000 "PCI shoebox" is another board.
+- PCI-XTALK adapter (single-slot, `hinv` name `XTALK_PCI`, part 030-1275): fits one XIO slot. In the Octane2 captures it sits at 10 (slot
+  D), beside a V12 at 11 and, in the capture listed below, the module at 13. No manual names its slot. The Origin 2000 "PCI shoebox" is another board.
 
 ## The PCI module and the PCI-XTALK adapter in detail
 
@@ -102,7 +102,7 @@ Sources: OCTANE PCI Module Installation Guide 007-3547-001 (printed pp. 3, 13, 6
 | Crossbow port | Any of the four XIO ports. Observed at 10 (quadrant D) in all three captures; two third-party pages say any of the four. | observed at 10; others unconfirmed |
 | Slots | One | established |
 | PCI device number | 1. By elimination on one Octane2 with module and adapter: cards at `PCI slot` 1, 1 and 2 (dual-port gigabit, dual-port Fibre Channel, FireWire); two at device 1 cannot share a bus, so one is on the adapter; the adapter has one slot so the device 2 card is on the module and the adapter's card is at device 1. A second Octane2 with no module shows a gigabit card at `PCI slot 1`. | inferred |
-| Bridge | "Bridge Rev D" on the photographed `-002` and `-004` boards; Origin 2000 PROM listings show revision 4. The `-005` board's chip is **unknown**. Linux accepts a Bridge or XBridge at ports 9 to 15. | established for those boards |
+| Bridge | "Bridge Rev D" on the photographed `-002` board ([the shoehorn page](../../devices/pci-shoehorn/README.md#identity)); Origin 2000 PROM listings show revision 4 behind every `XTALK_PCI` board (the transcript names nics `-002` and `-004`; which board has which is unknown). The `-005` board's chip is **unknown**. Linux accepts a Bridge or XBridge at ports 9 to 15. | established for those boards |
 | Interrupt pins | Device 1: INTA and INTC pin 1, INTB and INTD pin 5 | inferred, as for the module |
 | Width and voltage | One 64-bit slot, 3.3 V and 5 V | inferred, weak: one wiki page |
 
