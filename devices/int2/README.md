@@ -234,7 +234,7 @@ On the Indigo2 the three GIO interrupt lines are shared across the graphics slot
 
 ## Bring-up, errors and workarounds
 
-**Bring-up order (software expectation, PROM start-up code and 4.0.5D image).** The PROM zeroes the four mask registers, writes the port register with both serial-mode bits and the power bit set (`0x16`), writes the 8254 control words that put counters 0 and 1 in mode 1 (hardware-retriggerable one-shot, so no interrupt is generated), and strobes timer acknowledge with `3`. Nothing enables a source before the kernel does. The kernel's `mlreset` zeroes the same masks again and registers the AC-fail vector; drivers then enable their source with `setlclvector`. **Reset values:** all unknown; neither the PROM nor the kernel reads an INT2 register before writing it, apart from reading status for polling.
+**Bring-up order (software expectation, PROM start-up code and 4.0.5D image).** The PROM zeroes the four mask registers, writes the port register with both serial-mode bits and the power bit set (`0x16`), writes three bytes intended as mode-1 control words for counters 0 and 1 (a hardware-retriggerable one-shot, which generates no interrupt; as encoded they are latch commands, see the next paragraph), and strobes timer acknowledge with `3`. Nothing enables a source before the kernel does. The kernel's `mlreset` zeroes the same masks again and registers the AC-fail vector; drivers then enable their source with `setlclvector`. **Reset values:** the four mask bytes are inferred zero (every shipped writer zeroes them before enabling a source, so nothing depends on it); every other register's is unknown. Neither the PROM nor the kernel reads an INT2 register before writing it, apart from reading status for polling.
 
 **The PROM's 8254 control writes.** The PROM source builds these as counter select plus mode 1 (a comment says it disables the timer) but leaves the read/write field at 00, so the bytes are `0x02` (counter 0), `0x42` (counter 1) and `0x42` again: the third store reuses the counter 1 word instead of the counter 2 word that is prepared in the line above, so counter 2 is never programmed there. On a standard 8254 a control byte with bits 5:4 clear is a counter latch command, not a mode set (the kernel's `stopclocks` writes `0x32`, `0x72`, `0xb2`, which are mode sets), so on the part these three bytes only latch counters 0 and 1 and do not stop anything (**inferred** from the standard part; no data sheet is held). A model should treat them as latches and may ignore them for an unprogrammed counter. The 4.0.5D image performs these three byte stores at `+0x30` of the block (lane 0 of counter 0), not at the control byte; the 4.0.5G image stores them at the control byte (`+0x3f`). Whether the part ignores the low address bits, and so whether the 4.0.5D stores reach the control register at all, is unknown (see [Open](#open)).
 
@@ -250,16 +250,6 @@ On the Indigo2 the three GIO interrupt lines are shared across the graphics slot
 - Timer acknowledge: write `1` drops timer 0's output, `2` drops timer 1's; writes of zero do nothing.
 - Port register bit 3 pulse clears local 1 bit 7.
 - 8254: control `0x34` then two byte writes to counter 0 load a 16-bit divisor; counter 2 loaded with `200` and counter 0 with `50` yield 100 Hz at a 1 MHz input.
-
-## Review (2026-11-23)
-
-Independent review of `dabb2b8e` (this page, `registers.toml`, the open-question list) and `0ae35d94` (`platforms/ip20/interrupts.md`), against the
-IP20 `kernel.o` and PROM 070-8116-004 (4.0.5D, sha256 `e6e1f1ed...ba97f82f`) at the cited addresses, and NetBSD `int2reg.h`/`int.c` and Linux `ioc.h`.
-Confirmed by re-reading the code: the 8254 lane (`+3`, `+7`, `+0xb`, `+0xf`), the clock set-up constants and control words, the acknowledge strobe values,
-the PROM timing routine, the CPU line map (dispatch-table relocations name `clock`, `ackkgclock`, `buserror_intr`), the three GIO lines, the port bits
-and the PROM's three `+0x30` writes. Corrected: the Indy-generation comparison (local 1 bits 5, 6, 7 and the mapped groups match, not "nearly every bit"),
-the count/compare handler address, the PROM timing routine's purpose (a delay-loop calibration, which does not discriminate the input rate), and the grade
-of the unmasked-status reading (inferred). That review had only the 4.0.5D image; the 4.0.5G image is now held and its INT2 accesses are read (Sources). Not checked: the shipped header's wording (restricted tree not opened), IP12.
 
 ## Open
 
@@ -280,7 +270,7 @@ All **unknown** after the held sources, each with what would settle it.
 | Section | Answer |
 |---|---|
 | register map | [Register window](#register-window-software-expectation); fields in [registers.md](registers.md) |
-| reset values | Unknown: no source states a power-on value and the PROM and kernel write every register before relying on it; would be settled by a register read before first write, or the INT2 gate-array description |
+| reset values | Mask bytes inferred zero; all other registers unknown: no source states a power-on value and the PROM and kernel write every register before relying on it; would be settled by a register read before first write, or the INT2 gate-array description |
 | bring-up sequence | [Bring-up, errors and workarounds](#bring-up-errors-and-workarounds) |
 | interrupts | [Which CPU interrupt each output drives](#which-cpu-interrupt-each-output-drives) and [status and mask behaviour](#status-and-mask-behaviour) |
 | DMA and descriptor formats | Not applicable: INT2 is a slave on the HPC1 peripheral bus and moves no data |
