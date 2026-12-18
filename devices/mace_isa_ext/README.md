@@ -11,9 +11,12 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 In the sections below, [mace] is SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16, 1996 (printed pages),
 and [ti] is Texas Instruments, *TL16PIR552PH data sheet*, SLLS222A (December 1995, revised August 1996), the Super I/O
 the specification describes as made by Texas Instruments ([mace] 126). Whether the O2 carries that exact part is not
-established; the specification block diagram matches its function (two 16550 UARTs, an IEEE 1284 port, a 22 MHz clock).
+established; the specification block diagram matches its function (two 16550 UARTs, an IEEE 1284 port, a 22 MHz clock),
+and a photograph of the part's package marking on an O2 board would settle it.
 Per-register behaviour of the parallel and serial ports is on [the TL16PIR552 page](../tl16pir552/README.md); the clock chip
-is on [the DS1685 page](../ds1685/README.md).
+is on [the DS1685 page](../ds1685/README.md). The specification names the clock a Dallas DS1687, a 12887-class core with
+a century calendar, an alarm extended to one month and a silicon serial number, with 242 bytes to 4 KiB of battery-backed
+RAM depending on the model fitted (established, [mace] 121).
 
 ## Which register each slice is
 
@@ -63,7 +66,9 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 ## Error behaviour
 
 - The specification defines no bus error, alias rule or read value for an access to a slice in this space that has no
-  register (unknown; would be settled by a hardware capture of such an access).
+  register (unknown; would be settled by a hardware capture of such an access). Its general rule that registers repeat to
+  fill their block (printed page 181) is stated for the MACE block map, not for this external space, where each device
+  chip decodes its own range (inferred).
 - Flash-ROM writes are one byte at a time and are discarded unless the write-enable bit in the miscellaneous control
   register is set (established, [mace] 124 and 133).
 
