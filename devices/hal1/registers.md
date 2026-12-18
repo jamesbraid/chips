@@ -1,7 +1,7 @@
 <!-- generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 917fa27541e3d7923dbe193d88cfbdc3df5d41002c4dab069af1c98660b1c21c -->
+<!-- input sha256 dbac49e28968050d318e953498a5ad66bcb8df2874788744399ea4a9a68ac192 -->
 
 # HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 
@@ -53,7 +53,7 @@ Right analogue input gain; the diagnostics write the host gain shifted left two,
 
 ### Register `aes_ctl`
 
-Digital audio (AES/EBU or S/PDIF class) receiver control. Values stored: 0x00 and 0x01 (called 'reset' by the two programs, which disagree on which one is reset), 0x07 ('unreset, do not start'), 0x17, 0x1f and 0x5f ('unreset and start'). Bit 4 is set in every 'unreset and start' value and clear in the 'do not start' ones; the low three bits take the values 0, 1 and 7; bits 3 and 6 appear only in the 0x1f and 0x5f test variants. What the individual bits do is unknown. The PROM program stores 0x01 (binary, both builds); the other values are the audio diagnostic DSP program only. A model needs only to accept the writes. The IRIX microcode writes 6 then 7 at start-up and keeps its copy of the register in a variable whose bit 4 it sets when the digital input is selected and clears when an analogue input is, so bit 4 is the receiver go bit it uses (as the diagnostics' values suggest); the microcode changes nothing else.
+Digital audio (AES/EBU or S/PDIF class) receiver control. Values stored: 0x00 and 0x01 (called 'reset' by the two programs, which disagree on which one is reset), 0x07 ('unreset, do not start'), 0x17, 0x1f and 0x5f ('unreset and start'). Bit 4 is set in every 'unreset and start' value and clear in the 'do not start' ones; the low three bits take the values 0, 1 and 7 in the PROM and the diagnostics (the microcode also writes 6); bits 3 and 6 appear only in the 0x1f and 0x5f test variants. What the individual bits do is unknown. The PROM program stores 0x01 (binary, both builds); the other values are the audio diagnostic DSP program only. A model needs only to accept the writes. The IRIX microcode writes 6 then 7 at start-up and keeps its copy of the register in a variable whose bit 4 it sets when the digital input is selected and clears when an analogue input is, so bit 4 is the receiver go bit it uses (as the diagnostics' values suggest); the microcode changes nothing else.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -65,7 +65,7 @@ Read-only. After a receive non-audio interrupt the DSP reads this register thirt
 
 ### Register `revision`
 
-Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. Published hinv captures (Usenet, 2026-11-27) give the value on real boards: R3000 Indigos print revision 3 (38 captures) or 10 (25), R4000 Indigos print 10 in all 70 that show it. The kernel does not read the part; it keeps the state field of the PROM's audio inventory entry (the audio inventory reader in the R3000 Indigo kernel), so the printed value is what the PROM's DSP program read from this register. No board id, PROM or chip revision appears beside any capture, so which board revision gives 3 or 10 is unknown; a model should offer both (R4000: 10). The audio diagnostic refuses to continue unless the revision is above 1 (its message says the revision should be greater than one), so revision 1 or 0 is an old part; The IRIX microcode reads this register once at start-up (p:$ec93 to $ec98) and discards the value, so under IRIX only the PROM's probe depends on it.
+Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. Published hinv captures (Usenet, 2026-11-27) give the value on real boards: R3000 Indigos print revision 3 (38 captures) or 10 (25), R4000 Indigos print 10 in all 70 that show it. The kernel does not read the part; it keeps the state field of the PROM's audio inventory entry (the audio inventory reader in the R3000 Indigo kernel), so the printed value is what the PROM's DSP program read from this register. No board id, PROM or chip revision appears beside any capture, so which board revision gives 3 or 10 is unknown; a model should offer both (R4000: 10). The audio diagnostic refuses to continue unless the revision is above 1 (its message says the revision should be greater than one), so revision 1 or 0 is an old part. The IRIX microcode reads this register once at start-up (p:$ec93 to $ec98) and discards the value, so under IRIX only the PROM's probe depends on it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -107,7 +107,7 @@ Transmit control: the digital-to-analogue and digital-output side. The PROM stor
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `no_diag` | unknown |  |  | Set in every value the PROM program and the diagnostics store; their comments call it the no-diagnostic-mode bit, a name only. The IRIX microcode never sets it on the paths read; function and sense unknown. |
+| 7 | `no_diag` | unknown |  |  | Set in every value the PROM program and the diagnostics store; their comments call it the no-diagnostic-mode bit, a name only. The IRIX microcode never sets it on the paths read; function and sense unknown; the gate array's documentation, or a recording of the digital output with the bit set and clear, would settle it. |
 | 6:4 | `divide` | established |  |  | Scale the rate down (0 none, 1 by 2, 2 by 3, per the host-side test source comment). |
 | 3:2 | `clock_source` | established |  |  | 0 48 kHz, 1 44.1 kHz, 2 video, 3 AES receiver (host-side test source comment); 3 in the PROM's 0x8d, 0 in the diagnostic's 0x80. The shipped audio header gives 48 kHz as source 0, 44.1 kHz as 1 and the AES receiver as 3 (rates derived from the receiver's input rate, with a header value for a receiver PLL that is not yet locked); the clock the AES source delivers with no input is unknown; the IRIX 6.5 driver builds three master clocks (48 kHz crystal, 44.1 kHz crystal, AES receiver) and no video clock. |
 | 1 | `ratio` | established |  |  | Multiply the selected rate by 2/3 (host-side test source comment); never set in the PROM value. |

@@ -35,8 +35,8 @@ DSP programs for output) and its **SSI** serial port (the sample path). The MIPS
 the DSP, and the DSP program drives the part. Every register fact below is therefore a fact about **what a DSP program stores to
 port B**, learned from two DSP programs that touch it: the PROM's boot-tune program (shipped in both IP20 PROMs) and the public IRIX audio
 diagnostic (the audio diagnostic DSP program; the other public DSP diagnostic only exercises the HPC1, the serial controllers and the clock).
-**Basis tags** used below: **[PROM]** read in the shipped PROM table; **[source]** stated only by the public 6.5.7 files, no shipped binary
-read; an untagged established fact is **[PROM]** and also in the source. A **[source]** fact is a software expectation. **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
+**Basis tags** used below: **[PROM]** read in the shipped PROM table; **[source]** stated by the public 6.5.7 files; **[lod]** read in the shipped IRIX microcode `hdsp.lod`
+(see [the microcode page](../../platforms/ip20/audio-microcode.md#hal1-as-the-microcode-drives-it)); an untagged established fact is **[PROM]** and also in the source. A **[source]** fact is a software expectation. **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
 read from the call order, the surrounding stores and the programs' own comments, never from the part's documentation. A model of
 the part is a model of that observed contract; anything the programs never exercise is unknown.
 
@@ -47,7 +47,7 @@ A cycle is a store (or load) of port B's data register `x:$ffe4`, with the pins'
 | Port B bits | Use | Label |
 |---|---|---|
 | 7:0 | data byte (output on a write, input on a read) | software expectation **[PROM]** |
-| 11:8 | register index 0 to 12 used | software expectation **[PROM]** (5, 6, 2, 9, 10, 12); 0, 1, 3, 7, 8, 11 **[source]** |
+| 11:8 | register index 0 to 12 used | software expectation **[PROM]** (5, 6, 2, 9, 10, 12); 0, 1, 3, 7, 8, 11 **[source]** and **[lod]** |
 | 13 | read strobe, idle high, taken low for a read | software expectation **[PROM]** (the read word has it low) |
 | 14 | write strobe, idle high; a write stores the word three times, strobe set, clear, set | software expectation **[PROM]** (every write triple in the table) |
 | 12 | never set by any word; on the R3000 board it is wired as a fifth register-address line to the gate array (drawing, [IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)), so whether the part decodes it is unknown | software expectation (absence in the programs); established (the wiring, from the schematic) |
@@ -56,7 +56,7 @@ A cycle is a store (or load) of port B's data register `x:$ffe4`, with the pins'
 `x:$ffe0` (port B control) is set to 0, which makes all pins general-purpose I/O (DSP56001 manual, port B). **[PROM]** The direction register
 is `0x7fff` for a write cycle (all outputs) and `0x7f00` for a read cycle (low byte input), restored to `0x7fff` after the read.
 The register file and its observed values are in [registers.md](registers.md). Reads are used for exactly three things:
-the revision key (index 5, **[PROM]**), the interrupt status (index 8, **[source]**) and received non-audio data (index 3, **[source]**).
+the revision key (index 5, **[PROM]**; **[lod]** reads it once and discards it), the interrupt status (index 8, **[source]** and **[lod]**) and received non-audio data (index 3, **[source]** and **[lod]**).
 
 **Register 3, received non-audio data** (software expectation, diagnostic and microcode): an 8-bit read-only byte with no valid bit read. The diagnostic reads it once after each receive non-audio interrupt, thirteen interrupts in a row, and stores each byte; the microcode reads it four times per block from its handler. Byte order within a block, and what the register returns with no digital input, are **unknown** (a model that returns 0 and logs the read is an **approximation**; a read after each non-audio interrupt that returns the same byte twice would discriminate).
 
@@ -116,7 +116,7 @@ for the PROM in SRAM word 1. Details, the pass criterion and what a minimal mode
 
 `hdsp.lod`, the IRIX microcode, is a fourth program that drives this part and the only one that runs while IRIX is up. Compared with the PROM program it writes `tx_ctl` = 1
 (internal 48 kHz clock) at start-up rather than `0x8d`, sets `aes_ctl` to 6 then 7, `adc_left` to `0x32` and `adc_right` to `0x30`, and then runs a transmit-block and transmit
-non-audio sequence. Its interrupt handling reads as active low on the status and acknowledged by writing ones, and `int_enable` as active low as well (both **inferred**: the microcode and the diagnostic agree, nothing documents the part). The rate fields of registers 9 and 10 are the `HDSP_RATE_*` fields of the
+non-audio sequence. Its start-up order is on the microcode page: registers 6, 2 (value 6), 9, 10 and 12 written 0, registers 0 and 1 written `0x32` and `0x30`, register 5 read and discarded, then after the SSI is set up registers 2 = 7, 9 = 1, 10 = 1 and 8 = `0x1f`, a poll of status bit 2 then bit 3 (acknowledged with `0x18`) around the non-audio data bytes, and register 7 = 2 last. Its interrupt handling reads as active low on the status and acknowledged by writing ones, and `int_enable` as active low as well (both **inferred**: the microcode and the diagnostic agree, nothing documents the part). The rate fields of registers 9 and 10 are the `HDSP_RATE_*` fields of the
 shipped `hdsp.h`. The input gain index is 1.5 dB per step (the shipped diagnostic names an AD7118). Details, with evidence and what a qtest can discriminate, are on the
 [microcode page](../../platforms/ip20/audio-microcode.md); the host-to-DSP command words that select these values are on the [ring page](../../platforms/ip20/audio-rings.md).
 
@@ -135,7 +135,7 @@ Also searched as "Actel A1020", "AUD1", "hdsp.lod", "HDSP", "Iris Audio Processo
 
 Software expectation **[PROM]**: the port word format and every register value stored by the PROM's DSP program (the two PROM builds carry
 identical tables; the port B and SSI constants in them match the public source of the same program). Software expectation **[source]** only: every
-value the audio diagnostic stores or reads that the PROM does not, including the whole interrupt block and the receive data register.
+value the audio diagnostic stores or reads that neither the PROM nor `hdsp.lod` does, including the soft source, enable bit 4 and the receive data order; the microcode also stores registers 0, 1, 7, 8 and 11 and reads register 3.
 Inferred: the meaning of each value, the field layout inside them, the active-low sense of the interrupt enable register and of the interrupt
 status reads. Unknown: everything the three programs do not
 exercise, the part's identity, the revision value any real board returns, and why the host loader names the revision register
@@ -150,8 +150,7 @@ The service parts lists for the R3000 board name two audio gate arrays, HAL1 (a 
 ## Review (2026-11-23)
 
 Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its
-host-side test source, and the manual. Not re-checked: the PROM's tune player, the DSP diagnostic's remaining DSP-side tests, the register values the
-IRIX microcode would store (not held).
+host-side test source, and the manual. Not re-checked then: the PROM's tune player and the DSP diagnostic's remaining DSP-side tests; the IRIX microcode's stores were read later (see "What the production microcode adds").
 
 Confirmed: the two tables are identical; every port B word in the PROM table is as the file lists (registers 6, 2, 9, 10, 12 with
 `0x00`, `0x01`, `0x00`, `0x8d`, `0x00`, the read word with index 5); the three-store write triple with the strobe on bit 14 and the read word
@@ -163,8 +162,8 @@ rate fields (re-cut to the code layout in the host-side test source, so the PROM
 revision value note (one hinv capture, revision 3, from the same board family). The page's description of the diagnostics as two sources of
 register facts was wrong: only the audio diagnostic touches HAL1.
 
-Graded: the register 5 versus 7 disagreement stays open; the status polarity, the enable bit 4, and everything about registers 0, 1, 3, 7, 8, 11
-rest on one public diagnostic and no shipped binary.
+Graded then: the register 5 versus 7 disagreement stays open; the status polarity, the enable bit 4, and everything about registers 0, 1, 3, 7, 8, 11
+rested on one public diagnostic and no shipped binary. The shipped microcode has since agreed on the status read and write sense and the enable sense, and writes registers 0, 1, 7, 8 and 11 itself; bit 4 and the receive data order still rest on the diagnostic alone.
 
 ## Follow-up (2026-11-26)
 
@@ -191,8 +190,8 @@ before any write (needs the owner's approval; no Indigo is owned).
 - The gate array has one interrupt output, wired to the DSP's IRQB pin. The audio diagnostic's DSP program uses it at priority 0 and the
   production microcode installs the IRQB vector (software expectation for the wiring in the programs; [microcode page](../../platforms/ip20/audio-microcode.md#interrupts-vectors-and-priorities)).
 - Five sources: receive block (bit 0, used by the diagnostic only), receive non-audio (bit 1), transmit block (bit 2), transmit non-audio (bit 3)
-  and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Both
-  registers read as active low: a pending source reads 0, writing ones clears, and the enable value is the
+  and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Status (register 8)
+  reads active low: a pending source reads 0 and writing ones clears. Enable (register 7, write only) is the
   complement of the bit (**inferred**: the microcode and the diagnostic agree; no part document says it).
 - **The soft source reaches IRQB with register 7 bit 4 clear** (software expectation, the audio diagnostic only): its soft-interrupt test stores enable `0x0f` (bits 3:0 masked, bit 4 clear), clears with `0x1f`, forces with a status write of `0x00`, waits for an IRQB interrupt and fails unless status bit 4 reads 0 in the handler. So the IRQB output covers all five sources, not only bits 3:0.
 - **A status write of 0 is used only to force the soft source.** Whether it also forces bits 3:0 is **unknown**: in that test they are masked, so it cannot show. Settled by the gate array's documentation, or by a DSP program that forces with a source enabled and reads status.

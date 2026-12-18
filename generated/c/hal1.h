@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 917fa27541e3d7923dbe193d88cfbdc3df5d41002c4dab069af1c98660b1c21c */
+/* input sha256 dbac49e28968050d318e953498a5ad66bcb8df2874788744399ea4a9a68ac192 */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -53,15 +53,15 @@
  * and 0x01 (called 'reset' by the two programs, which disagree on which one is
  * reset), 0x07 ('unreset, do not start'), 0x17, 0x1f and 0x5f ('unreset and
  * start'). Bit 4 is set in every 'unreset and start' value and clear in the 'do
- * not start' ones; the low three bits take the values 0, 1 and 7; bits 3 and 6
- * appear only in the 0x1f and 0x5f test variants. What the individual bits do
- * is unknown. The PROM program stores 0x01 (binary, both builds); the other
- * values are the audio diagnostic DSP program only. A model needs only to
- * accept the writes. The IRIX microcode writes 6 then 7 at start-up and keeps
- * its copy of the register in a variable whose bit 4 it sets when the digital
- * input is selected and clears when an analogue input is, so bit 4 is the
- * receiver go bit it uses (as the diagnostics' values suggest); the microcode
- * changes nothing else.
+ * not start' ones; the low three bits take the values 0, 1 and 7 in the PROM
+ * and the diagnostics (the microcode also writes 6); bits 3 and 6 appear only
+ * in the 0x1f and 0x5f test variants. What the individual bits do is unknown.
+ * The PROM program stores 0x01 (binary, both builds); the other values are the
+ * audio diagnostic DSP program only. A model needs only to accept the writes.
+ * The IRIX microcode writes 6 then 7 at start-up and keeps its copy of the
+ * register in a variable whose bit 4 it sets when the digital input is selected
+ * and clears when an analogue input is, so bit 4 is the receiver go bit it uses
+ * (as the diagnostics' values suggest); the microcode changes nothing else.
  */
 /* aes_ctl: w8, space hal1, reset unknown */
 #define HAL1_AES_CTL_OFFSET                          0x2u /* inferred */
@@ -96,7 +96,7 @@
  * revision appears beside any capture, so which board revision gives 3 or 10 is
  * unknown; a model should offer both (R4000: 10). The audio diagnostic refuses
  * to continue unless the revision is above 1 (its message says the revision
- * should be greater than one), so revision 1 or 0 is an old part; The IRIX
+ * should be greater than one), so revision 1 or 0 is an old part. The IRIX
  * microcode reads this register once at start-up (p:$ec93 to $ec98) and
  * discards the value, so under IRIX only the PROM's probe depends on it.
  */

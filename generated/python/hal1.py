@@ -1,7 +1,7 @@
 """generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 917fa27541e3d7923dbe193d88cfbdc3df5d41002c4dab069af1c98660b1c21c
+input sha256 dbac49e28968050d318e953498a5ad66bcb8df2874788744399ea4a9a68ac192
 HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)"""
 
 UNIT = 'hal1'
