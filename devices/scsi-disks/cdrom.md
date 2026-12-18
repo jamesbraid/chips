@@ -41,8 +41,7 @@ vendor command, `scsicontrol`, `mediad`, `dp_secbytes`.
   `read_cd_capacity`) and NetBSD `sys/sys/bootblock.h` (`struct sgi_boot_devparms`); OpenBSD `sys/scsi/cd.c`
   (`cd_get_parms`, `sgi-is-alive-at-7.9` branch) and the OpenBSD 6.9 sgi `install69.iso`.
 - Drive identities from real Origin hardware inventories: `TOSHIBA CD-ROM XM-5401TA` at ID 6 in the verbatim `hinv -v` of a running Origin 2000 printed in
-  `docs/library/ip27-real-machine-enumeration.md`, and `TOSHIBA CD-ROM XM-5701TA` at ID 6 in the Origin 200 listing (also the DCHS04Y one) quoted in
-  `docs/library/boot-logs.md`. Published boots: a Linux boot of an Indy's XM-5401TA (reported as type CD-ROM), and OpenBSD dmesgs of
+  a published verbatim record (not reproduced here), and `TOSHIBA CD-ROM XM-5701TA` at ID 6 in the Origin 200 listing (also the DCHS04Y one) on [the IP27 tape identity page](../../platforms/ip27/scsi-tape-identity.md). Published boots: a Linux boot of an Indy's XM-5401TA (reported as type CD-ROM), and OpenBSD dmesgs of
   Origin 200s with an XM-6201TA (dmesgd entry 6924) and an XM-5701TA (dmesgd entry 7106); OpenBSD's CD-ROM driver
   attaches only CD-ROM or write-once types, so both are type 5 (inferred). Whether each drive came from SGI is not
   stated.
@@ -180,11 +179,12 @@ drive measurement).
 
 ## Unknowns and what would settle them
 
-- Unknown: whether SGI firmware on XM-5401/XM-5701 powers up as type 0 at 512, like the XM-3501TA, or as type 5 at 2048.
-  Settled by a captured INQUIRY, MODE SENSE and READ CAPACITY from a real XM-5401 or XM-5701 at power-on and after a
+- Unknown: whether SGI firmware on XM-5401/XM-5701 powers up at 512 or 2048; they answer as type 5, unlike the XM-3501TA's
+  type 0. Settled by a captured INQUIRY, MODE SENSE and READ CAPACITY from a real XM-5401 or XM-5701 at power-on and after a
   switch, or a vendor drive manual for the XM series.
 - Unknown: whether a unit attention after a media change resets the block length.
-- Unknown: when the IRIX kernel sends its select (call sites known, conditions not read).
+- Unknown: when the IRIX kernel sends its select (call sites known, conditions not read). On the emulator, IRIX 6.5.30's media daemon is what triggers selects: it sends MODE SELECT for 512 to each CD-ROM at boot and back to the length it found, and with the daemon disabled none reaches the drive (observed on the model, not on hardware). The disassembly above lists only standard commands for the daemon's generic class, so which of the daemon's paths or which kernel ioctl issues the select is not located; reading the daemon's CD-ROM module around its block-size handling would settle it.
+- Observed on the model only: with the drive at 2048 and the daemon running, a raw read of a disc with neither an SGI volume header nor a known filesystem returns only its first quarter, because IRIX sizes the disc in 2048-byte sectors at open and counts that in 512-byte blocks after the daemon's select. Whether a real drive at 2048 does the same is inferred from the driver and daemon acting alike.
 - Unknown: what the `0x200`-byte buffer holds at open on a CD, and so whether the length the PROM asks for is ever other
   than 512.
 - Unknown: what `c9` does to a Toshiba or Sony drive reporting type 0, and what `c4` does to the Toshiba classes of `mediad`.

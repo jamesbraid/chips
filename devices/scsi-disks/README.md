@@ -16,7 +16,7 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
   message-id `3B333158.8060108@brussels.sgi.com`, reads the same). A 2000 post from the same engineer
   (`38C4F0C4.10E17228@brussels.sgi.com`) presents write buffering as an option to turn on with `fx -x`, calling it dangerous for a
   journalling filesystem. These are one listing of one drive plus statements, not a survey. The three posts were re-read in the
-  comp.sys.sgi.admin and comp.sys.sgi.hardware mail archives held in `refs/usenet-comp/mbox/` and the quotes match.
+  comp.sys.sgi.admin, comp.sys.sgi.hardware and comp.sys.sgi.misc Usenet archives held in the Library and the quotes match.
   The default is only as good as that one listing. **Inferred** for the shipped default; **unknown** for the specific Octane,
   Origin 300 and Fuel parts: no listing from one is held, and no OEM drive manual for them is held.
 - **IRIX's disk driver and `fx` never turn it on or off by themselves, and never flush it.** Neither the IRIX 6.5.7 disk driver
@@ -46,7 +46,7 @@ Tape drives are on [the tape target page](../scsi-tapes/README.md).
 
 ## How the drive shows up
 
-The Origin 200 base-I/O `hinv -mvvv` listing printed on [the IP27 tape identity page](../../platforms/ip27/scsi-tape-identity.md) (also in the Library's boot-log index, `docs/library/boot-logs.md`) lists the system disk (ID 1) as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
+The Origin 200 base-I/O `hinv -mvvv` listing printed on [the IP27 tape identity page](../../platforms/ip27/scsi-tape-identity.md) lists the system disk (ID 1) as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
 same IBM model as the O2 drive in the listing above, so that one listing speaks for the Origin 200's stock disk too (inferred: same model name,
 possibly different firmware).
 
@@ -75,7 +75,7 @@ IRIX never flushes the drive cache (no SYNCHRONIZE CACHE, FUA or DPO from its ow
 WCE only through `fx`. A drive reporting WCE=1 with writes held in cache therefore has no flush point from the guest, so
 WCE=1 is a departure from the shipped state, which only IRIX users who ran `fx -x` and chose write buffering ever had. The
 visible effect of the bit is `fx`'s "Drive buffered writes" line, not boot behaviour. Software expectation for the guest; the
-drives' own page defaults remain unknown. How the emulator's disk model reports the bit is rated in the QEMU manual.
+drives' own page defaults remain unknown. The QEMU `scsi-hd` reports WCE=1 while its backend's write cache is on (the default writeback mode) and stores a guest MODE SELECT of the bit (`hw/scsi/scsi-disk.c`, read, not run), so a guest `fx` listing there says "enabled" where the inferred shipped state says disabled; no QEMU manual page rates this yet, and it is an approximation.
 
 Unknown: the WCE default of the particular Octane, Origin 300 and Fuel OEM drive models, would be settled by an `fx` label, show,
 param listing from a stock disk of each, or the OEM drive manuals.
