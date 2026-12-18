@@ -1,7 +1,7 @@
 // @generated from devices/ds1685/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 cc1ddedde321ed68fc26b0e73713eef7065870d4021c96e7821b0c3c2024f0e1
+// input sha256 41a8edf760502f1b52082ab36ae2642014e9fa8106a99b18efcffce19a8390f6
 // Dallas DS1685/DS1687 real-time clock and battery-backed RAM (Octane and Octane2 system boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

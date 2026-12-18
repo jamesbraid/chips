@@ -76,6 +76,8 @@ NetBSD driver facts were not individually reopened.
 - **Inferred**: Linux's `ds1685_rtc_switch_to_bank1` and
   `ds1685_rtc_switch_to_bank0` both read the register, change the bank bit and write it back, so
   every other bit survives. The probe sets the oscillator and selects bank 1 in one write.
+- **Established** (page 21): the increment bit (INCR, bit 6 of `4Ah`) reads one from 122 microseconds before an update cycle starts until the cycle ends,
+  while UIP in Register A reads one shortly before an update and zero for at least 244 microseconds after a zero read (page 11).
 - **Established** (page 11): the update-in-progress bit of Register A is read-only; setting SET in
   Register B inhibits the update transfer and clears UIP. UIP reads 1 shortly before an update and 0 for at
   least 244 us after a read of 0, so a read that sees 0 has that long. Writing back a value just read leaves
@@ -210,7 +212,10 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 ## Power, kickstart, wake-up and RAM clear
 
 - **Established**: PAB, bit 3 of 0x4A. Zero makes the PWR pin active low. One makes it high impedance
-  (Maxim, page 21). Linux's power-off path writes PAB as one, which never returns.
+  (Maxim, page 21). Software may write it either way, and the part clears it whenever WF and WIE, or KF and KSE, are both
+  set (page 21), so a power-off write while one of those pairs is set does not stick. The datasheet does not say when the clear
+  happens (at the flag event or at the next access): **unknown**, settled by writing PAB with a pair set and reading `4Ah` back on a part.
+  Linux's power-off path writes PAB as one, which never returns.
 - **Inferred**: Linux's power-off path forces the oscillator on and the countdown chain out of reset,
   checks VRT2, enables ABE, WIE and KSE when the auxiliary battery is good, writes PAB and spins. It leaves the part in bank 1.
 - **Established**: a low-going transition on the KS pin while the system is unpowered drives PWR low to
@@ -220,8 +225,9 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   it clears KSE, clears KF, sleeps 500 ms, re-enables KSE, then calls the platform's pre-power-off hook
   or powers down. OpenBSD clears KF to debounce a press. Two kernels support this identification, and
   the vendor does not state it.
-- **Established**: the wake-up alarm matches the date alarm at 0x49 together with the hours, minutes and
-  seconds alarm bytes. It drives PWR low and sets WF, whatever AIE says (Maxim, page 19).
+- **Established**: with WIE set (and the oscillator running, DV2:DV0 = 01X, and an auxiliary battery when VCC is absent), the wake-up alarm matches the date alarm at 0x49 together with the hours, minutes and
+  seconds alarm bytes. It drives PWR low and sets WF, whatever AIE says (Maxim, pages 19 and 22). Whether WF can set with WIE clear is not stated: **unknown**, settled by a part
+  with a wake-up match and WIE clear.
 - **Established**: a low-going transition on RCLR, with RCE set and RF clear, sets all 242 bytes of user
   RAM to ones and sets RF. An uncleared RF blocks the next clear. All accesses are locked out for the
   recovery time tREC. Page 20 calls it a minimum; the timing table on page 29 lists 150 ms in its typical
@@ -232,7 +238,8 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 - **Unknown**: whether a RAM clear reaches the extended RAM. The RCLR pin text (page 5) and the RAM-clear
   section (page 20) say the 242 bytes of user RAM go to FFh, and 242 is the 114 bank-0 bytes plus the 128
   extended bytes. The same page 20 paragraph says the clear has no effect on the clock and calendar or on the
-  contents of the extended RAM. The datasheet contradicts itself; the extended-RAM unit entry records both.
+  contents of the extended RAM. The datasheet contradicts itself; the extended-RAM unit entry records both. Route: fill the extended RAM with a pattern, pulse RCLR
+  with RCE set and RF clear on a part, and read the extended bytes back (or find the DS17x85 sheet's wording of the same function).
 
 ## Non-volatile RAM
 
@@ -292,8 +299,7 @@ power-cycle counters, and the Linux driver selects between them at compile time.
 
 **Established** (datasheet pages 5, 8 and 9): the state of the registers is not defined when power is first applied ("unless otherwise specified", table 2A note 1),
 except that applying VCC sets DV1 (oscillator on) and E32K (page 5), and the oscillator enable bit is set on power-up if it was off (page 8); the part is reachable after tREC, 150 ms typical.
-**Established** (pages 19 and 20): PAB (bit 3 of `4Ah`) is cleared to 0 automatically only on a successful power-on that a wake-up or kickstart started; a power-up by other means gives it no stated value.
-The QEMU model clears PAB on every reset, which is an **approximation** of that case. The model byte at
+**Established** (pages 20 and 21): PAB (bit 3 of `4Ah`) is cleared to 0 automatically by a successful power-on that a wake-up or kickstart started, and the part also clears it whenever WF and WIE, or KF and KSE, are both set; a power-up by other means gives it no stated value. The model byte at
 `40h` reads `71h` and the reserved bank-1 locations read zero. Registers C and D read zero in their unused bits (page 13). There is no reset pin; RCLR is only a RAM-clear input.
 **Unknown:** the value of DV0 (bank), the other control bits (PAB included, after a power-up that no wake-up or kickstart caused) and the 242 RAM bytes after a first power-up; would be settled by a measured power-up read or firmware that relies on a state before its
 first write. A guest must therefore select the bank itself, as Linux does in probe step 1 and OpenBSD in every clock routine.
@@ -375,7 +381,7 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
    keeps the system partition, loader, load file, load options and fan setting in flash, not in this part.
    A byte-for-byte reading of a real Octane's bytes would settle what a particular machine holds.
 5. **Power-up and reset contents.** The datasheet says the register state is undefined at power-up except that
-   DV1 and E32K are set when VCC is applied, and PAB clears only on a successful wake-up or kickstart power-on
+   DV1 and E32K are set when VCC is applied, and PAB clears on a successful wake-up or kickstart power-on and whenever an enabled WF or KF is set
    ("Reset values"). DV0
    (the bank bit) and the other register bits have no stated value, so the unit lists no reset values apart from
    the model byte and the reserved locations. Settled by a measured power-up read, or a firmware path that relies

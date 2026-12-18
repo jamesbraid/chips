@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "cc1ddedde321ed68fc26b0e73713eef7065870d4021c96e7821b0c3c2024f0e1",
+ "input_sha256": "41a8edf760502f1b52082ab36ae2642014e9fa8106a99b18efcffce19a8390f6",
  "schema": "defs-flat/1",
  "source": "devices/ds1685/registers.toml",
  "profile": "public",
@@ -156,7 +156,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 21"
   },
   {
    "unit": "ds1685",
