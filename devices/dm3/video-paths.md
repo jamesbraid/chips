@@ -221,8 +221,7 @@ loads (`ixcc.mcs`, `oxcc.mcs`; the library is built with a programmable colour c
   go to indices 0 to 6.
 - Offsets: written split into a low 16 bits and a bit 16 for the output converter, whole for the input converter.
 - LUT download, per component: control `8`; control `2`, `4` or `1` for component 0, 1, 2; 8192 stores of the 32-bit
-  entry to the data register; control `0`. Whether the data register auto-increments is **unknown**; the 8192 stores
-  carry no index.
+  entry to the data register; control `0`. The data register is **inferred** to auto-increment, because the diagnostic stores runs of values to one address ([questions.md](questions.md) D6); the 8192 stores carry no index.
 - `XTDIGVID_XCC_FILTER` is **inferred** to enable the seven filter taps.
 
 The diagnostic loads a different pair of images (`ixcc_2`, `oxcc_2`) with a different register layout; registers.toml
@@ -343,7 +342,7 @@ Established (G3 p. 71) and software expectation (K35 `xtdigvid_configure_raster`
   `msc_increment`, `videodominance`. The driver refuses an odd `line_length`, `progressive` without `interleaved`,
   and any of `line_length`, `field_length1`, `field_length2` of 4096 or more (error 22). The start addresses it
   stores must be below `0x1000000` ("start_addr1 out of range").
-- Image buffers up to 16 MiB per slot; buffers are in practice 16 KiB aligned ([dma.md](dma.md) section 2).
+- Image buffers up to 16 MiB per slot. The driver maps whole 16 KiB pages and ignores the offset in the first page, so a buffer must be 16 KiB aligned to be correct; whether the media layer guarantees that is **unknown** ([dma.md](dma.md) section 2).
 
 ## 11. Unknown
 

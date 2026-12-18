@@ -201,4 +201,4 @@ Software expectation unless marked.
 
 `vbob_flash`, `vbob_update1`, `vbob_update2` and the bootloader's flash protocol (over the same ioctl); the callers of kinds 1, 7
 and 9 (which ML control drives which message and what the arguments mean); the kind 6 selector table; the K35 and K27 handler
-bodies (constants only); the box's operating code, which is not shipped.
+bodies (constants only); the box's operating code, which is not shipped. The first three and the callers are in shipped objects and scripts and would be settled by reading them (software only); they bear on which control sends which message, not on the wire contract above.

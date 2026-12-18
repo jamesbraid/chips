@@ -123,7 +123,7 @@ Each is derived in this unit and none is confirmed by a second reader. Addresses
    of section G). Both negatives come from constant and pattern search, not a full trace.
 8. Withdrawn. The store `shadow | 0x10` in `xtdigvid_dma_abort` is in K27, K30 and K35 alike (K35 `ori a6,a6,0x10` at 0x14b50). The
    second copy inside `xtdigvid_dma` is in K27 (0x22348) and K35 (0x21de0) but not K30 (README section 2).
-9. Placement: widget 13 on one Tezro inventory in the Library cache (`030-1927-003` rev B); widget 12 on four Onyx 350 listings of
+9. Placement: widget 13 on a Tezro inventory in the Library cache (`030-1927-003` rev B) and in two inventory records ([tezro-v12-placement](../../platforms/ip35/tezro-v12-placement.md)); widget 12 on four Onyx 350 listings of
    `030-1927-004` rev A. The `030-1928-004` rev A boards have no capture in the Library, so they are unsourced. The board is a direct
    widget with no bridge (inferred). See [placement.md](placement.md) section 1.2.
 10. A DM3 whose part middle group is 1927 or 1928 loads the `_fast` HDOC image and leaves HDOC status bit 17 set (L `xhdInit`,

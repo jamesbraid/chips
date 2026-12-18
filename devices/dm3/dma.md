@@ -39,7 +39,7 @@ pattern it treats as invalid, and the byte order it applies are **unknown**: no 
 **Size.** The attach and the board-reset ioctl (bit 0) invalidate **0x8000 entries** (32K entries, `xtdigvid_invalidate_mapram(board,
 0x8000, 0)`). The configuration word (`xg_config`, `0x64`) carries a size code in bits 5:3 (the driver prints `code * 32` as
 "mapram %dk") and a type in bits 7:6 (0 `32K x 36`, 1 `64K x 18`, 2 `128K x 9`, 3 invalid, the order from the diagnostic's string
-table); the size-code table is **unknown**. The driver never bounds its use by the code. A model that wants to be safe supplies
+table). The diagnostic decodes the size code as 0 = 256K entries, 1 = 32K, 2 = 64K (the only value it accepts), 3 = 96K, 4 = 128K, 6 = 192K, 5 and 7 invalid (software expectation; the kernel's times 32 agrees except for code 0), so the code a real board presents is **unknown** ([questions.md](questions.md) B6). The driver never bounds its use by the code. A model that wants to be safe supplies
 at least 0x9004000 >> 14 entries (below).
 
 **Layout of the board's DMA address space** (software expectation, `xtdigvid_dma`, `xtdigvid_init_gif`):
@@ -210,7 +210,7 @@ both pipes' error words and posts no event; the application learns after the fac
 
 ## 8. Differences from the Octane2 build
 
-The self-abort block inside `xtdigvid_dma` (section 4, step 3) is in the IP27 and IP35 builds but **not** in the Octane2 build; the abort routine's own store is in all three. This was re-read from the three shipped objects for the DM3 question on which build lacks it. The stamps differ by the missing multiplication of section 6. The board's UST register
+The self-abort block inside `xtdigvid_dma` (section 4, step 3) is in the IP27 and IP35 builds but **not** in the Octane2 build; the abort routine's own store is in all three. This is read from all three shipped objects. The stamps differ by the missing multiplication of section 6. The board's UST register
 (`ust_msc_counter`) is zeroed at every transfer start in all builds.
 
 ## 9. Unknown

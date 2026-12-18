@@ -32,7 +32,9 @@ interrupt objects have the same address and target, so one destination serves al
 
 The board is **inferred** to raise an ordinary Crosstalk interrupt packet toward the destination with the vector of the source;
 no register write deasserts it. Bits 17 and 8 of the vector word (the constant `0x20100`) are **inferred** to be per-source
-enables; which is which is **unknown**.
+enables. By position, bit 8 sits directly above video 0's eight-bit field and bit 17 directly above video 1's, so bit 8 is
+inferred to belong to video 0 and bit 17 to video 1; no bit above the error field is set, and the error source is gated by control bit 17 instead. Which is which is
+not shown by any access: **unknown** (a transaction capture would settle it).
 
 **Control bit 17** (`xg_error_int_enable`) is cleared by the error handler first thing and is set only by `xtdigvid_init_xg`
 (at attach and from the board-reset ioctl when that routine runs, i.e. not on SN12 hosts; README section 2) and cleared at detach. After
@@ -160,5 +162,5 @@ inferred), 256 (named in the driver's strings as TRANSFER_COMPLETE(ust/msc); the
 | Whether the interrupt packet needs any register acknowledge | a transaction capture |
 | Meaning of F, FIF, CURRENT_VALID_0 and _1; which pipe's ring carries each CLINK flag | the GIF configuration; a capture |
 | Event 256's name; event 128's poster | the library's event table |
-| That the vector word's bits 17 and 8 are per-source enables | a transaction capture |
+| That the vector word's bits 17 and 8 are per-source enables, and that bit 8 is video 0's | a transaction capture |
 | Whether the board raises the XG error interrupt for an invalid map-RAM entry and also DONE or ABORTED | a capture |

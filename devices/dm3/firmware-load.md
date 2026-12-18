@@ -212,8 +212,9 @@ The GIF ident is **not** read at attach: no access to the GIF window occurs in `
   expect the order `Part`, `Name`, `Serial`, `Revision`, `Group`.
 - **What the DM3 must return:** text containing `Name:XT-DIGVID`; a `Part:` value of the form `030-NNNN-00N` with decimal groups
   at value offsets 4 and 9 (a DM3 uses 1927 or 1928; the number is checked only against 1653); any `Revision:`; nothing checks
-  the serial. The one-wire bit protocol of `xg_nic` is **unknown** (bits 15:2 read back what a diagnostic test wrote; bits 1:0 are
-  **inferred** to be the pulse and sample bits).
+  the serial. The accessor drives `xg_nic` with the pulse flag at bit 10 and the sample flag at bit 2, polls bit 1 (done) until it sets, waits the caller's delay and
+  returns bit 0 (data); software expectation from the Octane2 kernel's copy ([registers.md](registers.md), [questions.md](questions.md) B4). Whether
+  the board honours the delay, and the timing of the pulse and sample, are **unknown**.
 
 ## 8. Unknown
 
