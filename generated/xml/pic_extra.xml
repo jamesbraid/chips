@@ -2,7 +2,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f05f0616fd100d02fb770c5685a989ba3a0cc9002366a3919ce642df7f4b73ce -->
+<!-- input sha256 ac177e167d3090317abd9e4125d18d8ebb5c7431cc4518e766f8d88c658a74a8 -->
 <genxml unit="pic_extra" prefix="PIC" title="PIC bits outside the census">
   <struct name="WID_STAT" size="8" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
     <doc>Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. The 2.4-era header's register list marks it read-only and no code read writes it. Layout: word `STATUS_REG`, where bit 33 is `pci_x_active`.</doc>

@@ -572,7 +572,7 @@ pci_abort = { bits = [15, 15], grade = "established" }
 pci_parity = { bits = [14, 14], grade = "established" }
 pci_serr = { bits = [13, 13], grade = "established" }
 pci_perr = { bits = [12, 12], grade = "established" }
-pci_master_tout = { bits = [11, 11], grade = "established", doc = "PCI master timeout, recorded only when the enable bit is set. An unclaimed configuration cycle is the usual cause (inferred, README)." }
+pci_master_tout = { bits = [11, 11], grade = "established", doc = "PCI master timeout (the field and its position are the header's). That it is recorded only when the enable bit is set is inferred (facts page, status bit 11); no source states the status rule. An unclaimed configuration cycle is the usual cause (inferred, README)." }
 pci_retry_cnt = { bits = [10, 10], grade = "established" }
 xread_req_tout = { bits = [9, 9], grade = "established" }
 int_state = { bits = [7, 0], grade = "established", doc = "Current level of interrupt pins 7 to 0 (active high for a pin driven low)." }

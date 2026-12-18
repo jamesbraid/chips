@@ -1,7 +1,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f05f0616fd100d02fb770c5685a989ba3a0cc9002366a3919ce642df7f4b73ce -->
+<!-- input sha256 ac177e167d3090317abd9e4125d18d8ebb5c7431cc4518e766f8d88c658a74a8 -->
 
 # PIC bits outside the census
 
@@ -646,7 +646,7 @@ Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt 
 | 14 | `pci_parity` | established |  |  |  |
 | 13 | `pci_serr` | established |  |  |  |
 | 12 | `pci_perr` | established |  |  |  |
-| 11 | `pci_master_tout` | established |  |  | PCI master timeout, recorded only when the enable bit is set. An unclaimed configuration cycle is the usual cause (inferred, README). |
+| 11 | `pci_master_tout` | established |  |  | PCI master timeout (the field and its position are the header's). That it is recorded only when the enable bit is set is inferred (facts page, status bit 11); no source states the status rule. An unclaimed configuration cycle is the usual cause (inferred, README). |
 | 10 | `pci_retry_cnt` | established |  |  |  |
 | 9 | `xread_req_tout` | established |  |  |  |
 | 7:0 | `int_state` | established |  |  | Current level of interrupt pins 7 to 0 (active high for a pin driven low). |
