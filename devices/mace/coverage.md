@@ -6,7 +6,7 @@ page grades the coverage questions that were open. Labels follow [AGENTS.md](../
 **inferred**, **unknown**.
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`read_dallas_nvram`, `write_dallas_nvram`), `mhpckm.o` (`pckm_attach`, the
-`mace_rev` variable), `if_me.o` (already on the chip page); the MACE I/O ASIC specification, chip revision 2.0, July
+`mace_rev` variable), `if_me.o` (already on the chip page); the MACE I/O ASIC specification, chip revision 2.0, 31 May
 1996 ([references/documents/specs](../../references/documents/specs/mace-specification.pdf)), page numbers as printed; public NetBSD
 `sys/arch/sgimips/mace/macekbc.c`, `mcclock_mace.c`, `macereg.h`, `sys/dev/ic/ds1687reg.h`; Linux
 `arch/mips/include/asm/ip32/mace.h`, `arch/mips/sgi-ip32/ip32-platform.c`, `drivers/rtc/rtc-ds1685.c`,
@@ -55,7 +55,8 @@ Linux never reaches the MACE I2C block. The configuration and reset word is defi
 
 `pckm_attach` (`mhpckm.o` `0x10`) reads the 64-bit word at `0x1f310000` once, sets the exported variable `mace_rev` to 1
 when bit 4 is set and to 0 otherwise, and nothing else in the IP32 `*.o` objects references the variable (a symbol search
-of every member; only `mhpckm.o` defines it). The specification (Table 53, p. 123) defines bit 0 as the external reset,
+of every member; only `mhpckm.o` defines it). Inside `mhpckm.o` only `_pckm_pollcmd` reads it (two tests, by relocation), and
+what it changes is the status bit 6 handling described on [the chip page](README.md#other-sequences-software-expectation). The specification (Table 53, p. 123) defines bit 0 as the external reset,
 bits 14:1 as reserved read-as-zero, and bits 31:15 as the ring buffer base. Bit 4 is not described.
 
 Routes tried and what they gave:
@@ -117,7 +118,7 @@ that IRIX means the same), then move bytes one at a time at the
   `0x3a0e07` and `0x3a0f07`, then read `0x3a0e08` through `0x3a0e0f` and `0x3a0f00`; a slot that aliases every byte
   address returns the same value everywhere.
 
-## What else on the MACE open list this pass touched
+## Status of the other open items
 
 | item | result |
 |---|---|
@@ -125,4 +126,4 @@ that IRIX means the same), then move bytes one at a time at the
 | Linux I2C offsets | closed, above |
 | revision strap | unchanged, test given |
 | calendar-clock user RAM spacing | base register and size established; the PROM uses 256-byte spacing, so the stride conflict is inferred to be the unused kernel loop's alone; test kept |
-| the IP32 PROM, run-time pointer blocks, failure behaviour | not touched: the PROM census entry and the Ethernet, serial and video attach routines are separate software work |
+| the IP32 PROM, run-time pointer blocks, failure behaviour | open: the PROM census entry and the Ethernet, serial and video attach routines are not yet read; failure behaviour needs hardware (README, "Error reporting") |

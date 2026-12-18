@@ -75,7 +75,7 @@
 | [lithium/](lithium/README.md) | Lithium: the Visual Workstation I/O ASIC (two PCI bridges and the audio engine) | Also known as: the Visual Workstation I/O ASIC; the HAL's "Borg" bridge (the `TypeBorg` accessors in `halborg.dll`)... |
 | [lsisas1064/](lsisas1064/README.md) | LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih | Also searched as: SAS1064, LSI SAS1064, Fusion-MPT SAS, MPI, `mptbase`, `mptscsih`, `mptsas`. |
 | [lucent_ohci/](lucent_ohci/README.md) | AT&T/Lucent 11C1:5802 two-port OHCI USB host controller | The part is a two-port USB host controller with an OpenHCI register interface, PCI vendor `0x11c1`, device `0x5802`. |
-| [mace/](mace/README.md) | MACE | Mode: spec-backed (see references/documents/specs.md: MACE I/O ASIC Specification, chip revision 2.0, 31 May 1996... |
+| [mace/](mace/README.md) | MACE | Mode: spec-backed (see references/documents/specs.md: MACE I/O ASIC Specification, chip revision 2.0, cover dated 31... |
 | [mace_audio/](mace_audio/README.md) | mace_audio | MACE audio block: the codec reset, presence and command registers, and the three stereo DMA channels (one input, two... |
 | [mace_ethernet/](mace_ethernet/README.md) | mace_ethernet | The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring... |
 | [mace_i2c/](mace_i2c/README.md) | mace_i2c | MACE two-wire bus interface: the configuration and reset register, its alias, the control and status register and... |
