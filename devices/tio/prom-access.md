@@ -204,7 +204,7 @@ Late init calls `0xff4cc2d0` (the TIO bring-up, "tio_init"; same logic as the SH
   `0x30` bytes per widget); which functions those are was identified later: the TIO hub provider's allocate, free and redirect (`0xff59b0d0`, `0xff59b3a0`, `0xff59b560`), and the address a bridge writes is a slot of the TIO's own interrupt block ([bridge interrupts](bridge-interrupts-prom.md)). (The bridge-type tables `0xff650910`, `0xff6509f8` and `0xff650ac8`, for
   TIOCP, TIOCA and TIOCE, are a different table: `SN_SAL_IOIF_PCI_SAFE` calls offset `+0x30` of it, which for the TIOCA is `0xff59ff90`, the guarded
   PCI access method that touches `0xb000_8100`.) The functions fill the `sn_irq_info` record Linux reads back (vector, bit, cpu, crosstalk address); the three
-  entries `0xff556670`, `0xff59fe30` and `0xff5b0290` named in the unknowns below are PIO address translation, not interrupt code
+  entries `0xff556670`, `0xff59fe30` and `0xff5b0290` are PIO address translation, not interrupt code
   (see [bridge interrupts](bridge-interrupts-prom.md)).
 - Linux's own TIO-side expectations are on [the TIO page](README.md#interrupts-software-expectation-unless-marked). The kernel's error handler makes one
   SAL call and panics on a non-zero result, so a model that returns success from `SN_SAL_HUB_ERROR_INTERRUPT` (`0x02000060`) is enough

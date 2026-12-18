@@ -8,7 +8,7 @@ Question. For a bridge behind a TIO (TIOCP, TIOCA, TIOCE), what does the SHub 2 
 
 **Grades.** *established*: read in the listing. *software expectation*: what the PROM needs. *inferred*: reasoned. *unknown*: not settled.
 
-**Correction.** The TIO page named `0xff556670`, `0xff59fe30` and `0xff5b0290` as the three providers' interrupt allocators. They are slot `+0x28` of the TIOCP, TIOCA and TIOCE bridge-type tables, and their strings are `pcibr_piotrans_addr` and `tioca_piotrans_addr`: programmed-I/O address translation, not interrupts. The allocators are in the hub provider tables below.
+**Not the allocators.** Slot `+0x28` of the TIOCP, TIOCA and TIOCE bridge-type tables holds `0xff556670`, `0xff59fe30` and `0xff5b0290` (strings `pcibr_piotrans_addr`, `tioca_piotrans_addr` and `tioce_piotrans_addr`). These translate programmed-I/O addresses and are not interrupt code. The interrupt allocators are in the hub provider tables below.
 
 ## The call (established)
 
