@@ -407,7 +407,7 @@ For each recognised device `kl_init_pci` (`rt:0x1f6b0`) runs before the record i
 4. **Vitesse only** (not under the simulator signature): write `0x4000` (32-bit) at BAR0 + `0x140 + 0x200 * (n + 1)` for the
    four ports n = 0 to 3 (the registers at offset `0x140` of each port block). Linux's `sata_vsc.c` has no name for that offset
    (its port block is `(n + 1) * 0x200` with task file at `0x00`, DMA at `0x64..0x70` and the SCRs at `0x100..0x108`), so the register's
-   role is **unknown**; the value is a fixed constant.
+   role is not named by any held VSC 7174 source. The sibling Intel 31244 names the same offset the PHY feature register, with bit 14 "full voltage swing" (the constant sets only that bit), so the role is **inferred** from the sibling alone; the VSC 7174's own use and reset value are **unknown** ([the chip page](../../devices/vsc7174/README.md)). A Vitesse data sheet, or a read of the offset on an IO10 before and after the store, would settle it; the value is a fixed constant.
 
 The IOC4 record builder `ioc4_init` (`rt:0x32db0`) first reads config register `0x10` and returns without any set-up when it is already non-zero, then derives the chip's register window from the
 bridge's device window (2 MiB windows for devices 1 and 2, 1 MiB for the others; the same derivation `get_pcilink_status` uses) and calls

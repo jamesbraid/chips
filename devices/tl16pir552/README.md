@@ -34,7 +34,7 @@ measured on a board.
   similarity. It is not established.
 - **Origin 200 IP29.** The marking corroborates use of this part on another SGI board family. The
   revision is not stated.
-- **Octane IP30.** A photograph of a revision D board of the `030-1467-` family shows the marking
+- **Octane IP30.** Photographs of a revision D board of the `030-1467-` family and of an older `030-0887-003` revision F board show the marking
   (observed; see [the IP30 system board page](../../platforms/ip30/system-board.md) for the board
   revisions). The part on other Octane revisions, including the owner's, is inferred. The QEMU model
   fits the part on the Octane and Fuel and keeps a generic port on the Origin 200.
