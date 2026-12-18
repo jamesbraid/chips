@@ -4308,7 +4308,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":15652,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15657,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15658,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":15659,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":15659,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15660,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":15661,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":15662,"section":"Parallel-port DMA","state":"To do"}
@@ -11483,7 +11483,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":47290,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47296,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":47297,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":47297,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":47299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":47300,"section":"Parallel-port DMA","state":"To do"}
@@ -15115,7 +15115,7 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63587,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63588,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63589,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63590,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":63590,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63591,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63592,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":63593,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
@@ -17197,7 +17197,7 @@
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73726,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73727,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"understood","row":73734,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Done"}
-{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":73736,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73736,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73742,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73743,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
 {"doc":"","grade":"named-only","row":73744,"section":"","state":"To do"}
@@ -18056,7 +18056,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":79767,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79773,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":79774,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":79774,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79775,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":79776,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":79777,"section":"Parallel-port DMA","state":"To do"}

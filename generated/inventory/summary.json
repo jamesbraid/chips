@@ -37000,7 +37000,7 @@
       "rows": 35,
       "shared_address": 0,
       "table": "functions in IP32/usr/cpu/sysgen/IP32boot/ecplp.o",
-      "templated": 34,
+      "templated": 33,
       "to_do": 0,
       "understood_distinct": 1,
       "understood_with_open": 0
@@ -67365,7 +67365,7 @@
       "rows": 14497,
       "shared_address": 18,
       "table": "functions",
-      "templated": 3415,
+      "templated": 3414,
       "to_do": 10745,
       "understood_distinct": 1181,
       "understood_with_open": 212
@@ -67387,7 +67387,7 @@
       "reused": 0,
       "rows": 11632,
       "table": "functions (distinct names)",
-      "templated": 1579,
+      "templated": 1578,
       "to_do": 9106,
       "understood_distinct": 899,
       "understood_with_open": 179
