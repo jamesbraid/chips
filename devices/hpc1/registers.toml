@@ -715,7 +715,7 @@ from = "shipped code; NetBSD register header"
 doc = "Word 0 of the Ethernet DMA descriptor: flags and byte count. The HPC3 puts the buffer address first and the flags second; the HPC1 order is the reverse."
 
 [words.ENET_DESC_W0.fields]
-eop = { bits = [31, 31], grade = "inferred", doc = "End of packet." }
+eop = { bits = [31, 31], grade = "inferred", doc = "End of packet in the public driver's naming. The shipped IRIX driver arms bit 31 on a receive descriptor as its receive-owned flag and reads it clear as frame received (software expectation); which bit the HPC clears on a receive is not settled, so a model clears both bit 31 and bit 30 and writes the unused count (approximation, see the page)." }
 own = { bits = [30, 30], grade = "inferred", doc = "Ownership flag. The public driver sets it when it posts a receive descriptor and reads a clear bit as received; the shipped driver sets it on queued transmit descriptors and clears it when it reclaims them. Which side clears it in hardware is not settled." }
 intr = { bits = [15, 15], grade = "inferred", doc = "Interrupt when finished." }
 byte_count = { bits = [12, 0], grade = "established", doc = "Buffer size on queue; on a receive the HPC leaves the unused count." }

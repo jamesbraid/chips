@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 52ce5102e483afcd857d734cca59c31dfa48941bec252c01927b30eea176e89e */
+/* input sha256 23bc4b1422bf23733039582ef6eb5bb22fed1c9df2a0450c0f3f4b719b420c7c */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H

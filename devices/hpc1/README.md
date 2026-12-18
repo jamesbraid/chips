@@ -65,8 +65,8 @@ clock, the interrupt controller and the DSP firmware interface. This page record
 - **The shipped developer headers** (IP20 board header, HPC1 header, NVRAM header). They name the registers and the descriptor
   bitfields; each is read as a software expectation (never hardware-established) and checked against object code where the table says so.
 - **Indigo PROMs.** IP20 4.0.5D Rev A (070-8116-004) was disassembled over the whole image; the 4.0.5G Rev B image (070-8116-005, sha256
-  `ae35c097...`) was not on the host for the first reading, so every PROM address below is a 4.0.5D address. The 4.0.5G comparison is in the
-  review section at the end. The
+  `ae35c097...`) was read later, so a PROM address below is a 4.0.5D address unless it is marked 4.0.5G. The 4.0.5D against 4.0.5G comparison is in the
+  cross-check section at the end. The
   IP12 images 070-8086-002 and 070-8088-xxx (4.0.1 Rev C) were scanned for the accesses they make to the HPC1 window.
 - **Public drivers.** NetBSD sgimips (`hpcreg.h`, `hpc.c`, `if_sq.c`, `sqvar.h`, `haudreg.h`) is level 3 and agrees with the IRIX objects wherever
   both are read. NetBSD's offsets for byte-wide devices are not raw addresses (its `wdsc.c` says so, and it attaches the WD33C93 of the
@@ -284,15 +284,14 @@ The registers at `+0x180` to `+0x1b4` and the SRAM at `+0x60000` are the host si
 converters at `+0xd30` and `+0xd34`, and later (`0xbfc01f5c`) stores 1, writes -1 to SRAM word 0, copies two tables into SRAM (one at
 `+0x68000`, one interleaved at `+0x78000`), stores 8 (run), waits 50 microseconds, reads SRAM word 0 under a 24-bit mask expecting 1 or 2 and
 bit 7 of word 1 clear, then reports the low byte of word 1 as the audio revision (the `hinv` text "Iris Audio Processor: revision %d" prints the same value). That fixes the reset
-and run handshake and nothing more. Review addition: the first table is 1584 bytes (396 words) copied to `+0x68000` (`0xbfbe8000`); the second is 640 bytes
+and run handshake and nothing more. The first table is 1584 bytes (396 words) copied to `+0x68000` (`0xbfbe8000`); the second is 640 bytes
 (80 pairs) whose first words continue at `0xbfbe8630` up to `0xbfbe876c` and whose second words go to the same offsets plus `0x10000` (`0xbfbf8630`
 up to `0xbfbf876c`). Both PROMs hold identical table bytes and lengths, 24-bit values (`0x0008f4be` is a DSP56001 `movep` word), so the loops never store above
 `0xbfbe876c` in the low bank. The pass criterion is exactly: after the `+0x1b0` store of 8 and a 50 microsecond wait, SRAM word 0 masked with `0xffffff` is 1 or 2 and bit 7 of word 1 is clear;
 the audio revision is then word 1 masked with `0xff`, any other result is -1. A model without a DSP core must therefore make word 0 become 1 or 2 after the run store, or the PROM reports no audio.
 The PROM also stores two words ahead of the tables: word 2 (from an environment variable, or 0 when the caller's first argument is 1) and word 3 (the caller's second argument). The DSP-to-host interrupt is local interrupt source 12 (`VECTOR_DSP`, header).
 
-**Settled by the DSP programs** (see [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)): the units and widths of the DMA registers, the handshake and status behaviour and the mask polarity. **Still unknown:** folded mode (no program selects it), the burst register's fields, the counter's rate and the polarity of the interrupt configuration bits 7 to 9 (see [Open](#open)). Re-checked 2026-11-26 against the microcode, both host drivers and the public sources: miscellaneous bits 1 and 2 are never set by any program; the interrupt configuration register at `+0x1a8` takes `$61` or `$3e1` and, by the slot test's comment, a set bit means edge sensing for its status source; the details and the evidence are in [the microcode page](../../platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits). The chips page for the DSP said the
-driver object **is** held (IRIX 5.3 `IP20boot/hdsp.o`, IRIX 6.5 `indigo_dd.o`): [the audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader) records every register it touches (`+0x198`, `+0x1a0`, `+0x1a4`, `+0x1b0`) and that it never touches the DMA registers. The IP20 `kdsp` archive reaches no register.
+**Settled by the DSP programs** (see [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)): the units and widths of the DMA registers, the handshake and status behaviour and the mask polarity. **Still unknown:** folded mode (no program selects it), the burst register's fields, the counter's rate and the polarity of the interrupt configuration bits 7 to 9 (see [Open](#open)). Checked against the microcode, both host drivers and the public sources: miscellaneous bits 1 and 2 are never set by any program; the interrupt configuration register at `+0x1a8` takes `$61` or `$3e1` and, by the slot test's comment, a set bit means edge sensing for its status source; the details and the evidence are in [the microcode page](../../platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits). The host driver objects are held (IRIX 5.3 `IP20boot/hdsp.o`, IRIX 6.5 `indigo_dd.o`): [the audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader) records every register it touches (`+0x198`, `+0x1a0`, `+0x1a4`, `+0x1b0`) and that it never touches the DMA registers. The IP20 `kdsp` archive reaches no register.
 
 ## Serial windows, keyboard and mouse, clock
 
@@ -420,7 +419,7 @@ byte with bit 0 (PRE) clear, bits 1 CS, 2 SK, 3 DI, 4 DO.
   the PROM prints "NVRAM checksum is incorrect: reinitializing the NVRAM.", rewrites every variable, sets byte 1 to 6 (`0xb0e4`) and writes the
   recomputed checksum to byte 0 (`0xadf8` with offset 0 skips its own checksum update). Nothing loops: init ends whether or not those writes stuck, and a store that never
   accepts writes is re-initialised on every boot. Test vector: word 0 `0xa306`, words 1 to 127 zero is valid (checksum `0xa3`). The cycle sequences above were replayed against a small
-  reference model written for this review (round trip of word reads, enabled writes, ready poll); that model is not committed.
+  reference model (round trip of word reads, enabled writes, ready poll); the model is not committed.
 
 **Words and bytes.** Byte `2n` is the high byte of word `n`, byte `2n+1` the low byte (PROM `0xbfc2acac`, kernel `get_nvreg` byte routines). The
 PROM caches the 128 words in RAM after the first read. **Software expectation.**
@@ -465,11 +464,11 @@ the high byte XOR the low byte; XOR it into the accumulator and rotate the 8-bit
 byte 0. **Software expectation** (`kernel.o+0x5788` and PROM `0xbfc2a6d0`, identical). The PROM tests it twice before it declares the store invalid
 and re-initialises from the defaults (string "NVRAM checksum is incorrect: reinitializing the NVRAM.").
 
-Open point (reviewed 2026-11-23, still open): the R4000 start-up flip routine (see the [Indigo PROM page](../../platforms/ip20/prom-software.md)) reads word 0, XORs `0x8400` into
+Open point: the R4000 start-up flip routine (see the [Indigo PROM page](../../platforms/ip20/prom-software.md)) reads word 0, XORs `0x8400` into
 it and writes it back through the MC's EEPROM register. Word 0's high byte is this layout's checksum byte, which the checksum itself does not
 include, so after a flip the stored byte no longer equals the computed one and the PROM's next check would report the NVRAM invalid. Whether
-the PROM or IRIX rewrites it: nothing in the flip path does, and the next boot's validity gate (below, `0xb044`) finds the byte wrong and runs the reinitialisation, whose variable writes recompute the checksum and store it over the whole high byte of word 0 (**inferred** from the validity gate and the initialiser read above; no boot was traced). So a flipped store always costs one "NVRAM checksum is incorrect" reinitialisation, and afterwards bits 15 and 10 of word 0 hold checksum bits, not mode bits (**inferred**; why the MC still reads a sane mode from them is the contradiction below, **unknown**). Review reading: the code
-reading is right (byte 0 is the high byte of word 0, the checksum skips it, `0xb044` would reject the flipped store), and the flip routine is identical in 4.0.5G. A sharper
+the PROM or IRIX rewrites it: nothing in the flip path does, and the next boot's validity gate (below, `0xb044`) finds the byte wrong and runs the reinitialisation, whose variable writes recompute the checksum and store it over the whole high byte of word 0 (**inferred** from the validity gate and the initialiser read above; no boot was traced). So a flipped store always costs one "NVRAM checksum is incorrect" reinitialisation, and afterwards bits 15 and 10 of word 0 hold checksum bits, not mode bits (**inferred**; why the MC still reads a sane mode from them is the contradiction below, **unknown**). The code
+reading holds (byte 0 is the high byte of word 0, the checksum skips it, `0xb044` would reject the flipped store), and the flip routine is identical in 4.0.5G. A sharper
 contradiction: the [MC page](../mc/README.md) says CPUCTRL0 bit 18 and an HPC width bit are loaded from the EEPROM at reset, yet a rewritten checksum would put arbitrary
 values in bits 15 and 10 of word 0. Either the MC loads from elsewhere or the mode bits are not those. The flip runs only when the CPU leaves reset little-endian, so a model that resets
 big-endian never reaches it. Route: the MC specification's text on which EEPROM bits are loaded.
@@ -528,7 +527,7 @@ accesses; the register names are NetBSD's for the DP8573A (**inferred** for the 
 
 ## Misc, reset and unexplored
 
-- **Reset values:** none software expectation. The PROM clears `+0x94` and writes the Ethernet and DSP controls before it uses them, which rules out
+- **Reset values:** none known. The PROM clears `+0x94` and writes the Ethernet and DSP controls before it uses them, which rules out
   relying on a power-on state; no PROM or kernel path reads a register before first writing it.
 - **PROM power-on probes:** the IP20 PROM walks one bit through the parallel current-buffer pointer (`+0xac`) and the Ethernet receive FIFO pointer
   and port at `+0x5b`/`+0x5f` and through several peripheral registers, to check the HPC's own paths. The bytes it checks establish the
@@ -584,12 +583,10 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 - **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) settles the instruction set, the ready rule and the 8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (**inferred** yes, since PRWRITE and PRDS are self-timed programming cycles), or how the board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it. Settled by a board photograph for the part and the PE strap, or a read of an unwritten part's protect register.
 - **EEPROM word 0 after the byte-order flip.** The flip XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the checksum algorithm excludes that byte, so the stored checksum would no longer validate. The MC specification says the first three EEROM bits are the MC's (endian mode, HPC interface width, one reserved) and that the endian bit is duplicated later for the processor, so `0x8400` is consistent with flipping the MC's bit 15 and the processor's copy (**inferred**; MC specification 1.15, section 2.9, page 15). The checksum byte is rewritten by the reinitialisation that the next boot's validity gate triggers (see the open point above; 4.0.5G has the same routine). What is still unknown is how the MC takes its mode from bits that the checksum then overwrites. Settled by the MC specification's text on which EEPROM bits are loaded, or a trace of a flipped part's next two boots.
 
-## Review (2026-11-23)
+## PROM and driver cross-checks
 
-Examined revision: chips `7107d637`. Scope: this page and `registers.toml` against both IP20 PROMs (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`, both disassembled in
-full), the IP20 `kernel.o`, `if_ec2.o`, `wd93.o`, `hpcplp.o` and `zduart.o`, and NetBSD `hpcreg.h`, `sqvar.h`, `if_sq.c` (trunk, fetched for this review; the
-Library holds no copy). The FM93CS56 data sheet was not held at that review; it is now, and the EEPROM section cites it. Reviewer did not author the page. Outcome: the register map and the PROM accounts hold; the EEPROM section lacked the protocol
-detail a model needs (added above), three statements were corrected, and one grade was lowered.
+Claims on this page checked against both IP20 PROMs (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`, both disassembled in
+full), the IP20 `kernel.o`, `if_ec2.o`, `wd93.o`, `hpcplp.o` and `zduart.o`, and NetBSD `hpcreg.h`, `sqvar.h`, `if_sq.c`. The FM93CS56 data sheet is held and the EEPROM section cites it.
 
 | Claim | Result |
 |---|---|

@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52ce5102e483afcd857d734cca59c31dfa48941bec252c01927b30eea176e89e -->
+<!-- input sha256 23bc4b1422bf23733039582ef6eb5bb22fed1c9df2a0450c0f3f4b719b420c7c -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -414,7 +414,7 @@ Word 0 of the Ethernet DMA descriptor: flags and byte count. The HPC3 puts the b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `eop` | inferred |  | shipped code; NetBSD register header | End of packet. |
+| 31 | `eop` | inferred |  | shipped code; NetBSD register header | End of packet in the public driver's naming. The shipped IRIX driver arms bit 31 on a receive descriptor as its receive-owned flag and reads it clear as frame received (software expectation); which bit the HPC clears on a receive is not settled, so a model clears both bit 31 and bit 30 and writes the unused count (approximation, see the page). |
 | 30 | `own` | inferred |  | shipped code; NetBSD register header | Ownership flag. The public driver sets it when it posts a receive descriptor and reads a clear bit as received; the shipped driver sets it on queued transmit descriptors and clears it when it reclaims them. Which side clears it in hardware is not settled. |
 | 15 | `intr` | inferred |  | shipped code; NetBSD register header | Interrupt when finished. |
 | 12:0 | `byte_count` | established |  | shipped code; NetBSD register header | Buffer size on queue; on a receive the HPC leaves the unused count. |
