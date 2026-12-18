@@ -42,7 +42,7 @@ name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CONTROL; Linux asm/ip32/mace.h struct mace_audio control"
 from = "census: 12 sites, 7 routines"
 doc = """
-Codec reset and presence, the mirrored ring pointers of the two engines and the two volume-button latches. Bits not listed read zero (established, printed page 62, table 27 and table 26)."""
+Codec reset and presence, the mirrored ring pointers of the three engines (the capture write pointer and the two playback read pointers) and the two volume-button latches. Bits not listed read zero (established, printed page 62, table 27 and table 26)."""
 
 [registers.control.fields]
 codec_reset = { bits = [0, 0], grade = "established", doc = "1 holds the codec's reset input active. Resets to 1." }
@@ -50,8 +50,8 @@ codec_present = { bits = [1, 1], grade = "established", doc = "Read-only. 1 when
 capture_write_alias = { bits = [8, 2], grade = "established", doc = "Read-only alias of the capture channel write pointer, in 32-byte blocks." }
 playback1_read_alias = { bits = [15, 9], grade = "established", doc = "Read-only alias of the playback 1 read pointer." }
 playback2_read_alias = { bits = [22, 16], grade = "established", doc = "Read-only alias of the playback 2 read pointer." }
-volume_edge_23 = { bits = [23, 23], grade = "established", doc = "Latched on a rising edge of an external volume push button. Clear by writing zero to the bit; writing one keeps the latch. The table does not name the button." }
-volume_edge_24 = { bits = [24, 24], grade = "established", doc = "Latched on a rising edge of the second external volume push button. Clear by writing zero; writing one keeps the latch." }
+volume_edge_23 = { bits = [23, 23], grade = "established", doc = "Latched on a rising edge of an external volume push button. Clear by writing zero to the bit (established, table 27); that writing one keeps the latch is inferred from the bit being read/write. The two latches are ORed into one level-sensitive interrupt cause. The table does not name the button." }
+volume_edge_24 = { bits = [24, 24], grade = "established", doc = "Latched on a rising edge of the second external volume push button. Clear by writing zero (established); writing one keeps the latch (inferred)." }
 
 [registers.codec_control]
 offset = 0x8
@@ -64,7 +64,7 @@ name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CODEC_CONTROL; Linux asm/ip32/mace.h struct mace_audio codec_control"
 from = "census: 4 sites, 4 routines"
 doc = """
-Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero (established, printed page 63, table 28)."""
+Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero. The address field should be left at the codec's channel status word register when software is not reprogramming the codec, so the status word keeps arriving (established, printed page 63, table 28)."""
 
 [registers.codec_control.fields]
 codec_address = { bits = [23, 17], grade = "established", doc = "Codec register number, seven bits wide (established, MACE 2.0 specification table 28). The AD1843 control word has a five-bit address, IA4:0, with the two bits above it reserved (established, AD1843 REV.0 page 22); what the codec does with a nonzero value there is unknown." }

@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_audio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a7d3961bd2cd0942ddf30a301dbeb0b559e781c1b90414c7dfdd5059ec37731a -->
+<!-- input sha256 a3757ddaa1f0a6ba46a8a9d8cece45c19336eb00594697662d8ca50ff144067f -->
 
 # O2 MACE audio interface: codec command, stereo DMA ring control and pointers
 
@@ -27,12 +27,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `control`
 
-Codec reset and presence, the mirrored ring pointers of the two engines and the two volume-button latches. Bits not listed read zero (established, printed page 62, table 27 and table 26).
+Codec reset and presence, the mirrored ring pointers of the three engines (the capture write pointer and the two playback read pointers) and the two volume-button latches. Bits not listed read zero (established, printed page 62, table 27 and table 26).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24 | `volume_edge_24` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of the second external volume push button. Clear by writing zero; writing one keeps the latch. |
-| 23 | `volume_edge_23` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of an external volume push button. Clear by writing zero to the bit; writing one keeps the latch. The table does not name the button. |
+| 24 | `volume_edge_24` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of the second external volume push button. Clear by writing zero (established); writing one keeps the latch (inferred). |
+| 23 | `volume_edge_23` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of an external volume push button. Clear by writing zero to the bit (established, table 27); that writing one keeps the latch is inferred from the bit being read/write. The two latches are ORed into one level-sensitive interrupt cause. The table does not name the button. |
 | 22:16 | `playback2_read_alias` | established |  | census: 12 sites, 7 routines | Read-only alias of the playback 2 read pointer. |
 | 15:9 | `playback1_read_alias` | established |  | census: 12 sites, 7 routines | Read-only alias of the playback 1 read pointer. |
 | 8:2 | `capture_write_alias` | established |  | census: 12 sites, 7 routines | Read-only alias of the capture channel write pointer, in 32-byte blocks. |
@@ -41,7 +41,7 @@ Codec reset and presence, the mirrored ring pointers of the two engines and the 
 
 ### Register `codec_control`
 
-Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero (established, printed page 63, table 28).
+Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero. The address field should be left at the codec's channel status word register when software is not reprogramming the codec, so the status word keeps arriving (established, printed page 63, table 28).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

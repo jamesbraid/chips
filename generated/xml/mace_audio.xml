@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_audio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a7d3961bd2cd0942ddf30a301dbeb0b559e781c1b90414c7dfdd5059ec37731a -->
+<!-- input sha256 a3757ddaa1f0a6ba46a8a9d8cece45c19336eb00594697662d8ca50ff144067f -->
 <genxml unit="mace_audio" prefix="MACE_AUDIO" title="O2 MACE audio interface: codec command, stereo DMA ring control and pointers" from="published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)">
   <doc>MACE audio block: the codec reset, presence and command registers, and the three stereo DMA channels (one input, two output) with their ring control, read and write pointers and depth. Offsets are from the block base (constant BASE). The codec's own registers are in the [AD1843 page](../ad1843/README.md), the MSC/UST pairs are on the [MACE timer page](../mace_timer/README.md) and the audio interrupt causes are on the [MACE ISA page](../mace_isa/README.md). Channel index 0 is the capture channel, 1 is playback 1 (block 0x40) and 2 is playback 2 (block 0x60).</doc>
   <enum name="codec_direction">
@@ -20,7 +20,7 @@
     <value name="not_full" value="7" grade="established"/>
   </enum>
   <struct name="CONTROL" size="8" grade="established" from="census: 12 sites, 7 routines" register="yes" offset="0x0" access="rw" reset="0x1">
-    <doc>Codec reset and presence, the mirrored ring pointers of the two engines and the two volume-button latches. Bits not listed read zero (established, printed page 62, table 27 and table 26).</doc>
+    <doc>Codec reset and presence, the mirrored ring pointers of the three engines (the capture write pointer and the two playback read pointers) and the two volume-button latches. Bits not listed read zero (established, printed page 62, table 27 and table 26).</doc>
     <field name="volume_edge_24" start="24" size="1" type="uint" grade="established"/>
     <field name="volume_edge_23" start="23" size="1" type="uint" grade="established"/>
     <field name="playback2_read_alias" start="16" size="7" type="uint" grade="established"/>
@@ -30,7 +30,7 @@
     <field name="codec_reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CODEC_CONTROL" size="8" grade="established" from="census: 4 sites, 4 routines" register="yes" offset="0x8" access="rw" reset="0x10000">
-    <doc>Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero (established, printed page 63, table 28).</doc>
+    <doc>Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero. The address field should be left at the codec's channel status word register when software is not reprogramming the codec, so the status word keeps arriving (established, printed page 63, table 28).</doc>
     <field name="codec_address" start="17" size="7" type="uint" grade="established"/>
     <field name="codec_direction" start="16" size="1" type="codec_direction" grade="established"/>
     <field name="codec_word" start="0" size="16" type="uint" grade="established"/>

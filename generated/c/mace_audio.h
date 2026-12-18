@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a7d3961bd2cd0942ddf30a301dbeb0b559e781c1b90414c7dfdd5059ec37731a */
+/* input sha256 a3757ddaa1f0a6ba46a8a9d8cece45c19336eb00594697662d8ca50ff144067f */
 /* O2 MACE audio interface: codec command, stereo DMA ring control and pointers
  */
 #ifndef MACE_AUDIO_GEN_H
@@ -28,9 +28,10 @@
 #define MACE_AUDIO_RING_THRESHOLD_NOT_FULL           7 /* established */
 
 /*
- * Codec reset and presence, the mirrored ring pointers of the two engines and
- * the two volume-button latches. Bits not listed read zero (established,
- * printed page 62, table 27 and table 26).
+ * Codec reset and presence, the mirrored ring pointers of the three engines
+ * (the capture write pointer and the two playback read pointers) and the two
+ * volume-button latches. Bits not listed read zero (established, printed page
+ * 62, table 27 and table 26).
  */
 /* control: rw64, reset 0x1; census: 12 sites, 7 routines */
 #define MACE_AUDIO_CONTROL_OFFSET                    0x0u /* established */
@@ -60,7 +61,9 @@
  * Codec register access. The word written here is sent to the codec on every
  * serial frame and repeats until it is replaced. A read request makes the
  * codec's answer appear in codec_read. The reset value is a read request with
- * the address field zero (established, printed page 63, table 28).
+ * the address field zero. The address field should be left at the codec's
+ * channel status word register when software is not reprogramming the codec, so
+ * the status word keeps arriving (established, printed page 63, table 28).
  */
 /* codec_control: rw64, reset 0x10000; census: 4 sites, 4 routines */
 #define MACE_AUDIO_CODEC_CONTROL_OFFSET              0x8u /* established */

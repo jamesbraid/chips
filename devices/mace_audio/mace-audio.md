@@ -11,6 +11,9 @@ where the sources disagree. Register fields live in
 
 Ratings follow [AGENTS.md](../../AGENTS.md): **established** means read in the cited
 passage, **inferred** is a reasoned reading, **unknown** means the sources do not settle it.
+**Software expectation** (what a shipped driver or PROM does) and **observed** (a
+published capture or photograph) are used where the text names them. Emulator runs are
+model behaviour, not hardware evidence.
 
 ## Sources
 
@@ -35,13 +38,19 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   on a 64-bit boundary, read and written with 64-bit programmed I/O
   (established, [mace] 61 and 62, table 26). The block decodes at the sub-address
   map's block 000 (established, [mace] 179).
+- The 64 KiB audio block repeats its registers to fill the block: the specification says
+  existing registers are repeated to fill each block ([mace] 181) and does not give the period
+  (established for the repeat; the period, 128 bytes or 16 KiB, is unknown). IRIX reads the
+  status word through the copy 16 KiB up, at `0x1f304018`, to flush write buffering
+  ([the MACE page](../mace/coverage.md)). Settled by: reading a register at 0x80 and 0x4000 above
+  its address on a real O2 after changing it.
 - Three stereo DMA channels: one stereo input (capture) and two stereo outputs
   (established, [mace] 61). The blocks sit at `0x20` (capture), `0x40`
   (playback 1) and `0x60` (playback 2), each with control, read pointer, write
   pointer and depth at +0, +8, +0x10 and +0x18 (established, [mace] table 26).
 - **Channel labels conflict.** The ring IDs in table 35 and the timer table
-  call the `0x40` block output channel #1. Tables 26 and 27 and the interrupt
-  table call it output channel #2. The block offset, the ring page number and
+  call the `0x40` block output channel #1 and the `0x60` block #2. Tables 26 and 27 and the interrupt
+  table call them output channels #2 and #3. The block offset, the ring page number and
   the timer pair addresses agree with one another, so this page and the defs
   use the block offset. The printed numbers are not reconciled (unknown which
   label is meant).
@@ -51,6 +60,11 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
 - The command word repeats on every serial frame until it is replaced. A write
   reloads the codec every frame. A read request makes the codec's reply appear
   in the response register (established, [mace] 63, table 28).
+- The command's register address field (bits 23:17) should be left at the codec's channel
+  status word register when software is not reprogramming the codec, so the codec keeps
+  returning its status word for the interrupt mask to test (established, [mace] 63, table
+  28). The reset value reads register 0. The field is seven bits where the AD1843 address is five; what
+  the codec does with a nonzero upper pair is unknown (would be settled by writing such an address to a real O2 and reading the response).
 - The response register holds the last 16-bit word the codec returned,
   whichever register was addressed (established, [mace] 63, table 30).
 - The codec-present bit is set while the serial clock runs, so it shows that
@@ -70,15 +84,19 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   reset holds the channel's interrupt output inactive (established, [mace] 64,
   table 33).
 - The codec-response cause is set when the masked bits of the last response
-  are nonzero (established, [mace] 61, table 29).
+  are nonzero (established, [mace] 63 and 125, table 29).
 - Capture has its own error cause, bit 3 of the peripheral status register,
   "Audio Stereo Input #1 DMA FIFO Overflow Error": the internal DMA FIFO
   overflowed, DMA has stopped, fatal error (established, [mace] 125, slot 6
   index 3; the bit is `audio_capture_overflow` in the ISA unit). Playback
   channels 1 and 2 have the matching memory-error causes at bits 5 and 7.
-- The volume cause is latched on a rising edge of either push-button input.
-  Software clears a latch by writing zero to its bit and keeps it by writing one.
-  The table does not say which button drives which bit (established, [mace] 62).
+- The volume cause is latched on a rising edge of either push-button input. The
+  two latches, bits 24:23 of the control register, are ORed into one level-sensitive cause. Software
+  clears a latch by writing zero to its bit (established, [mace] 62, table 27); that
+  writing one keeps it follows from the bit being read/write (inferred). The table
+  does not say which button drives which bit.
+- Control register bits 8:2, 15:9 and 22:16 read back the capture write pointer and the two playback read
+  pointers, the pointers the engines own (established, [mace] 62, table 27).
 
 ## DMA rings
 
@@ -96,6 +114,7 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   unknown.
 - DMA starts as soon as software moves the software-owned pointer off empty
   or full, provided DMA is enabled (established, [mace] 66).
+- Playback reads four 64-bit items from memory in one transaction (established, [mace] 65).
 - Playback with an empty ring sends zero stereo pairs to the codec. This holds
   whatever the DMA state is, so the outputs stay quiet until software fills a
   ring (established, [mace] 66).
@@ -504,20 +523,21 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 
 ## Further codec and controller facts from the O2 audio datasheet
 
-Ratings follow the source: the AD1843 REV.0 data sheet's own statements are established as statements, derived orderings are inferred. The
-data sheet's page numbers were not recorded with these items; I did not re-read the AD1843 or MACE PDFs for them except where stated.
+Ratings follow the source: the AD1843 REV.0 data sheet's own statements are established as statements, derived orderings are inferred. Page
+numbers are given where they were recorded; the other items were not re-checked against the data sheet text for this page.
 
 **Controller.** The PROM 4.18 start-up chime routine reads control bit 1 (codec present) before writing the control register and gives up if it is
 clear, like the IRIX 6.5.30 probe and NetBSD `mavb_attach` (software expectation). The PROM programs ring base `0x01100000` and IRIX `0x032d8000`, both
 below `0x40000000`; the PROM leaves audio output 1 enabled when the chime ends and IRIX moves the ring base during early boot while audio DMA is
-enabled (weak; seen in emulator runs of the images and not traced in them). Ring thresholds in control bits 7:5 (MACE p. 64, Table 33; inferred):
+enabled (inferred from emulator runs of the images, not traced in them, and not hardware evidence). Ring thresholds in control bits 7:5 (MACE p. 64, Table 33, which prints 25, 50 and 75 per cent and no block counts; the block counts are arithmetic on the 128-block ring, inferred):
 capture 1, 2, 3 mean depth at least 32, 64, 96 blocks and playback 1, 2, 3 mean depth below 32, 64, 96 blocks; 4 empty, 5 nonempty, 6 full, 7 not full;
-the causes are levels recomputed after pointer or control changes and DMA, and channel reset suppresses the output. Unknown whether the millisecond
-count of events continues while DMA is disabled: the register page says disabling DMA freezes channel state, the datasheet extends counting to a
-disabled-DMA channel (only channel reset stops it), and neither is verified. Would be settled by reading the stamp counter with DMA disabled on
-hardware. Unknown: whether capture DMA memory failure has a dedicated error bit; how a partial ADC-valid pair is stored and stamped; the mono sum
+the causes are levels recomputed after pointer or control changes and DMA, and channel reset suppresses the output. Unknown whether the MSC sample-pair count
+continues while DMA is disabled: the specification says disabling DMA freezes channel state ([mace] 64) and that MSC counts on every codec delivery or request except in
+the reset state ([mace] 63), which reads as counting continuing with DMA disabled and only channel reset stopping it, and neither is verified. Would be settled by reading the stamp counter with DMA disabled on
+hardware. The interrupt table lists a memory-error cause for each playback channel but none for capture, whose only error cause is the FIFO overflow
+([mace] 125; whether a capture memory failure is reported through bit 3 is unknown, settled by faulting a capture ring write on a real O2). Unknown: how a partial ADC-valid pair is stored and stamped; the mono sum
 coefficient (the publication gives none); whether the physical codec suppresses the all-zero law code; the physical DMA FIFO depth and playback refill
-latency.
+latency. The last two would be settled by the codec's own data sheet and by underflow timing on a real O2.
 
 **Command path.** A codec register write returns the register's former contents in the delayed slot-1 response, not an echo of the written value, and a
 command can return the former value for a read or a write (inferred). Reading the controller's response buffer (offset `0x18`) performs no codec access
@@ -566,20 +586,21 @@ samples to a real codec.
 **Board.** A 24.576 MHz-marked component sits near the codec on the AV1 (030-0728-004 revision C) and AV2 (030-1223 revision B) boards in retained photographs
 (observed); this establishes population and markings, not the nets or the codec revision register. One ordering disagreement is unresolved: the page records IRIX
 waiting for the INIT flag (register 0 bit 15) to clear before writing register 26, while emulator runs of the PROM and IRIX (not hardware) write register 26 about 100
-to 170 us after reset release and replace it 380 to 480 us later.
+to 170 us after reset release and replace it 380 to 480 us later. Settled by reading the PROM start-up routine for an INIT poll before its first register 26 write.
 
 ## Open questions
 
 - Which MACE channel label is printed correctly (see Controller).
 - Whether an engine-owned pointer ignores software writes while DMA runs.
   Settled by: writing the engine-owned pointer while DMA runs and reading it back, on a real O2.
-- The DAC gain-change timeout: 384 conversion samples or 10 to 12 ms.
+- The DAC gain-change timeout: 384 conversion samples or 10 to 12 ms (see Analog routing and levels).
 - The internal rate as a multiple of the reference (512 times, or the explicit
-  conditions).
+  conditions). Settled by: running a codec at a rate near 54 kHz on a real O2.
 - The silicon revision of a fitted codec. The table reset gives 1, the first silicon
-  revision. A fitted part has not been read.
+  revision. A fitted part has not been read; settled by reading codec register 0 on a real O2.
 - Whether silicon applies the 24-to-16-bit clip rule as printed for every input.
-- The codec's sync pin labels (Sync[3] to Sync[1] or Sync[2:0]).
+  Settled by: playing boundary samples through a real O2 and capturing the codec output.
+- The codec's sync pin labels (Sync[3] to Sync[1] or Sync[2:0]); see Codec topology.
 - What makes the capture FIFO overflow, and whether it drops or overwrites
   samples (see DMA rings).
-- Which codec output pin feeds which O2 connector: a reading exists but no source confirms the wiring (see Analog routing and levels).
+- Which codec output pin feeds which O2 connector: a reading exists but no source confirms the wiring (see Analog routing and levels). Settled by an O2 audio-board schematic, or by continuity from each codec output pin to its connector.

@@ -1,7 +1,7 @@
 // @generated from devices/mace_audio/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a7d3961bd2cd0942ddf30a301dbeb0b559e781c1b90414c7dfdd5059ec37731a
+// input sha256 a3757ddaa1f0a6ba46a8a9d8cece45c19336eb00594697662d8ca50ff144067f
 // O2 MACE audio interface: codec command, stereo DMA ring control and pointers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -86,7 +86,7 @@ pub mod enums {
     }
 }
 
-/// Codec reset and presence, the mirrored ring pointers of the two engines and the two volume-button latches. Bits not listed read zero (established, pri (established)
+/// Codec reset and presence, the mirrored ring pointers of the three engines (the capture write pointer and the two playback read pointers) and the two v (established)
 pub mod control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x0;
