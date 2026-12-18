@@ -34,7 +34,7 @@ the Bedrock node number](decode-reset-and-kseg1.md), [IP27 PROM node numbering](
 Kernel addresses are link addresses; "6.5.22 IP27" means the 6.5.22 `unix.IP27` and so on. Literal-pool words were read from
 the images at `gp` plus the displacement (gp is 0xc0000000014d0ef0 in 6.5.22 IP27). No Hub or Bedrock specification is held,
 so every statement about what a chip does is from software behaviour (**I**), a public header's comment, or a published
-page, never a chip document. Not read: the IP27 monitor ELF inside the PROM, the base-media IP27 PROM 6.11, and the IP27 PROM's
+page, never a chip document. Not read: the IP27 monitor ELF inside the PROM, the base-media IP27 PROM 6.11 (`firmware/ip27prom-6.11.img`, sha256 `2247a76e...`, held but not read for this page), and the IP27 PROM's
 DIMM size probe (section 3, not found).
 
 ## 1. Mapped uncached accesses

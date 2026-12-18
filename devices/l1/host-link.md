@@ -300,7 +300,7 @@ argument), the big-endian code at offset 4, then the count byte at offset 6 and 
 bytes, big-endian), `0x01` (string) and `0x80 | n`. The reply is a big-endian status, then for status 0 a count byte at offset 4 and arguments from 5, with -32 for a
 tag mismatch and -33 for a count mismatch; status -106 reads a second word at offset 6 and returns it minus 106000 (`0x19e10`). The Ghidra export found no function at
 `0xffaeaff0` (`direct_probe`) in that image. These addresses and the SN2 UART register offsets (junk bus `0x7_fed4_0000`, quoted from the boot-sequence page)
-are unchecked in this repository: the SHub 1 PROM image is not held in `root/`. The route is to unpack the 10.54 image with the SN2 PROM loader and read the two
+are not re-derived in this repository yet. The image is held in `root/` as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`). The route is to unpack the 10.54 image with the SN2 PROM loader and read the two
 routines and the junk-bus stores.
 
 **IRIX `l1.o` and `l1_command.o` addresses.** The routine addresses and sizes on [README.md](README.md) (`uart_putc` to `brl1_connect_intr`, `brl1_send` `0xf0c`, `crc16_calc`

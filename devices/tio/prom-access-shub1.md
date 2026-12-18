@@ -13,7 +13,7 @@ SAL 4.65 (snprom 10.15) and SAL 4.90 (10.40): those images were not in the works
 `ca_discover` and `tioca_space_to_xtalk` the same code and `tioca_attach` the same up to the closest-node loop; the register rows below
 are therefore 5.04 rows, and 4.65 is inferred to match.
 
-**Unchecked in this repository.** The SHub 1 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub1snprom.bin` (sha256 above) in the reference root, disassemble it flat at `0xffa00000`, and compare the cited addresses.
+**Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
 
 Kernel side: the public linux-sn2 tree (`arch/ia64/sn/pci/tioca_provider.c`, `include/asm/sn/tioca.h`, `tioca_provider.h`,
 `pcibus_provider_defs.h`, `addrs.h`, `sn_sal.h`, branch `master-epic-sn2`) and the 2.6.5-7.308 reading on
@@ -629,7 +629,7 @@ Question. An emulator run of the Prism model (two SHub 1 nodes and a TIO) stops 
 
 **Image and method.** `shub1snprom.bin` (snprom 10.54, SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`), read in an `ia64-linux-gnu-objdump` listing of the whole image; slot addresses are bundle +0, +6 or +c. Register names from the PROM's own name table. The order of the stores was taken from one emulator run of the stock image on the Prism model with a debugger skipping the two TIO stores it cannot yet answer (model behaviour, not hardware evidence). The SHub half of the routine, on a lone node, is in [the SHub reset page](../shub/prom-reset.md#partition-fences-0xffa51200-intcon_pttn_erect_reset_fences). Nothing was run on hardware.
 
-**Unchecked in this repository.** The SHub 1 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub1snprom.bin` (sha256 above) in the reference root, disassemble it flat at `0xffa00000`, and compare the cited addresses.
+**Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
 
 **Answer (established unless marked).**
 

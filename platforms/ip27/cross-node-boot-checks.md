@@ -14,7 +14,7 @@ in [prom-multiprocessor-start.md](prom-multiprocessor-start.md).
 
 Sources and ratings as in the node-ids page: **established** = read in the PROM 6.156 image (addresses are payload load
 addresses, low 32 bits) or in the 6.5.7 PROM sources and cross-checked, **inferred**, **unknown**. The base-media PROM
-6.11 (`firmware/ip27prom-base.img`, sha256 `2247a76e51d9dff359315974b25c6ba9daabdc8745caadf7756836a23072fdfe`) was
+6.11 (`firmware/ip27prom-6.11.img`, sha256 `2247a76e51d9dff359315974b25c6ba9daabdc8745caadf7756836a23072fdfe`) was
 read for the two addresses marked 6.11.
 
 ## NI_SCRATCH_REG0

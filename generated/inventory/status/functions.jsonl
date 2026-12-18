@@ -849,6 +849,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3845,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3848,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":3849,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":3850,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":3851,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":3854,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":3855,"section":"","state":"To do"}
@@ -867,6 +868,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":3895,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":3904,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":3905,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":3913,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":3914,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":3916,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3925,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -2667,6 +2669,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":15330,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":15333,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":15334,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":15335,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":15336,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":15339,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":15340,"section":"","state":"To do"}
@@ -2685,6 +2688,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":15380,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":15389,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":15390,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":15398,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15399,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":15401,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":15410,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -4544,6 +4548,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":26369,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":26372,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":26373,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":26374,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":26375,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":26378,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":26379,"section":"","state":"To do"}
@@ -4562,6 +4567,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":26419,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":26427,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":26428,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":26436,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":26437,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":26439,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":26448,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -6799,6 +6805,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":37809,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":37812,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":37813,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":37814,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":37815,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":37818,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":37819,"section":"","state":"To do"}
@@ -6817,6 +6824,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":37859,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":37867,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37868,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":37876,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":37877,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":37879,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":37888,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -10240,7 +10248,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":50667,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50668,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":50679,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":50680,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":50680,"section":"Short answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":50681,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":50682,"section":"Hardware-side facts from the published sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":50683,"section":"Hardware-side facts from the published sources","state":"To do"}
@@ -10341,6 +10349,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50981,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50984,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":50985,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":50986,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":50987,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50990,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":50991,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -10360,6 +10369,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":51032,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":51041,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51042,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":51050,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51051,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":51053,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51062,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -13228,7 +13238,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":63497,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":63508,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":63509,"section":"IP30 build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":63510,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":63510,"section":"Short answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":63511,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":63512,"section":"Hardware-side facts from the published sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":63513,"section":"Hardware-side facts from the published sources","state":"To do"}
@@ -13328,6 +13338,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":63799,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":63802,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":63803,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":63804,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":63805,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":63808,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":63809,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -13347,6 +13358,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":63850,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":63859,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":63860,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":63868,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63869,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":63871,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":63880,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -16830,7 +16842,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":77367,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":77368,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":77379,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":77380,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":77380,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":77381,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":77382,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":77383,"section":"","state":"To do"}
@@ -16977,6 +16989,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77723,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77726,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":77727,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":77728,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":77729,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":77732,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":77733,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -16996,6 +17009,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":77774,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":77783,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":77784,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":77792,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":77793,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":77795,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":77804,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -20264,7 +20278,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":91076,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":91077,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":91088,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":91089,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":91089,"section":"Short answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":91090,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":91091,"section":"Hardware-side facts from the published sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":91092,"section":"Hardware-side facts from the published sources","state":"To do"}
@@ -20365,6 +20379,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91392,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91395,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":91396,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":91397,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":91398,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":91401,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":91402,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -20384,6 +20399,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":91443,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":91452,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":91453,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":91461,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":91462,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":91465,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91474,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -24007,7 +24023,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":106344,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":106345,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":106356,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":106357,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":106357,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":106358,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106359,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106360,"section":"","state":"To do"}
@@ -24154,6 +24170,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":106702,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":106705,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":106706,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":106707,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":106708,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106711,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":106712,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -24173,6 +24190,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":106753,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":106762,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106763,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":106771,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":106772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":106775,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":106784,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -27555,7 +27573,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":120908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":120909,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":120920,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":120921,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":120921,"section":"Short answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":120922,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":120923,"section":"Hardware-side facts from the published sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":120924,"section":"Hardware-side facts from the published sources","state":"To do"}
@@ -27656,6 +27674,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121224,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121227,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":121228,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":121229,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":121230,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":121233,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":121234,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -27675,6 +27694,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":121275,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":121284,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":121285,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":121293,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":121294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":121297,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121306,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -31463,6 +31483,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":135950,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":135959,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":135960,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":135968,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":135969,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":135972,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":135976,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -31488,6 +31509,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136055,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136058,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":136059,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136060,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136061,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136064,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"understood","row":136065,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"Done"}
@@ -31509,6 +31531,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":136119,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":136128,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":136129,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136137,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":136138,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":136141,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":136148,"section":"","state":"To do"}
@@ -31530,6 +31553,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":136205,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":136206,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":136207,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136208,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":136209,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":136210,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":136211,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
@@ -31559,6 +31583,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":136295,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":136304,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":136305,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136313,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":136314,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":136317,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":136324,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -31584,6 +31609,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136403,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136406,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":136407,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136408,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136409,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136412,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":136413,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
@@ -31604,6 +31630,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":136462,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":136471,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":136472,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136480,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":136481,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":136484,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":136488,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -31629,6 +31656,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":136566,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":136569,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":136570,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":136571,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":136572,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":136575,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":136576,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
@@ -34870,7 +34898,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":152513,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":152524,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":152525,"section":"IP30 build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":152526,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":152526,"section":"Short answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":152527,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":152528,"section":"Hardware-side facts from the published sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#hardware-side-facts-from-the-published-sources","grade":"named-only","row":152529,"section":"Hardware-side facts from the published sources","state":"To do"}
@@ -34970,6 +34998,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":152817,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":152820,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":152821,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":152822,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":152823,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":152826,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":152827,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -34989,6 +35018,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":152868,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":152877,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":152878,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":152886,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":152887,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":152890,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":152899,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -38031,6 +38061,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":166779,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":166788,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":166789,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":166797,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":166798,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":166801,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":166805,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -38056,6 +38087,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":166884,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":166887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":166888,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":166889,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":166890,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":166893,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"understood","row":166894,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"Done"}
@@ -38077,6 +38109,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":166948,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":166957,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":166958,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":166966,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":166967,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":166970,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":166977,"section":"","state":"To do"}
@@ -38098,6 +38131,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":167034,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":167035,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip30/readings/IP30-ksync_metered.a-sema.o.md#readings-ip30usrcpusysgenip30bootksync_meteredasemao","grade":"understood","row":167036,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/ksync_metered.a(sema.o)`","state":"Done"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":167037,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":167038,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":167039,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":167040,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
@@ -38127,6 +38161,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":167124,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":167133,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":167134,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":167142,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":167143,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":167146,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":167153,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -38152,6 +38187,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":167232,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":167235,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":167236,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":167237,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":167238,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":167241,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":167242,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
@@ -38172,6 +38208,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":167291,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":167300,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":167301,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":167309,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":167310,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":167313,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":167317,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -38197,6 +38234,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":167395,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":167398,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":167399,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":167400,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":167401,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":167404,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":167405,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -41469,6 +41507,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":182950,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":182958,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":182959,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":182967,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":182968,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":182971,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":182975,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -41493,6 +41532,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183053,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183056,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":183057,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183058,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":183059,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":183062,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":183063,"section":"","state":"To do"}
@@ -41513,6 +41553,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":183116,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":183124,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":183125,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183133,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":183134,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":183137,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":183144,"section":"","state":"To do"}
@@ -41534,6 +41575,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":183201,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183202,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-ksync_metered.a-sema.o.md#readings-ip32usrcpusysgenip32bootksync_meteredasemao","grade":"located","row":183203,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ksync_metered.a(sema.o)`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183204,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":183205,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183206,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":183207,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
@@ -41561,6 +41603,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":183289,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":183297,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":183298,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183306,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":183307,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":183310,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":183317,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -41585,6 +41628,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183395,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183398,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":183399,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183400,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":183401,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":183404,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":183405,"section":"","state":"To do"}
@@ -41604,6 +41648,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":183453,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":183461,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":183462,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183470,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":183471,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":183474,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":183478,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -41628,6 +41673,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183555,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":183558,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":183559,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":183560,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":183561,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":183564,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
 {"doc":"","grade":"named-only","row":183565,"section":"","state":"To do"}
@@ -45170,7 +45216,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":199833,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":199834,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":199845,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/ioc3/README.md#serial-ports-established-hardware_init-set_baud_ti-ioc3_serial_attach-ioc3_enable_tx-ioc3_read","grade":"named-only","row":199846,"section":"Serial ports (established: `hardware_init`, `set_baud_ti`, `ioc3_serial_attach`, `ioc3_enable_tx`, `ioc3_read`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":199846,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":199847,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":199848,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":199849,"section":"","state":"To do"}
@@ -45317,6 +45363,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":200191,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":200194,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":200195,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":200196,"section":"Short answers","state":"To do"}
 {"doc":"","grade":"named-only","row":200197,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":200200,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":200201,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -45336,6 +45383,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":200242,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":200251,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":200252,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":200260,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":200261,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":200264,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":200273,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -48944,6 +48992,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":215926,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":215935,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":215936,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":215944,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":215945,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":215948,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":215952,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -48969,6 +49018,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216031,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216034,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":216035,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216036,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216037,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216040,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"understood","row":216041,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"Done"}
@@ -48990,6 +49040,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":216095,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":216104,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":216105,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216113,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":216114,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":216117,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":216124,"section":"","state":"To do"}
@@ -49011,6 +49062,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":216181,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":216182,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip35/readings/IP35-ksync_metered.a-sema.o.md#readings-ip35usrcpusysgenip35bootksync_meteredasemao","grade":"located","row":216183,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ksync_metered.a(sema.o)`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216184,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"understood","row":216185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":216186,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":216187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
@@ -49040,6 +49092,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":216271,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":216280,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":216281,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216289,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":216290,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":216293,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":216300,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -49065,6 +49118,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216379,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216382,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":216383,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216384,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216385,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216388,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"understood","row":216389,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"Done"}
@@ -49085,6 +49139,7 @@
 {"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":216438,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":216447,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":216448,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216456,"section":"Short answers","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":216457,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":216460,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":216464,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -49110,6 +49165,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":216542,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":216545,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":216546,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":216547,"section":"Short answers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":216548,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":216551,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"understood","row":216552,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"Done"}

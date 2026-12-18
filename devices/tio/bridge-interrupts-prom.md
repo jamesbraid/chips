@@ -2,7 +2,7 @@
 
 Question. For a bridge behind a TIO (TIOCP, TIOCA, TIOCE), what does the SHub 2 firmware (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`) allocate for an interrupt, what address does the bridge store and what does it target? This replaces the open point on [the TIO PROM page](prom-access.md#interrupt-delivery-established-access-inferred-meaning). The SHub 1 counterpart (a bridge on a SHub) is [the SHub interrupt page](../shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt).
 
-**Unchecked in this repository.** The SHub 2 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub2snprom.bin` (sha256 above, SAL 1.54) in the reference root, disassemble it flat at `0xff400000`, and compare the cited addresses.
+**Not re-derived in this repository.** The SHub 2 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin` (sha256 above, SAL 1.54), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xff400000` and compare the cited addresses.
 
 **Method.** Whole image decompiled in Ghidra with the IA-64 module; the routines below were read in full and the constants, widths and branch conditions re-checked in an `ia64-linux-gnu-objdump` listing of the same bytes. Nothing was run and no hardware was read.
 

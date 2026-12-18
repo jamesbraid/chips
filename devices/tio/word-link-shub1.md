@@ -7,7 +7,7 @@ the route, what does the PROM do on a reply and on silence, and what does the PR
 for every address and constant quoted. Nothing was run and no hardware was read. The SHub 2 image's copy of this layout was not re-read. Grades: established is the instruction-level fact; a software expectation
 is a value the code needs, never a silicon measurement. Companion pages: [what the PROM does to a TIO](prom-access-shub1.md), [the L1 request list](../../software/firmware/snprom/l1-requests.md).
 
-**Unchecked in this repository.** The SHub 1 PROM image named above is not in the reference root, so no address, offset or immediate taken from it on this page was re-derived here (checked 2026-12-17); each is carried over from the original reading. Route: place `shub1snprom.bin` (sha256 above) in the reference root, disassemble it flat at `0xffa00000`, and compare the cited addresses.
+**Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
 
 ## Answer in brief
 

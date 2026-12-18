@@ -64,7 +64,7 @@ ELF (entry 0xc000000011c00140). That ELF is the PROM's command monitor and diagn
 nothing here says what it does to the registers (**U**).
 
 Not read: the IRIX 6.5 base-media PROM (6.11, sha256 prefix `2247a76e`, named in
-[crosstown-ktown.md](../../devices/crosstown-ktown/README.md)). It is not in this repository's `root/`. Nothing below carries over to
+[crosstown-ktown.md](../../devices/crosstown-ktown/README.md)). It is held in this repository's `root/` as `firmware/ip27prom-6.11.img` but was not read for this page. Nothing below carries over to
 it (**U**; route: unpack it with `retools/tools/prom/promkit unpack` and repeat the reads listed under "How to repeat").
 
 ## Registers and aliases used
