@@ -11,7 +11,7 @@ This page records the system control block (SCB) interrupt contract that a model
   January 2006 (first issued January 2003 as revision 1.0). A copy was read for the SCB interrupt bytes (SHA-256
   `0c5d54f6e3b215fc49b875c7e1a2a9c36244136a58aa93fa3d7d8c0326b417fa`, 341 pages; page numbers below are its printed
   ones). That copy is not in the Library now. The same revision was fetched again from an Internet Archive snapshot of Intel's download address (SHA-256
-  `66fc8feab0e57ca6743c857da26bc05f184641cfcbab21c69115510c9323ac76`, 175 PDF pages, same printed numbering) to recheck Table 14 and the status tables; it still needs ingesting into the Library. The per-bit CSR map below
+  `66fc8feab0e57ca6743c857da26bc05f184641cfcbab21c69115510c9323ac76`, 175 PDF pages, same printed numbering) to recheck Table 14 and the status tables. The Library now holds a copy of the same revision (`datasheets/intel-8255x-open-source-sw-dev-manual-r1.3-200601.pdf`, SHA-256 `25380343c521f411c4ab10d4d1fc615941f42ab5604a153847977d855fc89e65`, 175 PDF pages, same printed numbering for the tables cited here; its bytes differ from both hashes above). The per-bit CSR map below
   does not rest on it. The manual does not carry the 82557-only differences everywhere; where a bit is "not in the
   82557" it says so.
 - *Intel 82557 Fast Ethernet PCI Bus Controller*, data sheet, order number 644346-004, October 1996 (Library:
@@ -51,7 +51,7 @@ byte-wide accesses to the SCB, so that a command write does not disturb the inte
 
 ## Model needs
 
-An 8255x model needs: byte 3 bit 1 reading 0; bit 0 held and reading back as written; a masked software interrupt
+An 8255x model needs: byte 3 bit 1 reading 0; bit 0 reading back as written (software expectation, the manual is silent); a masked software interrupt
 kept pending and delivered when the mask clears; a single 32-bit write that carries mask bit and acknowledge byte
 accepted; and INTA# asserted while any unacknowledged status bit remains and the mask is clear.
 
@@ -59,7 +59,9 @@ The QEMU `hw/net/eepro100.c` model keeps the acknowledge (write-one-to-clear), t
 rule: a write to byte 3 raises the software-interrupt status bit when bit 1 is set, and a later clear of M delivers it.
 It differs in one place: it stores byte 3 as written and returns it on a read, so a read after a write of SI reads bit 1 as
 one where the manual says zero (p. 37, Table 14). A driver that reads byte 3 and writes it back, as Linux does, then
-raises a second software interrupt it did not ask for.
+raises a second software interrupt it did not ask for. The Visual Workstation machine wraps the model's register reads and
+clears that bit on a read (`hw/i386/sgi/sgi-i82557.c`). The model's per-source mask test covers only status bits 7 to 4: status bits 3 to 0 (MDI, SWI, FCP) pass
+whatever byte 3 holds, so the ER and FCP masks (byte 3 bits 3 and 2) have no effect, a model approximation that no guest here depends on.
 
 ## Register window
 
@@ -73,14 +75,15 @@ unless the data sheet is named; a bit the driver never uses is left out rather t
 | Register | What the driver relies on | Grade |
 |---|---|---|
 | Status byte `0x00` | RU state field `0x3c`: `0x08` no resources, `0x10` ready. The driver does not name the CU state bits. The manual (Table 13, printed p. 36) gives CU status in bits 7:6 (0 idle, 1 suspended, 2 low-priority-queue active, 3 high-priority-queue active) and RU status in bits 5:2 (0 idle, 1 suspended, 2 no resources, 4 ready, the rest reserved), bits 1:0 reserved. | established (manual); software expectation for the driver use |
-| Status/acknowledge byte `0x01` | `0x04` software interrupt, `0x10` RU not ready, `0x20` CU left active, `0x40` frame received, `0x80` CU command done. The driver treats `0x00` as "not ours" and `0xff` as "card absent". Bit 3 is unnamed in the driver. | software expectation; established for the acknowledge rules above |
+| Status/acknowledge byte `0x01` | `0x04` software interrupt, `0x10` RU not ready, `0x20` CU left active, `0x40` frame received, `0x80` CU command done. The driver treats `0x00` as "not ours" and `0xff` as "card absent". Bit 3 is unnamed in the driver; the manual names it MDI (status word bit 11, set when an MDI cycle ends and only if MDI control bit 29 enables it), and bit 0 FCP (word bit 8, flow-control pause, 82558 and later; Table 13, printed p. 35). | software expectation; established for the acknowledge rules above |
 | Command byte `0x02` | RU command in the low nibble: `0` no-op, `1` start, `6` load RU base. CU command in the high nibble: `0x10` start, `0x20` resume, `0x40` dump address, `0x50` dump statistics, `0x60` load CU base, `0x70` dump and reset statistics. The driver waits for the byte to read zero before the next command. | software expectation |
 | Interrupt-control byte `0x03` | `0x01` mask all, `0x02` raise a software interrupt. Other bits are in the contract above. | established (manual); software expectation for the values |
 | PORT `0x08` | Low nibble selects the function: `0` software reset, `1` self test, `2` selective reset. For the self test the other bits carry the host address of an eight-byte area holding a signature word and a result word (the driver writes `1` ORed with the start of its DMA block, clears the signature, sets the result to all ones, waits 10 ms and takes a zero result with a non-zero signature as a pass); that the address field is bits 31 to 4 is inferred from the block's alignment. Data sheet Table 8 (printed p. 38) names the same commands and adds a PORT dump. | established for the reset effects; inferred for the address field |
 | Flash control `0x0c` | Not used by Linux. The 82557 data sheet says the register enables writes to an external flash (Table 9); the developer manual's register map (Table 11, printed p. 32) marks the lower word at offset `0x0c` reserved. Bits unknown. | unknown |
 | EEPROM control `0x0e` | `0x01` serial clock, `0x02` chip select, `0x04` data in to the EEPROM, `0x08` data out from it. Byte `0x0f` is unused by the driver. The driver bit-bangs the serial protocol, checking that the words sum to `0xBABA`. | software expectation |
 | MDI control `0x10` | Data in bits 15 to 0, PHY register in bits 20 to 16, PHY address in bits 25 to 21, write command `0x04000000`, read command `0x08000000`, ready bit `0x10000000`. The driver polls ready before and after each command. | software expectation |
-| Early receive count `0x14` | Not used by Linux. The data sheet says it reads the number of bytes the receive DMA has passed to host memory (Table 9). | unknown for bits |
+| Early receive count `0x14` | Not used by Linux. Read-only; it mirrors the internal receive DMA byte count: bits 10:3 hold the count (8-byte granularity, bits 2:0 read 0), bits 13:11 are reserved and zero; the manual does not describe bits 31:14 (manual section 6.3.6, Table 27, printed pp. 51 to 52). It reloads with the next receive buffer's size and counts down as the DMA passes frame bytes (same section). | established (manual) for the fields named; unknown for bits 31:14 |
+| Offset `0x18` | Not used by Linux. Byte lanes holding the early receive interrupt byte (not on the 82557), the flow-control threshold and Xon/Xoff bytes and a PMDR byte (manual Table 28, printed p. 52). The early receive byte is a length X in 8-byte units; zero disables the early interrupt, otherwise the chip interrupts about X units before the end of a length-typed frame and reports it in an "ER bit in the SCB" (manual section 6.3.7, printed pp. 52 to 53); the status word table (Table 13) lists no ER bit, so which status bit carries it is unknown, and a register read on an 82558 or later part with the early interrupt enabled would settle it. The other three bytes are not described here. | established that they exist (manual); unknown for bits |
 
 The MDI control dword also has an interrupt-enable bit 29 (the chip raises the SCB status MDI interrupt when a read or write ends) and a two-bit opcode in bits 27:26, `01` write and `10` read (manual Table 26, printed p. 50; established). Unknown: the per-bit meaning of the 82557 flash control word and of byte `0x0f`, which the manual's EEPROM control register (bits 23:16 only) does not define. A read of those bytes on a real chip would settle them.
 
