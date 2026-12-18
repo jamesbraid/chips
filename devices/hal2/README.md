@@ -15,8 +15,7 @@ Also searched as: HAL2, A2 audio, "A2" (the `hinv` name), the Indy and Indigo2 a
 (the HAL2 header, the HPC3 header, the peripheral-bus header, the IP22 audio diagnostic source, the standalone diagnostic source (HAL2 tests)), the HPC3 Chip
 Specification rev 1.4 (the one part of the system documentation that talks about audio: section 2.6.4), and the public Linux `sound/mips/hal2.c` and
 `hal2.h` (commit `db2ddb871435`) and NetBSD `sys/arch/sgimips/hpc/haltwo.c` and `haltworeg.h` (commit `07004b2a9dac`). The `a2_dd.o` objects of the
-IP26 and IP28 builds (SHA-256 `1d231649…` and `a698e53f…`, 64-bit) were not read; the IP22 object is 32-bit. The earlier statement in
-[audio-drivers.md](../../software/kernel/audio-drivers.md) that no A2 object is held was wrong: it sits in the 6.5 base set's IP22 directory, not the 6.5.22 or 6.5.30 trees.
+IP26 and IP28 builds (SHA-256 `1d231649…` and `a698e53f…`, 64-bit) were not read; the IP22 object is 32-bit. The object sits in the 6.5 base set's IP22 directory, not in the 6.5.22 or 6.5.30 trees ([audio-drivers.md](../../software/kernel/audio-drivers.md)).
 The converter parts for the Challenge and Onyx Audio/Serial Option's HAL2 module are named by a published manual (below); the Indy and Indigo2
 modules are described there as functionally equivalent, but no source names their parts.
 
@@ -127,8 +126,8 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   once the last byte of the buffer is in the FIFO, or at the last byte on the device if `eox` is also set). That interrupt is local-1 status bit 4 (mask `0x10`) of the INT2 or INT3.
 - **Clearing.** Reading the channel's control register returns the interrupt flag in bit 0 and **clears it** (specification section 3.4: "cleared after read"; the Linux and NetBSD
   handlers do exactly that). **Established** (HPC3 specification section 3.4 for the clear on read). Reading `intstat` has no effect. The chip's `intstat` cannot be read whole: bits 4:0 at one offset and bits 9:5 at the other (specification
-  bug note, handled the same way by the IRIX interrupt dispatcher `hpcdma_intr`). There is no source for what level the line has between the read and the next descriptor. Dropping it on the read and raising it again
-  at the next `xie` is this page's own assumption (**approximation**, no hardware evidence); a test that reads twice after one `xie` would discriminate it.
+  bug note, handled the same way by the IRIX interrupt dispatcher `hpcdma_intr`). There is no source for what level the line has between the read and the next descriptor. Whether it drops on the read and rises again
+  at the next `xie` is **unknown**; settled by reading the control register twice after one `xie` on an Indy or Indigo2.
 - **The shipped driver takes none.** `a2_dd.o` imports no interrupt-registration routine and `hal2_init_descriptor` clears `xie` in every descriptor it builds (software expectation). It keeps a pointer
   to each channel's buffer-pointer and descriptor-pointer pair and its update routine reads the first (**inferred**: the driver's framework, `kdsp`, was not read), so progress is polled. Linux and NetBSD use the interrupt, with `xie` on every 1 KiB block (Linux) or every block (NetBSD) and a shared handler that tests the channel's control word.
 - **The chip's own interrupt.** None is known: HAL2 has no interrupt-enable or status register in any source.
@@ -203,9 +202,9 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
 
 - The reset value of every register, and the state of `dma_end`, `dma_drv` and the generators before any software runs.
 - Which `cfgdma` word the chip needs (see above); what `ds_16` does to HAL2's data path.
-- The converter parts of the Indy and Indigo2 modules (named only for the Audio/Serial Option module, above), the AES chips' register bits other than the receiver status bits below, the synth block's function and the unix timer. The synth's registers are named a DOC (a wavetable part) in the header, the kernel driver never touches them, and the only
+- The converter parts of the Indy and Indigo2 modules (named only for the Audio/Serial Option module, above; settled by an Indy or Indigo2 board schematic or a photograph of the module), the AES chips' register bits other than the receiver status bits below, the synth block's function and the unix timer. The synth's registers are named a DOC (a wavetable part) in the header, the kernel driver never touches them, and the only
   software that does is a standalone test that writes 0 to 7 to `synth_c` and reads each back, so it is a 3-bit read-write field (software expectation); no source says what the synth plays or whether any board has the part fitted.
-- Whether the audio module on the Indigo2 differs from the Indy's beyond the revision.
+- Whether the audio module on the Indigo2 differs from the Indy's beyond the revision (settled by the HAL2 specification or the two boards' schematics).
 - The byte order for a little-endian CPU (above).
 - Which jack input select 1 is (the manual below makes it the line input, by elimination), the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
   "Recording, stopping and the volume ranges"). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
@@ -237,7 +236,7 @@ HPC3 Chip Specification rev 1.4 (22 January 1993); IRIX 6.5 base set `a2_dd.o` (
 Linux `sound/mips/hal2.c`, `hal2.h`, `arch/mips/include/asm/sgi/hpc3.h` (`db2ddb871435`); NetBSD `haltwo.c`, `haltworeg.h`, `hpcreg.h` (`07004b2a9dac`).
 Read: `a2_dd.o` routines `hal2_probe`, `hal2_init`, `hal2_start_dma`, `hal2_stop_dma`, `hal2_configure_dma`, `hal2_configure_pio`, `hal2_write_dma_config`,
 `hal2_write_clockgen`, `hal2_calculate_rate_frac`, `hal2_create_mclks`, `hal2_create_clockgen`, `hal2_init_descriptor`, `hal2_init_aesrx` and `hal2_init_aestx` in full; the codec gain and subcode routines and the
-interface-parameter routines were read by their register stores only. The `a2_dd.o` reading is not yet in the inventory manifest.
+interface-parameter routines were read by their register stores only.
 
 ## Reset values
 
