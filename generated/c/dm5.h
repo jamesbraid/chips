@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 75b1e717e1ba7064a87ed380830182c30ad3e73867cf6a4bbd126a5e7db27727 */
+/* input sha256 ade48ad6eef6ce51734376eb2ff3122c0d910f3ea20d3c149e2a0ae12e05f98c */
 /* DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command
  * set of its control chip, reached over the VPro option port's two-wire bus */
 #ifndef DM5_GEN_H
@@ -81,7 +81,9 @@
 /*
  * Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the
  * same fourteen-byte timing block as the format info command, then a trailing
- * byte (1 for standard definition, otherwise 5 or 4 by the format).
+ * byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7,
+ * 10 and 15 and 4 for the rest). For standard definition the last timing pair
+ * is reduced by 1 when the selector is 12.
  */
 /* reg_a2: w8, space denali_cmd, reset unknown; shipped VPro X module and kernel
  * driver, read as listings */
@@ -109,7 +111,8 @@
 
 /*
  * Clock part register 0: the kernel writes 16 before a message to the control
- * chip (and 0 or 0x30 around other option-port transfers).
+ * chip (and 0 or 0x30 around other option-port transfers); the presence probe
+ * writes 0x10 for channel 0 and 0x20 for channel 1.
  */
 /* clock_ctl: w8, space option_clock, reset unknown; shipped VPro X module and
  * kernel driver, read as listings */
@@ -118,7 +121,8 @@
 
 /*
  * Clock part register 5: the kernel reads it and writes it back with bit 5
- * cleared before a message to the control chip. What the bit does is unknown.
+ * cleared before a message to the control chip; the presence probe clears it
+ * for channel 0 and sets it for channel 1. What the bit does is unknown.
  */
 /* clock_route: rw8, space option_clock, reset unknown; shipped VPro X module
  * and kernel driver, read as listings */

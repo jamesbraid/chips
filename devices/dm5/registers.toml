@@ -91,7 +91,7 @@ access = "w"
 width = 8
 grade = "software expectation"
 space = "denali_cmd"
-doc = "Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition, otherwise 5 or 4 by the format)."
+doc = "Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7, 10 and 15 and 4 for the rest). For standard definition the last timing pair is reduced by 1 when the selector is 12."
 
 [registers.reg_a4]
 offset = 0xa4
@@ -115,7 +115,7 @@ access = "w"
 width = 8
 grade = "software expectation"
 space = "option_clock"
-doc = "Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers)."
+doc = "Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers); the presence probe writes 0x10 for channel 0 and 0x20 for channel 1."
 
 [registers.clock_route]
 offset = 0x5
@@ -123,4 +123,4 @@ access = "rw"
 width = 8
 grade = "software expectation"
 space = "option_clock"
-doc = "Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip. What the bit does is unknown."
+doc = "Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip; the presence probe clears it for channel 0 and sets it for channel 1. What the bit does is unknown."

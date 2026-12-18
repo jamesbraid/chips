@@ -1,7 +1,7 @@
 // @generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 75b1e717e1ba7064a87ed380830182c30ad3e73867cf6a4bbd126a5e7db27727
+// input sha256 ade48ad6eef6ce51734376eb2ff3122c0d910f3ea20d3c149e2a0ae12e05f98c
 // DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -57,12 +57,12 @@ pub mod input_rect {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa9;
 }
-/// Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers). (software expectation)
+/// Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers); the presence prob (software expectation)
 pub mod clock_ctl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x0;
 }
-/// Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip. What the bit does is unknown. (software expectation)
+/// Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip; the presence probe clears it fo (software expectation)
 pub mod clock_route {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x5;
