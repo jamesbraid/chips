@@ -82,7 +82,7 @@ node boards. It is not one module with four slots: the id has no slot field. The
 
 ## Where the rack number lives and which racks the encoder accepts
 
-Earlier reading of L1 1.44.0 (IRIX 6.5.30 `l1.bin`; package bodies mapped at `0xffe00000`), not re-read in this pass (software expectation).
+From a prior disassembly of L1 1.44.0 (IRIX 6.5.30 `l1.bin`; package bodies mapped at `0xffe00000`), not re-read (software expectation).
 
 - The L1 keeps the rack number in its persistent settings record as setting 1: bits 23:14 of the big-endian word at record offset
   `+0x00` (10 bits). The bay is setting 2, bits 5:0 of the byte at `+0x02`. The getter's dispatch table and the code for settings 1 and 2 are byte-identical in the Origin 300 package, the "Base 1MB" package and the "MIPS 2MB" package of the container; which package an Origin 3800 C-brick or R-brick runs is unknown. Getter `0xffe59590`, setter `0xffe58758` (its setting 1 code shifts the value left 14 and masks it to `0xffc000`).
@@ -139,6 +139,6 @@ Per brick, and for each of its five links:
   main boot path also falls back to `LastModule` when its own controller request fails (caller at `0x1fc69ba4`; see
   [the timeout page](prom-l1-request-timeouts.md)). The per-node record path does not: it stores the raw error code, as above.
 - **Unknown:** whether the type 17 board record is the only record the PROM stores module ids on, and how the IRIX kernel
-  turns the four ids into hardware graph names (the earlier claim of a `slab` alias on a node vertex was not found in the
+  turns the four ids into hardware graph names (no `slab` alias on a node vertex is found in the
   shipped kernel).
 - **Unknown:** the negative-position case (the sign is reapplied to the magnitude's low two bits; no controller was seen to send one).

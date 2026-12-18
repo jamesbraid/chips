@@ -124,8 +124,8 @@ pins on the IOC3: the IO7 schematic or a bare-board photograph, neither held. Th
 part: a `hinv -vm` or `gfxinfo` of an Onyx 3000 printing the USB controller's PCI id, or the 007-4264-002 hardware
 path of that machine's keyboard resolved against its `/hw` listing.
 
-## Corrections this page makes
+## Notes on linked pages
 
 - [crosstown-ktown.md](../../devices/crosstown-ktown/README.md) cites the capture above by its title and says "second public Origin
-  3000 capture". The claim stands; the thread, date and the second pipe at `Xbrick/xtalk/11` are added there.
-- The Sysco repository labelled L1 letter `V` "V-brick". The letter is the CG-brick (Onyx 4), see question 2 row 5.
+  3000 capture". That claim stands; the thread, date and the second pipe at `Xbrick/xtalk/11` are recorded there.
+- The Sysco repository labels L1 letter `V` "V-brick". The letter is the CG-brick (Onyx 4), see question 2 row 5.

@@ -632,8 +632,7 @@ describes what software expects. None of it is a measurement of the chip.
   that returns 0; a write of 0 to `0x118` releases it) the PROM writes the module id into scratch register 1
   (`0x108`) bits 15:0, the serial into scratch register 0 (`0x100`) bits 47:0, and `0x7` into global parameters 1
   (`0x28`) bits 11:8. It skips all of this when scratch 0's
-  low 48 bits are already nonzero (established, `0x1fc257b8` to `0x1fc257e8`, IP35 PROM 6.210; the router unit page
-  said the low 16 bits and has been corrected).
+  low 48 bits are already nonzero (established, `0x1fc257b8` to `0x1fc257e8`, IP35 PROM 6.210).
 - **Router type, header names.** The public SN1 header (`v2.5.0`, `include/asm-ia64/sn/sn1/router.h`, lines 277
   and 278) names bits 23:20 of register `0x50` `RJC_POS_BITS`, "Router position bits". That supports the inferred
   step that the L1 `router` type setting drives them, because discovery treats bit 20 clear as MetaRouter and

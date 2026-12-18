@@ -493,7 +493,7 @@ Software expectation throughout: read from the compiled IRIX 6.5.30 IP35 kernel 
 PROM 6.210 payload by disassembly, symbol and relocation tables. It says what the software expects, not
 what the hardware does. Not independently reviewed. Only the strings `duplicate rack/bay exist for %M`,
 `Unknown bricktype` and `Pbrick`/`PEbrick` were re-checked in the 6.5.30 IP35 kernel; the other items
-below come from an earlier disassembly and were not re-derived.
+below come from a prior disassembly and were not re-derived.
 
 - **Letters.** `P` for the P-brick and `%` for the Origin 300 PE-brick. Both give module class `p`
   (`001pNN`) and the hardware-graph name `Pbrick`. The PROM records `P` heads as board type `0x72` and `%`

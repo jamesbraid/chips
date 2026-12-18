@@ -211,7 +211,7 @@ Physical routing from each slot to the board is still unknown.
 
 - **The Linux `d - 1` rule is the PIC branch only.** `pci-sgipic.c` in the linux-ip35 tree (last changed in 5fca4b63bdc5)
   uses `PCI_SLOT - 1` only when `is_pic` is set (lines 395 to 399; set to 1 at line 224, to 0 at line 315). The Fuel is
-  XBridge, so this does not apply, assuming its bridge goes through `bridge_probe` (inferred from the function names). This corrects the Linux bullet in section B. Software expectation.
+  XBridge, so this does not apply, assuming its bridge goes through `bridge_probe` (inferred from the function names). Software expectation.
 - **Linux XBridge and Bridge rule.** `pci-xtalk-bridge.c` in the linux-sn2 tree (commit bf4afc53b77a), lines 703 and 704:
   input `slot` for pins A and C, `slot ^ 4` for pins B and D. That is the default; board overrides were not checked.
   The B and D case was added in 2634e5a651e7. Software expectation.

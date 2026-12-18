@@ -186,7 +186,7 @@ OpenBSD IP35 code, the IRIX 6.5.30 IP35 kernel, the 6.5.30 flash updater and the
   readers (0xc0000000000636ac, 0xc0000000000644c8). Nothing decodes SysClkDiv, SCClkDiv or the tap.
 - Inferred (the call site is established): the second reader (0xc0000000000644c8) is called from the system-call code at
   0xc0000000002e2ec8, after running on the target processor. That is the selector-1200 path, which copies out the live Config word and, if asked, the
-  node's 80-byte flash block (inferred from the earlier IRIX 6.5 call's layout and the pool-word census above). It is the
+  node's 80-byte flash block (inferred from the IRIX 6.5 call's layout and the pool-word census above). It is the
   least invasive route to the real values: see the test below.
 - Established, negative: OpenBSD `sys/arch/sgi/sgi/ip27_machdep.c` (2df91d80c104) reads no flash block on IP35, and its
   CPU speed and cache clock come from the firmware's processor records (`sginode.c:260-274`); the Linux `refs/linux-ip35`

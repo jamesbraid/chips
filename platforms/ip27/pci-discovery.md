@@ -131,7 +131,7 @@ it takes are the guests. The IP30 hint comment says the same for slot 4 (request
 (source text). Which physical Origin 200 board traces carry the stolen lines is not given: **unknown**.
 Release invariance of the marking: two 6.5.x releases show it, the 6.5.7m source and the shipped 6.5.30 kernel object
 (`sn00_vmc`, read in the object), so it is not a single-release reading. The 6.5.22 object was not read. The 6.5.7m source
-cannot count as its own second release, and the earlier wording that it did is withdrawn.
+cannot count as its own second release.
 
 On the real board the host and guest slot numbers are taken to share one Bridge slot's request, grant and interrupt lines
 (**inferred** from the driver header's explanation; the datasheet's wording "on the real board those two share one Bridge

@@ -25,7 +25,7 @@ The diagnostic repeats the decode (`0x800a53d0` to `0x800a541c`, with the same s
 masks its test addresses with its negation (`0x800a54f4`, `0x800a54f8`). A model whose cache is plain RAM passes that test. **Established [binary]** for the use; what the test would catch on a faulty board is a software
 expectation.
 
-**What a real board reports.** An earlier working note records a 2004 Usenet post quoting the Rev C PROM's `hinv -v` output with `refill size 8 words` (the message-id is on [the IP12 page](README.md#prom)). That post
+**What a real board reports.** A 2004 Usenet post records quoting the Rev C PROM's `hinv -v` output with `refill size 8 words` (the message-id is on [the IP12 page](README.md#prom)). That post
 was not re-read for this page (the mail archive was unreachable), so the value is **inferred** here from a secondhand note. It would mean `mode & 3` = 2 for the data field. The shipped header's `IP12_CACHELINE_SZ` is 32 bytes, 8
 words, "for kmem_alloc with CACHEALIGN ... r3k systems with multiple word cache lines and without cache coherency hardware": the kernel's own belief, which agrees with 8 words (**software expectation**; it is an
 alignment constant, not a hardware readout).

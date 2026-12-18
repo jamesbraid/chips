@@ -40,8 +40,7 @@ straight to the expansion module's NI connection.
 NUMAlink ports 2 to 5. The module does not work on ports 1, 6, 7 or 8. The product-description
 chapters give the reason: ports 2 to 5 carry USB signals, and the module has no external USB port, so
 it talks to the L2 controller through the NUMAlink module's port and USB hub (`007-4499-001` p. 48,
-`007-4499-002` p. 52). An earlier version of this page said the guides give no reason. The
-restriction is also on the [NUMAlink module page](origin300-numalink-module.md).
+`007-4499-002` p. 52). The restriction is also on the [NUMAlink module page](origin300-numalink-module.md).
 
 ## Chip composition and PCI heads
 
@@ -98,7 +97,7 @@ and contents are not given in the guide, so they are unknown.
 
 **Unknown.** Rail sequencing, reset masks, hot-plug timing and power-good feedback; the guide gives none. Whether the module's chips keep their state across a main-power cycle; would be settled by a register read before and after a cycle on a real module.
 
-**Software expectation, carried from an earlier reading of the selected L1 1.44.0 image (not re-derived here).** An outer command reply can report success without the remote controller having answered, and the local power handler separates a reported completion from an operation error; neither shows an electrical transition.
+**Software expectation, carried from a prior reading of the selected L1 1.44.0 image (not re-derived here).** An outer command reply can report success without the remote controller having answered, and the local power handler separates a reported completion from an operation error; neither shows an electrical transition.
 
 ## What the stock PROM expects of the module
 

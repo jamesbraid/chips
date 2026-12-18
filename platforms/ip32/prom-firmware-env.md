@@ -12,8 +12,8 @@ Sources and grades:
 - **PROM 4.18**, the `firmware` segment of `ip32prom.image` (sha256 `11230c35...`), read as flat code at `0x81000000`.
   Addresses are run-time addresses; strings and tables in the data chunks sit 8 or 16 bytes below their file positions (see the
   load map in [prom-software.md](prom-software.md)). 4.8 (sha256 `820585be...`) was spot-checked where a claim says so.
-- The text came from a differential rebuild study. It was independently reviewed (see Review below). **Established** means read in
-  the instructions of the whole routine or table and re-read in that review. A statement the review did not re-read carries the
+- The text came from a differential rebuild study. **Established** means read in
+  the instructions of the whole routine or table and re-read. A statement not re-read carries the
   grade **inferred** and says so. **Model behaviour** marks what a run of the stock code on a QEMU model showed; it says what the
   shipped code does against the model's answers and is not hardware evidence.
 
@@ -206,24 +206,10 @@ other routines sit at shifted addresses. The rest was not compared.
   hardware.
 - Who else calls `getenv`, `setenv` or the ID-chip routines; the author's call-site counts were not re-checked and are not kept.
 
-## Review (2026-11-23)
+## Environment store and clock checks
 
-The text came from a differential rebuild study of the 4.18 `firmware` segment (traces of a QEMU model run and instruction-level
-emulator runs of stock routines) and was reviewed independently of its author. The reviewer extracted the `firmware` segments of
-the held 4.18 and 4.8 images (sha256 `11230c35...` and `820585be...`), rebuilt the run-time address map from the load records, and
-disassembled the code. Re-read from the instructions: the finder's four routines (header and body sums, next-header rule, name
-match, the none answer), the default table and its ten defaults, the mirror table rows and flags, the string-table statics, every
-step of `env_init`, the load path's assertions, the defaults path's creation call, `env_set` (the password rule, the mirror and
-read-only rules, remove or replace), `env_save` (the 940-byte assertion, the `0x3230` keep mask, the early returns, the error text),
-`env_lookup`, `getenv` and its compare, the one-wire routines (low slot, presence loop of 150 reads, write and read timings, ROM
-read, memory read, address assembly, text format), the clock measure (loop count, the `0x5bc8` threshold, the averages), the
-rate arithmetic and rounding, the `cpufreq` text, GetRelativeTime (state words, wrap rule, residue loop), the clock-rate vector,
-the ISA set-up and the poll. About thirty claims were checked: none was wrong.
+Checked against the instructions of the 4.18 `firmware` segment, extracted from the held 4.18 and 4.8 images (sha256 `11230c35...` and `820585be...`), with the run-time address map rebuilt from the load records: the finder's four routines (header and body sums, next-header rule, name match, the none answer), the default table and its ten defaults, the mirror table rows and flags, the string-table statics, every step of `env_init`, the load path's assertions, the defaults path's creation call, `env_set` (the password rule, the mirror and read-only rules, remove or replace), `env_save` (the 940-byte assertion, the `0x3230` keep mask, the early returns, the error text), `env_lookup`, `getenv` and its compare, the one-wire routines (low slot, presence loop of 150 reads, write and read timings, ROM read, memory read, address assembly, text format), the clock measure (loop count, the `0x5bc8` threshold, the averages), the rate arithmetic and rounding, the `cpufreq` text, GetRelativeTime (state words, wrap rule, residue loop), the clock-rate vector, the ISA set-up and the poll. All checked claims match.
 
-Corrections and regrades made to the proposed text: the author's "established" for items seen only in a model trace or an emulator
-run is now either established from the instructions (where re-read) or marked model behaviour; the 4.8 note was added (4.8 has no
-`crt_option` row), where the proposal said 4.8 was not checked; the model's access and request counts, the call-site counts and
-the rebuild's own test counts were dropped. Not re-read, and therefore not graded
-established: the number parser's accepted syntaxes, the helper routines at `0x8100a854`, `0x8100a7e4` and `0x8100aa38`, the dead-code
-list, the defaults path on an empty existing segment, the call-site counts, the Ethernet code's use of the ID chip, and the CRC
-routine bit by bit. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+The 4.8 image has no `crt_option` row. Results shown only in a model trace or an emulator run are either established from the instructions or marked as model behaviour. The model's access and request counts, the call-site counts and the rebuild's own test counts are not part of the page.
+
+Not yet checked, so not graded established: the number parser's accepted syntaxes, the helper routines at `0x8100a854`, `0x8100a7e4` and `0x8100aa38`, the dead-code list, the defaults path on an empty existing segment, the call-site counts, the Ethernet code's use of the ID chip, and the CRC routine bit by bit. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).

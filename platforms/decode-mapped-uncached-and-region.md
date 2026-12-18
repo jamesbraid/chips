@@ -214,9 +214,9 @@ the Bedrock header comment; no chip document). What is not shown: whether the Hu
 Bedrock header says no; the Hub has no such statement, **U**), and whether a Hub CALIAS access to a node whose bit is clear faults
 (the Linux comment says so; **I**, route: a cached load of low memory with the node-0 bit clear, on a machine).
 
-### 2.4 Where the earlier disagreement lands
+### 2.4 Where the datasheet statements disagree
 
-Three earlier datasheet statements read as a conflict. They are not about the same chip:
+Three datasheet statements read as a conflict. They are not about the same chip:
 
 - "Node zero must be present in the Hub's region-present register or cached-alias accesses fault" is a Hub statement and is
   supported (Linux comment, IRIX forcing bit 0, both **I** for the hardware).

@@ -16,7 +16,7 @@ In an Origin 350 compute module the published block diagram draws one PIC on a 2
 - No separate crossbar chip is drawn in either module. The drawing is a product block diagram: it shows neither the
   package boundaries nor the widget numbers, so it neither proves nor excludes that the crossbar function lives in the
   PIC package.
-- The same guide's text on the Bedrock (printed p. 119, from a prior note, not re-read here) describes the Bedrock's own
+- The same guide's text on the Bedrock (printed p. 119, not re-read here) describes the Bedrock's own
   central crossbar, I/O interface and local block, which is a different crossbar from the PIC-side one.
 
 Chip-level pages for the same machines: [PIC](../../devices/pic/README.md), [PXBOW and the crossbar family](../../devices/xbow/family.md),
@@ -36,7 +36,7 @@ The 2009 OpenBSD dmesg of a real Origin 350 (part 5 of the OpenBSD on SGI series
 
 Nothing here is a statement about silicon: the headers and tables are driver classifications. The OpenBSD header's
 "two widget headers" is one chip with two register sets, not two independently enumerated XIO widget numbers. The public
-OpenBSD Origin 350 boot report (OpenBSD on SGI, part 5, 2009; carried from a prior note, not re-read here) shows the
+OpenBSD Origin 350 boot report (OpenBSD on SGI, part 5, 2009; not re-read here) shows the
 software bus `xbow0` attaching a Bedrock of revision 3, then one PIC (`xbridge0`) at widget 15, revision 3, with two PCI
 buses under it, both printed as bus 0. It reports no crossbar widget separate from the PIC. Tezro inventories print PICs at widgets 11 and 15
 ([Tezro topology](../ip35/tezro-io-topology.md)).
@@ -55,4 +55,4 @@ buses under it, both printed as bus 0. It reports no crossbar widget separate fr
 - Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `arch/ia64/sn/include/xtalk/xbow.h`; Linux 2.4
   `8ef7d46c94d54ae907217463caf30ad4de88211b`: `arch/ia64/sn/io/cdl.c`.
 - OpenBSD SGI `2df91d80c104636deeef8124252ddd5951b55fbf`: `sys/arch/sgi/xbow/xbowdevs.h`, `xbridge.c`.
-- OpenBSD on SGI, part 5, 2009 (Origin 350 dmesg). Carried from a prior note.
+- OpenBSD on SGI, part 5, 2009 (Origin 350 dmesg).

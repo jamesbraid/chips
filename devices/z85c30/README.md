@@ -340,4 +340,4 @@ or `0x09` on the mouse channel); the point-high wording; and the reset section n
 (FIFO enable clear). Added read register 5 as an **inferred** entry. The specification is silent on how write register 7 prime is reached and
 on which read register returns it, so those two stay **inferred** from the shipped code; the QEMU model needs both for the PROM's lamp helper
 and for IRIX's probe, and needs a control-port write to register 8 to transmit. Details are on the
-[IP20 serial page](../../platforms/ip20/serial.md#review-2026-11-23).
+[IP20 serial page](../../platforms/ip20/serial.md#chip-layout-and-port-checks).

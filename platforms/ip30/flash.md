@@ -121,7 +121,7 @@ The first-stage copy of the same code sits near `0x9fc0eedc`; the main-stage add
   byte is `0x80`. The tick rate is not measured. If the counter runs at the 12.5 MHz the public OpenBSD HEART driver uses, the program deadline is 12,500 ticks, about 1 ms per halfword,
   and the erase deadline 50,000,000 ticks, about 4 s. These are software timeouts, not operation durations. **inferred** (rate) on **software expectation** (constants). The time-out
   values in time units stay unknown without a measured counter rate.
-- **The "Write timeout" message and `-3` (an earlier reading, not re-derived).** The stock PROM's "Write timeout" message follows a `-3` program result. That result is also returned when
+- **The "Write timeout" message and `-3` (not re-derived).** The stock PROM's "Write timeout" message follows a `-3` program result. That result is also returned when
   the ready status is anything other than `0x80`, so the message does not by itself show that the deadline expired; a status read of all ones, as from a bus with no device answering,
   gives it at once.
 - **Write enable and side bits (established; meaning inferred).** The routine at `0x9fc60e14` first reads the Bridge control word at physical `0x1f000024` (widget 15) and ORs in bit 31, `FLASH_WR_EN`,
@@ -136,8 +136,8 @@ The first-stage copy of the same code sits near `0x9fc0eedc`; the main-stage add
   The append of an entry (word 0, then the data) and the compress pass were not re-read in the binary; the environment page's description rests on source.
 - **Where the PDS lives for each probe outcome (software expectation).** The header writer (`0x1fc622b4`) builds the destination from the recorded flash base plus `0xf0000`, in the
   uncached `0x9000000000000000` window, and passes the 24-byte header as twelve halfwords with program command `0x4040`. After a successful primary probe the destination is physical
-  `0x1fcf0000`; after two failed probes the recorded base is `0x1fe00000` and the destination is `0x1fef0000`. An earlier reading says the PROM first examines the 64 KiB at that address
-  with 64-bit reads, erases block 15 when any word is not all ones and writes the header only to a blank block. The header write and the base arithmetic were checked in the listing; the blank test and the erase branch were not.
+  `0x1fcf0000`; after two failed probes the recorded base is `0x1fe00000` and the destination is `0x1fef0000`. The PROM first examines the 64 KiB at that address
+  with 64-bit reads, erases block 15 when any word is not all ones, and writes the header only to a blank block. The header write and the base arithmetic were checked in the listing; the blank test and the erase branch were not.
 - **Unknown here:** the erase and program time-outs in time units, the meaning of the pins, and what the PROM does on a verify failure beyond printing "verify failure at flash address 0x%x".
 
 ### The owner's installed PROM headers

@@ -52,7 +52,7 @@ header's, as in [devices/bedrock_md/registers.md](../../devices/bedrock_md/regis
 | 13 | directory configuration `+0x7c0000` | value read earlier, ORed with 3 (premium format and ignore directory ECC) (`0x1fc664b8`) | probes run without directory ECC | established |
 | 14 | eight size probes | directory-carrier writes and reads at 64 MiB steps, no data-RAM access (the probe page); **no delay and no `sync` between the stores in rows 12 and 13 and the first probe** | sizes each bank | established |
 | 15 | **final layout**: memory configuration, word F | per-bank enables and sizes from the probes (`0x1fc666a8`) | the layout everything later sees | established |
-| 16 | directory configuration | the value from row 13 with bit 1 cleared, bit 0 set or cleared by the premium or standard outcome (`0x1fc666b0`, earlier page) | directory ECC back on, format chosen | established |
+| 16 | directory configuration | the value from row 13 with bit 1 cleared, bit 0 set or cleared by the premium or standard outcome (`0x1fc666b0`, see [the bank configuration page](prom-md-config.md)) | directory ECC back on, format chosen | established |
 | 17 | **refresh control again**, `+0x7a0000`, by `0x1fc2d044` | unless a populated lane holds a 1 GiB bank, or a 512 MiB bank whose lane flag (bit `8l+3`) is clear, the interval is doubled to 15.62 microseconds (`15620 * clock / 1e9`) | relaxes refresh for smaller DIMMs | established for the code; the reading of the lane flag as DRAM width is the register header's, and the PROM's own text calls it premium or standard, so it is **inferred** |
 | 18 | quick bank test: data ECC ignore `+0x7e0000` set to 1 and directory ECC ignore `+0x7c0000` bit 1 set, both saved and restored (`0x1fc56f50`, `0x1fc56f6c`) | around the first test of each bank | writes to RAM with ECC checking off | established for the stores; "first data access" is inferred |
 | 19 | bank-swap (bits 33:32), failed-bank disables | see [prom-md-config.md](prom-md-config.md); none on a clean boot with bank 0 good | | established |
@@ -97,5 +97,5 @@ header's, as in [devices/bedrock_md/registers.md](../../devices/bedrock_md/regis
 | Unknown | Route |
 |---|---|
 | Whether rows 6 to 9 are needed before the word, or after | a Bedrock memory controller specification, or a trace of a real node's first accesses to the window at `+0x30000000` (neither held) |
-| The meaning of each bit of the commands in rows 6 and 9 | the controller specification; the earlier page's JEDEC reading stands as inferred |
+| The meaning of each bit of the commands in rows 6 and 9 | the controller specification; the JEDEC reading is inferred |
 | The first data-RAM access and whether the PROM's RAM copy relies on bank 0 being cleared first | read the quick bank test and the copy routine (`0x1fc56e98`, `0x1fc65204`) |

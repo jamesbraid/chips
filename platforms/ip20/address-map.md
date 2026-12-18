@@ -82,11 +82,11 @@ differs in the items listed afterwards.
 
 | Item | 4.0.5D (read) | 4.0.5G | Later source |
 |---|---|---|---|
-| Memory-clear DMA | One run from `0x08000000` for the full total. A total above 256 MiB crosses `0x18000000` into the reserved region. | First run clamped to 256 MiB, a second at `0x20000000` for the rest (earlier comparison, not re-read) | Same as 4.0.5G |
-| Address test length | Whole total (`0xbfc02f30` call at `0xbfc00afc`) | Clamped to 256 MiB (earlier comparison) | Not read |
+| Memory-clear DMA | One run from `0x08000000` for the full total. A total above 256 MiB crosses `0x18000000` into the reserved region. | First run clamped to 256 MiB, a second at `0x20000000` for the rest (not re-read) | Same as 4.0.5G |
+| Address test length | Whole total (`0xbfc02f30` call at `0xbfc00afc`) | Clamped to 256 MiB | Not read |
 | `rpss_divider` | Not written (relies on reset `0x0104`) | Not recorded in the comparison | Written `0x0104` |
-| Graphics-reset and DMA test code | None | New helper at `0xbfc07cd8` writes `cpuctrl0` (clears `0x40000`, sets or clears `snoop_en`), `dma_ctl` ← `0x2000400d`, zeroes `dma_gio_mask`/`dma_gio_sub` (earlier comparison) | Not read |
-| Reset routine, `cpuctrl1`, memory timings, `lb_time`, `cpu_time` | As above | Same values (earlier comparison) | Same |
+| Graphics-reset and DMA test code | None | New helper at `0xbfc07cd8` writes `cpuctrl0` (clears `0x40000`, sets or clears `snoop_en`), `dma_ctl` ← `0x2000400d`, zeroes `dma_gio_mask`/`dma_gio_sub` | Not read |
+| Reset routine, `cpuctrl1`, memory timings, `lb_time`, `cpu_time` | As above | Same values | Same |
 
 The helper's message prints "Big Endian" right after clearing bit `0x40000` of `cpuctrl0`. That agrees with the IRIX header and the MC
 specification, where bit 18 is the little-endian select and bit 19 the warm reset (the Linux header names bit 17 `LENDIAN` and bit 18 a
@@ -103,12 +103,12 @@ See [the MC open list](../../devices/mc/README.md#open) and [questions/ip20-prom
   reading the IP20 PROM's and the IRIX Entry driver's uses of that byte (the PROM probe at `0x1f3f0000`, and the kernel's per-board
   record) and, for the value a stock board gives, a read from a real Entry board, which the project does not have.
 
-## Review (2026-11-23)
+## Address map checks
 
-Independent evidence review of `f2d9873e` (this page and the questions page), with the MC page commits `d6723f08` and `b6b9bf88`. Outcome in brief; the full table is on the [MC page](../../devices/mc/README.md#review-2026-11-23).
+Checked against the specification's CPU memory map (page 22) and matching: the `0x00000000` alias of `0x08000000` (512 KiB), the 256 MiB low window and the 256 MiB high window `0x20000000` to `0x2fffffff`. The specification allows 512 MiB in total. The "384 MiB" cap on the high window comes from the kernel; the PROM does not enforce it (it places four 128 MiB banks to `0x2fffffff`).
 
-- Address map entries checked against the specification's CPU memory map (page 22): confirmed, including the `0x00000000` alias of `0x08000000` (512 KiB), the 256 MiB low window and the 256 MiB high window `0x20000000` to `0x2fffffff`. The specification allows 512 MiB in total; the "384 MiB" cap on the high window comes from the kernel and the PROM does not enforce it (it places four 128 MiB banks to `0x2fffffff`).
-- The `0x18000000` row: the Usenet failure at `GioErrorAddr: 18000000` is the PROM's address test, not the memory-clear fill (see the MC page); the row's cause stays `inferred` and now names the address test.
-- The PROM's MC set-up order (steps 3 to 6): confirmed against the listing; step 6 reads the RPSS counter, as the page says. The `cpuctrl0` word in step 3 has bits 16 to 19 clear (big-endian).
-- The 4.0.5G column is the earlier comparison's statement; the image was not available to this review, so it is unverified.
-- The `interrupts.md` page now appears in `platforms/README.md` (index regenerated).
+The `0x18000000` row: the Usenet failure at `GioErrorAddr: 18000000` is the PROM's address test, not the memory-clear fill (see the MC page). The row's cause stays `inferred` and names the address test.
+
+The PROM's MC set-up order (steps 3 to 6) matches the listing; step 6 reads the RPSS counter, as the page says. The `cpuctrl0` word in step 3 has bits 16 to 19 clear (big-endian). The full table is on the [MC page](../../devices/mc/README.md).
+
+The 4.0.5G column has not been checked against its image; its statement is unverified.

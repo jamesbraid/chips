@@ -274,23 +274,21 @@ result to `0x04bc`. On a store that is already valid, nothing else changes.
 3. Whether the module system controller's 2 KiB NVRAM carries anything the PROMs read as environment.
 4. The IO6 PROM's variable table in releases other than the shipped image (IRIX 6.5.7 software, source not cited, differs by the last two rows).
 
-## Review
+## Checked against the IO6 image
 
-Independent review against the IO6 image (`io6prom.img`, segment `io6prom`, read in Ghidra as a flat image at `0x11c00000`, decompiles checked against
-objdump) and IRIX software (source not cited). Confirmed, grades unchanged unless noted:
+Checked against the IO6 image (`io6prom.img`, segment `io6prom`, read in Ghidra as a flat image at `0x11c00000`, decompiles checked against
+objdump) and IRIX software (source not cited). Checked and matching:
 
 - Layout. All 42 rows of the shipped variable table (48-byte rows: name, default pointer, offset, length) match the page's offsets and lengths,
   including `console` at `0x0f` (2 bytes), the checksum at `0x04bc`, the restart block at `0x046f` and the added `dumpdev` and `tg0mode`. Defaults match
   (`console` `d`, `AutoLoad` `N`, `dbgtty` `/dev/tty/ioc30`, `nonstop` `0`, `scsihostid` `00`, `volume` `80`, `rbaud` `19200`).
 - Checksum (`0x11c799e0`). Seed `0xa5` (`-0x5b` as a signed char), offsets `0x0e` to `0x7fd0`, XOR skipped at `0x04bc` and `0x046f`, rotate left one
-  bit applied at every offset including the skipped ones; the result is stored at `0x04bc` last. Matches.
+  bit applied at every offset including the skipped ones; the result is stored at `0x04bc` last.
 - Validity (`0x11c7a32c`): revision byte at `0x0e` equals 4 and the checksum matches, tried twice. Reinitialise (`0x11c81b40`): message, every table row
   from its default (the two password rows from the empty string's neighbourhood, so empty), `0xff` to `0x7fcb`, revision 4, checksum. Writer
-  (`0x11c7bfe8`): ascending bytes, the field length with no NUL test, checksum updater (`0x11c7bf20`) last. All match.
+  (`0x11c7bfe8`): ascending bytes, the field length with no NUL test, checksum updater (`0x11c7bf20`) last.
 - Worked examples, recomputed with an independent script: smallest store `g` `0x90`, `d` `0x9c`; reset store `0xef` with `d`, `0xe3` after `setenv console g`,
   `0xef` again after `d`, and the delta rule gives the same. All reproduce. The page's "106 non-zero bytes" counts the checksum byte (105 plus it).
+- Flash-log header writer (`0x1fc0ab68`): a 28-byte erased header, `PLOG` at `+0x10`, version 1 at `+0x14`, sequence at `+0x18`.
 
-Corrected: the second `console` byte. The shipped writer copies the field length from the argument pointer, and the setenv command passes the
-parsed argument, so the byte after `d` is the stale byte after its NUL in the token list, not necessarily `00` (a claim elsewhere that it is always `64 00`
-holds only for `resetenv` and the reinitialise pass, whose default string `d`, NUL is in the image). The page's "unknown" stands, now with the source of the byte named.
-The slave-copy exclusion in the shipped image starts at `0x3926`, not `0x3885`. The flash-log header writer (`0x1fc0ab68`) was read: 28-byte erased header, `PLOG` at `+0x10`, version 1 at `+0x14`, sequence at `+0x18`. Not re-read: the node PROM's NVRAM reads, the log entry code and the module controller store.
+Not yet checked: the node PROM's NVRAM reads, the log entry code and the module controller store.

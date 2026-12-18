@@ -126,13 +126,8 @@ What the kernel does with the size: `config_cache` stores it in `boot_sidcache_s
 [questions/ip20-prom-software.md](../../questions/ip20-prom-software.md); the board-fact unknowns above (secondary line size,
 whether an R4000PC shipped, the strapped primary line size) are listed in [questions/ip20-gio.md](../../questions/ip20-gio.md).
 
-## Review (2026-11-23)
+## CPU speed and memory bank checks
 
-Independent review of commits 25505d6d (this page) and the bank-count edits it made to `address-map.md` and `devices/mc/README.md`, against
-both PROM images (capstone disassembly cross-read with `objdump` tables; Ghidra was not run), the MC spec, the Owner's Guide and the public
-IRIX source. Outcome: the CPU-speed measurement (table `0xbfc53d80` in 4.0.5D and `0xbfc5ac30` in 4.0.5G, range 20 to 400, ten retries,
-75 MHz fallback, 20 ticks for 50 MHz), three SIMM groups A/B/C (the failed-SIMM loop bound 3 at `0xbfc032dc`, letter `'C' - bank`, the
-`simm_map[3][4]` table in the public library source, Owner's Guide p. 45), the 4 MiB minimum (MC spec p. 16) and 384 MiB maximum confirmed;
-corrected here: the Owner's Guide page numbers (p. 145 and pp. 172–173, not p. 144 and p. 176), and the clock facts now say which rest on the
-MC spec and which on the public IRIX source alone. The R4000SC 8 + 8 KiB and 1 MiB figures remain `observed`/`established` as graded (hardware
-reports and the manual). Unverified: the primary and secondary line sizes and whether an R4000PC shipped (kept in the questions page).
+Checked against both PROM images (capstone disassembly cross-read with `objdump` tables; Ghidra was not run), the MC spec, the Owner's Guide and the public IRIX source, and matching: the CPU-speed measurement (table `0xbfc53d80` in 4.0.5D and `0xbfc5ac30` in 4.0.5G, range 20 to 400, ten retries, 75 MHz fallback, 20 ticks for 50 MHz); three SIMM groups A/B/C (the failed-SIMM loop bound 3 at `0xbfc032dc`, letter `'C' - bank`, the `simm_map[3][4]` table in the public library source, Owner's Guide p. 45); the 4 MiB minimum (MC spec p. 16) and 384 MiB maximum.
+
+The Owner's Guide pages are p. 145 and pp. 172–173. Clock facts are marked by source: which rest on the MC spec and which on the public IRIX source alone. The R4000SC 8 + 8 KiB and 1 MiB figures stay `observed`/`established` as graded (hardware reports and the manual). Not yet checked: the primary and secondary line sizes and whether an R4000PC shipped (kept in the questions page).

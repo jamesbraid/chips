@@ -212,13 +212,10 @@ A model needs no per-slot interrupt source for the first boards it supports: one
 Filed in [questions/ip20-gio.md](../../questions/ip20-gio.md): whether the real MC faults on a graphics-window read with no board (the PROM
 code path is traced above), the status bit for reserved-region accesses, behaviour of `0x1f800000`–`0x1f9fffff`, and the GIO clock.
 
-## Review (2026-11-23)
+## GIO slot, ID and error checks
 
-Independent review of commit 5fe25777 (this page and `questions/ip20-gio.md`), done against the 4.0.5D and 4.0.5G images (disassembled
-with capstone and cross-read with `objdump` tables; Ghidra was not run), the GIO spec v1.1 and MC spec held in the document cache,
-NetBSD `gioreg.h`/`gio.c`, and the public IRIX source. Outcome: the slot windows, ID word layout, probe sequences and addresses, the
-`cpuctrl1` value `0x1016` (at `0xbfc004a4` in both PROMs) and the error-register bits confirmed; additions in this commit: the exact
-per-slot window statement, the NetBSD macro discrepancy, the both-PROM absence scan, the 4.0.5G probe addresses, the traced
-no-graphics path with a headless answer, and labels on the two facts that rest on public IRIX source alone (the bus-error pin on a read
-and interrupt-only on a write, the `sysinit` exception hooking). Not re-checked: IP12 statements, the GR2/LG1 initialisation beyond the
-probes, interrupt bit numbers (reviewed in the routing table page).
+Checked against the 4.0.5D and 4.0.5G images (disassembled with capstone and cross-read with `objdump` tables; Ghidra was not run), the GIO spec v1.1 and MC spec held in the document cache, NetBSD `gioreg.h`/`gio.c`, and the public IRIX source, and matching: the slot windows, ID word layout, probe sequences and addresses, the `cpuctrl1` value `0x1016` (at `0xbfc004a4` in both PROMs) and the error-register bits.
+
+Facts that rest on the public IRIX source alone are labelled: the bus-error pin on a read and interrupt-only on a write, and the `sysinit` exception hooking.
+
+Not yet checked: IP12 statements, the GR2/LG1 initialisation beyond the probes, and interrupt bit numbers (the routing table page checks them).

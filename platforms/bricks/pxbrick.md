@@ -313,7 +313,7 @@ value, so neither is imported here. The mapping from these codes to the PX-brick
 Software expectation throughout: read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock PROM
 6.210 payload by disassembly, symbol and relocation tables. It says what the software expects, not what the
 hardware does. Not independently reviewed. Only the strings `PXbrick` and `Unknown bricktype` were re-checked in the
-6.5.30 IP35 kernel; the rest comes from an earlier disassembly and was not re-derived.
+6.5.30 IP35 kernel; the rest comes from a prior disassembly and was not re-derived.
 
 - **Letters.** `#` is the PX-brick letter, and `E` converts to it. The module class is `p` (`001pNN`), the
   hardware-graph name is `PXbrick`, the PROM board type is `0x76` and the PROM expects 600 MHz on the I/O

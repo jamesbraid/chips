@@ -276,7 +276,7 @@ the count, and tests no done flag.** So the interrupt-on-completion bit (w0 bit 
   frames: 0 to 252 used, 253 to 255 never used), and the guest keeps receiving but never transmits again. A re-initialisation
   (`+0x3c` 7 then 4) rebuilds the ring and the count and the same wall arrives 253 descriptors later. The public NetBSD driver agrees that
   the hardware does not tag sent descriptors (`sq_txring_hpc1`: when idle it reclaims up to `+0x10` and restarts at `+0x10`).
-  The earlier suggestion on the HPC1 page to clear bit 30 on a completed transmit was wrong for IRIX and is withdrawn there.
+  IRIX does not clear bit 30 on a completed transmit.
 - **Register contract the three software stacks rely on** (software expectation; hardware rules are **inferred**):
   - `+0x10` (next descriptor): on fetching a descriptor the HPC loads that descriptor's w2 here. After the chain stops at an end-of-chain
     descriptor X, `+0x10` is X's w2 (the descriptor *after* X, even though it was never posted). NetBSD and PROM 4.0.5D reclaim and restart
@@ -391,19 +391,16 @@ Also in [questions/ip20-ethernet.md](../../questions/ip20-ethernet.md).
   software expectation is read. Route: a read of those registers after a short transmit burst on a real board, planned per the repository rules.
 - PROM 4.0.5G's transmit reclaim (not compared with 4.0.5D).
 
-## Review (2026-11-23)
+## Register contract checks
 
-Examined revision `1b211b59` of this page against the same objects it cites: `if_ec2.o` (sha256 `b2da4407...6dc9f`) and both PROM images
-(4.0.5D `e6e1f1ed...f97f82f`, 4.0.5G `ae35c097...939bd`), disassembled whole with the retools toolchain's MIPS objdump (the Ghidra scripts
-were not run), plus the NetBSD `if_sq.c` and `hpcreg.h` copies and the Seeq data book pages 4-5 and 4-6. Scope: register window and byte
-lane, reset and presence probe, control byte and gap, station address, receive layout and completion bit, and the register accesses of
-each stack. Not re-checked: the Z85C30 carrier test, transmit padding and the interrupt routing of the PROM.
+Checked against `if_ec2.o` (sha256 `b2da4407...6dc9f`) and both PROM images (4.0.5D `e6e1f1ed...f97f82f`, 4.0.5G `ae35c097...939bd`), disassembled whole with the retools toolchain's MIPS objdump (the Ghidra scripts were not run), plus the NetBSD `if_sq.c` and `hpcreg.h` copies and the Seeq data book pages 4-5 and 4-6. Scope: register window and byte lane, reset and presence probe, control byte and gap, station address, receive layout and completion bit, and the register accesses of each stack. Not yet checked: the Z85C30 carrier test, transmit padding and the interrupt routing of the PROM.
 
-Confirmed from the code: the window at `+0x100 + 4n` with word accesses and the byte in bits 7:0; registers 0, 1 and 5 as the only
-host reads besides the probe; the `+0x3c` sequences (IRIX 7 then 4, PROM 5 then 4, probe 1 then 0) and the `0x80` transmit status read;
-`0x37` for IRIX and 4.0.5G against `0x10` for 4.0.5D; the gap arithmetic; NVRAM bytes 250 to 255 with the `0x08` first-byte test and the
-`eaddr_ok` prefixes; the two-lead-byte, no-FCS, one-status-byte layout with counts `0x632` and `0x5ed`; bit 31 as the polled flag.
+Checked and matching the code: the window at `+0x100 + 4n` with word accesses and the byte in bits 7:0; registers 0, 1 and 5 as the only host reads besides the probe; the `+0x3c` sequences (IRIX 7 then 4, PROM 5 then 4, probe 1 then 0) and the `0x80` transmit status read; `0x37` for IRIX and 4.0.5G against `0x10` for 4.0.5D; the gap arithmetic; NVRAM bytes 250 to 255 with the `0x08` first-byte test and the `eaddr_ok` prefixes; the two-lead-byte, no-FCS, one-status-byte layout with counts `0x632` and `0x5ed`; bit 31 as the polled flag.
 
-Corrected in the follow-up commit: the completion-bit statement now says software expectation and keeps the hardware rule inferred; a
-second reset after 4.0.5G's attach-time `0x37` write makes its effective control byte unknown (new open question); the gap tunable is
-stored back clamped; the `+0x3c = 0xc` write and the counter-restart toggle were missing from the interrupt and register-read lists.
+Corrections:
+
+- The completion-bit statement is a software expectation; the hardware rule stays inferred.
+- The gap tunable is stored back clamped.
+- The `+0x3c = 0xc` write and the counter-restart toggle are in the interrupt and register-read lists.
+
+Open: after a second reset that follows 4.0.5G's attach-time `0x37` write, the effective control byte is unknown.

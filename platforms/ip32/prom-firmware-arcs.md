@@ -8,8 +8,7 @@ calls are on [prom-firmware-memory.md](prom-firmware-memory.md); the serial driv
 [prom-firmware-console.md](prom-firmware-console.md). This page adds what those leave out.
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`),
-run-time addresses. **Established** means read in the instructions and re-read in review; **inferred** means read but not re-read in
-review, or a reading of what a value means; **model behaviour** is what a run on a QEMU model showed. 4.8 was not read for this page.
+run-time addresses. **Established** means read in the instructions and re-read; **inferred** means read but not re-read, or a reading of what a value means; **model behaviour** is what a run on a QEMU model showed. 4.8 was not read for this page.
 ARCS entry names, `IP32k.c` and assertion texts are taken from the strings and the vector; other routine names are descriptive.
 
 Module ranges, for orientation: the I/O entries `0x8100e900` to `0x8100f640`, the file table, idle poll and control entry
@@ -66,7 +65,7 @@ node and previous tail sit at `0x81060a60` to `0x81060a6c`.
   The sibling, child and driver words are zeroed, the parent word set and the node appended as the last child of the parent (a
   parent of 0 links nowhere: the root is made this way). Returns the node.
 - **DeleteComponent**, **SaveConfiguration** (`0x8100c3a0`, prints `CRASH calling cpu_savecfg` and spins) and the searches by type,
-  key and class are read but not re-read in review (inferred). The type search is depth first, node then children then peers; a
+  key and class are read but not re-read (inferred). The type search is depth first, node then children then peers; a
   routine the earlier notes call a search by key counts nodes of a given type; the class search writes up to 16 results to a table
   at `0x81072f78` with its count at `0x81072fb8` and does not check the end.
 
@@ -142,7 +141,7 @@ would call themselves. Not run on a model.
 
 ## Path names
 
-**Grammar** (inferred: read, not re-read in review): `name(n,n,n)name(n)...rest` is a keyword, an open bracket, up to three decimal or
+**Grammar** (inferred: read, not re-read): `name(n,n,n)name(n)...rest` is a keyword, an open bracket, up to three decimal or
 `0x` hex numbers separated by commas (each optional), a close bracket; several such tokens; then anything. `parse_one_component`
 (`0x8100f848`) splits `name(n)`: the first `(` and the first `)` after it must bound one number, else it reports no token and
 leaves the text as the rest.
@@ -237,21 +236,10 @@ through the panic routine when none).
 - What reads the two control-request variables at `0x81061788` and `0x81061824`.
 - Whether the second copy of the root and CPU builders (`IP32.c` strings, `0x81023664`) is dead; see [prom-software.md](prom-software.md).
 
-## Review (2026-11-23)
+## Install records, nodes and device names
 
-The text came from a differential rebuild study (request traces of a QEMU model run and comparisons of stock routines run under an
-instruction-level emulator on generated inputs) and was reviewed independently of its author. The reviewer re-read from the 4.18
-instructions: the install-record table (eight tag-1 routines in order, three tag-0 records), the node layout and AddChild (the
-parameter-block version and revision halfwords, the `0x38` allocation, the `0x24`-byte copy, the identifier length and address, the
-data pointer, the driver word through SetKey), the serial installer's two components, the alias strings and table, the 30-row
-device-name table in full, the restart block (signature, size, fields, chain head, the first-block flag routine and its return),
-the halt stubs and their vector offsets, Open's argument checks and its mode table (modes 0 to 6), the system-id stores, `device_ioctl`'s
-request codes and stores, the file table size and the `0x400` buffer. About twenty claims were checked: none was wrong.
+Checked against the 4.18 instructions: the install-record table (eight tag-1 routines in order, three tag-0 records), the node layout and AddChild (the parameter-block version and revision halfwords, the `0x38` allocation, the `0x24`-byte copy, the identifier length and address, the data pointer, the driver word through SetKey), the serial installer's two components, the alias strings and table, the 30-row device-name table, the restart block (signature, size, fields, chain head, the first-block flag routine and its return), the halt stubs and their vector offsets, Open's argument checks and mode table (modes 0 to 6), the system-id stores, `device_ioctl`'s request codes and stores, and the file table size and the `0x400` buffer. All checked claims match.
 
-Corrections and regrades: the module map's names are not used where they mislead (`SetKey` stores the driver entry; the
-"is it a terminal" query answers whether the node is the display); results shown only in a model trace or an emulator run are now graded
-from the code or marked model behaviour. The author's replay-fixture names and counts, the list of what the rebuild does differently
-and the request-number first-run log were dropped. Not re-read, so graded inferred: the path grammar and the component search, the
-resolver, the registered device names, the file-entry layout, the mode and error code lists, Read, Write, Close, Seek and the other
-I/O entries, DeleteComponent and the searches, the board's identifier strings and cache keys, and the idle poll's body. Open items
-are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+Module map names are not used where they mislead: `SetKey` stores the driver entry, and the "is it a terminal" query answers whether the node is the display. Results shown only in a model trace or an emulator run are graded from the code or marked as model behaviour.
+
+Not yet checked, so graded **inferred**: the path grammar and the component search, the resolver, the registered device names, the file-entry layout, the mode and error code lists, Read, Write, Close, Seek and the other I/O entries, DeleteComponent and the searches, the board's identifier strings and cache keys, and the idle poll's body. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).

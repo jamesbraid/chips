@@ -179,7 +179,7 @@ Racks, bays and counts differ from the 3000 family, so it has its own rules.
 | D-bricks | D-brick2, TP900, TP9100, TP9400 and TP9500 are listed; the site guide also names a D-brick (up to 12 drives) | established, 3900 guide p. 44; 3900 site guide p. 17 |
 | G-bricks | 1 to 16 InfiniteReality pipes (G-brick holds one or two pipes, 18U); 1 to 8 InfinitePerformance pipes (V-brick holds one or two V12 boards). A system has one kind of graphics, not both | established, 3900 guide pp. 173 to 176 and 184 |
 | Power bays | up to 2 per rack; in the 512-processor figure each compute rack and each router rack has two, at the bottom | established, 3900 site guide p. 33 (note to the power table, maximum 2 per rack); Cx partitioning p. 5 (figure) |
-| L2 controller | required, a rack-level controller (3900 site guide p. 19; 3900 guide p. 42). That it is "one per rack" is an earlier reading of this page; the two sources name the controller without a count | established, 3900 site guide p. 19; 3900 guide p. 42 |
+| L2 controller | required, a rack-level controller (3900 site guide p. 19; 3900 guide p. 42). The two sources name the controller without a count | established, 3900 site guide p. 19; 3900 guide p. 42 |
 | Maximum processors | 512 in one system image, and clusters beyond that | established, 3900 guide p. 38 |
 
 ### The 3900 ladder
@@ -209,7 +209,7 @@ excludes I/O and storage racks. All **established**.
 
 ### Router cabling above four Cx-bricks
 
-Superseded by [Origin 3900 router cabling](origin3900-cabling.md): the connector numbers are the router port numbers (A=1, F=6, G=7, H=8), the brick-level graph at 4 to 32 Cx-bricks is drawn in the Cx partitioning guide's Chapter 2, and the PROM's port rules are replayed there. The rows below keep what they said when written.
+For the connector numbers (the router port numbers, A=1, F=6, G=7, H=8), the brick-level graph at 4 to 32 Cx-bricks, which the Cx partitioning guide's Chapter 2 draws, and the PROM's port rules, which are replayed there, use [Origin 3900 router cabling](origin3900-cabling.md). The rows below are not updated to that page.
 
 Question: which router port joins which brick, per size. **No retained manual prints it.** The 3900 guide, the Cx
 partitioning guide and the Cx-brick addendum give the facts below; their figures draw bricks and not cables, and the
@@ -393,7 +393,7 @@ established unless marked):
     the Config guide (p. 93) give 1 to 16 compute racks, 1 to 8 I/O racks and at most 8 I/O bricks per I/O rack, which
     is 64. A reference guide whose document number was not recorded gives 64 in its Origin 3800 table (printed p. 25)
     and 128 in its Onyx 3800 table (p. 27, which also gives 64 C-bricks at 512 processors). Established for each
-    statement; unknown which is right. The 64 in `007-3601-002` was taken from an earlier reading and not re-read here.
+    statement; unknown which is right. The 64 in `007-3601-002` was not re-read here.
 
 ## Unknown, and what settles it
 

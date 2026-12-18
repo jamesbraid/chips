@@ -7,10 +7,10 @@ drives the MACE i2c controller to configure two video chips and loads timing tab
 [devices/mace/README.md](../../devices/mace/README.md).
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`), flat code at `0x81000000`, run-time addresses. 4.8 (sha256 `820585be...`)
-was checked only for the presence of the same strings, and for the display and keyboard routines on their own pages. **Established** means read in the instructions and re-read in review. **Inferred** means
-a reading of what a value means, or code read but not re-read in review. **Model behaviour** is what a run of the shipped code on a QEMU model showed; it is not hardware evidence.
+was checked only for the presence of the same strings, and for the display and keyboard routines on their own pages. **Established** means read in the instructions and re-read. **Inferred** means
+a reading of what a value means, or code read but not re-read. **Model behaviour** is what a run of the shipped code on a QEMU model showed; it is not hardware evidence.
 
-The text came from a differential rebuild study and was independently reviewed (see Review below).
+The text came from a differential rebuild study.
 
 # Part 1: the monitor and flat-panel buses (`0x810101e0` to `0x81011898`)
 
@@ -35,7 +35,7 @@ the panel stop does not); a one bit `2`, `0`, then `2` again once SCL has been s
   between the SCL wait and the acknowledge reads; the panel copy does not.
 - **Start and stop**: DDC start `0x81010694` (returns 0), DDC stop `0x8101079c` (returns 0), panel start `0x810106ec` (returns 1), panel stop `0x81010804`.
 - **Reading a byte** (DDC `0x81010eb4`, panel `0x81010fb8`): SCL low with SDA released, then per bit release SCL, wait for it, sample, SCL low. The DDC copy then sends an acknowledge and returns 0; the panel copy sends a not-acknowledge
-  and returns 1. **Inferred**: the byte routines were read but not re-read in review, and no model run reaches a byte read because no device answers.
+  and returns 1. **Inferred**: the byte routines were read but not re-read, and no model run reaches a byte read because no device answers.
 
 ## Monitor scan, `0x810101e0` (established)
 
@@ -133,17 +133,20 @@ The tables are changed in place and the changes stay; a second call ORs again.
 - **A chip whose probe register is not in its table makes the routine read through a null entry pointer.** Both tables hold their probe registers, so this does not happen with the shipped tables. Established.
 - **Reading a PROM string past a null.** The routine at `0x81002708` calls the equal-text routine on a string pointer that is null when `videostatus` is unset; the guard is the test on the stored word, so no read happens. Not a defect; recorded because the guard looks absent in a quick read.
 
-## Not re-read in review
+## Not yet checked
 
 The byte-read routines of both buses, the brightness-down, register-write and mode-line routines, the read-back commands, the MACE video block loader and the register read, send and write routines of Part 2 (they were read once).
 
-## Review (2026-11-23)
+## Monitor, panel and expander checks
 
-The text came from a differential rebuild study of the 4.18 `firmware` segment (a QEMU model trace, a replay of the recorded register accesses, and instruction-level emulator runs of stock routines) and was reviewed independently of its author. The reviewer extracted the `firmware` segments of the held 4.18 and 4.8 images
-(sha256 `11230c35...` and `820585be...`), rebuilt the run-time map from the load records, and disassembled the code. Re-read from the instructions: the monitor scan and EDID header check, the panel probe and its id mapping and strings, the `0x7f` probe, the DDC and panel send-byte routines (retry counts, delays, acknowledge polls), the SCL waits and their
-messages and gating word, the DDC start and stop (including the extra 5 us), the panel-on routine and its sequence, the expander read-modify-write routines, the command interface dispatch and its bound, the four variable lookups and their codes, `apply_av_timing` from entry to exit (all seven steps), the genlock routing, the register-table search,
-the chip descriptors, and the MACE controller's wait, after-byte and take-the-bus routines. About thirty claims were checked.
+Checked against the 4.18 `firmware` segment, extracted from the held 4.18 and 4.8 images (sha256 `11230c35...` and `820585be...`), with the run-time map rebuilt from the load records: the monitor scan and EDID header check, the panel probe and its id mapping and strings, the `0x7f` probe, the DDC and panel send-byte routines (retry counts, delays, acknowledge polls), the SCL waits and their messages and gating word, the DDC start and stop (including the extra 5 us), the panel-on routine and its sequence, the expander read-modify-write routines, the command interface dispatch and its bound, the four variable lookups and their codes, `apply_av_timing` from entry to exit (all seven steps), the genlock routing, the register-table search, the chip descriptors, and the MACE controller's wait, after-byte and take-the-bus routines. All checked claims match.
 
-Corrections and regrades to the proposed text: the brightness and register-writing routines are graded inferred (read once), not established; the stored word at `0x810557c4` and the panel "wait" are described by what they are, the result of the `0x7f` probe; the chip at `0x88` is probed by a read of its current register (probe register -2), where the proposal said so but did not
-give the descriptor layout, now added; the replay test and its access counts were dropped (they are a property of the rebuild, not of the shipped code); the observation that nothing calls the command interface was confirmed by searching the whole segment for the address as a call, an immediate and a data word. The polarity of the GBE i2c registers, and the byte-read routines, are open.
-Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+Corrections:
+
+- The brightness and register-writing routines are graded **inferred** (read once), not established.
+- The stored word at `0x810557c4` and the panel "wait" are described as what they are: the result of the `0x7f` probe.
+- The chip at `0x88` is probed by a read of its current register (probe register -2). Its descriptor layout is given on the page.
+- Nothing calls the command interface: confirmed by searching the whole segment for the address as a call, an immediate and a data word.
+- The replay test and its access counts are not part of the page; they are a property of the rebuild, not of the shipped code.
+
+The polarity of the GBE i2c registers, and the byte-read routines, are open. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).

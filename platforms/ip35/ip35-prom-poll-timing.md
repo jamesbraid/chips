@@ -73,11 +73,11 @@ capture. Addresses are 6.210 image addresses. Nothing was run.
    - Memory latency. The only published figure is 175 ns for a local cache-line read (SGI 3000 Family Reference Guide, page 28).
      A register inside the processor interface skips the memory controller, so its latency should be lower (inferred, not established).
    Resulting marker-wait window: 200,000 x (6 fetches + 1 load). With free fetches and 175 ns loads it is 35 ms; with 160 ns
-   fetches it is about 0.23 s (inferred). The earlier estimate of "tens of milliseconds" counted the load alone.
+   fetches it is about 0.23 s (inferred). An estimate of "tens of milliseconds" counted the load alone.
 
 5. **Skew the reset barrier tolerates. Established for the count, inferred for the margin.**
    Between a processor's own clear of scratch 1 (0x1fc007ec) and the master's release store (0x1fc01278, inside the routine at
-   0x1fc0125c; earlier pages name the routine start) the master executes at least 124 instructions: 27 from 0x1fc007f0 to 0x1fc00858,
+   0x1fc0125c; other pages name the routine start) the master executes at least 124 instructions: 27 from 0x1fc007f0 to 0x1fc00858,
    36 from 0x1fc0085c to 0x1fc008e8, at least 32 inside the call at 0x1fc01a24, 15 for the election on interface 0 slot A
    (0x1fc01284 to 0x1fc012bc), 6 from 0x1fc008ec to 0x1fc00900 and 8 from 0x1fc0125c to 0x1fc01278, plus the call at 0x1fc01580
    (not counted). Each is an uncached fetch at the reset flash timing. A processor can miss the release only if its clear lags the master

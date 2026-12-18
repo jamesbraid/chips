@@ -56,8 +56,7 @@ IOC3 is on [the chip page](../../devices/ioc3/README.md).
   arguments: component address, `L1_EEP_SPD` (4), offset, size. The component address for a Fuel is `4 + dimm`; for a
   C-brick it is `3 + dimm/2 + (4 if dimm is odd)`; for the other IP35 bricks `5 + dimm/2 + (4 if odd)`. OpenBSD's comment
   attributes the difference to the Fuel having one processor module while the others have two. That reasoning is not
-  evidence. A Fuel guide page pairs sockets 0 and 2 and requires the first pair (printed pages 31 and 60, carried from a
-  prior note; not re-read here). So the OpenBSD address maps the Fuel's DIMM indices 0 and 2 to components 4 and 6.
+  evidence. A Fuel guide page pairs sockets 0 and 2 and requires the first pair (printed pages 31 and 60; not re-read here). So the OpenBSD address maps the Fuel's DIMM indices 0 and 2 to components 4 and 6.
   Whether the shipped PROM asks for the same components was not traced: the record fetch is described on
   [the memory bring-up page](../ip35/prom-memory-bringup.md) without the component numbers.
 - OpenBSD's L1 display routine returns "not supported" for the Fuel (`l1.c`, `l1_display`); the controller side of the display

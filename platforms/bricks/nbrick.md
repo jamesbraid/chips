@@ -86,7 +86,7 @@ or B faces the C-brick, or which board serves which connector pair. The drawing 
 right and Graphics pipe 0 to 3 on the left, with XIO cables attaching to the C-brick's II DNET connector on the right
 side and IR graphics cables on the left side (`N-brick Overview p. 6`).
 
-The earlier reading of this brick as a passive cable concentrator is withdrawn: the owner's guide names no ASIC in it, the
+This brick is not a passive cable concentrator: the owner's guide names no ASIC in it, the
 addendum says it "functions purely to connect IR graphics pipes with C-bricks" with "no additional PCI or XIO
 capabilities", and the L1 `ioport` description covers only the C-, I-, P- and X-brick (`007-4240-002 p. 248`), but the
 overview prints the four chips. The guest-visible consequences are in the IRIX section below.

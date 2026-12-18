@@ -88,7 +88,7 @@ by fixed offset.
 
 ## 3. What the Fuel's controller answers to request 8 (established, L1 1.44.0 package 1)
 
-The earlier reading that the Fuel asks for "the system serial number" is correct as a request code but the reply is not a serial: the Fuel's controller
+The Fuel asks for "the system serial number" as a request code, but the reply is not a serial: the Fuel's controller
 (board type `A`, the type the PROM maps `IP34` to) installs a hook that answers request 8 with the Ethernet address text from a dedicated I2C EEPROM
 named `MAC` (the controller's record 1: bus selector 2, wire address `0xa0`, 512 bytes). The twelve hex digits (no separators) are returned for the
 zero argument the handler passes; the colon form `xx:xx:xx:xx:xx:xx` sits in a second buffer and is not returned to this request. The text is loaded once per
@@ -112,7 +112,7 @@ of a board area at EEPROM `0x18`, 0x58 bytes, checksum at EEPROM `0x6f`), so a h
   request `0x0006`, component 1, area 2.
 - Software expectation (loaded BASEIO PROM): its diagnostic caller passes the IOC3 MicroLAN (base + `0x30`) and GPIO (base + `0x34`) registers
   to a one-wire Ethernet-address reader that accepts a custom DS2501 `0x91` branch with Read Memory `0xf0 00 00` CRC checks. On diagnostic failure
-  it returns status `0x7f` without consulting L1 or `OSLoadOptions`. The older claim that the PROM reads widget-15 NIC `0xb0` is withdrawn.
+  it returns status `0x7f` without consulting L1 or `OSLoadOptions`.
 - Inferred: the Origin 200 station address part is on the IOC3 MicroLAN, separate from the Bridge identity connection; SGI's Origin 2000
   BaseIO diagram draws separate IOC3 and Bridge NICs with no family code or page payload. Unknown: a real IO8's identity-part route and whether
   it has one; would be settled by an identified revision-2 drawing or a register or ROM capture.

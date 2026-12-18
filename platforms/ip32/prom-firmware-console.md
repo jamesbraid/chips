@@ -8,8 +8,7 @@ menu's handlers and the monitor commands are on [prom-software.md](prom-software
 variable handling in detail, and the text the menu path emits.
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`),
-run-time addresses. **Established** means read in the instructions and re-read in review. **Inferred** means read but not re-read in
-review, or a reading of what a value means; such a statement says so. **Model behaviour** is what a run on a QEMU model showed
+run-time addresses. **Established** means read in the instructions and re-read. **Inferred** means read but not re-read, or a reading of what a value means; such a statement says so. **Model behaviour** is what a run on a QEMU model showed
 (console set to `d`, AutoLoad `No`), not hardware evidence. 4.8 was not read for this page.
 
 ## Ports and registers (established)
@@ -88,7 +87,7 @@ component's key (`+0x10`), adds a peripheral under it (class 6, type `0x24`, fla
 version 1, revision 10, no identifier) and stores the driver entry as the peripheral's driver (`+0x30`, through `0x8100bf24`). A
 failed add asserts (`n16c550Ctlr` line 621, `n16c550Per` line 625).
 
-## Console input ring and raw output (inferred: not re-read in review)
+## Console input ring and raw output (inferred: not re-read)
 
 One ring per port, `0x40c` bytes: `+0` flags (1 pass control characters, 2 output held by XOFF, 4 raw), `+4` write cursor, `+8` read
 cursor, `+0xc` 1024 data bytes. Put stores at the write cursor and advances with wrap; the ring is full when the advanced cursor equals the
@@ -165,7 +164,7 @@ the saved context.
 After the define, in order: Start System (flags 0), Install System Software (2), Run Diagnostics (2), Recover System (2), Enter Command
 Monitor (2), Select Keyboard Layout (4, inferred: not re-read). Handlers are listed on [prom-software.md](prom-software.md).
 
-**Runner** (inferred: read in a first pass, not re-read in review). It decides text or graphical (the adapter count is non-zero, `nogui`
+**Runner** (inferred: read, not re-read). It decides text or graphical (the adapter count is non-zero, `nogui`
 does not start with `y`, and the console reports "display") and switches the console to graphical mode when it is. It then draws
 (first time, and after every handler return and every refused or empty choice on the text menu), reads a selection, calls the
 handler (a password item first needs the password check) and leaves the menu on a non-zero answer.
@@ -197,19 +196,10 @@ menu.\n` (`0x8105357c`), `Please enter a number between 1 and %d.\n` (`0x8105359
 - The paths not entered on a model: ioctl, read status, the baud step-up, the receive handler and ring put and get, the raw writers,
   the break and error paths, `timeout_arm`, signal raise and dispatch, the menu's signal handler and the graphical forms.
 
-## Review (2026-11-23)
+## Serial port and menu checks
 
-The text came from a differential rebuild study (a transcript and request trace of a QEMU model run, and comparisons of stock routines
-run under an instruction-level emulator against the rebuild) and was reviewed independently of its author. The reviewer re-read from
-the 4.18 instructions: the register addresses and the port table, the hardware initialisation (stores and their order, both
-divisor computations), the baud table, the next-higher and validate routines, the speed selection
-(the variable choice, the `d2` swap, the defaults `0x2580` and `0x4b0`), the receive routine (status bits, messages, `0x100 | byte`),
-the transmit routine and the raw transmit, the dispatch table and its eight cases, the two tree nodes' fields (class, type, flags,
-version, identifier, key, asserts), the signal table's layout and range checks, the power-on routine and its checks, the autoboot
-check, the menu loop's call order, the lamp argument, the signal handler, the diskless flag, the menu structure, the password flags set by
-the define, and all the strings above. About twenty-five claims were checked: none was wrong.
+Checked against the 4.18 instructions: the register addresses and port table, the hardware initialisation (stores and their order, both divisor computations), the baud table, the next-higher and validate routines, the speed selection (the variable choice, the `d2` swap, the defaults `0x2580` and `0x4b0`), the receive routine (status bits, messages, `0x100 | byte`), the transmit routine and the raw transmit, the dispatch table and its eight cases, the two tree nodes' fields (class, type, flags, version, identifier, key, asserts), the signal table's layout and range checks, the power-on routine and its checks, the autoboot check, the menu loop's call order, the lamp argument, the signal handler, the diskless flag, the menu structure, the password flags set by the define, and all the strings above. All checked claims match.
 
-Corrections and regrades: results shown only in a model transcript or an emulator run are now graded from the code or marked model
-behaviour; the author's rebuild module names, test scenario counts and the verification section were dropped. Not re-read, so graded inferred: the ring and receive handler,
-the open, ioctl, read, status and init routines, the raw writers, the timeout, the start walk and the menu runner and its drawing.
-Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+Results shown only in a model transcript or an emulator run are graded from the code or marked as model behaviour.
+
+Not yet checked, so graded **inferred**: the ring and receive handler, the open, ioctl, read, status and init routines, the raw writers, the timeout, the start walk, and the menu runner and its drawing. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).

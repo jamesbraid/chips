@@ -62,8 +62,7 @@ by an exact `name=` match. All of this is **established** (PROM create and updat
 **On mismatch** (established, `0x8100a710`): a segment with a bad header or bad body checksum is simply not found. The
 PROM then builds the default list in memory and writes a fresh `0x3f0` segment at `0xbfc04000` (`0x8100ac80`). Every
 variable is lost, including `passwd_key` and `netpasswd_key`. The same happens when a valid segment's first body byte
-is zero (an empty store). That is the failure an earlier emulator write hit: changing `console` in the body without
-recomputing the body checksum made the segment unfindable and the PROM wrote the defaults back.
+is zero (an empty store). Changing `console` in the body without recomputing the body checksum makes the segment unfindable, and the PROM writes the defaults back.
 
 ## Defaults and what the PROM reads
 
@@ -179,25 +178,15 @@ checked against a store the stock PROM wrote on an emulator (identical bytes), a
 - The calendar clock's 114 or 242 user-RAM bytes are not used by this PROM for the environment; no use of them by this
   PROM was found, and the kernel's reader of them is separate (see [devices/mace/README.md](../../devices/mace/README.md)).
 
-## Review
+## Checks against the shipped image
 
-Independent review against the shipped `ip32prom.image` (6.5.30 media; read in Ghidra as a flat image with file offset 0 at `0x80ff6cf8`, the base the
-console-input page uses, which also puts the variable table at the page's `0x810552f4` region) and the image's own factory segments. Confirmed, grades
-unchanged unless noted:
+Checked against the shipped `ip32prom.image` (6.5.30 media; read in Ghidra as a flat image with file offset 0 at `0x80ff6cf8`, the base the console-input page uses, which also puts the variable table at the page's `0x810552f4` region) and the image's own factory segments. Matching, with the grades above unchanged unless noted:
 
-- Header checksum (`0x81025614`): requires 256-byte alignment, `SHDR` at offset 8, length a multiple of 4, and the sixteen words from offset 0 to
-  `0x3c` summing to zero mod 2^32. Body checksum (`0x81025594`): the words from `0x40` to the end rounded up to 4, including the last, sum to zero.
-  Both hold for the four factory segments of this image and for its `env` segment (`0x400` bytes, empty body, name length 3, version length 3).
-- Create (`0x810394d0`) and update (`0x810396f0`): header words `0x00` to `0x38` written, then the header checksum word, then the body from the stack
-  pool, then the body checksum word last; length is the body rounded to 4 plus `0x44`; update rereads and writes the existing header back unchanged.
-  Matches the append order in the page. The pool is a stack buffer that is not cleared, so the tail is stale.
-- Variable table: 26 rows (name, default pointer, zero), ten with defaults in the page's order; the `netaddr` default string sits 8 bytes above its
-  pointer in the file (the shifted data block the page mentions). The keep rule in the rebuild (`0x8100aa64`: keep a name that is in the stored segment or
-  the default table, or any exact name with `-p`; drop it when it is being set to empty) matches the page.
-- Worked examples, recomputed with an independent script from the layout and the ten defaults: header checksum word `ce14138e` (sum of the fifteen words
-  `0x31ebec72`); body checksum `c11fb2ba` (body words sum `0x3ee04d46`); after `setenv console d` with a zero tail, `4d562687` (sum `0xb2a9d979`). All reproduce,
-  and both sums verify to zero over the assembled segment.
+- Header checksum (`0x81025614`): requires 256-byte alignment, `SHDR` at offset 8, length a multiple of 4, and the sixteen words from offset 0 to `0x3c` summing to zero mod 2^32. Body checksum (`0x81025594`): the words from `0x40` to the end rounded up to 4, including the last, sum to zero. Both hold for the four factory segments of this image and for its `env` segment (`0x400` bytes, empty body, name length 3, version length 3).
+- Create (`0x810394d0`) and update (`0x810396f0`): header words `0x00` to `0x38` written, then the header checksum word, then the body from the stack pool, then the body checksum word last; length is the body rounded to 4 plus `0x44`; update rereads and writes the existing header back unchanged. This matches the append order in the page. The pool is a stack buffer that is not cleared, so the tail is stale.
+- Variable table: 26 rows (name, default pointer, zero), ten with defaults in the page's order. The `netaddr` default string sits 8 bytes above its pointer in the file (the shifted data block the page mentions). The keep rule in the rebuild (`0x8100aa64`: keep a name that is in the stored segment or the default table, or any exact name with `-p`; drop it when it is being set to empty) matches the page.
+- Worked examples, recomputed with an independent script from the layout and the ten defaults: header checksum word `ce14138e` (sum of the fifteen words `0x31ebec72`); body checksum `c11fb2ba` (body words sum `0x3ee04d46`); after `setenv console d` with a zero tail, `4d562687` (sum `0xb2a9d979`). All reproduce, and both sums verify to zero over the assembled segment.
 
-Corrected: two grade labels the repository does not define (`observed`, `software expectation`) are now `inferred`. Not re-read in this review: the
-`setenv` command wrapper beyond the rebuild, the consumers' call sites, the kernel writer and the public-mirror dump the page cites (the local image's
-`env` segment is the empty factory one, so the "used machine" dump was not checked).
+Grades: two labels this section used, `observed` and `software expectation`, are not ratings the repository defines, so the facts they covered are **inferred**.
+
+Not yet checked: the `setenv` command wrapper beyond the rebuild, the consumers' call sites, the kernel writer, and the public-mirror dump the page cites (the local image's `env` segment is the empty factory one, so the "used machine" dump was not checked).

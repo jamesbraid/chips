@@ -16,7 +16,7 @@ manual for these parts is held, so register facts beyond what the binaries do re
   port, yet the same guide says the three internal Ultra2 bays "connect to the system board" through SCA connectors and that
   the machine "has an Ultra2 SCSI controller". Both can hold if the controller is a QLogic ISP1080 card on a PCI slot or an
   on-board ISP1080 that the table omits. The guide does not say which, and the firmware cannot tell the two apart (it sees a
-  PCI function either way). Unknown; the earlier "option PCI card" reading stays an inference. The 320 side was not re-read
+  PCI function either way). Unknown; "option PCI card" is an inference. The 320 side was not re-read
   here: the platform README's "option card" row for the 320 stands as it was.
 - A 540 or 320 with no SCSI part boots from IDE; the firmware lists IDE and SCSI factory boot entries separately.
 - An emulated machine can use an existing QLogic ISP model with a new `1077:1080` identity (and `1077:1240`), no option ROM,

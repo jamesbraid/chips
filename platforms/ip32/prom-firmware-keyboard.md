@@ -5,9 +5,9 @@ entry, and the keyboard layout lookup. How the PROM reacts when no device answer
 the MACE register layout is in [devices/mace/README.md](../../devices/mace/README.md). The segment layout is in [prom-software.md](prom-software.md).
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`), flat code at `0x81000000`, run-time addresses.
-4.8 (sha256 `820585be...`) was checked for the layout table only. **Established** means read in the instructions and re-read in review. **Inferred** means read but not re-read, or a reading of
+4.8 (sha256 `820585be...`) was checked for the layout table only. **Established** means read in the instructions and re-read. **Inferred** means read but not re-read, or a reading of
 what a value means. **Model behaviour** is what a run on a QEMU model showed (console `d`, AutoLoad `No`); it is not hardware evidence. The text came from a differential rebuild study
-(a model trace plus runs of the stock decoder and layout routines under an instruction-level emulator) and was independently reviewed (see Review).
+(a model trace plus runs of the stock decoder and layout routines under an instruction-level emulator).
 
 ## The ports (established)
 
@@ -65,14 +65,16 @@ GB 188 to 194, SE 195 to 216, DE 217 to 240, FR 241 to 266, BE 267 to 293, IT 29
 - **Each layout range starts two records before its own keys (inferred).** The range of DE begins with scancodes 91 and 113 whose plain strings are `0xa8` and NUL, followed by DE's own `^`, `<`, `q`...; the records for DE's own `+` and keypad `,`  (scancodes 91 and 113) sit at the start of the FR range, 241 and 242.
   If that is the cause, choosing DE gives the wrong keys for those two scancodes. The table was dumped and compared by scancode; the reading that this is a shipped data error rather than intent is **inferred**.
 
-## Not re-read in review
+## Not yet checked
 
 Open, read, poll, ioctl, read status, `poll_input`, `keyboard_port_init`'s timing, the decoder's string selection, and the mouse packet assembler. Open items: [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
 
-## Review (2026-11-23)
+## Keyboard port, probe and layout table checks
 
-The text came from a differential rebuild study and was reviewed independently of its author. The reviewer extracted the 4.18 and 4.8 `firmware` segments (sha256 `11230c35...`, `820585be...`) and disassembled the code. Re-read: the port addresses and the transmit sequence, the send and retry routine
-(poll counts, delays, the three re-sends, the `0xff`, `0xfe` and parity rules, the shift rule), both wait routines and their counts, both probes, `mouse_port_init`, `keyboard_port_init`, `set_leds`, the node installer, the driver dispatch table, `mouse_init` and `keyboard_init`, the layout lookup and every range of the layout table (both images). About twenty-five claims were checked.
+Checked against the 4.18 and 4.8 `firmware` segments (sha256 `11230c35...`, `820585be...`), disassembled: the port addresses and the transmit sequence, the send and retry routine (poll counts, delays, the three re-sends, the `0xff`, `0xfe` and parity rules, the shift rule), both wait routines and their counts, both probes, `mouse_port_init`, `keyboard_port_init`, `set_leds`, the node installer, the driver dispatch table, `mouse_init` and `keyboard_init`, the layout lookup, and every range of the layout table (both images). All checked claims match, with these corrections:
 
-Corrections to the proposal: the word at `0x81054260` is **not** zero (the entry stub stores 1, so the hook call runs, and it does nothing); the map has **142** halfwords, not 149; the map overrun is the fr_CH placeholder records, which the proposal also described as a separate "two records off" error (the second finding is kept as
-inferred); the record hook is run from the mouse init, not the table; statements about the decoder were downgraded to inferred.
+- The word at `0x81054260` is **not** zero. The entry stub stores 1, so the hook call runs, and it does nothing.
+- The map has **142** halfwords, not 149.
+- The map overrun comes from the fr_CH placeholder records. A separate finding that the table is two records off is **inferred**.
+- The record hook is run from the mouse init, not from the table.
+- Statements about the decoder are **inferred**.

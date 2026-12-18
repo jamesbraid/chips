@@ -85,7 +85,7 @@ diagnostic only (item 7). Nothing was run.
    What this adds: there is a row for the graphics part `0xc013` (credit 4, bits 15:12), for the PXBOW part `0xd100`
    (credit 4, bits 22:18, the same field as the plain crossbar `0x0000` and `0xd000` rows) and for the Bedrock part
    `0xc110` (credit 4, bits 15:13). That the credit goes into the widget's own control word is **inferred** from the
-   earlier page's reading of the link-reset routine (control write at `+0x24`); I found no `lui`/`addiu` or pointer
+   link-reset routine's control write at `+0x24`; I found no `lui`/`addiu` or pointer
    reference to the table's address in either build, so the consumer's indexing is **unknown** here. That the PROM carries a
    row for `0xc110` shows the PROM knows the part; it does not show that any code reads the hub's identity from hardware
    (no consumer of it was found, as [crosstalk-host-ends.md](../../devices/crosstalk/host-ends.md) records).

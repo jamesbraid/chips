@@ -8,8 +8,7 @@ or panic. The first stage's own sizing and bank programming are on [prom-memory.
 on [prom-firmware-start.md](prom-firmware-start.md).
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`),
-run-time addresses. **Established** means read in the instructions and re-read in review; **inferred** means read but not re-read in
-review, or a reading of what a value means; **model behaviour** is what a run on a QEMU model showed. The 4.8 segment was spot-checked
+run-time addresses. **Established** means read in the instructions and re-read; **inferred** means read but not re-read, or a reading of what a value means; **model behaviour** is what a run on a QEMU model showed. The 4.8 segment was spot-checked
 where stated.
 
 Ranges, for orientation: memory sizing `0x81003ce4` to `0x81003f04`; descriptors `0x81016410` to `0x81016950`; memory clear
@@ -60,7 +59,7 @@ stock boot): clear the head, call the initial FreeMemory builder, then `split_de
 `split_descriptor_type(0, 1, ExceptionBlock)`. Zero (a restart that kept RAM): rebuild the list from the one the ARCS vector already
 holds (inferred: not re-read).
 
-The editing routines were read but not re-read in review (inferred):
+The editing routines were read but not re-read (inferred):
 
 - **`add_free_descriptor(addr, pages, type)`** (`0x810167a8`; every insertion goes through it): returns 0 and does nothing for 0 pages;
   `page = (addr + 4095) >> 12`; an empty list or a base below the head's makes a new head; otherwise it walks and stops at the end or
@@ -126,7 +125,7 @@ loaded program may overwrite them to take exceptions. The SPB's adapter count is
 `0x810174d0`) returns 3.
 
 **Vector targets.** The firmware vector's 35 targets in the 4.18 source table, and the private vector's 13, are the lists on
-[prom-software.md](prom-software.md); both were re-read against the table bytes in this review and agree (entry 7 `0x81000578`,
+[prom-software.md](prom-software.md); both were re-read against the table bytes and agree (entry 7 `0x81000578`,
 34 `0x81004d18`; private entry 12 `0x81017e1c`). The role of private entries 1, 2 to 4, 8 and 11, and the meaning of the length `0x48`,
 need a program that reads them (a loader or kernel image run on a model): unknown from the firmware alone. In 4.8 the vector copy
 uses the same lengths (spot check of the `0x8c` constant).
@@ -172,21 +171,10 @@ uses the same lengths (spot check of the `0x8c` constant).
 - The roles of private vector entries 1, 2 to 4, 8 and 11, and of the parameter block's length `0x48`.
 - Whether a real transfer engine finishes each window before the next stage runs; the code waits only for the five-slot status.
 
-## Review (2026-11-23)
+## Memory size, descriptor and clear checks
 
-The text came from a differential rebuild study (request traces of a QEMU model run and comparisons of stock routines run under an
-instruction-level emulator on recorded inputs) and was reviewed independently of its author. The reviewer re-read from the 4.18
-instructions: the memory-size routine (the load order, the 32 and 128 MB rule, the equality skip), the initial FreeMemory builder and
-the three firmware range calls with their arguments, GetMemoryDescriptor and the magic, the first-start test in
-`init_memory_descriptors`, the memory clear (the start and length arguments, the `0x20000` chunking, the five stores and their
-offsets, the engine base word, the wait routine's shift, the stub's unreachable branch and the pending-bytes bit tests), the vector
-copy (both sizes, the six stores after `build_spb`), `build_spb` (every store and width), all 35 firmware-vector and 13
-private-vector words against the table, the assertion, panic and notice flows and their strings, `set_leds` and its stack leak,
-the four hardware helpers, `delay_us` and `delay_ms`, and the 4.8 sites named above. About thirty claims were checked: none was
-wrong.
+Checked against the 4.18 instructions: the memory-size routine (the load order, the 32 and 128 MB rule, the equality skip), the initial FreeMemory builder and the three firmware range calls with their arguments, GetMemoryDescriptor and the magic, the first-start test in `init_memory_descriptors`, the memory clear (the start and length arguments, the `0x20000` chunking, the five stores and their offsets, the engine base word, the wait routine's shift, the stub's unreachable branch and the pending-bytes bit tests), the vector copy (both sizes, the six stores after `build_spb`), `build_spb` (every store and width), all 35 firmware-vector and 13 private-vector words against the table, the assertion, panic and notice flows and their strings, `set_leds` and its stack leak, the four hardware helpers, `delay_us` and `delay_ms`, and the 4.8 sites. All checked claims match.
 
-Corrections and regrades: the descriptor type names start at `0x81052ddc`, after a dump format at `0x81052da4` (the proposal said the
-strings at `0x81052da4` name the types); everything shown only by a model trace or an emulator replay is now graded from the code or marked
-model behaviour; the author's fixture counts, module-map names and the verification section were dropped. Not re-read, so graded
-inferred: the three descriptor editing routines, the window mapping routine, the crash hooks, the small routines and the blink loops. Open
-items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+Corrections: the descriptor type names start at `0x81052ddc`, after a dump format at `0x81052da4`. Everything shown only by a model trace or an emulator replay is graded from the code or marked as model behaviour.
+
+Not yet checked, so graded **inferred**: the three descriptor editing routines, the window mapping routine, the crash hooks, the small routines and the blink loops. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).

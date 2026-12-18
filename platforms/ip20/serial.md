@@ -214,22 +214,12 @@ Indigo's connectors wire DCD, DTR and CTS is **unknown** (no schematic held); th
 Filed in [questions/ip20-serial.md](../../questions/ip20-serial.md): the clock pin, the third chip, the keyboard commands other than lamp,
 bell and reset, the purpose of the mouse channel's modem interrupts, the physical connector order and the chip part number.
 
-## Review (2026-11-23)
+## Chip layout and port checks
 
-Independent review against both PROMs, `zduart.o`, `keyboard.o`, `mouse.o`, `kern_kb.o`, `idev.o` and the Zilog specification. Ghidra was not
-available to the reviewer: addresses were read from a capstone listing of the PROM images and of the objects (relocations applied), so they are
-a cross-check of the page's addresses, not a second Ghidra pass.
+Checked against both PROMs, `zduart.o`, `keyboard.o`, `mouse.o`, `kern_kb.o`, `idev.o` and the Zilog specification. Addresses come from a capstone listing of the PROM images and of the objects (relocations applied), so they cross-check the page's addresses; Ghidra was not used.
 
-Confirmed from the code: the three chip blocks and byte offsets, the six-port table (`du_mouse_port` returns 0, `du_keyboard_port` 1,
-`.data` holds the twelve addresses at a stride of `0x88`), the console on `0xd13`/`0xd17`, the time-constant expression in `mips_du_config`
-and the PROM at `0xbfc17978` (both add `3672000`, signed or unsigned divide), the console bring-up list at `0xbfc023e0` (identical in 4.0.5G,
-shifted by `0x70`), the RS-422 select bits (bit 1 for the port compared against the variable that `du_init` sets to 3, bit 2 otherwise; clear
-selects RS-422 and sets RTS), the INT path test and both spin addresses, keyboard release bit 7, the lamp bits 6:3, the mouse packet layout,
-and `du_poll` visiting chips 0 and 1 only.
+Matching the code: the three chip blocks and byte offsets; the six-port table (`du_mouse_port` returns 0, `du_keyboard_port` 1, and `.data` holds the twelve addresses at a stride of `0x88`); the console on `0xd13`/`0xd17`; the time-constant expression in `mips_du_config` and the PROM at `0xbfc17978` (both add `3672000`, signed or unsigned divide); the console bring-up list at `0xbfc023e0` (identical in 4.0.5G, shifted by `0x70`); the RS-422 select bits (bit 1 for the port compared against the variable that `du_init` sets to 3, bit 2 otherwise; clear selects RS-422 and sets RTS); the INT path test and both spin addresses; keyboard release bit 7; the lamp bits 6:3; the mouse packet layout; and `du_poll` visiting chips 0 and 1 only.
 
-Corrected: the third-chip evidence (the PROM's port count), the keyboard handshake (`0xaa` is answered with `0x00`, not `0x80`) and the state
-byte's bit 7, the mouse line format (consumer followed, now established as IRIX's setting), a stale page number. Not settled by the
-specification: how write register 7 prime is reached (the data sheet's figure 18 shows write register 15 bit 0 as zero) and which read register
-returns it. NetBSD's `zs.c` calls the 3,672,000 Hz constant the PCLK pin input; the data sheet does not give the baud generator source bit's
-polarity, so the pin question in [questions/ip20-serial.md](../../questions/ip20-serial.md) stays open. The same `zs.c` lays out a chip as
-B control, B data, A control, A data with three pad bytes before each port, which agrees with the byte offsets here.
+Corrections: the third-chip evidence is the PROM's port count. The keyboard handshake answers `0xaa` with `0x00`, not `0x80`. The mouse line format is the setting IRIX follows, now established.
+
+Open: how write register 7 prime is reached (the data sheet's figure 18 shows write register 15 bit 0 as zero) and which read register returns it. NetBSD's `zs.c` calls the 3,672,000 Hz constant the PCLK pin input; the data sheet does not give the baud generator source bit's polarity, so the pin question in [questions/ip20-serial.md](../../questions/ip20-serial.md) stays open. The same `zs.c` lays out a chip as B control, B data, A control, A data with three pad bytes before each port, which agrees with the byte offsets here.

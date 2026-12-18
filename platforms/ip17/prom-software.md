@@ -4,9 +4,9 @@ This page records what the shipped Crimson PROM `SGI Version 4.0.3 Rev  IP17,  A
 of the label is unreadable), 524288 bytes, sha256 `46217a1c9a73f3e5eaec7eb955945ba4f5634c329e50063a7a08ddfa77d4ba33`. The image is
 listed in [prom-images.md](../../references/prom-images.md) and was fetched from the public PROM catalogue; the digest was checked
 after the download. It is read from the image alone, as MIPS code loaded at virtual `0xbfc00000` (image offset = address minus
-`0xbfc00000`). Addresses below are image addresses in that window. The earlier byte-order survey of this image is
-[byte-order.md](../../software/firmware/byte-order.md); this page re-checks it and goes further. Where the two differ, this page is
-the newer reading and the survey carries the corrections.
+`0xbfc00000`). Addresses below are image addresses in that window. A separate byte-order survey of this image is
+[byte-order.md](../../software/firmware/byte-order.md); this page checks it and goes further. Where the two differ, this page is
+the current reading.
 
 Grades: **established** (read in full in the disassembly), **inferred** (reasoned from a partial read, a name or a
 string), **unknown**. Disassembly is from the MIPS `objdump` in the toolchain container; the decompiler was not needed. Register

@@ -38,7 +38,7 @@ The tap rule is read from the code at `0x130c52e8` to `0x130c5340` and `0x130c58
 | R16K | 6, 7, 14, 15, 22, 23, 30, 31 | "undefined tap setting 0x%x" (the table sends each of these to one handler) |
 | R16K | 32 and above | not applied; the current value is shown again |
 
-Established (code and table read). So the printed tap `0x15` (21) of a 1 GHz R16000 is accepted by the editor, and only the R16K path ever writes bit 22; the earlier note that the flash updater never writes bit 22 fits this. The warning "invalid tap %d for R10K/R12K/R14K" has its own reference at `0x130c5c10`, reached from the check at `0x130c5aec` (value 32 or more); the path into that check was not traced, so when it fires is **unknown**, settled by tracing the callers of `0x130c5aec`. Nothing in this editor tests PRId. No check of Config0 against the processor's own PRId was found in the CPU PROM either; the CPU PROM's early check only compares the flashed word with the read-back word (above).
+Established (code and table read). So the printed tap `0x15` (21) of a 1 GHz R16000 is accepted by the editor, and only the R16K path ever writes bit 22; the flash updater never writing bit 22 fits this. The warning "invalid tap %d for R10K/R12K/R14K" has its own reference at `0x130c5c10`, reached from the check at `0x130c5aec` (value 32 or more); the path into that check was not traced, so when it fires is **unknown**, settled by tracing the callers of `0x130c5aec`. Nothing in this editor tests PRId. No check of Config0 against the processor's own PRId was found in the CPU PROM either; the CPU PROM's early check only compares the flashed word with the read-back word (above).
 
 ## The scan and the warning (established)
 

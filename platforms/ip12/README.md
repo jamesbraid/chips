@@ -2,7 +2,7 @@
 
 The first-generation Indigo CPU board, an R3000A with an R3010 FPU and external caches. The same board design, minus the graphics slot and the Indigo-only parts, is the Personal IRIS 4D/30 and 4D/35
 (with a VME bus instead of GIO option slots). IP12 is the board, 4D/3x and the R3000 Indigo are its products. Its memory and bus chip is the [PIC1](../../devices/pic1/README.md); there is no MC.
-Everything else is the Indigo parts list, so this page links the reviewed R4000 Indigo pages ([IP20](../ip20/README.md)) and records only differences.
+Everything else is the Indigo parts list, so this page links the R4000 Indigo pages ([IP20](../ip20/README.md)) and records only differences.
 
 Provenance tags: **[binary]** a shipped binary read here (the PROM, the IRIX 5.3 R3000-board objects, its field diagnostic); **[public]** a published document or public driver (the HP-1 schematic, GIO
 specification, NetBSD); **[source]** public IRIX source: none for this board (the public tree has no IP12 directory). The shipped IRIX 5.3 header `IP12.h` (a binary-side source, tagged [binary]) names most registers and bits; it is
@@ -327,13 +327,14 @@ So the return value is the number of counter 2 ticks that passed during 1026 ROM
 See [questions/ip12-pic1.md](../../questions/ip12-pic1.md). Not read for this page: the IRIX 5.3 Ethernet and audio drivers against their IP20 counterparts; the PROM's boot menu, environment and console selection; the
 CPU clock (NetBSD lists 30, 33 or 36 MHz [public]); the cache line size and tag format (the sizing and cleaning code above does not depend on them).
 
-## Review (2026-11-23)
+## Checked facts and open checks
 
-Independent review of this page (commit `f8d6ae80`) and the edits `59e969d3` made to the reviewed MC, INT2 and IP20 pages. Method and the register-level verdicts are on the [PIC1 page](../../devices/pic1/README.md#review-2026-11-23). Page-specific verdicts:
+Checked against the code and the PROM images, and matching:
 
-- **Board id word: CONFIRMED.** `is_hp1 0x5b14` reads `0x1fbd0000` and tests bit 15; `board_rev 0x5b3c` takes bits 14:12 without inversion; `is_hplc` is Indigo with revision 6 or more, `is_vip12` is not-Indigo with revision 7 or more.
-- **CPU interrupt numbering: CONFIRMED** from the dispatch table (records at `.data+0x70`, not `0x60`; fixed). The 8254 counter attribution is now backed by the INT2 acknowledge bits the two clock routines write.
-- **Address map: one WRONG row.** The PIC1 row listed `0x80008` as graphics DMA; it is the three-way mask register. Fixed. The other PIC1 offsets match the header. The HPC1 offsets, the HPC1 `+0xc0` store (`0xbfc0022c`, in the delay slot of the first probe branch) and the INT2 offsets match the code read.
-- **Differences by device.** Real-time clock: the IP12 kernel uses 32-bit word accesses at `+4n` (read in full); this is the same width IP20 software uses, not a difference (the dp8573a page now says so). Cycle counter: CONFIRMED. UNVERIFIED, not re-read: the SCSI flush check beyond `wd93dma_flush`,
-  the Ethernet and serial rows, the PROM's `+0xd0b` writes, the `GE` and `VR` names in the PROM tables, NVRAM access counts, and the schematic part table beyond sheets 6 and 8.
-- **PROM images: CONFIRMED** hashes and banners (Rev C Jul 9 1992, Rev D Mar 24 1992, 070-8086-002 Feb 14 1992). The Rev D banner date is earlier than Rev C's and the mirror's own version note names that file 070-0800-002; both are recorded in `references/prom-images.md`.
+- Board id word: `is_hp1` at `0x5b14` reads `0x1fbd0000` and tests bit 15; `board_rev` at `0x5b3c` takes bits 14:12 without inversion; `is_hplc` is Indigo with revision 6 or more, `is_vip12` is not-Indigo with revision 7 or more.
+- CPU interrupt numbering: the dispatch records are at `.data+0x70`. The 8254 counter attribution rests on the INT2 acknowledge bits that the two clock routines write.
+- Address map: the PIC1 offset `0x80008` is the three-way mask register, not graphics DMA. The other PIC1 offsets match the header. The HPC1 offsets, the HPC1 `+0xc0` store (`0xbfc0022c`, in the delay slot of the first probe branch) and the INT2 offsets match the code. The register-level checks are on the [PIC1 page](../../devices/pic1/README.md).
+- Real-time clock: the IP12 kernel uses 32-bit word accesses at `+4n`, the same width IP20 software uses, so this is not a difference (the dp8573a page says so). Cycle counter: matching.
+- PROM images: banners and hashes match Rev C (Jul 9 1992), Rev D (Mar 24 1992) and 070-8086-002 (Feb 14 1992). The Rev D banner date is earlier than Rev C's, and the mirror's version note names that file 070-0800-002. Both are recorded in `references/prom-images.md`.
+
+Not yet checked: the SCSI flush check beyond `wd93dma_flush`; the Ethernet and serial rows; the PROM's `+0xd0b` writes; the `GE` and `VR` names in the PROM tables; NVRAM access counts; and the schematic part table beyond sheets 6 and 8.

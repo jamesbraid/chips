@@ -2,7 +2,7 @@
 
 This page records what the system diagram and the rack layout figures of the published Origin 3000 manuals show about which C-brick connector carries I/O, and where the first I-brick sits, and what they leave open. The rack rules, cable lengths and the plans for two to four compute racks are in [the size ladder](size-ladder.md#io-rack-rules).
 
-Labels as in [AGENTS.md](../../AGENTS.md). The figures were rendered and read in an earlier pass and **not re-read for this page**, so every row is **inferred** at best (carried from a prior note; not re-read here), with the page references of that pass.
+Labels as in [AGENTS.md](../../AGENTS.md). The figures were rendered and read, and were **not re-read for this page**, so every row is **inferred** at best (carried from a prior note; not re-read here), with the page references of that note.
 
 ## Sources
 

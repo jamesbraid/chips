@@ -19,8 +19,8 @@ seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides
    per device, shifts it right by 24, and passes that one value as both "class" and "subclass". Every adapter line in
    the captures obeys this: fourteen distinct line shapes, all with class equal to subclass (class 6 for the bridge and
    for the PLX 9030, 3 for the display, 0xc for the QLogic and LSI parts). So the capture shows base class 6 (bridge)
-   and says nothing about the subclass. The earlier report that the inventory contradicts both TI manuals (class
-   `06:04`) is withdrawn: nothing contradicts them. Likewise `ffff_ffff_ac28_104c` in the PROM's configuration
+   and says nothing about the subclass. Nothing in the inventory contradicts both TI manuals (class
+   `06:04`). Likewise `ffff_ffff_ac28_104c` in the PROM's configuration
    diagnostic is the ID word read with a sign-extending load (top bit set), not a hardware oddity. Established for the
    printer; that the hardware class code is `060400h` is **inferred** from the TI manuals, since no raw config bytes
    are published.
@@ -40,7 +40,7 @@ seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides
      `0x1fc42d90`, name table at `0x84ad0` to `0x84bb0`) lists it as a bridge by name and checks only its command/status
      and BAR0 reset values and a BAR write-back. It never touches bus numbers.
    Hence the PROM `hinv -v` of a Tezro lists nothing behind the bridge whatever is fitted there. The empty listing is
-   not evidence that the secondary bus is empty. This also settles the earlier question of why no capture shows a
+   not evidence that the secondary bus is empty. This also settles why no capture shows a
    downstream device: the PROM cannot show one.
 
 3. **IRIX does enumerate behind it. Established (kernel object), not observed on a capture.** The 6.5.30 IP35 kernel
@@ -147,8 +147,7 @@ Page numbers are the PCI2050 data manual's printed pages (SCPS053B, 2003 edition
 - **Secondary masters and PCI mode. Established (TI DS, feature list, printed p. 1-1).** The part arbitrates
   nine secondary-bus masters through an internal arbiter. The manual never mentions PCI-X, which is an absence, not a
   statement that the part lacks it. An IO9 head behind it therefore cannot run the bridged path in PCI-X mode (inferred for the head).
-- **Window granularity in the IRIX bridge driver. Established as driver code, not as chip behaviour. Corrected.** An
-  earlier version of this page said the driver rounds the I/O window to 4 KiB. Re-read: `do_ppb_scan` (`0x4a0` to
+- **Window granularity in the IRIX bridge driver. Established as driver code, not as chip behaviour.** `do_ppb_scan` (`0x4a0` to
   `0x4dc`) and `function_addr_space_assign` (`0x1210` to `0x1250`) round the I/O size up to 64 KiB (add `0xffff`, shift
   right and left by 16) and the memory and prefetchable sizes to 1 MiB (add `0xfffff`, shift by 20). The part itself
   resolves 4 KiB for I/O and 1 MiB for memory (TI DS pp. 4-9, 4-11); the larger I/O step is the driver's.

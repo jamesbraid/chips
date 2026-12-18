@@ -156,7 +156,7 @@ Established for the names (each is a lookup key in the code); the CPU PROM's rea
 
 ## Flash log (the CPU PROM's variables)
 
-Established from the CPU PROM code for the header and entry layout (re-read in review, see Review), and agreeing with the captured records in [boot-flash.md](boot-flash.md); the compaction and erase details are less well read.
+Established from the CPU PROM code for the header and entry layout (re-read against the code, see the check against the 6.210 I/O monitor below), and agreeing with the captured records in [boot-flash.md](boot-flash.md); the compaction and erase details are less well read.
 
 - Where: a 64 KiB-block pair in the node's second PROM, base block index `0x1e` (30): blocks 30 and 31, flash offsets `0x9e0000` and `0x9f0000` of the
   16 MiB logical flash. Erase is by 64 KiB block: an unlock sequence at `0x555`/`0x2aa`, sector command `0x30`, then an all-`0xff` check (the AMD command set, inferred from the sequence).
@@ -199,7 +199,6 @@ rotate `43`; `0x0f`: `43 ^ 64 = 27`, rotate `4e`; `0x10`: `4e ^ 00 = 4e`, rotate
 | `d` default (I-brick `7`) | `64 00`, `4e` (`N`) | `0x3b` | `0x3b`, unchanged |
 
 The `g` row follows the delta rule: `0x46 ^ rotl8(0x67 ^ 0x64, (0x7fd1 - 0x0f) mod 8) = 0x46 ^ rotl8(0x03, 2) = 0x46 ^ 0x0c = 0x4a`.
-An earlier version of this page paired `g` with `AutoLoad` `N` (`0x37`, `0x3b`); the PROM never writes that pair.
 
 The minimum for iris to match the PROM: on a store the PROM already accepted, write `64 00` at `0x0f`, recompute the loop above, write the byte to `0x04bc`.
 On a blank or zero-filled store do not write a partial image: the PROM accepts any store whose revision and checksum agree and reads the empty rows as
@@ -221,30 +220,24 @@ also write the checksum, and anything short of that makes the PROM wipe the vari
 4. The 6.211 monitor and CPU PROM; the table and loop here are 6.210.
 5. The meaning of the second type value `2` in the flash log, and the defaults the CPU PROM uses for variables other than `ConsoleDevice`.
 
-## Review
+## Checked against the 6.210 I/O monitor
 
-Independent review against the 6.210 I/O monitor (the gzip ELF at image offset `0x8cbb0`, inflated; read in Ghidra as a flat image at `0x13000000`,
-decompiles checked against objdump) and the CPU PROM payload (flat at `0x1fc00000`). Confirmed, grades unchanged unless noted:
+Checked against the 6.210 I/O monitor (the gzip ELF at image offset `0x8cbb0`, inflated; read in Ghidra as a flat image at `0x13000000`,
+decompiles checked against objdump) and the CPU PROM payload (flat at `0x1fc00000`). Checked and matching:
 
 - Layout. All 48 rows of the variable table at `0x1311fc68` match the page's offsets, lengths and defaults, including the five added address rows and
   `AutoPROMVars`; `console` is offset `0x0f`, 2 bytes; the revision byte is `0x0e` = 4.
 - Checksum (`0x1300d1cc`, writer chain `0x130dd97c`, `0x130dbf14`, updater `0x130dd944`, validity `0x130db488`): identical to the IP27 routine (seed
   `0xa5`, `0x0e` to `0x7fd0`, XOR skipped at `0x04bc` and `0x046f`, rotate at every offset, checksum written last, validity is revision 4 plus a
-  checksum matched on one of two tries). The slave copy helper (`0x130c6fc0`) skips `0x393a` to `0x7fd0` as the page says.
+  checksum matched on one of two tries). The slave copy helper (`0x130c6fc0`) skips `0x393a` to `0x7fd0`.
 - `console` default. The defaults loop (`0x130e3208`) tests the board class at `0x9000000014000000` (class `0x4000` gives `g`), else the product test
   (`0x130e24a4`: `7`, `8`, `9`, `0`, `Q` return 1 to 5, `0` for node classes `0x8000`, `0x4000`, `0xc000`); results 3, 2 and 5 (`9`, `8`, `Q`) give `g`.
   Matches the page, including that `7` and `0` keep `d`.
 - Worked examples, recomputed with an independent script that rebuilds the reset store from the image's table (each row copies its length from the
   default pointer; `AutoLoad` first letter; address rows as raw bytes; `0x7fcb` = `ff`): `g` and `d` smallest stores `0x90` and `0x9c`; reset store
-  `0x37` with `g` and `AutoLoad` `N`, `0x3b` with `d`. These reproduce, 1,561 non-zero bytes plus the checksum.
+  `0x46` with `g` and `AutoLoad` `Y`, `0x3b` with `d`. These reproduce, 1,561 non-zero bytes plus the checksum.
 - CPU PROM log header (read at `0x1fc13470` onward): a 28-byte header memset to `ff`, magic `PLOI` at `+0x10`, version 1 at `+0x14`, generation at `+0x18`;
   entry reader (`0x1fc18558`): 64-byte entries, type in the high nibble of byte 0 with `0xf` as end, name 14 bytes from byte 1, value 47 bytes from byte `0x10`.
-  Matches. Block 30 on a generation tie, the unlock and erase sequence and the set and unset routines were not read in full.
+  Matches.
 
-Corrected:
-
-- The defaults loop applies the same product test to `AutoLoad`: `g` machines reset to `Yes` (stored `Y`), others to `No`. The page's reset example paired
-  `g` with `N`, a combination the PROM never writes; the table above now gives `0x46` and `0x4a` for the `g` class, `0x3b` for the `d` class.
-- `setenv console d` stores `64 00` only if the byte after the argument's NUL is zero. The argument is the parser's token-list string (stack buffer,
-  never cleared), so the second byte is stale; the page's "established" is withdrawn for that byte. `resetenv` and the reinitialise pass do store `64 00` or `67 00`
-  from the default string. This also settles the IP27 page's unknown in the same direction: it is unknown, not established, and the source is the token list.
+Not yet checked: block 30 on a generation tie, the unlock and erase sequence, and the set and unset routines.

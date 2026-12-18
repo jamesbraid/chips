@@ -65,9 +65,9 @@ offsets: `0x1fc47be8` reads `+0x0c`, `0x1fc47c9c` reads `+0x08`, `0x1fc47d44` re
 a configuration-window base (above). So the PROM writes neither the PCI interrupt line nor
 the interrupt pin.
 
-## What the PROM does for a QLogic ISP10x0 (a correction)
+## What the PROM does for a QLogic ISP10x0
 
-The earlier statement that the PROM image holds no PCI identification for `1077:1020` is wrong: the id dword `0x10201077` is built from immediates (`lui 0x1020` and `ori 0x1077`) at `0x1fc4693c` to
+The PROM image holds PCI identification for `1077:1020`: the id dword `0x10201077` is built from immediates (`lui 0x1020` and `ori 0x1077`) at `0x1fc4693c` to
 `0x1fc46940`, and the ISP12160's `0x12161077` at `0x1fc46730` and `0x1fc467f0` (the `1077:2200` family at `0x1fc46808`). They are in the base-address programmer `0x1fc4662c`
 (called from `0x1fc46dcc` and `0x1fc47fe8`, nine sites). For the id `0x10201077` the routine writes the command word `+0x04` with bits 1 and 2 set (memory and bus-master enable), writes BAR 0 and BAR 1 with the same assigned
 address (`0x1fc4679c` and `0x1fc467a0`), and writes the head's Device(n) low word to point the window at it: bits 12:0 replaced by `0x1000 | (BAR >> 20)` (mask `0xffffe000`), store `0x1fc46724`. It writes no interrupt

@@ -31,7 +31,7 @@ by the current address-space number, give that one range four meanings:
 | 3 | 0x01a00000 | cached, node-less (Calias range) | "node 0 cached RAM", the working phase |
 | 4 | node number shifted left 32, plus 0x01a00000 | cached | after the change, "node N cached RAM" |
 
-The key point the earlier readings could only infer: entry 2 maps into **Ualias**, in Hub-special space, not into node
+Entry 2 maps into **Ualias**, in Hub-special space, not into node
 0's memory space. Ualias (the lowest 256 MB of Hub-special space) always means the reader's own node's low memory, uncached,
 and a node-field of zero there is not a node 0 reference ([address decode](address-decode-nodeless-and-aliases.md)). So
 code, data and stack reached through entry 2 follow the node number change for free: before the write they hit the node's

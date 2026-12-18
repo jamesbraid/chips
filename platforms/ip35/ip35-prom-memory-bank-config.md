@@ -129,8 +129,7 @@ were not consulted for any fact here.
    boards." (pointer at 0x1fd60e80, text at 0x1fc86aa8), then the Ethernet failures from 0x65. The public 6.5.7m IP27 PROM
    source has the same list as code-to-text strings (the SN0 diagnostic-code string table, codes in
    the SN diagnostic-code header: bank 0 unusable 46, the 256 MB bank 47, Ethernet from 101), so the IP35 table is not
-   renumbered. (An earlier version of this item paired each text with the code of the following record, which put the
-   256 MB text under 0x65.)
+   renumbered.
    **What the public PROM did.** The 6.5.7m IP27 PROM refuses a 256 MB bank when the node board's processor clock is
    180 or 195 MHz (the IP27 node boards): the IP27 PROM source (memory sizing) (the bank sizing, with the console warning
    "256 MB dimm banks not allowed on IP27 node boards" and the bank disabled, and a second check that records the reason as

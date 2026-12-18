@@ -24,7 +24,7 @@ IPI vectors 46+n through SET_ISR and CLR_ISR (`0x10020`, `0x10028`); debugger-st
 
 ## How facts are graded
 
-The labels are the four the model's reviewer asked for. They map onto the repository's three
+The labels are four. They map onto the repository's three
 ([AGENTS.md](../../AGENTS.md)) as follows: established is established; software expectation and inferred are both
 inferred there, split by whether a program was seen doing it; unknown is unknown.
 
@@ -310,7 +310,7 @@ to 16) IP3; level 0 (15 to 0) IP2. IP7 is the R10000's own Count/Compare and per
   (inferred from Linux and the binary, not stated by the header). The binary agrees: the probe routines treat Cause bit 14 as "bus error
   pending" (chips HEART page, "Probe an address that may not answer"; `badaddr` in K), and the bus-error vectors are
   level 4.
-- The previous HEART page recorded the IRIX comment and the Linux comment as a conflict; this resolves it (see the
+- The IRIX comment and the Linux comment on this point conflict; this page resolves the conflict (see the
   corrections list at the end).
 
 **Does a bit set in two masks reach both processors?** Software expectation: yes, each processor's pins are driven

@@ -21,27 +21,26 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
   **[source]** here unless a shipped binary was read; the DSP programs' comments are the only description of the HAL1 registers.
 - **Shipped PROM images** 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G): the DSP program the PROM loads is in both
   (**established**); the two builds carry **identical** 396-word text tables (`0xbfc43360` in 4.0.5D, `0xbfc46480` in 4.0.5G) followed by
-  the same 80 pairs. The author compared the opening of the table (56 words) with the source of the PROM audio probe DSP program; the review decoded
-  words 0 to 63 by hand against the DSP56001 manual (bus control, operating mode, port B, port C, SSI, the five register stores, the
+  the same 80 pairs. The opening of the table (56 words) was compared with the source of the PROM audio probe DSP program; words 0 to 63 were decoded
+  by hand against the DSP56001 manual (bus control, operating mode, port B, port C, SSI, the five register stores, the
   revision read, the state words and the volume test, and the finish at `p:$e0b7`) and they match the source. The rest of the table,
   the tune player and tune data, was not decoded. The program bytes are not reproduced here.
 - **Shipped kernel objects:** the IP20 `kdsp.a` archive holds three objects (`kdsp_di.o`, `kdsp_events.o`, `audutil.o`). They are
   the **device-independent** audio framework (resources, ports, connections, sample-rate conversion helpers, event queues); a
-  list of their symbols shows no `HPC1` register access and no DSP loader. The Indigo-specific driver **is held**, which an earlier
-  revision of this page denied: `hdsp.o` in the IRIX 5.3 `IP20boot` and `IP12boot` directories (read in full, see
+  list of their symbols shows no `HPC1` register access and no DSP loader. The Indigo-specific driver **is held**, : `hdsp.o` in the IRIX 5.3 `IP20boot` and `IP12boot` directories (read in full, see
   [the driver section](#irix-hdsp-driver-and-dsploader)), and in IRIX 6.5 the same code inside `indigo_dd.o`, a kdsp-framework driver in
   `IP20boot`. The 6.5 `IP20boot` directory has no `hdsp.o`; the 6.5 `master.d/hdsp` entry names no object there.
 - **Shipped developer headers** `hdsp.h`, `hdsp_kern.h`, `sys/IP20.h` (names, structure, limits): software expectation, **inferred** where
   no code confirms.
 - **Shipped `ide.IP20` of Diagnostics 5.2** (sha256 `744fdebc...fedf14`): the host side of the DSP functional test and the SRAM test
-  was read in it and matches the 6.5.7 source on every point used below (see the tags and the Review section). The diagnostic's DSP text
+  was read in it and matches the 6.5.7 source on every point used below (see the tags and the DSP program checks section). The diagnostic's DSP text
   (419 words) and Y data (48 words) are in the image; its opening words and the SRAM-map test's address constants match the source.
 - **DSP56001 user's manual** (1990): the SSI, port B and OMR bits and the mode 2 reset vector (sections 3.3.5.1 and 8, reset
   processing state), **established** for the manual.
 - **Not available:** any HAL1 or HPC1 specification, the DSP56001 data sheet (the sine and companding ROM listings; see
   [audio-dsp56001](audio-dsp56001.md)), a DSP56001 disassembler (the DSP56300-family one in the shared tooling decodes the 56001 code in these
   images), any Indigo `hinv` capture, any hardware read. The microcode IRIX loads
-  (`hdsp.lod`) **is held** in the IRIX 5.3 and 6.5 `dmedia_eoe` audio packages (an earlier revision said it was not).
+  (`hdsp.lod`) **is held** in the IRIX 5.3 and 6.5 `dmedia_eoe` audio packages.
 
 ## HPC1 DSP registers: what the diagnostics add
 
@@ -77,7 +76,7 @@ DSP's address spaces map onto it as follows; the numbers are the ones the PROM a
 
 All points above fit one rule: P and X addresses `a` land at host word `(a - 0xc000) & 0x7fff` and Y addresses at
 `(a - 0x8000) & 0x7fff`, i.e. P/X and Y share one 32K-word array with the two 16K halves swapped (the same as inverting address bit 14
-between P/X and Y). The diagnostic's own SRAM-map test (`BAD_SRAM_MAP`, read in the review) states the relation the DSP is made to
+between P/X and Y). The diagnostic's own SRAM-map test (`BAD_SRAM_MAP`) states the relation the DSP is made to
 verify: P and X read the same words at `$e000`-`$efff` and at `$8000`-`$8fff`, and `p:$e000` equals `y:$a000` and `p:$8000` equals
 `y:$c000` over 4K words each, "exclusive-or A14" in its comment. The address constants of that test are present in the image's DSP text
 **[diag image]**; the relation is **[source]** (the comparison code was not decoded). So the P = X and A14-swap relation is established as a
@@ -91,7 +90,7 @@ Established from both PROM builds (host code from the 4.0.5D listing in the [HPC
 the DSP table from both images) and the public source of the same program:
 
 All steps below are **[PROM]** unless tagged: the player is `0xbfc01f5c` in 4.0.5D and `0xbfc01fcc` in 4.0.5G, and the two builds differ only in
-constants (the review diffed the two listings of the function).
+constants (the two listings of the function were diffed).
 
 1. Early start-up stores `9` to `+0x1b0` (reset set, 32K SRAM) at `0xbfc0089c` (4.0.5D), clears the two headphone converters.
 2. The audio probe (`audio_install`, which calls the player with "no tune, just report the revision"; call site `0xbfc01f14` in 4.0.5D passes flag 1) stores `1` to `+0x1b0`; sets SRAM word 0 to
@@ -265,7 +264,7 @@ Register table at `hdsp` (`.data`), **established [5.3 hdsp.o]**: HPC1 `+0x180`,
 |---|---|---|---|
 | `+0x1b0` misc control | store 9 at `hdspinit`+`0x2c`, ioctl 0 `+0x660`, ioctl 1 `+0x69c`; store **8** at ioctl 1 `+0x89c` (the run store, in the delay slot of the `splhi` call) | reset with 32K, then run with 32K | established |
 | `+0x1a0` CPU interrupt status | store 0 at `hdspinit`+`0x3c`; in `hdspintr` read `+0x1828`, store `0xfffffffd` `+0x1838` (bit 1), read-modify-write clear of bit 2 (`+0x18e8`) and bit 0 (`+0x190c`) | bit 1: DSP wrote the handshake word | established for the accesses; **inferred** that the bits are write-zero-to-clear: with the mask at 6 (next row), a plain read-write register would take the `0xfffffffd` store as setting bits 0 and 2 and raise the handshake-read interrupt at once, so 5.3 only works if a store of 0 clears and a 1 leaves a bit alone. Both DSP programs clear their own status the same way |
-| `+0x1a4` CPU interrupt mask | store 0 at `hdspinit`+`0x4c`, then **store 6 at `hdspinit`+`0x18c` after the `setlclvector` call at +`0x17c`**; not written again | **1 enables**: the shipped header `hdsp_kern.h` documents each bit as "1 enables, 0 disables" (end of DMA 1, DSP wrote the handshake transmit word 2, DSP read the receive word 4), and `indigo_dd.o` `dsp_init` stores 0 then 6 the same way, so 6 enables the two handshake sources and leaves end of DMA off. **Established [source] [5.3 hdsp.o] [6.5 indigo_dd.o]**. The earlier reading of this row found only the store of 0 and concluded the register was never enabled; that was a missed store |
+| `+0x1a4` CPU interrupt mask | store 0 at `hdspinit`+`0x4c`, then **store 6 at `hdspinit`+`0x18c` after the `setlclvector` call at +`0x17c`**; not written again | **1 enables**: the shipped header `hdsp_kern.h` documents each bit as "1 enables, 0 disables" (end of DMA 1, DSP wrote the handshake transmit word 2, DSP read the receive word 4), and `indigo_dd.o` `dsp_init` stores 0 then 6 the same way, so 6 enables the two handshake sources and leaves end of DMA off. **Established [source] [5.3 hdsp.o] [6.5 indigo_dd.o]**. |
 | `+0x198` handshake transmit | read once per interrupt (`hdspintr`+`0x183c`) | DSP to host word | established |
 | SRAM words | see below | | established |
 | `+0x180`..`+0x194`, `+0x19c`, `+0x1b4` | **never accessed** (complete scan of `hdspinit`, `hdspioctl`, `hdspintr`; the DMA registers are programmed only by the DSP side) | | established (absence) |
@@ -361,30 +360,28 @@ first test of a core.
 
 See [questions/ip20-audio.md](../../questions/ip20-audio.md).
 
-## Review (2026-11-23)
+## DSP program and tune player checks
 
-Examined revision `d1fdfb18` against both PROM images (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`), the shipped `ide.IP20` of Diagnostics 5.2
-(sha256 `744fdebc31843998a3e7d1452873eb8eaf0560c17b8f051da79564ba28fedf14`, disassembled with capstone, not Ghidra), the 6.5.7 files the page
-cites, the DSP56001 manual and the Usenet posts. Not re-checked: the tune player and tune data in the PROM table, the DSP echo handler in the
-diagnostic's DSP text, `kdsp.a` and the claim that `hdsp.o` is not held for any release (the claim was wrong; see the driver section).
+Checked against the binaries and documents, and matching: the PROM images (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`), the shipped `ide.IP20` of Diagnostics 5.2 (sha256 `744fdebc31843998a3e7d1452873eb8eaf0560c17b8f051da79564ba28fedf14`, disassembled with capstone, not Ghidra), the 6.5.7 files the page cites, the DSP56001 manual and the Usenet posts.
 
-Confirmed from the binaries: the 396-word table is identical in both PROMs (`0xbfc43360`, `0xbfc46480`) and followed by the same 80 pairs; the
-player's whole sequence in both builds (stores of 1 and 8 to `+0x1b0`, word 0 = -1, `volume` into word 2, tune type into word 3, the copy
-destinations `0xbfbe8000` and `0xbfbe8630`/`0xbfbf8630`, wait argument `0x32`, 24-bit mask on word 0, 1 or 2, bit 7 of word 1) and that the two
-builds differ only in constants; the DSP words (bus control 4, mode register 6, port B `0x7fff`, port C, SSI `0x6000` and `0x3100`, port C
-`0x1f8`, the five write triples for registers 6, 2, 9, 10 and 12, the read word with register field 5, word 1 and word 0 stores, the
-volume test and the `p:$e0b7` finish); the SSI bit decode against the manual (WL = 11 is 24-bit words, TE and RE set, frame sync length bit 8,
-clock direction clear, asynchronous); the port B word format; the host side of the diagnostic's handshake, DMA and SRAM tests in the Diagnostics
-5.2 image, including the DMA direction (1 for memory to DSP, 3 for DSP to memory), which upgrades the direction, handshake, interrupt status
-clearing, DMA-address and SRAM-test rows to **[diag image]**.
+- The 396-word table is identical in both PROMs (`0xbfc43360`, `0xbfc46480`) and followed by the same 80 pairs. The player's sequence is the same in both builds (stores of 1 and 8 to `+0x1b0`, word 0 = -1, `volume` into word 2, tune type into word 3, the copy destinations `0xbfbe8000` and `0xbfbe8630`/`0xbfbf8630`, wait argument `0x32`, 24-bit mask on word 0, 1 or 2, bit 7 of word 1). The two builds differ only in constants.
+- The DSP words: bus control 4, mode register 6, port B `0x7fff`, port C, SSI `0x6000` and `0x3100`, port C `0x1f8`, the five write triples for registers 6, 2, 9, 10 and 12, the read word with register field 5, word 1 and word 0 stores, the volume test and the `p:$e0b7` finish.
+- The SSI bit decode against the manual (WL = 11 is 24-bit words, TE and RE set, frame sync length bit 8, clock direction clear, asynchronous) and the port B word format.
+- The host side of the diagnostic's handshake, DMA and SRAM tests in the Diagnostics 5.2 image, including the DMA direction (1 for memory to DSP, 3 for DSP to memory). That places the direction, handshake, interrupt status clearing, DMA-address and SRAM-test rows at **[diag image]**.
 
-Corrected here: the chime is not source-only (the PROM calls the player with sound at `0xbfc015fc` and with tunes 1 and 2 elsewhere); the
-mode register store was missing from the DSP step list; the manual section cited for the reset vector was the DSP56000 sibling's; the
-sign-extension bits are defined by the header, not inferred; the revision-key note now carries the one hinv capture found (revision 3);
-every fact now carries a basis tag, and the **[source]** ones are named as such; the HPC1 register file's direction field now matches.
+Corrections:
 
-New finding for the HAL1 file: the diagnostic accepts an interrupt when the tested status bit reads 0, so the status register is active low (the
-register file now says inferred). The hdsp.lod quote shows the same first word as the PROM program.
+- The chime is not source-only: the PROM calls the player with sound at `0xbfc015fc` and with tunes 1 and 2 elsewhere.
+- The mode register store is in the DSP step list.
+- The reset vector section is the DSP56001 manual's, not the DSP56000 sibling's.
+- The sign-extension bits are defined by the header, not inferred.
+- The revision-key note carries the one hinv capture found (revision 3).
+- Every fact carries a basis tag, and the **[source]** ones are named as such.
+- The HPC1 register file's direction field matches.
+- `hdsp.o` is held for release 5.3 (cited as [5.3 hdsp.o] above and in the driver section).
 
-Graded down or left open: the SRAM relation is established for four 4K ranges only; the whole-array rule stays inferred; the `& 0xfff` DMA
-address mask is the test's, not the register's width.
+New for the HAL1 file: the diagnostic accepts an interrupt when the tested status bit reads 0, so the status register is active low (**inferred**). The hdsp.lod quote shows the same first word as the PROM program.
+
+The SRAM relation is established for four 4K ranges only; the whole-array rule is inferred. The `& 0xfff` DMA address mask is the test's, not the register's width.
+
+Not yet checked: the tune player and tune data in the PROM table, the DSP echo handler in the diagnostic's DSP text, and `kdsp.a`.

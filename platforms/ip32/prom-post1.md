@@ -175,19 +175,15 @@ that model. This shows the reading is self-consistent, nothing about the hardwar
 - Why the diagnostic stub is copied to RAM.
 - What the table walker's second entry and the unused memory tests were for in the source this segment was built from.
 
-## Review (2026-11-23)
+## Memory sizing and UART test checks
 
-The text of this page came from a differential rebuild study of the 4.18 and 4.8 segments and was reviewed independently of its
-author. The reviewer extracted both `post1` segments from the held images, confirmed their sha256 values and header and body sums,
-disassembled the code and the diagnostic image, and re-read from the instructions: the entry and return convention, the firmware load
-and its overlap test, memory sizing (bank-control writes, patterns, classification, the three reprogramming passes and the TLB
-tidy-up), the print stub and its callers, the first-page test and the stack move, the cache and TLB initialisation against the
-loader's (one differing word), the diagnostic copy, the prepare routine, the table and its two entries, the UART scratch test and
-loopback test, the transfer-engine call and its register values, and a normalised instruction comparison of 4.8 against 4.18.
-Corrections made to the proposed text: the engine registers (the proposal named `0x3018` the mode and `0x3008` the fill word; the
-CRIME page names them the fill value and the byte mask, so the clear is to zero), the claim of a second UART test in the flash image
-(the only copy is in the diagnostic image), the second port's second pattern write (`0xf0`, not `0x0f`), the first wrong value in
-the loopback result (it is the index), the 4.8 helper (one of its two cache operations sits in a delay slot and always runs), and a
-one-second wait being about 0.96 s at the MACE tick. Not checked: the model-run bank values and byte counts (model behaviour), and
-the instruction-level failure scenarios and counts (emulator runs of shipped code, not hardware evidence); the failure paths above
-were re-derived from the instructions.
+Checked against both `post1` segments extracted from the held 4.18 and 4.8 images (sha256 values, header and body sums confirmed), disassembled with the diagnostic image, and checked from the instructions: the entry and return convention, the firmware load and its overlap test, memory sizing (bank-control writes, patterns, classification, the three reprogramming passes and the TLB tidy-up), the print stub and its callers, the first-page test and the stack move, the cache and TLB initialisation against the loader's (one differing word), the diagnostic copy, the prepare routine, the table and its two entries, the UART scratch test and loopback test, the transfer-engine call and its register values, and a normalised instruction comparison of 4.8 against 4.18. All checked claims match, with these corrections:
+
+- The engine's fill value and byte mask are the registers the CRIME page names, so the clear is to zero.
+- The UART scratch and loopback test is held only in the diagnostic image; the flash image has no second copy.
+- The second port's second pattern write is `0xf0`.
+- The first wrong value in the loopback result is the index.
+- In the 4.8 helper, one of its two cache operations sits in a delay slot and always runs.
+- A one-second wait is about 0.96 s at the MACE tick.
+
+Not checked: the model-run bank values and byte counts (model behaviour), and the instruction-level failure scenarios and counts (emulator runs of shipped code, not hardware evidence). The failure paths above were checked from the instructions.

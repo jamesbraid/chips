@@ -238,20 +238,10 @@ Also in [questions/ip20-ethernet.md](../../questions/ip20-ethernet.md).
 - Whether a reply with `siaddr` zero is handled anywhere (read as left at zero).
 - The header and layout of the tape-directory (`tpd`) block.
 
-## Review (2026-11-23)
+## Boot protocol and TFTP checks
 
-Examined revision `1b211b59` of this page against both PROM images (4.0.5D `e6e1f1ed...f97f82f`, 4.0.5G `ae35c097...939bd`),
-disassembled whole with the retools toolchain's MIPS objdump (the Ghidra scripts were not run). The 4.0.5D and 4.0.5G BOOTP and TFTP
-blocks were also aligned instruction by instruction: the only differences are the `secs` stores and the shifted addresses. Scope: the
-alias table and parser, `bootpopen` splitting and limits, the manufacturing auto-boot table, the request layout and sender, the reply
-check and fields, the TFTP client, ARP. Not re-checked: the menu and autoboot paths, `tpd`, `setenv` storage.
+Checked against both PROM images (4.0.5D `e6e1f1ed...f97f82f`, 4.0.5G `ae35c097...939bd`), disassembled whole with the retools toolchain's MIPS objdump (the Ghidra scripts were not run). The 4.0.5D and 4.0.5G BOOTP and TFTP blocks were also aligned instruction by instruction: the only differences are the `secs` stores and the shifted addresses. Scope: the alias table and parser, `bootpopen` splitting and limits, the manufacturing auto-boot table, the request layout and sender, the reply check and fields, the TFTP client, ARP. Not yet checked: the menu and autoboot paths, `tpd`, `setenv` storage.
 
-Confirmed from the code: BOOTP only (no aligned `0x8035` in 4.0.5D; the 4.0.5G byte matches are odd-offset coincidences); the 300-byte
-request, ports 68 to 67, zero vendor area; the four-field reply acceptance test (length at least 300, op 2, xid, chaddr) and nothing
-more; `yiaddr` stored back into `netaddr`; `siaddr` as the TFTP server; the reply's file name replacing the typed one and an empty one
-failing; `$srvaddr` skipping BOOTP; octet-mode lock-step 512-byte TFTP, port 69, server port taken from the first reply, ERROR
-aborting; ARP three attempts 2 s apart; the alias table and the grammar and length limits; `diagmode` M1 to M6; the 4.0.5G `secs` field.
+Matching the code: BOOTP only (no aligned `0x8035` in 4.0.5D; the 4.0.5G byte matches are odd-offset coincidences); the 300-byte request, ports 68 to 67, zero vendor area; the four-field reply acceptance test (length at least 300, op 2, xid, chaddr) and nothing more; `yiaddr` stored back into `netaddr`; `siaddr` as the TFTP server; the reply's file name replacing the typed one and an empty one failing; `$srvaddr` skipping BOOTP; octet-mode lock-step 512-byte TFTP, port 69, server port taken from the first reply, ERROR aborting; ARP three attempts 2 s apart; the alias table and the grammar and length limits; `diagmode` M1 to M6; the 4.0.5G `secs` field.
 
-Corrected in the follow-up commit: BOOTP sends four requests, not five (the counter is incremented before the `< 5` test), about 20 s;
-the TFTP open sends four read requests, each with a 30 s wait, and rebinds a fresh source port every attempt; the 4.0.5G address
-offset is `0x2d90` only up to the request builder (`0x2d94` for the sender, `0x2da4` from the reply check on).
+Corrections: BOOTP sends four requests (the counter is incremented before the `< 5` test), about 20 s. The TFTP open sends four read requests, each with a 30 s wait, and rebinds a fresh source port every attempt. The 4.0.5G address offset is `0x2d90` only up to the request builder (`0x2d94` for the sender, `0x2da4` from the reply check on).

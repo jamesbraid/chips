@@ -106,7 +106,7 @@ Three points here are not:
   legacy XIO slots (p. 2-33). The slots serve XIO cards, not pipes. Which of A or B faces the C-brick and which the Ktown2 is **unknown**.
 - **Established, N-brick internals** (N-brick Overview, revision 10/24/01, pp. 1, 3 to 4; read under the owner's ruling of 2026-10-26): the N-brick
   holds four XBridge ASICs on four boards. Each chip uses only its two Crosstown2 ports A and B; ports 8, 9, C, D, E and F are "logically
-  disconnected"; the brick has no other I/O. This supersedes an earlier passive-enclosure reading. **Inferred**: each C-brick connector reaches one
+  disconnected"; the brick has no other I/O. **Inferred**: each C-brick connector reaches one
   pipe connector through one chip, the C-brick on one Crosstown2 port and the pipe on the other; the overview does not print which of A or B faces
   the C-brick or which board serves which connector pair, and there is no switch between pairs. The N-brick text repeats the G-brick rule: as one faces
   the G-brick, the top Ktown2 connector is the rightmost pipe and the bottom one the leftmost.

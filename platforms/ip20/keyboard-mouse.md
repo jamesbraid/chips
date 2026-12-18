@@ -23,8 +23,8 @@ Nothing was measured on a keyboard or mouse.
 ## Sources
 
 - **[public]** The reference pages keyboard(7) and mouse(7) (electrical interface, key codes, control bytes, packet) and pckeyboard(7), as
-  shipped in the IRIX 6.5 base installation (`usr/share/catman/a_man/cat7/keyboard`, `mouse`, `pckeyboard`). An earlier version of this
-  page read the same text from the source tree's manual-page directory; the shipped pages carry every fact used here.
+  shipped in the IRIX 6.5 base installation (`usr/share/catman/a_man/cat7/keyboard`, `mouse`, `pckeyboard`). The shipped pages carry
+  every fact used here.
 - **[source]** IRIX source tree the PROM's standalone library source (keyboard driver) (the PROM's keyboard driver for IP20). Used only for names (the
   type names, `US_KBD`, the `_prom` build flag) and for the delay constant of the lamp chase; every behaviour on this page was re-read
   from the binaries. The two header files that driver includes (`sys/kbd.h`, `sys/gfx_kb.h`) are not in the tree, so the numeric values
@@ -362,31 +362,16 @@ reply; the effect of group-1 bit 1; whether a lone control byte is accepted by e
 (IRIX and PROM against OpenBSD); the mouse's resolution and packet rate and the IRIX pointer transform defaults; the physical connector
 pinout on the Indigo.
 
-## Review (2026-11-23)
+## Keyboard and mouse checks
 
-Independent check of the page as first written. Re-read: the shipped keyboard(7), mouse(7) and pckeyboard(7) text, the NetBSD and OpenBSD
-files, the IP20 objects `keyboard.o`, `kern_kb.o`, `gfx_kb.o`, `table.o`, `mouse.o` (disassembled, offsets object-relative) and both PROM images
-(4.0.5D and 4.0.5G; the keyboard configuration, keymap selection, translation and mouse routines are the same code in both apart from data addresses).
+Checked against the shipped keyboard(7), mouse(7) and pckeyboard(7) text, the NetBSD and OpenBSD files, the IP20 objects `keyboard.o`, `kern_kb.o`, `gfx_kb.o`, `table.o`, `mouse.o` (disassembled, offsets object-relative) and both PROM images (4.0.5D and 4.0.5G; the keyboard configuration, keymap selection, translation and mouse routines are the same code in both apart from data addresses).
 
-- **Provenance fixed.** The manual pages had been read from the source tree and tagged [public], and the PROM keyboard driver was tagged [public] in several
-  places. The shipped reference pages carry every fact taken from them (key legends and marks, control bytes, 0.65 s and 28 a second, the
-  two-byte configuration reply, mouse packet), so they are cited as published. the PROM keyboard driver is now [source], and only the names `US_KBD`, the
-  compose type and `_prom`, the claim that the driver is built for Everest, and the delay constant behind the lamp-chase slip rest on it alone.
-- **Confirmed against the binaries.** All 111 key records (kernel table, +1 and +60 storage, types, strings; the two PROM maps are identical
-  to each other); key bytes and the reserved, no-repeat and no-click marks for keys 0 to 109 against the shipped legend list; the XKB offset of
-  8 (keys 6, 9, 54, 56, 82, 83, 110); both control-byte groups in `kbd_keybd_control`; the handshake in `keyboard_init` and the PROM routine
-  (`0x10`, `0x6e` then DIP below 16, `0xaa`, 99 polls of 1 ms, five reads, three requests, 10 ms penalty, the `0x82` and `0x80` finishing
-  bytes); the id table in both PROMs and `kbd_types`; the 66 and 4 tick host repeat with the clamps; mouse sync mask, signed samples, X = X1 + X2,
-  Y = -(Y1 + Y2) in `ms_intr`, the PROM's negate then double, the button table `07 03 05 01 06 02 04 00` and the mid-packet resync.
-- **Hardware repeat figures.** 0.65 s and 28 a second are in the shipped keyboard(7) and in a NetBSD comment; neither says how a repeat looks
-  on the wire.
-- **Corrected.** The kernel map returns the break indication for any press whose selected column is empty, not only Break and type 10. The map
-  comparison covers only single-character columns; the kernel has no strings where the PROM has them. The serial page called `0xaa` a self-test
-  result; no source says so. Key 110's cap was an HTML entity.
-- **Beyond the brief, confirmed.** The kernel map swaps the quote on key 49 (`0x22` unshifted, `0x27` shifted), maps Shift-Esc to Esc and Control-minus
-  to nothing. The PROM's DIP-path lamp chase calls its delay routine with 9 where the old-keyboard path sends the byte `0x09`, so L1 is skipped.
-  `kbd_set_LEDs` shifts its four-bit mask into bits 6:3 of the group-0 byte, and sends that one byte.
-- **New, inferred.** `keybd=CHE-D` in the PROM selects Swiss French, because the id-6 test looks at the first letter of the variable (see the
-  layout id notes).
-- **Not checked.** The tick rate of the STREAMS timer; the PROM compare routine at `0xbfc3cbb8` was seen to fold case per character but its
-  case-folding helper was not read; NetBSD and OpenBSD revision numbers were taken from the files' own headers.
+- Provenance: the shipped reference pages carry every fact taken from them (key legends and marks, control bytes, 0.65 s and 28 a second, the two-byte configuration reply, mouse packet), so they are cited as published. The PROM keyboard driver is **[source]**. Only the names `US_KBD`, the compose type and `_prom`, the claim that the driver is built for Everest, and the delay constant behind the lamp-chase slip rest on it alone.
+- Matching the binaries: all 111 key records (kernel table, +1 and +60 storage, types, strings; the two PROM maps are identical to each other); key bytes and the reserved, no-repeat and no-click marks for keys 0 to 109 against the shipped legend list; the XKB offset of 8 (keys 6, 9, 54, 56, 82, 83, 110); both control-byte groups in `kbd_keybd_control`; the handshake in `keyboard_init` and the PROM routine (`0x10`, `0x6e` then DIP below 16, `0xaa`, 99 polls of 1 ms, five reads, three requests, 10 ms penalty, the `0x82` and `0x80` finishing bytes); the id table in both PROMs and `kbd_types`; the 66 and 4 tick host repeat with the clamps; mouse sync mask, signed samples, X = X1 + X2, Y = -(Y1 + Y2) in `ms_intr`, the PROM's negate then double, the button table `07 03 05 01 06 02 04 00` and the mid-packet resync.
+- Hardware repeat figures: 0.65 s and 28 a second are in the shipped keyboard(7) and in a NetBSD comment; neither says how a repeat looks on the wire.
+- Corrections: the kernel map returns the break indication for any press whose selected column is empty, not only Break and type 10. The map comparison covers only single-character columns; the kernel has no strings where the PROM has them. No source says that `0xaa` is a self-test result. Key 110's cap is the character itself, not an HTML entity.
+- Also matching: the kernel map swaps the quote on key 49 (`0x22` unshifted, `0x27` shifted), maps Shift-Esc to Esc and Control-minus to nothing. The PROM's DIP-path lamp chase calls its delay routine with 9 where the old-keyboard path sends the byte `0x09`, so L1 is skipped. `kbd_set_LEDs` shifts its four-bit mask into bits 6:3 of the group-0 byte, and sends that one byte.
+- Inferred: `keybd=CHE-D` in the PROM selects Swiss French, because the id-6 test looks at the first letter of the variable (see the layout id notes).
+- NetBSD and OpenBSD revision numbers are taken from the files' own headers.
+
+Not yet checked: the tick rate of the STREAMS timer; the PROM compare routine at `0xbfc3cbb8` was seen to fold case per character, but its case-folding helper was not read.

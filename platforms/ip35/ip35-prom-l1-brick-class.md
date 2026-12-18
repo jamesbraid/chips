@@ -87,8 +87,7 @@ local board word is `0x4000` (`0x1fc66dc0`); otherwise it walks all six rows (th
 0x1fc8a958 stepping 16, with the name pointer at +0x18 and the mask byte at +0x20 from the running pointer), compares the
 node's EEPROM product name with each row name, and on a name match leaves the socket alone only if bit (1 << socket) of
 the mask is set; a name match with the bit clear returns at once (path `0x1fc66e90`). With no row matching it walks off
-the end of the table and goes on to the per-socket bring-up. The earlier page's reading is confirmed; the only change is
-that the walk is over six rows from a running pointer, not an indexed table.
+the end of the table and goes on to the per-socket bring-up. The walk is over six rows from a running pointer, not an indexed table.
 
 ### 4. The node-board record fields the PROM reads (offsets re-derived)
 
@@ -97,7 +96,7 @@ segment: 6.210 format strings at 0x843a0 (`DataValid`), 0x843c0 (`HubModeBits`),
 (`CpuCfg1Reg`), 0x843f1 (`CpuCfg2Reg`), 0x84401 (`CpuCfg3Reg`), 0x84411 (`HubSpeed`), 0x84429 (`CpuSpeed`), 0x84439
 (`MinIrixVer`), 0x84449 (`MinPromVer`), 0x84459 (`MinL1Ver`); the name table that goes with them at 0x89438 to 0x894e0.
 In 6.211 each is 0x18 lower in the format block (`DataValid` at 0x84388 to `MinL1Ver` at 0x84441) and 0x18 lower in the
-name block (0x89420 to 0x894c8). The earlier page's block ranges were rounded; these are the first byte of each key.
+name block (0x89420 to 0x894c8). These are the first byte of each key.
 The nested image carries its own copies at 0x10aea0 to 0x10aef0 and 0x1168c0 to 0x1168e8. How a binary board record becomes these texts, and the parser's field order, were not re-derived in this pass.
 
 ## Not settled

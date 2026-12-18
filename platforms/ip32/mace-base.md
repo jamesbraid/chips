@@ -435,7 +435,7 @@ separate registers. The CRIME 1.5 specification (PDF pp. 110 to 111) also says l
 
 Unknown: where hardware places the bytes of a PCI I/O or memory access when the CPU runs little-endian (Windows NT on an O2). A stock NT miniport reads
 plain bytes at `base + n`, which the big-endian placement cannot serve (software expectation, weak; the supporting bring-up evidence was not
-reviewed). Would be settled by an O2 capture of accesses at each width or the NT HAL's observed access pattern. Unknown: which byte offsets inside a
+checked). Would be settled by an O2 capture of accesses at each width or the NT HAL's observed access pattern. Unknown: which byte offsets inside a
 256-byte ISA slice decode as a register (the specification gives the decode, software uses lane 7); would be settled by reading lanes 0 to 7 of one
 UART slice on hardware.
 

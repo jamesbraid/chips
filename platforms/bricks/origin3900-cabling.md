@@ -199,14 +199,14 @@ and H to plane B. [`cx3900_plan_check.py`](../ip35/replay/cx3900_plan_check.py) 
 | Which unit in racks 101 and 102 holds which level and plane | Figure 1-2 shows positions, not roles | a 512-processor `hinv` with module numbers |
 | Whether real discovery hands the PROM the R-bricks in the order this replay does (and so the NASID map) | the replay builds the discovery table itself | a console capture of a 3900 boot with six or more Cx-bricks |
 
-## Review note
+## Checks of the replay and the cabling counts
 
-Independently reviewed (not the author). Figures 2-3, 2-11, 2-13, 2-21, 2-23, 2-37 and 2-39 of `007-4426-001`, Table 2-1
+Figures 2-3, 2-11, 2-13, 2-21, 2-23, 2-37 and 2-39 of `007-4426-001`, Table 2-1
 of `007-4653-001` and Table 4-11 of `108-0266-001` were read as images or text and match sections 2 and 3. The script's
 output at 4 to 32 Cx-bricks was replayed: the number walk passes at every even size, hubs come out in Cx order at every
 size, route calculation, forwarding of every hub pair and the dependency check pass at 8, 16, 18 and 32 (longest route 5 routers at 32), an A-to-F pair cable is refused at 8 and 16, and a
 level-2 or level-3 R-brick with no flag, the repeat flag alone or both flags is refused. The class counts at 14 and 16, the
 ten 16-Cx classes, and a 160-class sample of the below-bisection 16-Cx classes (12 accepted, 64 of 1,009 expected) agree.
 The 3800 counts and non-isomorphism in section 6 were recomputed from the cabling guide's tables, including the sizes marked
-"not compared". One correction: the idle-uplink count in section 5 held for nine of the ten 16-Cx classes, not all ten.
-Not rechecked: the 12 and 14 class counts.
+"not compared". The idle-uplink count in section 5 holds for nine of the ten 16-Cx classes, not all ten.
+Not yet checked: the 12 and 14 class counts.

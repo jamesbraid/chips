@@ -9,13 +9,13 @@ The two i2c buses that GBE exposes (monitor DDC and flat panel) are on [prom-fir
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`),
 read as flat code at `0x81000000`; addresses are run-time addresses. 4.8 (sha256 `820585be...`) was spot-checked where a statement says
-so. **Established** means read in the instructions of the whole routine or table and re-read in review. **Inferred** means a reading of
-what a value means, or code that was read but not re-read in review. **Model behaviour** is what a run of the shipped code on a QEMU
+so. **Established** means read in the instructions of the whole routine or table and re-read. **Inferred** means a reading of
+what a value means, or code that was read but not re-read. **Model behaviour** is what a run of the shipped code on a QEMU
 model showed (console `d`, AutoLoad `No`); it is not hardware evidence. A run of a routine "under an instruction-level emulator against the
 stock code" shows what the shipped instructions do, not what the hardware does. Register names follow the GBE specification as
 recorded on the GBE page, and the public Linux `gbefb` and NetBSD `crmfb` drivers where the specification gives none.
 
-The text came from a differential rebuild study of the 4.18 segment and was independently reviewed (see Review below). Three of the study's
+The text came from a differential rebuild study of the 4.18 segment. Three of the study's
 descriptions of bring-up steps mislead and are not used here: the routine that resets the rendering engine's frame-buffer tables is not
 a timing routine, the routine that builds the frame buffer's tile tables is not a colour-map routine, and the routine that loads the gamma
 ramp is not an output-enable routine.
@@ -232,31 +232,35 @@ It combines them to a non-zero test only; the strap's numeric value is never use
 - **Meaning** (inferred): the reversed table is the PROM's counterpart of the IRIX kernel's workaround. The kernel's driver variable `gbe_gammawar` starts at 1, becomes 1 when the same four strap bits read all zero and 0 when any is set, loads the same 8-bit reversal table when set, and is cleared by its flat-panel request. Both software stages therefore apply the reversal when the strap reads zero and no flat panel is attached. The reversal makes sense only if the gamma RAM data bits reach the DAC in reverse order on boards with that strap; that is a reading of the two stages agreeing, not a stated fact (the kernel side is in the crime repository's GBE page). What the non-zero strap codes mean is unknown to both stages (neither uses more than zero versus non-zero).
 - **O2 default** (software expectation): an O2 whose strap reads 0 and that has no panel gets the reversed ramp from the PROM, and the kernel then has to load the same ramp for the display to look linear. An emulator that reports the strap bits as 1 gets the identity ramp from both, which is the model behaviour recorded above (CTRLSTAT bits set, identity ramp).
 
-## Not re-read in review
+## Not yet checked
 
 Fill, pixel, glyph and copy operations beyond their entry reads; the EDID path of the timing choice (`0x8100c584`); the colour-map and font set-up of the terminal, which are in the console driver, not this segment's display code; and the use of the display operations by the toolkit
 (the table is referenced from the console driver). 4.8 was compared only for: the register-mapping routine (same), absence of the reset-war probe, the timing table, and the tile pool strings.
 
-## Review (2026-11-23)
+## Display init and timing table checks
 
-The text came from a differential rebuild study of the 4.18 `firmware` segment (a QEMU model trace, and instruction-level emulator runs of stock routines) and was reviewed independently of its author. The reviewer extracted the `firmware` segments of the held 4.18 and 4.8 images
-(sha256 `11230c35...` and `820585be...`), rebuilt the run-time map from the load records, and disassembled the code. Re-read from the instructions: `display_init` and the jumper routine, the register-mapping routine, quiesce, timing choice, rendering-engine reset, gamma, tile tables, timing and DMA (all seven steps and the panel constants),
-finish, the reset-war probe, freeze or quiesce, the timing table (all sixteen entries), the init chain, the tile pool (init, pop, free), the display operation table and its colour, colour-map, pen, size and cursor entries. About thirty claims were checked.
+Checked against the 4.18 `firmware` segment, extracted from the held 4.18 and 4.8 images (sha256 `11230c35...` and `820585be...`), with the run-time map rebuilt from the load records: `display_init` and the jumper routine, the register-mapping routine, quiesce, timing choice, rendering-engine reset, gamma, tile tables, timing and DMA (all seven steps and the panel constants), finish, the reset-war probe, freeze or quiesce, the timing table (all sixteen entries), the init chain, the tile pool (init, pop, free), and the display operation table with its colour, colour-map, pen, size and cursor entries. All checked claims match, with these corrections:
 
-Corrections to the proposed text: the timing entries have **ten** halfwords of timings before `m, n, p`, not eleven; the display operations table has **ten** entries (the proposal listed nine and omitted the cursor operation at `0x8103a5c8`); the quiesce poll waits for the live words to read **1**
-(the proposal gave no polarity); the word at `0x810557c4` is the result of the probe of the device at i2c address `0x7f` on the panel bus (the proposal called it a "panel start-up wait word" and, elsewhere, a "scan error word"); the stale-stack constants are not a one-capture observation but the tile-table routine's locals
-(the proposal graded them as observed, one capture, and called the values 8 3 3 0 constant "in every capture"; they depend on the resolution); the colour-map FIFO wait depends on the chip revision, which the proposal stated but did not link to the specification's revision. The terminal's parameter handling was read only for the stock-bug finding above.
+- The timing entries have **ten** halfwords of timings before `m, n, p`.
+- The display operations table has **ten** entries, including the cursor operation at `0x8103a5c8`.
+- The quiesce poll waits for the live words to read **1**.
+- The word at `0x810557c4` is the result of the probe of the device at i2c address `0x7f` on the panel bus.
+- The stale-stack constants are the tile-table routine's locals, and they depend on the resolution.
+- The colour-map FIFO wait depends on the chip revision, which the specification's revision table gives.
 
-Not re-read, and therefore not graded established: the glyph and copy operations, the fill and pixel operations beyond their first instructions, the EDID path, and everything in the toolkit. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+The terminal's parameter handling was read only for the stock-bug finding.
 
-## Review (2026-11-24)
+Not yet checked, so not graded established: the glyph and copy operations, the fill and pixel operations beyond their first instructions, the EDID path, and everything in the toolkit. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
 
-An independent re-read of the "Identity values the PROM checks" section against the 6.5.30 `ip32prom.image` (sha256 `11230c35...`), disassembled from the container (flash offset = segment offset + `0x9300`). Verdicts:
+## Identity value checks
 
-- Confirmed: `display_init` loads the CRIME ID low word, compares it with `0xa1` and returns without touching the display otherwise (a `bnel` whose target pops the frame); the check comes after the console-variable decision, so `console=g` does not bypass it. Confirmed: the revision helper (`ld` of the ID doubleword, `andi 0xf`) at `0xbfc06708` and `0x81004d9c`, and the call whose result a `blezl` tests at `0x81007040`.
-- Wrong, fixed: the compare addresses of the first draft (`0x8100ddf0`, `0x8100ddf8`, `0x8100ddfc`) and the `display_init` entry `0x8100dd9c`. They sit `0x48` below the real instructions. `0x8100dd9c` is inside the preceding routine (a tile search that ends with `jr ra` at `0x8100dddc`); `0x8100dde4` is the entry, preceded by that return and called by `jal` from `0x8102fb44`. The same shift put the GBE base constant at `0x8100c47c` instead of `0x8100c4c4`, and the revision-helper call at `0x81006ff8` instead of `0x81007040`.
-- Wrong, fixed: "no other ID compare". Two further routines compare the ID low word with `0xa0` and `0xa1` (table above). The CRIME README's statement that the PROM compares only with `0xa0` and `0xa1` was right; its helper address `0xbfc06808` was the flash offset, and the helper is at `0xbfc06708`.
-- Resolved lead: the `+0x400` reads (image offsets `0x15894`, `0x38c54`) are the engine control word's bit 0, used as a revision B or C discriminator (bullets above the revision paragraph).
-- Confirmed: the strap bits (`0x1000`, `0x4000`, `0x10000`, `0x40000` of CTRLSTAT, bits 12, 14, 16, 18), the panel-code exemptions `0x82` and `0x83`, the 8-bit reversal and the store of `v << 24 | v << 16 | v << 8` to `0x60000 + 4n` over 256 entries; the identity ramp for the exempt cases. The stated address ranges for the selection and table steps (`0x8100d1c4` to `0x8100d258`) are loose: the selection runs `0x8100d1e4` to `0x8100d23c` and the table `0x8100d244` to `0x8100d2cc`.
-- Not verified: that the PROM never touches CRIME `+0x48` or `+0x4048`, never reads GBE `+0x14`, never touches `VT_INTR01` or `VT_INTR23`, and stores 0 to CRIME `+0x18` at cold start. A base-plus-offset scan with simple register tracking found no counter-example for the first three and did not find the `+0x18` store either; none of this is a proof. PROM 4.8 was not read.
+Checked against the 6.5.30 `ip32prom.image` (sha256 `11230c35...`), disassembled from the container (flash offset = segment offset + `0x9300`):
+
+- `display_init` loads the CRIME ID low word, compares it with `0xa1` and returns without touching the display otherwise (a `bnel` whose target pops the frame). The check comes after the console-variable decision, so `console=g` does not bypass it.
+- The revision helper (`ld` of the ID doubleword, `andi 0xf`) is at `0xbfc06708` and `0x81004d9c`. It is called at `0x81007040`, where a `blezl` tests its result. The GBE base constant is at `0x8100c4c4`.
+- Two further routines compare the ID low word with `0xa0` and `0xa1`, as the table above lists.
+- The `+0x400` reads (image offsets `0x15894` and `0x38c54`) are the engine control word's bit 0, used as a revision B or C discriminator.
+- The strap bits (`0x1000`, `0x4000`, `0x10000`, `0x40000` of CTRLSTAT, bits 12, 14, 16, 18), the panel-code exemptions `0x82` and `0x83`, the 8-bit reversal, and the store of `v << 24 | v << 16 | v << 8` to `0x60000 + 4n` over 256 entries all match. So does the identity ramp for the exempt cases.
+- The selection step runs from `0x8100d1e4` to `0x8100d23c` and the table step from `0x8100d244` to `0x8100d2cc`. The address ranges given earlier for these steps are loose.
+- Not verified: that the PROM never touches CRIME `+0x48` or `+0x4048`, never reads GBE `+0x14`, never touches `VT_INTR01` or `VT_INTR23`, and stores 0 to CRIME `+0x18` at cold start. A base-plus-offset scan with simple register tracking found no counter-example for the first three and did not find the `+0x18` store either. That is not a proof. PROM 4.8 was not read.
 - Open conflict: the specification's ID-revision table gives the ID field's reset value as `0xb` (see the revision paragraph above).

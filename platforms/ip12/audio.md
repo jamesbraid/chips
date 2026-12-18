@@ -173,8 +173,7 @@ disables by clearing it, and `hdspinit` registers vector 12. That is bit 4 of lo
 - The PROM can only report no audio in two ways: SRAM word 0 never becomes 1 or 2 (the DSP never ran or the SRAM is absent), or word 1 has bit 7 set. The kernel then runs its own SRAM pattern test (above).
 - Whether a board with the DSP but no gate array reads bit 7 set is **inferred** yes: the only statement is the comment in the public source of the program that the pins float high, and nothing shipped contradicts it. The Personal
   IRIS boards ([board revisions](board-revisions.md#the-personal-iris-boards-id-bit-15-clear)) are the held case: the parts list gives them the DSP, its three RAMs and the oscillators but no gate array and no converters, and
-  their PROM carries the six-word-shorter program. So the 4D/35 PROM runs the program on a board whose port B reads float: the probable "no audio" case. The earlier statement that the
-  Personal IRIS has no DSP is withdrawn. Whether those boards' port B floats high (and so whether the PROM reports no audio there) is **unknown**; no capture of a 4D/35 start-up is held.
+  their PROM carries the six-word-shorter program. So the 4D/35 PROM runs the program on a board whose port B reads float: the probable "no audio" case. Whether those boards' port B floats high (and so whether the PROM reports no audio there) is **unknown**; no capture of a 4D/35 start-up is held.
 
 ## Still unknown, and what would settle it
 

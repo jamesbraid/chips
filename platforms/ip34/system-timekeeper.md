@@ -28,8 +28,8 @@ route that would. No fact here was measured on a board.
   just.graphica.com.au/tips/sgi-nvram, 2024-12-24) and **IRIXNet thread 2535** (posts 1 and 3). The
   article says the Tezro, Origin 350 and Fuel each have two independent clock and battery-backed RAM
   chips: the L1's, and the system's, managed by the PROM and operating system. Its Fuel photograph
-  shows a Snaphat battery module. The earlier draft also cited two posts by another forum user; their
-  thread could not be found again and nothing here rests on them. The board revisions in the
+  shows a Snaphat battery module. Two posts by another forum user are not cited: their
+  thread could not be found again, and nothing here rests on them. The board revisions in the
   article are not stated.
 
 ## Window and byte map (inferred, driver expectation)

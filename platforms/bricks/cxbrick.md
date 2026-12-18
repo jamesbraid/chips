@@ -118,8 +118,7 @@ the Cx node, or an inventory of a brick with a known partial DIMM population.
 
 **Established** (`007-4653-001` p. 64, and `007-4572-001` p. 13). The four processors on one IP53 node board must run at one speed; the
 node boards within one brick may carry processors of different speeds. This settles an apparent conflict inside the published text: the
-addendum's rule "Processor speed must be the same for each IP53 node board" (p. 13) is read per board, not per brick. An earlier reading
-that took it as one speed across the brick is superseded.
+addendum's rule "Processor speed must be the same for each IP53 node board" (p. 13) is read per board, not per brick.
 
 **Established** (`007-4572-001` pp. 3-4, 13). Local memory is 1 to 8 GB per node board including directory memory. DIMMs are DDR SDRAM in
 512 MB and 1 GB sizes, added in pairs; the first pair goes in DIMM slots 0 and 1; the two DIMMs of a pair match and different pairs may
@@ -207,7 +206,7 @@ with a different unset marker, `0xfe`, "Diagnostic value unset."). Inferred: a m
 the plain and inflated images finds no `HUB IO` and no `IO down` string and no text describing a hub diagnostic failure (checked for this
 proposal against the payload with the SHA-256 above; `NODE BOARD`, `MEMBANK`, `ROUTER`, `CPU %c`, `IO link bad` and `Reason:` are present).
 This is why the shared-library rule of the 6.5.7 standalone sources (a `HUB IO down` line for any hub whose result is nonzero) does not
-describe PROM 6.210; see Conflicts in the review notes and the correction on the KLCONFIG diagnostic-values page.
+describe PROM 6.210; see the [KLCONFIG diagnostic-values page](../ip27/klconfig-diagnostic-values.md).
 
 **What a node with no processors contributes (established).** The summary counts it as a node when its board flags are enabled, counts its
 memory, finds no processor component and sets no flag. A node whose records are all clear adds nothing, so having no processor does not
@@ -431,14 +430,13 @@ internal router).
 **Established** (IP35 PROM 6.210 and 6.211, read in full; see
 [the PROM module-id page](../ip35/prom-module-ids.md)). When the controller answers the type letter
 `6`, the PROM also sends request `0x000e`, adds the low two bits of the answer's magnitude to the bay, with the answer's sign reapplied, turns
-an answer of 4 into the letter `R` and folds `6` to `c`. This restores what an earlier version said
-and a later pass withdrew for want of the request routine.
+an answer of 4 into the letter `R` and folds `6` to `c`.
 
 **Established** (IRIX 6.5.30 IP35 kernel, string table and the kernel's module and slab naming routines). The kernel's hardware-graph format
 `module/%M/slab/%d/%s` is present (checked for this proposal in `unix.IP35`; the names `elsc_module_slab_get` and `elsc_slab_get` are also in
 its symbol strings). The rule the reading derives from the code: a node's vertex is `module/<id>/node` with `<id>` from the PROM's board
 record, and the alias `module/<id>/slab/<n>/node` takes `<id>` from the L1 without the letter-`6` slot adjustment and `<n>` from the L1's
-`0x000e` answer. Software expectation. The earlier statement on this page that the strings do not occur is wrong for the 6.5.30 kernel.
+`0x000e` answer. Software expectation. The strings occur in the 6.5.30 kernel.
 
 **Software expectation** (derived from these rules and the Linux letter `0x36` "IP53 & ROUTER"). A Cx-brick L1 that answers letter `6` and the
 brick's own slot on every board link, with `0x000e` equal to the board position 0 to 3 on a board link and 4 through the router's L1 window,

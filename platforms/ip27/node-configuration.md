@@ -115,8 +115,8 @@ same numbers):
 | `0xa4` | 32 | `pvers_rev` | PROM revision |
 | `0xa8` | 32 | `config_type` | special configurations; bit 0 set means the 12-processor, 4-I/O configuration |
 
-(**established** for the layout: IRIX source and OpenBSD; PROM 6.156 values stay as in the previous table.) The
-rows at `0x60`, `0x68`, `0x88`, `0x94`, `0x98` and `0xa8` were not in the earlier table. `IP27CONFIG_SN00_ADDR` is
+(**established** for the layout: IRIX source and OpenBSD; PROM 6.156 values are as in the table above.) The
+rows at `0x60`, `0x68`, `0x88`, `0x94`, `0x98` and `0xa8` are not in the table above. `IP27CONFIG_SN00_ADDR` is
 `IP27CONFIG_ADDR + 48`, i.e. the `mach_type` word.
 
 **Build constants** (IRIX 6.5.7 `ip27config.h`, **established**): flash write-time build value 1 for SN0 and 4 for

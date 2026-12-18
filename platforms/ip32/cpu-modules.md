@@ -50,7 +50,7 @@ The per-row ratings, sources and caveats are on the part pages. The rest of this
 
 ### SysClock divisors against the 66.67 MHz O2 clock
 
-The earlier reading took the 66.67 MHz CRIME timer rate for the processor's SysClock. Then a 300 MHz RM5271 needs a 4.5 multiplier, a 350 MHz RM7000A no listed multiplier (5.25), and a 270 MHz R12000 no legal divisor. The evidence does not support that reading.
+Taking the 66.67 MHz CRIME timer rate as the processor's SysClock would need a 4.5 multiplier for a 300 MHz RM5271, a 5.25 multiplier for a 350 MHz RM7000A (not in the listed multipliers), and a 270 MHz R12000 has no legal divisor. The evidence does not support that rate.
 
 - CRIME 1.5 §2.2.2 (p. 2-8) gives 66.67 MHz (and 133 MHz) as the two system clock inputs of CRIME, the clock of its memory, rendering and I/O side. Table 5-2 (p. 5-12) and the text above it list a separate processor bus clock for each processor speed: 87.5 MHz at 175 MHz, 97.5 at 195, 90 at 225, 100 at 250, 100 at 300 and 100 at 400, and treat the crossing between the two domains as a synchroniser delay. Table 8-1 (p. 8-5) lists the SysClkDiv codes 3, 4 and 5 for dividers 2, 2.5 and 3. Rating: **established** for what the specification states (a design table of 1997, not a measurement of a shipped module), **inferred** for the shipped 300 and 400 MHz R12000 modules.
 - NEC UM4 Table B-1 (p. 346) and Table C-1 (p. 357): at 300 MHz divisor 3 is 100 MHz (code `0101`), at 400 MHz divisor 4 is 100 MHz (code `0111`). Rating: **established**.

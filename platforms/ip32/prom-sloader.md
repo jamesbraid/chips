@@ -304,18 +304,13 @@ the reading takes the same path. Nothing in this page depends on it.
 - The decoded operation names of CACHE `0x1c`, `0x1d` and `0x1f` on the R10000 (route: the R10000 manual's operation table).
 - Why 4.8 writes Status before it saves ErrorEPC.
 
-## Review (2026-11-23)
+## Loader cache, blink and serial loader checks
 
-The text of this page came from a differential rebuild study of the 4.18 and 4.8 segments and was reviewed independently of its
-author. The reviewer extracted both `sloader` segments from the held images, confirmed their sha256 values and header and body
-sums, disassembled all of them, and re-read from the instructions: every address in the dependency table (vectors, the five
-routines, both reason-7 callers in the 4.18 firmware, a scan of `post1` and the firmware for other references), the cold-reset
-steps, re-entry, the warm path and both timer constants, the blink loops, the cache and TLB sequence (R10000 line by line, R5000 and
-RM7000 branches by reading), the stack-in-cache tags, the loader main, the segment finder rules, the serial loader (UART setup,
-rates, receive and transmit routines, the record state table, the apply and page-switch routines, the refused final flush, the
-status letters) and the 4.8 differences (a normalised diff of the two segments). Corrections made to the proposed text: the
-slot-to-routine mapping, the second reason-7 caller (it enters `0xbfc00000`), the blink-loop wait mechanism, the warm-path delay
-(about two seconds, not half a second), the FPU clearing width, and the battery bytes `0x3b` to `0x3e` always being zero. Not
-checked: the model-run request counts quoted in the proposal (one cannot be reproduced from the instruction sequence, since the
-cache initialisation alone issues at least 17,920 `cache` instructions) and the instruction-level scenario results for other
-CPUs and flash layouts, which are emulator runs of shipped code and not hardware evidence.
+Checked against both `sloader` segments extracted from the held 4.18 and 4.8 images (sha256 values, header and body sums confirmed) and disassembled. Checked from the instructions: every address in the dependency table (vectors, the five routines, both reason-7 callers in the 4.18 firmware, and a scan of `post1` and the firmware for other references), the cold-reset steps, re-entry, the warm path and both timer constants, the blink loops, the cache and TLB sequence (R10000 line by line, R5000 and RM7000 branches by reading), the stack-in-cache tags, the loader main, the segment finder rules, the serial loader (UART setup, rates, receive and transmit routines, the record state table, the apply and page-switch routines, the refused final flush, the status letters), and the 4.8 differences (a normalised diff of the two segments). All checked claims match, with these corrections:
+
+- The second reason-7 caller enters `0xbfc00000`.
+- The warm-path delay is about two seconds.
+- The battery bytes `0x3b` to `0x3e` are always zero.
+- The slot-to-routine mapping, the blink-loop wait mechanism and the FPU clearing width are as the code shows.
+
+Not checked: the model-run request counts (one cannot be reproduced from the instruction sequence, since the cache initialisation alone issues at least 17,920 `cache` instructions), and the instruction-level scenario results for other CPUs and flash layouts, which are emulator runs of shipped code and not hardware evidence.

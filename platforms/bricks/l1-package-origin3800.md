@@ -51,4 +51,4 @@ Package 0's router installer is identified by position and layout (it is laid ou
 
 ## Sources
 
-- L1 firmware 1.44.0, IRIX 6.5.30 composite, sha256 above: packages 0 and 2, routines at the addresses given. An earlier note gave the package 0 addresses `0x3c` too high; the ones here are checked against function entry points.
+- L1 firmware 1.44.0, IRIX 6.5.30 composite, sha256 above: packages 0 and 2, routines at the addresses given. The package 0 addresses are checked against function entry points.

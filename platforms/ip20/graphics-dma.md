@@ -48,20 +48,13 @@ IDE graphics diagnostics for Express); *driver object* is `gr2_dma.o` in the IRI
 4. Negative strides and a spare TLB entry for the segment after the last one (the kernel always supplies it).
 5. The sync input honoured or always asserted.
 
-## Review (2026-11-23)
+## GR2 DMA driver checks
 
-Independent review of `5334beae` and `b701af68`, reading `gr2_dma.o` from the 6.5 IP20 `gr2.a` and the kernel VDMA object (`vdma.o` in `io.a`),
-disassembled with capstone. Confirmed: the GIO address
-(`kvtophys` of the board base plus `0x6a068`); mode `0x54` when the request's low flag bit is set, `0x56` when clear; geometry packed as width
-in bytes and lines into `dma_size` and zoom 1 with a 16-bit stride into `dma_stride`; negative stride as minus the sum of line and frame width in
-bytes; chunking as `0x2000` divided by the line size in bytes; `MCIntClr` then `MCdma(args, 0)`; the board status poll at base plus `0x6a040`
-bit 1 with a 100000 limit and one microsecond steps; the `vdma_rev` branch to the descriptor path with `fakePICdma`. Wrong and fixed: every
-offset the page gave for `Gr2MCPixDma`, `_Gr2MCDMAtrigger` and `_Gr2DMAtrigger` (only the `Gr2PixelDma` offsets `0x1208` to `0x121c` and the
-`vdma_rev` test were right; the others were off by `0x28` to `0x50`); `fakePICdma` is called with `0x54` but sets bit 1 from the descriptor
-direction, so it is not always `0x54`; the fault handler does not keep entries dirty, it sets valid and refuses a board-to-host fault on a clean
-entry; the spare TLB entry is not specific to negative strides. `Gr2PixelDma` begins at `0xf9c`. Not re-checked: the second completion path in
-`_Gr2MCDMAtrigger` taken when a driver flag is set (it polls up to a driver variable and writes zero to the DMA port register on timeout), the
-host-contract claims in the gr2 repository, and `[source]` reasons.
+Checked against `gr2_dma.o` from the 6.5 IP20 `gr2.a` and the kernel VDMA object (`vdma.o` in `io.a`), disassembled with capstone, and matching: the GIO address (`kvtophys` of the board base plus `0x6a068`); mode `0x54` when the request's low flag bit is set, `0x56` when clear; geometry packed as width in bytes and lines into `dma_size` and zoom 1 with a 16-bit stride into `dma_stride`; negative stride as minus the sum of line and frame width in bytes; chunking as `0x2000` divided by the line size in bytes; `MCIntClr` then `MCdma(args, 0)`; the board status poll at base plus `0x6a040` bit 1 with a 100000 limit and one microsecond steps; the `vdma_rev` branch to the descriptor path with `fakePICdma`.
+
+Corrections: the offsets of `Gr2MCPixDma`, `_Gr2MCDMAtrigger` and `_Gr2DMAtrigger` are the code's, and the `Gr2PixelDma` offsets `0x1208` to `0x121c` and the `vdma_rev` test match. `fakePICdma` is called with `0x54` but sets bit 1 from the descriptor direction, so it is not always `0x54`. The fault handler does not keep entries dirty: it sets valid and refuses a board-to-host fault on a clean entry. The spare TLB entry is not specific to negative strides. `Gr2PixelDma` begins at `0xf9c`.
+
+Not yet checked: the second completion path in `_Gr2MCDMAtrigger`, taken when a driver flag is set (it polls up to a driver variable and writes zero to the DMA port register on timeout); the host-contract claims in the gr2 repository; and the `[source]` reasons.
 
 ## Open
 

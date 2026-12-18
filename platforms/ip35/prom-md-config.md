@@ -140,7 +140,7 @@ The PROM has one reset-type test: at the reset vector it parks the old Status re
   PROM reads skips two start-up routines and sets the diagnostic level to None only, see "Reboot reset type"): the only
   guard on the call at 0x1fc6a3a4 is the election (E for the straight-line guard; the many forward branches of the main
   routine between 0x1fc69a00 and 0x1fc6a3a4 go to error and monitor labels or rejoin, but were not each followed, so
-  I). The variables `MemCfgPremium`, `MemCfgBankSize` and `MemCfgRCD3` change probe results (see the earlier page) but
+  I). The variables `MemCfgPremium`, `MemCfgBankSize` and `MemCfgRCD3` change probe results (see [the bank configuration page](ip35-prom-memory-bank-config.md)) but
   do not skip the scan or the stores: the scan routine has no such test (E).
 
 What the kernel's restart code does, and the one marker the PROM reads on a restart, are in "Reboot reset type"

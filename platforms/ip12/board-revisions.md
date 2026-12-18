@@ -50,7 +50,7 @@ Consequences, each stated with its grade:
   -003 and -004 boards "to -005"; whether a rework swapped one chip and not the other, or whether boards were repaired with spares, is **unknown**.
 - **No board in the lists carries the HPC1 of the first generation.** The R3000 and R4000 Indigo boards all list "HPC1.5 REV A"; the plain "HPC1 PGA" (9700822) appears only on the first revision of the 6U VME I/O board
   (030-5024-001), whose later revisions list the 1.5. **Established** for the lists; that a shipped Indigo's HPC is a 1.5 part is **inferred** (a list is not a unit). This contradicts nothing shipped software shows (nothing
-  in the 5.3 objects reads the HPC revision bits) and replaces the [HPC1 page](../../devices/hpc1/README.md)'s earlier reading from a NetBSD boot log that prints "HPC1" without ".5" (the log names the family, not the revision; **inferred**).
+  in the 5.3 objects reads the HPC revision bits). A NetBSD boot log that prints "HPC1" without ".5" names the family, not the revision, so it does not settle the part (**inferred**).
 - **PROM images by checksum.** The list for -005 gives the checksum of 070-8088-003 as 8653. The 16-bit byte sum of the held Rev C image, 262144 bytes, is `0x8653` (the 32-bit sum is `0xfb8653`). So the held
   "070-8088-xxx" 4.0.1 Rev C of 9 July 1992 **is** 070-8088-003 (**established** by the match; for one image compared against the listed checksum the chance of a coincidence is one in 65536, and the successor order -001, -002, -003 fits the three banner dates). The Rev D image
   in the same collection is named 070-8088-002; the list gives it no checksum (its byte sum is `0x5359`), and its earlier banner date (24 March 1992) fits the supersession order. The 512 KiB image 070-8086-002 is listed on

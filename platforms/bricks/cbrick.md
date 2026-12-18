@@ -9,8 +9,7 @@ between them, the 3300 and 3700 node) is on [the Altix 3000 page](../sn2/altix-3
 
 Each fact carries one label. **Established** means a published manual states it, with the
 citation. **Inferred** means reasoned from established facts. **Unknown** means not settled, with
-the route that would settle it. The manual citations below were carried from a review of the
-published manuals; each was re-read against the retained text of the manual in a later verification pass.
+the route that would settle it. The manual citations below were each checked against the retained text of the published manuals.
 
 ## Processor clock options
 
@@ -312,7 +311,7 @@ Established by disassembly and trace of PROM 6.210 and the IRIX 6.5.30 IP35 kern
 - The type table is `crikxdpn%#012345` so `c` is index 0; before lookup `4 A 6 7 8 9 Q 0` fold to `C`, `% # E` to `P` and `= V` to
   `I`. Both binaries are identical; this differs from Linux `v2.5.40` and `v2.6.0`.
 - Product codes 8, 4 and 12 skip the local type query; every other code, 0 included, asks the local L1 (`0x0003`). The PROM's
-  classifier returns 0 without asking only when Bedrock local-block scratch 1 bit 61 is set and bit 62 is clear; no PROM store that was read sets those bits, so on a cold boot it asks (see [the L1 brick-class page](../ip35/ip35-prom-l1-brick-class.md); this replaces the earlier reading that the cache short-circuits only class 0).
+  classifier returns 0 without asking only when Bedrock local-block scratch 1 bit 61 is set and bit 62 is clear; no PROM store that was read sets those bits, so on a cold boot it asks (see [the L1 brick-class page](../ip35/ip35-prom-l1-brick-class.md)).
 - The kernel names the node `module/<id>/node` from the PROM's board-record module field and adds the alias
   `module/<id>/slab/<n>/node` from the L1's rack and slot and the `0x000e` answer; for a C-brick `<n>` is 0 by the L1 contract's
   answer (inferred).

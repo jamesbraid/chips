@@ -26,7 +26,7 @@ addresses. Grades: established (routine read in full), inferred, unknown.
 
 ## Inferred
 
-- The I-brick's 32 KB NVRAM test range makes layout 1 the likelier one on IO7 (see Review); the part is still unnamed.
+- The I-brick's 32 KB NVRAM test range makes layout 1 the likelier one on IO7 (see the check against the monitor code below); the part is still unnamed.
 - Layout 1 is the Mostek M48T35 / Dallas DS1742 family map (control byte, clock in the top eight bytes of the part).
 - Layout 2 matches the Dallas DS1286 register map: seconds at 1, minutes 2, hours 4, date 8, month 9, year `0xa`, command
   register at `0xb` whose bit 7 is the transfer-enable bit. The match is by offsets only; no name appears in the PROM.
@@ -48,27 +48,11 @@ the BCD year to a base of **1968**, not 1970 (`addiu a5,v0,1968` at `0xc00000000
 `0xb`, then read byte 6 and compare with `0xff` (stores at `0xc00000000006a7a8`, `0xc00000000006a7b0`, `0xc00000000006a7b8`; the read-back `lbu` at `0xc00000000006a7bc`).
 So the two programs agree on the probe and the layouts and disagree on the year base by two years; the monitor never writes the clock.
 
-## Review
+## Checked against the monitor code
 
-Independent re-read of the PROM 6.210 I/O monitor (gzip ELF at image offset `0x8cbb0`), Ghidra (flat load, decompile of
-`0xc000000013040560` and `0xc000000013040510`) cross-checked with a full MIPS disassembly. Confirmed: `cpu_get_tod` adds
+Checked by an independent re-read of the PROM 6.210 I/O monitor (gzip ELF at image offset `0x8cbb0`), Ghidra (flat load, decompile of
+`0xc000000013040560` and `0xc000000013040510`) cross-checked with a full MIPS disassembly. Checked and matching: `cpu_get_tod` adds
 `0x7b2` (1970) to the BCD year in both layouts; both layouts' offsets and the probe order (0 to byte `0xb`, `0xff` to
 byte 6, `0x80` to byte `0xb`, then read byte 6) match; no century byte is read; no routine stores a time field.
 
-Changed: the base routines are described by what the code does, not as named IOC3 and IOC4 windows; the control-byte
-stores are listed; the claim that the two year bases never collide was removed (callers not read); a typo fixed.
-
-- IO7 carries an IOC3. established: SGI's I/O diagnostics guide 108-0264-004 (printed p. 2-5) says the IO7 test covers
-  the I-brick board's "IOC3, USB, and IEEE 1394" parts, and the Origin 3000 Series Technical Configuration Owner's Guide
-  007-4311-002 Figure 3-12 (printed p. 29) groups "Ethernet", "Serial" and "TOD/NVRAM" on the I-brick board. The figure's
-  text layer carries no chip name, so the figure alone does not name the IOC. No IOC4 is named for IO7 (the IOC4 appears
-  on the Origin 350 and Tezro boards).
-- Layout on IO7: inferred, weak. The same guide (printed p. 2-7) lists an NVRAM test range `0x7fd1` to `0x7ff7` for IO7.
-  That range ends just below layout 1's freeze byte `0x7ff8`; layout 2 puts its command register at byte `0xb`. The
-  probe itself was never observed on an I-brick.
-- Part: **unknown**. Searches of held sources for the chip found no source that names it on IO7: "IO7", "007-4653" (the
-  Origin 3900 guide: no parts list), "M48T35", "DS1742", "DS1286", "DS1687" and "timekeeper" over the SGI printed manuals,
-  held IRIX and datasheet collections; "I-brick battery real-time clock IO7 replace" and "I-brick NVRAM
-  time of day clock battery" over SGI printed manuals (no hits); "field replaceable unit I-brick" and "030-1557" (the I-brick board
-  part prefix; only Origami's own notes). The M48T35 and DS1742 hits are about the Origin 200, the Origin 350's IOC4 and
-  the Origami models, not IO7. M48T35 and DS1742 share layout 1, so the layout cannot tell them apart.
+Not yet checked: the two callers of the time routine (`0xc0000000130a6fdc`, `0xc0000000130d2fa4`).

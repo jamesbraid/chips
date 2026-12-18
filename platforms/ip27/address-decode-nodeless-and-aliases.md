@@ -260,10 +260,9 @@ fits this reading (the Bridge's device window 1 has no device behind it) as well
 absent; the two are not distinguished by anything read. Unknown: whether the Hub itself filters on the widget number
 on a direct link; would be settled by a read of a Bridge register through widget 2 on a real Origin 200.
 
-## The reset fetch and the compatibility segment (corrects an earlier open item)
+## The reset fetch and the compatibility segment
 
-The PROM-reading page left the rule that makes 0x1fc00000 answer with flash as unknown and guessed that the processor drives
-attribute 3 for ckseg1. The Hub manual and the kernel's own use settle it.
+The Hub manual and the kernel's own use point to attribute 0 for ckseg1, not attribute 3, as the rule that makes 0x1fc00000 answer with flash.
 
 - The R10000 boot vector is in LBoot (manual p19), which is HSpec, attribute 0. So the fetch at 0xffffffffbfc00000
   (physical 0x1fc00000) reaches LBoot at offset 0x0fc00000 of the 256 MB at 0x10000000, and the processor must send

@@ -85,7 +85,7 @@ with the prompt `POD SysCt Cac>`. 0x10d is 0x100 (override disables) + 0x8 (glob
 diagnostics); the printed levels agree with the table. After POD the owner clears the word with `debug 0x0` and uses
 POD `reset`.
 
-### What the other switch bits do after boot (software expectation, earlier reading of the 6.210 image, not re-read; the bit tests above are re-read)
+### What the other switch bits do after boot (software expectation from the 6.210 image, not re-read; the bit tests above were re-read)
 
 - Diagnostic level. Boot builds the level from two switch bits as (`0x0001` << 1) OR `0x0002`: neither gives Normal (0), `0x0002`
   alone Heavy (1), `0x0001` alone None (2), both Manufacturing (3). The PROM prints "*** Diag level set to %s (%d)" for any
@@ -117,7 +117,7 @@ Software expectation, from disassembly of the 6.210 image, unless the row says o
 | Address | What is there |
 | --- | --- |
 | `0x1fc69d24` | Test of bit 62 (`0x4000`): prints "DIP switch 15 set. Will skip IO and NUMAlink discovery". |
-| `0x1fc6a4a8` to `0x1fc6a504` | Tests of bits 55, 54, 53, 52 and 51 (`0x0080`, `0x0040`, `0x0020`, `0x0010`, `0x0008`). The bit-to-text pairing of `0x0080`, `0x0040` and `0x0020` is inferred from an earlier reading. |
+| `0x1fc6a4a8` to `0x1fc6a504` | Tests of bits 55, 54, 53, 52 and 51 (`0x0080`, `0x0040`, `0x0020`, `0x0010`, `0x0008`). The bit-to-text pairing of `0x0080`, `0x0040` and `0x0020` is inferred. |
 | `0x1fc6a494` to `0x1fc6a4a0`, `0x1fc6b1bc` | The "*** Info level set to verbose" print (bit 50). |
 | `0x1fc60e08`, `0x1fc60e10` to `0x1fc60e48` | A lead processor tests II scratch 0 bit 0 and goes on to the number calculation; the test reads it through a pointer slot the payload image does not fill, so the target is inferred from the lead-processor test at `0x1fc68f64`, which reads that register directly. |
 | `0x1fc79ab0` | The `dips` header "Debug Switch No.:  16 15 ... 01". |

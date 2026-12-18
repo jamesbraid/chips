@@ -79,7 +79,7 @@ After that the reset path (established as call order, roles inferred):
 
 ## The IP24 5.3 Rev B10 reset path, and what a restart after the flip runs
 
-Added to give a second reading of the pre-flip path in both images, the same path for the Indy image, and what the PROM does on the far side of
+Covers the pre-flip path in both images, the same path for the Indy image, and what the PROM does on the far side of
 a flip-induced restart. Both images are the flat 524288-byte files listed in [prom-images.md](../../references/prom-images.md), loaded at
 `0xbfc00000` with no container to unpack. The IP24 image is `SGI Version 5.3 Rev B10 R4X00/R5000 IP24 Feb 12, 1996` (sha256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`).
 Both were disassembled again for this page with a second disassembler; nothing differs from the reading above. Grades: established

@@ -5,10 +5,10 @@ main sequence, the CPU-family choice and the R10000 cache set-up, FlushAllCaches
 stubs and the dispatch on the start reason. The segment's load map and the firmware-wide overview are in
 [prom-software.md](prom-software.md) ("Memory and cache initialisation" and "Boot menu and monitor commands"); the first stage
 that reaches this entry is in [prom-sloader.md](prom-sloader.md) and [prom-post1.md](prom-post1.md); the R5000 route is in
-[prom-r5000.md](prom-r5000.md). This page adds the details those pages leave out and corrects one grouping (see Review).
+[prom-r5000.md](prom-r5000.md). This page adds the details those pages leave out and corrects one grouping.
 
 Sources and grades: as on [prom-firmware-env.md](prom-firmware-env.md). **PROM 4.18** `firmware` segment (sha256 `11230c35...`),
-flat code at `0x81000000`, run-time addresses. **Established** means read in the instructions and re-read in review; **inferred**
+flat code at `0x81000000`, run-time addresses. **Established** means read in the instructions and re-read; **inferred**
 means read but not re-read or a reading of what a value means; **model behaviour** is what a run on a QEMU model showed.
 
 ## Entry (established, `0x81000000` to `0x810000b8`)
@@ -123,21 +123,14 @@ save and cause decode are inferred and not covered here.
 The firmware entry and its branch over the header are the same words in 4.8. The memory-size and parameter-block routines
 sit at the addresses on [prom-firmware-memory.md](prom-firmware-memory.md). The CPU-family tables were not compared.
 
-## Review (2026-11-23)
+## Entry, main sequence and cache checks
 
-The text came from a differential rebuild study (a request trace of a model run and comparisons of stock routines run under an
-instruction-level emulator) and was reviewed independently of its author. The reviewer re-read from the 4.18 instructions: the entry
-stub's stores and the stack, every call of the main sequence in order (including the lamps argument, the BEV mask, the ISA-chip
-call, the reason-dependent hooks, the chain's call order and the memory-clear arguments), the halt-vector patcher and its five
-offsets and values, the dispatch table and its targets, the PRId fold and the family table, the R10000 initialiser (all size and
-line fields, the bit-13 path, the spin for a large index, the flush-range words and the routine table), the FlushAllCaches routine
-and its alias, the write-back routine (the mask that can never equal 5, the address mask, the three loops), the four stub copies, the
-two handler words and the flush sizes. About twenty claims were checked.
+Checked against the 4.18 instructions: the entry stub's stores and the stack, every call of the main sequence in order (the lamps argument, the BEV mask, the ISA-chip call, the reason-dependent hooks, the chain's call order and the memory-clear arguments), the halt-vector patcher and its five offsets and values, the dispatch table and its targets, the PRId fold and the family table, the R10000 initialiser (all size and line fields, the bit-13 path, the spin for a large index, the flush-range words and the routine table), the FlushAllCaches routine and its alias, the write-back routine (the mask that can never equal 5, the address mask, the three loops), the four stub copies, the two handler words and the flush sizes. All checked claims match.
 
-Corrections made to the proposed text: the proposal listed family `0x04` with the R10000 family; the code sends `0x04` to its own
-initialiser (`0x81005cc0`) and only `0x09` and `0x0e` to the R10000 one. The proposal said that only start reason 0 runs the audio
-set-up, the autoboot check and the menu; reasons 0 and 1 do, reason 7 skips the audio step, reason 2 runs the menu only and reasons
-3 to 6 take the other routines. The grades were changed from the proposal's "seen in the trace" to the code reading, with the cache
-operation count marked model behaviour. Not re-read and so graded inferred: the zeroing loop's stride, the services order, the
-exception record's contents beyond the clear and the magic word, the stub bodies instruction by instruction, and every initialiser
-other than the R10000's. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).
+Corrections:
+
+- Family `0x04` goes to its own initialiser (`0x81005cc0`). Only `0x09` and `0x0e` go to the R10000 initialiser.
+- Reasons 0 and 1 run the audio set-up, the autoboot check and the menu. Reason 7 skips the audio step. Reason 2 runs the menu only. Reasons 3 to 6 take the other routines.
+- Grades come from the code reading; the cache operation count is model behaviour.
+
+Not yet checked, so graded **inferred**: the zeroing loop's stride, the services order, the exception record's contents beyond the clear and the magic word, the stub bodies instruction by instruction, and every initialiser other than the R10000's. Open items are in [questions/ip32-prom-firmware.md](../../questions/ip32-prom-firmware.md).

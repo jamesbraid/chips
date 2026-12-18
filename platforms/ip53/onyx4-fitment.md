@@ -53,7 +53,7 @@ Neither the eight-node nor the two-node capture says which modules are the host 
 | Which captured module is host, G2 or G2N | an inventory with L1 and module identity for a known G2-only and a known G2N configuration, with the cabling recorded |
 | Host node-board and IO9 assembly in a stock Onyx4 | an unmodified host inventory with part numbers |
 | Whether widget 10 or 15 is the stock graphics-brick bridge widget | the same G2 and G2N inventories |
-| How PROM 6.210 tells a G2 (XIO, no CPU) from a G2N (NUMAlink, CPUs) | a read of the discovery path; the entry vectors were looked at in the PROM but no discovery routine was identified (carried from a prior note; not re-read here) |
+| How PROM 6.210 tells a G2 (XIO, no CPU) from a G2N (NUMAlink, CPUs) | a read of the discovery path; the entry vectors were looked at in the PROM but no discovery routine was identified (not re-read here) |
 
 ## Sources
 

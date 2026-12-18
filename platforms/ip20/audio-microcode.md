@@ -41,7 +41,7 @@ access and takes the four wait states the programs configure (below).
 The host side values: `+0x1a4` the host interrupt mask. **Both IRIX drivers store 6 after hooking the interrupt** (`indigo_dd` `dsp_init`; `hdsp.o`
 `hdspinit`: a store of 0, then 6 once `setlclvector` has run) and the shipped header says "1 enables" for the three sources, so the
 polarity is **1 enables**, bit 1 (the DSP wrote the handshake word) and bit 2 (the DSP read it) are enabled and end of DMA (bit 0) is not.
-This corrects the earlier reading, which found only the store of 0. **Established [source] [6.5 indigo_dd] [5.3 hdsp]**. `+0x1a0` host status:
+**Established [source] [6.5 indigo_dd] [5.3 hdsp]**. `+0x1a0` host status:
 the 5.3 `hdsp.o` clears bit 1 with a store of all ones but bit 1 (the 6.5 driver uses a read-modify-write), which sets bits 0 and 2 if the register held a plain value; the
 driver would then see its handshake-read interrupt at once and storm. Write-zero-to-clear is therefore required for 5.3 to work: **inferred**
 (software expectation, one reading each).
