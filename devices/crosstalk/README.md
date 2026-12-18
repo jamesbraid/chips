@@ -44,30 +44,6 @@ assume it from this overview.
 
 ---
 
-## Corrections (2026-11-10)
-
-Checked against Linux, OpenBSD, the Origin 200 GIGAchannel guide and the Hub datasheet:
-
-- The Hub has two block-transfer engines at `0x410000` and `0x420000`, as Bedrock does.
-- The Hub's link-side reset values (retry, burst, null timeout) were never measured on hardware
-  and the page wrongly attributed them to the ASIC tables. They are now unknown.
-  The Hub's widget-number and crossbar-credit resets are marked unknown as well.
-- The Hub's own-error destination register: Linux's masks and overlay disagree; both
-  readings are stated and the wide one is graded inferred.
-- Linux `xwidget.h` and OpenBSD both publish manufacturer `0x36` for the Hub and Bedrock;
-  the page said unknown. It now says published, not read from hardware.
-- Fuel is board IP34; the Bedrock heading now lists it.
-- The Hub also has the credit-count timeout register at `0x4001e0`; only its layout is
-  unknown.
-- Origin 200 GIGAchannel (Crossbow, Crosstown adapter) is now sourced to 007-3708-002.
-- Withdrawn: a Linux ia64 header citation for packet types that was not found, the "peered
-  crossbar" reading of PXBOW, and the unconfirmed claim that an L1 command selects the
-  Xtown2 rate.
-- Re-checked and left alone: the Bridge-specific 960 ns request tick (the table already
-  scopes it), the Little Window naming, and the absence of the invented timeout macro name.
-
----
-
 ## 1. Physical link
 
 Crosstalk is a point-to-point, full-duplex, source-synchronous link between exactly two
@@ -161,9 +137,7 @@ error-capture registers hold the on-wire word unmodified is inferred.
 Packet types: 0 read request, 1 read response, 2 write request wanting a response, 3 write
 response, 4 write request with no response, 6 fetch-and-op, 8 store-and-op, E special
 request, F special response (the rest reserved). Established as names and values from the
-shipped 6.5.30 header; the values also agree with the Linux header. An
-earlier version also cited a Linux ia64 header; that file was not found, so the citation is
-withdrawn. Data size: 0 is up to 8 bytes
+shipped 6.5.30 header; the values also agree with the Linux header. Data size: 0 is up to 8 bytes
 (doubleword), 1 up to 32 (quarter line), 2 is 128 (full line). A packet is 1, 3 or 9
 micropackets for a response of those sizes and 2, 3 or 9 for a write request (Crossbow
 Table 25, *spec*; the table has gaps, including no row for type 0 or for type 4 above a
@@ -269,7 +243,7 @@ are bits 6 and 5 on the Hub and bits 5 and 4 on Bedrock. Software expectation
   timeout, then is redirected to widget 0, logged and dropped, and the source link's
   destination-timeout bit is set. Established (*spec*).
 - **Destination link that never came up.** Unknown. The packets page says the timeout
-  path above applies; an earlier version of this page said nothing is recorded. Test: a
+  path above applies; no source records it for this case. Test: a
   request to an empty port, then read widget-0 status and the source link status.
 - **Warm reset and link reset.** A warm-reset pattern on any Crossbow link resets the
   whole switch core and is sent out of every link; a link reset affects the originating

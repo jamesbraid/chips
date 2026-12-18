@@ -50,38 +50,9 @@ supports is left **unknown**.
   widget identity, status, request-timeout, error-type and error-mask slots.
 
 
-## Corrections (2026-11-10)
-
-A checker raised five problems; each was re-checked against the shipped 6.5.30 kernels, the
-shipped SN1 headers and the public trees. Result: four confirmed, one partly right.
-
-- *Chip names (confirmed).* "Hub II" and "Bedrock II / LB" are gone from the host-end
-  table. II and LB are units inside the chips, as [interconnect-naming.md](../../references/interconnect-naming.md)
-  rules.
-- *Board names (confirmed).* The table now lists IP31 for Origin 2000/Onyx2 at 250 MHz and
-  above, and IP34 (Fuel), IP35, IP39 (Onyx 4), IP45 and IP53 as Bedrock boards, with the
-  Onyx variants.
-- *Bedrock prescale and Itanium evidence (confirmed).* The IP35 kernel's `per_hub_init` does
-  store constants to `0x4003c0`: `0xfffe`, or `0x00fffffe` when a global is `0x21` or more
-  (disassembly read; the global is not traced). The "Itanium port `0x1000`" and `0xff` values
-  were unsupported, and the Itanium (SN2, SHub) tree is a different chip, so it is no longer
-  cited for Bedrock anywhere. The Bedrock-direct-connect reading that rested on it is now
-  inferred from the field name alone.
-- *Interrupt-destination address note (confirmed).* The fixed PI0/PI1 addresses come from a
-  note in the shipped 6.5.30 SN1 I/O header.
-- *Big Window selection bits (partly right).* The 31:29 / 30:28 spans were wrong; the entry
-  supplies Crosstalk address bits 33:29 (M) or 32:28 (N), five bits, as in 3.2 and as the
-  shipped I/O header's 5-bit offset field says. The offset layout was already right.
-- *HEART timeout unit (unknown).* Removed the PROM and kernel timeout figures that had no
-  basis in the shipped objects, the revision-A skip, the graphics-board remark and the 1.28 us
-  unit derived from them. The HEART kernel constants (40000 and 128) are in the
-  `heart_startup` disassembly; the store destination goes through a pointer and is graded
-  inferred. The unit is unknown; section 7, unknown 2 names the measurement that would settle it.
-
-Checked from the unchecked list: the IP35 `0xff` store to `0x4003b8` and the `0x200000` stores
-at offset `0x38` (three bases, one zero) are in the disassembly as described. Not checked:
-the owner reads, the part `0xc110` consumer search, the manual page citations and the
-widget-status pending-field position.
+Disassembly read: the IP35 `0xff` store to `0x4003b8` and the `0x200000` stores at offset
+`0x38` (three bases, one zero). Not independently re-read: the owner reads, the part `0xc110`
+consumer search, the manual page citations and the widget-status pending-field position.
 
 ---
 
@@ -559,30 +530,7 @@ Not common (the table in section 1 has the rest):
 
 ---
 
-## 6. Corrections to earlier statements
-
-Against [crosstalk-link.md](README.md) (commit `3cb44f3`):
-
-1. **Section 2.6 and 5.2: the Hub/Bedrock pair at `0x4003b8`/`0x4003c0` is the II request
-   buffer (CRB) timeout and prescale, not a "host Crosstalk timeout".** The table row labelled
-   "Host crosstalk timeout" should be renamed. IRIX 6.5.30 on a Hub writes prescale `0x1000`
-   (not Linux's `0x800`), so "firmware programs both before anything else" is true but the
-   value differs by OS.
-2. **Section 5.1 "Interrupt landing ... established".** The landing offset `0x80` is
-   established (two public drivers). That HEART *honours the deassert bit* is inferred, and
-   the packet data encoding is from the Bridge/Crossbow specifications, not a HEART source.
-3. **Section 3.1 "Hub's own number resets to 1".** No cited document gives the reset value, so
-   it is **unknown**. Settling test: an early-boot read of the register on a halted Hub, or the Crossbow specification's statement of the Hub port reset; no held code reads it before writing. The register's *meaning* (the Crossbow port the Hub occupies) is read
-   from a shipped kernel.
-4. **Matrix "Crosstalk timeout/prescale: HEART --".** HEART has a widget request timeout
-   register (`+0x28`) that Hub and Bedrock lack; the matrix cell should name it.
-5. **Section 3.1 and matrix: "Hub = widget 1".** Two unrelated numbers are both "1": the
-   Little Window slot where the Hub keeps its registers, and the Crossbow port number the Hub
-   reports in widget control. The second is not established as 1 on shipped hardware.
-
----
-
-## 7. Unknowns and the test that settles each
+## 6. Unknowns and the test that settles each
 
 | # | Unknown | Discriminating test |
 |---|---|---|
@@ -603,7 +551,7 @@ Against [crosstalk-link.md](README.md) (commit `3cb44f3`):
 
 ---
 
-## 8. Sources consulted
+## 7. Sources consulted
 
 - SGI: *Origin and Onyx2 Theory of Operations* 007-3439-002 (p28, p53, p73, p82);
   *Origin Family Memory Map* 007-3410-001 (printed p23, p25, p27-33); *SGI Origin 300 Server*
