@@ -68,7 +68,7 @@ So a 32-bit direct DMA reaches the first 2 GiB of the node offset space of the c
 
 ### Translation entries
 
-Table: `p_int_ate_ram`, 1024 doublewords at PIC `+0x10000`. There is no external entry RAM on the PIC (the Bridge's `+0x80000` array has no PIC counterpart; Bridge 4.0 section 4.3.4 has 128 internal entries and up to 64K external). The PROM stores the count `0x400` in the node record at the start of the attach and later writes zero to every entry, so all start invalid (`0xffb6e5ac`, software expectation).
+Table: `p_int_ate_ram`, 1024 doublewords at PIC `+0x10000`. No source names an external entry RAM on the PIC (the Bridge's `+0x80000` array has no counterpart in SGI's PIC header, and whether the PIC has one is unknown; see [the PIC page](../pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code); Bridge 4.0 section 4.3.4 has 128 internal entries and up to 64K external). The PROM stores the count `0x400` in the node record at the start of the attach and later writes zero to every entry, so all start invalid (`0xffb6e5ac`, software expectation).
 
 | Bits | Name | Meaning | Grade |
 |---|---|---|---|

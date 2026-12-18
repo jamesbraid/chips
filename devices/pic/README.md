@@ -146,7 +146,7 @@ attach sequence below; no routine names what they hold.
   request-error attribute and request-error address, in that order (inferred from the accessor names
   `pcix_bus_err_addr_get` ... `pcix_req_err_addr_get`; read-only).
 - `+0x10000 + 8n` internal address translation entries: 1024 entries cleared one by one in the attach
-  (`pcireg_int_ate_set(i, 0)`, software expectation). That the silicon maps 1024 entries, not fewer, and what an entry reads before software writes it, are unknown; a PIC specification or a read-back past entry 511 on a chip would settle them.
+  (`pcireg_int_ate_set(i, 0)`, software expectation). The SGI header declares 1024 entries (an 8 KiB window at `+0x10000`); that the silicon maps all of them, and what an entry reads before software writes it, are unknown; a PIC specification or a read-back past entry 511 on a chip would settle them.
 - `+0x18000`, `+0x18800`, `+0x19000`: three banks of 256 doublewords cleared with zero in the attach
   (software expectation: `pic_attach2` at 0x954, 0x958 and 0x95c of `pic.o`; the loop, unrolled by two, stores a doubleword
   zero at base + 8i for i below 256, in each pass in the order +0x18000, +0x18800, +0x19000). They are the only accesses to the range in any
@@ -537,7 +537,7 @@ older IRIX spellings; the SGI names are:
 | `pcix_bus_err_addr` to `pcix_req_err_addr` | `0x600` to `0x630` | `p_pcix_bus_err_addr`, `_attr`, `_data`, `p_pcix_pio_split_addr`, `_attr`, `p_pcix_dma_req_err_attr`, `_addr` | the census name `pcix_req_err_*` is the SGI `pcix_dma_req_err_*` |
 | `int_ate` | `0x10000` | `p_int_ate_ram[1024]` | automatic parity copy |
 | `pic_attach2*` | `0x18000`, `0x18800`, `0x19000` | `p_wr_req_lower[256]`, `p_wr_req_upper[256]`, `p_wr_req_parity[256]` | **the SGI header names the three banks the attach clears: the write request RAM, in lower-data, upper-data and parity banks.** Software expectation as a naming; what the RAM does beyond buffering requests is unknown |
-| `ext_ate` | `0x80000` | none | no SGI Altix register exists here, which agrees with the census note that this is a Bridge-only path |
+| `ext_ate` | `0x80000` | none | no SGI Altix register exists here; the IRIX accessors reach it for any chip type, so whether the PIC has this RAM is unknown (see "PIC widget space and PIO windows") |
 
 Registers SGI's header defines that the census never reaches are now present as the extra unit's registers: widget
 status, the upper halves of the widget error, interrupt and PCI error addresses, test pin control, the sixteen
@@ -567,7 +567,7 @@ entry, 64-bit attribute and window layouts below.
   are not available there, and a PCI-mode function other than 0 uses the second virtual channel. A bus's mode comes
   from the PROM's description (`pbi_bridge_mode` bit 0), not from a register read by the kernel.
 - **Device numbering is off by one** (S, header comment and `pcibr_dmamap_ate32`): the driver counts the PIC as PCI device 0 on its bus, so
-  PCI slot n is internal device n minus 1 and configuration window n + 1 (the S rating covers that numbering rule in the driver, not a PIC function answering configuration cycles at device 0: whether it does is **unknown**, and the QEMU manual page treats the identity of device 0 as unresolved). Agrees with the four-slot numbering recorded
+  PCI slot n is internal device n minus 1 and uses configuration window n (an internal device d uses window d + 1) (the S rating covers that numbering rule in the driver, not a PIC function answering configuration cycles at device 0: whether it does is **unknown**, and the QEMU manual page treats the identity of device 0 as unresolved). Agrees with the four-slot numbering recorded
   in the identification section. Four devices only (`p_device[4]`).
 - **Interrupt retargeting** (S, `pcibr_target_interrupt`): clear the pin's enable bit, replace the 48-bit address field of
   its per-pin address register (clear the field, then OR the address in), set the enable bit, then force the pin. Forcing is
@@ -590,7 +590,7 @@ entry, 64-bit attribute and window layouts below.
 
 The layouts are in [registers-extra.md](registers-extra.md) as 64-bit words (`ID_REG`, `STATUS_REG`, `CONTROL_REG`,
 `INT_STATUS_REG` and so on), one per register or register family; the table there gives every field, its bits and its grade.
-Twenty registers in that unit have access `unknown`: `wid_err_upper`, `wid_int_upper`, `wid_tst_pin_ctrl`, `pci_err_upper`, the `buf_*` diagnostic registers, `pcix_timeout`, the PCI-X read and write buffer registers and `int_ate_mp`. The IRIX access census holds no PIC-path site at any of their offsets (the Bridge and XBridge rows at `+0x10`, `+0x30` and `+0xd0` are 32-bit accesses on those chips' paths), so no accessor gives a direction (software expectation); the SN2 driver does not touch them either. Their direction is unknown; a PIC specification would settle it.
+The IRIX access census holds no PIC-path site at any offset of the unit's registers other than `wid_stat` (the Bridge and XBridge rows at `+0x10`, `+0x30` and `+0xd0` are 32-bit accesses on those chips' paths), and the SN2 driver does not touch them either. So no code gives a direction. The unit's `access` letter is the direction in the 2.4-era header's register list (software expectation as that author's statement): read-only for `wid_stat`, `wid_err_upper`, `pci_err_upper`, `buf_addr_match` and the PCI-X read and write buffer registers; read/write for `wid_int_upper`, `wid_tst_pin_ctrl` and the `buf_*` counters. Two registers stay `unknown` because the list has no entry for them: `pcix_timeout` (0x638; the list's read-only read-request-timeout entry sits at 0xf8) and `int_ate_mp`. Whether the hardware agrees with the header is unknown; a PIC specification, or a write and read-back on a PIC, would settle it.
 Source: the PIC register structures in `include/asm-ia64/sn/pci/pic.h` and the control, interrupt and device masks in
 `include/asm-ia64/sn/pci/bridge.h`, both in the pinned 2.4.37-era tree (SGI platform code, GPL). Under the rule for
 this generation a field the header defines is **software expectation** as a software definition. Three limits on that grade:
@@ -793,7 +793,7 @@ register above plain read/write storage (8-byte), a clock at `0x1_101c_0000` tha
 reads of `+0x20`, `+0x48`, `+0x80`.
 
 
-### Review (PROM set-up of a PIC)
+### PROM set-up of a PIC: cross-checks
 
 Independent re-read on 2026-11-16 in the Ghidra decompiles of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`), with a Ghidra instruction listing of `0xffab0c00` to `0xffab0f10` (no IA-64 objdump was available). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
 
@@ -806,7 +806,7 @@ Independent re-read on 2026-11-16 in the Ghidra decompiles of snprom 10.54 (`shu
 
 **Grades.** Unchanged.
 
-### Review (the three writes and the id-word guard, commit a132551)
+### The three writes and the id-word guard: cross-checks
 
 Independent re-read on 2026-11-16 in Ghidra (IA-64, `--sn2-prom --no-analysis`) of snprom 10.54 (`shub1snprom.bin`): `0xffab0c00` and the accessors `0xffab3f40`, `0xffab41f0`, `0xffab5d90`, `0xffab6030` and `0xffabcfb0`. The field names were checked against the public Linux 2.4 SN2 tree (`include/asm-ia64/sn/pci/pic.h`, `arch/ia64/sn/io/sn2/pcibr/pcibr_rrb.c`, library Linux/MIPS tree).
 
@@ -1092,7 +1092,7 @@ Not read: the EFI side's use of the record (`AltixPciDeviceInit`, `0x285f40` in 
 Short and read in full. Allocate irq `0x33` from the hub provider's `+0x28` (NASID at record `+0x102`, target and slice both all ones); a negative result prints "WARNING: pcibr_error_intr_init: Interrupt allocation failed!" and the code carries on with whatever the record held. Then: `+0x38` low 48 bits = the allocated record's address word (`0xffab57a0`, a read-modify-write that keeps bits 63:48), `+0x128` = the record's irq (`0xffabb4a0`); for a type-3 bridge only (a TIO, not this PIC) the eight per-pin address registers are initialised. Then `+0x108` (interrupt enable) is read, ORed with `0x7eff7ffefe00` and written (`0xffab9980`, `0xffab9c30`); for a PIC whose revision test passes (revision 1: bit 39 and bit 9 are cleared from the constant, `& 0xffffff7ffffffdff`) `+0x28` is first written `0x750`. A flush read of `+0x50` follows. The OR constant `0x7eff7ffefe00` and the two ANDs (`0xffffff7fffffffff`, then `-513`) were read in the listing (`0xffb6d0d6`, `0xffb6d1a6`, `0xffb6d1c0`); the `0x00003eff7ffffe00` constant in the audit notes at the end of this page belongs to a different binary and is not a conflict.
 
 
-### Review (SAL runtime PIC attach and PCI scan)
+### SAL runtime PIC attach and PCI scan: cross-checks
 
 Independent re-read on 2026-11-16 in the Ghidra decompiles of `pic_attach2` (`0xffb6d9c0`), `pcibr_slot_info_init` (`0xffb36020`), the configuration address helpers and the slot-device helpers (no IA-64 objdump was available; no listing was dumped for this runtime). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
 
@@ -1185,7 +1185,7 @@ states it (head 1 offset, the four aliases, no I/O alias, device-window sizes) a
 
 | Widget offset, head 0 | Head 1 | What the PROM uses it for |
 |---|---|---|
-| `0` to `0x1_ffff`, `0x8_0000` up | `+0x80_0000` | the register file and the external translation RAM at `0x8_0000` (small window) |
+| `0` to `0x1_ffff`, `0x8_0000` up | `+0x80_0000` | the register file and the range at `0x8_0000` where the Bridge has its external translation RAM (whether the PIC has it is unknown) |
 | `0x2_1000 + slot * 0x1000 + reg` | `0x82_1000 + ...` | type 0 configuration, `slot` 0 to 3, `reg + size` at most `0x100` per function (function `f` adds `0x100 * f`) |
 | `0x20_0000`, `0x40_0000` | `0xa0_0000`, `0xc0_0000` | device windows 0 and 1 (2 MiB each): memory or I/O BARs the PROM allocated from the device's direct-window pool; I/O BARs are mapped only here |
 | `0x60_0000`, `0x70_0000` | `0xe0_0000`, `0xf0_0000` | device windows 2 and 3 (1 MiB each), same rule |
@@ -1216,7 +1216,7 @@ QLogic parts are driven with plain little-endian register accesses of their own 
 windows follow Device bit 13 (the II adds no rule); that is a hypothesis, **inferred** at best. Whether the PIC matches the sibling tables, and which flag the QLogic request carries, are **unknown**; settles it: a PIC specification, or a 2-byte and a 4-byte store through the alias with Control bit 22 clear and set, read back byte by byte on the PCI side; the Bridge errata
 list says Bridge's own `mem_swap` and `io_swap` did not enable the swapper on that part.
 
-### Review (PIC widget space, 2026-11-16)
+### PIC widget space: cross-checks
 
 Independent re-read of commit e664785 by a reviewer who wrote none of it, in Ghidra (`--sn2-prom --no-analysis`) on `shub1snprom.bin` of snprom 10.54, objdump as the cross-check, against
 Linux 2.4 `bridge.h` and `pcibr_dvr.c` (`8ef7d46c94d5`) and XBridge rev 0.5 chapter 7 and appendix A.
@@ -1248,7 +1248,7 @@ Traced on snprom 10.54 (SHub 1) in Ghidra with the repository's IA-64 module, be
 
 **Why the first read is slot 0 of bus 0 (software expectation).** Slot 0 is the first slot of the range, and bus 0 is attached first. Which device sits there on a real machine is on [the base I/O page](../../platforms/sn2/altix-350-base-io.md#devices-on-the-pics-buses).
 
-### Review (PCI scan and the protected read)
+### PCI scan and the protected read: cross-checks
 
 Independent re-read on 2026-11-16 on `shub1snprom.bin` 10.54 (flat at `0xffa00000`) in Ghidra with the repository's IA-64 module, with an objdump listing of every address below. The register names were checked against `arch/ia64/include/asm/sn/pic.h` in the Linux history tree.
 
@@ -1330,7 +1330,7 @@ Make the load take a synchronous machine check, with these effects:
 - The SHub 1 registers that record the failed read (II widget error, PI error detail) and the Madison PAL's parameter for it.
 - A capture of one empty-slot read on an Altix 350 would settle all three; it needs the physical-test proposal the repository rules require.
 
-### Review of the empty-slot trace (2026-11-16)
+### The empty-slot trace: cross-checks
 
 Independent re-read in Ghidra (`--sn2-prom --no-analysis`, `shub1snprom.bin` 10.54, objdump as cross-check) and against the Linux/MIPS tree (the linux-2.4 branch at `8ef7d46c94d5`, and `linux-2.4-mips`), the linux-ia64 mailing list archive and the community tree `linux-sn2` (7.3).
 
@@ -1395,7 +1395,7 @@ returns ([Config read to an empty slot](#config-read-to-an-empty-slot)); and the
 
 See [questions/pic-field-and-revision-open.md](../../questions/pic-field-and-revision-open.md).
 
-## Review
+## Cross-checks of the Altix section and the extra unit
 
 Independent review on 2026-11-14 by a reviewer who did not write these pages. Revisions: chips commits 4924130..b536f7d, read at main 15a5a4e484. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md` (SGI's Linux platform code ranks first for this generation, and a fact it defines is `established` as a software definition). Sources: the Linux v5.3 files the page cites, fetched singly from the tagged tree (`drivers/misc/ioc4.c` and `include/linux/ioc4.h` at v4.19, where they still exist).
 
@@ -1406,13 +1406,12 @@ Independent review on 2026-11-14 by a reviewer who did not write these pages. Re
 **Meaning of MIPS-side entries.** Unchanged. The PIC diff is additions only (README section at the end, new registers and constants in the extra unit); the census `registers.toml` and every earlier README paragraph are untouched. The IOC4 diff is one table cell; see that page's review.
 
 **Findings.**
-- Judgement, left: the extra unit's file-level `from` still names only the 2.4.37 tree and IRIX; the per-register and per-constant `from` entries carry the v5.3 citation. The file-level line is stale rather than wrong.
 - Judgement, left: the page calls the SGI Linux reading "independent". It confirms offsets against the IRIX accessor census, but both descend from SGI's own definitions; for grading under the evidence rule it is first-ranked source for this generation, not a second line of evidence for the IRIX reading.
-- All registers are `established` by name and offset with an `rw` placeholder access; the docs state it.
+- Access letters were `rw` placeholders at that point; the unit now carries the 2.4-era header's direction or `unknown` (see "Register field layouts").
 
 **Cleared scope.** The Altix section of the README and the extra unit's registers and constants, as pinned to Linux v5.3. Not cleared: error-register semantics (the page correctly says SN2 code has none), PIC reset values, access directions.
 
-## Review (field layouts, revision differences, Altix comparison)
+## Cross-checks of the field layouts, revision table and Altix comparison
 
 Independent review on 2026-11-15 of commits aeeafe4 and 356e464 (read at main 176eaa5) by a reviewer who did not write them.
 Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md`.
@@ -1449,8 +1448,7 @@ file-level `from` now also names the v5.3 files its constants cite; the PV856155
 (its comment calls that clearing).
 
 **Findings not fixed.**
-- Every register in the unit is `established` by name and offset but its access direction is a placeholder `rw`; the doc
-  strings say so. A consumer reading `access` alone would be misled.
+- Access directions were placeholder `rw` at that point; the unit now carries the 2.4-era header's direction or `unknown` (see "Register field layouts").
 - The ID word claim that low twelve bits are 0x049 rests on the SN2 PROM page, not rechecked here (inferred, as labelled).
 - The part 0xd112 labelling conflict was real at the time; the SN2 PROM pages now read 0xd112 as the second PIC head (see "Origin 3000 PIC against the Altix PIC").
 
@@ -1461,7 +1459,7 @@ revision strings A, B, C in IRIX (inferred in the page), and the gp-relative mas
 **Cleared scope.** The field words and constants in `registers-extra.toml`, the revision table, and the Origin 3000 against Altix
 comparison as graded, with the open questions left open. Not cleared: reset values, access directions, Altix revision.
 
-### Review (PIC attach, BAR sizing, interrupts, ioboard byte; commit 043c9f6)
+### Cross-checks of PIC attach, BAR sizing, interrupts and the ioboard byte
 
 Independent re-read of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`) in Ghidra (`--sn2-prom --sal-runtime --no-analysis`, address lists) and an ia64 objdump listing; the 2.4 headers at `8ef7d46c` for register names only. Reviewer wrote none of it. At stops in the sof=2 leaf helpers, r34 and above are out of frame, so the decompiler's arguments there were checked in the listing.
 

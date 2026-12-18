@@ -343,7 +343,7 @@ Board-level reading of the SN2 PROM (snprom 10.54, SHub 1), in boot order. Regis
 
 ### Review (what the PROM probes)
 
-Independent re-read on 2026-11-16 of the list above against the Ghidra decompiles of snprom 10.54 (see [the PIC page review](../../devices/pic/README.md#review-sal-runtime-pic-attach-and-pci-scan)). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
+Independent re-read on 2026-11-16 of the list above against the Ghidra decompiles of snprom 10.54 (see [the PIC page review](../../devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-cross-checks)). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
 
 - Items 1 to 3 and 4 hold: no configuration access before the first I/O SAL call; slot `s` at `0x21000 + 0x1000 * s`; an empty slot is a failed protected read or a low half of `0xffff`; IOC3 and IOC4 in slots 0 to 2 only; the QLogic IDs; no Vitesse constant in the functions read. Item 5 (no devices is not fatal) was read at the slot loops only and stays inferred.
 - Item 2's slot ranges are incomplete. Slots 0 to 3 on the second bus need the record field at `+0xbc` to be 1 and `0xffb32470` true (the PIC's bus number, and a klconfig board flag the PROM sets itself when its slot probe finds an IOC4: [read in full](../../devices/pic/README.md#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504)); other ioboard types (`0x6d`, `0x76`) have their own ranges (PIC page review).
@@ -523,7 +523,7 @@ sampled.
 
 ### Review (PCI scan and the device table, 2026-11-16)
 
-Independent re-read of the section "Devices on the PIC's buses" against `shub1snprom.bin` 10.54 in Ghidra (IA-64 module, listings checked) and our holdings sources named below; the PIC-side findings are in [the PIC page's review](../../devices/pic/README.md#review-pci-scan-and-the-protected-read).
+Independent re-read of the section "Devices on the PIC's buses" against `shub1snprom.bin` 10.54 in Ghidra (IA-64 module, listings checked) and our holdings sources named below; the PIC-side findings are in [the PIC page's review](../../devices/pic/README.md#pci-scan-and-the-protected-read-cross-checks).
 
 **Confirmed.**
 - The IOC3/IOC4 slot rule: the error string is printed by the bus-address allocator (`0xffb38260`) when the IOC's slot number is 3 or more, and the allocation returns 0 (the message says "Current slot is" slot + 1). The QLogic ids `0x1240`, `0x1280`, `0x1216` get 3 response buffers (`0xffb3ef90` calls `0xffb33880`); a failure only prints.
