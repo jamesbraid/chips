@@ -20,7 +20,8 @@ Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual, a re
 | Property | Grade | Evidence |
 |---|---|---|
 | The carrier assembly houses up to three third-party PCI boards, two full-size and one half-size, with up to 75 watts of power | established | SGI 007-3456-003, *Origin2000 Rackmount Owner's Guide*, "PCI Carrier Assembly" and Figure 2-11 (printed page 34), re-read. The page calls it the "PCI carrier assembly", not the shoebox. |
-| The carrier takes one XIO slot and is built around one Bridge | inferred | the same page does not say either. The Bridge follows from the PROM's `pciiox` routine and the real `hinv` listings cited elsewhere in this repository; the single XIO slot follows from the board being an XIO board. |
+| The carrier takes one XIO slot and is built around one Bridge | inferred | the carrier page does not say either. The Bridge follows from the PROM's `pciiox` routine and the real `hinv` listings cited elsewhere in this repository; the single XIO slot follows from the board being an XIO board. |
+| The guide's "PCI module" goes in XIO slot 2 (`io2`), which the PROM calls widget 12 | established for the guide's rule; observed for `io2` and widget 12 | SGI 007-3456-003, "XIO Board Slots", printed page 98: "Have the PCI module installed in XIO slot 2". Both real listings below put the board at `io2` and the PROM names its Bridge widget 12. That the guide's "PCI module" is this carrier is inferred, as in the row above; the QEMU model fits the carrier at `io2` on this basis. |
 | The PROM types the board as `0x26` through the `030-1062-` prefix | software expectation | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board); the IP27 `pciiox_init` routine registers the same prefix ([the Bridge page](../bridge/README.md)) |
 | Part `030-1062-002` is the board named `PCI-XIO` on the `hinv -mv` board line | observed | IRIXnet post 32252 (an Onyx2 on IRIX 6.5.30, PROM 6.156), quoted under What real captures show. That it is the Origin 2000 PCI cardcage (`PCI_XIO`) is inferred from the third-party part list alone. The community PCA table transcribes it (see [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)). The import source calls this "SGI's part-number table", but no SGI primary part list was held here. |
 | SGI's driver guide calls the Origin 2000 board at `io2/pci_xio` the "PCI shoebox" | software expectation | SGI 007-0911-180, *IRIX Device Driver Programmer's Guide*, printed page 83, Example 4-1: the comment reads "Path assumes O2000/Onyx2 PCI shoebox installed in first CPU module" above `/hw/module/1/slot/io2/pci_xio/pci/2/base/0`. Re-read: the comment matches, but the example's own text puts the device in PCI slot 1 of an Origin200, so it is a programming example with a path in it, not a statement about this board's hardware. The IRIX source row below is the firmer basis. |
@@ -53,8 +54,7 @@ All rows are **observed** on the machines captured; a generalisation to other ca
 | IRIX `hinv` | `Origin PCI XIO board, module 1 slot 2: Revision 3`; each card as `PCI Adapter ID (vendor V, device D) PCI slot N` | the same post |
 | PROM `hinv -v` | `PCI_XIO IO Board, Module 1, Slot io2`, then `ASIC BRIDGE Rev 3, (widget 12)`, then one `adapter ID (Vendor V Device D class C subclass S)` line per populated device, here `(pci id 0)` for a Broadcom part and `(pci id 1)` for an Emulex part; no line for an empty position | Nekonomicon thread 16727716 |
 
-So one real carrier reports a Bridge at revision 3 behind widget 12 (the widget number follows from the XIO slot, not from the carrier), has cards
-at PCI ids 0 and 1, and reports part `030-1062-002` revision C. A third card position is not shown by either capture.
+The two listings are from different machines (the IRIXnet Onyx2, and the Nekonomicon Origin, which has MSCSI at `io7`). Both carriers sit at `io2` and print `Revision 3`. Only the Nekonomicon listing also has the PROM line, `ASIC BRIDGE Rev 3` at widget 12 (the widget number follows from the XIO slot, not from the carrier). In that listing the IRIX board-line number equals the PROM's Bridge revision for all three board types ([MSCSI page](../mscsi/README.md#bridge-revision-on-the-board)), so the IRIXnet carrier's Bridge revision 3 is inferred from its board line. Only the Nekonomicon PROM listing ties cards to a carrier: Broadcom at PCI id 0 and Emulex at id 1. The IRIX `hinv` listings print every board header first and the adapter lines after them, so an adapter cannot be tied to a board from those lines alone. Part `030-1062-002` revision C is from the IRIXnet listing only; the Nekonomicon listing prints no part for the carrier. A third card position is not shown by either capture. Whether every carrier reports Bridge revision 3 is unknown; more captures would settle it.
 
 ## Bring-up and identity
 
@@ -73,8 +73,8 @@ at PCI ids 0 and 1, and reports part `030-1062-002` revision C. A third card pos
 - **Device-number wiring.** Which Bridge configuration device each carrier slot uses is not in any held source.
   The three-slot device 0 to 2 layout is a model choice, so it is not a hardware fact here. What would settle it: a
   configuration read or `hinv -v` capture from a real carrier that names the device of each slot.
-- **Real `hinv` listing of the carrier.** The `PCI_XIO` lines above come from the listings the import source cites,
-  not from a capture held here. A real carrier `hinv -v` with each card's `pci id` would settle the slot map.
+- **Slot map from a fully populated carrier.** Both listings are in the project Library and were re-read. The one that ties cards to the
+  carrier shows two cards. A PROM `hinv -v` from a carrier with all three slots filled, with each card's `pci id`, would settle the slot map.
 
 ## Behaviour checklist
 
