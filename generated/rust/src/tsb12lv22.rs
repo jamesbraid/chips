@@ -1,7 +1,7 @@
 // @generated from devices/tsb12lv22/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 7c0c9c2e3187c6789010517cad60bcc61d96bd60b2a5cd37bd3bb1bc955da983
+// input sha256 f1e9968e61c8ed134df04a24cb38c0063b25ab6abb6851c7955aac7abf429227
 // TI TSB12LV22 PCI-to-IEEE 1394 OHCI 1.00 link controller (I-brick IO7), the register facts the held sources establish
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -358,7 +358,17 @@ pub mod recv_channel_mask_lo {
 pub mod int_event {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80;
-    pub mod phy_reg_received { // bits 19:19, established
+    pub mod phy_reg_rcvd { // bits 26:26, established
+        pub const SHIFT: u32 = 26;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod phy { // bits 19:19, established
         pub const SHIFT: u32 = 19;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

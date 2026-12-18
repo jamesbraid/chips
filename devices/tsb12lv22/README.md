@@ -36,6 +36,23 @@ On the I-brick, the PHY part is unknown. Neither the PROM nor IRIX reads a PHY i
 
 ## PCI configuration
 
+PCI configuration registers a model needs, from the datasheet's reset diagrams (established unless noted; printed page in the last column). The register table in [registers.md](registers.md) holds only the identity constants.
+
+| Offset | Register | Reset or value | TI page |
+|---|---|---|---|
+| `00`, `02` | vendor, device | `104c`, `8009` | 8 |
+| `04` | command | `0000`; bits 8 (SERR# enable), 6 (parity error response), 4 (memory write and invalidate), 2 (bus master) and 1 (memory space) are read-write, bits 9, 7, 5, 3 and 0 read zero | 8 |
+| `06` | status | `0210`: medium DEVSEL (bit 9) and capabilities list (bit 4) | 9 |
+| `08` | class code and revision | `0c001001`: serial bus, IEEE 1394, programming interface `10` (OHCI), revision `01` | 9 to 10 |
+| `0c`, `0e` | cache line, latency timer, header type, BIST | reset zero | 10 |
+| `34` | capabilities pointer | `44` | 12 |
+| `3c` | interrupt line (read-write), interrupt pin (read-only) | line zero; the pin text says `01` (INTA) and the reset diagram shows zero, which this page takes as an editorial error (inferred) | 12 |
+| `3e` | MIN_GNT, MAX_LAT | the text says 2 and 4 when no serial ROM is detected; the reset diagram shows `0202`. Which is right is unknown; a read on a real part would settle it | 12 |
+| `44` | capability ID `01` (power management), next pointer `00` | `0001` | 13 |
+| `46` | power management capabilities | diagram `4001` (D3hot PME, version 1); the text's "01001b" for the PME support field would give a different value and is taken as an editorial error (inferred) | 13 to 14 |
+| `48` | PM control and status | reset zero. PME_STS (bit 15) is tagged read-clear, and its text says a write of 0 clears it while a write of zero has no effect; the clear polarity is unknown. The PCI power management specification (not held) would settle it | 14 |
+| `fc` | GPIO control | `00001010`; GPIO0 and GPIO1 default to the bus manager contender and link power status pins | 16 |
+
 BAR 1 is at configuration offset `0x14`. The datasheet says it is the base of memory-mapped TI extension registers and takes its field details from BAR 0 (established, TI p. 11). No extension register is documented, and the size of 2 KiB is inferred from a cross-reference. Its contents are unknown.
 
 The BAR sizing text on TI p. 11 calls bits 31:11 "upper 20 bits". That range has 21 bits. The mask and the range agree with each other, so the mask is taken as the coherent address representation. The conflict is an editorial error in the datasheet and stays visible in review.
@@ -216,7 +233,7 @@ paths; no PROM image addresses were recorded, see the verification note above):
 
 ### Time-of-day clock
 
-Both attach bounds and the five-second self-ID wait are measured in seconds from a time-of-day clock, not from a hub counter;
+Both attach bounds and the self-ID wait are measured in seconds from a time-of-day clock, not from a hub counter;
 the setup delays use a hub counter and finish before the banner prints. How the PROM's clock reader works (software expectation,
 PROM code read in full):
 
@@ -281,7 +298,7 @@ For this PCI identity it starts a bus reset at once with PhyControl `0x000041ff`
 
 It then reads PHY register 1 back inside the same call (`fire_read_phyreg`, `fw.o` offset `0xc948`). It first writes `0x00040000` to IntEventClear, clearing bit 18, and not bit 19. It writes PhyControl `0x00008100` (read register 1) and within ten polls needs rdReg clear, bit 18 still clear, and rdDone set with rdAddr equal to 1. It takes rdData (bits 23:16), writes `0x00080000` to IntEventClear to clear bit 19 (the datasheet's `phy` event) and returns the data. A timeout fails the attach with a bus-reset error. A clock-check routine for two other device ids does the same bit 18 clear before its register 1 read.
 
-So IRIX needs PHY register read completion, which the PROM does not. The write routine returns the value the read gave; whether any caller tests it was not read and is unknown. The waits are ten polls each. The 250-tick and six-wait figure given for the bus reset wait comes from an earlier reading of the loop shape and was not rechecked (inferred).
+So IRIX needs PHY register read completion, which the PROM does not. The write routine returns the value the read gave; whether any caller tests it was not read and is unknown. The waits are ten polls each.
 
 No PHY register reset value is held. The PHY part is unknown, and both the PROM and IRIX write gap count 63 into register 1 themselves, so neither relies on a reset value. A model that returns gap count 63 from register 1 after reset is an approximation.
 
@@ -419,6 +436,6 @@ Checklist: complete
 - The PHY part on the I-brick, and whether the board uses 1394a acceleration. The `TI 1394` string in both PROM payloads labels the PCI link controller in a
   device-type table, not the PHY. Neither the PROM nor IRIX reads a PHY identity register, and neither writes a PHY register
   other than register 1 (software expectation for the PROM; inferred for IRIX). A photograph of the PHY's package marking would settle the part.
-- Reset values of the bits TI's diagrams mark unspecified (listed under Reset); the other registers' reset values are in the table.
-- DMA, cycle scheduling, SBP-2 and every PHY or bus behaviour beyond the register stage.
+- Reset values of the bits TI's diagrams mark unspecified (listed under Reset); the other registers' reset values are in the table. A register read straight after reset on a real part, before any driver runs, would settle them.
+- DMA, cycle scheduling, SBP-2 and every PHY or bus behaviour beyond the register stage. The OHCI 1.00 specification (not held) for the descriptor formats, and a bus analyser capture or a driver trace on a real part for timing, would settle them.
 - The I-brick's topology beyond what the inventories show: the controller and an internal CD-ROM. No inventory lists a PHY, and none could, because a PHY is not a PCI function.
