@@ -1,7 +1,7 @@
 // @generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d
+// input sha256 47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c
 // XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -106,6 +106,7 @@ pub const TCB_F_CTL0: u32 = 0x10; // established
 pub const TCB_F_CTL1: u32 = 0x11; // inferred
 pub const TCB_F_CTL2: u32 = 0xe; // established
 pub const TCB_HANDLE_COPY: u32 = 0x68; // established
+pub const TCB_HST_CFG_CTL: u32 = 0x64; // established
 pub const TCB_LOOP_FLAGS: u32 = 0x1c; // established
 pub const TCB_NEXT: u32 = 0x44; // established
 pub const TCB_OX_ID: u32 = 0x0; // established
@@ -115,5 +116,4 @@ pub const TCB_R_CTL: u32 = 0x7; // established
 pub const TCB_SEQ_CNT: u32 = 0x14; // inferred
 pub const TCB_SEQ_ID: u32 = 0x13; // inferred
 pub const TCB_TYPE: u32 = 0xf; // established
-pub const TCB_UNKNOWN_64: u32 = 0x64; // established
 pub const TCB_XFER_LEN: u32 = 0x54; // established

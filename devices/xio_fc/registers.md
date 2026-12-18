@@ -1,7 +1,7 @@
 <!-- generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d -->
+<!-- input sha256 47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c -->
 
 # XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 
@@ -112,6 +112,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `TCB_F_CTL1` | 0x11 | inferred |  | name by frame-header layout; the normal builder does not store here ([U] value); the link-service builders store a 4-byte big-endian word at 0x10 to 0x13 [E that it is written] |
 | `TCB_F_CTL2` | 0xe | established |  | byte written 0x29 for a SCSI command |
 | `TCB_HANDLE_COPY` | 0x68 | established |  | 2 bytes LE written; the TCB handle repeated, chip use [I] |
+| `TCB_HST_CFG_CTL` | 0x64 | established |  | byte, per-TCB copy of the chip's host-configuration control register (source name hst_cfg_ctl): 0x14 written by the normal builder, 0x11 by the link-service builders; auto-load 0x10 plus a payload-size code (4 = 2048 bytes, 1 = 256 bytes); the sequencer's use of it is [I] |
 | `TCB_LOOP_FLAGS` | 0x1c | established |  | byte: 0x18 when the host-unfair tunable is set, else 0x40; meaning (open half-duplex, with and without fair arbitration) [I] |
 | `TCB_NEXT` | 0x44 | established |  | 8 bytes LE, PCI bus address of the next slot of the driver's circular TCB queue; [I] that the chip uses it as a chain link |
 | `TCB_OX_ID` | 0x0 | established |  | 2 bytes LE; the command tag, written again at 0x68 and echoed in the done-queue entry |
@@ -121,5 +122,4 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `TCB_SEQ_CNT` | 0x14 | inferred |  | sequence count, 2 bytes at 0x14 to 0x15, by frame-header layout; no store seen |
 | `TCB_SEQ_ID` | 0x13 | inferred |  | sequence ID by frame-header layout; no store from the normal builder (re-read), reached only by the link-service word at 0x10 |
 | `TCB_TYPE` | 0xf | established |  | byte written 0x08 for a SCSI command; 0x01 for a link-service request [E written, I as FC-4 type] |
-| `TCB_UNKNOWN_64` | 0x64 | established |  | byte written 0x14 by the normal builder (re-read); role [U]: settle by reading the sequencer microcode's use of this byte, or a capture of a completed command block |
 | `TCB_XFER_LEN` | 0x54 | established |  | 4 bytes LE byte count for a single buffer; zero in list mode (the list ends on a flag in its last descriptor) |

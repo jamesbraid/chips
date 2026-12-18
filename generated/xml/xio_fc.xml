@@ -2,7 +2,7 @@
 <!-- generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d -->
+<!-- input sha256 47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c -->
 <genxml unit="xio_fc" prefix="XIO_FC" title="XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract">
   <constant name="BANK_CODE_STEP" value="0x11" grade="established"/>
   <constant name="CFG_LIP_REQUEST" value="0x4b" grade="established"/>
@@ -103,6 +103,7 @@
   <constant name="TCB_F_CTL1" value="0x11" grade="inferred"/>
   <constant name="TCB_F_CTL2" value="0xe" grade="established"/>
   <constant name="TCB_HANDLE_COPY" value="0x68" grade="established"/>
+  <constant name="TCB_HST_CFG_CTL" value="0x64" grade="established"/>
   <constant name="TCB_LOOP_FLAGS" value="0x1c" grade="established"/>
   <constant name="TCB_NEXT" value="0x44" grade="established"/>
   <constant name="TCB_OX_ID" value="0x0" grade="established"/>
@@ -112,6 +113,5 @@
   <constant name="TCB_SEQ_CNT" value="0x14" grade="inferred"/>
   <constant name="TCB_SEQ_ID" value="0x13" grade="inferred"/>
   <constant name="TCB_TYPE" value="0xf" grade="established"/>
-  <constant name="TCB_UNKNOWN_64" value="0x64" grade="established"/>
   <constant name="TCB_XFER_LEN" value="0x54" grade="established"/>
 </genxml>

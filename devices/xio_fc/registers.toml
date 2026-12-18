@@ -112,5 +112,5 @@ TCB_R_CTL = { value = 0x7, grade = "established", doc = "byte written: 0x01 for 
 TCB_SEQ_CNT = { value = 0x14, grade = "inferred", doc = "sequence count, 2 bytes at 0x14 to 0x15, by frame-header layout; no store seen" }
 TCB_SEQ_ID = { value = 0x13, grade = "inferred", doc = "sequence ID by frame-header layout; no store from the normal builder (re-read), reached only by the link-service word at 0x10" }
 TCB_TYPE = { value = 0xf, grade = "established", doc = "byte written 0x08 for a SCSI command; 0x01 for a link-service request [E written, I as FC-4 type]" }
-TCB_UNKNOWN_64 = { value = 0x64, grade = "established", doc = "byte written 0x14 by the normal builder (re-read); role [U]: settle by reading the sequencer microcode's use of this byte, or a capture of a completed command block" }
+TCB_HST_CFG_CTL = { value = 0x64, grade = "established", doc = "byte, per-TCB copy of the chip's host-configuration control register (source name hst_cfg_ctl): 0x14 written by the normal builder, 0x11 by the link-service builders; auto-load 0x10 plus a payload-size code (4 = 2048 bytes, 1 = 256 bytes); the sequencer's use of it is [I]" }
 TCB_XFER_LEN = { value = 0x54, grade = "established", doc = "4 bytes LE byte count for a single buffer; zero in list mode (the list ends on a flag in its last descriptor)" }

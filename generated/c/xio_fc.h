@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d */
+/* input sha256 47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c */
 /* XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register
  * contract */
 #ifndef XIO_FC_GEN_H
@@ -122,6 +122,7 @@
 #define XIO_FC_TCB_F_CTL1                            0x11u /* inferred */
 #define XIO_FC_TCB_F_CTL2                            0xeu /* established */
 #define XIO_FC_TCB_HANDLE_COPY                       0x68u /* established */
+#define XIO_FC_TCB_HST_CFG_CTL                       0x64u /* established */
 #define XIO_FC_TCB_LOOP_FLAGS                        0x1cu /* established */
 #define XIO_FC_TCB_NEXT                              0x44u /* established */
 #define XIO_FC_TCB_OX_ID                             0x0u /* established */
@@ -131,7 +132,6 @@
 #define XIO_FC_TCB_SEQ_CNT                           0x14u /* inferred */
 #define XIO_FC_TCB_SEQ_ID                            0x13u /* inferred */
 #define XIO_FC_TCB_TYPE                              0xfu /* established */
-#define XIO_FC_TCB_UNKNOWN_64                        0x64u /* established */
 #define XIO_FC_TCB_XFER_LEN                          0x54u /* established */
 
 #endif /* XIO_FC_GEN_H */

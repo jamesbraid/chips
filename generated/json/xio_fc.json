@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d",
+ "input_sha256": "47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c",
  "schema": "defs-flat/1",
  "source": "devices/xio_fc/registers.toml",
  "profile": "public",
@@ -801,6 +801,14 @@
   {
    "unit": "xio_fc",
    "kind": "constant",
+   "name": "TCB_HST_CFG_CTL",
+   "value": 100,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xio_fc",
+   "kind": "constant",
    "name": "TCB_LOOP_FLAGS",
    "value": 28,
    "count": 1,
@@ -867,14 +875,6 @@
    "kind": "constant",
    "name": "TCB_TYPE",
    "value": 15,
-   "count": 1,
-   "grade": "established"
-  },
-  {
-   "unit": "xio_fc",
-   "kind": "constant",
-   "name": "TCB_UNKNOWN_64",
-   "value": 100,
    "count": 1,
    "grade": "established"
   },
