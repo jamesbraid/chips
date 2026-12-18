@@ -28,7 +28,7 @@ doc = "Send an interprocessor interrupt (processor interface or local block, inf
 
 [registers.ipi_int.fields]
 type = { bits = [2, 0], grade = "established", doc = "Interrupt type: 0 interrupt, 2 platform management interrupt, 4 NMI, 5 INIT." }
-agent = { bits = [3, 3], grade = "established", doc = "Must be zero for SHub." }
+agent = { bits = [3, 3], grade = "established", doc = "The header says it must be zero for SHub. The SAL 5.04 PROM sets it in its \"bus error\" assertion message and in the RTC0 comparator configuration; what the processor sees then is unknown (interrupts.md)." }
 pid = { bits = [19, 4], grade = "established", doc = "Processor id, the same value the target processor's SAPIC id holds." }
 base = { bits = [49, 21], grade = "established", doc = "Optional interrupt vector area, 2 MiB aligned. The kernel always puts 0xfee here." }
 idx = { bits = [59, 52], grade = "established", doc = "Interrupt vector delivered to the target processor." }

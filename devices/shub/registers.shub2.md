@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8552dc3c773ee627c977cca78c83cf1ff8a06ef888c9f61145fb60da301d81b6 -->
+<!-- input sha256 3e3c5e5f3726853db0240ab88d73a5b10ad46a4e3618ecb8cd64b1f91612a0a4 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -616,7 +616,7 @@ Send an interprocessor interrupt (processor interface or local block, inferred).
 | 59:52 | `idx` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Interrupt vector delivered to the target processor. |
 | 49:21 | `base` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Optional interrupt vector area, 2 MiB aligned. The kernel always puts 0xfee here. |
 | 19:4 | `pid` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Processor id, the same value the target processor's SAPIC id holds. |
-| 3 | `agent` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Must be zero for SHub. |
+| 3 | `agent` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | The header says it must be zero for SHub. The SAL 5.04 PROM sets it in its "bus error" assertion message and in the RTC0 comparator configuration; what the processor sees then is unknown (interrupts.md). |
 | 2:0 | `type` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Interrupt type: 0 interrupt, 2 platform management interrupt, 4 NMI, 5 INIT. |
 
 ### Register `rtc_int_config`
