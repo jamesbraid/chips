@@ -57,7 +57,7 @@ are the ones the shipped objects carry.
 | Part and manufacturer encode in a standard widget ID word as part in bits 27:12, manufacturer in bits 11:1 | per [crosstalk-link.md](../crosstalk/README.md) | E |
 | Widget revision number | not visible: the driver never tests it. A revision does not appear in any `hinv` capture (the printed `version 0x0` is not the widget revision, see below) | U |
 | Part number of the ASIC behind the widget | the Owner's Guide (M1 p. 6) calls the ASIC "XG"; the driver's messages name it the same way and name the bus behind it "Guava". Whether "XG" is a custom SGI ASIC or a programmable part is not stated | E for the name, U for the technology |
-| Board assembly | `030-1653-002` (DM2 in the Octane2 captures, rev G and H seen); `030-1927-003` in two Tezro captures (DM3 or a later DM2 assembly, not decided) | E (captures) |
+| Board assembly | `030-1653-002` (DM2 in the Octane2 captures, rev G and H seen); `030-1927-003` in two Tezro captures (the [DM3](../dm3/README.md) board; the shipped software cannot tell DM2 from DM3 beyond this part number) | E (captures) |
 | `hinv` strings | `XT-DIGVID Multi-standard Digital Video: controller 0, unit 0, version 0x0` and, with `-mv`, `XT-DIGVID Board: barcode <serial> part 030-1653-002 rev G` at `Location: /hw/node/xtalk/10`. The first is the format `mlquery -i` prints (`XT-DIGVID Multi-standard Digital Video: controller %d, unit %d, version 0x%x`); the hinv program is not held here, so that it prints the same text is **I** (the captures show it) | E (format, captures) / I (hinv builds it from the same inventory entry) |
 | Inventory entry | class 12 (`INV_VIDEO`), type 14 (`INV_VIDEO_XTDIGVID`) from the shipped ioconfig line `12 14 -1 -1 xtdigvid 0 0x6d687767`; unit number is assigned by ioconfig and exported as the `irix_unit` attribute; the ML layer's own index is the `dm_index` attribute | E |
 | Slot in Octane2 | widget 10 (`/hw/node/xtalk/10`) in both Octane2 captures, with the FC board at 9 and the graphics board at 11; widget 13 in the Tezro captures | E (captures) |
@@ -77,7 +77,7 @@ window base.
 |---|---|---|
 | `0x04`, `0x0c`, `0x24`, `0x2c`, `0x34`, `0x3c` | the standard Crosstalk widget block (registers are the odd word of each 8-byte slot, [GIF page](gif-registers.md) section 3.0): ID (0x04, not read by this driver), status (0x0c), control (0x24), request timeout (0x2c, stored 0 once), interrupt destination upper (0x34) and lower (0x3c) addresses, per [crosstalk-link.md](../crosstalk/README.md). `xtdigvid_init_xg` writes control = `(a 4-bit value from the widget, **I** its number) | (target-id & 0xf) << 22 | 0x4200`, then the interrupt destination words from the interrupt object the kernel allocates (lower address word; upper 16 address bits plus the target id at bits 19:16), then sets control bit 17 (`0x20000`) to enable the XG error interrupt after the other setup. The error handler clears control bit 17 first and re-enables nothing; the XG init routine (attach and the board-reset ioctl) is the only code that sets it ([interrupts page](interrupts-status.md) section 2) | E (stores); I (field names, from the standard block) |
 | `0x5c` | packs three 8-bit interrupt vectors, graphics-video interrupt 0 in bits 7:0, interrupt 1 in bits 16:9, the XG error vector in bits 25:18, and ORs `0x20100` (bits 17 and 8) | E (stores); I (the two OR bits are per-source enables) |
-| `0x64` | read-only configuration word: bits 2:0 "subsystem", bits 5:3 map-RAM size in units of 32 (printed "mapram %dk"), bits 7:6 map-RAM "type" (the driver's own debug message) | E (reads); U (what the values encode) |
+| `0x64` | read-only configuration word: bits 2:0 "subsystem", bits 5:3 map-RAM size in units of 32 (printed "mapram %dk"), bits 7:6 map-RAM "type" (the driver's own debug message) | E (reads); software expectation (the size-code and type tables, [GIF page](gif-registers.md) row `0x64`); U (what a real board presents) |
 | `0x6c` | XG error cause register: the error handler reads it, writes the same value back to clear it, then decodes bits (section 5) | E |
 | `0x74` | read-modify-write at init: `(x >> 16 & 0x3f) << 16 | (x >> 22 & 0x3f) << 22 | 0x3f40` | E (store); U (meaning) |
 | `0x94` | read after a map-RAM parity or invalid error: the offending map-RAM address, printed `%05x` | E |
@@ -131,17 +131,17 @@ bodies of `xtdigvid_dma` and the video interrupt service are read in [dma.md](dm
   address for the status page is `0x8000000` for pipe 0 and `0x9000000` for pipe 1, with the pipe's data windows just below
   (`0x7ffc000` and `0x8ffc000` are invalidated at set-up).
 - **E.** The board reports progress by writing a **status ring** into host memory: 16 entries of 0x80 bytes per pipe, the flag word at
-  entry offset 4, a counter `status_dma_counter`, and a ring pointer the interrupt routine advances; the debug dump prints the 16 flag
+  entry offset 4, a counter `status_dma_counter`, and a ring index the host's interrupt routine advances (the host's tail index, not a hardware pointer); the debug dump prints the 16 flag
   words and names each set flag from the table above. Word 0 is the board's media stream counter, 24 bits wide (**I**); bytes 0x08 to 0x7f are read by no shipped code ([interrupts-status.md](interrupts-status.md) section 5), so "no software depends on them" is the end state.
 - **E.** The driver tracks per descriptor an `int_sema`, an `msc` (media stream counter), a `gif_buf_idx` and a `dma_status` (values 1,
   2 and 5 are tested), and a `dma_address`. Raster geometry (line length, field lengths, interleave, line order, progressive flag,
   MSC increment) is validated and turned into the start-address words and the control word; line length must be even in some cases
   and start addresses must fit 24 bits (the messages "start_addr1 out of range", "start_addr2 out of range").
 - **I.** UST and MSC stamps: the driver stores the host UST at the field interrupt and the board's counter at DMA completion, and
-  corrects "unusually quick" completions; there is a "device UST/MSC" that the interrupt reads back from the status record. How the
+  corrects "unusually quick" completions; the status record carries only a 24-bit board counter, which becomes the UST, while the MSC is the host's field counter ([UST and MSC note](ust-msc.md) section 2). How the
   board generates the stamp (field counter fed by the genlocked field clock) is not shown by the driver.
 - **E.** The in-flight buffer limit `XTHD_VIDEO_DMA_DEPTH` is 4: the object asserts `num_outstanding_dmas <= XTHD_VIDEO_DMA_DEPTH+1` and compiles it as the incremented count being below 6 (IP30 `xtdigvid_dma` text 0x23378 to 0x233a8), so the macro is 4, the number of slots ([DMA part](dma.md) section 5; the value is read as arithmetic of the compiled test, not from a stored constant).
-- **U.** The exact bit roles of the slot-programming words at `0x180c`, `0x200c` and nearby, and the hardware side of the "valid bits" protocol (the strings
+- **U.** The bit roles beyond the bit-0 video enable of the words at `0x180c` and `0x200c` (the DMA start routine stores no descriptor words, [DMA part](dma.md) section 8 item 2), and the hardware side of the "valid bits" protocol (the strings
   "programming both valid bits now", "DMA_VALID_MASK", "DMA_ABORT_MASK" name them); the host side is in [dma.md](dma.md) section 4.
 
 ## 5. XG error causes (DM2)
@@ -172,13 +172,13 @@ The "firmware" is **eight Xilinx FPGA configurations**, not code for a CPU. E fo
   loaded for each pipe (ioctls named by the messages "SET_MCS_INFO" and "GET_MCS_INFO"); a kernel module version tag "mload version 7.0" in the driver is the
   IRIX loadable-module version marker, not a firmware loader.
 - **How, GIF first.** The GIF FPGA is configured by PIO through the status/program register at `0x120000`: write `0x300`, wait 300, write `0x100`, wait
-  400, write `0x300` (delays are in the unit of the library's delay helper, microseconds by **I**); require bit 0 (DONE) clear ("DONE set at start" otherwise); poll bit 1 (INIT) up to 1000 times, 4 ms apart ("INIT timed out");
-  send each byte by writing it to bits 7:0 with bit 9 then bits 9:8 set (clock low, clock high), **eight times per byte, 20 units apart** (the routine
+  400, write `0x300` (each delay is a count of dummy stores to the XG error-cause register `0x6c`, one per 20 units of argument, so its duration is **U**, [FPGA page](fpga-load.md) section 2); require bit 0 (DONE) clear ("DONE set at start" otherwise); poll bit 1 (INIT) up to 1000 times, 4 ms apart ("INIT timed out");
+  send each byte by writing it to bits 7:0 with bit 9 then bits 9:8 set (clock low, clock high), **eight times per byte, a 20-unit wait after each store** (the routine
   has no shift, so the same byte is written eight times; the reading that fits is one configuration bit per clock pulse, the board picking bit k of the byte on pulse k, least-significant bit first (**I**, [FPGA page](fpga-load.md) sections 7 and 9: 8 pulses per byte match the image's own bit count, a Xilinx-style serial load; which data line the GIF samples on each edge is **U**, since no software shifts and no GIF logic is shipped)); finish with ten more clock
-  pairs and poll DONE (bit 0) for up to ten tries, 20 units apart ("DONE timed out"). Then `verify_gif_loaded` reads bit 0.
+  pairs and poll DONE (bit 0) for up to ten tries, a 120-unit wait before each read ("DONE timed out"). Then `verify_gif_loaded` reads bit 0.
 - **How, the other seven.** CLINK, HDOC, OXCC, UNPACKER, VIF, PACKER and IXCC are configured **through the GIF**: write the control word at
-  `0x80000c` with bit 7 set (and cleared), wait, poll `0x800004` for the value `0x80`, and send bytes to `0x880004`; status words are compared with per-FPGA masks held in
-  the table `xthd_fpga_info` (eight records of 28 bytes: a pointer to the name, a kind 0, 1 or 2, a byte count, and mask words). The table is dumped in [fpga-load.md](fpga-load.md) section 1 (record layout and per-FPGA values).
+  `0x80000c` three times (bit 7 set, cleared, set), wait, poll `0x800004 | off` for bit 7 before each byte, and send bytes to the per-FPGA data port `0x880004 | off` (OXCC and IXCC take bytes at `0x800004 | off` with no READY poll; [FPGA page](fpga-load.md) section 4); status words are compared with per-FPGA masks held in
+  the table `xthd_fpga_info` (eight records of 28 bytes: a pointer to the name, a kind 0, 1 or 2, a byte count, a select word, a port offset and DONE and INIT masks). The table is dumped in [fpga-load.md](fpga-load.md) section 1 (record layout and per-FPGA values).
 - **Good and bad streams.** The library judges a GIF load only from two bits of `0x120000`: after the last byte INIT (bit 1) must still read 1, and after ten more clock pairs DONE (bit 0) must read 1 within ten reads. INIT reading 0 at that point, or DONE staying 0, is the bad-stream result ("INIT_L is active", "DONE timed out"). That a corrupt stream is what drives INIT low is the usual Xilinx convention (**I**, not checked against the part's documents); the GIF returns nothing else, so a model decides success by those two bits.
 - **Failure shape.** Every failure prints "[xt-digvid] Failed to load <name> FPGA with image <file>" and the open fails; a missing or bad file prints "no FPGA file" or "bad FPGA file". With the kernel side, `init_gif` fails attach with "GIF FPGA not loaded" or "invalid GIF version".
 - **Audit of a boot.** The GIF image must therefore be loadable before the version word at `0x800084` can read "GIF"; everything after that depends on the other seven loads
@@ -261,7 +261,7 @@ mailbox protocol and the board bus map.
 
 - No hinv program, no `libvl` device-dependent source other than the shipped `DIVO.so` strings, and no Discreet binaries were read here.
 - The inventory tables of this repository were not regenerated: the new binaries are outside the configured scope.
-- XTHD and the DM3 (Onyx 350/Tezro) objects were not compared with DM2; the 030-1927-003 capture suggests the same driver.
+- The DM2 and DM3 share one driver set in three platform builds; the register-level comparison with the IP35 build is in [DM3](../dm3/README.md) section 2. The XTHD objects were not compared.
 
 ## Contract parts
 

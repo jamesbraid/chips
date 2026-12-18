@@ -13,7 +13,7 @@ Decompiler output was not used. Every address is a `.text` offset in the IP30 ob
 | K35 | `usr/cpu/sysgen/IP35boot/xtdigvid.o` | `64c024a59b6b1dd7962af6d7857e83ff93ef29e498816b91c524a4d00fab1976` |
 
 All under the DM2 1.1.3ml root. K30 was read. K27 and K35 were checked only for matching constants and instruction shapes
-(section 9); their bodies were not read line by line.
+(section 9); their bodies were not read line by line (route: the same functions in the IP27boot and IP35boot objects named in [dma.md](dma.md), compared against the K30 sequence).
 
 How it was read. The video interrupt service is an unnamed static routine at `.text` 0x34b9c in K30, reached by relocation from
 both `xtdigvid_gv_intr_*_handler` stubs (`.text+0x34b9c` in their `HI16`/`LO16` pair). It runs to about 0x3d0c4, with a few cold blocks
@@ -131,21 +131,20 @@ Offsets are from the pipe record (pipe 0 at board + 0x50, pipe 1 at board + 0xa3
 
 | Entry offset | Content | Grade |
 |---|---|---|
-| +0x00 | 32-bit word. The service treats bits 23:0 as a device media stream counter (MSC); see below | E for the use, I for the name and for bits 31:24 being zero |
+| +0x00 | 32-bit word. The service treats bits 23:0 as a free-running board counter and extends it to 64 bits; the completion routine uses it as the UST source, not as the MSC (see below and [the UST and MSC note](ust-msc.md) section 2) | E for the use, I for bits 31:24 being zero |
 | +0x04 | 32-bit flag word; bit 0 is VALID. Bits in section 6 | E |
 | +0x08 to +0x7f | copied with the rest and never read by the service routine, the completion routine or the dump | U |
 
 **Word 0.** The service routine extends it to 64 bits (0x38368-0x383b4 and 0x34f5c-0x34f78): it loads word 0 of the new entry, compares it
 unsigned with the low 24 bits of the previous extended counter at +0xab0, and stores `word0 | (prev & ~0xffffff)`, or
 `word0 | ((prev + 0x1000000) & ~0xffffff)` when word 0 is smaller (a wrap of a 24-bit counter). The whole word is OR-ed in, so the
-code only works if bits 31:24 read as zero (**I**; not checked by the driver). That this counter is the board's MSC is **I**: the
-driver's own strings call it the device MSC ("pipe device UST/MSC", "Resyncing device MSC") and the descriptor field is named `msc`.
+code only works if bits 31:24 read as zero (**I**; not checked by the driver). The driver's own strings call it the "device UST/MSC" and the descriptor field is named `msc`, which led the first reading to take it for the MSC.
 The field is the same on both pipes' rings (E, one code path).
 
-**Correction.** The completion routine uses this extended word, multiplied by 12 and added to a host clock sample, as the UST of a completed buffer, and takes the MSC from the field counter at pipe + 0xaa0, so the "MSC" reading above is wrong; see the [UST and MSC note](ust-msc.md) section 2.
+**Correction.** The completion routine uses this extended word, multiplied by 12 and added to a host clock sample, as the UST of a completed buffer, and takes the MSC from the field counter at pipe + 0xaa0, so word 0 is the board's UST counter (the 24-bit width and the factor 12 are **E**, its rate **U**); see the [UST and MSC note](ust-msc.md) section 2.
 
 **What the record does not carry.** The scoping datasheet section 4 says the interrupt reads a "device UST/MSC" back from the status
-record. Only the MSC half comes from the record. The timestamp stored at +0xac8 is the host's own clock sampled by the
+record. What the record carries is the board counter that becomes the UST; the MSC is the host's field counter. The timestamp stored at +0xac8 is the host's own clock sampled by the
 service routine at the field interrupt (E: call to the host time functions at 0x38338-0x38364, no ring load feeds it).
 
 **Bytes +0x08 to +0x7f.** No shipped software in this object reads them (E for the three readers named; **I** for the rest of
@@ -201,8 +200,8 @@ Order (E): host timestamp sampled into +0xac8 and the MSC extension of section 5
 value saved at +0xac0 (0x350f0-0x35100); if the pipe's `progressive` halfword (+0xa5e, see [the pipe timing note](pipes-timing.md), section 3) is zero, the counter's low bit is compared with FIF and the counter is
 bumped once more when they differ, with the message "Resyncing device MSC" (0x3a0a4-0x3a0d4; E for the code, I for the intent); if the
 DMA control shadow (+0xa08) has bit 16 set, post event `0x100` with a 16-byte payload on the stack: the field counter, and an
-`ust_to_nano` conversion into a buffer indexed by 12 times the extended MSC from a table at board + 0x30 (0x35590-0x355fc; E for the code, the
-payload meaning **U**, as is the role of that table). For pipe 1 while dma_enabled, the signal-loss
+`ust_to_nano(12 * extended word 0 + board->0x30)` (0x35590-0x355fc; E for the code, [UST and MSC note](ust-msc.md) section 5; the
+payload meaning is **U**). For pipe 1 while dma_enabled, the signal-loss
 watchdog is cancelled and re-armed first (0x38f5c-0x39004, section 8).
 
 Posted event codes in the routine, E from the `li a1` before each `xtdigvid_post_event` call: 32 (0x35858, 0x36b6c), 256 (0x355fc),
@@ -281,14 +280,14 @@ stride shifts (K27 three, K35 two), the `0xa368` pipe-size constant, `14464` and
 the wake variable, `0x80`, `0x40`, `0x10` flag tests, the field counter at +2720 and the extended MSC at +2736. In all three objects
 the init constants `0x8ff`, `0x7ff`, `0x900`, `0x800` lui forms, the `0x64` and `0x74` ori forms and four `li 2048` appear the same number of
 times. This is **I** that the logic and the base programming are the same on the three builds; the K27 and K35 bodies were not read
-instruction by instruction. The counts are not all equal: K35 references the extended-MSC offset (+2736) ten times against six in K27
+instruction by instruction (a function-by-function diff of the three objects would settle it). The counts are not all equal: K35 references the extended-MSC offset (+2736) ten times against six in K27
 and K30, a difference this pass did not explain.
 
 ## 10. Disagreements with the other DM2 pages
 
 - Scoping datasheet section 3: the flag-bit list is missing bits 1 and 6 ("F", "FIF"), so IN_CHANGE is bit 5, F_INTR bit 7, DONE_n
   bits 8-11, ABORTED_n bits 12-15, CURRENT_VALID bits 16-17, CLINK_XMIT_DONE bit 18, CLINK_RCV_DONE bit 19.
-- Scoping datasheet sections 3 and 4: "the interrupt reads a device UST/MSC from the record" is half right; only the MSC (24 bits) is in the
+- Scoping datasheet sections 3 and 4: "the interrupt reads a device UST/MSC from the record" is half right; only the 24-bit board counter (the UST source, not the MSC) is in the
   record.
 - Scoping datasheet section 4: "a ring pointer the interrupt routine advances" is the host's tail index, not a hardware pointer.
 

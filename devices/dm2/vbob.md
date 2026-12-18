@@ -56,7 +56,7 @@ Kernel handler, in order (K30 0xb530 to 0xc020, `out` and `in` copies for pipe 0
 4. Wake by ack: the status-ring service routine, on seeing status flag **bit 18 (0x40000, CLINK_XMIT_DONE)**, logs "VBOB_CLINK_ACK", clears the outstanding halfword (K30 0x3617c) and `sv_signal`s the board variable. The ioctl cancels the timer, unlocks and returns 0. Because the waiter, halfword and variable are board-wide, an XMIT_DONE flag in either pipe's ring wakes the sender (E).
 5. Wake by timer with the halfword still set: the ioctl unlocks, writes 0 to `0x800074` (pipe 0) or `0x800064` (pipe 1) (the "reset sdma ring ptr" path; **E**, `movz t8,ra,t9` at K30 0xbfe4 with `t9 = pipe < 1`, `ra = 0x800064`, `t8 = 0x800074`; the [DMA part](dma.md) section 8 item 3 has the full reading), zeroes the pipe's 0x800-byte status page and ring index, returns errno 11. So the pipe word chooses only whose ring is reset after a lost ack (E).
 
-Flag bit numbers come from the kernel's own flag-name table (.data 0x20..0x15f, value/name pairs): 18 = CLINK_XMIT_DONE, 19 = CLINK_RCV_DONE. This corrects the order in scoping section 3, which was marked inferred; the table has 20 entries with a one-letter name at index 1.
+Flag bit numbers come from the kernel's own flag-name table (.data 0x20..0x15f, value/name pairs): 18 = CLINK_XMIT_DONE, 19 = CLINK_RCV_DONE. The table has 20 entries with a one-letter name at index 1 ("F"), so the full numbering is in the [README](README.md) interrupt section and [interrupts-status.md](interrupts-status.md) section 10.
 
 **Library side of send** (L 0x4105f0): on any failure it checks `oserror()`; if 11 it repeats the ioctl once; a second failure, or any other errno, prints "I/O ERROR communicating with VBOB: " via `perror` and returns -1.
 
@@ -228,4 +228,4 @@ All **E** unless noted.
 - `vbob_flash`, `vbob_update1/2`, bootloader S-records: the flash and boot protocol over the same ioctl.
 - `ddSetControls` callers of kinds 1, 7, 9: which ML control drives which message, and the argument meanings.
 - The special-routing selector table for kind 6 (`xhdSetSpecialVbobRouting` was read for its reply handling only).
-- K27 and K35 handler bodies (constants only).
+- K27 and K35 handler bodies (constants only). Settled by reading the same handler in the IP27boot and IP35boot objects of the 1.1.3ml set (the sha256 table in [dma.md](dma.md)).
