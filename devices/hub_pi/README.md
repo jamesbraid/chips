@@ -181,7 +181,7 @@ counter under the first. In the Bedrock-generation PROM time conversion is `coun
 controller clock, i.e. rate = clock / (2 * (max + 1)); for a 90 MHz Hub and max count 35 that gives exactly 1.25 MHz, observed
 as agreement and not solved for (inferred). The IP27 PROM converts with `count * 8 / 10` (`0x1fc5ad4c`). OpenBSD registers the
 counter at exactly 1,250,000 Hz; Linux's 800 ns cycle is not independent corroboration (its own comment calls it a hack). A
-compare at or behind the counter waits for the wrap and fires on equality only (inferred); a guest-dependence observation
+compare at or behind the counter waits for the wrap (inferred; whether the compare is equality or greater-or-equal is unknown, see [real-time-counter.md](../hub/real-time-counter.md#what-happens-when-the-compare-is-at-or-behind-the-counter)); a guest-dependence observation
 supports it: an IRIX 6.5.30 two-node miniroot writes compare 0 unguarded with the counter already high and depends on silence
 (model-run evidence only). Unknown: whether the divisor implies another rate on other Hub clocks; would be settled by a paired
 90 MHz and 97.5 MHz Origin (mode words `0x1211a785` and `0x1213a785`) reading max-count (expect 35 and 38) with a counter

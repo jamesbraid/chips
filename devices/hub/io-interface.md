@@ -9,7 +9,8 @@ adds, and what stays open.
 
 The fields below come from the public Linux SN0 Hub I/O header, the pinned Linux tree, as machine-readable
 constants in [devices/hub/registers-extra.toml](registers-extra.toml). The header gives names, offsets and
-masks. It gives no access types and no reset values, so every reset here is unknown.
+masks. It gives no access types and no reset values. Resets that appear in `registers.toml` come from the IRIX register table (software expectation, see
+[Hub reset expectations](README.md#reset-expectations)); the hardware reset of every register is unknown.
 
 ## Added from the public header
 
@@ -19,7 +20,7 @@ masks. It gives no access types and no reset values, so every reset here is unkn
 - **Local access protection** at `0x400100` and **protection override** at `0x400108`. Offsets and
   names only (inferred). The header gives no fields and no unlock value.
 - **Big-window translation entries** at `0x400160`, eight bytes apart, seven of them (established
-  layout, inferred access). Bits 4:0 are the slice, bits 11:8 the target widget, bit 12 the I/O space
+  layout, inferred access). Bits 4:0 are the slice (the Hub page, reading the kernel's use, takes them as Crosstalk address bits 33:29), bits 11:8 the target widget, bit 12 the I/O space
   bit. The header numbers the entries 0 to 6 and notes that the hardware manuals number them 1 to 7.
   Its comment says the top entry (index 6) stands in for the first small window
   because of a processor-interface bug (inferred: a software expectation).

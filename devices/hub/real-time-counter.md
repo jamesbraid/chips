@@ -11,8 +11,9 @@ synchronisation), read in full, plus the 6.5.30 PROM image where stated.
 
 ## Counter and rate
 
-- `PI_RT_COUNT` (`0x30100`) is a 64-bit free-running counter. Software reads it as the system's time base, and the PROM
-  writes it to set it. **Software expectation.**
+- `PI_RT_COUNT` (`0x30100`) is a free-running counter in a 64-bit register slot; the IRIX register table gives the counter and the compare
+  a 52-bit field ([processor interface page](../hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-software-expectation)). Software reads it as the system's time base, and the PROM
+  writes it to set it. **Software expectation.** The bits above 51 are unspecified (read as zero is inferred).
 - **Rate: 1,250,000 counts per second, one count every 800 ns.** The IRIX clock header fixes the cycle at 800 ns ("works with
   various Hub frequencies such as 360, 380, 390 and 400 MHz") and the PROM configuration constant for the counter is 1250 kHz.
   The kernel's profiling period is 1250 counts (one millisecond), and its microsecond delay multiplies by 1.25. **Software expectation**
@@ -116,7 +117,7 @@ does: `set_timer_intr` skips the store and calls the timeout routine directly wh
 after a store it reads the counter again and, if the counter has already passed the value, calls the timeout routine itself.
 That extra check is only needed if a compare already behind the counter does not interrupt. So the hardware compare is
 **inferred** to fire only when the counter reaches the value, not when the counter is already past it: a value written at or
-behind the counter does not fire at once and would wait for the 64-bit counter to come round (effectively never). Linux treats it
+behind the counter does not fire at once and would wait for the counter to wrap (52 bits at 1.25 MHz is about 114 years, effectively never). Linux treats it
 the same way (`rt_next_event` returns "too late" when the counter is already at or past the value). **Inferred**, not
 observed on silicon.
 

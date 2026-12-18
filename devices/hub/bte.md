@@ -44,10 +44,10 @@ implements it is unknown. Chips has the kernel's poison-copy routine (see the Hu
 
 ## Unknown
 
-- The access type and reset value of each engine register, which no public source states.
+- The access type and reset value of each engine register on silicon. The IRIX table's values are below (software expectation); the public header states neither.
 - What a completion writes to the notification address, and whether a notify-mode and an
   interrupt-mode completion can both fire for one transfer.
-- Whether a load of the control register terminates a transfer, and what it returns.
+- Whether a load of the control register terminates a transfer (the kernel assumes it does, below), and what it returns. A load of the register on a live Hub with a transfer running would settle both.
 - How an error reaches software, beyond the error bit and the I/O error clear bit.
 - Whether shipped hardware implements directory poisoning, and what a poisoned directory entry
   does to a later access.
@@ -115,8 +115,8 @@ clear register or not at all. Control/terminate: reserved 63:9, 7:5, 3:1. Notifi
 Interrupt address: bits 22:16 are address bits in the table and interrupt level in the public header (same position); the
 interrupt-mode kernel composes the register as level << 16 | node, and the header masks allow levels 0 to 127 and nodes 0 to 511.
 
-**Enable mask and error clear.** `IIO_IMEM` (`0x4001e8`): bit 4 enables engine 0, bit 8 engine 1, bit 0 widget 0. It resets 0
-and nothing booted writes it before first use; the PROM diagnostic never touches it and needs both engines working from power-on,
+**Enable mask and error clear.** `IIO_IMEM` (`0x4001e8`): bit 4 enables engine 0, bit 8 engine 1, bit 0 widget 0. The table's reset of 0 for it comes from an entry that points at a placeholder record, so its reset is unknown
+([Hub reset expectations](README.md#reset-expectations)); nothing booted writes it before first use; the PROM diagnostic never touches it and needs both engines working from power-on,
 so transfers must complete from reset with no enable-mask write. The table marks the bits write-only but the kernel reads, ORs
 and writes the register. The bit sense is split in the vendor tree. The kernel's recovery sets the bits to re-enable (an engine
 clears its own bit on an error); the crosstalk error handler (the kernel's Hub I/O code, r1.110) reads the mask and refuses to touch widget
