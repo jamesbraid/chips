@@ -65,7 +65,7 @@ century.
 | Software | Read: chip year to calendar year | Write: calendar year to chip year | Rating |
 |---|---|---|---|
 | IRIX 6.5-base, IP28 | `1940 + yy`, for every `yy` in 0 to 99 | `year - 1940`, then BCD | software expectation |
-| IRIX 6.5-base, IP22 | `1970 + yy` when `yy < 45`; `1940 + yy` when `yy >= 45` | `year - g` (see below); on the non-miniroot path a `yy < 45` read rewrites `yy + 30`, which is `year - 1940` | read software expectation; write inferred |
+| IRIX 6.5-base, IP22 | `1970 + yy` when `yy < 45`; `1940 + yy` when `yy >= 45` | `year - g` (see below); on the non-miniroot path a `yy < 45` read rewrites `yy + 30`, which is `year - 1940` | software expectation |
 | Linux `rtc-ds1286` | `yy + 70` when `yy < 45`; `yy + 40` otherwise, as `tm_year` | `year - 1940`, minus 100 when that is 100 or more | software expectation |
 
 ### IP28
@@ -98,9 +98,11 @@ century.
   relocation. The same immediate also appears at `0xaba8`, `0xabd8` and `0xad48` with a `.sbss`
   relocation, where it holds a clock-interrupt pointer. Whether those are the same word depends on
   the link, which this object does not show.
-- **Inferred.** In normal operation the chip holds `year - 1940`, because a read rewrites years before
-  2015 into that form and Linux writes `year - 1940` too. The 6.5.22 object settles the value of `g`
-  (next section): it is 1940 outside the miniroot.
+- **Software expectation.** In normal operation the chip holds `year - 1940`: a read rewrites years before
+  2015 into that form and Linux writes `year - 1940` too. The `.sdata` image of this object holds `0x794`
+  (1940) at the word `wtodc` loads (offset `0x64`, from the object's gp value `0x7ff0` and the displacement
+  `-32652`), the same place and value as in the 6.5.22 object (next section). The object is in the reference
+  root as `6.5-base/usr/cpu/sysgen/IP22boot/kernel.o`.
 
 ## IRIX 6.5.22 and the stock PROMs
 
@@ -262,9 +264,7 @@ inference); would be settled by an IP22 or IP24 schematic.
 
 ## Open questions
 
-1. **The gp word that IP22 `wtodc` subtracts.** Settled for the 6.5.22 object (above), and the 6.5.7 source initialises it to 1940 and sets it to 1970 only in the miniroot
-   (software expectation, source). The 6.5-base object itself is not available to re-read here, so for that build the value rests on the source and on its read side; it is inferred.
-   The 6.5-base `IP22boot` kernel object is not in the checkout's `root/` tree, so this stays inferred until that object is read: `wtodc` there would settle it.
+1. **The gp word that IP22 `wtodc` subtracts.** Settled for the 6.5.22 object (above) and the 6.5-base object: both hold 1940 in `.sdata` at offset `0x64`, and the miniroot read path stores 1970 there. The 6.5.7 source initialises it the same way (software expectation, source).
 2. **Register names.** Settled by the data sheet register map above; the routines' offsets match it.
 3. **Control bit 7 at `0x2c`.** Settled: it is TE, the transfer enable (data sheet page 5). IRIX clears it to freeze the
    external registers and sets it to release them.
