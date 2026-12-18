@@ -44,6 +44,7 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
   ([addresses](../../platforms/ip20/audio.md#what-hdspo-does-53)); the Diagnostics 5.2 `ide.IP20` image drives the DMA registers `+0x180` to `+0x190`
   ([addresses](../../platforms/ip20/audio.md#hpc1-dsp-registers-what-the-diagnostics-add)); the shipped microcode `hdsp.lod` programs the DSP-side mirror
   ([addresses](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it)). Those are software expectations: what the programs need, not a measurement.
+- A public NetBSD driver for this block exists: `haud` (`sys/arch/sgimips/hpc/haud.c` and `haudreg.h`, revision 1.1 of 2026-06-11; every register constant's use, the probe, the boot routine and the interrupt handler were read). It uses the register numbers of the table below, writes a 24-bit value to SRAM word 0 after a reset and requires the same value back, and starts the DSP with the same reset, fill and run steps as the IRIX loader: store 9, wait 100 microseconds, load the image into SRAM (one 24-bit word per 32-bit slot) and fill the first six words with the command and reply ring addresses and sizes, clear the status, store 6 to the mask, store 8. It then waits for the DSP interrupt, but gives up after 10 ms where the IRIX loader waits without a limit; its handler stores 0 to the whole status register and reads `+0x198`, where the first value after boot is `0xffff`. It never touches the DMA registers, the counter or the burst register. **Software expectation**: a public driver, not a hardware measurement, and whether its author ran it on an Indigo is not stated.
 - Published SGI owner and hardware guides: searched again in the Library on 2026-12-17. No HPC1 or HPC1.5 specification and no Indigo hardware guide is held.
   The Indigo workstation owner's guide (007-9065-050) and the HPC3 specification were read for the DSP and the folded mode and say nothing about either. Open question 7.
 
@@ -51,11 +52,11 @@ audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
 
 | Item | Finding | Label |
 |---|---|---|
-| Indigo, R3000 (board IP12) | A DSP56001 at 20 MHz, three 32K x 8 SRAM chips forming 32K x 24 bits, and the DSP register block at HPC0 offset `+0x180`, are present in a public emulator's model of the board. | **inferred** (third-party model, no binary) |
-| Indigo, R4000/R4400 (board IP20) | The IP20 board header lists the DSP register addresses, its interrupt bit and vector, and the DSP-memory window. Boards with the VME option ("V50") have no audio hardware, per a comment in the same emulator's source. | **inferred** (header names the registers; V50 remark is the emulator's) |
-| Inventory class | `hinv`'s audio class has type 0 for "Indigo DSP system"; `sbin/hinv` prints `Iris Audio Processor: revision %d` for it. | **software expectation** (hinv binary, see [drivers.md](../../software/kernel/audio-drivers.md); header comment for the product name) |
+| Indigo, R3000 (board IP12) | A DSP56001 (U32) at 20 MHz (40 MHz oscillator divided by two) with three 32K x 8 SRAM chips forming 32K x 24 bits, drawn on the CPU board's sheets 29 to 36 ([IP12 audio](../../platforms/ip12/audio.md), [HAL1 page](../hal1/README.md#common-questions-answered)). The DSP register block at HPC0 offset `+0x180` is named by the IP20 header and the IP12 `hdsp` object touches the same offsets. | **established** (board schematic) for the parts and clock; **inferred** for the register block on this board |
+| Indigo, R4000/R4400 (board IP20) | The IP20 board header lists the DSP register addresses, its interrupt bit and vector, and the DSP-memory window. The kernel board code calls the VME-based board variant "V50" and says it has no audio; it decides that by the PROM presenting no audio node ([IP20 audio](../../platforms/ip20/audio.md#does-every-ip20-board-carry-the-dsp)). | **inferred** (header names the registers); **established** for the V50 rule, hardware difference **unknown** |
+| Inventory class | `hinv`'s audio class has type 0 for "Indigo DSP system"; `sbin/hinv` prints `Iris Audio Processor: revision %d` for it. | **software expectation** (hinv binary, see [audio-drivers.md](../../software/kernel/audio-drivers.md); header comment for the product name) |
 | Indy, Indigo2, Power Indigo2 (IP22, IP26, IP28) | The IP22 and IP26 board headers mention no DSP; these machines use the HAL2 audio chip (inventory type 3). | **inferred** (absence in headers; not proven by a binary) |
-| Octane, O2, Origin, Onyx2, Origin 300 | None. Their audio drivers are RAD, A3 (MACE), MAD, USB, EMU; see [drivers.md](../../software/kernel/audio-drivers.md). | **software expectation** for the objects held |
+| Octane, O2, Origin, Onyx2, Origin 300 | None. Their audio drivers are RAD, A3 (MACE), MAD, USB, EMU; see [audio-drivers.md](../../software/kernel/audio-drivers.md). | **software expectation** for the objects held |
 
 Whether the 6.5.22 or 6.5.30 kernel ever ran this driver on IP12 or IP20 hardware is **unknown**: the master entry ships in the generic
 trees, but no IP20 kernel object of either release is held. The emulator's source comments mention IRIX 4.0.5 and 5.3 as the releases
@@ -75,8 +76,8 @@ words for HPC0 to HPC3 at `0x1fb80000`, `0x1fb00000`, `0x1f980000`, `0x1f900000`
   of its 64K-word space (the driver's private header gives the SRAM size as a 32768-word floor and a 65536-word ceiling in DSP words),
   and an on-chip serial port. The serial port, with port B, goes only to the HAL1 gate array; the converters and AES transceivers sit behind HAL1. For the R3000 board this is read from the board schematic ([HAL1 page](../hal1/README.md#common-questions-answered), row on sheets 29 to 36), **established** for that board. The R4000 board's converters are **unknown**; settled by its schematic (not held). **Inferred** for the layout.
 - Peripheral bus: the DSP can also reach the HPC peripheral bus (20-bit address, 16-bit data), which holds the boot PROM, the serial
-  controllers, the real-time clock and, per the emulator source, left and right headphone gain converters at HPC0 `+0xd30` and `+0xd34`, one AD7528 dual DAC on the R3000 board
-  ([IP12 audio](../../platforms/ip12/audio.md)). **Inferred** on the R4000 board (the PROM clears both words; the part is not named there).
+  controllers, the real-time clock and, per the emulator source, left and right headphone gain converters at HPC0 `+0xd30` and `+0xd34` (the DSP's `y:$fffc` and `y:$fffd`), one AD7528 dual DAC on the R3000 board
+  (**established**, schematic sheet 30, [IP12 audio](../../platforms/ip12/audio.md)). On the R4000 board the PROM clears both words and the microcode writes both converters (**established**, [IP20 audio](../../platforms/ip20/audio.md)); the part is not named there, so the AD7528 is **inferred**.
 
 ## Host-side register table (HPC0 base `0x1fb80000`)
 
@@ -88,13 +89,13 @@ All offsets are from the HPC0 base; widths are the valid bits of the 32-bit slot
 | `+0x184` | GIO address, low half | 16 | Low 16 bits of the main-memory-side byte address of the DMA. | software expectation (diagnostics image) |
 | `+0x188` | GIO address, high half | 12 | Next 12 bits of the same address, 28 bits in all; the diagnostic masks to `0xfff`, the register's own width is not shown. | software expectation (diagnostics image); width inferred |
 | `+0x18c` | Peripheral-bus address | 16 | SRAM word address on the DSP side of the DMA, counted in the DSP's Y-space view. | software expectation (diagnostics image stores `0xc030`) |
-| `+0x190` | DMA control | 3 used | Bit 0 starts the run; bit 1 selects direction (0 is main memory to DSP); bit 2 selects folded mode (1) or normal mode (0). The header comment says "2 bit" but defines three bits: **conflict**, bit 2 is trusted because the driver's ring types use a folded mode. No program sets bit 2: the diagnostics store 1 and 3, as does the microcode. | software expectation for bits 0 and 1 (diagnostics image `+0x190` stores 1 and 3); inferred for bit 2 |
+| `+0x190` | DMA control | 3 used | Bit 0 starts the run; bit 1 selects direction (0 is main memory to DSP; the public NetBSD header's comment says the opposite but its name for the bit contradicts the comment, no code uses it, and the microcode and diagnostics stores of 1 and 3 fit the reading here); bit 2 selects folded mode (1) or normal mode (0). The header comment says "2 bit" but defines three bits: **conflict**, bit 2 is trusted because the driver's ring types use a folded mode. No program sets bit 2: the diagnostics store 1 and 3, as does the microcode. | software expectation for bits 0 and 1 (diagnostics image `+0x190` stores 1 and 3); inferred for bit 2 |
 | `+0x194` | Counter | 24, read-only | A free counter; what it counts is not stated and the driver's register list omits it. | unknown |
 | `+0x198` | Handshake transmit | 16 | The word the DSP writes for the host; a DSP write raises interrupt source 2. | software expectation (5.3 `hdsp.o` reads it once per interrupt; the diagnostics image reads it) |
 | `+0x19c` | Handshake receive | 16 | The word the host writes for the DSP; a DSP read of it raises interrupt source 4. | software expectation (diagnostics image stores it; `hdsp.o` never does) |
-| `+0x1a0` | CPU interrupt status | 3 | One bit per source: 1 end of DMA, 2 DSP wrote the transmit word, 4 DSP read the receive word. Software clears a bit by storing 0 to the register or by storing the value read with that bit cleared; a bit stays set until then. Whether it is write-zero-to-clear or a plain read-write bit is not distinguishable from software. | software expectation (diagnostics image at `0x8851f1d0` and `0x8851f328`; 5.3 `hdsp.o` `hdspintr`); the register's hardware clear rule unknown |
+| `+0x1a0` | CPU interrupt status | 3 | One bit per source: 1 end of DMA, 2 DSP wrote the transmit word, 4 DSP read the receive word. Software clears a bit by storing 0 to the register (the diagnostics, the public NetBSD driver), by storing the value read with that bit cleared (6.5), or by storing all ones but that bit (5.3 `hdsp.o`); a bit stays set until then. The 5.3 store only works if a stored 1 leaves a bit alone, so write-zero-to-clear is **inferred** ([IP20 audio](../../platforms/ip20/audio.md)); the other behaviour, a plain read-write bit, is not excluded by the 6.5 and diagnostic stores. | software expectation (diagnostics image at `0x8851f1d0` and `0x8851f328`; 5.3 `hdsp.o` `hdspintr`); the register's hardware clear rule unknown, settled by the HPC1.5 specification or a store of 1 to a set bit on an Indigo |
 | `+0x1a4` | CPU interrupt mask | 3 | Same three bits; 1 enables the source. Both IRIX drivers store 6 (see [the audio page](../../platforms/ip20/audio.md#what-hdspo-does-53)). | software expectation |
-| `+0x1b0` | Miscellaneous control and status | 8 | Bit 0 hard-resets the DSP; bit 1 forces the DSP's IRQA input at the polarity in bit 2 (1 is high); bit 3 selects 32K (1) or 8K (0) of SRAM; bits 6:4 select how a narrow peripheral-bus read is widened to 32 bits (`0x70` 8-bit signed, `0x60` 16-bit signed, `0x40` 24-bit signed, `0` unsigned). | software expectation for the stores (9 and 8 in `hdsp.o`, PROM and diagnostics 1, 9, 8, `0x48`); the bit meanings are header text, inferred |
+| `+0x1b0` | Miscellaneous control and status | 8 | Bit 0 hard-resets the DSP; bit 1 forces the DSP's IRQA input at the polarity in bit 2 (1 is high); bit 3 selects 32K (1) or 8K (0) of SRAM; bits 6:4 select how a narrow peripheral-bus read is widened to 32 bits (`0x70` 8-bit signed, `0x60` 16-bit signed, `0x40` 24-bit signed, `0` unsigned). | software expectation for the stores (9 and 8 in `hdsp.o`, PROM and diagnostics 1, 9, 8, `0x48`; the microcode, through its own copy of the register, stores 8 and `0x48`, never bit 0); the bit meanings are header text, inferred |
 | `+0x1b4` | Burst control | 16 | The DMA "ballistics" register: burst length and spacing of the DMA on the GIO bus. Field layout not stated. | inferred (fields unknown) |
 
 HPC0 also has a byte-wide endian register at `+0xc3` (big-endian CPU) with a DSP-little-endian bit (`0x10`) and a two-bit revision field in
@@ -105,7 +106,7 @@ Agreement check, afterwards: the emulator source lists the same twelve host addr
 mirror (Y-space words, 16 bits): `0xffe0` word count, `0xffe1`/`0xffe2` GIO address halves, `0xffe3` peripheral-bus address, `0xffe4` DMA
 control, `0xffe6`/`0xffe7` handshake transmit and receive, `0xffe8` interrupt status, `0xffe9` interrupt mask, `0xffea` interrupt
 configuration, `0xffeb` interrupt polarity, `0xffec` miscellaneous, `0xffed` burst control, and `0xfffc`/`0xfffd` the left and right headphone
-converters. Only the DSP-side addresses are new information; they rest on one source and are **inferred**.
+converters. The DSP-side addresses are not an emulator-only fact: the shipped microcode and diagnostics use them, and [the microcode page](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it) grades each (the address and use are **established** for `0xffe0` to `0xffe9`, `0xffec` and `0xffed`, though the fields of `0xffed` are **unknown**; `0xfffc` and `0xfffd` are on [the ring page](../../platforms/ip20/audio-rings.md)). That page also lists two registers the host table above lacks, interrupt configuration (`0xffea`, host `+0x1a8`) and interrupt polarity (`0xffeb`, host `+0x1ac`), which no shipped IRIX header names; their bits are **inferred** or **unknown** there.
 
 ## DMA
 
@@ -240,7 +241,7 @@ No erratum is published for this block in anything held. Driver behaviour that w
 
 ## Open questions
 
-Recorded in [open-questions.md](../../questions/README.md) as "Hollywood DSP audio block".
+Recorded in [the open questions](../../questions/README.md) as "Hollywood DSP audio block".
 
 ## Sources
 
@@ -252,8 +253,7 @@ Recorded in [open-questions.md](../../questions/README.md) as "Hollywood DSP aud
   DSP-side addresses, SRAM chips, DSP part and clock, V50 remark. Third-party; used only to report agreement and for the facts marked
   single-source.
 - Read since: the IP20 and IP12 audio pages of this repository, which hold the driver, loader, microcode and diagnostics reads.
-- Not held: the HPC1 and HPC1.5 specifications and an Indigo hardware guide (see Evidence and its limits; the Indigo owner's guide 007-9065-050 holds no DSP text). Not read: Linux and NetBSD trees
-  (neither supports the Indigo's audio; the checkouts were not initialised, so this is from general knowledge and **unverified**).
+- Not held: the HPC1 and HPC1.5 specifications and an Indigo hardware guide (see Evidence and its limits; the Indigo owner's guide 007-9065-050 holds no DSP text). Linux: the sound menu in the master tree (fetched 2026-12-17) offers SGI O2, HAL2 (Indy and Indigo2) and N64 audio only, so Linux has no driver for this block (**observed** on that listing, not a search of every file). NetBSD: see the `haud` driver under [Evidence and its limits](#evidence-and-its-limits); OpenBSD was not checked.
 
 ## Behaviour checklist
 
