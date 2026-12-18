@@ -1,6 +1,6 @@
 # GBE
 
-The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does not generate one. `gbe.h` here is an empty stub because no census has been run for GBE, and its comment saying it is generated from `census/` is stale.
+The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does not generate one. `gbe.h` here is an empty stub because no census has been run for GBE.
 
 Mode: **spec-backed** (see [references/documents/specs.md](../../references/documents/specs.md)).
 
@@ -10,7 +10,7 @@ Also known as: the O2 graphics back end, the O2 display engine, the O2 video-out
 
 Census config: [`tools/configs/gbe.json`](../../tools/configs/gbe.json) (a stub; no census has been run, so there is no `census/` directory).
 
-Entries below carry a label (established, inferred, unknown) and a derivation, per AGENTS.md. Each entry starts with
+Entries below carry a label (established, inferred, unknown) and a derivation, per AGENTS.md; prose also tags a fact **software expectation** when it says what shipped software does rather than what the chip does. Each entry starts with
 the physical address the register has in the GBE window (the offset from `0x16000000` is in brackets), then the
 specification's name, section and page. Offsets are the specification's.
 
@@ -29,8 +29,11 @@ the purpose is to stop scan-out at a blanking boundary, with the shadow copies t
 - `0x16000004` (`0x4`): DOTCLK, dot clock PLL control (spec section 3.2.1, p. 36). Established.
   The routine loads the word at `kernel.o` 0x86d4, clears bit 20 with a mask built by `lui 0x10` and `nor`, and stores
   it back at 0x86e4 in the delay slot of the `flushbus` call. The fields M (7:0), N (13:8) and P (15:14) are not
-  touched. The specification leaves bit 20 without a name (`20 - - -`). Open sub-fact: what bit 20 controls. Route: a
-  later revision of the GBE specification or a PLL diagnostic that reads it.
+  touched. The register table leaves bit 20 without a name (`20 - - -`); the field figure on p. 32 labels that position BYP,
+  "bypass/power down" (section 2.13.1: the PLL powers down and the clock to the pixel logic stops, and re-enabling needs 10 ms).
+  Linux, OpenBSD and the IRIX loader call it RUN and set it to start the clock, with an 11 ms wait after the set, which fits the
+  specification's 10 ms re-enable wait and so reads as set = clock running (inferred). Whether the hardware's sense matches the name
+  BYP is unknown; a measurement of the dot clock with the bit clear and set would settle it.
 
 - `0x16010000` (`0x10000`): VT_0, video timing x and y counters (spec section 3.2.2, p. 38). Established. Linux and the IRIX kernel call it VT_XY; this page uses the specification's name.
   `early_gbe_stop` stores 0x80000000 at `kernel.o` 0x86cc. Bit 31 is `vt_freeze`, which the specification gives a
@@ -78,7 +81,7 @@ Added so the interrupt registers below can be modelled from this page alone. The
 - **What IRIX arms (software expectation, read from the 6.5.30 kernel disassembly; `gbeCacheVtInfo` at `crime_retrace.o` `0x6c`, `crimeRetraceHandler` at `0xb80`).** For each mode it takes `F20`, the line where the mode's vertical blanking starts (halfword at `+0x20` of the timing record; the kernel stores it in bits 23:12 of `VT_4`, `vt_vblank_on`, with the blanking end `F22` in bits 11:0, so `F20` is the `VT_4` line that begins vertical blanking), and `F1e`, the frame's line total (`+0x1e`). Line 1, the "pre-blank" interrupt, is `F20 - 32` (`addiu -32` at `0x160`); line 0, the "retrace" interrupt, is `F20 + 4`, reduced by `F1e` when it reaches it (`0x168` to `0x190`). It stores `line1 | line0 << 12` to `VT_8` (`sw` at `0x1a4`) and `0xffffff` (both fields at `0xfff`, past any visible line) to `VT_9` at start-up and when no display is open (`0x138`). `crimeRetraceHandler` clears CRIME `+0x28` bit 16 and rewrites `VT_8` from the cached halves each frame (store at `0xbf4`). The handler for line 1 (`crimePreblankHandler`, `0x10d4`) re-reads `VT_0`; if the beam is within 4 lines of `F20` it moves the cached line 1 four lines earlier for the next frame, so a line compare is only ever reprogrammed to an earlier line, never to the line the beam is on. Lines 2 and 3 are handed out to kernel clients through a small scheduler (`crime_hli_sched` and its siblings, `0x2a64` to `0x316c`), reached from CRIME inputs 18 and 19; no object held calls it, so lines 2 and 3 stay parked.
 - **PROM 4.18.** It never reads or writes `VT_8` or `VT_9`, and its power-on diagnostic stores 0 to the CRIME interrupt enable (`+0x18`), so no GBE line interrupt reaches the PROM.
 - **Edge or level (unknown).** The specification says only that a match raises the interrupt. The kernel never programs a line equal to the line the beam is on, so no software separates an edge on the counter's step into the line from a level on equality. Model it as one latch set per frame on the step into the line. Settled by a hardware test that writes a line equal to the beam line and watches CRIME `+0x28`, or by a specification text on the compare.
-- **Shadow copy edge (inferred, strong, for the moment; established for the spec text).** The specification says the live words follow `FRM_3`, `OVR_2` and `DID_SHADOW` "at the beginning of blanking" and that the tile-pointer lists are fetched at the start of vertical blanking. `crimePreblankHandler` writes the next `FRM_3` (`+0x3000c`) and `OVR_2` (`+0x20008`) words only when the beam is more than 4 lines short of `F20`, and moves its own line earlier when it is not, which only makes sense if the copy happens once per frame at line `F20`, not at every horizontal blanking start. `gbeStop` waits up to 20,000 polls of 10 microseconds for the live words to follow, which fits a frame-long wait. Unknown: whether the copy fires on the first horizontal blanking start of vertical blanking, on the counter reaching `F20` at any x, or at the first blanked pixel of that line, and whether a shadow written in the same clock as the edge is taken. A silicon test would settle it: with timing running, write `FRM_3` at a known line and read `FRM_2` every line to find where it changes. Model guidance: copy once per frame at the first pixel of line `F20`, that is, the line in `VT_4` bits 23:12.
+- **Shadow copy edge (the specification text is established; the reading of which edge is inferred).** The specification says the live words follow `FRM_3`, `OVR_2` and `DID_SHADOW` "at the beginning of blanking" and that the tile-pointer lists are fetched at the start of vertical blanking. `crimePreblankHandler` writes the next `FRM_3` (`+0x3000c`) and `OVR_2` (`+0x20008`) words only when the beam is more than 4 lines short of `F20`, and moves its own line earlier when it is not, which only makes sense if the copy happens once per frame at line `F20`, not at every horizontal blanking start. `gbeStop` waits up to 20,000 polls of 10 microseconds for the live words to follow, which fits a frame-long wait. Unknown: whether the copy fires on the first horizontal blanking start of vertical blanking, on the counter reaching `F20` at any x, or at the first blanked pixel of that line, and whether a shadow written in the same clock as the edge is taken. A silicon test would settle it: with timing running, write `FRM_3` at a known line and read `FRM_2` every line to find where it changes. Model guidance: copy once per frame at the first pixel of line `F20`, that is, the line in `VT_4` bits 23:12.
 
 ## Display register map (published specification)
 
@@ -97,8 +100,10 @@ routine reads them, and is otherwise not part of this page.
 
 - `0x16000004` (`0x4`): DOTCLK, dot clock PLL control (references/documents/specs/gbe-specification.pdf, section 3.2.1, p. 36). Established.
   Bits 7:0 hold M, 13:8 N and 15:14 P, reset to zero. Bit 22 (oor) and bit 23 (ool) are PLL out-of-range and out-of-lock
-  status, and bits 25:24 (tdwni, tupi) are the PLL test inputs, reset to zero. Bits 21:16 are unnamed. Software use
-  of bit 20 is under the early stop routine above.
+  status, and bits 25:24 (tdwni, tupi) are the PLL test inputs, reset to zero. Bit 20 is BYP in the field figure and RUN in
+  the drivers, see the early stop routine above; the other bits 21:16 are unnamed. The specification's lock table (p. 32) reads oor = 1 and ool = 1 as
+  "in range and phase locked", oor = 1 and ool = 0 as "in range, out of lock" and oor = 0 and ool = 0 as "out of range and out of lock",
+  the reverse of what the names suggest; the polarity is unconfirmed (the range and lock thresholds are TBD in the specification) and no IRIX code tests the bits.
 
 - `0x16000008` (`0x8`): I2C, CRT I2C control (references/documents/specs/gbe-specification.pdf, sections 2.11 and 3.2.1, p. 37). Established.
   Bit 0 is sda and bit 1 is sdc, both open-drain with reset state 1. A write drives the sda_out and sdc_out pins, and a
@@ -247,7 +252,7 @@ routine reads them, and is otherwise not part of this page.
 
 - `0x16050000` (`0x50000`): CMAP, colour map RAM, 4608 words (references/documents/specs/gbe-specification.pdf, section 3.2.6, p. 45). Established.
   Each word holds blue in bits 15:8, green in bits 23:16 and red in bits 31:24. The table names no field in bits 7:0.
-  The words run from 0x50000 to 0x547FC at a stride of 4.
+  The words run from 0x50000 to 0x547FC at a stride of 4. Overlay pixels index only the last 256 entries, 4352 to 4607 (spec p. 14 and 17).
 
 - `0x16058000` (`0x58000`): CMFIFO, colour map FIFO status (references/documents/specs/gbe-specification.pdf, section 3.2.6, p. 45). Established.
   Bits 5:0 hold cm_fifo, the number of free entries in the colour map FIFO, reset to zero. The table names no field
@@ -321,7 +326,7 @@ Short answers with ratings; the crime repository ([GBE page](https://github.com/
 - **Revision differences.** Revision 1.1 is the specified part. Revision 2 (Arsenic) has a 63-entry colour-map FIFO that reads 63 when empty, a larger colour map (6144 entries against 4608: the public Linux `gbe.h` declares `cmap[6144]`, and the IRIX window tables are consistent with it; established for the header, inferred for the hardware), `config` at `+0x18` and `bist` at `+0x1c` (the same Linux header gives both those offsets and marks them "revision 2 and later"; established for the header, inferred for the hardware, and the revision nibble comes from the low bits of `ctrlstat`), a 1024-entry `gmap10`, possibly window types 6 and 7 and a different reference crystal; none of those has a specification. The list is in the crime repository ([revision 2 additions](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#revision-2-additions-and-differences)).
 - **Software expectations.** IRIX 6.5.30 kernel and X module, the PROM, Linux `gbefb` and NetBSD or OpenBSD `crmfb` all program the same registers; their agreements and differences (the colour-map FIFO sense, the pixel-clock reference) are in the crime repository's driver tables and the [early stop routine](#early-stop-routine-early_gbe_stop-ip32-kernelo) above.
 - **Pixel formats.** Window-ID types 0 to 5 (I8, I12, RG3B2, RGB4, RGB5, RGB8), gamma and aux bits, overlay and cursor pixels, colour-map and gamma word layouts: [register map](#display-register-map-published-specification) (`WID`, `CMAP`, `GMAP`, `CRS_*`) and the crime repository's pixel layout table. Dither, rounding and compositing arithmetic inside the chip are not described by the specification beyond the compositing priority: unknown; would be settled by a revision 2 or implementation-level specification.
-- **Algorithms.** The window-ID matching key and the dot-clock PLL coefficients (output = 20 MHz x M / N / 2^P, read from the shipped format files) are in the crime repository ([coefficients](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#dot-clock-coefficients-of-the-shipped-formats), [matching key](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#the-window-id-matching-key)); the equation and the 20 MHz reference are inferred from the shipped coefficient table and Linux, which agree; no specification states them.
+- **Algorithms.** The window-ID matching key and the dot-clock PLL coefficients (output = 20 MHz x M / N / 2^P, read from the shipped format files) are in the crime repository ([coefficients](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#dot-clock-coefficients-of-the-shipped-formats), [matching key](https://github.com/jamesbraid/crime/blob/main/devices/gbe/gbe.md#the-window-id-matching-key)); the specification states the equation, output = input x M / (N x 2^P), the 20 MHz crystal and that M and N are programmed one less than the divider (section 2.13.1, pp. 30 and 31; established). The shipped coefficient table lists dividers, not register values: the IRIX loader writes M - 1 and N - 1 (software expectation, crime repository), and the table's values give each format's clock within 1.3 percent.
 - **Errata and workarounds.** One workaround is known: IRIX loads a bit-reversed gamma table when the board-strap value reads 0. No erratum sheet is held. Unknown: workarounds in other drivers; would be settled by SGI revision notes for the part.
 - **Board wiring.** The ten I/O pins `io_0` to `io_9` carry a four-bit board strap on `io_3` to `io_6` (bits 12, 14, 16, 18 of `CTRLSTAT`); 56 of 56 published `gfxinfo` captures show board number 2 (observed on that population, fixed wiring inferred). `io_0` to `io_2` and `io_7` to `io_9` are unknown; would be settled by a board schematic. The flat-panel bus and the dual-channel option port are described in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md) and in the register entries for `I2CFP` above.
 

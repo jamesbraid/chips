@@ -67412,7 +67412,7 @@
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 84,
-      "understood_with_open": 3,
+      "understood_with_open": 5,
       "unresolved_sites": 23
     },
     {
@@ -67502,7 +67502,7 @@
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 172,
-      "understood_with_open": 7
+      "understood_with_open": 8
     }
   ]
 }
