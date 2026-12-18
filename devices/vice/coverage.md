@@ -1,6 +1,6 @@
 # VICE coverage
 
-The VICE is the O2's video imaging and compression engine, a processor-and-DMA part on the CRIME's system bus. The chip
+The VICE is the O2's video imaging and compression engine, a processor-and-DMA part on the CPU's system bus, beside CRIME. The chip
 page held no entries ("presence only"). This page records what the shipped software and the published design specification
 settle. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
 
@@ -34,9 +34,9 @@ symbol's own body is a bare return) performs, in order:
 
 So the probe is a loopback: arm an interrupt the part can raise by software, raise it, check that CRIME saw it. Every
 register offset and bit agrees with the published specification (a match between a driver reading and a published page:
-established as register facts by the specification pages; the probe sequence itself is a software expectation). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other held kernel routine touches the VICE window.
+established as register facts by the specification pages; the probe sequence itself is a software expectation). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path and its probe variant do change it (see the [README's interrupts entry](README.md#behaviour-summary)); whether 6.5.30 keeps them is not read.
 The interrupt is routed to bit 31 of CRIME's interrupt status (step 3, CRIME specification table), so the routing at the CRIME input is established;
-which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown:** whether a later routine, such as a video compression driver,
+which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown** for the 6.5.30 build: whether a later routine, such as a video compression driver,
 clears or changes the enable. Settled by: that driver's object, which is not in the held set; with it, rerun the VICE census over it and look for stores to the
 interrupt enable and reset registers.
 
@@ -82,5 +82,5 @@ chip is driven by code in the image-converter plugins, not by this library. The 
 |---|---|---|
 | The kernel VICE driver (ioctl handlers, interrupt routing, the extra `0x4000` of the mapping) | none held: no IP32 kernel object other than the probe above touches the window | trace a user-library open on a model and log the window accesses |
 | MSP and BSP reset and microcode load sequence | read `vice_load_msp_code`, `vice_mload_msp_code`, `vice_load_bsp_code` and the converter plugins | write a known program and read back the program counter registers `0x50` and `0x140` |
-| Whether the probe's interrupt enable is cleared later | search the converter plugins | read `0xe010` after the probe |
+| Whether the 6.5.30 probe's interrupt enable is cleared later (the 6.5.7 source does change it) | search the converter plugins and the 6.5.30 kernel for the copy-offload path | read `0xe010` after the probe |
 | Register fields beyond those in the specification | none; the specification is the only source | none needed until a supported guest uses them |
