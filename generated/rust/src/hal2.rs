@@ -1,7 +1,7 @@
 // @generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 01f3734f887de0f081e616221eeacd100df2754c4f8959cc21b7c90fad900051
+// input sha256 7351beb4687d84d6e47371b82692d8166139fbb06cf6bb435736b2e07c8aa7b2
 // HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -255,7 +255,7 @@ pub mod adc_c2 {
         }
     }
 }
-/// Synth DMA handshake control. No shipped software here writes it. The read address is 0x1684. (inferred)
+/// Synth DMA handshake control. No shipped software here writes it, so its access is not shown by any source. The read address is 0x1684. (inferred)
 pub mod synth_map_c {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x1604;

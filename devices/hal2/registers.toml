@@ -118,7 +118,7 @@ width = 32
 count = 2
 stride = 4
 grade = "established"
-from = "IRIX 6.5 IP22 a2_dd.o hal2_init_aesrx .text 0x38b8-0x390c (writes 0xab to the second word and 1 to the first, reads both back and compares the low 8 bits); IP22 PROM 5.3 Rev E 0xbfc00c0c-0xbfc00c1c"
+from = "IRIX 6.5 IP22 a2_dd.o hal2_init_aesrx .text 0x38b8-0x390c (writes 0xab to the second word and 1 to the first, reads both back and compares the low 8 bits)"
 doc = "AES receiver control words 1 and 2. The probe in the shipped driver writes 0xab and 1 and expects them back; if either differs it prints 'AES receiver not responding' and fails. A write of 0 to the first resets the receiver chip (diagnostic comment). Bit meanings are unknown."
 
 [registers.aesrx_ud]
@@ -263,7 +263,7 @@ doc = "Global PBUS DMA enable: one bit per HPC3 peripheral-bus channel, bit n le
 [registers.synth_c]
 offset = 0x1104
 space = "indirect"
-access = "w"
+access = "rw"
 width = 16
 grade = "inferred"
 from = "IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h H2I_SYNTH_C"
@@ -358,7 +358,7 @@ access = "w"
 width = 16
 grade = "inferred"
 from = "IRIX 6.5.7 source: the HAL2 header (address 0x1604); public Linux hal2.h lists 0x1104 for the same name, which looks like a copy of the synth control address"
-doc = "Synth DMA handshake control. No shipped software here writes it. The read address is 0x1684."
+doc = "Synth DMA handshake control. No shipped software here writes it, so its access is not shown by any source. The read address is 0x1684."
 
 # ------------------------------------------------------------------ clock generators (indirect block 2)
 [registers.bres_c1]

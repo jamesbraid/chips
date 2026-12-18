@@ -47,7 +47,7 @@ wait; the result is in `idr0`, and a register wider than 16 bits is read one wor
 
 Start-up in the shipped code (software expectation, IRIX kernel driver `hal2_init`): write `isr` = `0x18` (that driver does not assert reset first; Linux's `hal2_detect` does, writing 0 and then `0x18` before its first indirect write, read in the Linux tree; the diagnostics
 write 0, wait 990 us, write `0x18`, wait 70 us), then port enable `0x1e`, port endian 0, PBUS drive `0xf`, the codec and AES-transmitter control words, the AES-receiver control word, the relay
-bit 1, the volume words, then the AES receiver and transmitter probes. The PROM runs a shorter version for the AES transmitter only. No source gives a reset value of any register.
+bit 1, the volume words, then the AES receiver and transmitter probes. The PROM's early start-up does the same for the AES transmitter only; its tune player later enables codec A as well ([boot-chime.md](../../platforms/ip22/boot-chime.md)). No source gives a reset value of any register.
 
 ## HPC3 PBUS configuration
 
@@ -129,7 +129,7 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   bug note, handled the same way by the IRIX interrupt dispatcher `hpcdma_intr`). There is no source for what level the line has between the read and the next descriptor. Whether it drops on the read and rises again
   at the next `xie` is **unknown**; settled by reading the control register twice after one `xie` on an Indy or Indigo2.
 - **The shipped driver takes none.** `a2_dd.o` imports no interrupt-registration routine and `hal2_init_descriptor` clears `xie` in every descriptor it builds (software expectation). It keeps a pointer
-  to each channel's buffer-pointer and descriptor-pointer pair and its update routine reads the first (**inferred**: the driver's framework, `kdsp`, was not read), so progress is polled. Linux and NetBSD use the interrupt, with `xie` on every 1 KiB block (Linux) or every block (NetBSD) and a shared handler that tests the channel's control word.
+  to each channel's buffer-pointer and descriptor-pointer pair and its update routine reads the first (**inferred**: the driver's framework, `kdsp`, was not read), so progress is polled. Linux and NetBSD use the interrupt, with `xie` on every 1 KiB block (Linux) or on the descriptor that ends each interrupt block (NetBSD) and a shared handler that tests the channel's control word.
 - **The chip's own interrupt.** None is known: HAL2 has no interrupt-enable or status register in any source.
 
 ## DMA byte order with a little-endian CPU
@@ -150,7 +150,7 @@ What the sources establish:
    halfword value either by setting `pbus_ctrl.little` for the channel with `dma_end` clear, or by leaving the channel big and setting `dma_end` for the port, and the two are the same swap if neither
    reorders anything beyond bytes within a halfword. Evidence for the framing: the memory byte stream is the same whichever CPU wrote it, and the held GIO64, MC and MUX specifications show no lane swap in the DMA path
    ([HPC3 byte order](../hpc3/byte-order.md), unknown list).
-5. **The receive direction in the shipped driver (IRIX 6.5 base set, IP22 `a2_dd.o`, read 2026-12-10).** The codec input is PBUS channel 1 (`hal2_init` creates it with channel 1 and the input direction; the output device gets channel 0).
+5. **The receive direction in the shipped driver (IRIX 6.5 base set, IP22 `a2_dd.o`).** The codec input is PBUS channel 1 (`hal2_init` creates it with channel 1 and the input direction; the output device gets channel 0).
    `hal2_start_dma` (`0x12c0` to `0x17c4`) builds the channel control word for an input device as FIFO end, FIFO beginning and highwater from the table, `0x70` (`real_time`, `ch_act_ld`, `ch_act`), `flush` clear,
    `receive` (bit 2) **set**, and then masks bits 1:0 off (`and` with `-4` at `0x15c8`), so `little` is **0** (`0x15a4` to `0x15d4`). Software expectation (whole function read; no other store to a `pbus_ctrl` register builds a word with `little` set).
    `hal2_init` writes `dma_end` (`0x9108`) once, with 0, at `0xa48` to `0xa68` (the address is loaded at `0xa48`, the data stored at `0xa60`, the address stored at `0xa68`), and no other instruction in the object names `0x9108`, so `codec_rx` (bit 4) is **0**. Software expectation for this object (immediates scanned over the whole file).
@@ -166,7 +166,7 @@ What the sources establish:
 
 ## Recording, stopping and the volume ranges
 
-Added from the public HPC3 specification and the Linux and NetBSD drivers. Labels as above; the rating is the manual-page one
+From the public HPC3 specification and the Linux and NetBSD drivers. Labels as above; the rating is the manual-page one
 (software expectation unless stated).
 
 - **Stop and flush on a receive channel (established, HPC3 specification section 2.2, printed pp. 7 and 8).** Clearing
@@ -207,7 +207,7 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
 - Whether the audio module on the Indigo2 differs from the Indy's beyond the revision (settled by the HAL2 specification or the two boards' schematics).
 - The byte order for a little-endian CPU (above).
 - Which jack input select 1 is (the manual below makes it the line input, by elimination), the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
-  "Recording, stopping and the volume ranges"). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
+  "Recording, stopping and the volume ranges"; the first two are settled by the HAL2 specification or by a hardware play test, the third by reading the pointer on an idle HPC3). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
   `haltwo.c` and `haltworeg.h`; no HAL2 specification is held.
 - The IP26 and IP28 `a2_dd.o` objects, which differ from the IP22 one in word size, were not compared. Would be settled by a function-by-function comparison of those two objects against the IP22 one (the 6.5 base set's `IP26boot` and `IP28boot`; not in this checkout's `root/`).
 
@@ -286,7 +286,7 @@ module is owned).
 - **IRIX kernel driver** (read in full for the routines named in [Sources](#sources); software expectation): no interrupts (it clears `xie` in every
   descriptor and polls), the shipped `cfgdma` word `0x08248844`, the shipped PIO words, big-endian on every layer, port enable `0x1e`, PBUS drive
   `0xf`, relay 1. The start-up order is in [Indirect registers](#indirect-registers).
-- **PROM**: plays the start-up tune through the AES transmitter only, with the same `cfgdma` word (channels 1 to 4) and PIO words.
+- **PROM**: starts the AES transmitter early, then plays its tune through the AES transmitter and codec A ([boot-chime.md](../../platforms/ip22/boot-chime.md)), with the same `cfgdma` word (channels 1 to 4) and PIO words.
 - **Linux and NetBSD**: use the interrupt, a four-sample FIFO per direction, and the word `0x8208844`
   ([HPC3 PBUS configuration](#hpc3-pbus-configuration)). Neither has run from a little-endian CPU.
 

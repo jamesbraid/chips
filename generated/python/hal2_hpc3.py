@@ -1,7 +1,7 @@
 """generated from devices/hal2/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 7d039d01ae4a8db32398dd353e1961ff6beb3ddc7b376df8d9e454c03cb939db
+input sha256 4f01ccd5a441bb631bbb0aff33abf56458b93bd3ff156b39fd2e883ccbfaeb27
 HPC3 registers used by the HAL2 audio path (peripheral-bus DMA, PIO timing, interrupt status)"""
 
 UNIT = 'hal2_hpc3'

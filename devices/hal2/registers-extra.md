@@ -1,7 +1,7 @@
 <!-- generated from devices/hal2/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7d039d01ae4a8db32398dd353e1961ff6beb3ddc7b376df8d9e454c03cb939db -->
+<!-- input sha256 4f01ccd5a441bb631bbb0aff33abf56458b93bd3ff156b39fd2e883ccbfaeb27 -->
 
 # HPC3 registers used by the HAL2 audio path (peripheral-bus DMA, PIO timing, interrupt status)
 
@@ -48,7 +48,7 @@ Array of 8 registers, stride 8192.
 | 21:16 | `fifo_beg` | established |  |  | First row of the channel's FIFO in the shared RAM, 0 to 47. |
 | 15:8 | `highwater` | established |  |  | Level at which the channel asks for GIO service, in halfwords (twice this many bytes). |
 | 6 | `real_time` | established |  |  | Real-time service on the GIO bus; the specification asks for it on audio channels when the machine uses the GIO time-out. |
-| 5 | `ch_act_ld` | established |  |  | Load enable for ch_act: lets the flush bit change without touching ch_act. |
+| 5 | `ch_act_ld` | established |  |  | Load enable for ch_act. When 1 the written ch_act takes effect; when 0 ch_act is left alone, so flush can be written by itself (HPC3 specification section 3.4). |
 | 4 | `ch_act` | established |  |  | Start the channel (when ch_act_ld is also set). |
 | 3 | `flush` | established |  |  | Flush the FIFO on a receive channel. |
 | 2 | `receive` | established |  |  | 1 for a device-to-memory (record) channel. |
@@ -101,7 +101,7 @@ Array of 8 registers, stride 512.
 
 ### Register `cfgpio`
 
-PIO timing and data format of each of the ten peripheral-bus PIO windows, a word per window at a 0x100 stride. The audio windows are 0 (HAL2 control, 16-bit), 1 (AES chips, 8-bit on bits 15:8), 2 (volume, 8-bit) and 3 (synth, 16-bit with even bytes high). The kernel driver writes them from a table and reads them back to compare; the PROM writes the same four values.
+PIO timing and data format of each of the ten peripheral-bus PIO windows, a word per window at a 0x100 stride. A count of zero in the P3 and P4 fields means 16 cycles; P2 is two cycles when 0 and one when 1 (HPC3 specification section 3.4). The audio windows are 0 (HAL2 control, 16-bit), 1 (AES chips, 8-bit on bits 15:8), 2 (volume, 8-bit) and 3 (synth, 16-bit with even bytes high). The kernel driver writes them from a table and reads them back to compare; the PROM writes the same four values.
 
 Array of 10 registers, stride 256.
 
@@ -125,7 +125,7 @@ Array of 10 registers, stride 256.
 
 ### Word `DMA_DESC_COUNT`
 
-Second word of a DMA descriptor (the first is the buffer address, the third the next-descriptor address, the fourth padding to 16 bytes). The kernel driver writes a 14-bit byte count and sets end-of-transfer only on a descriptor with no successor, and leaves interrupt-on-completion clear; Linux sets it on every block. A descriptor carries no endian bit: byte order comes from misc and the channel's control word.
+Second word of a DMA descriptor (the first is the buffer address, the third the next-descriptor address, the fourth padding to 16 bytes). The kernel driver writes a 14-bit byte count and sets end-of-transfer only on a descriptor with no successor, and leaves interrupt-on-completion clear; Linux sets it on every 1 KiB block and NetBSD on the descriptor that ends each interrupt block. A descriptor carries no endian bit: byte order comes from misc and the channel's control word.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

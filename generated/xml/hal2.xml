@@ -2,7 +2,7 @@
 <!-- generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 01f3734f887de0f081e616221eeacd100df2754c4f8959cc21b7c90fad900051 -->
+<!-- input sha256 7351beb4687d84d6e47371b82692d8166139fbb06cf6bb435736b2e07c8aa7b2 -->
 <genxml unit="hal2" prefix="HAL2" title="HAL2 audio chip (Indy and Indigo2): direct window and indirect registers">
   <doc>The audio ASIC of the Indy and Indigo2 (hinv 'A2'). It sits on the HPC3 peripheral bus: four PIO windows (control, AES chips, headphone volume, synth) and a small set of indirect registers reached through an address register and four 16-bit data registers. Sample data moves by HPC3 peripheral-bus DMA, whose registers are in registers-extra.toml (unit hal2_hpc3). Offsets of the direct registers are bytes from the first PIO window; indirect registers are listed at their write address, and the read address is the write address with bit 7 set. No HAL2 specification is held, so every grade comes from shipped software (the IRIX kernel driver, the Indigo2 PROM, the public IRIX diagnostics and header) and from the public Linux and NetBSD drivers; none comes from a measurement. Reset values are unknown: every shipped sequence writes the state it wants instead of relying on one.</doc>
   <space name="pio" unit="byte"/>
@@ -12,7 +12,7 @@
     <value name="master_44k1" value="1" grade="established"/>
     <value name="aes_rx" value="2" grade="established"/>
   </enum>
-  <struct name="SYNTH_C" size="2" grade="inferred" register="yes" offset="0x1104" access="w" space="indirect" reset="unknown">
+  <struct name="SYNTH_C" size="2" grade="inferred" register="yes" offset="0x1104" access="rw" space="indirect" reset="unknown">
     <doc>Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field (software expectation). No source says what the synth plays or whether any board has the part. The read address is 0x1184.</doc>
   </struct>
   <struct name="AESRX_C" size="2" grade="established" register="yes" offset="0x1204" access="rw" space="indirect" reset="unknown">
@@ -52,7 +52,7 @@
     <field name="gain_right" start="0" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="SYNTH_MAP_C" size="2" grade="inferred" register="yes" offset="0x1604" access="w" space="indirect" reset="unknown">
-    <doc>Synth DMA handshake control. No shipped software here writes it. The read address is 0x1684.</doc>
+    <doc>Synth DMA handshake control. No shipped software here writes it, so its access is not shown by any source. The read address is 0x1684.</doc>
   </struct>
   <struct name="BRES_C1" size="2" grade="established" register="yes" offset="0x2104" access="rw" count="3" stride="256" space="indirect" reset="unknown">
     <doc>Clock generator 1 to 3 control one (the three generators sit 0x100 apart): the master clock select. 0 selects the 48 kHz master, 1 the 44.1 kHz master and 2 the clock recovered by the AES receiver. The read address is the write address plus 0x80.</doc>

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7d039d01ae4a8db32398dd353e1961ff6beb3ddc7b376df8d9e454c03cb939db */
+/* input sha256 4f01ccd5a441bb631bbb0aff33abf56458b93bd3ff156b39fd2e883ccbfaeb27 */
 /* HPC3 registers used by the HAL2 audio path (peripheral-bus DMA, PIO timing,
  * interrupt status) */
 #ifndef HAL2_HPC3_GEN_H
@@ -159,10 +159,12 @@
 
 /*
  * PIO timing and data format of each of the ten peripheral-bus PIO windows, a
- * word per window at a 0x100 stride. The audio windows are 0 (HAL2 control,
- * 16-bit), 1 (AES chips, 8-bit on bits 15:8), 2 (volume, 8-bit) and 3 (synth,
- * 16-bit with even bytes high). The kernel driver writes them from a table and
- * reads them back to compare; the PROM writes the same four values.
+ * word per window at a 0x100 stride. A count of zero in the P3 and P4 fields
+ * means 16 cycles; P2 is two cycles when 0 and one when 1 (HPC3 specification
+ * section 3.4). The audio windows are 0 (HAL2 control, 16-bit), 1 (AES chips,
+ * 8-bit on bits 15:8), 2 (volume, 8-bit) and 3 (synth, 16-bit with even bytes
+ * high). The kernel driver writes them from a table and reads them back to
+ * compare; the PROM writes the same four values.
  */
 /* cfgpio: rw32, reset unknown */
 #define HAL2_HPC3_CFGPIO_OFFSET                      0x5d000u /* established */
@@ -198,8 +200,9 @@
  * the next-descriptor address, the fourth padding to 16 bytes). The kernel
  * driver writes a 14-bit byte count and sets end-of-transfer only on a
  * descriptor with no successor, and leaves interrupt-on-completion clear; Linux
- * sets it on every block. A descriptor carries no endian bit: byte order comes
- * from misc and the channel's control word.
+ * sets it on every 1 KiB block and NetBSD on the descriptor that ends each
+ * interrupt block. A descriptor carries no endian bit: byte order comes from
+ * misc and the channel's control word.
  */
 /* word DMA_DESC_COUNT: 32 bits */
 #define HAL2_HPC3_DMA_DESC_COUNT_WIDTH               32 /* established */

@@ -1,7 +1,7 @@
 <!-- generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 01f3734f887de0f081e616221eeacd100df2754c4f8959cc21b7c90fad900051 -->
+<!-- input sha256 7351beb4687d84d6e47371b82692d8166139fbb06cf6bb435736b2e07c8aa7b2 -->
 
 # HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 
@@ -22,7 +22,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `synth_c` | 0x1104 | w | 16 |  | indirect | unknown | inferred |  |
+| `synth_c` | 0x1104 | rw | 16 |  | indirect | unknown | inferred |  |
 | `aesrx_c` | 0x1204 | rw | 16 |  | indirect | unknown | established |  |
 | `aestx_c` | 0x1304 | rw | 16 |  | indirect | unknown | established |  |
 | `dac_c1` | 0x1404 | rw | 16 |  | indirect | unknown | established |  |
@@ -115,7 +115,7 @@ Codec B (ADC) control two, written as two data words: left and right input gain,
 
 ### Register `synth_map_c`
 
-Synth DMA handshake control. No shipped software here writes it. The read address is 0x1684.
+Synth DMA handshake control. No shipped software here writes it, so its access is not shown by any source. The read address is 0x1684.
 
 ### Register `bres_c1`
 
