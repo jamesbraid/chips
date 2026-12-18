@@ -1,7 +1,7 @@
 <!-- generated from devices/bridge/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d79809f695c80a0f37db113eb9f4cd966cf14bc3f14cab4c534195c46a2ac4f8 -->
+<!-- input sha256 76f0a825b3c435e5bd952923f8ef9fbca9a66f75358f9f8529d83449f2cb90be -->
 
 # Bridge-family registers and bits outside the census
 
@@ -36,13 +36,13 @@ The widget identification word as the shipped IRIX kernel reads it for the Bridg
 | `CONTROL_FLASH_WR_EN` | 0x80000000 | established |  | bit 31, flash write enable; reset 0. Set to allow writes to the flash. Clear, a write to the flash is an error and is not completed; the specification does not say what the requester receives. Specification section 3.2.5, table 11, printed page 21 |
 | `CONTROL_RST_PIN_N` | 0xf000000 | established |  | bits 27:24, the four software reset pins RST_PIN_N(3:0); reset 0xf, every pin released. Writing 1 drives a pin high (released) and 0 drives it low (asserted). Bit n driving the n-th PCI bus reset output is inferred: the specification gives no bit-to-pin table. Which device each pin reaches is board wiring and unknown |
 | `CONTROL_WIDGET_NUMBER` | 0xf | established |  | bits 3:0, the crosstalk widget number this chip answers at; reset 0xf (Table 11, printed page 23); the specification does not say what 0xf means, so a not-yet-assigned reading is inferred. Firmware writes the assigned number |
-| `DEVICE_BARRIER` | 0x8000 | established |  | bit 15; meaning [I] |
-| `DEVICE_PRECISE` | 0x20000 | established |  | bit 17, precise exception; meaning [I] |
-| `DEVICE_PREFETCH` | 0x40000 | established |  | bit 18; meaning [I] |
-| `DEVICE_REALTIME` | 0x200000 | established |  | bit 21, written only on a revision 2 Bridge by the priority routine; meaning [I] |
-| `DEVICE_SIZE_64` | 0x400000 | established |  | bit 22, 64-bit device size, 0 for 32-bit and 1 for 64-bit; reset 0; dropped from the set mask when the chip is the PIC; meaning [I] |
-| `DEVICE_SWAP_PAIR` | 0x180000 | established |  | bits 20:19, the PMU and direct byte-swap bits, cleared when the two endian arguments are equal and set otherwise; meaning [I] |
-| `DEVICE_SWAP_PROGRAMMED` | 0x2000 | established |  | bit 13, byte swap for accesses that reach the device through its programmed-I/O window; reset clear. With it clear, the device window byte lanes follow the swap-clear rule (see bridge-family.md) |
+| `DEVICE_BARRIER` | 0x8000 | established |  | bit 15, barrier transaction: passed to the Crosstalk interface to set the barrier bit in the packet, for transfers through direct mapped space; reset 0. Meaning from the Bridge specification rev 4.0, Device register table (Table 36, printed pp. 41 to 43; the bit position is checked against the public Linux header) |
+| `DEVICE_PRECISE` | 0x20000 | established |  | bit 17, precise transaction: when clear every read fetches a full cache line whatever its size or start; used for 32-bit address transfers through direct mapped space; reset 0. Meaning from the Bridge specification rev 4.0, Device register table (Table 36). The public Linux name says precise exception; the specification text is the one followed here |
+| `DEVICE_PREFETCH` | 0x40000 | established |  | bit 18, prefetcher enable: starts and continues prefetching and lets a read buffer stay valid across several bus transactions; used through 32-bit direct mapped space; reset 0. Meaning from the Bridge specification rev 4.0, Device register table (Table 36) |
+| `DEVICE_REALTIME` | 0x200000 | established |  | bit 21, real time device enable: selects which arbitration ring the device operates in; reset 0. Written only on a revision 2 Bridge by the priority routine. Meaning from the Bridge specification rev 4.0, Device register table (Table 36) |
+| `DEVICE_SIZE_64` | 0x400000 | established |  | bit 22, 64-bit device size, 0 for 32-bit and 1 for 64-bit; reset 0; selects the device bus size for the device windows area (Bridge specification rev 4.0, Device register table). Dropped from the set mask when the chip is the PIC |
+| `DEVICE_SWAP_PAIR` | 0x180000 | established |  | bits 20:19, the page-mapped and direct-mapped DMA byte-swap bits (Bridge specification rev 4.0, Device register table; see byte-order.md), cleared when the two endian arguments are equal and set otherwise. On the XBridge and PIC the page-mapped swap moves into the translation entry and PCI address bit 29 |
+| `DEVICE_SWAP_PROGRAMMED` | 0x2000 | established |  | bit 13, byte swap for accesses that reach the device through its programmed-I/O window; reset clear. With it clear, the device window byte lanes follow the swap-clear rule (see family.md and byte-order.md) |
 | `DEVICE_WRITE_GATHER_EN` | 0x1800000 | established |  | bits 24 and 23 together: PMU and direct write-gather enables; one flag pair controls both |
 | `INTR_ADDR32_HI` | 0x11 | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md | the 32-bit layout replaces bits 17:8 of the word |
 | `INTR_ADDR32_LO` | 0x8 | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md |  |
@@ -61,7 +61,7 @@ The widget identification word as the shipped IRIX kernel reads it for the Bridg
 | `TEST_PIN_CONTROL_SELECT2` | 0x30 | established |  | Bridge: bits 5:4 |
 | `TEST_PIN_CONTROL_SELECT3` | 0xc0 | established |  | Bridge: bits 7:6 |
 | `WID_OFFSET` | 0x4 | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md | byte offset of the widget identification word in the window |
-| `WINDOW_BIT_A` | 0x3f | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md |  |
-| `WINDOW_BIT_B` | 0x3c | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md |  |
-| `WINDOW_BIT_C` | 0x39 | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md |  |
+| `WINDOW_BIT_A` | 0x3f | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md | bit 63 of a register-accessor pointer argument: a pointer with bits 63, 60 and 57 all set is a raw uncached window pointer and the accessor reads the identification word to choose the chip; any other pointer is the driver record |
+| `WINDOW_BIT_B` | 0x3c | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md | bit 60 of a register-accessor pointer argument: a pointer with bits 63, 60 and 57 all set is a raw uncached window pointer and the accessor reads the identification word to choose the chip; any other pointer is the driver record |
+| `WINDOW_BIT_C` | 0x39 | established | shipped IRIX kernel binaries, per kudzu docs/ip35-pcibr-registers.md | bit 57 of a register-accessor pointer argument: a pointer with bits 63, 60 and 57 all set is a raw uncached window pointer and the accessor reads the identification word to choose the chip; any other pointer is the driver record |
 | `XBRIDGE_TEST_PIN_CONTROL_DATA_OUT` | 0xff0000 | established |  | Xbridge: bits 23:16, an 8-bit data field; the Xbridge specification also widens the selects to eight, whose positions this header does not give ([U]) |

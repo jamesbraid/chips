@@ -221,7 +221,7 @@ target flush register.
 `pcibr_device_flags_set` takes a flag word. Each pair of flag bits is a "set" bit and a "clear" bit for one
 device-register bit or pair of bits:
 
-**Grade of the table.** Established: the mapping from flag bits to device-register bits (the kernel routine read in full, and the same bit positions in the public Linux driver's device-register constants). Inferred: the hardware meaning of each device-register bit, which rests on those public names.
+**Grade of the table.** Established: the mapping from flag bits to device-register bits (the kernel routine read in full, and the same bit positions in the public Linux driver's device-register constants). The hardware meaning of each device-register bit is stated by the Bridge specification rev 4.0 (Device register table, Table 36, printed pp. 41 to 43; see the Device register notes in [family.md](family.md) and [byte-order.md](byte-order.md)), so it is established as what the specification states for the Bridge; the public names in the third column agree with it, with one difference: the header calls bit 17 a precise exception and the specification describes a precise transaction (a clear bit fetches a whole cache line on every read). The specification's own Device-register reset values are marked unverified in the held transcription.
 
 | flag bits (set, clear) | device register bits | public name of those bits |
 |---|---|---|
@@ -232,8 +232,7 @@ device-register bit or pair of bits:
 | 26, 27 | 22 | 64-bit device size (`BRIDGE_DEV_DEV_SIZE`) |
 
 The bit positions agree with the device-register constants in Linux 6.1 `arch/mips/include/asm/pci/bridge.h`. Per-row grade: every row is
-established for the flag-bit-to-register-bit mapping (the mask the routine builds) and inferred for the hardware meaning in the third
-column, which is the public header's name; the bit numbers are in `generated/c/bridge_extra.h`. Two
+established for the flag-bit-to-register-bit mapping (the mask the routine builds) and for the Bridge's meaning of the bit (specification text, above); the XBridge and PIC are inferred to keep the meanings except where family.md notes a move (page-mapped swap); the bit numbers are in `generated/c/bridge_extra.h`. Two
 conditions apply. The 64-bit request (flag bit 26) is dropped from the set mask when the record's chip type
 (halfword at +114) is 2, which is the PIC. No other flag bit is tested (bits 0 to 15, 24, 25 and 28 up are
 ignored). The routine returns 1 on every path. The only direct caller in the 6.5.30 IP27 and IP35 kernel sets is
@@ -351,7 +350,7 @@ Compared after the reading above. **Agree** means the driver's number or name is
   which is a valid end state. What the hardware does with a pending pin whose field names a device that has no interrupt
   object would need a hardware observation, and is not a question any shipped code asks.
 - **Disagree: control swap bits.** The Linux probe clears the I/O and memory swap bits (23 and 22) in control; the
-  IRIX attach does not touch them. The reset value of those bits is unknown.
+  IRIX attach does not touch them. The Bridge specification prints reset 0 for both ([byte-order.md](byte-order.md), read by eye with no second source, so established only as what the specification states); the XBridge's reset is not held (the rev 0.5 transcription has no reset column for the register) and stays unknown, to be settled by a read of Control through the I/O window on an XBridge before any guest writes it.
 - **Not in the public drivers: the SSRAM probe.** Neither public driver sizes the external translation RAM; IRIX does
   (above).
 - **Public register names with no IRIX access:** test pin control (`0x70`), interrupt acknowledge (`0x30000`),
@@ -457,8 +456,8 @@ same doubleword over a 32-bit bus is two phases, `ABCD` at PCI address 0 and `EF
 as the low dword (lanes 31:0, PCI address 0) is `EFGH` in a 64-bit phase and `ABCD` in a 32-bit phase pair: with swap clear, a 64-bit phase **exchanges the two 32-bit halves
 relative to the 32-bit rule**, and keeps lane positions. With swap set the two agree: table 72 reverses all eight bytes (`HGFEDCBA`), so the dword at PCI address 0 is `DCBA`, the same
 as the 32-bit tables give. The tables are titled for the Crosstalk-to-PCI direction; the swap bits' text ("exchanges data per Appendix A", for `SWAP_DIRECT`, `SWAP_PMU` and `DEV_SWAP`) applies
-the same lane rules to DMA, which is inferred for the direction; a PCI master writing a known doubleword into memory with the swap bits clear and then set, read back by the CPU, would settle it. The consequence is that one swap rule cannot serve both widths: a model must treat a 64-bit
-data phase as lane-preserving (halves exchanged against the 32-bit rule when swap is clear) and a 32-bit phase as a per-word reversal. Whether a given card issues 64-bit
+the same lane rules to DMA, which is inferred for the direction; a PCI master writing a known doubleword into memory with the swap bits clear and then set, read back by the CPU, would settle it. If DMA follows the tables, one swap rule cannot serve both widths: a model would treat a 64-bit
+data phase as lane-preserving (halves exchanged against the 32-bit rule when swap is clear) and a 32-bit phase as a per-word reversal. The IRIX driver guide states the swap-clear order as the 32-bit rule at every width, so the hardware placement of a swap-clear 64-bit DMA phase is unresolved ([byte-order.md](byte-order.md#where-software-programs-byte-order-irix-defaults-card-flags-and-the-unresolved-64-bit-placement)). Whether a given card issues 64-bit
 phases is its own (REQ64) behaviour and not settled here. The permutation for every width and swap setting, and the programming each driver uses, is in [byte-order.md](byte-order.md).
 
 **One-shot translation, `pcibr_dmatrans_addr` (0xc000000000073e6c), software expectation:**
@@ -641,7 +640,7 @@ The routines of the IP27 kernel that serve the same family are in [software/kern
   words, identity word in the upper half and command/status in the lower. Inferred: the head splits an 8-byte configuration read
   into two 4-byte accesses, lower address first into the upper half; the same split for a write is inferred by analogy and no
   consumer issues one. Unknown whether the chip issues two PCI configuration cycles or one 64-bit cycle; a PCI bus capture during an uncached 64-bit load from a device's configuration slot (`0x20000 + 0x1000 * device`) would settle it.
-- XBridge interrupt-acknowledge slot `0x3_0000`: the slot is eight bytes (Bridge specification rev 4.0 map, p. 55). `0x3_0008` to
+- XBridge interrupt-acknowledge slot `0x3_0000`: the slot is eight bytes (Bridge specification rev 4.0 map, p. 55; the other page numbers in this item are the XBridge specification rev 0.5's). `0x3_0008` to
   `0x7_ffff` is in no map entry, so it is an invalid address (inferred from the map plus the undefined-address rule, p. 123). The
   special-cycle generation the mapping chapter lists for the first 2 MB (p. 176) has no map entry. The PCI command table marks Special
   Cycle "not used" and Interrupt Acknowledge "generated only by the bridge" (Table 93, p. 194). The PCI chapter says the cycle exists
