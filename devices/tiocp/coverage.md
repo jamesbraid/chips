@@ -28,8 +28,10 @@ the IRIX 6.5.30 IP35 `space.o` debug types, and the public Linux ia64 SN code of
 - **Part numbers `0xe000` and `0xe010`, manufacturer 36 (`0x24`): established** as what IRIX's raw-pointer accessors
   accept for the fourth chip (`pcireg_llp_cfg_get`, `pcibr.o` `0x10bb4`, and `pcireg_ext_ate_get`, `0x18c20`, both read
   in full). The Linux files read name no part number for the TIOCP bridge itself; they name the TIO widgets of the
-  same family (`0xe020` for the TIOCA, `0xce00` for the TIOCE). So `0xe000` and `0xe010` as "TIOCP" rest on the IRIX
-  accessors alone: **inferred**, from the accessor treating them as chip type 3 everywhere else.
+  same family (`0xe020` for the TIOCA, `0xce00` for the TIOCE). That these parts are the "TIOCP" rests on the IRIX
+  accessors, which treat them as chip type 3 everywhere else (**inferred**), and on the Altix PROMs' bridge classifier,
+  which returns type 3 for the same two parts (software expectation; [the chip page](README.md#which-product-carries-a-tiocp)).
+  That the silicon's part field holds them is not measured.
 - **Two unrelated numberings, do not conflate: established.** IRIX's `pciio_asic_type_e` (UNKNOWN 0, MACE 1, BRIDGE 2,
   XBRIDGE 3, PIC 4, TIOCP 5) and the halfword at bridge record +114 (0 Bridge, 1 XBridge, 2 PIC, 3 TIOCP) are IRIX
   software choices. Linux's `PCIIO_ASIC_TYPE_*` (UNKNOWN 0, PPB 1, PIC 2, TIOCP 3, TIOCA 4, TIOCE 5) is a third
