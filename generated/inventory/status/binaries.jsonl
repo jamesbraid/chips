@@ -1,50 +1,50 @@
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":0,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"platforms/ip20/netboot.md#answers-first","grade":"named-only","row":1,"section":"Answers first","state":"To do"}
+{"doc":"devices/ds1286/README.md#sources","grade":"named-only","row":0,"section":"Sources","state":"To do"}
+{"doc":"devices/ds1286/README.md#sources","grade":"named-only","row":1,"section":"Sources","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":2,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#boot-flow-menu-and-commands","grade":"named-only","row":3,"section":"Boot flow, menu and commands","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":4,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"platforms/ip20/netboot.md#answers-first","grade":"named-only","row":4,"section":"Answers first","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":5,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":6,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#boot-flow-menu-and-commands","grade":"named-only","row":6,"section":"Boot flow, menu and commands","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":7,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":8,"section":"What was read","state":"To do"}
-{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":9,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
-{"doc":"platforms/ip35/metarouter-route-and-roles.md#what-was-read-and-run","grade":"named-only","row":10,"section":"What was read and run","state":"To do"}
-{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":11,"section":"Short answers","state":"To do"}
-{"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":12,"section":"Sources and grades","state":"To do"}
-{"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":13,"section":"Which release has an IP12 kernel","state":"To do"}
-{"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":14,"section":"Which release has an IP12 kernel","state":"To do"}
-{"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":15,"section":"What it sends and expects","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":99,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":100,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":101,"section":"Graphics probes against IP20","state":"To do"}
-{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-software-expectation","grade":"named-only","row":102,"section":"Vertical-blanking status in VME status bit 0 (software expectation)","state":"To do"}
-{"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":106,"section":"Differences by device","state":"To do"}
-{"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":107,"section":"Evidence and its limits","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":8,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":9,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":10,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"platforms/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":11,"section":"What was read","state":"To do"}
+{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":12,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
+{"doc":"platforms/ip35/metarouter-route-and-roles.md#what-was-read-and-run","grade":"named-only","row":13,"section":"What was read and run","state":"To do"}
+{"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":14,"section":"Short answers","state":"To do"}
+{"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":15,"section":"Sources and grades","state":"To do"}
+{"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":16,"section":"Which release has an IP12 kernel","state":"To do"}
+{"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":17,"section":"Which release has an IP12 kernel","state":"To do"}
+{"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":18,"section":"What it sends and expects","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":102,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
+{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":103,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":104,"section":"Graphics probes against IP20","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-software-expectation","grade":"named-only","row":105,"section":"Vertical-blanking status in VME status bit 0 (software expectation)","state":"To do"}
+{"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":109,"section":"Differences by device","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":110,"section":"Evidence and its limits","state":"To do"}
-{"doc":"references/ip12-binaries.md#r3000-indigo-ip12-the-binaries-and-headers-read","grade":"named-only","row":163,"section":"R3000 Indigo (IP12): the binaries and headers read","state":"To do"}
-{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":164,"section":"Sources","state":"To do"}
-{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":167,"section":"Status and mask behaviour","state":"To do"}
-{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":168,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#short-answers-indigo-indy-and-indigo2","grade":"named-only","row":169,"section":"Short answers (Indigo, Indy and Indigo2)","state":"To do"}
-{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":181,"section":"Sources","state":"To do"}
-{"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":233,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
-{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":262,"section":"Sources","state":"To do"}
-{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":263,"section":"Sources","state":"To do"}
-{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":264,"section":"Sources","state":"To do"}
-{"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":269,"section":"Evidence and its limits","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":272,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":273,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":274,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":275,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":276,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":277,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":113,"section":"Evidence and its limits","state":"To do"}
+{"doc":"references/ip12-binaries.md#r3000-indigo-ip12-the-binaries-and-headers-read","grade":"named-only","row":166,"section":"R3000 Indigo (IP12): the binaries and headers read","state":"To do"}
+{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":167,"section":"Sources","state":"To do"}
+{"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":170,"section":"Status and mask behaviour","state":"To do"}
+{"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":171,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"devices/mc/README.md#short-answers-indigo-indy-and-indigo2","grade":"named-only","row":172,"section":"Short answers (Indigo, Indy and Indigo2)","state":"To do"}
+{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":184,"section":"Sources","state":"To do"}
+{"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":236,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
+{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":265,"section":"Sources","state":"To do"}
+{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":266,"section":"Sources","state":"To do"}
+{"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":267,"section":"Sources","state":"To do"}
+{"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":272,"section":"Evidence and its limits","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":275,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":276,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":277,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":278,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":279,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":280,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":280,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":281,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":282,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":283,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":284,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":282,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":283,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":284,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":285,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":286,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":287,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
@@ -94,11 +94,11 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":331,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":332,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":333,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"located","row":334,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Partial"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":334,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":335,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":336,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":337,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":338,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":336,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"located","row":337,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Partial"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":338,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":339,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":340,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":341,"section":"File-system objects in the kernel builds","state":"Done"}
@@ -110,29 +110,29 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":347,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":348,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":349,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":350,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":351,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":352,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":353,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":354,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":355,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":356,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":350,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":351,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":352,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":353,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":354,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":355,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":356,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":357,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":358,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":359,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":360,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":358,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":359,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":360,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":361,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"located","row":362,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Partial"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":363,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":364,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":365,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":366,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":367,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":368,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":369,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":362,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":363,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":364,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"located","row":365,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Partial"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":366,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":367,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":368,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":369,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":370,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":371,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":372,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":372,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":373,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":374,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":375,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
@@ -147,11 +147,11 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":384,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":385,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":386,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":387,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":388,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":389,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":390,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":391,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":387,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":388,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":389,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":390,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":391,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":392,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":393,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":394,"section":"File-system objects in the kernel builds","state":"Done"}
@@ -164,18 +164,18 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":401,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":402,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":403,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":404,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":405,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":406,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":404,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":405,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":406,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":407,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":408,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":409,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":410,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":411,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":412,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":413,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":414,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":415,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":411,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":412,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":413,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":414,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":415,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":416,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":417,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":418,"section":"File-system objects in the kernel builds","state":"Done"}
@@ -183,32 +183,32 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":420,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":421,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":422,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":423,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":424,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":425,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"understood","row":426,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Done"}
-{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"understood","row":427,"section":"Chip host-register map (primary window, BAR 0)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":423,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":424,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":425,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":426,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":427,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":428,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"understood","row":429,"section":"Posting: producer index and command doorbell","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":430,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"understood","row":429,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Done"}
+{"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"understood","row":430,"section":"Chip host-register map (primary window, BAR 0)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":431,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":432,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"understood","row":432,"section":"Posting: producer index and command doorbell","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":433,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":434,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":435,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":436,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":437,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":438,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":439,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":440,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":441,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":442,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":434,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":435,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":436,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":437,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":438,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":439,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"understood","row":440,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":441,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":442,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":443,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":444,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":445,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":444,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":445,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":446,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":447,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":448,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":447,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":448,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":449,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":450,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":451,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
@@ -232,47 +232,47 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":469,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":470,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":471,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":472,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":473,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":474,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":475,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":476,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":477,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":478,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":479,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":480,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":481,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":482,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":483,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":472,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":473,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":474,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":475,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":476,"section":"Device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":477,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":478,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":479,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":480,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":481,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":482,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":483,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":484,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":485,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":485,"section":"IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":486,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":487,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":488,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"understood","row":489,"section":"Scope questions","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"understood","row":490,"section":"Scope questions","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":491,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":492,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":493,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":489,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":490,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":491,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"understood","row":492,"section":"Scope questions","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"understood","row":493,"section":"Scope questions","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":494,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":495,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":496,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":497,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":498,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":499,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":501,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":500,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":502,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":503,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":504,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":505,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":506,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"understood","row":507,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"Done"}
-{"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":508,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":509,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":510,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":511,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":512,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":513,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":508,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":509,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"understood","row":510,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"Done"}
+{"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":511,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":512,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":513,"section":"IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":514,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":515,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":515,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":516,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":517,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":518,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
@@ -295,108 +295,108 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":535,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":536,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":537,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":538,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":539,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":540,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":545,"section":"IP27 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":546,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":550,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":551,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":552,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":538,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":539,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":540,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":541,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":542,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":543,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":548,"section":"IP27 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":549,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":553,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":554,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":555,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"named-only","row":556,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":557,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":559,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":560,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_namedamutexo","grade":"named-only","row":562,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(mutex.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"named-only","row":563,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"named-only","row":565,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"named-only","row":566,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":577,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":578,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":579,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":556,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":557,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":558,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"named-only","row":559,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":560,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":562,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"named-only","row":563,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_namedamutexo","grade":"named-only","row":565,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync_named.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_namedasemao","grade":"named-only","row":566,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_named.a(sema.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"named-only","row":568,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsasemao","grade":"named-only","row":569,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(sema.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":580,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":586,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":589,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":591,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":592,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-nfs.a-nfs_subr.o.md#readings-ip27usrcpusysgenip27bootnfsanfs_subro","grade":"named-only","row":600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nfs.a(nfs_subr.o)`","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":620,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":621,"section":"IP27 build","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-numa.a-mem_tick.o.md#readings-ip27usrcpusysgenip27bootnumaamem_ticko","grade":"named-only","row":646,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/numa.a(mem_tick.o)`","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":683,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":702,"section":"How the tree is filled","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-pda.o.md#readings-ip27usrcpusysgenip27bootosapdao","grade":"named-only","row":806,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(pda.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":809,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":834,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-tstamp.o.md#readings-ip27usrcpusysgenip27bootosatstampo","grade":"named-only","row":837,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(tstamp.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-uuid.o.md#readings-ip27usrcpusysgenip27bootosauuido","grade":"named-only","row":842,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(uuid.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":844,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":849,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":852,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":853,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":854,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":581,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":582,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":583,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":589,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":592,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":594,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":595,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"software/kernel/ip27/readings/IP27-nfs.a-nfs_subr.o.md#readings-ip27usrcpusysgenip27bootnfsanfs_subro","grade":"named-only","row":603,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nfs.a(nfs_subr.o)`","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":623,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":624,"section":"IP27 build","state":"Done"}
+{"doc":"software/kernel/ip27/readings/IP27-numa.a-mem_tick.o.md#readings-ip27usrcpusysgenip27bootnumaamem_ticko","grade":"named-only","row":649,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/numa.a(mem_tick.o)`","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":686,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":705,"section":"How the tree is filled","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-pda.o.md#readings-ip27usrcpusysgenip27bootosapdao","grade":"named-only","row":809,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(pda.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":812,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":837,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-tstamp.o.md#readings-ip27usrcpusysgenip27bootosatstampo","grade":"named-only","row":840,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(tstamp.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-uuid.o.md#readings-ip27usrcpusysgenip27bootosauuido","grade":"named-only","row":845,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(uuid.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":847,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":852,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":855,"section":"IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":856,"section":"IP27 build","state":"Done"}
-{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":857,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":858,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":859,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":872,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":874,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":890,"section":"IP27 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":898,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":903,"section":"IP27 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":905,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":918,"section":"IP27 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":925,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":927,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":928,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":929,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":930,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":857,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":858,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":859,"section":"IP27 build","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":860,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":861,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":862,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":875,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":877,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":893,"section":"IP27 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":901,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":906,"section":"IP27 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":908,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":921,"section":"IP27 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":928,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":930,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":931,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":932,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":933,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":934,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":973,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":982,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":987,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":997,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":999,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1000,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1001,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":935,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":936,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":937,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":976,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":985,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":990,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1000,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1002,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1003,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1004,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1005,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1006,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1017,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"located","row":1018,"section":"File-system objects in the kernel builds","state":"Partial"}
-{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1019,"section":"File-system objects in the kernel builds","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1021,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1007,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1008,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1009,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1020,"section":"File-system objects in the kernel builds","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"located","row":1021,"section":"File-system objects in the kernel builds","state":"Partial"}
+{"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":1022,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1024,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1028,"section":"IP27 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1030,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1032,"section":"IP27 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1033,"section":"IP27 build","state":"Done"}
-{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1034,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":1035,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1087,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1097,"section":"IP27 build","state":"Done"}
-{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":1115,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1116,"section":"IP27 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1117,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":1158,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1159,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1160,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1161,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1162,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1163,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1027,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1031,"section":"IP27 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1033,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1035,"section":"IP27 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1036,"section":"IP27 build","state":"Done"}
+{"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1037,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
+{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":1038,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1090,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1100,"section":"IP27 build","state":"Done"}
+{"doc":"devices/xbow/README.md#routines-in-the-ip27-xswitcho-build","grade":"named-only","row":1118,"section":"Routines in the IP27 `xswitch.o` build","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"understood","row":1119,"section":"IP27 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1120,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":1161,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1162,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1163,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1164,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1165,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1166,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1167,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1165,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1166,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1167,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1168,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1169,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1170,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
@@ -433,9 +433,9 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1201,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1202,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1203,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1205,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1206,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1207,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1204,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1205,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1206,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1208,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1209,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1210,"section":"IP30 boot set","state":"Done"}
@@ -447,14 +447,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1216,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1217,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1218,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1227,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1228,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1229,"section":"IP30 boot set","state":"Done"}
-{"doc":"software/kernel/ip30/readings/IP30-dhardlocks.a-dhardlocks.o.md#readings-ip30usrcpusysgenip30bootdhardlocksadhardlockso","grade":"named-only","row":1232,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/dhardlocks.a(dhardlocks.o)`","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1247,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1248,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1249,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1250,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1219,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1220,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1221,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1230,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1231,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1232,"section":"IP30 boot set","state":"Done"}
+{"doc":"software/kernel/ip30/readings/IP30-dhardlocks.a-dhardlocks.o.md#readings-ip30usrcpusysgenip30bootdhardlocksadhardlockso","grade":"named-only","row":1235,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/dhardlocks.a(dhardlocks.o)`","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1250,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1251,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1252,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1253,"section":"IP30 boot set","state":"Done"}
@@ -462,66 +462,66 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1255,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1256,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1257,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1258,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1258,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1259,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1260,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1261,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1262,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1261,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1263,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1264,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1265,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1266,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1267,"section":"IP30 boot set","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1268,"section":"IP30 boot set","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1270,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1275,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1278,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1279,"section":"IP30 build","state":"Done"}
-{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":1303,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1308,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1324,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1325,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1326,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1357,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1358,"section":"How the tree is filled","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-ksync_metered.a-sema.o.md#readings-ip30usrcpusysgenip30bootksync_meteredasemao","grade":"named-only","row":1371,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/ksync_metered.a(sema.o)`","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1392,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1418,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"named-only","row":1419,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1460,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1596,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1597,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1598,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1269,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1270,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"understood","row":1271,"section":"IP30 boot set","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1273,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1278,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1281,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1282,"section":"IP30 build","state":"Done"}
+{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":1306,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1311,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1327,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1328,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1329,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1360,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1361,"section":"How the tree is filled","state":"To do"}
+{"doc":"software/kernel/ip30/readings/IP30-ksync_metered.a-sema.o.md#readings-ip30usrcpusysgenip30bootksync_meteredasemao","grade":"named-only","row":1374,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1395,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1421,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/ioc3/README.md#one-wire-bit-and-byte-routines-ip30-nico-build-established-unless-marked","grade":"named-only","row":1422,"section":"One-wire bit and byte routines (IP30 `nic.o` build, established unless marked)","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1463,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1599,"section":"IP30 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1600,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1601,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1602,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1614,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1616,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1623,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1630,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1635,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1637,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1651,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1693,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1702,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1714,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1732,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1734,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1736,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1737,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1738,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1601,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1602,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1603,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1604,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1605,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1617,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1619,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1626,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1633,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1638,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1640,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1654,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1696,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1705,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1717,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1735,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1737,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1739,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1767,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1779,"section":"IP30 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1780,"section":"IP30 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1781,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":1819,"section":"MACE","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1820,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":1824,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1830,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1835,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1836,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1837,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1740,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1741,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1742,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1770,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1782,"section":"IP30 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1783,"section":"IP30 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1784,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":1822,"section":"MACE","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1823,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":1827,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1833,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1838,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1839,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1840,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
@@ -572,25 +572,25 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1885,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1886,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1887,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group","grade":"named-only","row":1913,"section":"Rendering engine registers (pixel pipeline, first group)","state":"To do"}
-{"doc":"devices/crime/README.md#pixel-pipeline-null-and-flush","grade":"named-only","row":1914,"section":"Pixel pipeline null and flush","state":"To do"}
-{"doc":"devices/crime/README.md#tlb-pages","grade":"named-only","row":1915,"section":"TLB pages","state":"To do"}
-{"doc":"devices/crime/README.md#pixel-pipeline-null-and-flush","grade":"named-only","row":1916,"section":"Pixel pipeline null and flush","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":1917,"section":"IP32 build","state":"Done"}
-{"doc":"devices/crime/README.md#pixel-pipeline-null-and-flush","grade":"named-only","row":1918,"section":"Pixel pipeline null and flush","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1888,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1889,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1890,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group","grade":"named-only","row":1916,"section":"Rendering engine registers (pixel pipeline, first group)","state":"To do"}
+{"doc":"devices/crime/README.md#pixel-pipeline-null-and-flush","grade":"named-only","row":1917,"section":"Pixel pipeline null and flush","state":"To do"}
+{"doc":"devices/crime/README.md#tlb-pages","grade":"named-only","row":1918,"section":"TLB pages","state":"To do"}
+{"doc":"devices/crime/README.md#pixel-pipeline-null-and-flush","grade":"named-only","row":1919,"section":"Pixel pipeline null and flush","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":1920,"section":"IP32 build","state":"Done"}
-{"doc":"devices/crime/README.md#serial-and-edid-routines-crime_i2co-crime_inito","grade":"named-only","row":1921,"section":"Serial and EDID routines (`crime_i2c.o`, `crime_init.o`)","state":"To do"}
-{"doc":"devices/crime/README.md#tile-bookkeeping-crimeacrime_dbo","grade":"named-only","row":1922,"section":"Tile bookkeeping (`crime.a(crime_db.o)`)","state":"To do"}
-{"doc":"devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group","grade":"named-only","row":1923,"section":"Rendering engine registers (pixel pipeline, first group)","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1944,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":1968,"section":"Where the registers are","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1981,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1989,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2021,"section":"MACE","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2022,"section":"MACE","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2048,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2049,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2050,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"devices/crime/README.md#pixel-pipeline-null-and-flush","grade":"named-only","row":1921,"section":"Pixel pipeline null and flush","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":1923,"section":"IP32 build","state":"Done"}
+{"doc":"devices/crime/README.md#serial-and-edid-routines-crime_i2co-crime_inito","grade":"named-only","row":1924,"section":"Serial and EDID routines (`crime_i2c.o`, `crime_init.o`)","state":"To do"}
+{"doc":"devices/crime/README.md#tile-bookkeeping-crimeacrime_dbo","grade":"named-only","row":1925,"section":"Tile bookkeeping (`crime.a(crime_db.o)`)","state":"To do"}
+{"doc":"devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group","grade":"named-only","row":1926,"section":"Rendering engine registers (pixel pipeline, first group)","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1947,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":1971,"section":"Where the registers are","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1984,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1992,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2024,"section":"MACE","state":"To do"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2025,"section":"MACE","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2051,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2052,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2053,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
@@ -612,45 +612,45 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2069,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2070,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2071,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2080,"section":"IP32 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2081,"section":"How the tree is filled","state":"To do"}
-{"doc":"software/kernel/ip32/readings/IP32-ksync_metered.a-sema.o.md#readings-ip32usrcpusysgenip32bootksync_meteredasemao","grade":"named-only","row":2093,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ksync_metered.a(sema.o)`","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2115,"section":"MACE","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2072,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2073,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2074,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2083,"section":"IP32 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2084,"section":"How the tree is filled","state":"To do"}
+{"doc":"software/kernel/ip32/readings/IP32-ksync_metered.a-sema.o.md#readings-ip32usrcpusysgenip32bootksync_meteredasemao","grade":"named-only","row":2096,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ksync_metered.a(sema.o)`","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":2118,"section":"MACE","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2120,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"named-only","row":2122,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2152,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2200,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2351,"section":"IP32 build","state":"Done"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2352,"section":"MACE","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2353,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2354,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2366,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2368,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2378,"section":"IP32 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2386,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2393,"section":"MACE","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2395,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2413,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2414,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2431,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2435,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2440,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2446,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2471,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2524,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/router_sn1/README.md#unknowns-and-what-would-settle-them","grade":"named-only","row":2589,"section":"Unknowns and what would settle them","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2590,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2591,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2592,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2593,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2594,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2595,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2121,"section":"MACE","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2123,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"named-only","row":2125,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2155,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2203,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2354,"section":"IP32 build","state":"Done"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2355,"section":"MACE","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2356,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2357,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2369,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2371,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2381,"section":"IP32 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2389,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2396,"section":"MACE","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2398,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2416,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2417,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2434,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2438,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2443,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2449,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2474,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2527,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/router_sn1/README.md#unknowns-and-what-would-settle-them","grade":"named-only","row":2592,"section":"Unknowns and what would settle them","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2593,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2594,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2595,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2596,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2597,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2598,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2599,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2600,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2597,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2598,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2599,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2600,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2601,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2602,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2603,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
@@ -688,9 +688,9 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2635,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2636,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2637,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2638,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2639,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2640,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2638,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2639,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2640,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2641,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2642,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2643,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
@@ -702,22 +702,22 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2649,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2650,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2651,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"located","row":2652,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Partial"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2653,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2654,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2655,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2656,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2657,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2658,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2652,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2653,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2654,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"located","row":2655,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Partial"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2656,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2657,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2658,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2659,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"located","row":2660,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Partial"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2661,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2662,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2663,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2664,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2665,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2666,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2667,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2660,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2661,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":2662,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"located","row":2663,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"Partial"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2664,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2665,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2666,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2667,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2668,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2669,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2670,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
@@ -731,10 +731,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2678,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2679,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2680,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2681,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2682,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2683,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2684,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2681,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2682,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"understood","row":2683,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2684,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2685,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2686,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2687,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
@@ -742,114 +742,117 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2689,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2690,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2691,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2692,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2693,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
-{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":2694,"section":"Window and how it is reached","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2695,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2696,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2697,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2692,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2693,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2694,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2695,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"understood","row":2696,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"Done"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":2697,"section":"Window and how it is reached","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2698,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2699,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2700,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2701,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2702,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2703,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
-{"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"understood","row":2704,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2707,"section":"How the tree is filled","state":"To do"}
-{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":2708,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2712,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2741,"section":"IP35 build","state":"Done"}
-{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2744,"section":"IOC4","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2748,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2765,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2766,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2767,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2704,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2705,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2706,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
+{"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"understood","row":2707,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2710,"section":"How the tree is filled","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":2711,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2715,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2744,"section":"IP35 build","state":"Done"}
+{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2747,"section":"IOC4","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2751,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2768,"section":"IP35 build","state":"Done"}
-{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2769,"section":"IOC4","state":"To do"}
-{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2770,"section":"IOC4","state":"To do"}
-{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2771,"section":"IOC4","state":"To do"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2795,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2800,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2801,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2802,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2807,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2808,"section":"How the tree is filled","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-ksync_metered.a-sema.o.md#readings-ip35usrcpusysgenip35bootksync_meteredasemao","grade":"named-only","row":2822,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ksync_metered.a(sema.o)`","state":"To do"}
-{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":2831,"section":"Window and how it is reached","state":"To do"}
-{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":2832,"section":"Window and how it is reached","state":"To do"}
-{"doc":"devices/ice1724/README.md#viaic-ensemble-ice1724-envy24ht-pci-audio-controller","grade":"named-only","row":2841,"section":"VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2848,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2874,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2875,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2931,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2933,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2949,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3043,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3078,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3085,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3086,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3087,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2769,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2770,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2771,"section":"IP35 build","state":"Done"}
+{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2772,"section":"IOC4","state":"To do"}
+{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2773,"section":"IOC4","state":"To do"}
+{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2774,"section":"IOC4","state":"To do"}
+{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2798,"section":"Objects (software expectation, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2803,"section":"Objects (software expectation, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2804,"section":"Objects (software expectation, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2805,"section":"Objects (software expectation, every routine read)","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2810,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2811,"section":"How the tree is filled","state":"To do"}
+{"doc":"software/kernel/ip35/readings/IP35-ksync_metered.a-sema.o.md#readings-ip35usrcpusysgenip35bootksync_meteredasemao","grade":"named-only","row":2825,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ksync_metered.a(sema.o)`","state":"To do"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":2834,"section":"Window and how it is reached","state":"To do"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":2835,"section":"Window and how it is reached","state":"To do"}
+{"doc":"devices/ice1724/README.md#viaic-ensemble-ice1724-envy24ht-pci-audio-controller","grade":"named-only","row":2844,"section":"VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2851,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2877,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2878,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2934,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2936,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2952,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3046,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3081,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3088,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3089,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3090,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3091,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":3092,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3093,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3106,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3108,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3115,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3122,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3127,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3128,"section":"IP35 build","state":"Done"}
-{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":3129,"section":"IOC4","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3131,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3145,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3188,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3197,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/tpu/README.md#2-what-the-tpu-computed","grade":"named-only","row":3203,"section":"2. What the TPU computed","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3209,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3227,"section":"IP35 build","state":"Done"}
-{"doc":"devices/opti_82c861/README.md#what-irix-and-the-prom-do-for-this-part","grade":"named-only","row":3228,"section":"What IRIX and the PROM do for this part","state":"To do"}
-{"doc":"platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro","grade":"named-only","row":3229,"section":"IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":3230,"section":"DMA: which memory is swapped","state":"To do"}
-{"doc":"platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro","grade":"named-only","row":3231,"section":"IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3091,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3092,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3093,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3094,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/bridge/README.md#what-identifies-the-chip-and-what-irix-does-with-the-answer","grade":"named-only","row":3095,"section":"What identifies the chip, and what IRIX does with the answer","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3096,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3109,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3111,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3118,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3125,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3130,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3131,"section":"IP35 build","state":"Done"}
+{"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":3132,"section":"IOC4","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3134,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3148,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3191,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3200,"section":"How the tree is filled","state":"To do"}
+{"doc":"devices/tpu/README.md#2-what-the-tpu-computed","grade":"named-only","row":3206,"section":"2. What the TPU computed","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3212,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3230,"section":"IP35 build","state":"Done"}
+{"doc":"devices/opti_82c861/README.md#what-irix-and-the-prom-do-for-this-part","grade":"named-only","row":3231,"section":"What IRIX and the PROM do for this part","state":"To do"}
 {"doc":"platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro","grade":"named-only","row":3232,"section":"IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":3233,"section":"DMA: which memory is swapped","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":3234,"section":"Question 3: the graphics console keyboard","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":3235,"section":"Question 3: the graphics console keyboard","state":"To do"}
-{"doc":"questions/README.md#open-questions","grade":"named-only","row":3237,"section":"Open questions","state":"To do"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3238,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3263,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3265,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3267,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3268,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3269,"section":"IP35 build","state":"Done"}
+{"doc":"platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro","grade":"named-only","row":3234,"section":"IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro","state":"To do"}
+{"doc":"platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro","grade":"named-only","row":3235,"section":"IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro","state":"To do"}
+{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":3236,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":3237,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":3238,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"questions/README.md#open-questions","grade":"named-only","row":3240,"section":"Open questions","state":"To do"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3241,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3266,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3268,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3270,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3298,"section":"How the tree is filled","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3313,"section":"IP35 build","state":"Done"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3314,"section":"IP35 build","state":"Done"}
-{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3315,"section":"How the tree is filled","state":"To do"}
-{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3353,"section":"The image and where code and strings sit","state":"Done"}
-{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":3354,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3355,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3356,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3357,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3271,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3272,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3273,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3301,"section":"How the tree is filled","state":"To do"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3316,"section":"IP35 build","state":"Done"}
+{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3317,"section":"IP35 build","state":"Done"}
+{"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3318,"section":"How the tree is filled","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3356,"section":"The image and where code and strings sit","state":"Done"}
+{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":3357,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3358,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3359,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":3360,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3361,"section":"Sources","state":"To do"}
-{"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3362,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
-{"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3363,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
-{"doc":"platforms/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3364,"section":"Where the PROM writes Config","state":"Done"}
-{"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3365,"section":"Behaviour checklist","state":"Done"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3366,"section":"Unknowns and the test that settles each","state":"To do"}
-{"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3367,"section":"What the PROM adds to the census","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3368,"section":"Unknowns and the test that settles each","state":"To do"}
-{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3369,"section":"HEART","state":"To do"}
-{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3370,"section":"CRIME","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":3371,"section":"MACE","state":"To do"}
-{"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":3372,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
-{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3373,"section":"HEART","state":"To do"}
-{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3374,"section":"CRIME","state":"To do"}
-{"doc":"devices/bcm5704/README.md#why-the-bcm5704-is-the-leading-candidate","grade":"named-only","row":3375,"section":"Why the BCM5704 is the leading candidate","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#numalink-4-router-what-the-prom-programs-and-where-in-the-boot-it-does-it","grade":"named-only","row":3376,"section":"NUMAlink 4 router: what the PROM programs, and where in the boot it does it","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3360,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3361,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3362,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":3363,"section":"Sources and grades","state":"To do"}
+{"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3364,"section":"Sources","state":"To do"}
+{"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3365,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
+{"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3366,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3367,"section":"Where the PROM writes Config","state":"Done"}
+{"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3368,"section":"Behaviour checklist","state":"Done"}
+{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3369,"section":"Unknowns and the test that settles each","state":"To do"}
+{"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3370,"section":"What the PROM adds to the census","state":"To do"}
+{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3371,"section":"Unknowns and the test that settles each","state":"To do"}
+{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3372,"section":"HEART","state":"To do"}
+{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3373,"section":"CRIME","state":"To do"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":3374,"section":"MACE","state":"To do"}
+{"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":3375,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
+{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3376,"section":"HEART","state":"To do"}
+{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3377,"section":"CRIME","state":"To do"}
+{"doc":"devices/bcm5704/README.md#why-the-bcm5704-is-the-leading-candidate","grade":"named-only","row":3378,"section":"Why the BCM5704 is the leading candidate","state":"To do"}
+{"doc":"devices/router_nl4/global-config.md#numalink-4-router-what-the-prom-programs-and-where-in-the-boot-it-does-it","grade":"named-only","row":3379,"section":"NUMAlink 4 router: what the PROM programs, and where in the boot it does it","state":"To do"}

@@ -8,6 +8,9 @@ bytes the tables were made from, and `retools/tools/inventory.py` fails on any d
 file system, plus `spec/` (text extractions of the published specifications, see references/documents/specs.md).
 
 ```files
+6.5-base/usr/cpu/sysgen/IP22boot/kernel.o
+6.5-base/usr/cpu/sysgen/IP28boot/kernel.o
+6.5.21/miniroot/unix.IP27
 6.5.22/miniroot/unix.IP19
 6.5.22/miniroot/unix.IP20
 6.5.22/miniroot/unix.IP21
@@ -64,7 +67,9 @@ What is held (each remaining gap is a question in questions/README.md):
   kernels from the miniroot: `6.5.22/miniroot/unix.IP19` (`07f6a18e...`), `unix.IP20` (`03bc26e0...`), `unix.IP21`
   (`b522f5aa...`), `unix.IP22` (`d813d1a5...`), `unix.IP25` (`97940413...`), `unix.IP26` (`01315309...`),
   `unix.IP28` (`ddf8728b...`) and `unix.IP32` (`d83f181a...`), and for 6.5.30 `6.5.30/miniroot/unix.IP27` (`cbdb02ea...`) and
-  `unix.IP35` (`8404e226...`). They differ from the linked kernels of the same board, so cite the path with the hash.
+  `unix.IP35` (`8404e226...`), and for 6.5.21 `6.5.21/miniroot/unix.IP27` (`e86f69cc...`, from the 6.5.21 installation
+  disc). They differ from the linked kernels of the same board, so cite the path with the hash. The 6.5-base `IP22boot`
+  and `IP28boot` `kernel.o` objects (`633902b9...`, `58fb61f6...`) are in the root under `6.5-base/`.
   The root holds no linked IP19, IP20, IP21, IP22, IP25, IP26, IP28 or IP32 kernel.
 - PROMs: IP27, IP30, IP32 and IP35 CPU PROMs and the I/O-board PROM (`io6prom.img`), all in `firmware/`, with
   `ip27prom.img` the 6.156 build from 6.5.30 and `ip27prom-6.11.img` the 6.11 build (29 April 1998) from the 6.5
