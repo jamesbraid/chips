@@ -82,7 +82,7 @@ doc = "NIC SRAM address of the firmware handshake mailbox. The driver writes 0x4
 value = 0x4b657654
 grade = "established"
 from = "Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3"
-doc = "Value the driver writes to the firmware mailbox before reset."
+doc = "Value the driver writes to the firmware mailbox. PG105 and the public drivers write it before the reset; IRIX writes it after the reset and before polling for the complement."
 
 [constants.FIRMWARE_MAILBOX_DONE]
 value = 0xb49a89ab
@@ -136,25 +136,25 @@ doc = "Host coalescing mode (0x3c00): enable, clear ticks on send BD events, 32-
 value = 0x384
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Receive coalescing ticks (0x3c08) at a standard MTU: the default of the record word that nothing in the object sets. An MTU above 1500 gives 336."
+doc = "Receive coalescing ticks (0x3c08) in the driver's fixed mode at a standard MTU (the second value set; the default adaptive mode starts at 28 us and 2 frames, see the BCM5701 page). An MTU above 1500 forces fixed mode and gives 336."
 
 [constants.IRIX_RX_MAX_FRAMES]
 value = 0x82
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Receive max coalesced frames (0x3c10) at a standard MTU; 32 with an MTU above 1500."
+doc = "Receive max coalesced frames (0x3c10) in fixed mode at a standard MTU; 32 with an MTU above 1500."
 
 [constants.IRIX_TX_COAL_TICKS]
 value = 0x1194
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Send coalescing ticks (0x3c0c) at a standard MTU; 256 with an MTU above 1500."
+doc = "Send coalescing ticks (0x3c0c) in fixed mode at a standard MTU; 256 with an MTU above 1500."
 
 [constants.IRIX_TX_MAX_FRAMES]
 value = 0x40
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Send max coalesced frames (0x3c14) at a standard MTU; 32 with an MTU above 1500."
+doc = "Send max coalesced frames (0x3c14) in fixed mode at a standard MTU; 32 with an MTU above 1500."
 
 [constants.IRIX_MBUF_POOL_BASE]
 value = 0x8000

@@ -1,7 +1,7 @@
 """generated from devices/bcm5701/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 b505277bf91da98c3b5174e924accd9c4234842e5e3da184120556696c330f6d
+input sha256 4f7987d9ab3f1b0737124233a86bb719a0bb5c386badebf288ab7bef12da7195
 Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and the values IRIX's driver programs"""
 
 UNIT = 'bcm5701'
