@@ -40,7 +40,7 @@ access = "r"
 width = 64
 space = "vector"
 grade = "inferred"
-doc = "JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits may be set by the board and not the chip."
+doc = "JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits are driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (software expectation, L1 1.44.0; the pin-to-bit order is inferred)."
 
 [registers.position.fields]
 meta_flag = { bits = [20, 20], grade = "inferred", doc = "Discovery inverts bits 21:20 and keeps them as its MetaRouter flag (this bit) and repeat-router flag (bit 21), so a clear bit sets the flag. Which pattern a real MetaRouter or repeat router reads is unknown; 10 and 00 follow only if the L1 role nibble 0xe and 0xc drives bit n to bit 20+n, which would make a repeat router clear both bits." }
