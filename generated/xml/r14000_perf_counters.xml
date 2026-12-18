@@ -2,39 +2,39 @@
 <!-- generated from devices/r14000_perf_counters/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3 -->
-<genxml unit="r14000_perf_counters" prefix="R14KPC" title="R14000 CP0 performance counters: selectors, control fields and event numbers">
+<!-- input sha256 821d8816270fbd343fae1b7cbaa700d0477bc222cf5328d588e37a0324a1a5e9 -->
+<genxml unit="r14000_perf_counters" prefix="R14KPC" title="R14000 CP0 performance counters: selectors, control fields and event numbers" from="Linux MIPS performance-event driver (pinned tree), SGI SpeedShop User's Guide 007-3311-011, NEC VR10000 Series user's manual U10278EJ4V0UM00">
   <doc>Constants for the performance counters that the MIPS R12000, R14000 and R16000 expose through CP0 register 25: the four control and counter pairs and their selectors, the control field positions, the counter width and overflow bit, and the event numbers SGI's profiling guide names. R14000 claims rest on the public Linux MIPS performance driver and on SGI's guide, so most are inferred. R12000 claims come from the NEC VR10000 Series manual and say so in their text. This unit holds constants only. The reading, the unknowns and what would settle them are in devices/r14000_perf_counters/README.md, generated to devices/r14000_perf_counters/registers.md. Grades: established means a published manual states it; inferred means a public driver or a reasoned reading shows it and no processor manual for the R14000 has been checked; unknown means the field's R14000 behaviour is not established.</doc>
-  <constant name="CNT_BITS" value="0x20" grade="inferred"/>
-  <constant name="CNT_OVERFLOW_BIT" value="0x1f" grade="inferred"/>
-  <constant name="CP0_REG" value="0x19" grade="inferred"/>
-  <constant name="CTL_EVENT_MASK" value="0x3e0" grade="inferred"/>
-  <constant name="CTL_EVENT_SHIFT" value="0x5" grade="inferred"/>
-  <constant name="CTL_EXL" value="0x1" grade="inferred"/>
-  <constant name="CTL_IE" value="0x10" grade="inferred"/>
-  <constant name="CTL_K" value="0x2" grade="inferred"/>
-  <constant name="CTL_S" value="0x4" grade="inferred"/>
-  <constant name="CTL_U" value="0x8" grade="inferred"/>
-  <constant name="EV_CYCLES" value="0x0" grade="established"/>
-  <constant name="EV_DECODED_INSTR" value="0x1" grade="established"/>
-  <constant name="EV_FAILED_SC" value="0x5" grade="established"/>
-  <constant name="EV_MISPREDICT" value="0x18" grade="established"/>
-  <constant name="EV_PREFETCH_EXEC" value="0x10" grade="established"/>
-  <constant name="EV_RETIRED_FP" value="0x15" grade="established"/>
-  <constant name="EV_RETIRED_INSTR" value="0xf" grade="established"/>
-  <constant name="EV_SCACHE_ECC_CORRECTABLE" value="0x8" grade="established"/>
-  <constant name="EV_TLB_MISS" value="0x17" grade="established"/>
-  <constant name="EV_UNIMPLEMENTED" value="0xe" grade="established"/>
-  <constant name="PAIR0_CNT_SEL" value="0x1" grade="inferred"/>
-  <constant name="PAIR0_CTL_SEL" value="0x0" grade="inferred"/>
-  <constant name="PAIR1_CNT_SEL" value="0x3" grade="inferred"/>
-  <constant name="PAIR1_CTL_SEL" value="0x2" grade="inferred"/>
-  <constant name="PAIR2_CNT_SEL" value="0x5" grade="inferred"/>
-  <constant name="PAIR2_CTL_SEL" value="0x4" grade="inferred"/>
-  <constant name="PAIR3_CNT_SEL" value="0x7" grade="inferred"/>
-  <constant name="PAIR3_CTL_SEL" value="0x6" grade="inferred"/>
-  <constant name="PAIRS" value="0x4" grade="inferred"/>
-  <constant name="R12K_CTL0_TRIGGER_MASK" value="0x18000" grade="unknown"/>
-  <constant name="R12K_CTL3_LEVEL_BIT" value="0x8000" grade="unknown"/>
-  <constant name="R12K_CTL_COND_MASK" value="0x7c00" grade="unknown"/>
+  <constant name="CNT_BITS" value="0x20" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="CNT_OVERFLOW_BIT" value="0x1f" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="CP0_REG" value="0x19" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="CTL_EVENT_MASK" value="0x3e0" grade="inferred" from="NEC VR10000 Series user's manual, printed pp. 247 and 250"/>
+  <constant name="CTL_EVENT_SHIFT" value="0x5" grade="inferred" from="NEC VR10000 Series user's manual, printed pp. 247 and 250"/>
+  <constant name="CTL_EXL" value="0x1" grade="inferred" from="Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"/>
+  <constant name="CTL_IE" value="0x10" grade="inferred" from="Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"/>
+  <constant name="CTL_K" value="0x2" grade="inferred" from="Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"/>
+  <constant name="CTL_S" value="0x4" grade="inferred" from="Linux MIPS performance-event driver and generic MIPS register header (pinned tree); NEC VR10000 Series user's manual, Table 11-28 (printed p. 250)"/>
+  <constant name="CTL_U" value="0x8" grade="inferred" from="Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"/>
+  <constant name="EV_CYCLES" value="0x0" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_DECODED_INSTR" value="0x1" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_FAILED_SC" value="0x5" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_MISPREDICT" value="0x18" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_PREFETCH_EXEC" value="0x10" grade="established" from="NEC VR10000 Series user's manual, Table 11-24; SGI SpeedShop User's Guide Table 4-3"/>
+  <constant name="EV_RETIRED_FP" value="0x15" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_RETIRED_INSTR" value="0xf" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_SCACHE_ECC_CORRECTABLE" value="0x8" grade="established" from="NEC VR10000 Series user's manual, Table 11-24; SGI SpeedShop User's Guide Table 4-3"/>
+  <constant name="EV_TLB_MISS" value="0x17" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="EV_UNIMPLEMENTED" value="0xe" grade="established" from="SGI SpeedShop User's Guide 007-3311-011, Table 4-3"/>
+  <constant name="PAIR0_CNT_SEL" value="0x1" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR0_CTL_SEL" value="0x0" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR1_CNT_SEL" value="0x3" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR1_CTL_SEL" value="0x2" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR2_CNT_SEL" value="0x5" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR2_CTL_SEL" value="0x4" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR3_CNT_SEL" value="0x7" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIR3_CTL_SEL" value="0x6" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="PAIRS" value="0x4" grade="inferred" from="Linux MIPS performance-event driver (pinned tree)"/>
+  <constant name="R12K_CTL0_TRIGGER_MASK" value="0x18000" grade="unknown" from="NEC VR10000 Series user's manual, printed p. 247"/>
+  <constant name="R12K_CTL3_LEVEL_BIT" value="0x8000" grade="unknown" from="NEC VR10000 Series user's manual, printed p. 247"/>
+  <constant name="R12K_CTL_COND_MASK" value="0x7c00" grade="unknown" from="NEC VR10000 Series user's manual, printed p. 247"/>
 </genxml>

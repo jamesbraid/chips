@@ -2,7 +2,7 @@
  * not edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3 */
+/* input sha256 821d8816270fbd343fae1b7cbaa700d0477bc222cf5328d588e37a0324a1a5e9 */
 /* R14000 CP0 performance counters: selectors, control fields and event numbers
  */
 #ifndef R14KPC_GEN_H

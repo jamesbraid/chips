@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "0bfc605d67a901cc71df499325cf7cccfade91bea9b6e18ce617dacddd1536c3",
+ "input_sha256": "821d8816270fbd343fae1b7cbaa700d0477bc222cf5328d588e37a0324a1a5e9",
  "schema": "defs-flat/1",
  "source": "devices/r14000_perf_counters/registers.toml",
  "profile": "public",
@@ -12,7 +12,8 @@
    "name": "CNT_BITS",
    "value": 32,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -20,7 +21,8 @@
    "name": "CNT_OVERFLOW_BIT",
    "value": 31,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -28,7 +30,8 @@
    "name": "CP0_REG",
    "value": 25,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -36,7 +39,8 @@
    "name": "CTL_EVENT_MASK",
    "value": 992,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "NEC VR10000 Series user's manual, printed pp. 247 and 250"
   },
   {
    "unit": "r14000_perf_counters",
@@ -44,7 +48,8 @@
    "name": "CTL_EVENT_SHIFT",
    "value": 5,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "NEC VR10000 Series user's manual, printed pp. 247 and 250"
   },
   {
    "unit": "r14000_perf_counters",
@@ -52,7 +57,8 @@
    "name": "CTL_EXL",
    "value": 1,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -60,7 +66,8 @@
    "name": "CTL_IE",
    "value": 16,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -68,7 +75,8 @@
    "name": "CTL_K",
    "value": 2,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -76,7 +84,8 @@
    "name": "CTL_S",
    "value": 4,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree); NEC VR10000 Series user's manual, Table 11-28 (printed p. 250)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -84,7 +93,8 @@
    "name": "CTL_U",
    "value": 8,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver and generic MIPS register header (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -92,7 +102,8 @@
    "name": "EV_CYCLES",
    "value": 0,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -100,7 +111,8 @@
    "name": "EV_DECODED_INSTR",
    "value": 1,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -108,7 +120,8 @@
    "name": "EV_FAILED_SC",
    "value": 5,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -116,7 +129,8 @@
    "name": "EV_MISPREDICT",
    "value": 24,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -124,7 +138,8 @@
    "name": "EV_PREFETCH_EXEC",
    "value": 16,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, Table 11-24; SGI SpeedShop User's Guide Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -132,7 +147,8 @@
    "name": "EV_RETIRED_FP",
    "value": 21,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -140,7 +156,8 @@
    "name": "EV_RETIRED_INSTR",
    "value": 15,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -148,7 +165,8 @@
    "name": "EV_SCACHE_ECC_CORRECTABLE",
    "value": 8,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "NEC VR10000 Series user's manual, Table 11-24; SGI SpeedShop User's Guide Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -156,7 +174,8 @@
    "name": "EV_TLB_MISS",
    "value": 23,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -164,7 +183,8 @@
    "name": "EV_UNIMPLEMENTED",
    "value": 14,
    "count": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "SGI SpeedShop User's Guide 007-3311-011, Table 4-3"
   },
   {
    "unit": "r14000_perf_counters",
@@ -172,7 +192,8 @@
    "name": "PAIR0_CNT_SEL",
    "value": 1,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -180,7 +201,8 @@
    "name": "PAIR0_CTL_SEL",
    "value": 0,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -188,7 +210,8 @@
    "name": "PAIR1_CNT_SEL",
    "value": 3,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -196,7 +219,8 @@
    "name": "PAIR1_CTL_SEL",
    "value": 2,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -204,7 +228,8 @@
    "name": "PAIR2_CNT_SEL",
    "value": 5,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -212,7 +237,8 @@
    "name": "PAIR2_CTL_SEL",
    "value": 4,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -220,7 +246,8 @@
    "name": "PAIR3_CNT_SEL",
    "value": 7,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -228,7 +255,8 @@
    "name": "PAIR3_CTL_SEL",
    "value": 6,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -236,7 +264,8 @@
    "name": "PAIRS",
    "value": 4,
    "count": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Linux MIPS performance-event driver (pinned tree)"
   },
   {
    "unit": "r14000_perf_counters",
@@ -244,7 +273,8 @@
    "name": "R12K_CTL0_TRIGGER_MASK",
    "value": 98304,
    "count": 1,
-   "grade": "unknown"
+   "grade": "unknown",
+   "from": "NEC VR10000 Series user's manual, printed p. 247"
   },
   {
    "unit": "r14000_perf_counters",
@@ -252,7 +282,8 @@
    "name": "R12K_CTL3_LEVEL_BIT",
    "value": 32768,
    "count": 1,
-   "grade": "unknown"
+   "grade": "unknown",
+   "from": "NEC VR10000 Series user's manual, printed p. 247"
   },
   {
    "unit": "r14000_perf_counters",
@@ -260,7 +291,8 @@
    "name": "R12K_CTL_COND_MASK",
    "value": 31744,
    "count": 1,
-   "grade": "unknown"
+   "grade": "unknown",
+   "from": "NEC VR10000 Series user's manual, printed p. 247"
   }
  ]
 }

@@ -4,10 +4,9 @@ title = "R14000 CP0 performance counters: selectors, control fields and event nu
 doc = "Constants for the performance counters that the MIPS R12000, R14000 and R16000 expose through CP0 register 25: the four control and counter pairs and their selectors, the control field positions, the counter width and overflow bit, and the event numbers SGI's profiling guide names. R14000 claims rest on the public Linux MIPS performance driver and on SGI's guide, so most are inferred. R12000 claims come from the NEC VR10000 Series manual and say so in their text. This unit holds constants only. The reading, the unknowns and what would settle them are in devices/r14000_perf_counters/README.md, generated to devices/r14000_perf_counters/registers.md. Grades: established means a published manual states it; inferred means a public driver or a reasoned reading shows it and no processor manual for the R14000 has been checked; unknown means the field's R14000 behaviour is not established."
 from = "Linux MIPS performance-event driver (pinned tree), SGI SpeedShop User's Guide 007-3311-011, NEC VR10000 Series user's manual U10278EJ4V0UM00"
 public_from = [
-  "Linux MIPS performance-event driver, pinned tree",
-  "Linux generic MIPS register header, pinned tree",
-  "SGI SpeedShop User's Guide, 007-3311-011, Table 4-3 (printed p. 61)",
-  "NEC VR10000 Series 64-/32-bit Microprocessor User's Manual, U10278EJ4V0UM00, fourth edition, printed pages 247, 248 and 250",
+  "Linux MIPS performance-event driver",
+  "SGI SpeedShop User's Guide",
+  "NEC VR10000 Series user's manual",
 ]
 
 [constants]
