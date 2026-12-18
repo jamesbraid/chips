@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ae9a6f17c75c2d28aae3b7af26f4d7b9275972265c952f0e2bc0e058e7047f3f */
+/* input sha256 433e26a5c2849c00cf8dce744e6491842bfdda86904fb1fea053a557b7b7d125 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1341,6 +1341,26 @@
 #define SHUB2_VEC_ROUTE                              0x10067100
 
 /*
+ * Written with 0 in the routing-table writer, after SH2_MCAST_MASK, when the
+ * record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies
+ * it; reached through the node's global window. Offset in the local window (add
+ * 0x2_0000_0000).
+ */
+/* mcast_inv_config: rw64, reset unknown */
+/* established */
+#define SHUB2_MCAST_INV_CONFIG                       0x10068200
+
+/*
+ * Read and written back with its byte fields cleared in the routing-table
+ * writer, under the same condition as SH2_MCAST_INV_CONFIG. Plain 64-bit
+ * storage satisfies it; reached through the node's global window. The field
+ * positions are not decoded. Offset in the local window (add 0x2_0000_0000).
+ */
+/* mcast_mask: rw64, reset unknown */
+/* established */
+#define SHUB2_MCAST_MASK                             0x10068300
+
+/*
  * Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read
  * request and reads the answer when the status turns valid. The PROM reaches it
  * only through the node's global window (even node id 0x3_0000_0000 | id << (40
@@ -1934,11 +1954,340 @@
 #define SHUB2_NI1_LINK_PROBE_STRIDE                  16
 
 /*
+ * Local routing table of the IILB unit (SH2_IILB_LOCAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j is the direction nibble for destination node
+ * j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores
+ * 0x800000000000000f at entry 0 and writes the other entries from per-port
+ * route arrays it builds before this step; which route values a lone node gets
+ * is unknown. Plain 64-bit storage satisfies every access found; reached
+ * through the node's global window, route 0. Offset in the local window (add
+ * 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5); positions
+ * are from the PROM's field table, which was not traced. Details:
+ * devices/shub/shub2-ni-routing-tables.md.
+ */
+/* iilb_local_table: rw64, reset unknown */
+/* established */
+#define SHUB2_IILB_LOCAL_TABLE                       0x50020000
+#define SHUB2_IILB_LOCAL_TABLE_COUNT                 256
+#define SHUB2_IILB_LOCAL_TABLE_STRIDE                8
+#define SHUB2_IILB_LOCAL_TABLE_VALID_SHIFT           63 /* inferred */
+#define SHUB2_IILB_LOCAL_TABLE_VALID_MASK            0x1ull
+#define SHUB2_IILB_LOCAL_TABLE_VALID_INPLACE (SHUB2_IILB_LOCAL_TABLE_VALID_MASK << SHUB2_IILB_LOCAL_TABLE_VALID_SHIFT)
+#define SHUB2_IILB_LOCAL_TABLE_V0_SHIFT              4 /* inferred */
+#define SHUB2_IILB_LOCAL_TABLE_V0_MASK               0x1ull
+#define SHUB2_IILB_LOCAL_TABLE_V0_INPLACE (SHUB2_IILB_LOCAL_TABLE_V0_MASK << SHUB2_IILB_LOCAL_TABLE_V0_SHIFT)
+#define SHUB2_IILB_LOCAL_TABLE_DIR0_SHIFT            0 /* inferred */
+#define SHUB2_IILB_LOCAL_TABLE_DIR0_MASK             0xfull
+#define SHUB2_IILB_LOCAL_TABLE_DIR0_INPLACE (SHUB2_IILB_LOCAL_TABLE_DIR0_MASK << SHUB2_IILB_LOCAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Global routing table of the IILB unit (SH2_IILB_GLOBAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j comes from the j-th byte of the second
+ * per-port route array, with VALID (bit 63) set when the nibble is not 0xf
+ * (global store rule not independently checked). What j indexes is unknown
+ * (SHub 1 indexes its global table by the high node-number bits); which route
+ * values a lone node gets is unknown. Plain 64-bit storage satisfies every
+ * access found; reached through the node's global window, route 0. Offset in
+ * the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4
+ * (NI_SEL0 bit 5); positions are from the PROM's field table, which was not
+ * traced. Details: devices/shub/shub2-ni-routing-tables.md.
+ */
+/* iilb_global_table: rw64, reset unknown */
+/* established */
+#define SHUB2_IILB_GLOBAL_TABLE                      0x50020800
+#define SHUB2_IILB_GLOBAL_TABLE_COUNT                256
+#define SHUB2_IILB_GLOBAL_TABLE_STRIDE               8
+#define SHUB2_IILB_GLOBAL_TABLE_VALID_SHIFT          63 /* inferred */
+#define SHUB2_IILB_GLOBAL_TABLE_VALID_MASK           0x1ull
+#define SHUB2_IILB_GLOBAL_TABLE_VALID_INPLACE (SHUB2_IILB_GLOBAL_TABLE_VALID_MASK << SHUB2_IILB_GLOBAL_TABLE_VALID_SHIFT)
+#define SHUB2_IILB_GLOBAL_TABLE_V0_SHIFT             4 /* inferred */
+#define SHUB2_IILB_GLOBAL_TABLE_V0_MASK              0x1ull
+#define SHUB2_IILB_GLOBAL_TABLE_V0_INPLACE (SHUB2_IILB_GLOBAL_TABLE_V0_MASK << SHUB2_IILB_GLOBAL_TABLE_V0_SHIFT)
+#define SHUB2_IILB_GLOBAL_TABLE_DIR0_SHIFT           0 /* inferred */
+#define SHUB2_IILB_GLOBAL_TABLE_DIR0_MASK            0xfull
+#define SHUB2_IILB_GLOBAL_TABLE_DIR0_INPLACE (SHUB2_IILB_GLOBAL_TABLE_DIR0_MASK << SHUB2_IILB_GLOBAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Override entry of the IILB unit (SH2_IILB_OVER_RIDE_TABLE in the PROM's
+ * table). The PROM writes 0 to it after the tables, and again after the
+ * multicast words when the record halfword at +8 has bits 0 and 3 clear. Plain
+ * 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000);
+ * field layout not traced.
+ */
+/* iilb_over_ride_table: rw64, reset unknown */
+/* established */
+#define SHUB2_IILB_OVER_RIDE_TABLE                   0x50021000
+
+/*
+ * Local routing table of the PI unit (SH2_PI_LOCAL_TABLE in the PROM's table):
+ * 256 doublewords; entry j is the direction nibble for destination node j (low
+ * 8 bits of the node number) with VALID (bit 63) set. The PROM stores
+ * 0x800000000000000f at entry 0 and writes the other entries from per-port
+ * route arrays it builds before this step; which route values a lone node gets
+ * is unknown. Plain 64-bit storage satisfies every access found; reached
+ * through the node's global window, route 0. Offset in the local window (add
+ * 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5, DIR1 bits
+ * 11:8, V1 bit 12, NI_SEL1 bit 13); positions are from the PROM's field table,
+ * which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+ */
+/* pi_local_table: rw64, reset unknown */
+/* established */
+#define SHUB2_PI_LOCAL_TABLE                         0x50022000
+#define SHUB2_PI_LOCAL_TABLE_COUNT                   256
+#define SHUB2_PI_LOCAL_TABLE_STRIDE                  8
+#define SHUB2_PI_LOCAL_TABLE_VALID_SHIFT             63 /* inferred */
+#define SHUB2_PI_LOCAL_TABLE_VALID_MASK              0x1ull
+#define SHUB2_PI_LOCAL_TABLE_VALID_INPLACE (SHUB2_PI_LOCAL_TABLE_VALID_MASK << SHUB2_PI_LOCAL_TABLE_VALID_SHIFT)
+#define SHUB2_PI_LOCAL_TABLE_V0_SHIFT                4 /* inferred */
+#define SHUB2_PI_LOCAL_TABLE_V0_MASK                 0x1ull
+#define SHUB2_PI_LOCAL_TABLE_V0_INPLACE (SHUB2_PI_LOCAL_TABLE_V0_MASK << SHUB2_PI_LOCAL_TABLE_V0_SHIFT)
+#define SHUB2_PI_LOCAL_TABLE_DIR0_SHIFT              0 /* inferred */
+#define SHUB2_PI_LOCAL_TABLE_DIR0_MASK               0xfull
+#define SHUB2_PI_LOCAL_TABLE_DIR0_INPLACE (SHUB2_PI_LOCAL_TABLE_DIR0_MASK << SHUB2_PI_LOCAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Global routing table of the PI unit (SH2_PI_GLOBAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j comes from the j-th byte of the second
+ * per-port route array, with VALID (bit 63) set when the nibble is not 0xf
+ * (global store rule not independently checked). What j indexes is unknown
+ * (SHub 1 indexes its global table by the high node-number bits); which route
+ * values a lone node gets is unknown. Plain 64-bit storage satisfies every
+ * access found; reached through the node's global window, route 0. Offset in
+ * the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4
+ * (NI_SEL0 bit 5, DIR1 bits 11:8, V1 bit 12, NI_SEL1 bit 13); positions are
+ * from the PROM's field table, which was not traced. Details:
+ * devices/shub/shub2-ni-routing-tables.md.
+ */
+/* pi_global_table: rw64, reset unknown */
+/* established */
+#define SHUB2_PI_GLOBAL_TABLE                        0x50022800
+#define SHUB2_PI_GLOBAL_TABLE_COUNT                  256
+#define SHUB2_PI_GLOBAL_TABLE_STRIDE                 8
+#define SHUB2_PI_GLOBAL_TABLE_VALID_SHIFT            63 /* inferred */
+#define SHUB2_PI_GLOBAL_TABLE_VALID_MASK             0x1ull
+#define SHUB2_PI_GLOBAL_TABLE_VALID_INPLACE (SHUB2_PI_GLOBAL_TABLE_VALID_MASK << SHUB2_PI_GLOBAL_TABLE_VALID_SHIFT)
+#define SHUB2_PI_GLOBAL_TABLE_V0_SHIFT               4 /* inferred */
+#define SHUB2_PI_GLOBAL_TABLE_V0_MASK                0x1ull
+#define SHUB2_PI_GLOBAL_TABLE_V0_INPLACE (SHUB2_PI_GLOBAL_TABLE_V0_MASK << SHUB2_PI_GLOBAL_TABLE_V0_SHIFT)
+#define SHUB2_PI_GLOBAL_TABLE_DIR0_SHIFT             0 /* inferred */
+#define SHUB2_PI_GLOBAL_TABLE_DIR0_MASK              0xfull
+#define SHUB2_PI_GLOBAL_TABLE_DIR0_INPLACE (SHUB2_PI_GLOBAL_TABLE_DIR0_MASK << SHUB2_PI_GLOBAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Override entry of the PI unit (SH2_PI_OVER_RIDE_TABLE in the PROM's table).
+ * The PROM writes 0 to it after the tables, and again after the multicast words
+ * when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage
+ * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
+ * not traced.
+ */
+/* pi_over_ride_table: rw64, reset unknown */
+/* established */
+#define SHUB2_PI_OVER_RIDE_TABLE                     0x50023000
+
+/*
+ * Local routing table of the NI0 unit (SH2_NI0_LOCAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j is the direction nibble for destination node
+ * j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores
+ * 0x800000000000000f at entry 0 and writes the other entries from per-port
+ * route arrays it builds before this step; which route values a lone node gets
+ * is unknown. Plain 64-bit storage satisfies every access found; reached
+ * through the node's global window, route 0. Offset in the local window (add
+ * 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no other field); positions
+ * are from the PROM's field table, which was not traced. Details:
+ * devices/shub/shub2-ni-routing-tables.md.
+ */
+/* ni0_local_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NI0_LOCAL_TABLE                        0x50024000
+#define SHUB2_NI0_LOCAL_TABLE_COUNT                  256
+#define SHUB2_NI0_LOCAL_TABLE_STRIDE                 8
+#define SHUB2_NI0_LOCAL_TABLE_VALID_SHIFT            63 /* inferred */
+#define SHUB2_NI0_LOCAL_TABLE_VALID_MASK             0x1ull
+#define SHUB2_NI0_LOCAL_TABLE_VALID_INPLACE (SHUB2_NI0_LOCAL_TABLE_VALID_MASK << SHUB2_NI0_LOCAL_TABLE_VALID_SHIFT)
+#define SHUB2_NI0_LOCAL_TABLE_V0_SHIFT               4 /* inferred */
+#define SHUB2_NI0_LOCAL_TABLE_V0_MASK                0x1ull
+#define SHUB2_NI0_LOCAL_TABLE_V0_INPLACE (SHUB2_NI0_LOCAL_TABLE_V0_MASK << SHUB2_NI0_LOCAL_TABLE_V0_SHIFT)
+#define SHUB2_NI0_LOCAL_TABLE_DIR0_SHIFT             0 /* inferred */
+#define SHUB2_NI0_LOCAL_TABLE_DIR0_MASK              0xfull
+#define SHUB2_NI0_LOCAL_TABLE_DIR0_INPLACE (SHUB2_NI0_LOCAL_TABLE_DIR0_MASK << SHUB2_NI0_LOCAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Global routing table of the NI0 unit (SH2_NI0_GLOBAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j comes from the j-th byte of the second
+ * per-port route array, with VALID (bit 63) set when the nibble is not 0xf
+ * (global store rule not independently checked). What j indexes is unknown
+ * (SHub 1 indexes its global table by the high node-number bits); which route
+ * values a lone node gets is unknown. Plain 64-bit storage satisfies every
+ * access found; reached through the node's global window, route 0. Offset in
+ * the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no
+ * other field); positions are from the PROM's field table, which was not
+ * traced. Details: devices/shub/shub2-ni-routing-tables.md.
+ */
+/* ni0_global_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NI0_GLOBAL_TABLE                       0x50024800
+#define SHUB2_NI0_GLOBAL_TABLE_COUNT                 256
+#define SHUB2_NI0_GLOBAL_TABLE_STRIDE                8
+#define SHUB2_NI0_GLOBAL_TABLE_VALID_SHIFT           63 /* inferred */
+#define SHUB2_NI0_GLOBAL_TABLE_VALID_MASK            0x1ull
+#define SHUB2_NI0_GLOBAL_TABLE_VALID_INPLACE (SHUB2_NI0_GLOBAL_TABLE_VALID_MASK << SHUB2_NI0_GLOBAL_TABLE_VALID_SHIFT)
+#define SHUB2_NI0_GLOBAL_TABLE_V0_SHIFT              4 /* inferred */
+#define SHUB2_NI0_GLOBAL_TABLE_V0_MASK               0x1ull
+#define SHUB2_NI0_GLOBAL_TABLE_V0_INPLACE (SHUB2_NI0_GLOBAL_TABLE_V0_MASK << SHUB2_NI0_GLOBAL_TABLE_V0_SHIFT)
+#define SHUB2_NI0_GLOBAL_TABLE_DIR0_SHIFT            0 /* inferred */
+#define SHUB2_NI0_GLOBAL_TABLE_DIR0_MASK             0xfull
+#define SHUB2_NI0_GLOBAL_TABLE_DIR0_INPLACE (SHUB2_NI0_GLOBAL_TABLE_DIR0_MASK << SHUB2_NI0_GLOBAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Override entry of the NI0 unit (SH2_NI0_OVER_RIDE_TABLE in the PROM's table).
+ * The PROM writes 0 to it after the tables, and again after the multicast words
+ * when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage
+ * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
+ * not traced.
+ */
+/* ni0_over_ride_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NI0_OVER_RIDE_TABLE                    0x50025000
+
+/*
+ * Local routing table of the NI1 unit (SH2_NI1_LOCAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j is the direction nibble for destination node
+ * j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores
+ * 0x800000000000000f at entry 0 and writes the other entries from per-port
+ * route arrays it builds before this step; which route values a lone node gets
+ * is unknown. Plain 64-bit storage satisfies every access found; reached
+ * through the node's global window, route 0. Offset in the local window (add
+ * 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no other field); positions
+ * are from the PROM's field table, which was not traced. Details:
+ * devices/shub/shub2-ni-routing-tables.md.
+ */
+/* ni1_local_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NI1_LOCAL_TABLE                        0x50026000
+#define SHUB2_NI1_LOCAL_TABLE_COUNT                  256
+#define SHUB2_NI1_LOCAL_TABLE_STRIDE                 8
+#define SHUB2_NI1_LOCAL_TABLE_VALID_SHIFT            63 /* inferred */
+#define SHUB2_NI1_LOCAL_TABLE_VALID_MASK             0x1ull
+#define SHUB2_NI1_LOCAL_TABLE_VALID_INPLACE (SHUB2_NI1_LOCAL_TABLE_VALID_MASK << SHUB2_NI1_LOCAL_TABLE_VALID_SHIFT)
+#define SHUB2_NI1_LOCAL_TABLE_V0_SHIFT               4 /* inferred */
+#define SHUB2_NI1_LOCAL_TABLE_V0_MASK                0x1ull
+#define SHUB2_NI1_LOCAL_TABLE_V0_INPLACE (SHUB2_NI1_LOCAL_TABLE_V0_MASK << SHUB2_NI1_LOCAL_TABLE_V0_SHIFT)
+#define SHUB2_NI1_LOCAL_TABLE_DIR0_SHIFT             0 /* inferred */
+#define SHUB2_NI1_LOCAL_TABLE_DIR0_MASK              0xfull
+#define SHUB2_NI1_LOCAL_TABLE_DIR0_INPLACE (SHUB2_NI1_LOCAL_TABLE_DIR0_MASK << SHUB2_NI1_LOCAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Global routing table of the NI1 unit (SH2_NI1_GLOBAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j comes from the j-th byte of the second
+ * per-port route array, with VALID (bit 63) set when the nibble is not 0xf
+ * (global store rule not independently checked). What j indexes is unknown
+ * (SHub 1 indexes its global table by the high node-number bits); which route
+ * values a lone node gets is unknown. Plain 64-bit storage satisfies every
+ * access found; reached through the node's global window, route 0. Offset in
+ * the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no
+ * other field); positions are from the PROM's field table, which was not
+ * traced. Details: devices/shub/shub2-ni-routing-tables.md.
+ */
+/* ni1_global_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NI1_GLOBAL_TABLE                       0x50026800
+#define SHUB2_NI1_GLOBAL_TABLE_COUNT                 256
+#define SHUB2_NI1_GLOBAL_TABLE_STRIDE                8
+#define SHUB2_NI1_GLOBAL_TABLE_VALID_SHIFT           63 /* inferred */
+#define SHUB2_NI1_GLOBAL_TABLE_VALID_MASK            0x1ull
+#define SHUB2_NI1_GLOBAL_TABLE_VALID_INPLACE (SHUB2_NI1_GLOBAL_TABLE_VALID_MASK << SHUB2_NI1_GLOBAL_TABLE_VALID_SHIFT)
+#define SHUB2_NI1_GLOBAL_TABLE_V0_SHIFT              4 /* inferred */
+#define SHUB2_NI1_GLOBAL_TABLE_V0_MASK               0x1ull
+#define SHUB2_NI1_GLOBAL_TABLE_V0_INPLACE (SHUB2_NI1_GLOBAL_TABLE_V0_MASK << SHUB2_NI1_GLOBAL_TABLE_V0_SHIFT)
+#define SHUB2_NI1_GLOBAL_TABLE_DIR0_SHIFT            0 /* inferred */
+#define SHUB2_NI1_GLOBAL_TABLE_DIR0_MASK             0xfull
+#define SHUB2_NI1_GLOBAL_TABLE_DIR0_INPLACE (SHUB2_NI1_GLOBAL_TABLE_DIR0_MASK << SHUB2_NI1_GLOBAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Override entry of the NI1 unit (SH2_NI1_OVER_RIDE_TABLE in the PROM's table).
+ * The PROM writes 0 to it after the tables, and again after the multicast words
+ * when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage
+ * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
+ * not traced.
+ */
+/* ni1_over_ride_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NI1_OVER_RIDE_TABLE                    0x50027000
+
+/*
+ * Local routing table of the MD unit (SH2_MD_LOCAL_TABLE in the PROM's table):
+ * 256 doublewords; entry j is the direction nibble for destination node j (low
+ * 8 bits of the node number) with VALID (bit 63) set. The PROM stores
+ * 0x800000000000000f at entry 0 and writes the other entries from per-port
+ * route arrays it builds before this step; which route values a lone node gets
+ * is unknown. Plain 64-bit storage satisfies every access found; reached
+ * through the node's global window, route 0. Offset in the local window (add
+ * 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5, DIR1 bits
+ * 11:8, V1 bit 12, NI_SEL1 bit 13); positions are from the PROM's field table,
+ * which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+ */
+/* md_local_table: rw64, reset unknown */
+/* established */
+#define SHUB2_MD_LOCAL_TABLE                         0x50028000
+#define SHUB2_MD_LOCAL_TABLE_COUNT                   256
+#define SHUB2_MD_LOCAL_TABLE_STRIDE                  8
+#define SHUB2_MD_LOCAL_TABLE_VALID_SHIFT             63 /* inferred */
+#define SHUB2_MD_LOCAL_TABLE_VALID_MASK              0x1ull
+#define SHUB2_MD_LOCAL_TABLE_VALID_INPLACE (SHUB2_MD_LOCAL_TABLE_VALID_MASK << SHUB2_MD_LOCAL_TABLE_VALID_SHIFT)
+#define SHUB2_MD_LOCAL_TABLE_V0_SHIFT                4 /* inferred */
+#define SHUB2_MD_LOCAL_TABLE_V0_MASK                 0x1ull
+#define SHUB2_MD_LOCAL_TABLE_V0_INPLACE (SHUB2_MD_LOCAL_TABLE_V0_MASK << SHUB2_MD_LOCAL_TABLE_V0_SHIFT)
+#define SHUB2_MD_LOCAL_TABLE_DIR0_SHIFT              0 /* inferred */
+#define SHUB2_MD_LOCAL_TABLE_DIR0_MASK               0xfull
+#define SHUB2_MD_LOCAL_TABLE_DIR0_INPLACE (SHUB2_MD_LOCAL_TABLE_DIR0_MASK << SHUB2_MD_LOCAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Global routing table of the MD unit (SH2_MD_GLOBAL_TABLE in the PROM's
+ * table): 256 doublewords; entry j comes from the j-th byte of the second
+ * per-port route array, with VALID (bit 63) set when the nibble is not 0xf
+ * (global store rule not independently checked). What j indexes is unknown
+ * (SHub 1 indexes its global table by the high node-number bits); which route
+ * values a lone node gets is unknown. Plain 64-bit storage satisfies every
+ * access found; reached through the node's global window, route 0. Offset in
+ * the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4
+ * (NI_SEL0 bit 5, DIR1 bits 11:8, V1 bit 12, NI_SEL1 bit 13); positions are
+ * from the PROM's field table, which was not traced. Details:
+ * devices/shub/shub2-ni-routing-tables.md.
+ */
+/* md_global_table: rw64, reset unknown */
+/* established */
+#define SHUB2_MD_GLOBAL_TABLE                        0x50028800
+#define SHUB2_MD_GLOBAL_TABLE_COUNT                  256
+#define SHUB2_MD_GLOBAL_TABLE_STRIDE                 8
+#define SHUB2_MD_GLOBAL_TABLE_VALID_SHIFT            63 /* inferred */
+#define SHUB2_MD_GLOBAL_TABLE_VALID_MASK             0x1ull
+#define SHUB2_MD_GLOBAL_TABLE_VALID_INPLACE (SHUB2_MD_GLOBAL_TABLE_VALID_MASK << SHUB2_MD_GLOBAL_TABLE_VALID_SHIFT)
+#define SHUB2_MD_GLOBAL_TABLE_V0_SHIFT               4 /* inferred */
+#define SHUB2_MD_GLOBAL_TABLE_V0_MASK                0x1ull
+#define SHUB2_MD_GLOBAL_TABLE_V0_INPLACE (SHUB2_MD_GLOBAL_TABLE_V0_MASK << SHUB2_MD_GLOBAL_TABLE_V0_SHIFT)
+#define SHUB2_MD_GLOBAL_TABLE_DIR0_SHIFT             0 /* inferred */
+#define SHUB2_MD_GLOBAL_TABLE_DIR0_MASK              0xfull
+#define SHUB2_MD_GLOBAL_TABLE_DIR0_INPLACE (SHUB2_MD_GLOBAL_TABLE_DIR0_MASK << SHUB2_MD_GLOBAL_TABLE_DIR0_SHIFT)
+
+/*
+ * Override entry of the MD unit (SH2_MD_OVER_RIDE_TABLE in the PROM's table).
+ * The PROM writes 0 to it after the tables, and again after the multicast words
+ * when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage
+ * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
+ * not traced.
+ */
+/* md_over_ride_table: rw64, reset unknown */
+/* established */
+#define SHUB2_MD_OVER_RIDE_TABLE                     0x50029000
+
+/*
  * Crossbar network-interface virtual-channel switch flow word, one per port
  * (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware
  * reads each and writes it back XORed with 0x100_0000 (bit 24) on the lowest
- * present slice during the router clear before the barrier. The PROM names the
- * fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH,
+ * present slice during the router clear before the barrier. The routing-table
+ * writer (routine 0xff46a910, site 0xff46c3dc) also reads and writes each back
+ * with bit 0 set, when bit 5 of its port block's byte +3 is set. The PROM names
+ * the fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH,
  * PI_VCFIFO_SWITCH and NI_VCFIFO_DATELINE_SWITCH; their positions are not
  * decoded. Plain 64-bit storage satisfies every access found. Offset in the
  * local window (add 0x2_0000_0000); the name is the PROM's own register-name
@@ -1949,6 +2298,20 @@
 #define SHUB2_XNNI0_VCSWITCH_FLOW                    0x50030490
 #define SHUB2_XNNI0_VCSWITCH_FLOW_COUNT              2
 #define SHUB2_XNNI0_VCSWITCH_FLOW_STRIDE             512
+
+/*
+ * Crossbar network-interface word the routing-table writer reads and writes
+ * back with bits 15:8 cleared and bits 15:14 set, when bit 5 of its port
+ * block's byte +3 is clear and the routine's argument r33 is 0. The register
+ * name is not read (the PROM's name table was not searched for it) and the
+ * fields are not decoded. Plain 64-bit storage satisfies it. Offset in the
+ * local window (add 0x2_0000_0000).
+ */
+/* xnni_reg_5003_0520: rw64, reset unknown */
+/* established */
+#define SHUB2_XNNI_REG_5003_0520                     0x50030520
+#define SHUB2_XNNI_REG_5003_0520_COUNT               2
+#define SHUB2_XNNI_REG_5003_0520_STRIDE              512
 
 /*
  * Board type word. The PROM stores the board type here once and then checks its

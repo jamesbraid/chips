@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ae9a6f17c75c2d28aae3b7af26f4d7b9275972265c952f0e2bc0e058e7047f3f
+// input sha256 433e26a5c2849c00cf8dce744e6491842bfdda86904fb1fea053a557b7b7d125
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2481,6 +2481,16 @@ pub mod vec_route {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10067100;
 }
+/// Written with 0 in the routing-table writer, after SH2_MCAST_MASK, when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfie (established)
+pub mod mcast_inv_config {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10068200;
+}
+/// Read and written back with its byte fields cleared in the routing-table writer, under the same condition as SH2_MCAST_INV_CONFIG. Plain 64-bit storage (established)
+pub mod mcast_mask {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10068300;
+}
 /// Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. The PROM reaches it (established)
 pub mod vec_rddata {
     pub const WIDTH: u32 = 64;
@@ -3169,10 +3179,412 @@ pub mod ni1_link_probe {
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 16;
 }
+/// Local routing table of the IILB unit (SH2_IILB_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node (established)
+pub mod iilb_local_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50020000;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Global routing table of the IILB unit (SH2_IILB_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per (established)
+pub mod iilb_global_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50020800;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Override entry of the IILB unit (SH2_IILB_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicas (established)
+pub mod iilb_over_ride_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50021000;
+}
+/// Local routing table of the PI unit (SH2_PI_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j ( (established)
+pub mod pi_local_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50022000;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Global routing table of the PI unit (SH2_PI_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-por (established)
+pub mod pi_global_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50022800;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Override entry of the PI unit (SH2_PI_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast wo (established)
+pub mod pi_over_ride_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50023000;
+}
+/// Local routing table of the NI0 unit (SH2_NI0_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (established)
+pub mod ni0_local_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50024000;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Global routing table of the NI0 unit (SH2_NI0_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-p (established)
+pub mod ni0_global_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50024800;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Override entry of the NI0 unit (SH2_NI0_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast  (established)
+pub mod ni0_over_ride_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50025000;
+}
+/// Local routing table of the NI1 unit (SH2_NI1_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (established)
+pub mod ni1_local_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50026000;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Global routing table of the NI1 unit (SH2_NI1_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-p (established)
+pub mod ni1_global_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50026800;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Override entry of the NI1 unit (SH2_NI1_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast  (established)
+pub mod ni1_over_ride_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50027000;
+}
+/// Local routing table of the MD unit (SH2_MD_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j ( (established)
+pub mod md_local_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50028000;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Global routing table of the MD unit (SH2_MD_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-por (established)
+pub mod md_global_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50028800;
+    pub const COUNT: u32 = 256;
+    pub const STRIDE: u64 = 8;
+    pub mod valid { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod v0 { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dir0 { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Override entry of the MD unit (SH2_MD_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast wo (established)
+pub mod md_over_ride_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50029000;
+}
 /// Crossbar network-interface virtual-channel switch flow word, one per port (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware re (established)
 pub mod xnni0_vcswitch_flow {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50030490;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 512;
+}
+/// Crossbar network-interface word the routing-table writer reads and writes back with bits 15:8 cleared and bits 15:14 set, when bit 5 of its port block (established)
+pub mod xnni_reg_5003_0520 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50030520;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 512;
 }

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ae9a6f17c75c2d28aae3b7af26f4d7b9275972265c952f0e2bc0e058e7047f3f",
+ "input_sha256": "433e26a5c2849c00cf8dce744e6491842bfdda86904fb1fea053a557b7b7d125",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",
@@ -2572,6 +2572,32 @@
   {
    "unit": "shub2",
    "kind": "register",
+   "name": "mcast_inv_config",
+   "offset": 268861952,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "mcast_mask",
+   "offset": 268862208,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
    "name": "vec_rddata",
    "offset": 268910592,
    "access": "rw",
@@ -3462,8 +3488,456 @@
   {
    "unit": "shub2",
    "kind": "register",
+   "name": "iilb_local_table",
+   "offset": 1342308352,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "iilb_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "iilb_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "iilb_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "iilb_global_table",
+   "offset": 1342310400,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "iilb_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "iilb_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "iilb_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "iilb_over_ride_table",
+   "offset": 1342312448,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "pi_local_table",
+   "offset": 1342316544,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "pi_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "pi_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "pi_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "pi_global_table",
+   "offset": 1342318592,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "pi_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "pi_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "pi_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "pi_over_ride_table",
+   "offset": 1342320640,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni0_local_table",
+   "offset": 1342324736,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni0_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni0_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni0_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni0_global_table",
+   "offset": 1342326784,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni0_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni0_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni0_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni0_over_ride_table",
+   "offset": 1342328832,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni1_local_table",
+   "offset": 1342332928,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni1_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni1_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni1_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni1_global_table",
+   "offset": 1342334976,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni1_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni1_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni1_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni1_over_ride_table",
+   "offset": 1342337024,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "md_local_table",
+   "offset": 1342341120,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "md_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "md_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "md_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "md_global_table",
+   "offset": 1342343168,
+   "access": "rw",
+   "width": 64,
+   "count": 256,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "md_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "md_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "md_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "md_over_ride_table",
+   "offset": 1342345216,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
    "name": "xnni0_vcswitch_flow",
    "offset": 1342375056,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 512,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "xnni_reg_5003_0520",
+   "offset": 1342375200,
    "access": "rw",
    "width": 64,
    "count": 2,

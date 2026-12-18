@@ -2,7 +2,7 @@
 
 Question. After "Waiting for peers ... DONE" the SHub 2 PROM stores `0x800000000000000f` to `0x2_5002_4000` (address seen as `0x5002_4000`).
 Which routine, which step, which register block, and does the PROM read any of it back? The SHub 1 tables
-(`md_local_table` at `0x1_5002_4000`, 128 entries) are in [registers.md](registers.md); this page is the SHub 2 account and shows the SHub 1 unit assignment does **not** carry over.
+(`md_local_table` at `0x1_5002_4000`, 128 entries) are in [registers.md](registers.md), the SHub 2 rows in [registers.shub2.md](registers.shub2.md); this page is the SHub 2 account and shows the SHub 1 unit assignment does **not** carry over.
 
 Image: `shub2snprom.bin` (snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`), read in a
 flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listing; the PROM's own register-name table was decoded as described in
@@ -16,7 +16,7 @@ Names others search for: `SH2_NI0_LOCAL_TABLE`, `SH2_NI0_GLOBAL_TABLE`, routing 
 | Question | Answer |
 |---|---|
 | Which function stores `0x800000000000000f` to `0x5002_4000` | Method slot `0x1d8` (`0xff46a910`), called per object from "Distributing routing tables" (`0xff467320`) after numbering, under progress code `0x1d` (29). Established ([section 1](#1-which-function-which-step-established)). |
-| What register block it is | `SH2_NI0_LOCAL_TABLE`: 256 entries of 8 bytes, `VALID` bit 63, `V0` bit 4, `DIR0` bits 3:0; the global table is at `+0x800`. Five units (IILB, PI, NI0, NI1, MD) sit at `0x5002_0000` to `0x5002_9fff`. The SHub 1 unit assignment does not carry over ([section 2](#2-the-register-block-name-and-fields-established-role-inferred)). Name and fields established; role inferred. |
+| What register block it is | `SH2_NI0_LOCAL_TABLE`: 256 entries of 8 bytes, `VALID` bit 63, `V0` bit 4, `DIR0` bits 3:0; the global table is at `+0x800`. Five units (IILB, PI, NI0, NI1, MD) sit at `0x5002_0000` to `0x5002_9fff`. The SHub 1 unit assignment does not carry over ([section 2](#2-the-register-block-name-and-offsets-established-field-positions-and-role-inferred)). Name, offsets and entry count established; field positions inferred (the field table was not traced); role inferred. |
 | Does the PROM read an entry back | Only when bit 0 of the flag byte at object offset 43 is set; clear (expected for a lone node) writes every entry and reads none. Plain 64-bit storage satisfies either mode ([section 3](#3-does-the-prom-read-it-back-established-structure-unknown-selector)). The selector is unknown. |
 | The next writes after the first | `0x5002_4008`, `4010`, `4018`, `4020`, `4028`, `4030`, `4038`, `4040`, `4048`, `4050`, then up to `0x5002_47f8`, the global table `0x5002_4800` to `0x5002_4ff8`, then `0x5002_5000` = 0 ([section 4](#4-accesses-after-the-first-write-one-node-unconditional-mode)). Offsets and order established; values inferred. |
 
@@ -42,11 +42,11 @@ The model's report of `0x5002_4000` is that offset without the window bits (mode
 
 The slot receives a pointer P to the object. Fields it uses (established offsets from P): +0 node id (16 bits, replaced by the local id for the vector call), +2 part, +24 route, +32 class pointer, +43 flag byte, +48 pointer to
 a per-port route-information block. The block is 40 bytes per port starting 40 bytes in: +16 pointer to a 256-byte array A (low nibble: direction for the NI tables, high nibble: for the others), +24 pointer to a second array B, +3 flag byte.
-**Unresolved:** the walk at `0xff467320` steps objects by 72 bytes and passes the entry start plus 48 as P, yet P+43 and P+48 lie beyond 72 bytes from the entry start; the layout is read by offset only.
+**Unresolved:** the walk at `0xff467320` steps objects by 72 bytes and passes the entry start plus 48 as P, yet P+43 and P+48 lie beyond 72 bytes from the entry start; the layout is read by offset only. The same oddity is on [the shell page](shub2-to-shell.md) (`0xff44d500` reads bytes at +90 and +104 of a 72-byte entry). Route: read the allocation size and the copy in the insert `0xff44dad0` to see whether the 72 bytes are a header of a larger record or the stride is not the record size.
 
-## 2. The register block (name and fields established; role inferred)
+## 2. The register block (name and offsets established; field positions and role inferred)
 
-The PROM's register-name table has record 879 at `0xff61f428` (= `0xff61bd38 + 16 * 879`; field table index 2486, four fields). Its name offset `0x8337` resolves against the name pool at `0xff620cf8`; that base is inferred from the neighbouring records 878 and 880 (`SH2_PI_RSP_PLANE`, `SH2_NI0_GLOBAL_TABLE`). The record names `0x5002_4000` **`SH2_NI0_LOCAL_TABLE`**: the bit fields VALID bit 63, `V0` bit 4, `DIR0` bits 3:0, bits 62:5 reserved, come from the field table, which the checker did not trace. Fifteen records give the whole block, five units at a `0x2000` stride in the SHub 1 order, each with a local table, a global table and an override entry:
+The PROM's register-name table has record 879 at `0xff61f428` (= `0xff61bd38 + 16 * 879`; field table index 2486, four fields). Its name offset `0x8337` resolves against the name pool at `0xff620cf8`; that base is inferred from the neighbouring records 878 and 880 (`SH2_PI_RSP_PLANE`, `SH2_NI0_GLOBAL_TABLE`). The record names `0x5002_4000` **`SH2_NI0_LOCAL_TABLE`**: the bit fields VALID bit 63, `V0` bit 4, `DIR0` bits 3:0, bits 62:5 reserved, are read from the field table index but that table was not traced, so the positions are **inferred** (settle by dumping field table index 2486 from the image). Fifteen records give the whole block, five units at a `0x2000` stride in the SHub 1 order, each with a local table, a global table and an override entry:
 
 | Unit | Local | Global | Override | Fields beyond `V0`/`DIR0` |
 |---|---|---|---|---|

@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ae9a6f17c75c2d28aae3b7af26f4d7b9275972265c952f0e2bc0e058e7047f3f -->
+<!-- input sha256 433e26a5c2849c00cf8dce744e6491842bfdda86904fb1fea053a557b7b7d125 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -80,6 +80,8 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `vec_data` | 0x10067000 | rw | 64 |  |  | unknown | established |  |
 | `vec_parms` | 0x10067080 | rw | 64 |  |  | unknown | established |  |
 | `vec_route` | 0x10067100 | rw | 64 |  |  | unknown | established |  |
+| `mcast_inv_config` | 0x10068200 | rw | 64 |  |  | unknown | established |  |
+| `mcast_mask` | 0x10068300 | rw | 64 |  |  | unknown | established |  |
 | `vec_rddata` | 0x10074000 | rw | 64 |  |  | unknown | established |  |
 | `vec_status` | 0x10074100 | rw | 64 |  |  | unknown | established |  |
 | `int_cmp` | 0x101b0080 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
@@ -118,7 +120,23 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `ni_llp_err2` | 0x50000058 | rw | 64 | 2 |  | unknown | established |  |
 | `ni0_link_probe` | 0x50001040 | r | 64 | 4 |  | unknown | established |  |
 | `ni1_link_probe` | 0x50003040 | r | 64 | 4 |  | unknown | established |  |
+| `iilb_local_table` | 0x50020000 | rw | 64 | 256 |  | unknown | established |  |
+| `iilb_global_table` | 0x50020800 | rw | 64 | 256 |  | unknown | established |  |
+| `iilb_over_ride_table` | 0x50021000 | rw | 64 |  |  | unknown | established |  |
+| `pi_local_table` | 0x50022000 | rw | 64 | 256 |  | unknown | established |  |
+| `pi_global_table` | 0x50022800 | rw | 64 | 256 |  | unknown | established |  |
+| `pi_over_ride_table` | 0x50023000 | rw | 64 |  |  | unknown | established |  |
+| `ni0_local_table` | 0x50024000 | rw | 64 | 256 |  | unknown | established |  |
+| `ni0_global_table` | 0x50024800 | rw | 64 | 256 |  | unknown | established |  |
+| `ni0_over_ride_table` | 0x50025000 | rw | 64 |  |  | unknown | established |  |
+| `ni1_local_table` | 0x50026000 | rw | 64 | 256 |  | unknown | established |  |
+| `ni1_global_table` | 0x50026800 | rw | 64 | 256 |  | unknown | established |  |
+| `ni1_over_ride_table` | 0x50027000 | rw | 64 |  |  | unknown | established |  |
+| `md_local_table` | 0x50028000 | rw | 64 | 256 |  | unknown | established |  |
+| `md_global_table` | 0x50028800 | rw | 64 | 256 |  | unknown | established |  |
+| `md_over_ride_table` | 0x50029000 | rw | 64 |  |  | unknown | established |  |
 | `xnni0_vcswitch_flow` | 0x50030490 | rw | 64 | 2 |  | unknown | established |  |
+| `xnni_reg_5003_0520` | 0x50030520 | rw | 64 | 2 |  | unknown | established |  |
 | `xn_iilb_pi_cmp_exp_data0` | 0x50031240 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni0_cmp_exp_data0` | 0x50031280 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni0_cmp_exp_data1` | 0x50031290 | rw | 64 |  |  | unknown | established |  |
@@ -776,6 +794,14 @@ Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 102
 
 Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
 
+### Register `mcast_inv_config`
+
+Written with 0 in the routing-table writer, after SH2_MCAST_MASK, when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies it; reached through the node's global window. Offset in the local window (add 0x2_0000_0000).
+
+### Register `mcast_mask`
+
+Read and written back with its byte fields cleared in the routing-table writer, under the same condition as SH2_MCAST_INV_CONFIG. Plain 64-bit storage satisfies it; reached through the node's global window. The field positions are not decoded. Offset in the local window (add 0x2_0000_0000).
+
 ### Register `vec_rddata`
 
 Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
@@ -1045,9 +1071,155 @@ Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are
 
 Array of 4 registers, stride 16.
 
+### Register `iilb_local_table`
+
+Local routing table of the IILB unit (SH2_IILB_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores 0x800000000000000f at entry 0 and writes the other entries from per-port route arrays it builds before this step; which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `iilb_global_table`
+
+Global routing table of the IILB unit (SH2_IILB_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-port route array, with VALID (bit 63) set when the nibble is not 0xf (global store rule not independently checked). What j indexes is unknown (SHub 1 indexes its global table by the high node-number bits); which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `iilb_over_ride_table`
+
+Override entry of the IILB unit (SH2_IILB_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast words when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); field layout not traced.
+
+### Register `pi_local_table`
+
+Local routing table of the PI unit (SH2_PI_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores 0x800000000000000f at entry 0 and writes the other entries from per-port route arrays it builds before this step; which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5, DIR1 bits 11:8, V1 bit 12, NI_SEL1 bit 13); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `pi_global_table`
+
+Global routing table of the PI unit (SH2_PI_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-port route array, with VALID (bit 63) set when the nibble is not 0xf (global store rule not independently checked). What j indexes is unknown (SHub 1 indexes its global table by the high node-number bits); which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5, DIR1 bits 11:8, V1 bit 12, NI_SEL1 bit 13); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `pi_over_ride_table`
+
+Override entry of the PI unit (SH2_PI_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast words when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); field layout not traced.
+
+### Register `ni0_local_table`
+
+Local routing table of the NI0 unit (SH2_NI0_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores 0x800000000000000f at entry 0 and writes the other entries from per-port route arrays it builds before this step; which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no other field); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `ni0_global_table`
+
+Global routing table of the NI0 unit (SH2_NI0_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-port route array, with VALID (bit 63) set when the nibble is not 0xf (global store rule not independently checked). What j indexes is unknown (SHub 1 indexes its global table by the high node-number bits); which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no other field); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `ni0_over_ride_table`
+
+Override entry of the NI0 unit (SH2_NI0_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast words when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); field layout not traced.
+
+### Register `ni1_local_table`
+
+Local routing table of the NI1 unit (SH2_NI1_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores 0x800000000000000f at entry 0 and writes the other entries from per-port route arrays it builds before this step; which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no other field); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `ni1_global_table`
+
+Global routing table of the NI1 unit (SH2_NI1_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-port route array, with VALID (bit 63) set when the nibble is not 0xf (global store rule not independently checked). What j indexes is unknown (SHub 1 indexes its global table by the high node-number bits); which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (no other field); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `ni1_over_ride_table`
+
+Override entry of the NI1 unit (SH2_NI1_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast words when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); field layout not traced.
+
+### Register `md_local_table`
+
+Local routing table of the MD unit (SH2_MD_LOCAL_TABLE in the PROM's table): 256 doublewords; entry j is the direction nibble for destination node j (low 8 bits of the node number) with VALID (bit 63) set. The PROM stores 0x800000000000000f at entry 0 and writes the other entries from per-port route arrays it builds before this step; which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5, DIR1 bits 11:8, V1 bit 12, NI_SEL1 bit 13); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `md_global_table`
+
+Global routing table of the MD unit (SH2_MD_GLOBAL_TABLE in the PROM's table): 256 doublewords; entry j comes from the j-th byte of the second per-port route array, with VALID (bit 63) set when the nibble is not 0xf (global store rule not independently checked). What j indexes is unknown (SHub 1 indexes its global table by the high node-number bits); which route values a lone node gets is unknown. Plain 64-bit storage satisfies every access found; reached through the node's global window, route 0. Offset in the local window (add 0x2_0000_0000). Layout: DIR0 bits 3:0, V0 bit 4 (NI_SEL0 bit 5, DIR1 bits 11:8, V1 bit 12, NI_SEL1 bit 13); positions are from the PROM's field table, which was not traced. Details: devices/shub/shub2-ni-routing-tables.md.
+
+Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+
+### Register `md_over_ride_table`
+
+Override entry of the MD unit (SH2_MD_OVER_RIDE_TABLE in the PROM's table). The PROM writes 0 to it after the tables, and again after the multicast words when the record halfword at +8 has bits 0 and 3 clear. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); field layout not traced.
+
 ### Register `xnni0_vcswitch_flow`
 
-Crossbar network-interface virtual-channel switch flow word, one per port (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware reads each and writes it back XORed with 0x100_0000 (bit 24) on the lowest present slice during the router clear before the barrier. The PROM names the fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH, PI_VCFIFO_SWITCH and NI_VCFIFO_DATELINE_SWITCH; their positions are not decoded. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Crossbar network-interface virtual-channel switch flow word, one per port (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware reads each and writes it back XORed with 0x100_0000 (bit 24) on the lowest present slice during the router clear before the barrier. The routing-table writer (routine 0xff46a910, site 0xff46c3dc) also reads and writes each back with bit 0 set, when bit 5 of its port block's byte +3 is set. The PROM names the fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH, PI_VCFIFO_SWITCH and NI_VCFIFO_DATELINE_SWITCH; their positions are not decoded. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 512.
+
+### Register `xnni_reg_5003_0520`
+
+Crossbar network-interface word the routing-table writer reads and writes back with bits 15:8 cleared and bits 15:14 set, when bit 5 of its port block's byte +3 is clear and the routine's argument r33 is 0. The register name is not read (the PROM's name table was not searched for it) and the fields are not decoded. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000).
 
 Array of 2 registers, stride 512.
 
