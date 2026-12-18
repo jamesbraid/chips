@@ -324,7 +324,7 @@ offset = 0x110
 access = "w"
 width = 64
 grade = "established"
-doc = "Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cache-line memory requests (the design guide's sample test bench shows this). The bench also sets bit 20, which the header leaves reserved; its effect is unknown."
+doc = "Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. The design guide's sample test bench writes bit 37 clear with full-cache-line memory requests; that bit 37 selects them is inferred, not stated. The bench also sets bit 20, which the header leaves reserved; its effect is unknown."
 
 [registers.rd_dma_ctrl.fields]
 dma_op_length = { bits = [15, 0], grade = "established" }

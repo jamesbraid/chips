@@ -1,7 +1,7 @@
 <!-- generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c71677629288bbd74b7caba773ba60d0e371ed7c0e746390803cd375a0b9fca4 -->
+<!-- input sha256 8504703c9aa43440cbfc321d0c92c2aefa59a0a93bcd661c3c84b69249a9c6fe -->
 
 # RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it
 
@@ -316,7 +316,7 @@ Read DMA local address: a 21-bit offset in a RAM and a 2-bit RAM select.
 
 ### Register `rd_dma_ctrl`
 
-Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cache-line memory requests (the design guide's sample test bench shows this). The bench also sets bit 20, which the header leaves reserved; its effect is unknown.
+Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. The design guide's sample test bench writes bit 37 clear with full-cache-line memory requests; that bit 37 selects them is inferred, not stated. The bench also sets bit 20, which the header leaves reserved; its effect is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

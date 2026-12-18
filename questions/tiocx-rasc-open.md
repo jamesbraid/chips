@@ -13,7 +13,7 @@ to the SRAM interface. Next: guide chapter 7 (extractor directives) and the samp
 
 [missing source] No reset value is stated anywhere read, and whether the go and clear bits of `control` self-clear, or the clear register bits are write-one-to-clear, is not stated. The driver sets bits by
 read-modify-write, so a sticky go bit would restart an idle engine at the next start; it works, which suggests self-clearing (inferred, not graded as a fact). Routes tried: driver, header, guide pp. 22 to 29. Next: the guide's core-services
-register chapter if a later revision (007-4718-004 to -006 are held, unread) has one.
+register chapter if another revision has one: the contents list of 007-4718-006 (RASC 2.1) has none, and 007-4718-004 and -005 are held, unread.
 
 ## What the second part number means
 

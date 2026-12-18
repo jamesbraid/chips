@@ -2,7 +2,7 @@
 <!-- generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c71677629288bbd74b7caba773ba60d0e371ed7c0e746390803cd375a0b9fca4 -->
+<!-- input sha256 8504703c9aa43440cbfc321d0c92c2aefa59a0a93bcd661c3c84b69249a9c6fe -->
 <genxml unit="mbcs" prefix="MBCS" title="RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it">
   <doc>Offsets, widths and field positions are the definitions of SGI's Linux FPGA Core Services driver header (v5.3). They describe the Core Services block that SGI's RASC bitstreams contain; other bitstreams on the same port need not have it. The header gives no reset value and no access direction: access is what the driver does (r read, w written, rw read-modify-write or an unused placeholder), reset is unknown throughout. Offsets are from the base of the FPGA port's 256 MiB small window.</doc>
   <struct name="ID" size="8" grade="established" register="yes" offset="0x0" access="r" reset="unknown">
@@ -228,7 +228,7 @@
     <field name="dma_ram_addr" start="0" size="21" type="uint" grade="established"/>
   </struct>
   <struct name="RD_DMA_CTRL" size="8" grade="established" register="yes" offset="0x110" access="w" reset="unknown">
-    <doc>Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. Bit 37 clear makes the engine issue full-cache-line memory requests (the design guide's sample test bench shows this). The bench also sets bit 20, which the header leaves reserved; its effect is unknown.</doc>
+    <doc>Read DMA control: length in 128-byte units, completion AMO and interrupt enables, and a peer I/O select. The design guide's sample test bench writes bit 37 clear with full-cache-line memory requests; that bit 37 selects them is inferred, not stated. The bench also sets bit 20, which the header leaves reserved; its effect is unknown.</doc>
     <field name="pio_mem_n" start="37" size="1" type="uint" grade="established"/>
     <field name="done_int_en" start="35" size="1" type="uint" grade="established"/>
     <field name="done_amo_en" start="34" size="1" type="uint" grade="established"/>
