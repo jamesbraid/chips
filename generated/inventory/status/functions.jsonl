@@ -18225,6 +18225,7 @@
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79996,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":79997,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#dma-and-descriptor-formats","grade":"named-only","row":79999,"section":"DMA and descriptor formats","state":"To do"}
+{"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":80002,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"named-only","row":80003,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80024,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80025,"section":"Command / response path","state":"To do"}

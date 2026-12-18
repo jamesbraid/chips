@@ -2,7 +2,7 @@
 
 Also known as: Sound Blaster Audigy (the Creative card), Audigy, the "Iris Audio Processor: version EMU" in hinv, the Audigy audio function seen beside the Audigy FireWire and game-port functions on Fuel, Tezro and Origin 300/350.
 
-Mode: **no-spec**. A stub: the probe and the access shape are read, the rest is not.
+Mode: **no-spec**. No Creative datasheet is held; the register roles are the public Linux driver's, and what the IRIX driver does with them is read from the object as the sections below record.
 
 - **Software expectation.** `emu_init` (`0x0`) in `IP35/usr/cpu/sysgen/IP35boot/emu_dd.o` (SHA-256
   `621698b1da9928b6262022021e17d53d4a86b50e3f637ca6c5f8d4b422d817b4`) registers PCI vendor `0x1102` (4354) and device `0x0004`
@@ -11,9 +11,7 @@ Mode: **no-spec**. A stub: the probe and the access shape are read, the rest is 
   for subsystem` is in the linked kernel).
 - **Software expectation.** `emu_attach` (`0x30`) maps window space 8, 32 bytes, flag word 8192, sets config byte `0x0d` to all ones, sets PCI priority
   1. 32 bytes is the public Audigy's I/O port block size.
-- **Software expectation (code read).** `emu_ac97_write` (`0x33e0`) polls byte offset `0x1e` bit 7, then stores a halfword
-  and a byte in the register block at `0x1c`/`0x1e` and bytes at `0x1c` (the lane arithmetic gives CPU addresses `+0x1c` and
-  `+0x1f`), then waits 25 microseconds. The first value is an AC'97 codec register number stored in the address register at `0x1e`, the second the value stored in the data register at `0x1c` (one byte store, to its low byte only). Callers (IP35 `emu_dd.o`, all in the same object): `emu_create_subsys` writes register `0x00` (reset) with 0, `0x18` (PCM output volume) with `0x0808`, `0x1a` (record select) with 0, `0x0e` (microphone volume) with `0x8040`, `0x1c` (record gain) with 0 and `0x20` (general purpose) with `0x0200`, in that order, once at attach; `emu_set_ac97_analog_gain` writes `0x1c` and `0x02` (master volume); `emu_ac97_mute` reads register `0x02` and writes it back with bit 15 (mute) set; `emu_set_device_params` rewrites `0x1a` with the left and right record-source fields (bits 10:8 and 2:0). The register numbers follow the AC'97 2.x register map (software expectation, reading of the object). The debug dump strings name a STAC97 codec's GPIO register, an AC'97 register
+- **Software expectation (code read in full).** `emu_ac97_write` (`0x33e0`) tests bit 7 of the byte at register `0x1e` once (CPU address `+0x1d`; no loop). When the bit is set it stores the codec register number as a halfword to the address register at `0x1e` (CPU address `+0x1c`) and the value as one byte to the low byte of the data register at `0x1c` (CPU address `+0x1f`), and then waits 25 microseconds; the byte store is in the delay slot of the wait call, so it precedes the wait. When the bit is clear it prints a level 1 message and returns `0xffff` without writing. The high byte of the data register is never written by this routine, so a value above `0xff` loses its high byte: `0x0808` reaches the register as `0x08`, `0x8040` as `0x40` and `0x0200` as `0x00`. Whether the part completes the codec write from the byte store alone, or latches the earlier high byte, is unknown; an AC'97 register read-back or a trace of the data register on a real card would settle it. `emu_ac97_read` (`0x3380`) has the same ready test (same failure message and `0xffff` result), stores the register number as a halfword to `0x1e` and returns a halfword load of `0x1c` (CPU address `+0x1e`) with no wait. Callers (IP35 `emu_dd.o`, all in the same object): `emu_create_subsys` writes register `0x00` (reset) with 0, `0x18` (PCM output volume) with `0x0808`, `0x1a` (record select) with 0, `0x0e` (microphone volume) with `0x8040`, `0x1c` (record gain) with 0 and `0x20` (general purpose) with `0x0200`, in that order, once at attach; `emu_set_ac97_analog_gain` writes `0x1c` and `0x02` (master volume); `emu_ac97_mute` reads register `0x02` and writes it back with bit 15 (mute) set, or cleared when called with 0 (bit 15 is in the high byte that the write routine does not store, see above), then records the flag in the subsystem record; `emu_set_device_params` rewrites `0x1a` with the left and right record-source fields (bits 10:8 and 2:0). The register numbers follow the AC'97 2.x register map (software expectation, reading of the object). The debug dump strings name a STAC97 codec's GPIO register, an AC'97 register
   link-down message, analog input and output, record select, record gain and record mic gain registers, and "voice"
   routines (`emu_voice_*`, `emu_init_efx`, `emu_wrefx`) that load an effects program.
 - **Inferred.** The part is the EMU10K2 of the Audigy. The hinv string for it is `Iris Audio Processor: version EMU revision %02X, number %d`,
@@ -35,6 +33,7 @@ Software expectation (public Linux `emu10k1` driver, Linux commit `db2ddb871435`
 | `0x0c` | INTE | interrupt enable bits |
 | `0x10` | WC | wall clock counter |
 | `0x14` | HCFG | hardware configuration (audio enable, auto-mute, joystick enable) |
+| `0x18` | A_IOCFG | Audigy GPIO and I/O configuration (the register the IRIX driver reads and modifies, below) |
 | `0x1a` | TIMER | timer terminal count |
 | `0x1c` | AC97DATA | 16-bit data for the AC'97 codec access |
 | `0x1e` | AC97ADDRESS | 7-bit codec register address; bit 7 reads the codec ready line |
@@ -72,7 +71,7 @@ Software expectation (Linux driver): the part is a PCI bus master. A page table,
 
 ## Byte order
 
-Software expectation (lane arithmetic from `emu_ac97_write`, above): the CPU is big-endian and the bridge window gives the byte at register `+0x1e` at CPU address `+0x1f`, the same arrangement the [ICE1724 page](../ice1724/README.md#windows-and-byte-lanes) documents. The registers are little-endian PCI registers; that is the Linux driver's assumption (software expectation).
+Software expectation (lane arithmetic from `emu_ac97_write`, above): the CPU is big-endian and the bridge window gives a byte at register offset `n` at CPU address `n ^ 3` and a halfword at `n ^ 2` (the byte at register `+0x1e` is at CPU `+0x1d`, the data register's low byte at `+0x1f`, the halfword at register `0x1e` at `+0x1c`), the same arrangement the [ICE1724 page](../ice1724/README.md#windows-and-byte-lanes) documents. The registers are little-endian PCI registers; that is the Linux driver's assumption (software expectation).
 
 ## Error behaviour
 
@@ -80,7 +79,7 @@ Software expectation (`emu_error_handler` `0x1c0`, registered with the bridge er
 
 ## Timing and ordering
 
-Software expectation (code read): `emu_ac97_write` polls bit 7 of the byte at `0x1e` before touching the codec and waits 25 microseconds after the write (above). Software expectation (Linux): the indexed access is always PTR then DATA; the Audigy IR-enable path holds delays of 500 and 100 microseconds between GPIO steps.
+Software expectation (code read): `emu_ac97_write` tests bit 7 of the byte at `0x1e` once before touching the codec, stores the address then the data byte, and waits 25 microseconds (above); `emu_ac97_read` stores the address and reads the data with no wait. Software expectation (Linux): the indexed access is always PTR then DATA; the Audigy IR-enable path holds delays of 500 and 100 microseconds between GPIO steps.
 
 ## Revision differences
 
