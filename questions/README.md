@@ -30,7 +30,7 @@ Ordered software-now list. Earlier steps unlock more entries, and each step name
 10. MACE records and registers: the Ethernet, serial and video attach routines and the calendar RAM writer's callers (the audio block at `0x304018` is settled in devices/mace/coverage.md). Settles MACE run-time pointers and calendar RAM spacing.
 11. IOC3 and IOC4: resolve the data relocations, read `plp_dma`, `plpintr`, `plp_reset`, `pciio_businfo_bus_speed_get`, `xide_pktDMA_start`, `xide_dma_init`, `xide_intr_clear`, and the IRIX PIO mapping flags. Settles the IOC3 UART lane (software half), the IOC3 tables, the IOC4 word at 0x24, the IOC4 ATA registers and the per-port tables.
 12. HEART: the PROM error dump, the PIU access and widget error tests of the stripped `ide.IP30`, and one search of every held image for the eleven registers the diagnostic table names. Settles HEART refused-access errors and HEART registers no held code reaches.
-13. Router: the callers of task `0xf` in `l1_command.o`. Settles the router scan-chain entry.
+13. Done: `l1_command.o` has no caller of task `0xf` (all its message tasks are 6 or 3); the scan service is reached only through `jtagio.a`, see devices/scan/README.md.
 14. Tools and inventories: write the Bedrock accessor seeds, rerun the scanner to check the scanner-fault items, and give the harness a way to read an object's data by gp. Settles the Bedrock, IOC3 and IOC4 inventory entries (both), the scanner faults, the harness limits and the scanner status note, which belongs in the tool notes.
 15. IP35 reset window, items 2 and 3 of the linked question: simulate the cache-staging routine against the cache-operation semantics, and read the remaining memory-configuration helpers.
 
@@ -205,7 +205,7 @@ Problems in the list, not fixed here.
   them; established: the command layout, the bit reversal, the iRouter framing, the address arithmetic and the L1 end (task `0xf` is the firmware's scan service,
   devices/scan/README.md). Unknown: which router state the selector `2*(port-1)` and `2*(port-1)+1` names, what the 128 bits
   hold, what the `state` values 0, 1 and 16 stand for, what the L1 routine at `0xffe7296c` shifts into which chain, and whether the router's JTAG controller registers (public `RR_LB_TO_L2`, `RR_L2_TO_LB`) are the
-  chip side of this path. Next: read the L1 routine at `0xffe7296c` and its callees in the 1.44.0 image.
+  chip side of this path. Next: read the L1 arms for operations `0x83` and `0x84` and the other operation arms of the routine at `0xffe7296c` in the 1.44.0 image (the routine's `0x88` arm is read; `l1_command.o` has no other sender of task `0xf`).
 - **DM8 board contents: sub-device ID, EEPROM image, part numbers.** *[settled-unknown; route: missing source: a published `lspci -vv` or EEPROM dump of a DM8, or an SGI parts list; no shipped file holds them]* `mad_create_subsys` (`mad_dd.o` `0x1e4`, 560 bytes) tests config `0x2e` against `0x3630` and
   `mad_set_eeprom` (`mad_dd.o` `0x2f54`, 280 bytes) copies a 19-byte EEPROM image into the controller, but the DM8's own values are not in any held file. Read: the code, the
   probe `1412:1724`, the SGI note naming the controller. Unknown: the real sub-vendor and sub-device values, the EEPROM bytes,

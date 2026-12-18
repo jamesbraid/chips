@@ -256,17 +256,16 @@ embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host o
 
 ## Open
 
-The open items are in [questions/README.md](../../questions/README.md): the meaning of the selector, the scan-chain
-state codes, the L2 controller, and whether `l1_command.o` sends anything to task `0xf` besides the `jtagio.a` path above
-(only that path was found; a relocation scan of `l1_command.o` for the task constant would settle it). What the selector chooses inside the router, the physical chain wiring and the reset and idle values of the chain are unknown;
-a router scan description (boundary-scan file or datasheet) or a read on a live router brick would settle them, and a read needs the repository owner's approval.
+- **`l1_command.o` and task `0xf`: answered, software expectation.** `l1_command.o` sends nothing to task `0xf`. Its 28 `sc_construct_msg` calls pass task 6 (27 sites) or task 3 (one, `sc_command_interp`; the table is `devices/l1/census/task-sites.tsv`), and none of its 30 `sc_open` source addresses carries a task field (`0x0ffff000`, `0x4ffff000`, or type, rack and bay fields shifted in with the low 12 bits zero). No immediate `0xf` is used as a task anywhere in the object. So the scan service is reached only through `jtagio.a`, as above. Read from a relocation-annotated disassembly of the object; the other IP35 kernel objects were not searched for a second sender.
+- **What the router selector chooses, the scan-chain state codes 0, 1 and 16, the physical chain wiring and the reset and idle values of the chain: unknown.** A router scan description (boundary-scan file or datasheet) would settle the selector, wiring and idle values; a read on a live router brick would too, and needs the repository owner's approval. The state codes are the kernel's own bookkeeping byte; the L1 arms for operations `0x83` (`0xffe72cc4`) and `0x84` (`0xffe72ef6`), which receive it, are not read, and reading them is the software route.
+- **The L2 controller's part in the path: unknown.** The held `mmscfw.bin` is the Origin 2000 rack controller, not the Origin 3000 L2; an Origin 3000 L2 firmware image would settle it.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [The command record](#the-command-record) and [reading one register](#reading-one-register-read_rr_reg-software-expectation): the tunnel has no register offsets, only selectors, opcodes and framing constants |
-| reset values | Not applicable: the page covers a message protocol, not a chip with registers; the router registers it reads are on [the router page](../router/README.md) |
+| reset values | Not applicable: the page covers a message protocol, not a chip with registers; the router registers it reads are on [the router page](../router/README.md). The scan chain's own reset and idle values are unknown ([Open](#open)) |
 | bring-up sequence | [Call chain](#call-chain-software-expectation) and [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation) |
 | interrupts | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader): the receive call and its time-out; no interrupt line is involved on the host side |
 | DMA and descriptor formats | [IRouter framing](#irouter-framing-software-expectation-from-the-writer-and-reader) (frame header, packet count, 1056-byte nodes) and [the command record](#the-command-record) |
