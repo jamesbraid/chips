@@ -21794,12 +21794,12 @@
 {"doc":"platforms/ip32/prom-firmware-keyboard.md#send-and-retry-established","grade":"named-only","row":104411,"section":"Send and retry (established)","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-keyboard.md#send-and-retry-established","grade":"named-only","row":104413,"section":"Send and retry (established)","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#signals-and-timeout-0x8100e240-to-0x8100e42c-established-for-the-signal-table","grade":"named-only","row":104499,"section":"Signals and timeout (`0x8100e240` to `0x8100e42c`; established for the signal table)","state":"To do"}
-{"doc":"platforms/ip32/prom-environment.md#review","grade":"named-only","row":104529,"section":"Review","state":"To do"}
+{"doc":"platforms/ip32/prom-environment.md#checks-against-the-shipped-image","grade":"named-only","row":104529,"section":"Checks against the shipped image","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations","grade":"named-only","row":104659,"section":"Identity values the PROM checks, and the board strap (software expectations)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#palette","grade":"named-only","row":104675,"section":"Palette","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":104743,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
-{"doc":"platforms/ip32/prom-environment.md#review","grade":"named-only","row":104745,"section":"Review","state":"To do"}
-{"doc":"platforms/ip32/prom-environment.md#review","grade":"named-only","row":104746,"section":"Review","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read","grade":"named-only","row":104743,"section":"Console input ring and raw output (inferred: not re-read)","state":"To do"}
+{"doc":"platforms/ip32/prom-environment.md#checks-against-the-shipped-image","grade":"named-only","row":104745,"section":"Checks against the shipped image","state":"To do"}
+{"doc":"platforms/ip32/prom-environment.md#checks-against-the-shipped-image","grade":"named-only","row":104746,"section":"Checks against the shipped image","state":"To do"}
 {"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":104750,"section":"Boot menu and monitor commands","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-arcs.md#the-restart-block-established","grade":"named-only","row":104765,"section":"The restart block (established)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#menu","grade":"named-only","row":104832,"section":"Menu","state":"To do"}
@@ -21865,7 +21865,7 @@
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":106432,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106437,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":106440,"section":"1. Checkpoints and the pollers","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":106441,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read","grade":"named-only","row":106441,"section":"Console input ring and raw output (inferred: not re-read)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":106444,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":106446,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106447,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -22049,7 +22049,7 @@
 {"doc":"","grade":"named-only","row":107292,"section":"","state":"To do"}
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":107295,"section":"Commands","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":107296,"section":"1. Checkpoints and the pollers","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":107297,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read","grade":"named-only","row":107297,"section":"Console input ring and raw output (inferred: not re-read)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":107300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":107304,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107306,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
