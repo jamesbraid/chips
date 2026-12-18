@@ -533,7 +533,7 @@ Software expectation only; no document held states the protocol.
   for its master sets it to restart the machine, and then spins (SRC; the self-looping store of bit 22 at PROM@0xbfc30b6c to PROM@0xbfc30b84). So one
   processor's write resets the machine as a whole, master included. Established that it is the whole-system soft reset
   for software purposes; the exact set of units HEART resets is unknown.
-- Bit 23 (`HM_COLD_RST`): no held program writes it ([reset-byte-order.md](reset-byte-order.md) section 1). Unknown.
+- Bit 23 (`HM_COLD_RST`): the public Linux restart and the 4.17 PROM's Odyssey bring-up set it ([reset-byte-order.md](reset-byte-order.md) section 2). Whether it resets both processors alike is unknown.
 - Resetting one CPU on its own: no held software does it and no bit in MODE selects a processor for a reset. The
   disable bits are the only per-processor MODE control. Unknown.
 
