@@ -1,7 +1,7 @@
 // @generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 dd337b722a18aa506d92493ec3e457f75fb4c706112d753ef3901e79e6b45bf1
+// input sha256 21e42f9426133fd50f9ac71ca37b16dbdd48acdf3e1856b03b56e890b05f2a6c
 // TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -572,7 +572,7 @@ pub mod gfx_detach {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30;
 }
-/// Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Software never touches this register in the code read, so access (established)
+/// Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM wr (established)
 pub mod inta_dest_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x38;
@@ -597,7 +597,7 @@ pub mod inta_dest_addr {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Software never touches this register in the code read, so access (established)
+/// Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM wr (established)
 pub mod intb_dest_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x40;
@@ -622,7 +622,7 @@ pub mod intb_dest_addr {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Software never touches this register in the code read, so acc (established)
+/// Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM (established)
 pub mod err_int_dest_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x48;
@@ -647,7 +647,7 @@ pub mod err_int_dest_addr {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_int_status). Software never touches this register in the code read, so access dir (established)
+/// Name and offset are the vendor header's definition (struct member ca_int_status). Linux never touches this register. Access r: inferred, because the S (established)
 pub mod int_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50;
@@ -1387,7 +1387,7 @@ pub mod mult_error_alias {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_first_error). Software never touches this register in the code read, so access di (established)
+/// Name and offset are the vendor header's definition (struct member ca_first_error). Linux never touches this register. Access rw: the SHub 1 PROM write (established)
 pub mod first_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x70;
@@ -2022,7 +2022,7 @@ pub mod crm_pkterr_type {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Software never touches this register in the code read, so (established)
+/// Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Linux never touches this register. Access rw: the SHub 1  (established)
 pub mod crm_pkterr_type_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x88;
@@ -2287,7 +2287,7 @@ pub mod crm_pkterr_type_alias {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Software never touches this register in the code read, so (established)
+/// Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Linux never touches this register. Access rw: the SHub 1  (established)
 pub mod crm_ct_error_detail_1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x90;
@@ -2392,7 +2392,7 @@ pub mod crm_ct_error_detail_1 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Software never touches this register in the code read, so (established)
+/// Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Linux never touches this register. Access rw: the SHub 1  (established)
 pub mod crm_ct_error_detail_2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x98;
@@ -2407,7 +2407,7 @@ pub mod crm_ct_error_detail_2 {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Software never touches this register in the code read, so access dir (established)
+/// Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Linux never touches this register. Access rw: the SHub 1 PROM writes (established)
 pub mod crm_tnumto {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xa0;
@@ -2432,7 +2432,7 @@ pub mod crm_tnumto {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_gart_err). Software never touches this register in the code read, so access direc (established)
+/// Name and offset are the vendor header's definition (struct member ca_gart_err). Linux never touches this register. Access rw: the SHub 1 PROM writes i (established)
 pub mod gart_err {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xa8;
@@ -2457,7 +2457,7 @@ pub mod gart_err {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_pcierr_type). Software never touches this register in the code read, so access di (established)
+/// Name and offset are the vendor header's definition (struct member ca_pcierr_type). Linux never touches this register. Access rw: the SHub 1 PROM reads (established)
 pub mod pcierr_type {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0;
@@ -2592,7 +2592,7 @@ pub mod pcierr_type {
         }
     }
 }
-/// Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Software never touches this register in the code read, so access di (established)
+/// Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Linux never touches this register. Access rw: the SHub 1 PROM write (established)
 pub mod pcierr_addr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb8;

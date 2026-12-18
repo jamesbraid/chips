@@ -65,7 +65,7 @@ trimmed, the internal arrays initialised), the error-interrupt set-up, and the P
 [the SHub 1 PROM page](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header) and
 [section 15.3](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read). The EFI core has no TIOCA register code; it reaches the bus through SAL calls and
 configuration cycles. The PROM writes `0x38`, `0x40`, `0x48`, `0x70`, `0x88` to `0xb8` and the arrays at `0x2_0000` and `0x3_0000`, which the kernel never touches; it does not write `0x28`, `0x30`, `0xe0`, `0xe8` or `0x200`.
-The PROM's initialisation code (a route listed under Questions) has now been read. It reads `0x08` and `0x10` before writing them but only to keep the bits it does not change, and tests nothing in them, so it gives no reset value.
+The PROM's initialisation code has been read. It reads `0x08` and `0x10` before writing them but only to keep the bits it does not change, and tests nothing in them, so it gives no reset value.
 
 ## Questions
 
@@ -74,7 +74,7 @@ The PROM's initialisation code (a route listed under Questions) has now been rea
 - Which Altix product carries a TIOCA (graphics, an AGP slot): [PIC versus TIO by product](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product).
   The error interrupt name in the interrupt header is a TIOCA-specific vector, so the platform expected the chip in the field.
 - The provider's 48-bit direct check compares the whole AGP DMA extension word shifted right 20 with the target's upper node bits, so on that path bit 28 and the bits above 35 must read as zero. That makes the header's 16-bit node-id span the likelier error and the bit 28 name the lesser claim. The provider's comment says the upper node bits come from a register's bits [5:0], a six-bit field like the PCI extension's `upper_node_offset`, which agrees with a narrower field and does not place it (bits 25:20 would fit the bit 28 name and the unused 27:26). The check cannot tell the two readings apart on its own: a genuine bit 28 would also fail it. Grade: inferred; only a TIOCA register specification settles it.
-- Reset values are **unknown** for every register: neither the header nor the provider states one, and the provider's only reads of a register are read-modify-writes and the 48-bit direct check, none of which looks at a power-on value. The Prism kernel's copy of the provider was read with Ghidra (see Review) and agrees with the source; it adds no reset value. Routes not yet tried: the TIO AEGIS Programmers' Reference, which is not held. The SNPROM initialisation code has since been read (see the section above) and gives none.
+- Reset values are **unknown** for every register: neither the header nor the provider states one, and the provider's only reads of a register are read-modify-writes and the 48-bit direct check, none of which looks at a power-on value. The Prism kernel's copy of the provider was read with Ghidra (see Review) and agrees with the source; it adds no reset value. The SHub 1 PROM initialisation code has been read (see the section above) and gives none. Route: the TIO AEGIS Programmers' Reference, which is not held (Library search 2026-12-13), or a read of an unwritten register on real hardware (needs the owner's approval).
 
 ## Access (registers.toml `access`)
 
@@ -86,10 +86,14 @@ The header gives no direction. What the code read supports:
 | `int_status_alias`, `mult_error_alias` | rw | write established, clear-on-write inferred | the provider writes the one bit it wants cleared before unmasking GART fetch errors; readability unknown |
 | `gart_aperature`, `gart_ptr_table` | rw | write established, read unknown | written once each at GART setup |
 | `agp_dma_addr_extn` | rw | read established, write unknown | read by the 48-bit direct path |
-| `id`, `status1`, `status2` | r | inferred | named as identification and status words; no code touches them |
-| every other register | rw | unknown | no code read touches it; rw is the widest access, not a finding |
+| `id` | r | inferred | named as the identification word; Linux never reads it, the SHub 1 PROM reads it |
+| `status1`, `status2` | r | inferred | named as status words; no code touches them |
+| `int_status` | r | inferred | the SHub 1 PROM reads bit 0; the clear is the alias |
+| `inta_dest_addr`, `intb_dest_addr`, `err_int_dest_addr`, `first_error`, `crm_pkterr_type_alias`, `crm_ct_error_detail_1`, `crm_ct_error_detail_2`, `crm_tnumto`, `gart_err`, `pcierr_addr` | rw | software expectation (write); read unknown | only the SHub 1 PROM touches them, by writing; rw is the widest access |
+| `pcierr_type` | rw | software expectation | the SHub 1 PROM writes it and reads bits 49:40 after an error |
+| every other register | unknown | unknown | no code read touches it |
 
-The 24 untouched registers have access `unknown` in `registers.toml` and the generated headers. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
+The 12 registers nothing touches have access `unknown` in `registers.toml` and the generated headers. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
 
 ### Access widths (software expectation)
 

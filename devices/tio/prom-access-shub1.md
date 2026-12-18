@@ -242,6 +242,7 @@ config address `window | 0x101_0000 | func << 8 | reg` (bus 0; `0xffb7b520`); a 
   prints "unexpected ca_pcierr_type" and goes on; then `0xb0` := 0, `0x58` := 1, `0xb8` := 0 and the read value is forced to all ones. An absent function therefore
   tolerates either a master abort with `int_status[0]` set, or a plain `0xffff` read with no error.
 - A vendor ID of `0xffff` is skipped; 0 prints "bogus vendor id" and a debug dump.
+- Whether the PROM also reads the header type (configuration offset `0x0e`) and writes the interrupt line (`0x3c`) as single bytes is **unknown** here: this page lists no 1-byte configuration access. Route: read the listing of `tioca_pci_init` (`0xffb7a680`) for byte loads and stores to those two offsets.
 
 Then BAR sizing and placement (writes `0xffffffff`, reads the size, writes the assigned address; pools memory `0xc0000` size `0x40000`, memory `0x100000` size
 `0xfff00000`, I/O `0x1000` size `0xefff`), the expansion ROM likewise, command register (offset 4) := 7 and status (offset 6) := 0 when every BAR fit.
@@ -296,7 +297,7 @@ Revision and closest NASID sit where Linux's `struct tioca_common` expects `ca_r
 | 11 | `0xb000_be18` (8-byte read, address `0x8000_0008_b000_be18 \| NASID << 38`) | `tio_init` tests the whole word `== 0xf`; the widget scan tests `word & 0xf == 0xf`; any other value skips the CX path. Leave 0 unless a CX bitstream is modelled (all-ones would pass the scan's test). Linux calls this credit count `== 0xf` `bitstream_loaded`; that it means an FPGA port exists is inferred | software expectation (access), inferred (meaning) |
 | 12 | TIOCA only when the L1 slot letter is `l`, `^` or `b` and the klconfig TIOCA record's revision byte is 2 or more | otherwise "ignoring board type" and no TIOCA | software expectation |
 | 13 | TIOCA block, offsets `0x08 0x10 0x50 0x58 0x68 0x70 0x78 0x88 0x90 0x98 0xa0 0xa8 0xb0 0xb8`, window `+0x2_0000..+0x3_ffff` | read/write 8-byte storage (0x50 reads bit 0 for an error) | software expectation |
-| 14 | TIOCA config window `base + 0x101_0000 + func << 8 + reg` | PCI function 0 (and further functions when multifunction): vendor ID read as 2 bytes; absent function: `0xffff` (with or without `int_status[0]` and `pcierr_type` bit 47) | software expectation |
+| 14 | TIOCA config window `base + 0x101_0000 + func << 8 + reg` | PCI function 0 (and further functions when multifunction): vendor ID read as 2 bytes by `ca_discover` (`tioca_pci_init` reads the vendor and device word as 4 bytes, section 15.3); absent function: `0xffff` (with or without `int_status[0]` and `pcierr_type` bit 47) | software expectation |
 | 15 | TIOCA `0x38 0x40 0x48 0x78` (`0x38`/`0x40` from `tioca_intr_alloc`, `0x48`/`0x78` from the error-interrupt init) | stores accepted | software expectation |
 | 15a | TIO interrupt slots `0x9000_1080 + 0x100 i`, `0x9000_1800 + 0x80 i`, i = 0 to 7 (reads at all eight on every allocation; zero reads mean free) and trigger `0x9000_1000 + 0x100 i` | 8-byte read/write storage; a write to the trigger register is what a bridge's interrupt address targets | software expectation (access), inferred (trigger) |
 | 16 | I/O window `base + 0x300_0000` | reads and writes through `tioca_pio_safe` with the rev 1 or 2 `0xb000_8100` bracket | software expectation |
