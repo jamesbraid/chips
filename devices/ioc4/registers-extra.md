@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc4/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c76a9ebe973b864f75d3bd181dbaa7e4ea1a9a32767fda897711641d5807f1b2 -->
+<!-- input sha256 c0e79e441f8ec3b4370b2ba036414fadddf4e2e9c286dfeab83c545126f5d413 -->
 
 # IOC4 registers outside the census
 
@@ -305,10 +305,10 @@ Control byte of a transmit ring entry; one per data byte. Value 0 is an invalid 
 | `INT_OUT_MODE_TOGGLE` | 0x70000 | established |  | Mode 7 in place: toggle the output every COUNT plus 1 ticks. The Linux driver runs this as a square wave of known period to measure the PCI clock. |
 | `INT_OUT_VALUE` | 0x80000000 | established |  | Bit 31: the current output value. Readable, and the Linux driver polls it to time the square wave. |
 | `KM_CSR_AUX_CLOCK_LINE` | 0x200 | established |  | Bit 9: auxiliary (mouse) clock line state (OpenBSD IOC3_KBC_STATUS_AUX_CLOCK, Linux KM_CSR_M_CLK). |
-| `KM_CSR_AUX_DATA_LINE` | 0x100 | established |  | Bit 8: auxiliary (mouse) data line state (OpenBSD IOC3_KBC_STATUS_AUX_DATA, Linux KM_CSR_M_DATA). An earlier version placed this at bit 5; both public headers put bit 5 on the keyboard clock line. |
+| `KM_CSR_AUX_DATA_LINE` | 0x100 | established |  | Bit 8: auxiliary (mouse) data line state (OpenBSD IOC3_KBC_STATUS_AUX_DATA, Linux KM_CSR_M_DATA). |
 | `KM_CSR_AUX_WRITE_PENDING` | 0x2 | established |  | Bit 1: auxiliary (mouse) transmit pending. Same rule as bit 0. |
 | `KM_CSR_IDLE_B_15_14` | 0xc000 | inferred |  | Bits 15:14: state-machine idle flags, by name only. No driver relies on them. |
-| `KM_CSR_KBD_CLOCK_LINE` | 0x20 | established |  | Bit 5: keyboard clock line state (OpenBSD IOC3_KBC_STATUS_KBD_CLOCK, Linux KM_CSR_K_CLK). An earlier version placed this at bit 8; both public headers put bit 8 on the auxiliary data line. |
+| `KM_CSR_KBD_CLOCK_LINE` | 0x20 | established |  | Bit 5: keyboard clock line state (OpenBSD IOC3_KBC_STATUS_KBD_CLOCK, Linux KM_CSR_K_CLK). |
 | `KM_CSR_KBD_DATA_LINE` | 0x10 | established |  | Bit 4: keyboard data line state. Both public drivers name it as a status bit (OpenBSD IOC3_KBC_STATUS_KBD_DATA, Linux KM_CSR_K_DATA). |
 | `KM_CSR_KBD_WRITE_PENDING` | 0x1 | established |  | Bit 0 of the keyboard and mouse control word: keyboard transmit pending. A written byte stays pending until the transmit completes. |
 | `KM_CSR_LAST_WRITE_LINE_B_3_2` | 0xc | inferred |  | Bits 3:2: line control of the last write, by name only. Whether the chip sets or clears them is unknown. |
