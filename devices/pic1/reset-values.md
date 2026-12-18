@@ -47,8 +47,7 @@ So, on the continuing path, the first PIC1 register store is the `dabr` probe at
   code never sets bit 15; the graphics scans do. The PROM therefore makes no assumption about the previous state of any `cpuctrl` bit. **Software expectation [binary]**; it gives no reset value.
 - **The flush read.** The PROM follows its PIC1 stores with a `cpuctrl` load, and on the zero path the first such load (`0xbfc00258`) comes before any store to `cpuctrl`. It must complete without a bus error from reset. **Inferred**: no document
   states it; a read that raised a bus error would enter the exception vector at that instruction.
-- **`sysid` and `mode`.** Read-only registers that report the board's straps. Their values are board constants, not reset defaults. The schematic's sheet 8 is not held in the Library (searched by number and title),
-  so which pins feed them is **unknown**. (Sheet 8, the PIC1 sheet, is now readable in the Library's scan of the schematic: it shows `CPU.FPPRES-` entering PIC1 but no pin I could identify as a `mode` or revision strap.)
+- **`sysid` and `mode`.** Read-only registers that report the board's straps. Their values are board constants, not reset defaults. Sheet 8, the PIC1 sheet, in the Library's scan of the schematic shows `CPU.FPPRES-` entering PIC1 but no pin identifiable as a `mode` or revision strap, so which pins feed them is **unknown**; a pin list for U76 (not held) or a probe of the board would settle it.
 
 ## Register by register (2026-12-09)
 
@@ -94,5 +93,5 @@ state the first instructions depend on.
 
 - Every writable register's value at reset. Route: the `hinv`-style "reset configuration" text of a hardware manual for PIC1 (none held), or a physical read-only dump at power-on of a register the PROM provably writes
   late (needs the owner's approval and a plan that avoids `parity_clear`, `gdma_start` and `vme_rmw`).
-- Why the PROM reads byte 0 of `dabr` back before it has written `cpuctrl` (see the table below). Route: none in held software.
+- Why the PROM reads byte 0 of `dabr` back before it has written `cpuctrl` (see "The `dabr` byte probe" above). Route: none in held software.
 - Whether `refresh_timer` and the GIO slot registers need any programming on hardware. Route: the GIO specification's arbiter section for an Indigo option card, not held beyond chapter 2.

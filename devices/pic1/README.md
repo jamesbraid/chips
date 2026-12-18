@@ -21,7 +21,7 @@ no directory for this board; the only names in it that mention the board are an 
 | the same media, `stand/ide` built from `IP12diags` | stripped ECOFF programs; the Indigo one is `hw_field.ide` (package entry `ide.CPUBOARD=IP12+GFXBOARD=LIGHT+GFXBOARD=EXPRESS`), the Personal IRIS one `mg_field.ide`. They test PIC1 directly: register patterns, parity, DMA, memory banks. [binary] | `hw_field.ide` sha256 `5979f153...3ff4c`, `mg_field.ide` sha256 `f75b7ca5...36843` |
 | PROM 4.0.1 Rev C, part 070-8088-xxx, 256 KiB | the start-up code. [binary] | `.bin` sha256 `00b95651...54c01`; its `.u56` twin is the same data with every byte pair swapped |
 | PROM 4.0.1 Rev D, part 070-8088-002, 256 KiB | the same constants and probe loop at shifted addresses; the access counts differ (`sysid` 8 in Rev C, 7 in Rev D), so the rest is not compared instruction by instruction (below). [binary] | only a `.u56` dump is held; swapped, sha256 `3d1abc6a...da294` |
-| PROM 070-8086-002, "Rev C GR1/GR2/LG1, Feb 14 1992" | a 512 KiB file whose first 256 KiB is a PROM of the same family (the rest is mostly erased); its PIC1 accesses differ from Rev C's (see the bring-up sequence). [binary] | sha256 `5fdc6b65...f6659` |
+| PROM 070-8086-002, "Rev C GR1/GR2/LG1, Feb 14 1992" | a 512 KiB file whose first 256 KiB is a PROM of the same family (the rest is mostly erased). It is the 4D/30 and 4D/35 workstation PROM ([IP12 page](../../platforms/ip12/README.md)), which is why its PIC1 accesses differ from Rev C's (see the bring-up sequence). [binary] | sha256 `5fdc6b65...f6659` |
 | HP-1 CPU board schematic 032-8044-003, revision C, 31 Oct 1991 | sheet 8 is PIC1 (U76) pin by pin; sheets 3, 6, 7, 9 to 13, 16, 21, 22 for what it connects to. [public] | |
 | GIO bus specification 1.1, chapter 2 (6 May 1992) | the two slot configuration registers (2.11.2), the PIC as the GIO arbiter (2.1, 2.12). [public] | |
 | NetBSD sgimips `dev/picreg.h`, `dev/pic.c`, `sgimips/machdep.c`, `sgimips/arcemu.c` (checkout 07004b2a) | register and bit names, defaults, board-id decode, observed hardware quirks. [public] | |
@@ -50,7 +50,7 @@ PIC1 is one gate-array part, U76, with these groups of pins. This is the only so
   the graphics board for its DMA.
 - VME: the Personal IRIS's VME interface (`VME.AS`, `DS0`, `DS1`, `WRITE`, `BG3IN`, ... and outputs such as `/VME.DTACKOUT`, `/VME.BERROUT`), pulled up or left open on the Indigo, which has no VME. The
   VME-only parts of the register map (the SYSRESET, arbiter and read-modify-write items, `parity_error.vme`) belong to the 4D/3x use.
-- Which board pins feed the `mode` straps and the `sysid` revision and strap bits is unknown: the schematic's printed pin list for U76 (sheets 3 and 8, not held in this checkout) is the route, and a probe of the pins on a board would settle it.
+- Which board pins feed the `mode` straps and the `sysid` revision and strap bits is unknown: sheet 8 shows `CPU.FPPRES-` entering PIC1 but no pin identifiable as a strap. A pin list for U76 (not held) or a probe of the pins on a board would settle it.
 - Not PIC1: sheet 6 ("DBC" in the table of contents, "Cache Parity Debugger" on the sheet) is two DBG2 parts marked "not stuffed". There is no separate data buffer controller on this board.
   Sheet 7 is a set of FCT373 latches, the "read buffer" between the GIO data bus and the CPU, enabled by `CPU.LATCHEN` from PIC1 and `CPU.XEN-` from the CPU.
 
@@ -61,7 +61,7 @@ Physical `0x1fa00000` plus the offset; every register is a 32-bit word. Where th
 | Offset | Name | Access | What | Grade |
 |---|---|---|---|---|
 | `0x00000` | `cpuctrl` | rw | board control: refresh, endianness, refill, graphics DMA interrupt and sync, VME bits, parity enable and write-bad-parity, watchdog, graphics reset | established (software expectation: all sixteen bits named by the header; PROM, kernel and diagnostic use most) |
-| `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive | established (software expectation, read-only) |
+| `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive. The PROM reads it once (`0xbfc15a20`) for its start-up banner, which prints a refill size from bits 1:0 and from bits 3:2; how it decodes them has not been traced here, and a disassembly of the Rev C image from `0xbfc15a20` would settle it | established (software expectation, read-only) |
 | `0x00008` | `sysid` | r | FPPRES- pin (set means no FPU), graphics DMA error and done, VME read-modify-write, chip revision | established (software expectation: bit 0 sense from kernel and diagnostic; bit 5 from the header alone) |
 | `0x10000`, `0x10004` | `memcfg0`, `memcfg1` | rw | four 16-bit bank descriptors | established (software expectation) |
 | `0x10100` | `refresh_timer` | w | write-only refresh timer | inferred (header: write-only; unused by held code) |
@@ -100,7 +100,7 @@ A model must give this sequence its expected answers. Rev C addresses:
 8. Later, `gio_burst` ← 1 and `gio_delay` ← `0xf2` (`0xbfc00f1c`), then a refresh-speed bit chosen by `rev`: 1 sets bit 7, 2 sets bit 6 (`0xbfc00f5c`, `0xbfc00f78`). The VME arbiter bit is cleared on the Indigo
    (`0xbfc0a76c`) and `cpuctrl` bit 10 is set once more (`0xbfc0a7e0`).
 9. Graphics: `cpuctrl` bit 15 low, a delay (5 µs at `0xbfc05f30`, 10 µs at `0xbfc1faa0`), bit 15 high.
-10. Graphics DMA (`0xbfc06e64`): address & `0x1fffffff` to `dabr`, zero to `gdma_start`, poll `sysid` bit 3.
+10. Graphics DMA (`0xbfc06e64`), only when a GR2 board answers (the PROM's GR2 power-on DMA test; an Entry board never reaches it, see [the GR2 page](../../platforms/ip12/graphics-gr2.md#the-proms-graphics-power-on-test)): address & `0x1fffffff` to `dabr`, zero to `gdma_start`, poll `sysid` bit 3.
 
 The Rev D image carries the same constants (`0x3c020f00`/`0x34420f10` for the first bank word, the `0x3366cc99` probe pattern, the `0xc00` store) at shifted addresses; its probe loop was read and is the same as Rev C's. The 070-8086-002 image carries the same constants, but its bring-up does not match Rev C's: it has no `dabr` access at `0xbfc00200`-`0xbfc002a0`, and it starts with a `parity_clear` store and then the `0xc00` store. The three images
 do not make identical accesses: a scan of `0x1fa0xxxx` immediates finds a `sysid` access count of 8 (Rev C), 7 (Rev D) and 8 (070-8086-002), so the rest was not compared instruction by instruction.
@@ -121,7 +121,7 @@ a 64 MiB one and reports 32 MiB at most. A second routine (`0xbfc02e50`, `0xbfc0
 
 **Placement [binary, software expectation].** `0xbfc00b30` places banks from physical 0 in order of decreasing size: it walks sizes 64, 32, 16, 8, 4 MiB; for each size, every bank of that size gets the next base,
 and the base advances by the size. Absent banks keep `0x3f`. So memory is contiguous from 0, largest bank first. `0xbfc00c7c` then reads both words and returns the highest base plus size as the memory top.
-The PROM keeps its stack and data at physical `0x380000` to `0x3fffff` (the header's memory layout agrees). The IRIX 5.3 kernel only reads the registers (`szmem`); it never rewrites them.
+The PROM keeps its stack and data at physical `0x380000` to `0x3fffff` (the header's memory layout agrees). Physical `0x10000000` and above is the Personal IRIS VME window area ([IP12 address map](../../platforms/ip12/README.md)), so a bank placed at or beyond 256 MiB would collide with them (**inferred**; the PROM never places one there). What happens when two valid descriptors overlap, or when a descriptor reaches into that area, is **unknown**: no held software programs one, and a write of overlapping descriptors on a board, then reads at the shared addresses, would settle it. The IRIX 5.3 kernel only reads the registers (`szmem`); it never rewrites them.
 
 **Boards.** Three sockets of banks are wired (sheets 10 to 12): up to 96 MiB with 32 MiB banks [public: schematic sheets; the 32 MiB limit is the PROM's]. Bank 3 exists in PIC1's registers, in the PROM's sizing
 loop and in the diagnostic's four-bank pictures, but no socket answers its select.
