@@ -78,7 +78,7 @@ offset = 0x330
 access = "r"
 width = 64
 grade = "established"
-doc = "Offset established; role inferred. From the 2.4.18 patches of April 2002 the kernel's I/O write barrier reads this register for a processor on Synergy 0 (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the value is zero, after first reading the Bedrock revision register. The code comment calls the polled thing the Bedrock PIO write status register, and the macro names are GBL_PERF_A/B. The loop therefore implies the register reads nonzero when the processor's earlier uncached stores have drained, but the comment says 'clear', so the polarity is unsettled. Which bits carry that, and what the name's 'perf' means, is unknown."
+doc = "Offset established; role inferred. From the 2.4.18 patches of April 2002 the kernel's I/O write barrier reads this register for a processor on Synergy 0 (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the value is zero, after first reading the Bedrock revision register. The code comment calls the polled thing the Bedrock PIO write status register, and the macro names are GBL_PERF_A/B. The loop exits on nonzero (software expectation). The comment says 'clear', most likely meaning the pending-write state has cleared, so nonzero is the done state (inferred, by analogy with the SN2 loop that polls a SHub write-status register). Which bits carry that, and what the name's 'perf' means, is unknown; a Synergy specification, or a hardware read around a write known to be outstanding, would settle it."
 
 [registers.gbl_perf_b]
 offset = 0x338

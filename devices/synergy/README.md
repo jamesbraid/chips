@@ -31,8 +31,7 @@ stated. The chip's role, placement and the platform around it are in
 
 The only bring-up code held is SGI's simulator fake PROM. Per Synergy it writes all ones to the eight vector-mask
 registers, then `FSB_CONFIG` with `(nasid << 16) | (synergy << 9)`; the order and where this sits among the other node
-setup is in [fake-prom.md](../../platforms/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (software expectation as a software
-expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
+setup is in [fake-prom.md](../../platforms/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (software expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
 the A (slot 0) or B (slot 1) mask register and clearing it in the other, as
 [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) describes. What a real
 PROM did, and whether the L4 needed initialising first, is unknown.
@@ -108,7 +107,7 @@ unconfigured Synergy.
 ## Revision differences
 
 Unknown: no Synergy revision, part number or ID register is known; the Linux code for v2.5.0 through v2.5.72 uses one
-register set, with the 2.4.16 and 2.4.18 patch series adding `0xae0`, `0x330` and `0x338`; would be settled by a Synergy
+register set, which lacks `0xae0`, `0x330` and `0x338` (the 2.4.16 and 2.4.18 patch series add them); would be settled by a Synergy
 specification or a PROM image that reads an ID.
 
 ## Errata and driver workarounds
