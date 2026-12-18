@@ -2,17 +2,17 @@
 
 Question. A model run of the Prism boot logged 43 accesses to the PIC window as unsupported: `+0x08`, `+0x20`, `+0x120`, `+0x200` to `+0x218` and `+0x290`. What does the PROM do with each row, which of the Altix 330, Altix 350 and Prism serve that row, and what does it mean for a PIC model that other machines share?
 
-**Image and method.** `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`). Every address below was read in an `ia64-linux-gnu-objdump` listing of the same bytes (`-D -b binary -m ia64 --adjust-vma=0xffa00000`); nothing was run and no hardware was read. The row table, the `+0x290` chain and the Device-register bit operations are on [the PIC page](README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer); this page re-reads them, corrects the `+0x20` row, and adds the machine split. Linux half: linux-sn2 tag `v7.3-rc3-epic1-sn2-gpu` (`69571599c577`).
+**Image and method.** `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`). Every address below was read in an `ia64-linux-gnu-objdump` listing of the same bytes (`-D -b binary -m ia64 --adjust-vma=0xffa00000`); nothing was run and no hardware was read. The row table, the `+0x290` chain and the Device-register bit operations are on [the PIC page](README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer); this page gives the exact `+0x20` bit operations and the machine split. Linux half: linux-sn2 tag `v7.3-rc3-epic1-sn2-gpu` (`69571599c577`).
 
 **Grades.** *established*: read in the listing. *software expectation*: what the PROM or Linux needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. The per-head counts come from one model run and are model behaviour, not hardware.
 
 ## Answer in short
 
-Which rows must read 0: only `+0x290` (`rrb_status`) must read 0 for a freed read-response buffer, or the PROM waits for ever (established). `+0x08` (`wid_stat`) may be any value; bit 33 clear means conventional PCI. `+0x20` (`control`), `+0x120` (`intr_device`) and `+0x200` to `+0x218` (`device[0..3]`) are plain 64-bit storage that returns what was written. Details, the exact bit operations and which machines serve each row follow.
+Only `+0x290` (`rrb_status`) must read 0 for a freed read-response buffer, or the PROM waits for ever (established). `+0x08` (`wid_stat`) may be any value; bit 33 clear means conventional PCI. `+0x20` (`control`), `+0x120` (`intr_device`) and `+0x200` to `+0x218` (`device[0..3]`) are plain 64-bit storage that returns what was written. Details, the exact bit operations and which machines serve each row follow.
 
-## 1. What changed from the earlier row table
+## 1. The `+0x20` sequence
 
-The earlier table gives `+0x20` as "W, value `0xaf00400f`". That value is what the model's register held after the PROM's read-modify-write, not a constant the PROM stores. The accessor chain in `pic_attach2` (`0xffb6d9c0`) is a read, a series of mask operations on the value read, and a write (established):
+The model run's write to `+0x20` was `0xaf00400f`. That is what the model's register held after the PROM's read-modify-write, not a constant the PROM stores. The accessor chain in `pic_attach2` (`0xffb6d9c0`) is a read, a series of mask operations on the value read, and a write (established):
 
 | Step | Address | Operation on the 64-bit value read |
 |---|---|---|
@@ -27,7 +27,7 @@ The earlier table gives `+0x20` as "W, value `0xaf00400f`". That value is what t
 | bit 21 | `0xffb6e536` | AND `0xffffffffffdfffff`: cleared |
 | write | `0xffb6e55c` (call `0xffab41f0`) | `pcireg_control_set` |
 
-The revision tested is the low nibble of a word in the bus record: the one at `+0xc0` when the record's chip-type halfword (`+0x34`) is 2 (a PIC), at `+0xc4` otherwise (`0xffb6e476`, `0xffb6e4e6`). That it is the PIC's own identification revision is inferred from the packing in the TIOCP path, not read for the PIC. Every other bit is whatever the register held: the `0x0f00400f` part of the earlier value (bits 27:24, 15:12 = 4, bits 3:0) was the model's.
+The revision tested is the low nibble of a word in the bus record: the one at `+0xc0` when the record's chip-type halfword (`+0x34`) is 2 (a PIC), at `+0xc4` otherwise (`0xffb6e476`, `0xffb6e4e6`). That it is the PIC's own identification revision is inferred from the packing in the TIOCP path, not read for the PIC. Every other bit is whatever the register held: the `0x0f00400f` part of the run's value (bits 27:24, 15:12 = 4, bits 3:0) was the model's.
 
 What the PROM therefore needs of `+0x20` is a 64-bit register that returns what was written. It does not read it back after the write (the next accesses are the interrupt and Device set-up). Bit 31 (`par_en_ate`) and bit 29 (`par_en_req`) are PIC-header names; a mask that drops them loses nothing the PROM tests, but loses the value a later read-modify-write by the PROM, Linux or the EFI would see (Linux touches only bit 21, `PCIBR_CTRL_PAGE_SIZE`, in `pcibr_bus_fixup`).
 
@@ -77,4 +77,4 @@ What each row asks of a model, and what a change could break on the other users 
 - **Which letter the Altix 330's and the Prism's L1 sends for the PIC's board.** Route: a captured `0x0013` reply (needs a real machine), or the ARM L1 1.62.1 handler for each brick family in the sysco repository.
 - **Whether the Prism deskside has a PIC at all.** Route: a boot log of a deskside (the 2019 public logs do not say which shape), or the deskside's board photograph or parts list.
 - **Why head 1 reads `+0x290` 16 times and head 0 10 times.** Route: count `do_pcibr_rrb_free` iterations for the slot ranges `pic_attach2` passes each head.
-- **Reset values of every row.** No source states them; the PROM relies on `+0x290` reading 0 and on `+0x08` carrying a real mode bit (inferred). Route: a PIC specification or a hardware read, which needs the owner's approval.
+- **Reset values of every row.** No source states them. The one reset-relevant dependency is `+0x290` reading 0 when no read is outstanding (established above); `+0x08` bit 33 reports the bus mode, and how the chip senses it is unknown ([facts page](facts-outside-census.md#pci-or-pci-x-mode-of-a-head-and-where-software-reads-it)). Route: a PIC specification or a hardware read, which needs the owner's approval.

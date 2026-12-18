@@ -40,8 +40,8 @@ are what the instructions do). The kernel's PIC path accesses every register as 
 (`ld`/`sd`). So does the IP35 PROM's interrupt-clearing routine on its PIC branch (software expectation). The PROM's
 bridge diagnostic is the exception: it does 32-bit loads and stores at the low-word addresses (8n+4) of
 registers, see "PROM bridge diagnostic" below. The census rows for those sites are under `?` (chip not named).
-The PROM's other 32-bit stores, at +0x10c, +0x114 and +0x12c in the interrupt-clearing routine, belong to a
-non-PIC path (see Reset expectations).
+The PROM's other 32-bit stores in the interrupt-clearing routine, at +0x10c and +0x114, belong to a
+non-PIC path; its 32-bit store of zero to +0x12c is in the return's delay slot and runs on both paths (see Reset expectations).
 
 **Device registers (`+0x200` to `+0x218`) on any PIC, including the second and third PIC of an IX-brick or the one behind widget 0xb on a Tezro.** The IRIX
 kernel's accessors (`device_set`, `device_get`, `device_bit_set`, `device_bit_clr`) read and write the whole 64-bit doubleword at `+0x200 + 8n`, never
@@ -440,7 +440,7 @@ vendor driver's flag routine and what public software sets; no PIC specification
   `9f613a321ea03fb91bd9947cca7dda2888ccb447`, `arch/mips/pci/pci-sgipic.c` line 257 sets bit 19 and coherent on each PIC
   slot, line 226 sets address bit 55, and the PCI-ID fixup at line 432 clears bit 19 for the IOC3. Mainline Linux
   `arch/mips/pci/pci-ip27.c` sets bit 19 on every Bridge slot (line 263 in the `linux-ip35` tree) and clears it for the
-  IOC3. OpenBSD `2df91d80c104636deeef8124252ddd5951b55fbf`, `sys/arch/sgi/xbow/xbridge.c` lines 2456 to 2467, sets
+  IOC3. OpenBSD (pinned `openbsd` tree `7011342f6a72`), `sys/arch/sgi/xbow/xbridge.c` lines 2456 to 2467, sets
   bits 20 and 19 on every device except IOC3, IOC4 and RAD1, and clears both for those three. The pattern is the
   same everywhere: ordinary little-endian cards get the swapper on, SGI's own big-endian-aware IOC chips get it off.
   None of these ran with the level inverted, and none states the sense in words, so they cannot by themselves rule
@@ -701,8 +701,7 @@ listed bits). The attach itself writes: `+0x110` 0x7f, `+0x120` 0x6db6db, `+0x11
 The IP35 PROM routine at 0xc00000001fc41f38 (read in full, 0xc00000001fc41f38 to 0xc00000001fc41fb4) clears the interrupt registers before the
 kernel runs, and it has two paths on the identification word. For parts 0xd102 and 0xd112 with manufacturer 36 it
 stores 64-bit zero to `+0x108` and 64-bit all-ones to `+0x110` (software expectation). Only for any other part does it use
-the 32-bit stores at `+0x10c`, `+0x114` (0xffff) and `+0x12c` (true of that routine only: the bridge diagnostic below does 32-bit accesses on the PIC path). So the census rows of the PROM `sw` stores at those
-three offsets belong to a Bridge-family path, not to the PIC: the scanner assigned them to the PIC because it kept the part-number
+the 32-bit stores at `+0x10c` and `+0x114` (0xffff); a 32-bit store of zero to `+0x12c` sits in the delay slot of the common return, so it runs on the PIC path too (true of that routine only: the bridge diagnostic below does 32-bit accesses on the PIC path). So the census rows of the PROM `sw` stores at `+0x10c` and `+0x114` belong to a Bridge-family path, not to the PIC, and the `+0x12c` row is shared: the scanner assigned them to the PIC because it kept the part-number
 variant after the manufacturer check failed, and it missed the PIC stores because the PROM image was split after each
 return. Both are fixed: a failed manufacturer check withdraws the variant and routines are cut by control flow, so the
 census now has the 64-bit PIC stores under `pic` and the 32-bit stores under `probe?` (chip not named). The register table's `4,8` widths for
@@ -717,9 +716,10 @@ The routine that prints the "Running %s diag (Bridge base = 0x%08x)" start messa
 did not follow, so none of these sites were in the census. Read in full, 0xc00000001fc4ca98 to 0xc00000001fc4cfcc:
 
 - It reads the identification word (+0x4) through a helper that accepts parts 0xc002, 0xd002, 0xd102 and 0xd112
-  and prints a warning for any other. Only 0xc002 gets an extra check (control word +0xc, bit 5). The path
+  and prints a warning for any other. Only 0xc002 gets an extra check (control word +0xc, bit 5). The sequence
   below does not branch on 0xd102 or 0xd112, so a PIC that reaches it runs the same sequence as a Bridge
-  (established for the code). Which mode word a PIC gets is under "What the PROM expects in the Device registers" above.
+  (established for the code); only the register compares before it, when mode bit 0x40 is clear, differ by part
+  ([facts-outside-census.md](facts-outside-census.md#reset-values-bridge_sanity-expects)). Which mode word a PIC gets is under "What the PROM expects in the Device registers" above.
 - Every access is a 32-bit `lw`/`sw` at an address of the form 8n+4, the low word of the big-endian doubleword at
   8n (established: the instructions). That this is the low half of a 64-bit PIC register is inferred from the
   byte order.
