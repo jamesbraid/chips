@@ -18,7 +18,8 @@ here was measured on a board.
 
 **Inferred.** IRIX and Linux both read register 0 after reset and treat a low byte of zero as the 80C03.
 NetBSD's `sq(4)` manual lists the 8003 and the "80c03 (aka SGI EDLC)" across the SGI machines. Reading the part
-marking on an Indy board photograph would settle it. Unknown until then.
+marking on an Indy board photograph would settle it. Unknown until then. The PROM's component name `NQ8003` is a fixed string
+and does not discriminate, and the Indigo's part is a separate open question ([the IP20 Ethernet page](../../platforms/ip20/ethernet.md#which-part-unknown)).
 
 ## Sources
 
@@ -27,11 +28,10 @@ marking on an Indy board photograph would settle it. Unknown until then.
   Cited as "8003 data sheet p. 4-N".
 - **80C03** data sheet: not held. NetBSD's register header cites an LSI Logic 80c03 data sheet, and the archive and aggregator copies tried were not retrievable. Facts about the 80C03-only registers therefore rest on public driver headers and are
   inferred.
-- **HPC3 Chip Specification**, revision 1.4, pp. 13 to 16, as used in the HPC3 sheet.
+- **HPC3 Chip Specification**, revision 1.4, pp. 13 to 16, 33 and 39 to 40, as used in the HPC3 sheet.
 - **Linux** `drivers/net/ethernet/seeq/sgiseeq.c` and `sgiseeq.h` at the `references/code/linux` pin (`c339f4010dea`).
 - **NetBSD** `sys/dev/ic/seeq8003reg.h` and `sys/arch/sgimips/hpc/if_sq.c` at the `references/code/netbsd` pin (`0747dc050541`).
 - **OpenBSD** `sys/arch/sgi/hpc/if_sq.c` at the `references/code/openbsd` pin (`7011342f6a72`).
-The commits named in earlier versions of this page were not submodules here and were not checked.
 - **IRIX 6.5 base release**, IP22 Ethernet driver object, as in the HPC3 sheet.
 - **IRIX 6.5.22**, IP22 Ethernet driver object `if_ec2.o` (the `IP22boot` set; sha256 `83bafab865f7c61ea68d302781cbc95f1394cbe284c233cd291335eb959e42b0`): `seeq_init` (0x358), the probe in
   `if_ecedtinit` (0x2a60) and the collision read in `if_ecintr` (0x1478), read as disassembly. Read for the gap, bank and
@@ -171,7 +171,7 @@ its receive FIFO and carry on with the next frame; an RxDC later in the frame ma
 with its late-discard bit. The status byte HPC3 appends to each received frame in memory is the low byte of HPC3's receive
 control register: SEEQ status bits 5:0, HPC3's late-discard bit 6, and SEEQ bit 7 (**inferred**, from the HPC3 spec
 pp. 15 and 39 to 40 and from the IRIX driver, which treats a byte with bit 6 set and bits 5:0 clear as a late receive
-discard; the HPC3 specification pages were not re-read in this pass (no copy is in this checkout or the Library text index), so a capture of a received frame's trailing byte would settle it). For a good frame received with the IRIX enables the trailing byte is therefore expected to be `0x30` (bit 5
+discard). HPC3 spec p. 15 says the byte after the packet stores the packet's status and that a late discard is flagged in it, and pp. 39 to 40 define receive control bits 5:0 as a copy of the SEEQ receive status, bit 6 as late discard (alone) or timeout (with bit 4) and bit 7 as the old/new copy; it does not say the appended byte equals that register's low byte, so a capture of a received frame's trailing byte would settle it). For a good frame received with the IRIX enables the trailing byte is therefore expected to be `0x30` (bit 5
 good frame; bit 4 end of frame set, **inferred** from the data sheet's "any type of frame except overflow"; bit 7
 **inferred** clear, because the status was new when HPC3 copied it). Unconfirmed against any capture.
 
@@ -191,8 +191,10 @@ bits. On underflow it stops and sets the underflow bit. Status is loaded after e
 
 Transmit command (register 7, write) bits 3 to 0 enable interrupts on underflow (bit 0), collision (bit 1), 16 collisions (bit 2) and
 success (bit 3); bits 7:4 are shown as zero (**established**, 8003 data sheet p. 4-5, figure; Linux's driver names the same four bit values). Transmit status (register 7, read) reports the same four
-bits at the same positions, with old/new in bit 7 and bits 6:4 shown as unused (p. 4-6; the 80C03 adds late collision at bit 4, inferred from Linux): set on each read and on reset, cleared when new status is loaded at the end of
+bits at the same positions, with old/new in bit 7 and bits 6:4 shown as unused (p. 4-6): set on each read and on reset, cleared when new status is loaded at the end of
 every attempt. Reading it clears the transmit interrupt (**established**, pp. 4-5, 4-6).
+
+Linux's header names bit 4 of its "transmit status" late collision, but that word is HPC3's own status register (it also holds HPC3's DMA bits), and the HPC3 specification defines its bit 4 as HPC3's late-collision flag. No held source shows the chip itself reporting a late collision at bit 4: unknown; the 80C03 data sheet would settle it.
 
 HPC3 restarts a frame from its 80-byte buffer on an early collision and treats a later one as a late collision
 (HPC3 spec p. 14).
@@ -259,8 +261,8 @@ revisions are not recorded here. Unknown whether any board revision uses the pla
 **Established:** INT is asserted while any enabled transmit or receive condition is pending, and it is cleared
 when the status register holding the cause is read (8003 data sheet pp. 4-6, 4-8).
 
-**Inferred:** behind HPC3 the host never sees INT. HPC3 reads both status registers when INT asserts, copies them
-into its own control registers and decides whether to interrupt the host (HPC3 spec p. 15). A host read of the
+**Established** (HPC3 spec p. 15): on INT HPC3 polls the SEEQ, copies both status registers into its own Ethernet
+status registers and may then interrupt the host. **Inferred:** the host never sees INT itself, and a host read of the
 SEEQ status registers through programmed I/O also clears INT.
 
 ## Reset
