@@ -73,10 +73,10 @@ All registers are 64-bit, big-endian doubleword accesses. The layouts below are 
 - `VIN.LINE_WIDTH` at `+0x28`: established ([mace] PDF 45). Bytes per video line in bits 11:3. In interleaved linear mode it is added at each line end to leave a gap for the other field. Double-buffered.
 - `VIN.HCLIP_ODD` at `+0x30`: established ([mace] PDF 46-47). Horizontal start and end pixel counted from the end-of-active-video code, the non-square filter count and mode, and the horizontal scale ratio (an eight-bit value, the ratio times 256) and enable. Clipping lands on even pixels only.
 - `VIN.VCLIP_ODD` at `+0x38`: established ([mace] PDF 48-49). Vertical start, end and blank-fill line counted from start of field, plus the vertical scale ratio and enable. The black-fill field pads the top of a mipmapped field that is shorter than 128 or 256 lines.
-- `VIN.ALPHA_ODD` at `+0x40`: inferred from the register table ([mace] PDF 33). An eight-bit alpha value for RGBA input pixels on odd lines; the spec gives no further text.
+- `VIN.ALPHA_ODD` at `+0x40`: established ([mace] PDF 33, 50, table 19). An eight-bit alpha value placed in the alpha component of RGBA input pixels, one copy per field (the register summary says per line, the text on PDF 50 says per field). Which formats take it beyond the RGBA32 and RGBA16 paths of figure 7 (PDF 22) is unknown; see [registers.toml](../mace_video_in/registers.toml).
 - `VIN.HCLIP_EVEN` at `+0x48`: established ([mace] PDF 45-47). The even-field twin of the odd horizontal clip register. Two sets let software change the region smoothly by editing the set not in use.
 - `VIN.VCLIP_EVEN` at `+0x50`: established ([mace] PDF 45, 48). The even-field twin of the odd vertical clip register, with the same smooth-change rule.
-- `VIN.ALPHA_EVEN` at `+0x58`: inferred ([mace] PDF 33). Eight-bit alpha for even-line RGBA pixels, by pairing with the odd register.
+- `VIN.ALPHA_EVEN` at `+0x58`: established ([mace] PDF 33, 50, table 19). The even-field copy of the odd alpha register.
 - `VIN.DMA_DESC` at `+0x80` to `+0xb8`: established ([mace] PDF 56). Eight doublewords holding thirty-two 16-bit page numbers, the upper 16 bits of a 64 KB page address. In linear mode a zero entry ends the field and raises a buffer overflow; in tiled mode it means that tile size is not wanted.
 
 ### Output channel
