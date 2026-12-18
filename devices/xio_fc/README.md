@@ -1390,7 +1390,7 @@ the register's use in the loop-init sequence suggests the role.
 | 1 | 0xc8 | init `0x00` | Count of free receive buffers the send side may advertise. inferred |
 | 1 | 0xd2 | init `0x00` | Arbitrated-loop latency timer (disabled; why the driver leaves it off is unknown). inferred |
 | 1 | 0xd3 | init `0x00` | Acknowledge wait time (class 1/2 only). inferred |
-| 1 | 0x68–0x6b, 0x6c–0x6f | 0x68–0x6a = the board's AL_PA (`0xef 00 00` before a real one is known, else the driver's chosen address) and 0x6b ← 1 "valid"; 0x6c–0x6f (second address) ← 0 | Own source address, A and B. 0x6b ← 0 at LIP load; ← 1 again after a good LIP. established |
+| 1 | 0x68–0x6b, 0x6c–0x6f | 0x68–0x6a = the board's AL_PA (`0xef 00 00` before a real one is known, else the driver's chosen address) and 0x6b ← 1 "valid"; 0x6d–0x6f ← 0 (the second address; whether 0x6c is stored too is unknown, see the reset-side list below) | Own source address, A and B. 0x6b ← 0 at LIP load; ← 1 again after a good LIP. established for 0x68–0x6b and 0x6d–0x6f; inferred that 0x6c belongs to the second address |
 | 1 | 0xd0 | init `0x80` (continuous idles); only on the loop-failure recovery path the driver writes `0x80 + 0x28` (LIP F7,F7) or `0x80 + 0x2a` (LIP F7,AL_PS) | Ordered-set transmit control. established |
 | 1 | 0xea | init sequence (below) ending `0x0a`, then OR `0x20` | **SERDES control.** `0x20` fault-interrupt enable, `0x10` lock-not-in-use interrupt enable, `0x08` lock to reference clock (low), `0x04` LRC enable, `0x02` sync enable, `0x01` internal loopback. established for the bits it sets and clears (B1); the bit names are this sheet's role labels (inferred) |
 | 1 | 0xeb | read twice during init (`&3` each time); read in the error ISR for `0x10` and `0x08` | **SERDES status.** `0x10` fault, `0x08` lock-not-in-use, low 2 bits the media-module sense (above). **Keep 0x10 clear** or the error ISR reports "MIA Fault or Optical Loss of Signal" and resets. established |
@@ -1415,7 +1415,7 @@ sample 0xeb low two bits as the **voltage-sensing media type**; 0xea ← `0x02`;
 
 **Reset-side init values (established, B1):** bank 3 0xea = `0x9e`, 0xeb =
 `0xc0`, 0xba = `0xd4`; bank 1 0xc8 = 0, 0xc4 = `0x08`, 0xa4 = `0x60`, 0x6d–0x6f = 0, 0xd3 = 0,
-0xd2 = 0 — written in that order (`hwconfig.o:0x10a0`–`0x115c`).
+0xd2 = 0 — written in that order (`hwconfig.o:0x10a0`–`0x115c`). Only 0x6d to 0x6f are listed, and the table above follows. Whether 0x6c is stored in the same routine is **unknown**; settled by re-reading the byte stores to base+0x6c to base+0x6f under bank 1 in `sh_init_hardware`.
 
 #### Reset and scratch-RAM layout
 
