@@ -2,11 +2,11 @@
 
 Also known as: the Cobalt ASIC, the Cobalt APIC (its interrupt controller), the Visual Workstation 320 and 540 system chip and front-side-bus bridge, the Pentium II/III memory and graphics controller; sits beside Lithium (I/O) and Arsenic (display).
 
-Mode: **no-spec**. No Cobalt specification, BIOS or NT driver is held, and SGI said the hardware documentation does not
-exist in a releasable form ([sources](../../references/visws-sources.md)). Everything here comes from SGI's Linux
-platform code for the Visual Workstation 320 and 540 (kernel 2.2 to 3.14). For this machine that code ranks as the
-vendor's software source: what it defines is a **software expectation**, never a measurement. What
-it only implies is **inferred**; the rest is **unknown**. The platform is in [platforms/visws](../../platforms/visws/README.md);
+Mode: **no-spec**. No Cobalt specification is held, and SGI said the hardware documentation does not
+exist in a releasable form ([sources](../../references/visws-sources.md)). Everything here comes from software that drives
+the chip: SGI's Linux platform code for the Visual Workstation 320 and 540 (kernel 2.2 to 3.14), the shipped Windows NT 4.0
+and Windows 2000 HAL, and the PROM images ([software/visws](../../software/visws/README.md)). What that software defines is a
+**software expectation**, never a measurement. What it only implies is **inferred**; the rest is **unknown**. The platform is in [platforms/visws](../../platforms/visws/README.md);
 this page covers the system side of the chip. Grades: in [registers.md](registers.md), *established* means the shipped HAL
 programs the item the same way Linux does (what software does is read in full), and *inferred* marks a meaning taken from use.
 On this page *software expectation* names the same facts as to the chip: what software relies on, not what the silicon does. Registers: [registers.md](registers.md) (the CPU block, timer and interrupt controller; the memory controller is its own unit, [cobalt_mc](../cobalt_mc/README.md)).
@@ -44,12 +44,14 @@ only; nothing in the code uses a narrower access.
 
 ## CPU block: revision and system timer (software expectation)
 
-Four registers (see [registers.md](registers.md)):
+Linux uses four registers (see [registers.md](registers.md)); the HAL and PROM add the reset, current-count and cache-operation registers described further down:
 
 - **Revision** at `0x08`, read only. The kernel prints it. In the 2.4 interrupt path it is read once after a driver's
   handler returns "to sync driver ack to its h/w", that is as a read that forces earlier posted writes to complete before
   the end-of-interrupt.
-- **Control** at `0x10`: bit 2 runs the timer, bit 3 masks its interrupt (0 is unmasked).
+- **Control** at `0x10`: bit 2 runs the timer, bit 3 masks its interrupt (0 is unmasked). Linux touches only those two bits.
+  The HAL also uses bit 0 (ECC enable, set together with bit 0 of the memory block's first register) and bit 1 (page
+  policy, set for its page-close boot option); see [registers.md](registers.md).
 - **Status** at `0x20`: bit 1 is the timer interrupt pending bit, read as 1 when pending, cleared by writing 0 to it. The
   2.2 and 2.4 handlers clear it on every tick. **The 2.5 to 3.14 code never does** (read in full: the start-up routine
   and the interrupt chip methods never touch the register). Either hardware drops the pending bit by itself when the line
@@ -60,10 +62,10 @@ Four registers (see [registers.md](registers.md)):
   satisfies both kernels.
 - **Time value** at `0x30`: the kernel writes `100,000,000 / HZ` (so 1,000,000 at HZ 100) as a "countdown value", sets
   the run bit, then clears the mask bit. The comment calls the number the Cobalt core rate divided by the tick, so the
-  core clock is 100 MHz (software expectation). The register is used as the periodic tick, with no reload ever written, so the
+  core clock is taken to be 100 MHz (Linux's constant, so inferred for the silicon; see [the timer section](#timer-rate-reload-on-write-and-the-pending-bit)). The register is used as the periodic tick, with no reload ever written, so the
   count reloads itself (inferred). Whether it counts down by core clocks exactly, and what a read returns, is unknown.
-- **The timer's interrupt** is interrupt line 28 of the controller (`CO_APIC_CPU`, "Timer and Cache interrupt") and
-  appears to the kernel as interrupt 0, so the PIT is not used on this machine. The header's phrase "and Cache interrupt"
+- **The timer's interrupt** is interrupt line 28 of the controller (`CO_APIC_CPU`, "Timer and Cache interrupt"; the HAL
+  puts the clock on line 27 on the reduced revisions `0xa0` and `0xa8`) and appears to the kernel as interrupt 0, so the PIT is not used on this machine. The header's phrase "and Cache interrupt"
   means a second source shares line 28; no code handles one. **Unknown.**
 - Processors other than the first take their ticks from the local APIC timer, not from Cobalt (the SMP code is the
   stock one). Only the boot processor needs Cobalt's timer. Inferred from the absence of any other write to these
@@ -74,12 +76,14 @@ Four registers (see [registers.md](registers.md)):
 ### Registers (software expectation unless stated)
 
 - Thirty entries, 0 to 29, one per input line. Entry `n` is two words: the low word at `0x10 * n` and the high word at
-  `0x10 * n + 4`. The low word holds the vector in its low byte (inferred width), the level-trigger flag in bit 15 and the
-  mask in bit 16 (0 enables). Every entry the kernel enables is level-triggered. The high word is written zero and never
-  read; by the layout it is the destination (inferred).
+  `0x10 * n + 4`. The low word holds the vector in bits 7:0 (the HAL writes vector `0xff` there), the level-trigger flag in bit 15 and the
+  mask in bit 16 (0 enables). Every entry the kernel enables is level-triggered. Linux writes the high word zero and never
+  reads it; the HAL puts the destination in bits 31:24 (see the HAL section below; the field's meaning follows the
+  I/O APIC layout and is inferred).
 - The identification register at `0xffc`. Bit 8 enables the whole controller; the kernel sets it by read-modify-write and
-  comments that the identification must not change. Where the identification field is, its value and the controller's
-  reset state (enabled or not) are unknown.
+  comments that the identification must not change. Linux does not say where the identification field is; the HAL and PROM
+  store 4 into bits 27:24 when they read zero, which places it there (software expectation, below). What the field means,
+  its reset value and the controller's reset state (enabled or not) are unknown.
 - The vector the kernel writes is its irq number plus `0x20` (`FIRST_EXTERNAL_VECTOR`), not the line number. Interrupt
   numbering in the 2.5 and later code is: 0 for line 28, 14 and 15 for the two IDE lines, `16 + n` for line `n` (`CO_IRQ`)
   for everything else, and 1 to 15 for the "virtual" interrupts behind the PIIX4's 8259 pair (see the platform page).
@@ -135,8 +139,8 @@ Full detail and addresses are in [hal-hot-path.md](../../software/visws/hal-hot-
   steering. Its `INTAFFINITY` boot option sets a flag that nothing in the image reads. Only the NMI entry is logical: low
   word `0x8ff`, high word one bit per processor id, `1 << processor number` of the processor that sets it (the bootstrap
   processor), then delivery mode NMI added. The local APICs use the flat model with logical id `1 << processor number`
-  (destination format register `0xf0000000`). Whether processor id 0 is the bootstrap processor on a real 540 is not
-  shown (the table the firmware leaves says which entries exist; see the questions page).
+  (destination format register `0xf0000000`). The PROM sets the boot processor's local APIC id to 0 and numbers the other processors from a counter, so
+  the bootstrap processor is id 0 ([local APIC state](../../software/visws/prom-console-path.md#local-apic-state-left-behind), PROM `1.1005`; software expectation). Whether the processor table the firmware leaves at `0x1e02` lists id 0 first is not shown.
 - **Acknowledge.** None: the HAL writes nothing to the controller on delivery or at the end of an interrupt (the local APIC
   EOI only), unlike Linux 2.6, which masks the entry first and rewrites it at the end.
 - **Line 22.** The HAL's vector for entry 22 (Linux's audio line) is `0xb2` in all three tables. The NT audio driver connects
@@ -221,9 +225,11 @@ with each register before and after it first writes it.
   (`1.1005@0x1104298`, `1.0006@0xf04524`) and as a masked dword (`1.1005@0x1100170`); the self-test compares the whole dword with them
   (`test+0x423a`) to pick the bank-register base and separately records `(revision with its low nibble cleared) xor 0xa0` in
   extended CMOS without branching on it (`test+0x514a`). Equality tests with two values bound nothing for any other board, and the
-  recorded difference is never acted on in the code read, so the claim that bits 31:8 are zero and bits 7:4 are `0xa` is
-  **inferred** only, from the self-test's choice of that expression and the `Cobalt:a4` text a real machine reports. The low
-  nibble is not constrained: `0xa4` is not excluded. The NT graphics miniport also reads the revision and refuses the part when the
+  copy recorded in CMOS is never acted on in the code read, so the claim that bits 31:8 are zero and bits 7:4 are `0xa` is
+  **inferred** only, from the self-test's choice of that expression and the `Cobalt:a4` text a real machine reports. The
+  self-test's "Cobalt-I/O Bus" row does return that expression as its result, so a revision outside `0xa0` to `0xaf` marks the
+  row a soft failure and the main module waits for Esc ([PROM console path](../../software/visws/prom-console-path.md); software
+  expectation). The low nibble is not constrained: `0xa4` is not excluded. The NT graphics miniport also reads the revision and refuses the part when the
   low nibble is 0 or 8, and names the rest "A0" to "AF" by that nibble ([graphics overview](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/README.md#physical-map-graphics-related-windows-only);
   inferred): the two reduced revisions are the ones without graphics, and any other low nibble is a full part. What would settle
   the values a machine really reads: a boot log line from a real box.

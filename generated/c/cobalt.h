@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 df3281b1e5dc60c34db239dc9d3b1d21fdcedbcf81c87e968cb020edec9875a4 */
+/* input sha256 88aa714edbe1d555b25d745af73a3f86565e19c3627970e5bb68922ef5ab069b */
 /* Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block
  * with its timer, and the interrupt controller */
 #ifndef COBALT_GEN_H
@@ -70,15 +70,16 @@
 /*
  * Controller identification and enable. The kernel reads it, sets the enable
  * bit with a read-modify-write that it says must not change the identification,
- * and prints the result. Where the identification field sits is not known. The
- * NT HAL and the PROM main module run the same sequence: read the word, test
- * bits 27:24, and only when they are zero clear bit 8 and the field and store 4
- * in the field; then in every case set bit 8 and store again. Both test the
- * field before writing it, so each depends on the value only through whether
- * the field is zero. The HAL masks all thirty entries first and the PROM writes
- * all thirty first (low word the vector with the level and mask bits set, then
- * the mask bit cleared for every line that has a registered handler; entry 29
- * gets all ones; high word 0), so entries accept writes while the controller is
+ * and prints the result. Linux does not say where the identification field
+ * sits; the HAL and PROM place it at bits 27:24 (field id). The NT HAL and the
+ * PROM main module run the same sequence: read the word, test bits 27:24, and
+ * only when they are zero clear bit 8 and the field and store 4 in the field;
+ * then in every case set bit 8 and store again. Both test the field before
+ * writing it, so each depends on the value only through whether the field is
+ * zero. The HAL masks all thirty entries first and the PROM writes all thirty
+ * first (low word the vector with the level and mask bits set, then the mask
+ * bit cleared for every line that has a registered handler; entry 29 gets all
+ * ones; high word 0), so entries accept writes while the controller is
  * disabled. The PROM also has three places that set the field to 4 without
  * testing it: the self-test, the early start-up in the main module, and the
  * same early code in every held release (1.0002 to 1.1005). The main module
@@ -107,10 +108,13 @@
  * them to choose the bank-register base, and records the difference between the
  * word with its low nibble cleared and 0xa0 in extended CMOS without branching
  * on it. Those equality tests bound nothing for a board that is neither 0xa0
- * nor 0xa8, and the record is never acted on in the code read, so what other
- * revisions read is inferred only from the Cobalt:a4 revision text a real
- * machine reports. Byte and dword reads both occur. The register is only ever
- * read, so no reset value is known. Addresses: the Cobalt README.
+ * nor 0xa8, and the CMOS copy is never acted on in the code read. The same
+ * expression is the self-test's Cobalt-I/O Bus row result, so a word outside
+ * 0xa0 to 0xaf makes that row a soft failure (software expectation, PROM
+ * console path page); what other revisions read is inferred only from the
+ * Cobalt:a4 revision text a real machine reports. Byte and dword reads both
+ * occur. The register is only ever read, so no reset value is known. Addresses:
+ * the Cobalt README.
  */
 /* cpu_rev: r32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
  * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
