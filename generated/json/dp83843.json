@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "941ce23cecba87504cf921e23140a33f08d82083c1bfbf4ec368ec31c07ab879",
+ "input_sha256": "a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311",
  "schema": "defs-flat/1",
  "source": "devices/dp83843/registers.toml",
  "profile": "public",
@@ -317,7 +317,7 @@
    "space": "mii",
    "reset": 0,
    "grade": "established",
-   "from": "DP83843 revision B datasheet, loopback register, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+   "from": "DP83843 revision B datasheet, loopback register, PDF pp. 59-61 (printed pp. 58-60), Table 21"
   },
   {
    "unit": "dp83843",
@@ -371,7 +371,7 @@
    "hi": 9,
    "lo": 7,
    "grade": "established",
-   "from": "DP83843 revision B datasheet, PDF p. 34 (printed p. 33)"
+   "from": "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21; BMCR interaction in section 3.10, PDF p. 34 (printed p. 33)"
   },
   {
    "unit": "dp83843",
@@ -380,7 +380,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "established",
-   "from": "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+   "from": "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21"
   },
   {
    "unit": "dp83843",
@@ -389,7 +389,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+   "from": "DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21"
   },
   {
    "unit": "dp83843",
@@ -403,7 +403,7 @@
    "space": "mii",
    "reset": 0,
    "grade": "established",
-   "from": "DP83843 revision B datasheet, 10BASE-T status and control register, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+   "from": "DP83843 revision B datasheet, 10BASE-T status and control register, PDF pp. 61-62 (printed pp. 60-61), Table 22"
   },
   {
    "unit": "dp83843",
@@ -466,7 +466,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21"
+   "from": "DP83843 revision B datasheet, PDF p. 61 (printed p. 60), Table 22"
   },
   {
    "unit": "dp83843",

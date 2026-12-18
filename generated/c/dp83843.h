@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 941ce23cecba87504cf921e23140a33f08d82083c1bfbf4ec368ec31c07ab879 */
+/* input sha256 a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311 */
 /* National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300
  * IO-8) */
 #ifndef DP83843_GEN_H
@@ -141,11 +141,12 @@
  * nibble-mode straps. Bits 13 to 7 are bypass bits that the datasheet marks
  * strap-dependent, so the reset of those bits on a board depends on its straps;
  * the board's straps are unverified. Bit 6 is a digital loopback selection that
- * the register table marks reserved and read only, which conflicts with a prose
- * section on the same bit; it has no field here.
+ * the register table marks reserved and read only, which conflicts with the
+ * loopback prose (section 3.10, PDF p. 34); whether the bit works is unknown,
+ * the route is on the chip page, and it has no field here.
  */
 /* lbr: rw16, space mii, reset 0x0; DP83843 revision B datasheet, loopback
- * register, PDF pp. 59-62 (printed pp. 58-61), Table 21 */
+ * register, PDF pp. 59-61 (printed pp. 58-60), Table 21 */
 #define DP83843_LBR_OFFSET                           0x17u /* established */
 #define DP83843_LBR_BP_STRETCH_SHIFT                 14 /* established */
 #define DP83843_LBR_BP_STRETCH_MASK                  0x1u
@@ -178,7 +179,7 @@
  * left out.
  */
 /* btscr: rw16, space mii, reset 0x0; DP83843 revision B datasheet, 10BASE-T
- * status and control register, PDF pp. 59-62 (printed pp. 58-61), Table 21 */
+ * status and control register, PDF pp. 61-62 (printed pp. 60-61), Table 22 */
 #define DP83843_BTSCR_OFFSET                         0x18u /* established */
 #define DP83843_BTSCR_AUI_TPI_SHIFT                  13 /* established */
 #define DP83843_BTSCR_AUI_TPI_MASK                   0x1u

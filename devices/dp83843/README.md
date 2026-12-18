@@ -28,7 +28,7 @@ would settle it.
   p. 53, LBR Table 21 on pp. 59 to 61, 10BTSCR Table 22 on p. 61, loopback prose in section 3.10 on p. 34).
 - **DP83840A datasheet, version A** (National Semiconductor, literature number SNLS006A), held in the
   Library (`misc/theretroweb.com_chip_documentation_dp83840avce-67a4e1341449e807271366.pdf`), cited by
-  section and printed page. Its register map is section 4.0 (printed p. 41) and the reset rules are
+  section and printed page. Its register map is section 4.0 (printed p. 42) and the reset rules are
   section 3.10.3 and the timing table in section 8.9.
 - **OpenBSD sgi mailing list, "Origin 300 with NUMA link"**, Maurice Janssen, 2014-02-12.
   The post quotes a boot log from a real Origin 300. The same post is already a source for
@@ -47,7 +47,7 @@ would settle it.
   revision 0.** Inferred. PHYIDR1 is the OUI's upper bits and is the same for both parts. In
   PHYIDR2 the model field is bits 9 to 4, and the DP83843 model is 1 where the DP83840 is 0,
   so the same OUI decodes to `0x5C10` for the DP83843 and to `0x5C0x` for the DP83840 family.
-  This relies on the OpenBSD model constants, which are not re-read here.
+  This relies on the OpenBSD model constants (re-read, see Sources) and on the datasheet's PHYIDR2 layout, so the value is the arithmetic of those two.
 - **The IRIX probe accepts this identity.** `ef_phyprobe`, described in the
   [IOC3 page](../ioc3/README.md), accepts the two values `0x20005c0` and `0x20005c1`, which are PHYIDR1 followed by PHYIDR2
   with its revision nibble dropped. Those are the model-0 and model-1 identities, so the probe takes the
@@ -107,9 +107,12 @@ The DP83843 datasheet describes the restart in these terms. Each is established 
 - **Unknown:** whether BMCR loopback cancels a pending restart request. The datasheet does not
   say. Route: write BMCR restart, then BMCR loopback within the break-link interval, and read BMCR and
   BMSR across the next 4 seconds on a physical part.
-- **Conflict:** the prose on the LBR register describes a bit 6 digital loopback selection that
-  clears on a write. Table 21 marks bit 6 reserved and read only. Neither reading is settled by the
-  datasheet text consulted, so bit 6 has no field in `devices/dp83843/registers.toml`.
+- **Conflict:** the loopback prose (section 3.10, PDF p. 34) names a Dig_Loop bit 6 of LBR that a BMCR loopback
+  write clears. Table 21 (PDF p. 60) marks bit 6 reserved, read only, reads as 0. Both are in the same datasheet
+  revision and neither is settled, so bit 6 has no field in `devices/dp83843/registers.toml`.
+  **Unknown:** whether bit 6 stores a write. Route: write `0x0040` to LBR on a physical part and read it back.
+- LBR bits 9 to 7 (100_DP_CTL) select 0 normal, 1 CorePhy loopback, 3 normal fibre; the other values are reserved. They reset
+  to 3 when the FXEN strap is true and 0 otherwise (Table 21, PDF p. 60; section 3.10, PDF p. 34; established).
 
 ## Register 8 and the other reserved addresses
 
@@ -195,7 +198,7 @@ field.
   in bits 15 to 10, model 0 in bits 9 to 4 and a revision field in bits 3 to 0 whose default is 1
   (established, DP83840A datasheet, sections 4.4 and 4.5). That is `0x5C01`, matching the model and revision
   OpenBSD prints. The silicon revision register (16h) defaults to `0001h` (section 4.12).
-- **Register map** (established, DP83840A datasheet section 4.0, printed p. 41): `00h` BMCR, `01h` BMSR,
+- **Register map** (established, DP83840A datasheet section 4.0, printed p. 42): `00h` BMCR, `01h` BMSR,
   `02h` and `03h` PHYIDR1 and PHYIDR2, `04h` ANAR, `05h` ANLPAR, `06h` ANER, `07h` to `0Fh` reserved,
   `12h` DCR, `13h` FCSCR, `14h` reserved (the datasheet says not to read or write it), `15h` RECR, `16h` SRR,
   `17h` PCR, `18h` LBREMR, `19h` PAR, `1Bh` 10BTSR, `1Ch` 10BTCR; `10h`, `11h`, `1Ah` and `1Dh` to `1Fh`
@@ -211,7 +214,20 @@ field.
   3.10.3, 4.2 and 8.9).
 - **Strap pins.** The scrambler bypass, 4B5B bypass and several other pins latch into LBREMR bits 12 to 14,
   PCR and PAR at reset (established, DP83840A datasheet pin descriptions), so those reset values depend on the
-  Origin 200 board's straps, which this repository does not hold.
+  Origin 200 board's straps, which this repository does not hold. LBREMR bit 10 is reserved but also pin-latched (pin 49), and
+  PAR bit 11 latches pin 47 (sections 4.14 and 4.15, printed pp. 52 to 54).
+- **Reset values of the other registers** (established, DP83840A datasheet sections 4.2 to 4.6 and 4.17, printed pp. 43 to 47 and 56). BMCR
+  bits 13 (speed), 12 (autonegotiation enable) and 8 (duplex) default to one and the rest to zero, except isolate, which is one only
+  when the PHY address latches `00000`; the AN0 and AN1 pins also act on bits 12 and 13. With the nominal pins that is `0x3100`.
+  BMSR resets to `0x7849`: the four 10 and 100 Mb/s abilities (bits 14 to 11), preamble suppression (bit 6), autonegotiation ability (bit 3) and extended
+  capability (bit 0) are permanently one, link and completion are zero. ANAR resets to `0x01e1` (100BASE-TX full and half duplex, 10BASE-T full and half duplex, selector 00001),
+  PHYIDR1 `0x2000` and PHYIDR2 `0x5C01`. 10BTCR (`1Ch`) resets to `0x80b9`, taking its undefined (X) bits as zero. The sums are inferred arithmetic on the established per-bit defaults.
+- **PAR (`19h`)** (section 4.15, printed pp. 54 to 55; established). Bits 4 to 0 are the PHY address latched from the PHYAD pins and are read-write; bit 11 (DIS_CRS_JAB) latches pin 47;
+  bit 8 (FEFI_EN) is read-write; bit 10 (autonegotiation status), bit 7 (duplex), bit 6 (speed, one for 10 Mb/s) and bit 5 (carrier integrity status) are read only. Bits 15 to 12 and 9 are reserved.
+  So the register reports operating speed and duplex only through bits 7 and 6, and those are valid only with link or a completed negotiation.
+- **Unknown: what the Origin 200 PROM's power-on transceiver test compares.** The QEMU manual page says it checks BMCR, `17h` and `1Ch` against the datasheet
+  defaults, reads BMSR, ANLPAR and ANER before writing BMCR, and expects a BMSR of `0x7809` under a mask; the datasheet default is `0x7849`. No Origin 200 PROM reading is held in
+  this repository. Route: read the IP27 base I/O PROM's transceiver diagnostic and record its expected values and masks.
 
 - **Static defaults of registers `17h` and `18h`.** Established for each bit (DP83840A datasheet sections 4.13 and 4.14, printed pp. 50 to 53). In the PCS configuration register `17h` the non-strap bits that reset to one are NRZI_EN (bit 15) and F_LINK_100 (bit 6); every other writable bit resets to zero, except REPEATER (bit 12) and CIM_DIS (bit 5), which are latched from pin 47, and the reserved bits 10:8, 3 and 0, whose default is listed as "X". In the loopback, bypass and receiver-error mask register `18h` the non-strap bits that reset to one are BAD_SSD_EN (bit 15) and LBK_XMT_DS (bit 5); BP_4B5B, BP_SCR and BP_ALIGN (bits 14:12) are latched from pins 100, 1 and 99, and LB[1:0] (bits 9:8) show a default of `<00>`. With every pin-latched bit taken as zero and the reserved bits as zero, the registers read `0x8040` and `0x8020`. Inferred: that is the arithmetic of the table's defaults, not an observed readback.
 - **The pin-latched bits do not reach `0x8040` for either repeater setting.** Inferred from the same tables: bit 12 is one in repeater mode and bit 5 (CIM_DIS) is one in node/switch operation, both from the REPEATER pin, so a repeater strap gives `0x9040` and a node strap `0x8060`. `0x8040` is neither. The real value on the Origin 200 board depends on pin 47 and on the three bypass pins, whose levels this repository does not hold (see "Strap pins" above). Would be settled by an Origin 200 capture of registers `17h` and `18h` after reset, or the board schematic.
@@ -244,6 +260,10 @@ view. The IOC3's byte rules for its MII data register are on the [IOC3 page](../
   that roll over at `FFFFh`, clear on read and are readable and writable, and counts disconnect events in DCR
   (`13h`) (established, DP83843 revision B datasheet, Tables 17 to 19, PDF p. 57). The counters are
   the clause 30 attributes the datasheet names.
+- PHYSTS (`10h`, Table 14, PDF pp. 55 to 56; established) also reports link (bit 0), speed (bit 1, one for 10 Mb/s) and duplex (bit 2, one for full), valid only with a valid link
+  and, with autonegotiation enabled, a completed negotiation; loopback status (bit 3, one while BMCR loopback is on); reset in progress (bit 4); autonegotiation complete (bit 5);
+  autonegotiation enabled (bit 9, strap, read only); and device ready (bit 11, one when the part is ready to transmit). The datasheet gives no timing for bit 11:
+  **unknown**, settled by reading PHYSTS across reset and link-up on a physical part.
 - PHYSTS carries latched receive-error, false-carrier, carrier-integrity and page-received flags that clear
   on the read of the matching counter register or ANER, and a remote-fault bit that clears on a BMSR read or
   reset (established, Table 14, PDF pp. 55 to 56).

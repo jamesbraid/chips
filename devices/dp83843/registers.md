@@ -1,7 +1,7 @@
 <!-- generated from devices/dp83843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 941ce23cecba87504cf921e23140a33f08d82083c1bfbf4ec368ec31c07ab879 -->
+<!-- input sha256 a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311 -->
 
 # National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300 IO-8)
 
@@ -26,8 +26,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `bmsr` | 0x1 | r | 16 |  | mii | 0x7849 | inferred | DP83843 revision B datasheet, basic mode status register; register number from Table 5, PDF p. 46 (printed p. 45) |
 | `aner` | 0x6 | r | 16 |  | mii | 0x4 | inferred | DP83843 revision B datasheet, autonegotiation expansion register; register number from Table 5, PDF p. 46 (printed p. 45) |
 | `pcsr` | 0x16 | rw | 16 |  | mii | unknown | established | DP83843 revision B datasheet, 100 Mb/s PCS configuration and status register, PDF pp. 57-59 (printed pp. 56-58), Table 20; register number from Table 5, PDF p. 46 (printed p. 45) |
-| `lbr` | 0x17 | rw | 16 |  | mii | 0x0 (DP83843 revision B datasheet, loopback register, PDF pp. 59-62 (printed pp. 58-61), Table 21) | established | DP83843 revision B datasheet, loopback register, PDF pp. 59-62 (printed pp. 58-61), Table 21 |
-| `btscr` | 0x18 | rw | 16 |  | mii | 0x0 (DP83843 revision B datasheet, 10BASE-T status and control register, PDF pp. 59-62 (printed pp. 58-61), Table 21) | established | DP83843 revision B datasheet, 10BASE-T status and control register, PDF pp. 59-62 (printed pp. 58-61), Table 21 |
+| `lbr` | 0x17 | rw | 16 |  | mii | 0x0 (DP83843 revision B datasheet, loopback register, PDF pp. 59-61 (printed pp. 58-60), Table 21) | established | DP83843 revision B datasheet, loopback register, PDF pp. 59-61 (printed pp. 58-60), Table 21 |
+| `btscr` | 0x18 | rw | 16 |  | mii | 0x0 (DP83843 revision B datasheet, 10BASE-T status and control register, PDF pp. 61-62 (printed pp. 60-61), Table 22) | established | DP83843 revision B datasheet, 10BASE-T status and control register, PDF pp. 61-62 (printed pp. 60-61), Table 22 |
 | `phyctrl` | 0x19 | rw | 16 |  | mii | unknown | established | DP83843 revision B datasheet, PHY control register, PDF pp. 62-63 (printed pp. 61-62), Table 23; register number from Table 5, PDF p. 46 (printed p. 45) |
 
 ### Register `bmcr`
@@ -87,7 +87,7 @@ Autonegotiation expansion, read only. The reset value is the datasheet's value w
 
 ### Register `lbr`
 
-Loopback register. Reset zero is the value in the nominal table for copper, nibble-mode straps. Bits 13 to 7 are bypass bits that the datasheet marks strap-dependent, so the reset of those bits on a board depends on its straps; the board's straps are unverified. Bit 6 is a digital loopback selection that the register table marks reserved and read only, which conflicts with a prose section on the same bit; it has no field here.
+Loopback register. Reset zero is the value in the nominal table for copper, nibble-mode straps. Bits 13 to 7 are bypass bits that the datasheet marks strap-dependent, so the reset of those bits on a board depends on its straps; the board's straps are unverified. Bit 6 is a digital loopback selection that the register table marks reserved and read only, which conflicts with the loopback prose (section 3.10, PDF p. 34); whether the bit works is unknown, the route is on the chip page, and it has no field here.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -96,9 +96,9 @@ Loopback register. Reset zero is the value in the nominal table for copper, nibb
 | 12 | `bp_scr` | established |  | DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21, and PHYCTRL bit 5, PDF p. 63 (printed p. 62) | Bypass scrambler and descrambler. Latched from the SYMBOL or FXEN strap at reset. While PHYCTRL FX_EN is set the part drives it internally. |
 | 11 | `bp_rx` | established |  | DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21 | Bypass the receive functions (descrambler and symbol decoding). Latched from the SYMBOL strap at reset. |
 | 10 | `bp_tx` | established |  | DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21 | Bypass the transmit functions (symbol encoder and scrambler). Latched from the SYMBOL strap at reset. |
-| 9:7 | `data_path_100` | established |  | DP83843 revision B datasheet, PDF p. 34 (printed p. 33) | 100 Mb/s data-path selection. Within the strap-dependent range 13 to 7. The datasheet says writing BMCR loopback returns this field to normal operation. |
-| 5 | `tw_loopback` | established |  | DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21 | Twisted-pair (Twister) loopback enable. The datasheet says BMCR loopback sets it automatically. |
-| 4 | `endec_10_loopback` | established |  | DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21 | 10 Mb/s ENDEC loopback enable. The datasheet says BMCR loopback sets it automatically. |
+| 9:7 | `data_path_100` | established |  | DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21; BMCR interaction in section 3.10, PDF p. 34 (printed p. 33) | 100 Mb/s data-path control (100_DP_CTL). 0 normal, 1 CorePhy loopback, 3 normal fibre, the other values reserved. Reset is 3 when the FXEN strap is true and 0 otherwise. Writing BMCR loopback (either value) returns the field to 0, which the datasheet calls normal operation. |
+| 5 | `tw_loopback` | established |  | DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21 | Twisted-pair (Twister) loopback enable. The datasheet says BMCR loopback sets it automatically. |
+| 4 | `endec_10_loopback` | established |  | DP83843 revision B datasheet, PDF p. 60 (printed p. 59), Table 21 | 10 Mb/s ENDEC loopback enable. The datasheet says BMCR loopback sets it automatically. |
 
 ### Register `btscr`
 
@@ -112,7 +112,7 @@ Loopback register. Reset zero is the value in the nominal table for copper, nibb
 | 10 | `pol_ds` | established |  | DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22 | Polarity detection and correction disable. Reset zero. |
 | 9 | `autosw_en` | established |  | DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22 | AUI or TPI autoswitch enable. The datasheet says to keep autonegotiation off when it is on. Reset zero. |
 | 8 | `lp_ds` | established |  | DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22 | Link pulse disable: one ignores received link pulses and forces a good link. Reset zero. |
-| 7 | `full_duplex_or_repeater_readback` | established |  | DP83843 revision B datasheet, PDF pp. 59-62 (printed pp. 58-61), Table 21 | Reads as one in full-duplex or repeater mode, per the datasheet. The datasheet text consulted does not give its value in other modes. |
+| 7 | `full_duplex_or_repeater_readback` | established |  | DP83843 revision B datasheet, PDF p. 61 (printed p. 60), Table 22 | Heartbeat disable (HB_DS), reset zero. The part ignores it in full duplex and it reads back one in full-duplex or repeater mode. In other modes it holds what was written. |
 | 6 | `ls_sel` | established |  | DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22 | Low squelch threshold select for long cables. Reset zero. |
 | 5 | `aui_sel` | established |  | DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22 | AUI interface select (one) or TPI (zero). Reset zero. |
 | 4 | `jab_ds` | established |  | DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22 | Jabber disable, effective in 10BASE-T full duplex or TREX loopback. Reset zero. |
