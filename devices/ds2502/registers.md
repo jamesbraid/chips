@@ -1,7 +1,7 @@
 <!-- generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c5f6ecccad970edfbb4964eb800e1cba273df65270d6ff060486fdd786c154e6 -->
+<!-- input sha256 2b38f861f7d1e09c0b4eabd5037bff9121aca523abca10f52a7d673a5ba28949 -->
 
 # Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing
 
@@ -37,7 +37,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `data_byte`
 
-One byte of the 128-byte EPROM data field, four pages of 32 bytes (page 0 at 0x00, page 1 at 0x20, page 2 at 0x40, page 3 at 0x60). Programming can only change a bit from 1 to 0, and Write Memory stores the logical AND of the byte already there and the byte written. Reset here means the factory-blank part; a fitted part's contents are not stated by the datasheet. A write-protect bit in status byte 0 stops further programming of its page, which stays readable. Addresses above 0x7f are folded to the low seven bits by the part.
+One byte of the 128-byte EPROM data field, four pages of 32 bytes (page 0 at 0x00, page 1 at 0x20, page 2 at 0x40, page 3 at 0x60). Programming can only change a bit from 1 to 0, and Write Memory stores the logical AND of the byte already there and the byte written. Reset here means the factory-blank part; a fitted part's contents are not stated by the datasheet. A write-protect bit in status byte 0 stops further programming of its page, which stays readable. A Write Memory address above 0x7f is folded to the low seven bits by the part (stated for Write Memory only).
 
 Array of 128 registers, stride 1.
 
@@ -114,7 +114,7 @@ The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, t
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `ADDRESS_MAX` | 0x7f | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11 | Highest starting address in the data field; a larger one folds to the low seven bits. |
+| `ADDRESS_MAX` | 0x7f | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11 | Highest starting address in the data field; the datasheet says a larger Write Memory address folds to the low seven bits (not stated for the read commands). |
 | `BLANK_BYTE` | 0xff | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11 | Value of every unprogrammed data byte and of each programmable status byte. |
 | `BUS_LOW_RESET_US` | 0x78 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14 | A bus left low for longer than this during a suspended transaction may reset one or more devices on it. |
 | `BUS_RATE_MAX_BPS` | 0x3fac | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14 | Maximum data rate at regular speed, 16.3 kbit/s. |

@@ -1,7 +1,7 @@
 // @generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c5f6ecccad970edfbb4964eb800e1cba273df65270d6ff060486fdd786c154e6
+// input sha256 2b38f861f7d1e09c0b4eabd5037bff9121aca523abca10f52a7d673a5ba28949
 // Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

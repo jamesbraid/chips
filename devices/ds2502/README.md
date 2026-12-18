@@ -68,8 +68,8 @@ Write Memory only; it does not say the read commands or the status field fold th
 
 - **CRC-8.** Polynomial x^8 + x^5 + x^4 + 1, accumulator zero at start, bits fed least significant first (datasheet pages 3 and 18).
   It covers ROM bytes 0 to 6 (the result is the ROM's eighth byte), the three header bytes of a read command, the data of each 32-byte page in
-  Read Data/Generate 8-bit CRC, the whole read span of a Read Memory that runs to the end of memory, and the eight status
-  bytes of a Read Status that starts at address 0. After a successful Write Memory or Write Status byte the part preloads the CRC
+  Read Data/Generate 8-bit CRC, the whole read span of a Read Memory that runs to the end of memory, and the status
+  bytes of a Read Status from its starting byte through the factory byte 7 (all eight when it starts at address 0). After a successful Write Memory or Write Status byte the part preloads the CRC
   generator with the low byte of the incremented address rather than clearing it, and the next echoed CRC covers that byte and the
   new data byte (datasheet pages 11 to 13). The shift-right form `0x8c` is not printed in the datasheet: it is arithmetic on the polynomial
   (**inferred**), and the O2 PROM's CRC routine uses it (platforms page above).
@@ -82,7 +82,7 @@ Write Memory only; it does not say the read commands or the status field fold th
 
 ## Linux cross-check
 
-The public Linux driver `drivers/w1/slaves/w1_ds250x.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`) agrees with
+The public Linux driver `drivers/w1/slaves/w1_ds250x.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`, a different commit from the pin under Sources) agrees with
 the datasheet on family code `0x09`, 128 bytes, 32-byte pages, the Read Data/Generate 8-bit CRC opcode `0xc3`, the CRC-8 over the
 three-byte header and the CRC-8 after each page. It adds a second DS2502 family code `0x89` that the datasheet does not mention
 (**inferred**, driver only) and a DS2505 and DS2501 that this page does not cover. The driver never programs; Write Memory and
@@ -108,8 +108,7 @@ Write Status are datasheet-only.
     then data up to address `0x007f`. A data CRC follows only when the master reads through the last byte. After that
     the part sends ones until a reset (datasheet page 10).
   - Read Data with CRC (`0xc3`): a CRC after each 32-byte page, computed over the bytes read from that page (from the requested offset for the first page), then the next page. After the last page's CRC the part
-    sends ones until a reset (datasheet page 11). The datasheet gives no continuation past the last page: the QEMU model's default keeps
-    emitting per-page CRCs over `0xff` data beyond `0x007f` and stops only in its opt-in strict diagnostic, so the default departs from the datasheet.
+    sends ones until a reset (datasheet page 11).
   - Read Status (`0xaa`): a CRC over the command and address, then the status bytes through byte 7 and a CRC over
     those bytes. Ones follow until a reset.
   - Write Memory (`0x0f`) and Write Status (`0x55`) program the part. Programming takes a 12 V pulse of at least 10 mA

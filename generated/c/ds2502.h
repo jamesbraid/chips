@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c5f6ecccad970edfbb4964eb800e1cba273df65270d6ff060486fdd786c154e6 */
+/* input sha256 2b38f861f7d1e09c0b4eabd5037bff9121aca523abca10f52a7d673a5ba28949 */
 /* Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and
  * timing */
 #ifndef DS2502_GEN_H
@@ -18,7 +18,8 @@
  * already there and the byte written. Reset here means the factory-blank part;
  * a fitted part's contents are not stated by the datasheet. A write-protect bit
  * in status byte 0 stops further programming of its page, which stays readable.
- * Addresses above 0x7f are folded to the low seven bits by the part.
+ * A Write Memory address above 0x7f is folded to the low seven bits by the part
+ * (stated for Write Memory only).
  */
 /* data_byte: rw8, space data, reset 0xff; Maxim DS2502 1Kb Add-Only Memory
  * datasheet, document 19-5075, revision 12/11, pages 5, 6, 10 and 11 (Figure 5)

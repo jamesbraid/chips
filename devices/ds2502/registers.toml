@@ -45,7 +45,7 @@ T_LOW0_MIN_US = { value = 60, grade = "established", doc = "Master low time for 
 T_RDV_US = { value = 15, grade = "established", doc = "Read data valid: the slave's read bit is valid 15 us after the slot starts." }
 T_REC_MIN_US = { value = 1, grade = "established", doc = "Recovery time between slots: at least 1 us." }
 
-ADDRESS_MAX = { value = 0x7f, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11", doc = "Highest starting address in the data field; a larger one folds to the low seven bits." }
+ADDRESS_MAX = { value = 0x7f, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11", doc = "Highest starting address in the data field; the datasheet says a larger Write Memory address folds to the low seven bits (not stated for the read commands)." }
 PAGE_COUNT = { value = 4, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 5 (Figure 5)", doc = "Pages in the data field." }
 PAGE0_BASE = { value = 0x00, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Starting address of page 0." }
 PAGE1_BASE = { value = 0x20, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Starting address of page 1." }
@@ -154,7 +154,7 @@ reset_grade = "established"
 reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11 (Write Memory: the unprogrammed data field reads as ones)"
 grade = "established"
 from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6, 10 and 11 (Figure 5)"
-doc = "One byte of the 128-byte EPROM data field, four pages of 32 bytes (page 0 at 0x00, page 1 at 0x20, page 2 at 0x40, page 3 at 0x60). Programming can only change a bit from 1 to 0, and Write Memory stores the logical AND of the byte already there and the byte written. Reset here means the factory-blank part; a fitted part's contents are not stated by the datasheet. A write-protect bit in status byte 0 stops further programming of its page, which stays readable. Addresses above 0x7f are folded to the low seven bits by the part."
+doc = "One byte of the 128-byte EPROM data field, four pages of 32 bytes (page 0 at 0x00, page 1 at 0x20, page 2 at 0x40, page 3 at 0x60). Programming can only change a bit from 1 to 0, and Write Memory stores the logical AND of the byte already there and the byte written. Reset here means the factory-blank part; a fitted part's contents are not stated by the datasheet. A write-protect bit in status byte 0 stops further programming of its page, which stays readable. A Write Memory address above 0x7f is folded to the low seven bits by the part (stated for Write Memory only)."
 
 [registers.data_byte.fields]
 value = { bits = [7, 0], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "Data byte, transferred least significant bit first." }
