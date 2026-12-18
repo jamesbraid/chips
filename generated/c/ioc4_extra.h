@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c0e79e441f8ec3b4370b2ba036414fadddf4e2e9c286dfeab83c545126f5d413 */
+/* input sha256 c00b6685bfdaf458c3f3f34462e72dd48c803775f11217185317c469ea2614ca */
 /* IOC4 registers outside the census */
 #ifndef IOC4_GEN_H
 #define IOC4_GEN_H

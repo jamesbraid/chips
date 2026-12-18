@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc4/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c0e79e441f8ec3b4370b2ba036414fadddf4e2e9c286dfeab83c545126f5d413 -->
+<!-- input sha256 c00b6685bfdaf458c3f3f34462e72dd48c803775f11217185317c469ea2614ca -->
 
 # IOC4 registers outside the census
 
@@ -283,7 +283,7 @@ Control byte of a transmit ring entry; one per data byte. Value 0 is an invalid 
 | `ATA_DMA_CONTROL_ACTIVE` | 0x8 | established |  | bit 3: read first by the start routine, which stops the engine before arming when set; name [I] |
 | `ATA_DMA_CONTROL_DIR_TO_MEMORY` | 0x4 | established |  | bit 2: 1 copies ATA data to memory; the direction convention rests on the public driver's comments |
 | `ATA_DMA_CONTROL_ERROR` | 0x10 | established |  | bit 4: tested; when set the start routine stores 2 and the completion routine reads it back; name [I] |
-| `ATA_DMA_CONTROL_START` | 0x1 | established |  | bit 0: ORed with the direction bit and stored once to start a transfer (earlier full reading; the combined value was not re-derived); name [I] |
+| `ATA_DMA_CONTROL_START` | 0x1 | established |  | bit 0: ORed with the direction bit and stored once, as the last store of the routine, to start a transfer (value 1 or 5; see devices/ioc4/coverage.md); name [I] |
 | `ATA_DMA_CONTROL_STOP` | 0x2 | established |  | bit 1: the value 2 is stored, then the word is read until the bit clears; name [I] |
 | `ATA_DMA_COUNT_DEVICE` | 0x154 | established |  | index 5; read by the completion routine |
 | `ATA_DMA_COUNT_MEMORY` | 0x158 | established |  | index 6; read by the completion routine |
