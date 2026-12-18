@@ -409,7 +409,7 @@ reset = 0x0
 reset_from = "Intel 82371AB datasheet 290562-001 (April 1997) p.63"
 grade = "established"
 from = "Intel 82371AB datasheet 290562-001 (April 1997) p.63-64"
-doc = "PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 and the one at 0x95 (high byte of the channel 5 to 7 pointer) in its function 0 register test, and the walked bytes hold every pattern on the real board."
+doc = "PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 in its function 0 register test (it also walks 0x95, which belongs to f0_ddmabp), and the walked bytes hold every pattern on the real board."
 
 [registers.f0_pdmacfg.fields]
 ch0 = { bits = [1, 0], grade = "established", doc = "Channel 0 type.", enums = { normal_isa = { value = 0, grade = "established" }, pc_pci = { value = 1, grade = "established" }, distributed = { value = 2, grade = "established" } } }
@@ -481,8 +481,8 @@ rtcale_gpo25 = { bits = [30, 30], grade = "established", doc = "0 RTCALE (defaul
 kbccs_gpo26 = { bits = [31, 31], grade = "established", doc = "0 KBCCS# (default), 1 GPO26." }
 
 [[registers.f0_gencfg.tests]]
-value = 0x6000004c
-expect = { isa_mode = 0, pnp_decode = 1, rtccs_gpo24 = 1, rtcale_gpo25 = 1, kbccs_gpo26 = 0 }
+value = 0x6000004d
+expect = { isa_mode = 1, pnp_decode = 1, rtccs_gpo24 = 1, rtcale_gpo25 = 1, kbccs_gpo26 = 0 }
 kind = "example"
 
 [registers.f0_rtccfg]
@@ -1707,12 +1707,12 @@ doc = "RTC data, lower 128-byte bank."
 [registers.rtcei]
 space = "piix4_isa"
 offset = 0x72
-access = "w"
+access = "rw"
 width = 8
 reset = "unknown"
 grade = "established"
 from = "Intel 82371AB datasheet 290562-001 (April 1997) p.85"
-doc = "RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set."
+doc = "RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5; the update makes bit 7 readable, so this unit takes it as read/write). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set."
 
 [registers.rtcei.fields]
 addr = { bits = [6, 0], grade = "established", doc = "Upper bank address." }

@@ -2,7 +2,7 @@
 <!-- generated from devices/piix4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2e3209ec74abb5dc4e337c6e20d58d8283eb1bb6ab3f5f57eb6ac2a968e799c1 -->
+<!-- input sha256 ad0c2b4471298e9940aa30c1385eb4f9a648b44b9b841bad110d7fe5e9fc9042 -->
 <genxml unit="piix4" prefix="PIIX4" title="Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus) as wired in the Visual Workstation 320 and 540">
   <doc>Register contract of the PIIX4 southbridge, functions 0 to 3, from the published datasheet and specification update, with the board wiring taken from the system firmware, the Windows NT hardware abstraction layer and the Linux Visual Workstation code. Grades: established means a datasheet or specification update page states it (the page is cited) or the shipped firmware and HAL do it in a routine read in full, which is a software expectation and not a measurement; inferred means a reasoned reading; unknown means no held source settles it. The update corrects the datasheet and wins where they differ. Config-space registers are in one space per PCI function (f0 ISA bridge, f1 IDE, f2 USB, f3 power management and SMBus). The power management block (pm), the SMBus block (smb), the IDE bus-master block (bm) and the fixed ISA ports (isa) are I/O spaces whose base is programmed in config space. Not listed: the 8259, 8254 and DMA controller registers (standard parts at their PC ports), the USB host controller I/O registers (no held software touches them at register level), and the device-monitor registers of function 3 (offsets 0x50 to 0x7f and the device activity and resource registers), which no held software writes.</doc>
   <space name="piix4_f0" unit="byte"/>
@@ -244,7 +244,7 @@
     <field name="delayed_txn" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="F0_PDMACFG" size="2" grade="established" from="Intel 82371AB datasheet 290562-001 (April 1997) p.63-64" register="yes" offset="0x90" access="rw" space="piix4_f0" reset="0x0">
-    <doc>PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 and the one at 0x95 (high byte of the channel 5 to 7 pointer) in its function 0 register test, and the walked bytes hold every pattern on the real board.</doc>
+    <doc>PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 in its function 0 register test (it also walks 0x95, which belongs to f0_ddmabp), and the walked bytes hold every pattern on the real board.</doc>
     <field name="ch7" start="14" size="2" type="f0_pdmacfg_ch7" grade="established"/>
     <field name="ch6" start="12" size="2" type="f0_pdmacfg_ch6" grade="established"/>
     <field name="ch5" start="10" size="2" type="f0_pdmacfg_ch5" grade="established"/>
@@ -288,8 +288,8 @@
     <field name="config1" start="2" size="1" type="uint" grade="established"/>
     <field name="pos_decode" start="1" size="1" type="uint" grade="established"/>
     <field name="isa_mode" start="0" size="1" type="uint" grade="established"/>
-    <test value="0x6000004c" kind="example">
-      <expect field="isa_mode" value="0"/>
+    <test value="0x6000004d" kind="example">
+      <expect field="isa_mode" value="1"/>
       <expect field="pnp_decode" value="1"/>
       <expect field="rtccs_gpo24" value="1"/>
       <expect field="rtcale_gpo25" value="1"/>
@@ -567,8 +567,8 @@
   <struct name="RTCD" size="1" grade="established" from="Intel 82371AB datasheet 290562-001 (April 1997) p.85" register="yes" offset="0x71" access="rw" space="piix4_isa" reset="unknown">
     <doc>RTC data, lower 128-byte bank.</doc>
   </struct>
-  <struct name="RTCEI" size="1" grade="established" from="Intel 82371AB datasheet 290562-001 (April 1997) p.85" register="yes" offset="0x72" access="w" space="piix4_isa" reset="unknown">
-    <doc>RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set.</doc>
+  <struct name="RTCEI" size="1" grade="established" from="Intel 82371AB datasheet 290562-001 (April 1997) p.85" register="yes" offset="0x72" access="rw" space="piix4_isa" reset="unknown">
+    <doc>RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5; the update makes bit 7 readable, so this unit takes it as read/write). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set.</doc>
     <field name="nmi_dis" start="7" size="1" type="uint" grade="established"/>
     <field name="addr" start="0" size="7" type="uint" grade="established"/>
   </struct>

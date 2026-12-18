@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2e3209ec74abb5dc4e337c6e20d58d8283eb1bb6ab3f5f57eb6ac2a968e799c1 */
+/* input sha256 ad0c2b4471298e9940aa30c1385eb4f9a648b44b9b841bad110d7fe5e9fc9042 */
 /* Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus)
  * as wired in the Visual Workstation 320 and 540 */
 #ifndef PIIX4_GEN_H
@@ -408,9 +408,9 @@
 
 /*
  * PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade
- * and has no field. The PROM bit-walks the byte at 0x90 and the one at 0x95
- * (high byte of the channel 5 to 7 pointer) in its function 0 register test,
- * and the walked bytes hold every pattern on the real board.
+ * and has no field. The PROM bit-walks the byte at 0x90 in its function 0
+ * register test (it also walks 0x95, which belongs to f0_ddmabp), and the
+ * walked bytes hold every pattern on the real board.
  */
 /* f0_pdmacfg: rw16, space piix4_f0, reset 0x0; Intel 82371AB datasheet
  * 290562-001 (April 1997) p.63-64 */
@@ -1194,15 +1194,16 @@
 
 /*
  * RTC extended index: bits 6:0 address the upper bank (the datasheet lists it
- * write only in its register page and read/write in Table 5). Bit 7 is the
- * aliased NMI enable according to specification update spec change 2 (p.13);
- * the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which
+ * write only in its register page and read/write in Table 5; the update makes
+ * bit 7 readable, so this unit takes it as read/write). Bit 7 is the aliased
+ * NMI enable according to specification update spec change 2 (p.13); the
+ * datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which
  * resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0
  * are not stated, so the register has no reset value here. The upper bank is
  * reached only with RTCCFG bit 2 set.
  */
-/* rtcei: w8, space piix4_isa, reset unknown; Intel 82371AB datasheet 290562-001
- * (April 1997) p.85 */
+/* rtcei: rw8, space piix4_isa, reset unknown; Intel 82371AB datasheet
+ * 290562-001 (April 1997) p.85 */
 #define PIIX4_RTCEI_OFFSET                           0x72u /* established */
 #define PIIX4_RTCEI_NMI_DIS_SHIFT                    7 /* established */
 #define PIIX4_RTCEI_NMI_DIS_MASK                     0x1u

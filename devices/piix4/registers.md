@@ -1,7 +1,7 @@
 <!-- generated from devices/piix4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2e3209ec74abb5dc4e337c6e20d58d8283eb1bb6ab3f5f57eb6ac2a968e799c1 -->
+<!-- input sha256 ad0c2b4471298e9940aa30c1385eb4f9a648b44b9b841bad110d7fe5e9fc9042 -->
 
 # Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus) as wired in the Visual Workstation 320 and 540
 
@@ -113,7 +113,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `nmisc` | 0x61 | rw | 8 |  | piix4_isa | 0x0 (Intel 82371AB datasheet 290562-001 (April 1997) p.83) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.83 |
 | `rtci` | 0x70 | w | 8 |  | piix4_isa | unknown | established | Intel 82371AB datasheet 290562-001 (April 1997) p.84-85 |
 | `rtcd` | 0x71 | rw | 8 |  | piix4_isa | unknown | established | Intel 82371AB datasheet 290562-001 (April 1997) p.85 |
-| `rtcei` | 0x72 | w | 8 |  | piix4_isa | unknown | established | Intel 82371AB datasheet 290562-001 (April 1997) p.85 |
+| `rtcei` | 0x72 | rw | 8 |  | piix4_isa | unknown | established | Intel 82371AB datasheet 290562-001 (April 1997) p.85 |
 | `rtced` | 0x73 | rw | 8 |  | piix4_isa | unknown | established | Intel 82371AB datasheet 290562-001 (April 1997) p.85 |
 | `p92` | 0x92 | rw | 8 |  | piix4_isa | 0x0 (Intel 82371AB datasheet 290562-001 (April 1997) p.87) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.87 |
 | `apmc` | 0xb2 | rw | 8 |  | piix4_isa | 0x0 (Intel 82371AB datasheet 290562-001 (April 1997) p.86) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.86 |
@@ -353,7 +353,7 @@ Deterministic latency control: delayed transaction, passive release and SERR# ge
 
 ### Register `f0_pdmacfg`
 
-PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 and the one at 0x95 (high byte of the channel 5 to 7 pointer) in its function 0 register test, and the walked bytes hold every pattern on the real board.
+PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 in its function 0 register test (it also walks 0x95, which belongs to f0_ddmabp), and the walked bytes hold every pattern on the real board.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -746,7 +746,7 @@ RTC data, lower 128-byte bank.
 
 ### Register `rtcei`
 
-RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set.
+RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5; the update makes bit 7 readable, so this unit takes it as read/write). Bit 7 is the aliased NMI enable according to specification update spec change 2 (p.13); the datasheet calls it reserved. Reset: bit 7 follows port 0x70 bit 7, which resets to 1, so it reads 1 after reset (inferred from the alias); bits 6:0 are not stated, so the register has no reset value here. The upper bank is reached only with RTCCFG bit 2 set.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -1044,7 +1044,7 @@ A vector is a value recorded from a source. An example only shows the layout.
 | `f0_pirqrc` | 0x9 | vector | route_off=0, irq=9 |
 | `f0_tom` | 0xf2 | vector | top=15, lower_bios_fwd=0, a0000_en=0, low512_fwd=1 |
 | `f0_mbdma` | 0xc | vector | fast=0, one=1, chnl=4 |
-| `f0_gencfg` | 0x6000004c | example | isa_mode=0, pnp_decode=1, rtccs_gpo24=1, rtcale_gpo25=1, kbccs_gpo26=0 |
+| `f0_gencfg` | 0x6000004d | example | isa_mode=1, pnp_decode=1, rtccs_gpo24=1, rtcale_gpo25=1, kbccs_gpo26=0 |
 | `f0_rtccfg` | 0x25 | vector | rtc_en=1, upper_en=1, lock_lower=0, lock_upper=0, pos_decode=1 |
 | `f1_pcicmd` | 0x5 | vector | iose=1, bme=1 |
 | `f1_idetim` | 0x4000 | vector | ide_en=0, sitre=1, isp=0, rtc=0 |

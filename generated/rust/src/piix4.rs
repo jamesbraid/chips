@@ -1,7 +1,7 @@
 // @generated from devices/piix4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2e3209ec74abb5dc4e337c6e20d58d8283eb1bb6ab3f5f57eb6ac2a968e799c1
+// input sha256 ad0c2b4471298e9940aa30c1385eb4f9a648b44b9b841bad110d7fe5e9fc9042
 // Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus) as wired in the Visual Workstation 320 and 540
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -791,7 +791,7 @@ pub mod f0_dlc {
         }
     }
 }
-/// PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 and the one at 0x9 (established)
+/// PCI DMA configuration: the DMA type of each channel. Channel 4 is the cascade and has no field. The PROM bit-walks the byte at 0x90 in its function 0  (established)
 pub mod f0_pdmacfg {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x90;
@@ -2176,7 +2176,7 @@ pub mod rtcd {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x71;
 }
-/// RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5). Bit 7 is the a (established)
+/// RTC extended index: bits 6:0 address the upper bank (the datasheet lists it write only in its register page and read/write in Table 5; the update make (established)
 pub mod rtcei {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x72;
