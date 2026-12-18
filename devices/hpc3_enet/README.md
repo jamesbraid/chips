@@ -270,7 +270,9 @@ HPC3 spec pp. 13-14, 16. Established unless marked.
   read-modify-write is **unknown**: both leave the upper bits as the CPU last wrote them, and the two differ only if the CPU
   changes the upper half of word 1 while the frame is in flight. Linux does that (it clears `EOX` on the previous
   descriptor of an active chain in `sgiseeq_start_xmit`), so a read-modify-write would be racy, but no source says
-  whether it is.
+  whether it is. Settling measurement (hardware): on an Indy, queue a frame, change the upper half of word 1 from the CPU while the
+  frame is on the wire, and read word 1 after the done write. The CPU's new value means a 16-bit store; the old one means a
+  read-modify-write.
 - A collision before the first 80 bytes leave the FIFO is retried from the FIFO. A later collision, sixteen
   failed attempts, or an underflow stops the channel, sets the status bits and raises the interrupt (pp. 14, 16).
 - After a late collision, sixteen failed attempts or an underflow the channel stops with its active bit clear and an interrupt, and
