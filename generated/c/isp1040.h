@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 67fffd2a8818469249ef75844517889d289f56ee474e35d373334c3470bb86fb */
+/* input sha256 22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e */
 /* QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox
  * contract */
 #ifndef ISP1040_GEN_H
@@ -38,12 +38,25 @@
 #define ISP1040_CFG_0_HW_REVISION_INPLACE (ISP1040_CFG_0_HW_REVISION_MASK << ISP1040_CFG_0_HW_REVISION_SHIFT)
 
 /*
- * Configuration 1: FIFO threshold and bus burst enable, written by the drivers
- * at start-up.
+ * Configuration 1: FIFO threshold, burst enable and the register-bank select,
+ * written by the drivers at start-up. IRIX writes 0x44 (burst enable and a
+ * 128-byte extended threshold).
  */
 /* cfg_1: rw16, reset unknown; Linux qla1280 driver header device register
  * layout */
 #define ISP1040_CFG_1_OFFSET                         0x6u /* established */
+#define ISP1040_CFG_1_EXTENDED_FIFO_SHIFT            4 /* established */
+#define ISP1040_CFG_1_EXTENDED_FIFO_MASK             0xfu
+#define ISP1040_CFG_1_EXTENDED_FIFO_INPLACE (ISP1040_CFG_1_EXTENDED_FIFO_MASK << ISP1040_CFG_1_EXTENDED_FIFO_SHIFT)
+#define ISP1040_CFG_1_SXP_SELECT_SHIFT               3 /* established */
+#define ISP1040_CFG_1_SXP_SELECT_MASK                0x1u
+#define ISP1040_CFG_1_SXP_SELECT_INPLACE (ISP1040_CFG_1_SXP_SELECT_MASK << ISP1040_CFG_1_SXP_SELECT_SHIFT)
+#define ISP1040_CFG_1_BURST_ENABLE_SHIFT             2 /* established */
+#define ISP1040_CFG_1_BURST_ENABLE_MASK              0x1u
+#define ISP1040_CFG_1_BURST_ENABLE_INPLACE (ISP1040_CFG_1_BURST_ENABLE_MASK << ISP1040_CFG_1_BURST_ENABLE_SHIFT)
+#define ISP1040_CFG_1_FIFO_CONTROL_SHIFT             0 /* established */
+#define ISP1040_CFG_1_FIFO_CONTROL_MASK              0x3u
+#define ISP1040_CFG_1_FIFO_CONTROL_INPLACE (ISP1040_CFG_1_FIFO_CONTROL_MASK << ISP1040_CFG_1_FIFO_CONTROL_SHIFT)
 
 /*
  * Bus interface control. It holds the soft reset bit, the interrupt enables and
@@ -58,30 +71,48 @@
 #define ISP1040_ICTRL_FLASH_ENABLE_SHIFT             8 /* inferred */
 #define ISP1040_ICTRL_FLASH_ENABLE_MASK              0x1u
 #define ISP1040_ICTRL_FLASH_ENABLE_INPLACE (ISP1040_ICTRL_FLASH_ENABLE_MASK << ISP1040_ICTRL_FLASH_ENABLE_SHIFT)
-#define ISP1040_ICTRL_RISC_INT_ENABLE_SHIFT          2 /* inferred */
+#define ISP1040_ICTRL_RISC_INT_ENABLE_SHIFT          2 /* established */
 #define ISP1040_ICTRL_RISC_INT_ENABLE_MASK           0x1u
 #define ISP1040_ICTRL_RISC_INT_ENABLE_INPLACE (ISP1040_ICTRL_RISC_INT_ENABLE_MASK << ISP1040_ICTRL_RISC_INT_ENABLE_SHIFT)
-#define ISP1040_ICTRL_INT_ENABLE_SHIFT               1 /* inferred */
+#define ISP1040_ICTRL_INT_ENABLE_SHIFT               1 /* established */
 #define ISP1040_ICTRL_INT_ENABLE_MASK                0x1u
 #define ISP1040_ICTRL_INT_ENABLE_INPLACE (ISP1040_ICTRL_INT_ENABLE_MASK << ISP1040_ICTRL_INT_ENABLE_SHIFT)
-#define ISP1040_ICTRL_SOFT_RESET_SHIFT               0 /* inferred */
+#define ISP1040_ICTRL_SOFT_RESET_SHIFT               0 /* established */
 #define ISP1040_ICTRL_SOFT_RESET_MASK                0x1u
 #define ISP1040_ICTRL_SOFT_RESET_INPLACE (ISP1040_ICTRL_SOFT_RESET_MASK << ISP1040_ICTRL_SOFT_RESET_SHIFT)
 
 /*
- * Interface status. Its bit meanings are not described here; the reset value is
- * unknown.
+ * Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt;
+ * bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows
+ * these bits; other bits and the reset value are unknown.
  */
 /* istatus: r16, reset unknown; Linux qla1280 driver header device register
  * layout */
 #define ISP1040_ISTATUS_OFFSET                       0xau /* established */
+#define ISP1040_ISTATUS_SXP_ERROR_INT_SHIFT          3 /* established */
+#define ISP1040_ISTATUS_SXP_ERROR_INT_MASK           0x1u
+#define ISP1040_ISTATUS_SXP_ERROR_INT_INPLACE (ISP1040_ISTATUS_SXP_ERROR_INT_MASK << ISP1040_ISTATUS_SXP_ERROR_INT_SHIFT)
+#define ISP1040_ISTATUS_RISC_INT_SHIFT               2 /* established */
+#define ISP1040_ISTATUS_RISC_INT_MASK                0x1u
+#define ISP1040_ISTATUS_RISC_INT_INPLACE (ISP1040_ISTATUS_RISC_INT_MASK << ISP1040_ISTATUS_RISC_INT_SHIFT)
+#define ISP1040_ISTATUS_PCI_INT_SHIFT                1 /* inferred */
+#define ISP1040_ISTATUS_PCI_INT_MASK                 0x1u
+#define ISP1040_ISTATUS_PCI_INT_INPLACE (ISP1040_ISTATUS_PCI_INT_MASK << ISP1040_ISTATUS_PCI_INT_SHIFT)
 
 /*
- * Semaphore register. Linux names it; its use is not described here.
+ * Semaphore register. Bit 0 is the mailbox-result lock: set means mailbox 0
+ * holds a posted status, and the interrupt handler writes 0 to release it. Bit
+ * 1 is named by IRIX and its meaning is unknown.
  */
 /* semaphore: rw16, reset unknown; Linux qla1280 driver header device register
  * layout */
 #define ISP1040_SEMAPHORE_OFFSET                     0xcu /* established */
+#define ISP1040_SEMAPHORE_STATUS_SHIFT               1 /* unknown */
+#define ISP1040_SEMAPHORE_STATUS_MASK                0x1u
+#define ISP1040_SEMAPHORE_STATUS_INPLACE (ISP1040_SEMAPHORE_STATUS_MASK << ISP1040_SEMAPHORE_STATUS_SHIFT)
+#define ISP1040_SEMAPHORE_LOCK_SHIFT                 0 /* established */
+#define ISP1040_SEMAPHORE_LOCK_MASK                  0x1u
+#define ISP1040_SEMAPHORE_LOCK_INPLACE (ISP1040_SEMAPHORE_LOCK_MASK << ISP1040_SEMAPHORE_LOCK_SHIFT)
 
 /*
  * Serial NVRAM interface register. Linux names its clock, select, data-out and
@@ -119,6 +150,31 @@
 #define ISP1040_MAILBOX_OFFSET                       0x70u /* established */
 #define ISP1040_MAILBOX_COUNT                        8
 #define ISP1040_MAILBOX_STRIDE                       2
+
+/*
+ * Host command and control. A write takes a command from bits 15:12: 1 reset
+ * the RISC, 2 pause, 3 release, 5 set host interrupt, 7 clear the RISC
+ * interrupt, 9 write-BIOS enable, A SRAM parity enable, E force a parity error.
+ * A read returns state flags. The firmware load, the interrupt acknowledge and
+ * the parity check go through it.
+ */
+/* hccr: rw16, reset unknown */
+#define ISP1040_HCCR_OFFSET                          0xc0u /* established */
+#define ISP1040_HCCR_COMMAND_SHIFT                   12 /* established */
+#define ISP1040_HCCR_COMMAND_MASK                    0xfu
+#define ISP1040_HCCR_COMMAND_INPLACE (ISP1040_HCCR_COMMAND_MASK << ISP1040_HCCR_COMMAND_SHIFT)
+#define ISP1040_HCCR_PARITY_ERROR_SHIFT              10 /* established */
+#define ISP1040_HCCR_PARITY_ERROR_MASK               0x1u
+#define ISP1040_HCCR_PARITY_ERROR_INPLACE (ISP1040_HCCR_PARITY_ERROR_MASK << ISP1040_HCCR_PARITY_ERROR_SHIFT)
+#define ISP1040_HCCR_HOST_INT_SHIFT                  7 /* established */
+#define ISP1040_HCCR_HOST_INT_MASK                   0x1u
+#define ISP1040_HCCR_HOST_INT_INPLACE (ISP1040_HCCR_HOST_INT_MASK << ISP1040_HCCR_HOST_INT_SHIFT)
+#define ISP1040_HCCR_RISC_RESET_SHIFT                6 /* established */
+#define ISP1040_HCCR_RISC_RESET_MASK                 0x1u
+#define ISP1040_HCCR_RISC_RESET_INPLACE (ISP1040_HCCR_RISC_RESET_MASK << ISP1040_HCCR_RISC_RESET_SHIFT)
+#define ISP1040_HCCR_RISC_PAUSED_SHIFT               5 /* established */
+#define ISP1040_HCCR_RISC_PAUSED_MASK                0x1u
+#define ISP1040_HCCR_RISC_PAUSED_INPLACE (ISP1040_HCCR_RISC_PAUSED_MASK << ISP1040_HCCR_RISC_PAUSED_SHIFT)
 
 #define ISP1040_ASYNC_BUS_RESET                      0x8001u /* established */
 #define ISP1040_BUSES                                0x1u /* inferred */

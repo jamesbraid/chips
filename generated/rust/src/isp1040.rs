@@ -1,7 +1,7 @@
 // @generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 67fffd2a8818469249ef75844517889d289f56ee474e35d373334c3470bb86fb
+// input sha256 22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e
 // QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -32,10 +32,50 @@ pub mod cfg_0 {
         }
     }
 }
-/// Configuration 1: FIFO threshold and bus burst enable, written by the drivers at start-up. (established)
+/// Configuration 1: FIFO threshold, burst enable and the register-bank select, written by the drivers at start-up. IRIX writes 0x44 (burst enable and a 1 (established)
 pub mod cfg_1 {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x6;
+    pub mod extended_fifo { // bits 7:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod sxp_select { // bits 3:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod burst_enable { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fifo_control { // bits 1:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Bus interface control. It holds the soft reset bit, the interrupt enables and the flash BIOS controls. (established)
 pub mod ictrl {
@@ -61,7 +101,7 @@ pub mod ictrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod risc_int_enable { // bits 2:2, inferred
+    pub mod risc_int_enable { // bits 2:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -71,7 +111,7 @@ pub mod ictrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int_enable { // bits 1:1, inferred
+    pub mod int_enable { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -81,7 +121,7 @@ pub mod ictrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod soft_reset { // bits 0:0, inferred
+    pub mod soft_reset { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -92,15 +132,65 @@ pub mod ictrl {
         }
     }
 }
-/// Interface status. Its bit meanings are not described here; the reset value is unknown. (established)
+/// Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt; bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows th (established)
 pub mod istatus {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0xa;
+    pub mod sxp_error_int { // bits 3:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod risc_int { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pci_int { // bits 1:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// Semaphore register. Linux names it; its use is not described here. (established)
+/// Semaphore register. Bit 0 is the mailbox-result lock: set means mailbox 0 holds a posted status, and the interrupt handler writes 0 to release it. Bit (established)
 pub mod semaphore {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0xc;
+    pub mod status { // bits 1:1, unknown
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod lock { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Serial NVRAM interface register. Linux names its clock, select, data-out and data-in bits. (established)
 pub mod nvram {
@@ -123,6 +213,61 @@ pub mod mailbox {
     pub const OFFSET: u64 = 0x70;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 2;
+}
+/// Host command and control. A write takes a command from bits 15:12: 1 reset the RISC, 2 pause, 3 release, 5 set host interrupt, 7 clear the RISC interr (established)
+pub mod hccr {
+    pub const WIDTH: u32 = 16;
+    pub const OFFSET: u64 = 0xc0;
+    pub mod command { // bits 15:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod parity_error { // bits 10:10, established
+        pub const SHIFT: u32 = 10;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod host_int { // bits 7:7, established
+        pub const SHIFT: u32 = 7;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod risc_reset { // bits 6:6, established
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod risc_paused { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 pub const ASYNC_BUS_RESET: u32 = 0x8001; // established
 pub const BUSES: u32 = 0x1; // inferred

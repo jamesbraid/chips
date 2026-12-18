@@ -33,13 +33,22 @@ controller and has no register page of its own; its identity, drivers and what i
   2 the ISP1040, 3 the 1040A, 4 the 1040B, and 5 or more the 1040C. It sets the clock to 60 MHz from
   revision 2 up, and gives the chip one bus.
 - The `hinv` label "QL1040B (rev. 2)" cannot be the PCI revision if that table is right, because
-  revision 2 is the plain ISP1040 there. The "rev. 2" is a version name. This is inferred from the
-  OpenBSD table, which is the only public source held for the mapping.
+  revision 2 is the plain ISP1040 there. The "rev. 2" is a version name. The OpenBSD table alone gives only an
+  inference. The IRIX driver header names PCI revision 5 a 1040B version 2, and the reference Octane2 pairs revision
+  byte 5 with the printed label (next bullet).
 - The IRIX driver header names the same silicon (PCI revision 5) a 1040B version 2, OpenBSD's table calls it an ISP1040C and the
-  hardware inventory prints `QL1040B (rev. 2)`; three names for one part. The parenthesised "rev. 2" is the sub-version letter, not the PCI
+  hardware inventory prints `QL1040B (rev. 2)`; three names for one part. The parenthesised "rev. 2" is the sub-version number, not the PCI
   revision byte: reporting PCI revision 2 would present a plain ISP1040 to OpenBSD, which sets the 60 MHz clock from revision 2 up, so
-  the misnaming would not fail loudly. The PCI revision ID (PCI configuration offset 8) is unverified against hardware
-  (software expectation, IRIX 6.5.30 `sys/ql.h` and 6.5.7 `ql.c`; OpenBSD table; no programming manual for this part is held).
+  the misnaming would not fail loudly. IRIX's own table runs one lower than OpenBSD's below revision 4: the driver header gives the
+  revision byte 1 the plain ISP1040 (and the ISP1020), 2 the 1040A, 3 the 1040A version 4, 4 the 1040B and 5 the 1040B version 2
+  (software expectation, IRIX 6.5.7 `ql.h`; the inventory code maps those five bytes to five distinct inventory labels). Observed
+  on the reference Octane2: both integral controllers return `0x01000005` at PCI configuration word `0x08` (class `0x010000`, SCSI
+  bus controller, revision byte 5; read-only dump from the PROM Command Monitor after firmware initialisation, 2026-10-27 or 28) and
+  `hinv` prints `QL1040B (rev. 2)` for both, so on that machine the printed label belongs to revision byte 5. The same two dumps read
+  vendor/device `0x1077:0x1020`, Command `0x0006` and Status `0x0200` (after firmware wrote the Command word, so neither is a reset
+  value), BAR 0 as I/O space, BAR 1 as 32-bit memory, interrupt pin A, no subsystem identity, and a non-zero expansion ROM base with
+  decode disabled; the raw capture is in the durable evidence store (`octane2-reference-reads-20261027`). Other machines' revision
+  bytes are unverified: the Origin 2000 PROM's `Rev 5` and an OpenBSD boot of an Origin 200 are carried, not re-read here.
 - The Origin 2000 PROM's `adapter PCI-SCSI Rev N` line prints the PCI revision byte in hex, so `Rev 5` is PCI revision 5, the 1040B version 2 above
   (software expectation, the PROM's discovery code; see [the Origin 2000 SCSI board page](../mscsi/README.md#controller-labels)). It is neither the
   hardware revision field nor the `QL1040B (rev. 2)` version name that the OS `hinv` prints.
@@ -50,7 +59,7 @@ controller and has no register page of its own; its identity, drivers and what i
   Inferred: no source states the relation, and IRIX's own table uses the PCI revision ID with different part names (`1040BV2` at 5, where
   OpenBSD says 1040C). The model's bus configuration 0 read, PCI revision plus one, is consistent with this.
 
-- Software expectation (IRIX 6.5.30 object and IRIX 6.5.7 source, the driver's init sequence, [completions.md](completions.md#init-sequence)): the IRIX driver sends the set-clock-rate command with 60 for this PCI identification whatever the revision byte is. OpenBSD's `qlw` instead sets 60 MHz only from PCI revision 2 up. The two rules give the same answer on a revision 5 part, so the firmware sees 60 either way on this machine. Inferred: a revision byte below 2 would be the only case where they differ. The unconditional reading is as an earlier datasheet reported it and was not re-read for this page.
+- Software expectation (IRIX 6.5.30 object and IRIX 6.5.7 source, the driver's init sequence, [completions.md](completions.md#init-sequence)): the IRIX driver sends the set-clock-rate command with 60 for this PCI identification whatever the revision byte is. OpenBSD's `qlw` instead sets 60 MHz only from PCI revision 2 up. The two rules give the same answer on a revision 5 part, so the firmware sees 60 either way on this machine. Inferred: a revision byte below 2 would be the only case where they differ. The IRIX 6.5.7 kernel driver header sets the rate from the device ID alone (60 for the ISP1040 and ISP1240, 100 for the ISP1080 and ISP1280) and the standalone driver uses 60, with no revision test (software expectation, source read for this page).
 - Linux reads the hardware revision field of configuration register 0 only to decide the FIFO
   threshold for the 1040A. It does not use the field to name the part.
 
@@ -67,6 +76,29 @@ two drivers that agree, not on a manual, and the entry says so.
 Bus interface control (`0x08`) holds the soft reset bit, which the driver sets and then polls until it
 clears, the interrupt enable and RISC interrupt enable bits, and the flash BIOS enable and upper bank
 select bits. The flash bits are named by Linux alone.
+
+Bus configuration 1 (`0x06`), as IRIX's driver headers lay it out (software expectation, IRIX 6.5.7): bits 1:0 FIFO control (the
+original ISP1020's burst-size field), bit 2 burst enable, bit 3 select the SXP register bank in the window at `0x80` to `0xbf` on the
+ISP1040 (the kernel header names it for the ISP1040 only; the ISP1240-family parts select banks with bits 9:8), bits 7:4 the extended
+FIFO control. A non-zero extended value of 1, 2, 3 or 4 means a 16, 32, 64 or 128 byte burst threshold, and with it zero the low bits
+give 8, 16, 32 or 64 bytes. The IRIX drivers write `0x44` (128 bytes plus burst enable). Linux names bit 0 for the same
+purpose and never uses it; IRIX and NetBSD both use bit 3, so bit 3 is the one the drivers rely on (the chip's own meaning is inferred).
+
+Other registers the drivers touch (software expectation, IRIX 6.5.7 standalone and kernel headers):
+
+- Host command and control (`0xc0`). A write takes a command from bits 15:12: `1` reset the RISC, `2` pause, `3` release, `5` set
+  host interrupt, `7` clear RISC interrupt, `9` write-BIOS enable, `A` SRAM parity enable, `E` force a parity error. A read returns
+  state: bit 7 host interrupt set, bit 6 RISC in reset, bit 5 paused, and on the ISP1040 bit 10 SRAM parity error detected. The firmware
+  load sequence, the interrupt acknowledge (`0x7000`) and the parity check all go through it.
+- DMA channel configuration and control at `0x20` and `0x22` (command channel) and `0x40` and `0x42` (data channel). The driver
+  writes the control words with reset-interrupt, clear-FIFO and clear-channel bits and the configuration with burst enable, once per
+  reset; it reads none of them back. The rest of each block (status, FIFO status, counter, address counters at `0x24` to `0x32`) is named
+  in the IRIX register structure and driven only by the driver's parity step. Bit meanings beyond burst enable are unknown, settled by
+  a vendor programming manual.
+- After a soft reset, mailboxes 1 to 4 read `0x4953`, `0x5020`, `0x2020` and `0x0001` (ASCII "IS", "P ", two spaces and 1). Linux
+  checks all four and aborts the attach on a mismatch, though it accepts `0x0000` as well as `0x5020` in mailbox 2. OpenBSD checks
+  mailboxes 1 to 3 and on a mismatch releases the RISC and carries on. The IRIX drivers do not read them (software expectation,
+  public drivers). That the chip really returns these words is inferred from two independent drivers; no source states it.
 
 ## Mailbox commands
 
@@ -151,8 +183,9 @@ source.
   back. Mailbox 0 holds the status (`0x4000` when it worked; the PROM's mailbox routine treats any value other
   than busy, invalid command, system error or bus reset as completion). Mailbox 2 is the 16-bit sum of the words
   the driver loaded, taken modulo 65536; the driver sums the array it loaded, compares mailbox 2 with the
-  sum and prints "ISP Firmware Checksum mismatch: theirs, mine" when they differ. The IRIX image's 11,190
-  words sum to zero, so a model that holds the whole image must report `0x0000` in mailbox 2. Mailbox 2 is
+  sum and prints "ISP Firmware Checksum mismatch: theirs, mine" when they differ. The standalone driver's image (11,190 words, the one the PROM
+  driver loads) sums to zero, so a model that holds the whole image must report `0x0000` in mailbox 2. The 6.5.30 kernel driver's image
+  is a different, shorter one (completions page); whether its sum is zero is unknown, settled by summing the words in the object. Mailbox 2 is
   an output: a model that leaves the register-test value in it reproduces the mismatch message. The
   NetBSD mailbox table gives mask `0x07` for outputs of this command (mailboxes 0 to 2); mailbox 1's value
   is not used by any driver read here.
@@ -277,7 +310,9 @@ compensates for data, not for descriptors, whose structure is declared in the ho
 - **PCI Command/Status.** The single-CPU IRIX miniroot's I/O configuration-space diagnostic reads this register for each PCI device at
   reset and compares the whole 32 bits with an expected value; for this adapter it expects `0x02000000` (software expectation; the
   diagnostic miscompares and the miniroot drops to its monitor if the Status half reads zero). That is what the diagnostic requires, not
-  a measured reset word, so the hardware reset word stays unknown.
+  a measured reset word, so the hardware reset word stays unknown. The reference Octane2's two controllers read Status `0x0200` after
+  firmware initialisation (observed, see Identity and revision); Status bits 10:9 are a read-only DEVSEL timing field in the PCI
+  specification, so a reset value of `0x0200` is inferred, and a read before any firmware runs would settle it.
 - **Byte order and addressing the 6.5.30 driver asks for** (software expectation, disassembly of the shipped IRIX 6.5.30 IP27 and IP35
   kernels). Every DMA mapping, namely firmware download, the request and response queues and each data segment, requests byte-stream
   order with 64-bit addressing; on a Bridge that sets the slot's swap bit 19, on an XBridge or PIC it sets 64-bit address bit 55 instead.
@@ -295,7 +330,7 @@ compensates for data, not for descriptors, whose structure is declared in the ho
 
 ### Selection timeout and bus-reset delay: what is and is not known
 
-Marks: established means a standard or vendor document states it; inferred follows from agreeing public drivers; unknown has no source held.
+Marks: established means a standard, a vendor document, the IRIX source or public drivers that the IRIX source confirms state it; inferred follows from drivers that agree with no source stating it, or from a reasoned reading; unknown has no source held. The unit and the chip's reaction are separate questions from what the drivers send.
 
 - **Selection timeout `0x0031`.** Opcode and operand words are established by three agreeing drivers (Linux `qla1280.c` lines 2281-2284,
   NetBSD `isp.c` lines 1264-1268, OpenBSD `qlw.c` lines 353-355). The unit of mailbox 1 is inferred to be milliseconds (Linux, NetBSD and
@@ -318,7 +353,7 @@ Marks: established means a standard or vendor document states it; inferred follo
   budget of three compared with whole seconds of its time-of-day clock, and the executor makes at most three attempts, retrying only
   completion statuses 2, 5 and 7 (a wait that runs out leaves status 2). The chip-side meaning of the timeout field is inferred.
   A 250 ms selection timeout therefore fits inside the PROM's two to three seconds, and one above that reaches the PROM as a host-side timeout.
-- **Bus-reset delay `0x0018`.** Operand words are inferred from four agreeing drivers (mailbox 1 the delay, mailbox 2 the bus; Linux
+- **Bus-reset delay `0x0018`.** Operand words are established by four agreeing drivers and the IRIX source (mailbox 1 the delay, mailbox 2 the bus; Linux
   `qla1280.c` 2553-2555, `qlogicpti.c` 464-465, NetBSD `isp.c` 4489-4495, OpenBSD `qlw.c` 391-393). QLogic's QLA1xxx hardware installation
   guide (PC0056105-00 F, 1999-08-20, PDF pp. 26-27) lists "SCSI bus reset delay" as 0 to 15 seconds, default 5, and says that after
   resetting the bus the firmware starts no SCSI activity for that many seconds; the QLA12160 guide (DC8151101-00 C, 2001, PDF p. 21) says the
@@ -356,9 +391,9 @@ Marks: established means a standard or vendor document states it; inferred follo
 - **Linux request format.** Linux selects the 64-bit request path at compile time for every 64-bit kernel, so on a mips64 target every SCSI
   command after firmware load and ring set-up is a `0x09`/`0x0A` entry pair and never a type 0 entry (software expectation, `qla1280.c`
   and kernel DMA Kconfig).
-- **Reset values.** There is no vendor reset-value table for this part (no programming manual is held, only a product brief). The reset
-  values on the register page are the ones the drivers demonstrably depend on (identity words, revision fields, the self-clearing soft-reset
-  bit, the mailbox signature); everything else is zero only because nothing contradicts it, which is weaker than the Bridge and IOC3 tables.
+- **Reset values.** There is no vendor reset-value table for this part (no programming manual is held, only a product brief), and the
+  register page lists every reset as unknown. Software depends on the identity words, the self-clearing soft-reset bit and the mailbox
+  signature, but no source states a power-on value for any register, so none is recorded as one.
 
 ## Completions and events
 
@@ -370,8 +405,9 @@ Marks: established means a standard or vendor document states it; inferred follo
   yet been selected is inferred, not stated.
 - State flags: got-bus `0x0100`, got-target `0x0200`, got-sense `0x2000`. The got-sense bit is named by
   two drivers, and the conditions that set it are not stated.
-- A command to an absent target completes incomplete with got-bus set and got-target clear. Linux then
-  reports `DID_BAD_TARGET` and NetBSD reports a selection timeout. Status flag `0x0040` is named only by
+- A command to an absent target is expected to complete incomplete with got-target clear (inferred from how
+  the drivers classify it; no capture is held). Linux reports `DID_BAD_TARGET` when got-bus is set and `DID_NO_CONNECT` when it is clear,
+  and NetBSD reports a selection timeout. Status flag `0x0040` is named only by
   the NetBSD header, and that driver reads it for a transport error, not for a missing target. IRIX's
   `ql` driver treats flag `0x0040` as the absent-target test. Whether the firmware sets it for an absent
   target is not established (inferred, no capture); the detail, the init mailbox sequence and the
@@ -415,12 +451,12 @@ manual rescan of that controller, which is what an administrator sees.
 
 Software expectation, from Linux `qla1280` (the ISP1040 is device `0x1020` there) and the IRIX `ql` driver's interrupt path; no manual for the part states it.
 
-- Interface status (`0x0e`) bit 2 is the RISC interrupt and bit 1 the PCI interrupt. A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
+- Interface status (`0x0a`) bit 2 is the RISC interrupt (IRIX source) and bit 1 the PCI interrupt (Linux). A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
 - Semaphore (`0x0c`) bit 0 says the interrupt carries a mailbox result. When set, the handler reads mailboxes 0 to 2 (and 3, 4, 6, 7 unless mailbox 0 is `0x8020`, a command completion), writes 0 to the semaphore to release the mailboxes and writes host command `0x7000` to clear the RISC interrupt. When clear, only the host command `0x7000` is written and the response ring is walked.
 - Mailbox 0 values at or above `0x8000` are asynchronous events: `0x8001` bus reset, `0x8002` system error, `0x8003` request transfer error, `0x8004` response transfer error, `0x8005` request queue wake-up, `0x8006` execution timeout reset, `0x8007` bus device reset, `0x800e` bus mode change, `0x8020` command completion (mailbox 1 and 2 carry a handle). Values below `0x8000` are the completion status of a mailbox command (`0x4000` good).
 - Mailbox 5 carries the response queue in-pointer on every interrupt; the driver walks its ring up to that index and writes its out-pointer back to the same register. An index at or above the ring size is ignored.
 - Interrupts are enabled with bus interface control bits 1 and 2 (`0x0006`). The IRIX driver connects only PCI INTA. Its firmware-load and register-test mailbox commands wait for an interrupt, so a wiring or model fault shows as a "Mailbox timeout" message ([what a SCSI driver needs from INTA](../../platforms/ip35/origin300-head-e-option-slots.md#what-a-scsi-driver-needs-from-inta-on-this-head)).
-- Unknown: the reset value of interface status, which bits other than 1 and 2 are defined, and the exact conditions that set the PCI interrupt bit. Would be settled by the vendor's programming manual (not held; the held QLogic documents are the 1996 and 1997 product data sheets, which carry no register map) or a read on a real chip.
+- Unknown: the reset value of interface status, which bits other than 1 to 3 are defined (IRIX names bit 3, an SXP error interrupt, and no driver reads it), and the exact conditions that set the PCI interrupt bit. Would be settled by the vendor's programming manual (not held; the held QLogic documents are the 1996 and 1997 product data sheets, which carry no register map) or a read on a real chip.
 
 ## Errata and driver workarounds
 
@@ -473,4 +509,4 @@ Checklist: complete
   Bridge whose swap setting is known. The byte-lane rules for the host side belong with the Bridge pages;
   the PROM-side expectation is in "DMA addresses and byte order" above, from source, not from a shipped
   image's trace.
-- Interrupt-status bits beyond the two named under [Interrupts](#interrupts).
+- Interrupt-status bits beyond the three named under [Interrupts](#interrupts) and the registers' own table.

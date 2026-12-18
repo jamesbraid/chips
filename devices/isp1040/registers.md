@@ -1,7 +1,7 @@
 <!-- generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 67fffd2a8818469249ef75844517889d289f56ee474e35d373334c3470bb86fb -->
+<!-- input sha256 22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e -->
 
 # QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract
 
@@ -26,6 +26,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `flash_data` | 0x10 | rw | 16 |  |  | unknown | inferred | Linux qla1280 driver header and OpenBSD qlw driver header, both naming the flash data word |
 | `flash_address` | 0x12 | rw | 16 |  |  | unknown | inferred | Linux qla1280 driver header and OpenBSD qlw driver header, both naming the flash address word |
 | `mailbox` | 0x70 | rw | 16 | 8 |  | unknown | established | Linux qla1280 driver header device register layout (mailbox 0 at 0x70); OpenBSD QLW_MBOX_BASE_PCI |
+| `hccr` | 0xc0 | rw | 16 |  |  | unknown | established |  |
 
 ### Register `id_l`
 
@@ -45,7 +46,14 @@ Configuration 0. Its low four bits hold the hardware revision. Linux compares th
 
 ### Register `cfg_1`
 
-Configuration 1: FIFO threshold and bus burst enable, written by the drivers at start-up.
+Configuration 1: FIFO threshold, burst enable and the register-bank select, written by the drivers at start-up. IRIX writes 0x44 (burst enable and a 128-byte extended threshold).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:4 | `extended_fifo` | established |  |  | Extended FIFO control: 1, 2, 3 or 4 mean a 16, 32, 64 or 128 byte burst threshold, and 0 defers to the low field. |
+| 3 | `sxp_select` | established |  |  | ISP1040 register-bank select: set shows the SXP bank in the window at 0x80 to 0xbf, clear the RISC bank. Linux names bit 0 for this and never uses it. What the window holds is not described by any held source. |
+| 2 | `burst_enable` | established |  |  | Bus burst enable. |
+| 1:0 | `fifo_control` | established |  |  | FIFO control, the original ISP1020's burst-size field: with the extended field zero, 0 to 3 mean an 8, 16, 32 or 64 byte threshold. |
 
 ### Register `ictrl`
 
@@ -55,17 +63,28 @@ Bus interface control. It holds the soft reset bit, the interrupt enables and th
 |---|---|---|---|---|---|
 | 9 | `flash_upper` | inferred |  | Linux qla1280 driver header device register layout and its use in qla1280 driver | Upper flash bank select. Named by Linux only |
 | 8 | `flash_enable` | inferred |  | Linux qla1280 driver header device register layout and its use in qla1280 driver | Flash BIOS read and write enable. Named by Linux only |
-| 2 | `risc_int_enable` | inferred |  | Linux qla1280 driver header device register layout and its use in qla1280 driver | RISC interrupt enable. Linux sets it with the interrupt enable |
-| 1 | `int_enable` | inferred |  | Linux qla1280 driver header device register layout and its use in qla1280 driver | Interrupt enable. Linux sets it at start-up |
-| 0 | `soft_reset` | inferred |  | Linux qla1280 driver header device register layout and its use in qla1280 driver | Soft reset of the adapter. Linux sets it and then polls until it reads clear |
+| 2 | `risc_int_enable` | established |  |  | RISC interrupt enable. The drivers set it with the interrupt enable |
+| 1 | `int_enable` | established |  |  | Interrupt enable. The drivers set it at start-up |
+| 0 | `soft_reset` | established |  |  | Soft reset of the adapter. The drivers set it and then poll until it reads clear |
 
 ### Register `istatus`
 
-Interface status. Its bit meanings are not described here; the reset value is unknown.
+Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt; bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows these bits; other bits and the reset value are unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `sxp_error_int` | established |  |  | SXP error interrupt. Named by the header; no driver reads it. |
+| 2 | `risc_int` | established |  |  | RISC interrupt request: a mailbox result or a response-queue entry is waiting. Cleared by host command 0x7000. |
+| 1 | `pci_int` | inferred |  | Linux qla1280 interrupt handler | PCI interrupt request. Only Linux names it; the conditions that set it are unknown. |
 
 ### Register `semaphore`
 
-Semaphore register. Linux names it; its use is not described here.
+Semaphore register. Bit 0 is the mailbox-result lock: set means mailbox 0 holds a posted status, and the interrupt handler writes 0 to release it. Bit 1 is named by IRIX and its meaning is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `status` | unknown |  |  | Named by IRIX; what sets or clears it is unknown. A vendor programming manual would settle it. |
+| 0 | `lock` | established |  |  | Mailbox-result lock: set while a mailbox result or asynchronous event waits in the mailboxes. |
 
 ### Register `nvram`
 
@@ -84,6 +103,18 @@ Flash BIOS address. The same naming and the same two-driver footing as the flash
 Eight 16-bit mailbox registers, mailboxes 0 to 7 at 0x70 to 0x7e. Mailbox 0 carries the opcode of each command. The other mailboxes carry its operands and results, and their meaning is given per opcode below.
 
 Array of 8 registers, stride 2.
+
+### Register `hccr`
+
+Host command and control. A write takes a command from bits 15:12: 1 reset the RISC, 2 pause, 3 release, 5 set host interrupt, 7 clear the RISC interrupt, 9 write-BIOS enable, A SRAM parity enable, E force a parity error. A read returns state flags. The firmware load, the interrupt acknowledge and the parity check go through it.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:12 | `command` | established |  |  | Command on write (see the register doc); not stored. |
+| 10 | `parity_error` | established |  |  | SRAM parity error detected, read, ISP1040. The ISP1240 family uses bit 11. |
+| 7 | `host_int` | established |  |  | Host interrupt set, read. |
+| 6 | `risc_reset` | established |  |  | RISC in reset, read. |
+| 5 | `risc_paused` | established |  |  | RISC paused, read. |
 
 ## Constants
 
@@ -104,7 +135,7 @@ Array of 8 registers, stride 2.
 | `OP_INIT_RESPONSE_QUEUE_64` | 0x53 | established |  | Set up the response queue with a 64-bit address, same layout as the request form but mailbox 5 is the out-pointer. The Origin 2000-family PROM sends it before the request queue. |
 | `OP_LOAD_RAM` | 0x1 | established |  | Load RISC RAM from host memory with a 32-bit address: mailbox 1 RISC address, mailbox 2 host address bits 31:16, mailbox 3 bits 15:0, mailbox 4 word count. The PROM sends it only in its SCSI DMA diagnostic (0x7000 words starting at RISC address 0x1000, from the Bridge direct window with host address bit 31 set) and, in the Octane PROM, to download the firmware. |
 | `OP_LOAD_RAM_64` | 0x9 | inferred | Linux qla1280 driver header MBC_LOAD_RAM_A64_ROM; qla1280 driver selects it for 64-bit DMA builds | Load RAM with 64-bit DMA addresses. Linux picks this opcode, not the 32-bit load, when its build uses 64-bit DMA addresses. IRIX names a different pair, 0x50 and 0x51, and does not send either. |
-| `OP_MAILBOX_REG_TEST` | 0x6 | established |  | Mailbox register test. The PROM loads mailboxes 1 to 5 (or 1 to 6) with 0x1111, 0x2222 and so on, and requires them back unchanged with 0x4000 in mailbox 0. Mailbox 5 at 0x7a is plain storage here because no queue exists yet. |
+| `OP_MAILBOX_REG_TEST` | 0x6 | established |  | Mailbox register test. The PROM loads mailboxes 1 to 7 (bring-up, mailbox 7 zero on the second run) or 1 to 5 (power-on diagnostic) with 0x1111, 0x2222 and so on, and requires them back unchanged with 0x4000 in mailbox 0. Mailbox 5 at 0x7a is plain storage here because no queue exists yet. |
 | `OP_READ_RAM_WORD` | 0x5 | established |  | Read one RISC RAM word: mailbox 1 address in, mailbox 2 data out. |
 | `OP_SET_RESET_DELAY_PARAMS` | 0x3a | established | Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07; IRIX source, ql_set_reset_delay_parameters | Set the SCSI bus-reset delay parameters as a configuration write. Mailbox 1 is bus 0's delay and mailbox 2 bus 1's, in seconds (IRIX kernel driver, ql_set_reset_delay_parameters, default 1 from its tunable; sent in the common reset path with no test of the part). The PROM driver never sends it. What the firmware does with the value is unknown. |
 | `OP_SET_RETRY_COUNT` | 0x32 | established | Linux qla1280 driver header MBC_SET_RETRY_COUNT and qla1280 driver; NetBSD mailbox table mask 0xc7 | Set the selection retry count and delay. Mailbox 1 is the count and mailbox 2 the delay for bus 0; mailboxes 6 and 7 carry the same pair for bus 1. Whether the firmware retries a failed selection itself, and how many attempts a count gives, is unknown; NetBSD sets the count to zero because it wants selection failures reported at once, which implies that a non-zero count makes the firmware retry on its own. |
@@ -120,7 +151,7 @@ Array of 8 registers, stride 2.
 | `SCSI2_SELECTION_TIMEOUT_MS` | 0xfa | established |  | SCSI-2 recommended selection time-out delay: how long a device should wait for a BSY response before starting its time-out procedure. The standard calls this a recommended period, not a requirement. The drivers' 250 default matches this value. |
 | `STATE_GOT_BUS` | 0x100 | established | Linux qla1280 driver header SF_GOT_BUS; NetBSD isp driver header RQSF_GOT_BUS; OpenBSD qlw driver header QLW_STATE_GOT_BUS | State flag: the command reached the bus. |
 | `STATE_GOT_SENSE` | 0x2000 | inferred | Linux qla1280 driver header SF_GOT_SENSE; NetBSD isp driver header RQSF_GOT_SENSE | State flag: sense data came back. Named by two drivers; the condition under which firmware sets it is not stated by any source here. |
-| `STATE_GOT_TARGET` | 0x200 | established | Linux qla1280 driver header SF_GOT_TARGET and qla1280 driver; NetBSD isp driver header RQSF_GOT_TARGET and isp driver; OpenBSD qlw driver header QLW_STATE_GOT_TARGET | State flag: the target answered selection. For an incomplete completion with this bit clear, Linux reports DID_BAD_TARGET when got-bus is set and DID_NO_CONNECT when it is clear, and NetBSD reports a selection timeout. A command to an absent target therefore completes incomplete with got-bus set and got-target clear. |
+| `STATE_GOT_TARGET` | 0x200 | established | Linux qla1280 driver header SF_GOT_TARGET and qla1280 driver; NetBSD isp driver header RQSF_GOT_TARGET and isp driver; OpenBSD qlw driver header QLW_STATE_GOT_TARGET | State flag: the target answered selection. For an incomplete completion with this bit clear, Linux reports DID_BAD_TARGET when got-bus is set and DID_NO_CONNECT when it is clear, and NetBSD reports a selection timeout. That a command to an absent target completes incomplete with got-target clear is inferred from this classification; no capture is held. |
 | `STATUS_COMP_INCOMPLETE` | 0x1 | established | Linux qla1280 driver header CS_INCOMPLETE; NetBSD isp driver header RQCS_INCOMPLETE; OpenBSD qlw driver header QLW_IOCB_STATUS_INCOMPLETE | Completion status incomplete. For a selection that found no device the state flags below say how far the command got. |
 | `STATUS_COMP_RESET` | 0x4 | established | Linux qla1280 driver header CS_RESET; NetBSD isp driver header RQCS_RESET_OCCURRED; OpenBSD qlw driver header QLW_IOCB_STATUS_RESET | Completion status reset: a bus reset destroyed the command. All three drivers handle it as a destroyed command and report it as a reset. Whether the firmware sends it for a command that had not yet been selected is inferred, not stated. |
 | `STATUS_ENTRY_COMP_STATUS_OFFSET` | 0xa | established | Linux qla1280 driver header struct response; OpenBSD qlw driver header struct qlw_iocb_status | Byte offset of the 16-bit completion status in a status entry. The entry's header is four bytes. |

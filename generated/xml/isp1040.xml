@@ -2,7 +2,7 @@
 <!-- generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 67fffd2a8818469249ef75844517889d289f56ee474e35d373334c3470bb86fb -->
+<!-- input sha256 22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e -->
 <genxml unit="isp1040" prefix="ISP1040" title="QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract">
   <doc>The single-channel QLogic SCSI host adapter on the BaseIO and BaseIO-G boards (PCI 1077:1020), as the public drivers use it. Grades say how each item was derived: established means the public driver file or the published standard states it, and inferred means agreeing driver code, a driver's own default, or a reading of the drivers' use of a value. No QLogic programming manual for this part is held here, so the register contract rests on driver agreement, and the reset state of every register is unknown unless a row says otherwise. The bus-reset and selection timing values are the driver's requests, not measured chip behaviour.</doc>
   <struct name="ID_L" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0x0" access="r" reset="unknown">
@@ -16,21 +16,30 @@
     <field name="hw_revision" start="0" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="CFG_1" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0x6" access="rw" reset="unknown">
-    <doc>Configuration 1: FIFO threshold and bus burst enable, written by the drivers at start-up.</doc>
+    <doc>Configuration 1: FIFO threshold, burst enable and the register-bank select, written by the drivers at start-up. IRIX writes 0x44 (burst enable and a 128-byte extended threshold).</doc>
+    <field name="extended_fifo" start="4" size="4" type="uint" grade="established"/>
+    <field name="sxp_select" start="3" size="1" type="uint" grade="established"/>
+    <field name="burst_enable" start="2" size="1" type="uint" grade="established"/>
+    <field name="fifo_control" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="ICTRL" size="2" grade="established" from="Linux qla1280 driver header device register layout and its use in qla1280 driver" register="yes" offset="0x8" access="rw" reset="unknown">
     <doc>Bus interface control. It holds the soft reset bit, the interrupt enables and the flash BIOS controls.</doc>
     <field name="flash_upper" start="9" size="1" type="uint" grade="inferred"/>
     <field name="flash_enable" start="8" size="1" type="uint" grade="inferred"/>
-    <field name="risc_int_enable" start="2" size="1" type="uint" grade="inferred"/>
-    <field name="int_enable" start="1" size="1" type="uint" grade="inferred"/>
-    <field name="soft_reset" start="0" size="1" type="uint" grade="inferred"/>
+    <field name="risc_int_enable" start="2" size="1" type="uint" grade="established"/>
+    <field name="int_enable" start="1" size="1" type="uint" grade="established"/>
+    <field name="soft_reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ISTATUS" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0xa" access="r" reset="unknown">
-    <doc>Interface status. Its bit meanings are not described here; the reset value is unknown.</doc>
+    <doc>Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt; bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows these bits; other bits and the reset value are unknown.</doc>
+    <field name="sxp_error_int" start="3" size="1" type="uint" grade="established"/>
+    <field name="risc_int" start="2" size="1" type="uint" grade="established"/>
+    <field name="pci_int" start="1" size="1" type="uint" grade="inferred" from="Linux qla1280 interrupt handler"/>
   </struct>
   <struct name="SEMAPHORE" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0xc" access="rw" reset="unknown">
-    <doc>Semaphore register. Linux names it; its use is not described here.</doc>
+    <doc>Semaphore register. Bit 0 is the mailbox-result lock: set means mailbox 0 holds a posted status, and the interrupt handler writes 0 to release it. Bit 1 is named by IRIX and its meaning is unknown.</doc>
+    <field name="status" start="1" size="1" type="uint" grade="unknown"/>
+    <field name="lock" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="NVRAM" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0xe" access="rw" reset="unknown">
     <doc>Serial NVRAM interface register. Linux names its clock, select, data-out and data-in bits.</doc>
@@ -43,6 +52,14 @@
   </struct>
   <struct name="MAILBOX" size="2" grade="established" from="Linux qla1280 driver header device register layout (mailbox 0 at 0x70); OpenBSD QLW_MBOX_BASE_PCI" register="yes" offset="0x70" access="rw" count="8" stride="2" reset="unknown">
     <doc>Eight 16-bit mailbox registers, mailboxes 0 to 7 at 0x70 to 0x7e. Mailbox 0 carries the opcode of each command. The other mailboxes carry its operands and results, and their meaning is given per opcode below.</doc>
+  </struct>
+  <struct name="HCCR" size="2" grade="established" register="yes" offset="0xc0" access="rw" reset="unknown">
+    <doc>Host command and control. A write takes a command from bits 15:12: 1 reset the RISC, 2 pause, 3 release, 5 set host interrupt, 7 clear the RISC interrupt, 9 write-BIOS enable, A SRAM parity enable, E force a parity error. A read returns state flags. The firmware load, the interrupt acknowledge and the parity check go through it.</doc>
+    <field name="command" start="12" size="4" type="uint" grade="established"/>
+    <field name="parity_error" start="10" size="1" type="uint" grade="established"/>
+    <field name="host_int" start="7" size="1" type="uint" grade="established"/>
+    <field name="risc_reset" start="6" size="1" type="uint" grade="established"/>
+    <field name="risc_paused" start="5" size="1" type="uint" grade="established"/>
   </struct>
   <constant name="ASYNC_BUS_RESET" value="0x8001" grade="established" from="Linux qla1280 driver header MBA_BUS_RESET and qla1280 driver; NetBSD isp driver header ASYNC_BUS_RESET"/>
   <constant name="BUSES" value="0x1" grade="inferred" from="OpenBSD qlw PCI attach sets one bus for each ISP1040 revision"/>

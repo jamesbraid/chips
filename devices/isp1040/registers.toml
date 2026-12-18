@@ -42,7 +42,13 @@ width = 16
 reset = "unknown"
 grade = "established"
 from = "Linux qla1280 driver header device register layout"
-doc = "Configuration 1: FIFO threshold and bus burst enable, written by the drivers at start-up."
+doc = "Configuration 1: FIFO threshold, burst enable and the register-bank select, written by the drivers at start-up. IRIX writes 0x44 (burst enable and a 128-byte extended threshold)."
+
+[registers.cfg_1.fields]
+fifo_control = { bits = [1, 0], grade = "established", from = "IRIX 6.5.7 standalone driver header, bus configuration 1 notes", doc = "FIFO control, the original ISP1020's burst-size field: with the extended field zero, 0 to 3 mean an 8, 16, 32 or 64 byte threshold." }
+burst_enable = { bits = [2, 2], grade = "established", from = "IRIX 6.5.7 driver headers (CONF_1_BURST_ENABLE); NetBSD and Linux name the same bit", doc = "Bus burst enable." }
+sxp_select = { bits = [3, 3], grade = "established", from = "IRIX 6.5.7 kernel driver header (the ISP1040 SXP bank select); NetBSD isp driver header", doc = "ISP1040 register-bank select: set shows the SXP bank in the window at 0x80 to 0xbf, clear the RISC bank. Linux names bit 0 for this and never uses it. What the window holds is not described by any held source." }
+extended_fifo = { bits = [7, 4], grade = "established", from = "IRIX 6.5.7 standalone driver header, bus configuration 1 notes", doc = "Extended FIFO control: 1, 2, 3 or 4 mean a 16, 32, 64 or 128 byte burst threshold, and 0 defers to the low field." }
 
 [registers.ictrl]
 offset = 0x08
@@ -54,9 +60,9 @@ from = "Linux qla1280 driver header device register layout and its use in qla128
 doc = "Bus interface control. It holds the soft reset bit, the interrupt enables and the flash BIOS controls."
 
 [registers.ictrl.fields]
-soft_reset = { bits = [0, 0], grade = "inferred", doc = "Soft reset of the adapter. Linux sets it and then polls until it reads clear" }
-int_enable = { bits = [1, 1], grade = "inferred", doc = "Interrupt enable. Linux sets it at start-up" }
-risc_int_enable = { bits = [2, 2], grade = "inferred", doc = "RISC interrupt enable. Linux sets it with the interrupt enable" }
+soft_reset = { bits = [0, 0], grade = "established", from = "IRIX 6.5.7 standalone driver header (ICR_SOFT_RESET) and its reset routine; Linux qla1280", doc = "Soft reset of the adapter. The drivers set it and then poll until it reads clear" }
+int_enable = { bits = [1, 1], grade = "established", from = "IRIX 6.5.7 standalone driver header (ICR_ENABLE_ALL_INTS); Linux qla1280", doc = "Interrupt enable. The drivers set it at start-up" }
+risc_int_enable = { bits = [2, 2], grade = "established", from = "IRIX 6.5.7 standalone driver header (ICR_ENABLE_RISC_INT); Linux qla1280", doc = "RISC interrupt enable. The drivers set it with the interrupt enable" }
 flash_enable = { bits = [8, 8], grade = "inferred", doc = "Flash BIOS read and write enable. Named by Linux only" }
 flash_upper = { bits = [9, 9], grade = "inferred", doc = "Upper flash bank select. Named by Linux only" }
 
@@ -67,7 +73,12 @@ width = 16
 reset = "unknown"
 grade = "established"
 from = "Linux qla1280 driver header device register layout"
-doc = "Interface status. Its bit meanings are not described here; the reset value is unknown."
+doc = "Interface status. Bit 2 is the RISC interrupt and bit 1 the PCI interrupt; bit 3 is a SXP error interrupt named by IRIX. The interrupt line follows these bits; other bits and the reset value are unknown."
+
+[registers.istatus.fields]
+pci_int = { bits = [1, 1], grade = "inferred", from = "Linux qla1280 interrupt handler", doc = "PCI interrupt request. Only Linux names it; the conditions that set it are unknown." }
+risc_int = { bits = [2, 2], grade = "established", from = "IRIX 6.5.7 standalone driver header (BUS_ISR_RISC_INT) and interrupt routine; Linux qla1280", doc = "RISC interrupt request: a mailbox result or a response-queue entry is waiting. Cleared by host command 0x7000." }
+sxp_error_int = { bits = [3, 3], grade = "established", from = "IRIX 6.5.7 standalone driver header (BUS_SXP_ERR_INT)", doc = "SXP error interrupt. Named by the header; no driver reads it." }
 
 [registers.semaphore]
 offset = 0x0c
@@ -76,7 +87,11 @@ width = 16
 reset = "unknown"
 grade = "established"
 from = "Linux qla1280 driver header device register layout"
-doc = "Semaphore register. Linux names it; its use is not described here."
+doc = "Semaphore register. Bit 0 is the mailbox-result lock: set means mailbox 0 holds a posted status, and the interrupt handler writes 0 to release it. Bit 1 is named by IRIX and its meaning is unknown."
+
+[registers.semaphore.fields]
+lock = { bits = [0, 0], grade = "established", from = "IRIX 6.5.7 standalone driver header (BUS_SEMA_LOCK) and interrupt routines; Linux qla1280", doc = "Mailbox-result lock: set while a mailbox result or asynchronous event waits in the mailboxes." }
+status = { bits = [1, 1], grade = "unknown", from = "IRIX 6.5.7 standalone driver header (BUS_SEMA_STATUS)", doc = "Named by IRIX; what sets or clears it is unknown. A vendor programming manual would settle it." }
 
 [registers.nvram]
 offset = 0x0e
@@ -86,6 +101,22 @@ reset = "unknown"
 grade = "established"
 from = "Linux qla1280 driver header device register layout"
 doc = "Serial NVRAM interface register. Linux names its clock, select, data-out and data-in bits."
+
+[registers.hccr]
+offset = 0xc0
+access = "rw"
+width = 16
+reset = "unknown"
+grade = "established"
+from = "IRIX 6.5.7 standalone and kernel driver headers (host command and control register); Linux qla1280"
+doc = "Host command and control. A write takes a command from bits 15:12: 1 reset the RISC, 2 pause, 3 release, 5 set host interrupt, 7 clear the RISC interrupt, 9 write-BIOS enable, A SRAM parity enable, E force a parity error. A read returns state flags. The firmware load, the interrupt acknowledge and the parity check go through it."
+
+[registers.hccr.fields]
+command = { bits = [15, 12], grade = "established", from = "IRIX 6.5.7 driver headers (HCCR_CMD_*)", doc = "Command on write (see the register doc); not stored." }
+parity_error = { bits = [10, 10], grade = "established", from = "IRIX 6.5.7 kernel driver header (HCCR_SRAM_PARITY_ERROR_DETECTED_1040)", doc = "SRAM parity error detected, read, ISP1040. The ISP1240 family uses bit 11." }
+host_int = { bits = [7, 7], grade = "established", from = "IRIX 6.5.7 driver headers (HCCR_HOST_INT)", doc = "Host interrupt set, read." }
+risc_reset = { bits = [6, 6], grade = "established", from = "IRIX 6.5.7 driver headers (HCCR_RESET)", doc = "RISC in reset, read." }
+risc_paused = { bits = [5, 5], grade = "established", from = "IRIX 6.5.7 driver headers (HCCR_PAUSE)", doc = "RISC paused, read." }
 
 [registers.flash_data]
 offset = 0x10
@@ -209,7 +240,7 @@ doc = "State flag: the command reached the bus."
 value = 0x0200
 grade = "established"
 from = "Linux qla1280 driver header SF_GOT_TARGET and qla1280 driver; NetBSD isp driver header RQSF_GOT_TARGET and isp driver; OpenBSD qlw driver header QLW_STATE_GOT_TARGET"
-doc = "State flag: the target answered selection. For an incomplete completion with this bit clear, Linux reports DID_BAD_TARGET when got-bus is set and DID_NO_CONNECT when it is clear, and NetBSD reports a selection timeout. A command to an absent target therefore completes incomplete with got-bus set and got-target clear."
+doc = "State flag: the target answered selection. For an incomplete completion with this bit clear, Linux reports DID_BAD_TARGET when got-bus is set and DID_NO_CONNECT when it is clear, and NetBSD reports a selection timeout. That a command to an absent target completes incomplete with got-target clear is inferred from this classification; no capture is held."
 
 [constants.STATE_GOT_SENSE]
 value = 0x2000
@@ -311,7 +342,7 @@ doc = "Read one RISC RAM word: mailbox 1 address in, mailbox 2 data out."
 value = 0x06
 grade = "established"
 from = "IRIX source, ql_init_isp and diag_mbox_test"
-doc = "Mailbox register test. The PROM loads mailboxes 1 to 5 (or 1 to 6) with 0x1111, 0x2222 and so on, and requires them back unchanged with 0x4000 in mailbox 0. Mailbox 5 at 0x7a is plain storage here because no queue exists yet."
+doc = "Mailbox register test. The PROM loads mailboxes 1 to 7 (bring-up, mailbox 7 zero on the second run) or 1 to 5 (power-on diagnostic) with 0x1111, 0x2222 and so on, and requires them back unchanged with 0x4000 in mailbox 0. Mailbox 5 at 0x7a is plain storage here because no queue exists yet."
 
 [constants.OP_VERIFY_CHECKSUM]
 value = 0x07

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "67fffd2a8818469249ef75844517889d289f56ee474e35d373334c3470bb86fb",
+ "input_sha256": "22f6b7c914bec1222ea700182e37a4f9f83f15fc4df5c733d766a1fca4965a5e",
  "schema": "defs-flat/1",
  "source": "devices/isp1040/registers.toml",
  "profile": "public",
@@ -73,6 +73,38 @@
   },
   {
    "unit": "isp1040",
+   "kind": "field",
+   "name": "cfg_1.extended_fifo",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "cfg_1.sxp_select",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "cfg_1.burst_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "cfg_1.fifo_control",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
    "kind": "register",
    "name": "ictrl",
    "offset": 8,
@@ -109,8 +141,7 @@
    "name": "ictrl.risc_int_enable",
    "hi": 2,
    "lo": 2,
-   "grade": "inferred",
-   "from": "Linux qla1280 driver header device register layout and its use in qla1280 driver"
+   "grade": "established"
   },
   {
    "unit": "isp1040",
@@ -118,8 +149,7 @@
    "name": "ictrl.int_enable",
    "hi": 1,
    "lo": 1,
-   "grade": "inferred",
-   "from": "Linux qla1280 driver header device register layout and its use in qla1280 driver"
+   "grade": "established"
   },
   {
    "unit": "isp1040",
@@ -127,8 +157,7 @@
    "name": "ictrl.soft_reset",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred",
-   "from": "Linux qla1280 driver header device register layout and its use in qla1280 driver"
+   "grade": "established"
   },
   {
    "unit": "isp1040",
@@ -146,6 +175,31 @@
   },
   {
    "unit": "isp1040",
+   "kind": "field",
+   "name": "istatus.sxp_error_int",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "istatus.risc_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "istatus.pci_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred",
+   "from": "Linux qla1280 interrupt handler"
+  },
+  {
+   "unit": "isp1040",
    "kind": "register",
    "name": "semaphore",
    "offset": 12,
@@ -157,6 +211,22 @@
    "reset": "unknown",
    "grade": "established",
    "from": "Linux qla1280 driver header device register layout"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "semaphore.status",
+   "hi": 1,
+   "lo": 1,
+   "grade": "unknown"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "semaphore.lock",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "isp1040",
@@ -213,6 +283,59 @@
    "reset": "unknown",
    "grade": "established",
    "from": "Linux qla1280 driver header device register layout (mailbox 0 at 0x70); OpenBSD QLW_MBOX_BASE_PCI"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "register",
+   "name": "hccr",
+   "offset": 192,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "hccr.command",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "hccr.parity_error",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "hccr.host_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "hccr.risc_reset",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "field",
+   "name": "hccr.risc_paused",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
   },
   {
    "unit": "isp1040",
