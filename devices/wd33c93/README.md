@@ -19,7 +19,7 @@ so they hold for the part, not for any board measurement.
 
 - **Western Digital, WD33C93A Data Sheet and Application Notes, November 1990** (held in the Library): the register map
   (section 6.1), register descriptions (6.2), reset conditions (6.3), command list (7.1), advanced features (7.3), status codes
-  (6.2.19), the Select-and-Transfer command phase table, and application notes E062-B (differences between the 33C93, the 33C93A
+  (6.2.19), the Select-and-Transfer command phase table, and application notes E018-A (the 20 MHz clock change), E062-B (differences between the 33C93, the 33C93A
   and the 33C93B) and E043-A. Citations below name the section.
 - **IRIX 6.5 IP20 boot objects**: `wd93.o` (the driver; function names are its own symbols, addresses are `.text` offsets in the
   object as linked for relocation) and `kernel.o` (`wd93_init`, `wd93_resetbus`, `wd93_go`, `wd93dma_flush`, `wd93_int_present`
@@ -71,8 +71,10 @@ address port, then reads or writes the data port. Rules a model must follow:
 - Reading an undefined register returns all ones (data sheet 6.1 note 2); the Indigo software never relies on it.
 - Registers `0x01` to `0x16` and the command register are cleared by the Reset command (data sheet 6.3.2). The own ID register is not: the command samples it
   and leaves it as written. A hardware reset (the chip's master-reset
-  pin) clears only the own ID register on the A part, plus the status flags (6.3.1, E062-B item 23, which says the original
-  33C93 cleared all registers on a hard reset). The own ID register itself is only sampled at a Reset command.
+  pin, 6.3.1) clears the own ID register, the ES, ER and DSP bits of the source ID register and the SCSI status register, sets INT,
+  clears LCI, PE, DBR, BSY and CIP, and leaves registers `0x01` to `0x15`, source ID bits 3:0 and the command register unaffected;
+  application note E062-B item 23 says the original 33C93 cleared all registers on a hard reset. The own ID register is only sampled
+  at a Reset command.
 - A qtest can discriminate: a write of index `0x03` followed by three data writes puts the bytes in `cdb[0..2]`; a read of the
   data port after selecting `0x19` twice reads the same register twice (no increment).
 
@@ -93,13 +95,13 @@ qtest can check.
 | `0x11` | `sync_transfer` | offset and period | IRIX loads a per-target value before each command |
 | `0x12`-`0x14` | `transfer_count[3]` | MSB first | auto-increment; bytes not transferred after an abort |
 | `0x15` | `dest_id` | target to select, data direction | written at each command start |
-| `0x16` | `source_id` | reselection enable, who selected | `0x80` after reset when disconnect is on |
+| `0x16` | `source_id` | reselection enable, who selected | cleared by either reset; the drivers then write `0x80` when disconnect is allowed |
 | `0x17` | `scsi_status` | interrupt cause | read clears INT; the chip holds it until read |
 | `0x18` | `command` | bits 6:0 command code, bit 7 SBT (single byte transfer) | write with INT set sets LCI and is ignored |
 | `0x19` | `data` | FIFO port | polled for DBR in programmed phases |
 | `0x1a` | `queue_tag` | WD33C93B only | write sticks only on a B |
 
-Own ID bit 5 is unused on the original A part, EIH (enable immediate halt) on A revisions E and F, and RAF on the B; bits 7:6 select the clock divisor, 2 meaning 16 to 20 MHz (data sheet 6.2.3, application note E062-B). The data sheet's soft-reset note says EAF is bit 4, which disagrees with its own register figure and every other mention. IRIX and the PROM write `0xa8`: clock select 2, bit 5 and EAF.
+Own ID bit 5 is unused on the original A part, EIH (enable immediate halt) on A revisions E and F, and RAF on the B; bits 7:6 select the clock divisor, 2 meaning divide by four: the data sheet's table (6.2.3) lists 16 MHz for it, and application note E018-A raised the guaranteed maximum input clock to 20 MHz, so 16 to 20 MHz. The data sheet's soft-reset note says EAF is bit 4, which disagrees with its own register figure and every other mention. IRIX and the PROM write `0xa8`: clock select 2, bit 5 and EAF.
 The command register's SBT bit makes an information-transfer command move exactly one byte whatever the transfer count says, and the chip leaves the counter alone (data sheet 6.2.20); `0xa0` is Transfer Info with SBT.
 
 Reset values: registers `0x01` to `0x16` read zero after a Reset command (own ID keeps what the driver wrote; index `0x03` is an exception, see the revision paragraph below), `0x17` reads `0x00` or `0x01` (see below), the command
@@ -283,7 +285,11 @@ entries.
   register zero no interrupt (the PROM's probe times out after 250 ms and gives up), with a non-zero timeout status `0x42`.
   The PROM writes timeout `0x40` after its reset, so absent targets give `0x42` on a real part.
 - Select-with-ATN-and-Transfer with phase tracking, the command phase register, the transfer count and the HPC1 DMA channel; status
-  `0x16` with the status byte in the LUN register.
+  `0x16` with the status byte in the LUN register. The chip sends the Identify message `1r000ttt` itself (r is source ID bit 7, ttt the
+  target LUN register) and then a 6, 10 or 12 byte CDB chosen from the command group in CDB byte 1 (groups 0, 1 and 5; for another
+  group in advanced mode the own ID register's low four bits give the length, software expectation: IRIX writes it); the command phase
+  steps `0x10`, `0x20`, `0x30` + n, `0x46` when the count reaches zero, `0x47` at the start of status, `0x50`, `0x60` (data sheet 7.6.1,
+  printed p. 29; the group rule is established, the own ID length rule for other groups is the driver's use).
 - Disconnect and reselect (`0x85`, `0x81`) so IRIX's overlapped I/O works; the PROM does not need them.
 - LCI behaviour for a command written with INT set.
 
