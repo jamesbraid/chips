@@ -1,7 +1,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 875aa5cdb8349706f849be42a92131ad1d443ab62c960b35e1ddaeb6b6cd5e1e -->
+<!-- input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91 -->
 
 # UV global reference unit (GRU): chiplet memory map, handles and instruction word
 
@@ -50,7 +50,7 @@ First dword of a control block (the instruction word). Software fills dwords 1 t
 | 14:13 | `iaa1` | established |  |  | Access attribute of the second address. |
 | 12:11 | `iaa0` | established |  |  | Access attribute of the first address. |
 | 10:8 | `xtype` | established |  |  | Element type, see the XTYPE constants. |
-| 3:1 | `ima` | established |  |  | Instruction mode: bit 0 delay read responses until status changes, bit 1 unmapped (bypass TLB, OS only), bit 2 interrupt on completion. |
+| 3:1 | `ima` | established |  |  | Instruction mode, a 3-bit field at word bits 3:1 (the driver's mask for it is 2 bits): field bit 0 delay read responses until status changes, bit 1 unmapped (bypass TLB, OS only), bit 2 interrupt on completion. |
 | 0 | `icmd` | established |  |  | Start: set when the instruction is issued. |
 
 ### Word `CCH_DW0`
@@ -165,6 +165,33 @@ TLB global handle, dword 3: address mask and the count of pages to purge.
 | `CHIPLET_SIZE` | 0x8000000 | established |  | Bytes of address space per GRU chiplet (128 MiB). |
 | `DSR_AU_BYTES` | 0x400 | established |  | Allocation unit of data segment space. |
 | `DS_BASE` | 0x20000 | established |  | Data segment offset within a user segment. |
+| `EOP_ERR_ADD` | 0x4 | established |  | GAMERR extended opcode: add the value to memory. |
+| `EOP_ERR_AND` | 0x2 | established |  | GAMERR extended opcode: logical AND with memory. |
+| `EOP_ERR_CSWAP` | 0x8 | established |  | GAMERR extended opcode: compare with operand 2, write operand 1 on a match. |
+| `EOP_ERR_EPOLL` | 0x9 | established |  | GAMERR extended opcode: poll for equality. |
+| `EOP_ERR_NPOLL` | 0xa | established |  | GAMERR extended opcode: poll for inequality. |
+| `EOP_ERR_OR` | 0x1 | established |  | GAMERR extended opcode: logical OR with memory. |
+| `EOP_ERR_SWAP` | 0x0 | established |  | GAMERR extended opcode: exchange the argument and memory. |
+| `EOP_ERR_XOR` | 0x3 | established |  | GAMERR extended opcode: logical XOR with memory. |
+| `EOP_ER_ADD` | 0x4 | established |  | GAMER extended opcode: add the value to memory. |
+| `EOP_ER_AND` | 0x2 | established |  | GAMER extended opcode: logical AND with memory. |
+| `EOP_ER_CADD` | 0xc | established |  | GAMER extended opcode: the name reads compare-add but the driver comment says queue check of operand 1 times 64 bytes; the two disagree and no driver file read issues it; unknown, a hub reference would settle it. |
+| `EOP_ER_CSWAP` | 0x8 | established |  | GAMER extended opcode: compare with operand 2, write operand 1 on a match. |
+| `EOP_ER_OR` | 0x1 | established |  | GAMER extended opcode: logical OR with memory. |
+| `EOP_ER_SWAP` | 0x0 | established |  | GAMER extended opcode: exchange the argument and memory. |
+| `EOP_ER_XOR` | 0x3 | established |  | GAMER extended opcode: logical XOR with memory. |
+| `EOP_IRR_CLR` | 0x2 | established |  | GAMIRR extended opcode: registered fetch and clear. |
+| `EOP_IRR_DEC` | 0x7 | established |  | GAMIRR extended opcode: registered fetch and decrement. |
+| `EOP_IRR_DECZ` | 0xf | established |  | GAMIRR extended opcode: registered fetch and decrement, update on zero. |
+| `EOP_IRR_FETCH` | 0x1 | established |  | GAMIRR extended opcode: registered fetch of memory. |
+| `EOP_IRR_INC` | 0x5 | established |  | GAMIRR extended opcode: registered fetch and increment. |
+| `EOP_IR_CLR` | 0x2 | established |  | GAMIR extended opcode: fetch and clear. |
+| `EOP_IR_DEC` | 0x7 | established |  | GAMIR extended opcode: fetch and decrement. |
+| `EOP_IR_FETCH` | 0x1 | established |  | GAMIR extended opcode: plain fetch of memory. |
+| `EOP_IR_INC` | 0x5 | established |  | GAMIR extended opcode: fetch and increment. |
+| `EOP_IR_QCHK1` | 0xd | established |  | GAMIR extended opcode: queue check, 64-byte message. |
+| `EOP_IR_QCHK2` | 0xe | established |  | GAMIR extended opcode: queue check, 128-byte message. |
+| `EOP_XR_CSWAP` | 0xb | established |  | GAMXR extended opcode: masked compare exchange. |
 | `GAA_MMIO` | 0x1 | established |  | TLB entry global address attribute: MMIO. |
 | `GAA_NCRAM` | 0x2 | established |  | TLB entry global address attribute: noncoherent RAM. |
 | `GAA_RAM` | 0x0 | established |  | TLB entry global address attribute: RAM. |

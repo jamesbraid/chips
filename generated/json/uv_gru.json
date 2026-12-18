@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "875aa5cdb8349706f849be42a92131ad1d443ab62c960b35e1ddaeb6b6cd5e1e",
+ "input_sha256": "df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91",
  "schema": "defs-flat/1",
  "source": "devices/uv_gru/registers.toml",
  "profile": "public",
@@ -650,6 +650,222 @@
    "kind": "constant",
    "name": "DS_BASE",
    "value": 131072,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_ADD",
+   "value": 4,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_AND",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_CSWAP",
+   "value": 8,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_EPOLL",
+   "value": 9,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_NPOLL",
+   "value": 10,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_OR",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_SWAP",
+   "value": 0,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ERR_XOR",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_ADD",
+   "value": 4,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_AND",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_CADD",
+   "value": 12,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_CSWAP",
+   "value": 8,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_OR",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_SWAP",
+   "value": 0,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_ER_XOR",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IRR_CLR",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IRR_DEC",
+   "value": 7,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IRR_DECZ",
+   "value": 15,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IRR_FETCH",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IRR_INC",
+   "value": 5,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IR_CLR",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IR_DEC",
+   "value": 7,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IR_FETCH",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IR_INC",
+   "value": 5,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IR_QCHK1",
+   "value": 13,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_IR_QCHK2",
+   "value": 14,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "uv_gru",
+   "kind": "constant",
+   "name": "EOP_XR_CSWAP",
+   "value": 11,
    "count": 1,
    "grade": "established"
   },

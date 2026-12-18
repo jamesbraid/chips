@@ -49,6 +49,33 @@ OP_GAMER = { value = 0x0c, grade = "established", doc = "Atomic operation with e
 OP_GAMERR = { value = 0x0d, grade = "established", doc = "Registered atomic operation with explicit operands." }
 OP_BSTORE = { value = 0x0e, grade = "established", doc = "Block store." }
 OP_VFLUSH = { value = 0x0f, grade = "established", doc = "Vector flush." }
+EOP_IR_FETCH = { value = 0x01, grade = "established", doc = "GAMIR extended opcode: plain fetch of memory." }
+EOP_IR_CLR = { value = 0x02, grade = "established", doc = "GAMIR extended opcode: fetch and clear." }
+EOP_IR_INC = { value = 0x05, grade = "established", doc = "GAMIR extended opcode: fetch and increment." }
+EOP_IR_DEC = { value = 0x07, grade = "established", doc = "GAMIR extended opcode: fetch and decrement." }
+EOP_IR_QCHK1 = { value = 0x0d, grade = "established", doc = "GAMIR extended opcode: queue check, 64-byte message." }
+EOP_IR_QCHK2 = { value = 0x0e, grade = "established", doc = "GAMIR extended opcode: queue check, 128-byte message." }
+EOP_IRR_FETCH = { value = 0x01, grade = "established", doc = "GAMIRR extended opcode: registered fetch of memory." }
+EOP_IRR_CLR = { value = 0x02, grade = "established", doc = "GAMIRR extended opcode: registered fetch and clear." }
+EOP_IRR_INC = { value = 0x05, grade = "established", doc = "GAMIRR extended opcode: registered fetch and increment." }
+EOP_IRR_DEC = { value = 0x07, grade = "established", doc = "GAMIRR extended opcode: registered fetch and decrement." }
+EOP_IRR_DECZ = { value = 0x0f, grade = "established", doc = "GAMIRR extended opcode: registered fetch and decrement, update on zero." }
+EOP_ER_SWAP = { value = 0x00, grade = "established", doc = "GAMER extended opcode: exchange the argument and memory." }
+EOP_ER_OR = { value = 0x01, grade = "established", doc = "GAMER extended opcode: logical OR with memory." }
+EOP_ER_AND = { value = 0x02, grade = "established", doc = "GAMER extended opcode: logical AND with memory." }
+EOP_ER_XOR = { value = 0x03, grade = "established", doc = "GAMER extended opcode: logical XOR with memory." }
+EOP_ER_ADD = { value = 0x04, grade = "established", doc = "GAMER extended opcode: add the value to memory." }
+EOP_ER_CSWAP = { value = 0x08, grade = "established", doc = "GAMER extended opcode: compare with operand 2, write operand 1 on a match." }
+EOP_ER_CADD = { value = 0x0c, grade = "established", doc = "GAMER extended opcode: the name reads compare-add but the driver comment says queue check of operand 1 times 64 bytes; the two disagree and no driver file read issues it; unknown, a hub reference would settle it." }
+EOP_ERR_SWAP = { value = 0x00, grade = "established", doc = "GAMERR extended opcode: exchange the argument and memory." }
+EOP_ERR_OR = { value = 0x01, grade = "established", doc = "GAMERR extended opcode: logical OR with memory." }
+EOP_ERR_AND = { value = 0x02, grade = "established", doc = "GAMERR extended opcode: logical AND with memory." }
+EOP_ERR_XOR = { value = 0x03, grade = "established", doc = "GAMERR extended opcode: logical XOR with memory." }
+EOP_ERR_ADD = { value = 0x04, grade = "established", doc = "GAMERR extended opcode: add the value to memory." }
+EOP_ERR_CSWAP = { value = 0x08, grade = "established", doc = "GAMERR extended opcode: compare with operand 2, write operand 1 on a match." }
+EOP_ERR_EPOLL = { value = 0x09, grade = "established", doc = "GAMERR extended opcode: poll for equality." }
+EOP_ERR_NPOLL = { value = 0x0a, grade = "established", doc = "GAMERR extended opcode: poll for inequality." }
+EOP_XR_CSWAP = { value = 0x0b, grade = "established", doc = "GAMXR extended opcode: masked compare exchange." }
 XTYPE_B = { value = 0, grade = "established", doc = "Transfer element: byte." }
 XTYPE_S = { value = 1, grade = "established", doc = "Transfer element: 2 bytes." }
 XTYPE_W = { value = 2, grade = "established", doc = "Transfer element: 4 bytes." }
@@ -85,7 +112,7 @@ grade = "established"
 doc = "First dword of a control block (the instruction word). Software fills dwords 1 to 7 first, then stores this one with the start bit set and flushes the line; the hardware overwrites status and substatus on completion. Positions agree with the driver's own shift macros for the low fields; the high fields follow the bitfield order."
 [words.CB_DW0.fields]
 icmd = { bits = [0, 0], grade = "established", doc = "Start: set when the instruction is issued." }
-ima = { bits = [3, 1], grade = "established", doc = "Instruction mode: bit 0 delay read responses until status changes, bit 1 unmapped (bypass TLB, OS only), bit 2 interrupt on completion." }
+ima = { bits = [3, 1], grade = "established", doc = "Instruction mode, a 3-bit field at word bits 3:1 (the driver's mask for it is 2 bits): field bit 0 delay read responses until status changes, bit 1 unmapped (bypass TLB, OS only), bit 2 interrupt on completion." }
 xtype = { bits = [10, 8], grade = "established", doc = "Element type, see the XTYPE constants." }
 iaa0 = { bits = [12, 11], grade = "established", doc = "Access attribute of the first address." }
 iaa1 = { bits = [14, 13], grade = "established", doc = "Access attribute of the second address." }

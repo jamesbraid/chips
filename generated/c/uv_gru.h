@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 875aa5cdb8349706f849be42a92131ad1d443ab62c960b35e1ddaeb6b6cd5e1e */
+/* input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91 */
 /* UV global reference unit (GRU): chiplet memory map, handles and instruction
  * word */
 #ifndef UV_GRU_GEN_H
@@ -265,6 +265,33 @@
 #define UV_GRU_CHIPLET_SIZE                          0x8000000u
 #define UV_GRU_DSR_AU_BYTES                          0x400u /* established */
 #define UV_GRU_DS_BASE                               0x20000u /* established */
+#define UV_GRU_EOP_ERR_ADD                           0x4u /* established */
+#define UV_GRU_EOP_ERR_AND                           0x2u /* established */
+#define UV_GRU_EOP_ERR_CSWAP                         0x8u /* established */
+#define UV_GRU_EOP_ERR_EPOLL                         0x9u /* established */
+#define UV_GRU_EOP_ERR_NPOLL                         0xau /* established */
+#define UV_GRU_EOP_ERR_OR                            0x1u /* established */
+#define UV_GRU_EOP_ERR_SWAP                          0x0u /* established */
+#define UV_GRU_EOP_ERR_XOR                           0x3u /* established */
+#define UV_GRU_EOP_ER_ADD                            0x4u /* established */
+#define UV_GRU_EOP_ER_AND                            0x2u /* established */
+#define UV_GRU_EOP_ER_CADD                           0xcu /* established */
+#define UV_GRU_EOP_ER_CSWAP                          0x8u /* established */
+#define UV_GRU_EOP_ER_OR                             0x1u /* established */
+#define UV_GRU_EOP_ER_SWAP                           0x0u /* established */
+#define UV_GRU_EOP_ER_XOR                            0x3u /* established */
+#define UV_GRU_EOP_IRR_CLR                           0x2u /* established */
+#define UV_GRU_EOP_IRR_DEC                           0x7u /* established */
+#define UV_GRU_EOP_IRR_DECZ                          0xfu /* established */
+#define UV_GRU_EOP_IRR_FETCH                         0x1u /* established */
+#define UV_GRU_EOP_IRR_INC                           0x5u /* established */
+#define UV_GRU_EOP_IR_CLR                            0x2u /* established */
+#define UV_GRU_EOP_IR_DEC                            0x7u /* established */
+#define UV_GRU_EOP_IR_FETCH                          0x1u /* established */
+#define UV_GRU_EOP_IR_INC                            0x5u /* established */
+#define UV_GRU_EOP_IR_QCHK1                          0xdu /* established */
+#define UV_GRU_EOP_IR_QCHK2                          0xeu /* established */
+#define UV_GRU_EOP_XR_CSWAP                          0xbu /* established */
 #define UV_GRU_GAA_MMIO                              0x1u /* established */
 #define UV_GRU_GAA_NCRAM                             0x2u /* established */
 #define UV_GRU_GAA_RAM                               0x0u /* established */

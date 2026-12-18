@@ -1,7 +1,7 @@
 // @generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 875aa5cdb8349706f849be42a92131ad1d443ab62c960b35e1ddaeb6b6cd5e1e
+// input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91
 // UV global reference unit (GRU): chiplet memory map, handles and instruction word
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -611,6 +611,33 @@ pub const CHIPLETS_PER_HUB: u32 = 0x2; // established
 pub const CHIPLET_SIZE: u32 = 0x8000000; // established
 pub const DSR_AU_BYTES: u32 = 0x400; // established
 pub const DS_BASE: u32 = 0x20000; // established
+pub const EOP_ERR_ADD: u32 = 0x4; // established
+pub const EOP_ERR_AND: u32 = 0x2; // established
+pub const EOP_ERR_CSWAP: u32 = 0x8; // established
+pub const EOP_ERR_EPOLL: u32 = 0x9; // established
+pub const EOP_ERR_NPOLL: u32 = 0xa; // established
+pub const EOP_ERR_OR: u32 = 0x1; // established
+pub const EOP_ERR_SWAP: u32 = 0x0; // established
+pub const EOP_ERR_XOR: u32 = 0x3; // established
+pub const EOP_ER_ADD: u32 = 0x4; // established
+pub const EOP_ER_AND: u32 = 0x2; // established
+pub const EOP_ER_CADD: u32 = 0xc; // established
+pub const EOP_ER_CSWAP: u32 = 0x8; // established
+pub const EOP_ER_OR: u32 = 0x1; // established
+pub const EOP_ER_SWAP: u32 = 0x0; // established
+pub const EOP_ER_XOR: u32 = 0x3; // established
+pub const EOP_IRR_CLR: u32 = 0x2; // established
+pub const EOP_IRR_DEC: u32 = 0x7; // established
+pub const EOP_IRR_DECZ: u32 = 0xf; // established
+pub const EOP_IRR_FETCH: u32 = 0x1; // established
+pub const EOP_IRR_INC: u32 = 0x5; // established
+pub const EOP_IR_CLR: u32 = 0x2; // established
+pub const EOP_IR_DEC: u32 = 0x7; // established
+pub const EOP_IR_FETCH: u32 = 0x1; // established
+pub const EOP_IR_INC: u32 = 0x5; // established
+pub const EOP_IR_QCHK1: u32 = 0xd; // established
+pub const EOP_IR_QCHK2: u32 = 0xe; // established
+pub const EOP_XR_CSWAP: u32 = 0xb; // established
 pub const GAA_MMIO: u32 = 0x1; // established
 pub const GAA_NCRAM: u32 = 0x2; // established
 pub const GAA_RAM: u32 = 0x0; // established

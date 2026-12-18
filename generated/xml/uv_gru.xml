@@ -2,7 +2,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 875aa5cdb8349706f849be42a92131ad1d443ab62c960b35e1ddaeb6b6cd5e1e -->
+<!-- input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91 -->
 <genxml unit="uv_gru" prefix="UV_GRU" title="UV global reference unit (GRU): chiplet memory map, handles and instruction word">
   <doc>The GRU is reached through memory-mapped handles, not a flat register file. Constants are the driver's layout numbers. Words are the handle and control-block dwords; positions come from the driver's bitfield structs read least-significant first within each 64-bit dword, which the driver's own comments and shift macros confirm for the control-block word and are otherwise inferred from the declared field order and widths under the x86-64 and ia64 ABIs. Role text paraphrases the driver and is inferred.</doc>
   <struct name="CBE_DW7" size="8" grade="inferred">
@@ -105,6 +105,33 @@
   <constant name="CHIPLET_SIZE" value="0x8000000" grade="established"/>
   <constant name="DSR_AU_BYTES" value="0x400" grade="established"/>
   <constant name="DS_BASE" value="0x20000" grade="established"/>
+  <constant name="EOP_ERR_ADD" value="0x4" grade="established"/>
+  <constant name="EOP_ERR_AND" value="0x2" grade="established"/>
+  <constant name="EOP_ERR_CSWAP" value="0x8" grade="established"/>
+  <constant name="EOP_ERR_EPOLL" value="0x9" grade="established"/>
+  <constant name="EOP_ERR_NPOLL" value="0xa" grade="established"/>
+  <constant name="EOP_ERR_OR" value="0x1" grade="established"/>
+  <constant name="EOP_ERR_SWAP" value="0x0" grade="established"/>
+  <constant name="EOP_ERR_XOR" value="0x3" grade="established"/>
+  <constant name="EOP_ER_ADD" value="0x4" grade="established"/>
+  <constant name="EOP_ER_AND" value="0x2" grade="established"/>
+  <constant name="EOP_ER_CADD" value="0xc" grade="established"/>
+  <constant name="EOP_ER_CSWAP" value="0x8" grade="established"/>
+  <constant name="EOP_ER_OR" value="0x1" grade="established"/>
+  <constant name="EOP_ER_SWAP" value="0x0" grade="established"/>
+  <constant name="EOP_ER_XOR" value="0x3" grade="established"/>
+  <constant name="EOP_IRR_CLR" value="0x2" grade="established"/>
+  <constant name="EOP_IRR_DEC" value="0x7" grade="established"/>
+  <constant name="EOP_IRR_DECZ" value="0xf" grade="established"/>
+  <constant name="EOP_IRR_FETCH" value="0x1" grade="established"/>
+  <constant name="EOP_IRR_INC" value="0x5" grade="established"/>
+  <constant name="EOP_IR_CLR" value="0x2" grade="established"/>
+  <constant name="EOP_IR_DEC" value="0x7" grade="established"/>
+  <constant name="EOP_IR_FETCH" value="0x1" grade="established"/>
+  <constant name="EOP_IR_INC" value="0x5" grade="established"/>
+  <constant name="EOP_IR_QCHK1" value="0xd" grade="established"/>
+  <constant name="EOP_IR_QCHK2" value="0xe" grade="established"/>
+  <constant name="EOP_XR_CSWAP" value="0xb" grade="established"/>
   <constant name="GAA_MMIO" value="0x1" grade="established"/>
   <constant name="GAA_NCRAM" value="0x2" grade="established"/>
   <constant name="GAA_RAM" value="0x0" grade="established"/>
