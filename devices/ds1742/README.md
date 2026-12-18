@@ -86,8 +86,8 @@ contents of a fresh or flat-battery part, including whether the oscillator is st
 ## Bring-up sequence
 
 **Established** (datasheet pages 3 and 4, setting-the-clock section replaced in revision 6/13): to set the clock set W (control bit 7) to halt updates, load all eight
-registers, then write 00h to the control register, which clears W and transfers the new values; the century bits are replaced by the value written when W is cleared. To read, set R (bit 6),
-read, then write 00h to release; clearing R does not alter the century. To start a stopped part clear OSC (seconds bit 7). The X bits in the day, month, date and hour registers must be written 0.
+registers, then write 00h to the control register, which clears W and transfers the new values; the century bits are replaced by the value written when W is cleared. A control write that sets W or R ignores the century bits it carries and leaves the stored century alone (page 4).
+To read, set R (bit 6), read, then write 00h to release; clearing R does not alter the century. To start a stopped part clear OSC (seconds bit 7). The X bits in the day, month, date and hour registers must be written 0.
 **Software expectation** (OpenBSD `ds1742_gettime` and `ds1742_settime`): the driver reads the control byte, sets `0x40` (read) or `0x80` (write), writes it back, accesses the fields, then reads the control
 byte again and clears the bit. Its seconds write is a plain BCD value, which clears OSC, so setting the time starts a stopped oscillator.
 
@@ -116,7 +116,7 @@ shows 6/13 replacing the "Setting the clock" section and 13 April 2005 updating 
 
 ## Calendar arithmetic
 
-**Established** (page 1, table 2): BCD year 00 to 99 with a separate century 00 to 39, automatic month-length and leap-year correction valid to 2100; day of week 01 to 07 is software-set. The part
+**Established** (page 1, table 2): BCD year 00 to 99 with a separate century 00 to 39, automatic month-length and leap-year correction valid to 2100; the day-of-week register holds 01 to 07 and the datasheet does not say whether the part advances it with the date (**unknown**: set the day, let midnight pass on a part and read it back). The part
 counts only two year digits, so the year base is software's: OpenBSD's IP35 branch reads the two-digit year relative to 1968, ignores the century, and writes the day of week and the year relative to that base when it sets the time ([system Timekeeper](../../platforms/ip34/system-timekeeper.md), [year base](../ioc4/bytebus-clock.md#year-base)).
 
 ## Errata and driver workarounds
@@ -157,6 +157,10 @@ Fuel: the DS1742W-120 package is marked on the IP34 board; public evidence calls
 - Unknown: whether an in-progress R or W latch survives a loss of external power; would be settled by a power-cycle measurement on
   a revision-matched part, or a more specific part specification. The datasheet states only that bus access is blocked before the
   part switches to the cell.
+- Unknown: whether a write to a clock register takes effect when W is clear, and whether a write to OSC (seconds bit 7) takes effect without the W handshake. The datasheet describes loading the registers only between a W set and a W clear (page 4);
+  it would be settled by writing a seconds value with W clear on a revision-matched part and reading it back before and after the next update.
+- Unknown: whether the part advances the day-of-week register (see "Calendar arithmetic"); and what a clock register reads while W is set, which the datasheet does not say either (it describes updates as halted, so the registers should hold their last values);
+  would be settled by the same part.
 - Unknown: whether the IO9 byte bus passes anything but byte accesses to the clock. IRIX, the PROM and OpenBSD use bytes only, so no
   software held depends on wider accesses; would be settled by the IOC4 byte-bus description or a bus trace.
 
