@@ -38,7 +38,7 @@ Sources, each cited where used:
 | Firmware version | `FWVersion.Word = 0x00040200` (major 0, minor 4, unit 2, dev 0) | observed |
 | Request queue depth | `MaxQ=203` | observed; `GlobalCredits = 203` inferred |
 | Chip revision (PCI revision id) | not known | unknown |
-| Class code, subsystem ids, BAR sizes | not read by the driver, not seen | unknown |
+| Class code, subsystem ids, BAR sizes | Linux reads none of them. The PROM's diagnostic expects class `0x010000` and subsystem vendor `0x1000`, which tests a driver's expectation and not a read of the part. Nothing was read from a real 330 | software expectation for the PROM's two values; unknown for what the part reports, and unknown for BAR sizes |
 | Doorbell and handshake contract | below | software expectation |
 | What differs from a 1068 | four phys instead of eight, device id `0050` instead of `0054`, the product name string; no other driver path differs | software expectation |
 
@@ -65,7 +65,7 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   line 580) and the first row of `mptsas_pci_table` (`mptsas.c`, line 5380). The 1068 is `0x0054` and the PCI Express
   parts `0x0056` (1064E) and `0x0058` (1068E); `0x005c` is a 1064A. Software expectation.
 - The driver matches on the ids only (subsystem `PCI_ANY_ID`) and never reads the class code. A model should still
-  report the SCSI storage class; which prog-if the real part reports is unknown.
+  report the SCSI storage class. The PROM's PCI test expects class `0x010000` (SCSI, interface byte 0) and the LSI vendor id `0x1000` as the subsystem vendor (software expectation; see the PROM table below). The class and subsystem the real part reports are unknown; an `lspci -nnvv` of a 330 would settle them.
 - Revision: `mpt_get_product_name` names the part by revision, 0x00 to 0x03 as A1 to A4 and any other value plain
   "LSISAS1064" (`mptbase.c`, lines 1518 to 1536). The 330 console printed the plain name from a driver whose table is
   unknown to us, so the revision of the 330's part is **unknown**. Any value is acceptable to the driver.
@@ -313,7 +313,7 @@ What a real SAS1064 reports for the two config-page fields, and where its PCI-X 
 | Phys | 4 | 8 | established (`p.vi@DB15-000333-02`); the 330 wiring unknown |
 | Driver path | `errata_flag_1064` set; bus type SAS | the same | software expectation (`mpt_attach`) |
 | Product string | `LSISAS1064` plus A1 to A4 by revision | `LSISAS1068` plus A0, B0, B1 | software expectation |
-| IOCFacts, PortFacts | nothing the driver reads depends on the part | same | inferred |
+| IOCFacts, PortFacts | nothing Linux reads depends on the part; the PROM's own driver checks `ProductID` (see the PROM table above) | same | inferred |
 | Firmware family | `MPI_FW_HEADER_PID_FAMILY_1064_SAS` (`0x0001`) | `..._1068_SAS` (`0x0002`) | software expectation; used for firmware image files, not read at probe |
 | SAS IO Unit page 0 | `NumPhys` 4: 16-byte header and counts, then four 16-byte phy records, `0x50` bytes, `ExtPageLength` `0x14` dwords | `NumPhys` 8: `0x90` bytes, `ExtPageLength` `0x24` | inferred from the page layout in `lsi/mpi_cnfg.h@c339f4010dea` (line 2517 on); the driver takes `NumPhys` from the page and reads one PHY page 0 per phy, so it needs no part-specific number. Whether the 330 reports 4 or fewer is unknown |
 | PCI Express resume | not applicable (PCI-X part) | not applicable | the only other device-id branch is the resume path for the PCI Express 1064E and 1068E, which forces a diagnostic reset (`mptbase.c`, line 2226); neither PCI-X part takes it |
@@ -362,11 +362,11 @@ poll (`mpt_fault_reset_work`) and `mpt_halt_firmware` only print the low 16 bits
 `mpt_halt_firmware`, panic). LSI's `mpi.h` defines eight codes in a product-independent range (`0x8000` to `0xffff`):
 `0x8111` request-message PCI parity error, `0x8112` request-message PCI bus fault, `0x8113` and `0x8114` the same for the
 reply message, `0x8115` and `0x8116` for data send, `0x8117` and `0x8118` for data receive. Software expectation (the
-header's names; no manual says when the chip raises them). Codes outside that list are product-specific and unknown. A model
+header's names; no manual says when the chip raises them). Codes outside that list are product-specific and unknown (would be settled by the LSISAS1064 technical manual `DB14-000274-xx`). A model
 that never faults needs none; one that injects a fault can use these. SCSI and task-management failures are not faults: they
 arrive as address replies with an IOC status and sense data (see "SCSI and task management"). With the module parameter `mpt_fwfault_debug` set, a
 command timeout or reset makes the driver write `0xc0ffee00` to Doorbell (when the state is not fault) and panic; what the chip
-does with that write is unknown.
+does with that write is unknown (would be settled by the same manual, or a doorbell read after that write on a real part).
 
 ## Timing and ordering
 
