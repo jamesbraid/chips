@@ -50,8 +50,8 @@ codec_present = { bits = [1, 1], grade = "established", doc = "Read-only. 1 when
 capture_write_alias = { bits = [8, 2], grade = "established", doc = "Read-only alias of the capture channel write pointer, in 32-byte blocks." }
 playback1_read_alias = { bits = [15, 9], grade = "established", doc = "Read-only alias of the playback 1 read pointer." }
 playback2_read_alias = { bits = [22, 16], grade = "established", doc = "Read-only alias of the playback 2 read pointer." }
-volume_edge_23 = { bits = [23, 23], grade = "established", doc = "Latched on a rising edge of an external volume push button. Clear by writing zero to the bit (established, table 27); that writing one keeps the latch is inferred from the bit being read/write. The two latches are ORed into one level-sensitive interrupt cause. The table does not name the button." }
-volume_edge_24 = { bits = [24, 24], grade = "established", doc = "Latched on a rising edge of the second external volume push button. Clear by writing zero (established); writing one keeps the latch (inferred)." }
+volume_edge_23 = { bits = [23, 23], grade = "established", doc = "Latched on a rising edge of an external volume push button (the IRIX volume timer treats this bit as volume down; software expectation). Clear by writing zero to the bit (established, table 27); that writing one keeps the latch is inferred from the bit being read/write. The two latches are ORed into one level-sensitive interrupt cause. The table does not name the button." }
+volume_edge_24 = { bits = [24, 24], grade = "established", doc = "Latched on a rising edge of the second external volume push button (the IRIX volume timer treats this bit as volume up; software expectation). Clear by writing zero (established); writing one keeps the latch (inferred)." }
 
 [registers.codec_control]
 offset = 0x8

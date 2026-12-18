@@ -64,7 +64,7 @@ model behaviour, not hardware evidence.
   status word register when software is not reprogramming the codec, so the codec keeps
   returning its status word for the interrupt mask to test (established, [mace] 63, table
   28). The reset value reads register 0. The field is seven bits where the AD1843 address is five; what
-  the codec does with a nonzero upper pair is unknown (would be settled by writing such an address to a real O2 and reading the response).
+  the codec does with a nonzero upper pair is unknown (would be settled by writing such an address to a real O2 and reading the response). The IRIX driver does not leave the field at the status word: after every codec register write it parks the repeating command on a read of codec register 1, the underrun and peak register, which clears on read (software expectation, `write_codec_reg`).
 - The response register holds the last 16-bit word the codec returned,
   whichever register was addressed (established, [mace] 63, table 30).
 - The codec-present bit is set while the serial clock runs, so it shows that
@@ -94,7 +94,7 @@ model behaviour, not hardware evidence.
   two latches, bits 24:23 of the control register, are ORed into one level-sensitive cause. Software
   clears a latch by writing zero to its bit (established, [mace] 62, table 27); that
   writing one keeps it follows from the bit being read/write (inferred). The table
-  does not say which button drives which bit.
+  does not say which button drives which bit. The IRIX volume timer treats bit 24 as volume up (one gain step added) and bit 23 as volume down (software expectation, from reading `a3_do_volume`).
 - Control register bits 8:2, 15:9 and 22:16 read back the capture write pointer and the two playback read
   pointers, the pointers the engines own (established, [mace] 62, table 27).
 
@@ -227,7 +227,7 @@ model behaviour, not hardware evidence.
 - Selector 0 is a fixed 48 kHz clock. Selectors 1 to 3 are generators 1 to 3
   (established, [ad1843] register 15, pages 28 to 50).
 - Clock generator per converter in the IRIX driver ([a3], software expectation; every `write_codec_reg` call site of
-  the object was listed and only the one in `a3_init_codec`, at `0x1094` to `0x1098`, names register 15). That one
+  the object was listed and only the one in `a3_init_codec`, a call of the inner `do_write_codec_reg` at `0x1094` to `0x1098`, names register 15). That one
   write is `0x0d0a`: DAC1 selects generator 1 (registers 16 to 18), both ADC channels select generator 2 (registers 19 to
   21) and DAC2 selects generator 3 (registers 22 to 24); the data sheet's selector table is on page 37. `a3_start_subsys`
   (`0x138`) creates one clock generator per converter device and gives each its mode register: the playback device
