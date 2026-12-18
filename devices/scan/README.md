@@ -8,9 +8,9 @@ shift a bit pattern through the router's scan (JTAG) chain and hands back the bi
 message protocol carried over the L1 link described in [../l1/README.md](../l1/README.md); nothing here is a register
 offset. The other route to the same chip is the vector-packet path in [../router/README.md](../router/README.md).
 
-Every fact is read from IRIX 6.5.30 objects of the IP35 boot set: the three members of `jtagio.a` (`read_reg.o`,
-`scancmd.o`, `smpl_jtagio.o`), `irouter.o`, and `kernel.o` for the one caller. All are relocatable, so routines are cited
-by offset. The public Linux headers `asm-ia64/sn/ksys/l1.h` and `asm-ia64/sn/router.h` (the pinned `linux-2.5.40`
+Every fact up to the L1 sections is read from IRIX 6.5.30 objects of the IP35 boot set: the three members of `jtagio.a`
+(`read_reg.o`, `scancmd.o`, `smpl_jtagio.o`), `irouter.o`, and `kernel.o` for the one caller. All are relocatable, so
+routines are cited by offset. The L1 end comes from the L1 firmware image 1.44.0, and the last section from the MMSC image. The public Linux headers `asm-ia64/sn/ksys/l1.h` and `asm-ia64/sn/router.h` (the pinned `linux-2.5.40`
 submodule, see [references/documents/INDEX.md](../../references/documents/INDEX.md)) were read afterwards, for agreement and conflict only.
 
 Census: [census/](census/) and the config [`tools/configs/scan-tunnel.json`](../../tools/configs/scan-tunnel.json), run with
@@ -52,7 +52,7 @@ call it with 0 bits, so they clear only the 16-byte header and leave the payload
 share it; the kernel's one caller does not hold its own lock across the two reads either (it takes a spinlock only after
 both). `simp_jtag_close` frees the record; nothing in the held objects calls it.
 
-**Grade of the table.** Software expectation, and checked against the routines' constants in this pass: the operation byte of word 0 (`0x88` in `read_rr_reg`, `0x83` in the scan-instruction and scan-data wrappers, `0x84` in the select wrapper, `0x80` in reset). The word 2 bit assignments are software expectation from the stores as the cells say; what each bit means on the wire is inferred.
+**Grade of the table.** Software expectation, checked against the routines' constants: the operation byte of word 0 (`0x88` in `read_rr_reg`, `0x83` in the scan-instruction and scan-data wrappers, `0x84` in the select wrapper, `0x80` in reset). The word 2 bit assignments are software expectation from the stores as the cells say; what each bit means on the wire is inferred.
 
 | header word | content (software expectation from the stores) | Grade |
 |---|---|---|
@@ -257,7 +257,8 @@ embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host o
 ## Open
 
 The open items are in [questions/README.md](../../questions/README.md): the meaning of the selector, the scan-chain
-state codes, and the L2 controller. What the selector chooses inside the router, the physical chain wiring and the reset and idle values of the chain are unknown;
+state codes, the L2 controller, and whether `l1_command.o` sends anything to task `0xf` besides the `jtagio.a` path above
+(only that path was found; a relocation scan of `l1_command.o` for the task constant would settle it). What the selector chooses inside the router, the physical chain wiring and the reset and idle values of the chain are unknown;
 a router scan description (boundary-scan file or datasheet) or a read on a live router brick would settle them, and a read needs the repository owner's approval.
 
 ## Behaviour checklist
