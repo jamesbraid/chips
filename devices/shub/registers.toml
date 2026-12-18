@@ -84,11 +84,11 @@ grade = "established"
 reset = 0x0010300000000000
 reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUB_ID_INIT 0x0010300000000000, MASK 0x011f37ffffffffff; no source states a power-on default"
-doc = "SHub identification (local block, inferred). The kernel reads only the revision, to switch on its SHub 1.1 workarounds when it is 2 or lower, and in the fallback for an old PROM the nodes-per-bit field, which it reports as the region size. SHub 2's counterpart is not named in the header. The SHub 1 PROM also writes it (SAL 5.04 PROM site 0xffa95a30, reached from 0xffa5f84c): it reads the word, replaces bits 42:32 with the node id, bits 45:44 with a size code and bits 52:48 with a nodes-per-bit code, and writes the word back; the other bits are stored as read, so they may be read only. After the write the three fields must read back as written. The first read, at main start, needs any node id in bits 42:32. The header gives MASK 0x011f37ffffffffff; its INIT has bits 31:0 clear, nodes-per-bit 1 and size code 3. The PROM expects revision 3 and part 0x4363; those are PROM expectations, not header facts. See prom-reset.md."
+doc = "SHub identification (local block, inferred). The kernel reads only the revision, to switch on its SHub 1.1 workarounds when it is 2 or lower, and in the fallback for an old PROM the nodes-per-bit field, which it reports as the region size. SHub 2's counterpart is not named in the header. The SHub 1 PROM also writes it (SAL 5.04 PROM site 0xffa95a30, reached from 0xffa5f84c): it reads the word, replaces bits 42:32 with the node id, bits 45:44 with a size code and bits 52:48 with a nodes-per-bit code, and writes the word back; the other bits are stored as read, so they may be read only. After the write the three fields must read back as written. The first read, at main start, needs any node id in bits 42:32. The header gives MASK 0x011f37ffffffffff; its INIT has bits 31:0 clear (revision 0), sharing mode 3 and nodes-per-bit 16. The header also names bit 0 FORCE1, bits 11:1 MANUFACTURER, 27:12 PART_NUMBER and bit 56 NI_PORT; the SHub 1 PROM does not read or write those. The PROM takes the part number from node offset 0x1_0000_0000, not from here, and accepts any revision (2 or lower takes one constant, above 2 another). See prom-reset.md."
 
 [registers.shub_id.fields]
 nasid = { bits = [42, 32], grade = "inferred", from = "SAL 5.04 PROM site 0xffa0dcf0 (read) and 0xffa95a30 (write)", doc = "Node id. Every read in the PROM forms global-window addresses from it, so the node's own global window at this id must decode to the node. The PROM replaces it once, later in boot; it must read back as written. Name is ours. Linux does not define this field (it takes the node id from firmware): the position and the PROM's replacement are what the code does, the meaning is inferred." }
-size_code = { bits = [45, 44], grade = "inferred", from = "SAL 5.04 PROM site 0xffa95a30", doc = "Written with 0, 1, 2 or 3 by thresholds 31, 63 and 127 on an argument (bits 10:9 masked, then halved). The meaning is inferred only; the PROM reads it in memory-presence code. Name is ours." }
+size_code = { bits = [45, 44], grade = "inferred", from = "SAL 5.04 PROM site 0xffa95a30", doc = "Written with 0, 1, 2 or 3 by thresholds 31, 63 and 127 on an argument (bits 10:9 masked, then halved); the PROM reads it in memory-presence code. The SGI 2.4 header names these bits SHARING_MODE, the coherency domain size; that the PROM's argument is a domain size is inferred. Name is ours." }
 revision = { bits = [31, 28], grade = "established", doc = "Chip revision. The kernel treats 2 or lower as SHub 1.1." }
 nodes_per_bit = { bits = [52, 48], grade = "established", from = "Linux v5.3 SAL header (position); SAL 5.04 PROM site 0xffa95a30 (written with 1, 2, 4, 8 or 16)", doc = "Nodes per bit (the kernel's name for the region size). The positions come from macros in the SAL header; the role is the kernel's use of the value as the region size in its old-PROM fallback." }
 
@@ -627,10 +627,10 @@ reset = 0x0
 reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH2_INIT 0x0, MASK 0xffffffffffffffff; no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffc4e790 and 0xffc4e7a0 (read-modify-write); the PROM's runtime also names the word sc_shub_state_reg and sc_shub_pushed_data_reg"
-doc = "L1 link state word in the local block; the name is ours. The header calls this offset SH_SCRATCH2 (one 64-bit field, MASK all ones, INIT 0); its alias SH_SCRATCH2_ALIAS is at +8 (0x1101d0108). SAL_A's election winner sets bits 41:39 to 7 by read-modify-write, keeping the other bits. An earlier reading says the L1 start checks bits 41:39 for 7; a later review found no reader that does, so that requirement is unconfirmed and plain storage satisfies the write. Other bits are used by the L1 transport and are not decoded here. The PROM's node-object builder (site 0xffa8b5d0, run for the local node by main, slot 95 and slot 81) tests bits 41:39 for 7 and, if so, clears them, saves bits 49:42 from the register, rewrites bits 49:42 incremented modulo 256, then clears bit 63; so the second run finds 0 in bits 41:39 (review of the node set-up traces)."
+doc = "L1 link state word in the local block; the name is ours. The header calls this offset SH_SCRATCH2 (one 64-bit field, MASK all ones, INIT 0); its alias SH_SCRATCH2_ALIAS is at +8 (0x1101d0108). SAL_A's election winner sets bits 41:39 to 7 by read-modify-write, keeping the other bits. The node-object builder's UART step (slot 69, site 0xffa937b0) starts the L1 console UART only if bits 41:39 read 7, so the first pass requires the read-back; plain storage satisfies it. Other bits are used by the L1 transport and are not decoded here. The PROM's node-object builder (site 0xffa8b5d0, run for the local node by main, slot 95 and slot 81) tests bits 41:39 for 7 and, if so, clears them, saves bits 49:42 from the register, rewrites bits 49:42 incremented modulo 256, then clears bit 63; so the second run finds 0 in bits 41:39."
 
 [registers.lb_l1_state.fields]
-link = { bits = [41, 39], grade = "inferred", from = "SAL 5.04 PROM site 0xffc4e7a0 (write 7) ; the L1 start check named in boot-sequence.md is unconfirmed", doc = "Written 7 by SAL_A's election winner; no reader that requires 7 was found (an earlier reading said the L1 start checks it). Meaning inferred; name is ours." }
+link = { bits = [41, 39], grade = "inferred", from = "SAL 5.04 PROM site 0xffc4e7a0 (write 7); site 0xffa937b0 (slot 69, read and test for 7)", doc = "Written 7 by SAL_A's election winner; the slot-69 UART step requires 7 on the first pass. Meaning inferred; name is ours." }
 
 [registers.lb_lock]
 offset = 0x1101d0200
@@ -1142,14 +1142,14 @@ u5 = { bits = [23, 20], grade = "established", from = "SAL 5.04 PROM sites 0xffa
 
 [registers.md_refresh_0]
 offset = 0x100010030
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
 reset = 0x9cc300
 reset_grade = "inferred"
 reset_from = "SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name"
-doc = "Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Never read. See memory-init.md."
+doc = "Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Read once more by a routine outside the bring-up path (global window, site 0xffb11ffc). See memory-init.md."
 
 [registers.md_refresh_0.fields]
 cs_enable = { bits = [7, 0], grade = "inferred", from = "SAL 5.04 PROM site 0xffa77a6c (deposit of bit cs into bits 7:0)", doc = "One bit per chip select that exists (chip select = 2 * bank + rank); bit 0 only for a 2 GiB single-rank node. Meaning inferred. Name is ours." }

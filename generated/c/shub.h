@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 54d76eaa56801ffeb48a10fb258a729401aa6c6b942425a6b38951a4ecb4cce6 */
+/* input sha256 afe2509cfbf19e777a50464fbbf0d63d1cbe65bfb991e15e0ec702f8d01f8325 */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -333,10 +333,11 @@
  * Memory controller register; the 2.4 header names this offset
  * SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030
  * and _0050, once, after the eight DRAM initialisation runs: it starts as the
- * old value of _0050 with bit 23 cleared and these fields deposited. Never
- * read. See memory-init.md.
+ * old value of _0050 with bit 23 cleared and these fields deposited. Read once
+ * more by a routine outside the bring-up path (global window, site 0xffb11ffc).
+ * See memory-init.md.
  */
-/* md_refresh_0: w64, reset 0x9cc300; SAL 5.04 PROM site 0xffa77adc (write); no
+/* md_refresh_0: rw64, reset 0x9cc300; SAL 5.04 PROM site 0xffa77adc (write); no
  * Linux v5.3 name */
 /* established */
 #define SHUB_MD_REFRESH_0                            0x100010030
@@ -1491,9 +1492,12 @@
  * other bits are stored as read, so they may be read only. After the write the
  * three fields must read back as written. The first read, at main start, needs
  * any node id in bits 42:32. The header gives MASK 0x011f37ffffffffff; its INIT
- * has bits 31:0 clear, nodes-per-bit 1 and size code 3. The PROM expects
- * revision 3 and part 0x4363; those are PROM expectations, not header facts.
- * See prom-reset.md.
+ * has bits 31:0 clear (revision 0), sharing mode 3 and nodes-per-bit 16. The
+ * header also names bit 0 FORCE1, bits 11:1 MANUFACTURER, 27:12 PART_NUMBER and
+ * bit 56 NI_PORT; the SHub 1 PROM does not read or write those. The PROM takes
+ * the part number from node offset 0x1_0000_0000, not from here, and accepts
+ * any revision (2 or lower takes one constant, above 2 another). See
+ * prom-reset.md.
  */
 /* shub_id: rw64, reset 0x10300000000000; Linux v5.3 SGI SN2 platform MMR header
  * (GPL): name and offset */
@@ -1748,15 +1752,15 @@
  * L1 link state word in the local block; the name is ours. The header calls
  * this offset SH_SCRATCH2 (one 64-bit field, MASK all ones, INIT 0); its alias
  * SH_SCRATCH2_ALIAS is at +8 (0x1101d0108). SAL_A's election winner sets bits
- * 41:39 to 7 by read-modify-write, keeping the other bits. An earlier reading
- * says the L1 start checks bits 41:39 for 7; a later review found no reader
- * that does, so that requirement is unconfirmed and plain storage satisfies the
- * write. Other bits are used by the L1 transport and are not decoded here. The
- * PROM's node-object builder (site 0xffa8b5d0, run for the local node by main,
- * slot 95 and slot 81) tests bits 41:39 for 7 and, if so, clears them, saves
- * bits 49:42 from the register, rewrites bits 49:42 incremented modulo 256,
- * then clears bit 63; so the second run finds 0 in bits 41:39 (review of the
- * node set-up traces).
+ * 41:39 to 7 by read-modify-write, keeping the other bits. The node-object
+ * builder's UART step (slot 69, site 0xffa937b0) starts the L1 console UART
+ * only if bits 41:39 read 7, so the first pass requires the read-back; plain
+ * storage satisfies it. Other bits are used by the L1 transport and are not
+ * decoded here. The PROM's node-object builder (site 0xffa8b5d0, run for the
+ * local node by main, slot 95 and slot 81) tests bits 41:39 for 7 and, if so,
+ * clears them, saves bits 49:42 from the register, rewrites bits 49:42
+ * incremented modulo 256, then clears bit 63; so the second run finds 0 in bits
+ * 41:39.
  */
 /* lb_l1_state: rw64, reset 0x0; SAL 5.04 PROM site 0xffc4e790 and 0xffc4e7a0
  * (read-modify-write); the PROM's runtime also names the word sc_shub_state_reg

@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 54d76eaa56801ffeb48a10fb258a729401aa6c6b942425a6b38951a4ecb4cce6 -->
+<!-- input sha256 afe2509cfbf19e777a50464fbbf0d63d1cbe65bfb991e15e0ec702f8d01f8325 -->
 
 # SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 
@@ -24,7 +24,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `md_bank_cfg2` | 0x100010010 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JNR_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7707c (write), 0xffa6f2fc and 0xffa7838c (reads); no Linux v5.3 name |
 | `md_timing_0` | 0x100010020 | w | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name |
 | `md_timing_1` | 0x100010028 | w | 64 |  |  | 0x585418 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_DQCT_CFG INIT 0x585418; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa770ac (write); no Linux v5.3 name |
-| `md_refresh_0` | 0x100010030 | w | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name |
+| `md_refresh_0` | 0x100010030 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name |
 | `md_timing_2` | 0x100010040 | rw | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name |
 | `md_timing_3` | 0x100010048 | rw | 64 |  |  | 0x585418 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_DQCT_CFG INIT 0x585418; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c6c (read), 0xffa770dc (write); no Linux v5.3 name |
 | `md_refresh_1` | 0x100010050 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7761c (read), 0xffa77b0c (write); no Linux v5.3 name |
@@ -329,7 +329,7 @@ Memory controller register; the 2.4 header names this offset SH_X_DQCT_CFG, the 
 
 ### Register `md_refresh_0`
 
-Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Never read. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Read once more by a routine outside the bring-up path (global window, site 0xffb11ffc). See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -784,12 +784,12 @@ DRAM bus clock select (field MD_CLK_SEL of the header register SH_JTAG_CONFIG); 
 
 ### Register `shub_id`
 
-SHub identification (local block, inferred). The kernel reads only the revision, to switch on its SHub 1.1 workarounds when it is 2 or lower, and in the fallback for an old PROM the nodes-per-bit field, which it reports as the region size. SHub 2's counterpart is not named in the header. The SHub 1 PROM also writes it (SAL 5.04 PROM site 0xffa95a30, reached from 0xffa5f84c): it reads the word, replaces bits 42:32 with the node id, bits 45:44 with a size code and bits 52:48 with a nodes-per-bit code, and writes the word back; the other bits are stored as read, so they may be read only. After the write the three fields must read back as written. The first read, at main start, needs any node id in bits 42:32. The header gives MASK 0x011f37ffffffffff; its INIT has bits 31:0 clear, nodes-per-bit 1 and size code 3. The PROM expects revision 3 and part 0x4363; those are PROM expectations, not header facts. See prom-reset.md.
+SHub identification (local block, inferred). The kernel reads only the revision, to switch on its SHub 1.1 workarounds when it is 2 or lower, and in the fallback for an old PROM the nodes-per-bit field, which it reports as the region size. SHub 2's counterpart is not named in the header. The SHub 1 PROM also writes it (SAL 5.04 PROM site 0xffa95a30, reached from 0xffa5f84c): it reads the word, replaces bits 42:32 with the node id, bits 45:44 with a size code and bits 52:48 with a nodes-per-bit code, and writes the word back; the other bits are stored as read, so they may be read only. After the write the three fields must read back as written. The first read, at main start, needs any node id in bits 42:32. The header gives MASK 0x011f37ffffffffff; its INIT has bits 31:0 clear (revision 0), sharing mode 3 and nodes-per-bit 16. The header also names bit 0 FORCE1, bits 11:1 MANUFACTURER, 27:12 PART_NUMBER and bit 56 NI_PORT; the SHub 1 PROM does not read or write those. The PROM takes the part number from node offset 0x1_0000_0000, not from here, and accepts any revision (2 or lower takes one constant, above 2 another). See prom-reset.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 52:48 | `nodes_per_bit` | established |  |  | Nodes per bit (the kernel's name for the region size). The positions come from macros in the SAL header; the role is the kernel's use of the value as the region size in its old-PROM fallback. |
-| 45:44 | `size_code` | inferred |  | SAL 5.04 PROM site 0xffa95a30 | Written with 0, 1, 2 or 3 by thresholds 31, 63 and 127 on an argument (bits 10:9 masked, then halved). The meaning is inferred only; the PROM reads it in memory-presence code. Name is ours. |
+| 45:44 | `size_code` | inferred |  | SAL 5.04 PROM site 0xffa95a30 | Written with 0, 1, 2 or 3 by thresholds 31, 63 and 127 on an argument (bits 10:9 masked, then halved); the PROM reads it in memory-presence code. The SGI 2.4 header names these bits SHARING_MODE, the coherency domain size; that the PROM's argument is a domain size is inferred. Name is ours. |
 | 42:32 | `nasid` | inferred |  | SAL 5.04 PROM site 0xffa0dcf0 (read) and 0xffa95a30 (write) | Node id. Every read in the PROM forms global-window addresses from it, so the node's own global window at this id must decode to the node. The PROM replaces it once, later in boot; it must read back as written. Name is ours. Linux does not define this field (it takes the node id from firmware): the position and the PROM's replacement are what the code does, the meaning is inferred. |
 | 31:28 | `revision` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Chip revision. The kernel treats 2 or lower as SHub 1.1. |
 
@@ -882,11 +882,11 @@ SH_SCRATCH1_ALIAS: the header gives the address and no description, and Linux v5
 
 ### Register `lb_l1_state`
 
-L1 link state word in the local block; the name is ours. The header calls this offset SH_SCRATCH2 (one 64-bit field, MASK all ones, INIT 0); its alias SH_SCRATCH2_ALIAS is at +8 (0x1101d0108). SAL_A's election winner sets bits 41:39 to 7 by read-modify-write, keeping the other bits. An earlier reading says the L1 start checks bits 41:39 for 7; a later review found no reader that does, so that requirement is unconfirmed and plain storage satisfies the write. Other bits are used by the L1 transport and are not decoded here. The PROM's node-object builder (site 0xffa8b5d0, run for the local node by main, slot 95 and slot 81) tests bits 41:39 for 7 and, if so, clears them, saves bits 49:42 from the register, rewrites bits 49:42 incremented modulo 256, then clears bit 63; so the second run finds 0 in bits 41:39 (review of the node set-up traces).
+L1 link state word in the local block; the name is ours. The header calls this offset SH_SCRATCH2 (one 64-bit field, MASK all ones, INIT 0); its alias SH_SCRATCH2_ALIAS is at +8 (0x1101d0108). SAL_A's election winner sets bits 41:39 to 7 by read-modify-write, keeping the other bits. The node-object builder's UART step (slot 69, site 0xffa937b0) starts the L1 console UART only if bits 41:39 read 7, so the first pass requires the read-back; plain storage satisfies it. Other bits are used by the L1 transport and are not decoded here. The PROM's node-object builder (site 0xffa8b5d0, run for the local node by main, slot 95 and slot 81) tests bits 41:39 for 7 and, if so, clears them, saves bits 49:42 from the register, rewrites bits 49:42 incremented modulo 256, then clears bit 63; so the second run finds 0 in bits 41:39.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 41:39 | `link` | inferred |  | SAL 5.04 PROM site 0xffc4e7a0 (write 7) ; the L1 start check named in boot-sequence.md is unconfirmed | Written 7 by SAL_A's election winner; no reader that requires 7 was found (an earlier reading said the L1 start checks it). Meaning inferred; name is ours. |
+| 41:39 | `link` | inferred |  | SAL 5.04 PROM site 0xffc4e7a0 (write 7); site 0xffa937b0 (slot 69, read and test for 7) | Written 7 by SAL_A's election winner; the slot-69 UART step requires 7 on the first pass. Meaning inferred; name is ours. |
 
 ### Register `lb_lock2`
 

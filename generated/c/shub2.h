@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ca9acf66a7883c5b5b394ba3827e7b3578e8156c47f44a97dbbed178a58fa915 */
+/* input sha256 e81a65ee5bb4f483036b5f5b8926d652ddf7115b8ba9cf80f563891f94a622ba */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
