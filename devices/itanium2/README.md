@@ -4,7 +4,7 @@ Also known as / searched as: Itanium 2, McKinley, Madison, Madison 9M, Montecito
 
 This page records what the held Intel manuals say about the optional 16-byte atomic instructions and the CPUID bit that reports them. It was written to answer whether an Itanium 2 reports the capability absent and whether `ld16`, `st16` or `cmp8xchg16` need it. The processor-side register layouts used by SN2 firmware are on [the PAL pages](../../software/firmware/snprom/README.md). Nothing here was read from a processor.
 
-Also searched as: Itanium 2, McKinley, Madison, CPUID[4], `ao` bit, `ld16`, `st16`, `cmp8xchg16`, 16-byte atomic operations, AR.CSD, SN2 and Altix processors.
+Also searched as: CPUID[4], `ao` bit, `ld16`, `st16`, `cmp8xchg16`, 16-byte atomic operations, AR.CSD, SN2 and Altix processors.
 
 ## Sources and grades
 
@@ -17,7 +17,7 @@ Also searched as: Itanium 2, McKinley, Madison, CPUID[4], `ao` bit, `ld16`, `st1
 
 Grading on this page: what a manual prints (a bit layout, a table, a state list) is established as published text. What a processor model must do because of it (fault, or execute) is a software expectation, because no processor was observed.
 
-- CPUID register 4 is a set of general capability bits: `lb` at bit 0 (`brl` implemented), `sd` at bit 1 (spontaneous deferral), `ao` at bit 2 ("processor implements 16-byte atomic operations"), `ru` at bit 3 (resource utilization counter, AR 45), and in the architectural layout `cz` at bit 32 (the `clz` instruction). Established (SDM volume 1, Figure 3-12, Table 3-8).
+- CPUID register 4 is a set of general capability bits: `lb` at bit 0 (`brl` implemented), `sd` at bit 1 (spontaneous deferral), `ao` at bit 2 ("processor implements 16-byte atomic operations"), `ru` at bit 3 (resource utilization counter, AR 45), and in the architectural layout `cz` at bit 32 (the `clz` instruction). Established (SDM volume 1, Figure 3-12, Table 3-8). The QEMU model also gates `mpy4` and `mpyshl4` on a bit 33 next to `cz` (its test cites SDM volume 3 page 3:38); this page has not confirmed that bit against the SDM figure, so it is inferred here.
 - The 16-byte forms of `ld` (`ld16`), `st` (`st16`) and `cmpxchg` (`cmp8xchg16`) raise an Illegal Operation fault on a processor model that does not implement them. The instruction pseudocode tests `instruction_implemented(LD16)`, `(ST16)` and `(CMP8XCHG16)`, and the text for each says CPUID register 4 indicates the presence of the feature. So all three are gated by the one `ao` bit: when the bit is clear the instructions fault, and when it is set an aligned access is performed as one atomic 16-byte operation and an unaligned one raises Unaligned Data Reference. Software expectation (SDM volume 3).
 - Independently of `ao`, a `ld16` to a page that is neither cacheable write-back nor a NaT page may raise Unsupported Data Reference on models that do not support it. Software expectation.
 - The Itanium 2 reference manual's own Table 12-3 lists only `lb`, `sd` and `ao` for the Itanium 2 CPUID register 4 and gives no per-model value: it says what each bit means, not whether a given model sets it. Established for the table; the value is not stated.
@@ -42,6 +42,7 @@ From held Intel documents; all **established** as published architecture or proc
 ## Unknown, and what would settle it
 
 - **Whether a Madison (or McKinley) reports `ao` set or clear.** No held manual states the value and no published `/proc/cpuinfo` "features" line from a McKinley or Madison was found (one with only `branchlong` would mean `ao` clear). The SN2 firmware pages record reads of `cpuid[2]` and `cpuid[3]` only ([boot sequence](../../software/firmware/snprom/boot-sequence.md)); the PAL and SAL images are not held in this clone, so whether the firmware reads `cpuid[4]` or relies on `ao` was not checked. Settled by a scan of the PAL_A, PAL_B and SAL images for a `mov r=cpuid[r]` with index 4, by such a `/proc/cpuinfo` capture, by a `mov r, cpuid[4]` on a Madison, or by a processor reference manual that tabulates the register per model.
+- **What an emulator should report for `ao` until then.** The QEMU Madison model (family `0x1f`, model 1, revision 5 in CPUID register 3) reports only `lb`, so `ld16`, `st16` and `cmp8xchg16` fault there; its manual page rates that inferred, from a 2006 linux-ia64 mailing-list thread that presents the 16-byte atomics as new with Montecito (not re-read here: the Library mail index was unreachable on 2026-12-17). It is a choice between two unknowns: the hardware value is unknown, and the architecture text above only ties the fault to the bit. The same model sets `ao` on its family `0x20` (Montecito-class) part. Neither value is evidence for the other.
 - **Whether a model that clears `ao` must therefore fault on `ld16`, `st16` and `cmp8xchg16`.** Yes by the architecture text above; whether the shipped Madison silicon raises the fault or executes the instruction regardless is **unknown** for the same reason.
 
 ## Behaviour checklist
