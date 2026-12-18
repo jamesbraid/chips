@@ -9,8 +9,8 @@ Mode: **spec-backed** for the part (AKM datasheet MS0100-E-01, 2001/7, 18 pages;
   and the driver reports a fixed input gain range of zero (inferred: the IRIX 6.5.30 `mad_dd.o` of the IP35 build names objects in its debug information: `mad_line_in_gain_range`, `mad_line_out_gain_range`, `mad_revo_out_gain_range` and `mad_zero_gain_range`, and `mad_set_analog_in_if_params`, `0x1db8`, reaches only the AC'97 gain writer, never a converter write; which object the input interface uses was not decoded, these have no symbol-table address). The AK5380 is named for the board only by secondary reviews of the
   Revolution 7.1 (guru3d, iXBT Labs, xbitlabs), not by an SGI document or a shipped file, and nothing ties the DM8 to that
   exact board except the DAC and controller match. Treat the part number as a lead.
-- Route that would settle it: a DM8 board photograph or the DM8 service parts list; a public AKM datasheet for the register-less
-  part would then complete the page.
+- Route that would settle it: a DM8 board photograph or the DM8 service parts list. The part's datasheet is already held, so the
+  page below is complete for the part itself; only its presence on the board is open.
 
 ## Register map
 
@@ -42,7 +42,7 @@ The part reports no error. Established (datasheet p. 11): without MCLK, SCLK and
 
 ## Timing and ordering
 
-Established (datasheet pp. 6 and 9 to 13): PDN pulse at least 150 ns; 4129 LRCK periods from PDN rising to valid data; SCLK period at least 160 ns; SCLK rising edge must not coincide with an LRCK edge; group delay 27.6 sample periods.
+Established (datasheet pp. 6 and 9 to 13): PDN pulse at least 150 ns; 4129 LRCK periods from PDN rising to valid data; SCLK period at least 160 ns; an SCLK rising edge must stay at least 30 ns from an LRCK edge (p. 9); group delay 27.6 sample periods.
 
 ## Revision differences
 
