@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "12dfef126d445c622131ee90620e985a2e5efe7c552e2aa7b05efbf1b7ea58ce",
+ "input_sha256": "cd32e16df05a7e94c820b4eaa4cf04bad456010c0b59b6419093c02df7537bab",
  "schema": "defs-flat/1",
  "source": "devices/mace_ethernet/registers.toml",
  "profile": "public",

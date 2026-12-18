@@ -37,8 +37,11 @@ what the chip does. No capture is used.
   Request port, write-only, bits 31:0. A read is the Last Transmit Vector,
   read-only, bits 63:0 (established, [mace] 70).
 - Table 37 lists offset `0x98` twice, once as the incoming message header 2 and
-  once as the incoming message dword 2. Both are read-only and reserved. Which
-  one is the register at that offset is unknown (unknown, [mace] 70). The table
+  once as the incoming message dword 2, and has no row for `0x90`. Both rows are
+  read-only and reserved. The queue rows otherwise step by 8 (`0x80`, `0x88`), so
+  one of the two is probably a misprint of `0x90` (inferred, [mace] 70); the
+  table does not say which. A later revision of the specification, or a read of
+  `0x90` and `0x98` on a part, would settle it. The table
   also lists the incoming message queue at `0x80` and `0x88`, and transmit
   diagnostic words at `0xc0` to `0xf8` for two packets. They are read-only and
   marked diagnostic or reserved. This page gives them no meaning (unknown, [mace] 70).
@@ -394,7 +397,7 @@ The specification publishes 64-bit programmed I/O only. The accesses below are w
 | Cluster FIFO port `0x100` to `0x1f8` | 32-bit write at an alias `+4` | enqueue one 4 KiB-aligned address; the low twelve bits are discarded; all 32 aliases are one FIFO. |
 
 - The stock PROM advances its software transmit index modulo 64, writes it with the 16-bit access at `0x36`, then reads the same halfword back until it equals the written value, rewriting while they differ (software expectation, PROM disassembly; the older standalone source does the same). The readback is the accepted software write pointer in bits 8:0, not the DMA-owned read pointer at `0x34`; a part whose `0x36` read does not return it would leave the poll running forever. The published pointer fields and reset values support that readback but do not state the byte strobes of a 16-bit access (inferred).
-- The specification's table prints the second incoming-message diagnostic words at `0x98` twice; the shipped code does not touch them (see Block and access).
+- The specification's table prints the second incoming-message diagnostic words at `0x98` twice and omits `0x90`; the shipped code does not touch them (see Block and access).
 
 ## Station-address byte order: what software writes
 

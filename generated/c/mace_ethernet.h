@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 12dfef126d445c622131ee90620e985a2e5efe7c552e2aa7b05efbf1b7ea58ce */
+/* input sha256 cd32e16df05a7e94c820b4eaa4cf04bad456010c0b59b6419093c02df7537bab */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 #ifndef MACE_ETHERNET_GEN_H
@@ -247,11 +247,13 @@
 /*
  * Write-only diagnostic port. Each write generates one interrupt update packet
  * for the Ethernet tag, carrying bits 31:0 of the write (established, printed
- * page 70). Reads at this offset return the last transmit status vector
- * instead, see TX_STATUS_VECTOR (established, printed page 70). No reset value
- * is given (printed page 70). All registers in the block are accessed as 64-bit
- * programmed I/O (established, printed page 70). Whether the upper 32 bits of a
- * 64-bit write are used, and whether narrower accesses work, is not stated.
+ * page 70). Reads at this offset are a different register in the specification,
+ * the last transmit status vector, see TX_STATUS_VECTOR (established, printed
+ * page 70). That read is not modelled by this entry, which is write-only. No
+ * reset value is given (printed page 70). All registers in the block are
+ * accessed as 64-bit programmed I/O (established, printed page 70). Whether the
+ * upper 32 bits of a 64-bit write are used, and whether narrower accesses work,
+ * is not stated.
  */
 /* int_request: w64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
