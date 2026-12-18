@@ -39,9 +39,9 @@ the purpose is to stop scan-out at a blanking boundary, with the shadow copies t
   `early_gbe_stop` stores 0x80000000 at `kernel.o` 0x86cc. Bit 31 is `vt_freeze`, which the specification gives a
   reset value of 1, and the x and y fields (11:0 and 23:12) are written as zero. The specification says `vt_x` counts
   only while `vt_freeze` is 0, so the store halts the raster counters and zeroes them.
-  A second reader is an unnamed routine at offset 0x0 of IP32 `mvp.o`, which the symbol table does not name. It
+  A second reader is the routine at offset 0x0 of IP32 `mvp.o`, which the debug name table calls `gbe_too_late` and the symbol table does not name. It
   loads the word, shifts out bits 23:12 (`vt_y`), and returns 1 when `vt_y` is below 1024 and 0 otherwise
-  (instructions 0x0 to 0x2c).
+  (instructions 0x0 to 0x2c). `mvptransfer_start_dma` is its only caller ([reading](../mace/readings/IP32-mvp.o.md)).
 
 - `0x16020004` (`0x20004`): OVR_1, overlay tile pointer and overlay DMA enable (spec section 3.2.3, p. 42). Established.
   Only read. Five loads in `early_gbe_stop` (`kernel.o` 0x85dc, 0x8604, 0x8680, 0x86ac, 0x870c). Bit 0 is tested at
