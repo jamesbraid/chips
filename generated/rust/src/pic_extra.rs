@@ -1,7 +1,7 @@
 // @generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 829a1d472a135ce181f6cb3933295f72f5e902a5d354d721881196111ccd5cdd
+// input sha256 f05f0616fd100d02fb770c5685a989ba3a0cc9002366a3919ce642df7f4b73ce
 // PIC bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -56,49 +56,49 @@ pub mod buf_flush_w_touch {
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 1 (`flush_wo_touch`). Offset, width and name are the header definition. Access direction is not stated by the header (established)
+/// Performance monitor block n, word 1 (`flush_wo_touch`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (established)
 pub mod buf_flush_wo_touch {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x408;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 2 (`inflight`). Offset, width and name are the header definition. Access direction is not stated by the header or by (established)
+/// Performance monitor block n, word 2 (`inflight`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read (established)
 pub mod buf_inflight {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x410;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 3 (`prefetch`). Offset, width and name are the header definition. Access direction is not stated by the header or by (established)
+/// Performance monitor block n, word 3 (`prefetch`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read (established)
 pub mod buf_prefetch {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x418;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 4 (`total_pci_retry`). Offset, width and name are the header definition. Access direction is not stated by the heade (established)
+/// Performance monitor block n, word 4 (`total_pci_retry`). Offset, width and name are the header definition. Access is the 2.4-era header's register lis (established)
 pub mod buf_total_pci_retry {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x420;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 5 (`max_pci_retry`). Offset, width and name are the header definition. Access direction is not stated by the header  (established)
+/// Performance monitor block n, word 5 (`max_pci_retry`). Offset, width and name are the header definition. Access is the 2.4-era header's register list  (established)
 pub mod buf_max_pci_retry {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x428;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 6 (`max_latency`). Offset, width and name are the header definition. Access direction is not stated by the header or (established)
+/// Performance monitor block n, word 6 (`max_latency`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (r (established)
 pub mod buf_max_latency {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x430;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 64;
 }
-/// Performance monitor block n, word 7 (`clear_all`). Offset, width and name are the header definition. Access direction is not stated by the header or b (established)
+/// Performance monitor block n, word 7 (`clear_all`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (rea (established)
 pub mod buf_clear_all {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x438;
@@ -117,7 +117,7 @@ pub mod pcix_read_buf_addr {
     pub const COUNT: u32 = 16;
     pub const STRIDE: u64 = 16;
 }
-/// PCI-X read buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access direction is not stated by the header or  (established)
+/// PCI-X read buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (re (established)
 pub mod pcix_read_buf_attr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xa08;
@@ -131,14 +131,14 @@ pub mod pcix_write_buf_addr {
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 32;
 }
-/// PCI-X write buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access direction is not stated by the header or (established)
+/// PCI-X write buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (r (established)
 pub mod pcix_write_buf_attr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb08;
     pub const COUNT: u32 = 8;
     pub const STRIDE: u64 = 32;
 }
-/// PCI-X write buffer n, valid word (`p_buf_valid`). Offset, width and name are the header definition. Access direction is not stated by the header or by (established)
+/// PCI-X write buffer n, valid word (`p_buf_valid`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read (established)
 pub mod pcix_write_buf_valid {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb10;
@@ -854,7 +854,7 @@ pub mod control_reg {
         }
     }
 }
-/// Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19"). (established)
+/// Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19 (swap_direct)"). (established)
 pub mod device_reg {
     pub const WIDTH: u32 = 64;
     pub mod en_virtual1 { // bits 29:29, established
@@ -1062,7 +1062,7 @@ pub mod dir_map_reg {
         }
     }
 }
-/// Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. (established)
+/// Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no (established)
 pub mod err_int_view_reg {
     pub const WIDTH: u32 = 64;
     pub mod int_ram_perr { // bits 41:41, established
@@ -2816,7 +2816,7 @@ pub mod map_fault_reg {
         }
     }
 }
-/// Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. (established)
+/// Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 he (established)
 pub mod mult_int_reg {
     pub const WIDTH: u32 = 64;
     pub mod int_ram_perr { // bits 41:41, established
@@ -3726,7 +3726,7 @@ pub mod req_timeout_reg {
         }
     }
 }
-/// Read response buffer clear: write a one to discard a buffer. (established)
+/// Read response buffer clear: a write clears the contents of the selected buffer (header). The header does not say which bit value selects a buffer; a o (established)
 pub mod resp_clear_reg {
     pub const WIDTH: u32 = 64;
     pub mod rrb_clear { // bits 15:0, established
@@ -4404,7 +4404,7 @@ pub mod status_reg {
         }
     }
 }
-/// Test pin control: selects output function and value for the test pins. Diagnostic only. (established)
+/// Test pin control: selects output function and value for the test pins. Diagnostic only. The header text says four test pins, while the layout has eigh (established)
 pub mod test_pin_ctrl_reg {
     pub const WIDTH: u32 = 64;
     pub mod tdata_out { // bits 23:16, established

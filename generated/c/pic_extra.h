@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 829a1d472a135ce181f6cb3933295f72f5e902a5d354d721881196111ccd5cdd */
+/* input sha256 f05f0616fd100d02fb770c5685a989ba3a0cc9002366a3919ce642df7f4b73ce */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -15,8 +15,8 @@
  * (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1
  * PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus
  * mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit
- * is used. No code read writes it, so the access is read-only by use, not by a
- * stated direction.
+ * is used. The 2.4-era header's register list marks it read-only and no code
+ * read writes it. Layout: word `STATUS_REG`, where bit 33 is `pci_x_active`.
  */
 /* wid_stat: r64, reset unknown */
 #define PIC_WID_STAT                                 0x000008 /* established */
@@ -27,51 +27,54 @@
 /*
  * Widget error address, upper word (`p_wid_err_upper`); the lower word is the
  * census register `bus_err`. Offset, width and name are the header definition.
- * Access direction is not stated by the header or by any code read; nothing in
- * the SN2 driver or the IRIX objects reaches this register, so its behaviour is
- * unknown.
+ * Access is the 2.4-era header's register list (read-only); no IRIX object or
+ * Altix driver reaches this register, so nothing confirms the direction or the
+ * behaviour. Layout: word `ERR_UPPER_REG`.
  */
-/* wid_err_upper: unknown64, reset unknown */
+/* wid_err_upper: r64, reset unknown */
 #define PIC_WID_ERR_UPPER                            0x000010 /* established */
 
 /*
  * Widget interrupt destination, upper word (`p_wid_int_upper`); the lower word
  * is the census register `intr_dst_target_id`. Offset, width and name are the
- * header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * header definition. Access is the 2.4-era header's register list (read/write);
+ * no IRIX object or Altix driver reaches this register, so nothing confirms the
+ * direction or the behaviour. Layout: word `INT_DEST_UPPER_REG`.
  */
-/* wid_int_upper: unknown64, reset unknown */
+/* wid_int_upper: rw64, reset unknown */
 #define PIC_WID_INT_UPPER                            0x000030 /* established */
 
 /*
  * Test pin control (`p_wid_tst_pin_ctrl`), the one slot of the bridge-specific
  * block between the response words and the address-lock error register. Offset,
- * width and name are the header definition. Access direction is not stated by
- * the header or by any code read; nothing in the SN2 driver or the IRIX objects
- * reaches this register, so its behaviour is unknown.
+ * width and name are the header definition. Access is the 2.4-era header's
+ * register list (read/write); no IRIX object or Altix driver reaches this
+ * register, so nothing confirms the direction or the behaviour. Layout: word
+ * `TEST_PIN_CTRL_REG`.
  */
-/* wid_tst_pin_ctrl: unknown64, reset unknown */
+/* wid_tst_pin_ctrl: rw64, reset unknown */
 #define PIC_WID_TST_PIN_CTRL                         0x000070 /* established */
 
 /*
  * PCI bus error address, upper word (`p_pci_err_upper`); the lower word is the
  * census register `pci_bus_addr`. Offset, width and name are the header
- * definition. Access direction is not stated by the header or by any code read;
- * nothing in the SN2 driver or the IRIX objects reaches this register, so its
- * behaviour is unknown.
+ * definition. Access is the 2.4-era header's register list (read-only); no IRIX
+ * object or Altix driver reaches this register, so nothing confirms the
+ * direction or the behaviour. Layout: word `PCI_ERR_UPPER_REG`.
  */
-/* pci_err_upper: unknown64, reset unknown */
+/* pci_err_upper: r64, reset unknown */
 #define PIC_PCI_ERR_UPPER                            0x0000d0 /* established */
 
 /*
  * Buffer address match registers: sixteen pairs, upper word then lower word,
  * sixteen bytes per pair (`p_buf_addr_match[n].upper` and `.lower`). Offset,
- * width and name are the header definition. Access direction is not stated by
- * the header or by any code read; nothing in the SN2 driver or the IRIX objects
- * reaches this register, so its behaviour is unknown.
+ * width and name are the header definition. Access is the 2.4-era header's
+ * register list (read-only); no IRIX object or Altix driver reaches this
+ * register, so nothing confirms the direction or the behaviour. Per pair the
+ * upper word is the layout `BUF_MATCH_UPPER_REG` and the lower word
+ * `BUF_MATCH_LOWER_REG`.
  */
-/* buf_addr_match: unknown64, reset unknown */
+/* buf_addr_match: r64, reset unknown */
 #define PIC_BUF_ADDR_MATCH                           0x000300 /* established */
 #define PIC_BUF_ADDR_MATCH_COUNT                     32
 #define PIC_BUF_ADDR_MATCH_STRIDE                    8
@@ -79,89 +82,98 @@
 /*
  * Performance monitor block n, word 0 (`p_buf_count[n].flush_w_touch`): eight
  * blocks of eight words, 0x40 bytes apart. The header comment marks them
- * even-numbered buffers only. The register names are the only description.
- * Offset, width and name are the header definition. Access direction is not
- * stated by the header or by any code read; nothing in the SN2 driver or the
- * IRIX objects reaches this register, so its behaviour is unknown.
+ * even-numbered buffers only; the 2.4-era header describes each counter (see
+ * the `BUF_*_REG` words). Offset, width and name are the header definition.
+ * Access is the 2.4-era header's register list (read/write); no IRIX object or
+ * Altix driver reaches this register, so nothing confirms the direction or the
+ * behaviour. Counter layout: word `BUF_FLUSH_W_TOUCH_REG`; a word write clears
+ * it.
  */
-/* buf_flush_w_touch: unknown64, reset unknown */
+/* buf_flush_w_touch: rw64, reset unknown */
 #define PIC_BUF_FLUSH_W_TOUCH                        0x000400 /* established */
 #define PIC_BUF_FLUSH_W_TOUCH_COUNT                  8
 #define PIC_BUF_FLUSH_W_TOUCH_STRIDE                 64
 
 /*
  * Performance monitor block n, word 1 (`flush_wo_touch`). Offset, width and
- * name are the header definition. Access direction is not stated by the header
- * or by any code read; nothing in the SN2 driver or the IRIX objects reaches
- * this register, so its behaviour is unknown.
+ * name are the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. Counter layout: word
+ * `BUF_FLUSH_WO_TOUCH_REG`; a word write clears it.
  */
-/* buf_flush_wo_touch: unknown64, reset unknown */
+/* buf_flush_wo_touch: rw64, reset unknown */
 #define PIC_BUF_FLUSH_WO_TOUCH                       0x000408 /* established */
 #define PIC_BUF_FLUSH_WO_TOUCH_COUNT                 8
 #define PIC_BUF_FLUSH_WO_TOUCH_STRIDE                64
 
 /*
  * Performance monitor block n, word 2 (`inflight`). Offset, width and name are
- * the header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. Counter layout: word
+ * `BUF_INFLIGHT_REG`; a word write clears it.
  */
-/* buf_inflight: unknown64, reset unknown */
+/* buf_inflight: rw64, reset unknown */
 #define PIC_BUF_INFLIGHT                             0x000410 /* established */
 #define PIC_BUF_INFLIGHT_COUNT                       8
 #define PIC_BUF_INFLIGHT_STRIDE                      64
 
 /*
  * Performance monitor block n, word 3 (`prefetch`). Offset, width and name are
- * the header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. Counter layout: word
+ * `BUF_PREFETCH_REG`; a word write clears it.
  */
-/* buf_prefetch: unknown64, reset unknown */
+/* buf_prefetch: rw64, reset unknown */
 #define PIC_BUF_PREFETCH                             0x000418 /* established */
 #define PIC_BUF_PREFETCH_COUNT                       8
 #define PIC_BUF_PREFETCH_STRIDE                      64
 
 /*
  * Performance monitor block n, word 4 (`total_pci_retry`). Offset, width and
- * name are the header definition. Access direction is not stated by the header
- * or by any code read; nothing in the SN2 driver or the IRIX objects reaches
- * this register, so its behaviour is unknown.
+ * name are the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. Counter layout: word
+ * `BUF_TOTAL_RETRY_REG`; a word write clears it.
  */
-/* buf_total_pci_retry: unknown64, reset unknown */
+/* buf_total_pci_retry: rw64, reset unknown */
 #define PIC_BUF_TOTAL_PCI_RETRY                      0x000420 /* established */
 #define PIC_BUF_TOTAL_PCI_RETRY_COUNT                8
 #define PIC_BUF_TOTAL_PCI_RETRY_STRIDE               64
 
 /*
  * Performance monitor block n, word 5 (`max_pci_retry`). Offset, width and name
- * are the header definition. Access direction is not stated by the header or by
- * any code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * are the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. Counter layout: word
+ * `BUF_MAX_RETRY_REG`; a word write clears it.
  */
-/* buf_max_pci_retry: unknown64, reset unknown */
+/* buf_max_pci_retry: rw64, reset unknown */
 #define PIC_BUF_MAX_PCI_RETRY                        0x000428 /* established */
 #define PIC_BUF_MAX_PCI_RETRY_COUNT                  8
 #define PIC_BUF_MAX_PCI_RETRY_STRIDE                 64
 
 /*
  * Performance monitor block n, word 6 (`max_latency`). Offset, width and name
- * are the header definition. Access direction is not stated by the header or by
- * any code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * are the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. Counter layout: word
+ * `BUF_MAX_LATENCY_REG`; a word write clears it.
  */
-/* buf_max_latency: unknown64, reset unknown */
+/* buf_max_latency: rw64, reset unknown */
 #define PIC_BUF_MAX_LATENCY                          0x000430 /* established */
 #define PIC_BUF_MAX_LATENCY_COUNT                    8
 #define PIC_BUF_MAX_LATENCY_STRIDE                   64
 
 /*
  * Performance monitor block n, word 7 (`clear_all`). Offset, width and name are
- * the header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * the header definition. Access is the 2.4-era header's register list
+ * (read/write); no IRIX object or Altix driver reaches this register, so
+ * nothing confirms the direction or the behaviour. The header says any access
+ * to it clears all seven counters of the same block.
  */
-/* buf_clear_all: unknown64, reset unknown */
+/* buf_clear_all: rw64, reset unknown */
 #define PIC_BUF_CLEAR_ALL                            0x000438 /* established */
 #define PIC_BUF_CLEAR_ALL_COUNT                      8
 #define PIC_BUF_CLEAR_ALL_STRIDE                     64
@@ -169,9 +181,12 @@
 /*
  * PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block
  * that follows the seven census registers. Offset, width and name are the
- * header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * header definition (the 2.4-era structure and the v5.3 structure agree on
+ * 0x638). The 2.4-era register list has no entry at 0x638, only a read-only
+ * read-request-timeout entry at 0xf8, so no direction is stated here; nothing
+ * in the SN2 driver or the IRIX objects reaches this register. Which of the two
+ * slots holds the `PCIX_TIMEOUT_REG` layout is unknown; a PIC specification, or
+ * a read of 0x638 and 0xf8 on a PIC, would settle it.
  */
 /* pcix_timeout: unknown64, reset unknown */
 #define PIC_PCIX_TIMEOUT                             0x000638 /* established */
@@ -179,22 +194,23 @@
 /*
  * PCI-X read buffer n, address word (`p_pcix_read_buf_64[n].p_buf_addr`); the
  * attribute word of the same buffer follows it. Offset, width and name are the
- * header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * header definition. Access is the 2.4-era header's register list (read-only);
+ * no IRIX object or Altix driver reaches this register, so nothing confirms the
+ * direction or the behaviour.
  */
-/* pcix_read_buf_addr: unknown64, reset unknown */
+/* pcix_read_buf_addr: r64, reset unknown */
 #define PIC_PCIX_READ_BUF_ADDR                       0x000a00 /* established */
 #define PIC_PCIX_READ_BUF_ADDR_COUNT                 16
 #define PIC_PCIX_READ_BUF_ADDR_STRIDE                16
 
 /*
  * PCI-X read buffer n, attribute word (`p_buf_attr`). Offset, width and name
- * are the header definition. Access direction is not stated by the header or by
- * any code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * are the header definition. Access is the 2.4-era header's register list
+ * (read-only); no IRIX object or Altix driver reaches this register, so nothing
+ * confirms the direction or the behaviour. Layout: word
+ * `PCIX_READ_BUF_ATTR_REG`.
  */
-/* pcix_read_buf_attr: unknown64, reset unknown */
+/* pcix_read_buf_attr: r64, reset unknown */
 #define PIC_PCIX_READ_BUF_ATTR                       0x000a08 /* established */
 #define PIC_PCIX_READ_BUF_ATTR_COUNT                 16
 #define PIC_PCIX_READ_BUF_ATTR_STRIDE                16
@@ -202,33 +218,35 @@
 /*
  * PCI-X write buffer n, address word (`p_pcix_write_buf_64[n].p_buf_addr`); the
  * attribute, valid and one unused word follow at eight-byte steps. Offset,
- * width and name are the header definition. Access direction is not stated by
- * the header or by any code read; nothing in the SN2 driver or the IRIX objects
- * reaches this register, so its behaviour is unknown.
+ * width and name are the header definition. Access is the 2.4-era header's
+ * register list (read-only); no IRIX object or Altix driver reaches this
+ * register, so nothing confirms the direction or the behaviour.
  */
-/* pcix_write_buf_addr: unknown64, reset unknown */
+/* pcix_write_buf_addr: r64, reset unknown */
 #define PIC_PCIX_WRITE_BUF_ADDR                      0x000b00 /* established */
 #define PIC_PCIX_WRITE_BUF_ADDR_COUNT                8
 #define PIC_PCIX_WRITE_BUF_ADDR_STRIDE               32
 
 /*
  * PCI-X write buffer n, attribute word (`p_buf_attr`). Offset, width and name
- * are the header definition. Access direction is not stated by the header or by
- * any code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * are the header definition. Access is the 2.4-era header's register list
+ * (read-only); no IRIX object or Altix driver reaches this register, so nothing
+ * confirms the direction or the behaviour. Layout: word
+ * `PCIX_WRITE_BUF_ATTR_REG`.
  */
-/* pcix_write_buf_attr: unknown64, reset unknown */
+/* pcix_write_buf_attr: r64, reset unknown */
 #define PIC_PCIX_WRITE_BUF_ATTR                      0x000b08 /* established */
 #define PIC_PCIX_WRITE_BUF_ATTR_COUNT                8
 #define PIC_PCIX_WRITE_BUF_ATTR_STRIDE               32
 
 /*
  * PCI-X write buffer n, valid word (`p_buf_valid`). Offset, width and name are
- * the header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * the header definition. Access is the 2.4-era header's register list
+ * (read-only); no IRIX object or Altix driver reaches this register, so nothing
+ * confirms the direction or the behaviour. Layout: word
+ * `PCIX_WRITE_BUF_VALID_REG`.
  */
-/* pcix_write_buf_valid: unknown64, reset unknown */
+/* pcix_write_buf_valid: r64, reset unknown */
 #define PIC_PCIX_WRITE_BUF_VALID                     0x000b10 /* established */
 #define PIC_PCIX_WRITE_BUF_VALID_COUNT               8
 #define PIC_PCIX_WRITE_BUF_VALID_STRIDE              32
@@ -237,9 +255,10 @@
  * Second copy of the internal translation entries with manual parity generation
  * (`p_int_ate_ram_mp`); the census register `int_ate` is the automatic-parity
  * copy. No IRIX routine reaches this range. Offset, width and name are the
- * header definition. Access direction is not stated by the header or by any
- * code read; nothing in the SN2 driver or the IRIX objects reaches this
- * register, so its behaviour is unknown.
+ * header definition; the 2.4-era register list stops short of the translation
+ * RAM, so no direction is stated, and nothing in the SN2 driver or the IRIX
+ * objects reaches it. What a write here does to the automatic-parity copy is
+ * unknown; a PIC specification would settle it.
  */
 /* int_ate_mp: unknown64, reset unknown */
 #define PIC_INT_ATE_MP                               0x012000 /* established */
@@ -475,7 +494,8 @@
  * Widget control. Fields from the register structure plus the mask definitions
  * in bridge.h for the bits the structure leaves reserved (bus, device and
  * function number, parity enables, no-snoop and relaxed ordering). IRIX attach
- * writes bits 55:48, 31:29 and 21 (see README, "Control register").
+ * writes bits 55:48, 31:29 and 21 (README, "Registers whose use is software
+ * expectation by reading the code" and "The bits 55:48 write in pic_attach2").
  */
 /* word CONTROL_REG: 64 bits */
 #define PIC_CONTROL_REG_WIDTH                        64 /* established */
@@ -535,7 +555,8 @@
 #define PIC_CONTROL_REG_WIDGET_ID_INPLACE (PIC_CONTROL_REG_WIDGET_ID_MASK << PIC_CONTROL_REG_WIDGET_ID_SHIFT)
 
 /*
- * Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19").
+ * Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19
+ * (swap_direct)").
  */
 /* word DEVICE_REG: 64 bits */
 #define PIC_DEVICE_REG_WIDTH                         64 /* established */
@@ -610,7 +631,9 @@
 
 /*
  * Error interrupt view: records an error whether or not it is enabled. Cleared
- * by any write to the interrupt reset register.
+ * by any write to the interrupt reset register. The header structure has no
+ * bits 45:42 here, as in the status word; by position they would match the
+ * status bits (inferred).
  */
 /* word ERR_INT_VIEW_REG: 64 bits */
 #define PIC_ERR_INT_VIEW_REG_WIDTH                   64 /* established */
@@ -734,8 +757,10 @@
 /*
  * Widget identification. Layout of the JTAG-style identification word:
  * revision, part number, manufacturer. Bit 0 has no field in the header. The
- * compare value in the SN2 PROM for the low twelve bits is 0x049, which would
- * make bit 0 read one (inferred, see README).
+ * compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the
+ * Origin 3000 CPU PROM requires bit 0 set, so bit 0 reads one on a real PIC
+ * (inferred; README, "What identifies a PIC"). A read of the register on a PIC
+ * would settle it.
  */
 /* word ID_REG: 64 bits */
 #define PIC_ID_REG_WIDTH                             64 /* established */
@@ -963,7 +988,8 @@
  * the error registers; bit 6 clears the multiple-error indication. Bits 6:0
  * carry the Bridge-family group strobes in bridge.h and 0x7f clears all of
  * them: IRIX attach writes 0x7f. Whether a PIC honours the group strobes is
- * unknown (README, "Open").
+ * unknown: a PIC specification, or a write of 0x7f with one error latched and a
+ * read of 0x100 and 0x170 afterwards, would settle it.
  */
 /* word INT_RESET_REG: 64 bits */
 #define PIC_INT_RESET_REG_WIDTH                      64 /* established */
@@ -1080,7 +1106,8 @@
  * Interrupt status: read only. Bits 7:0 are the live level of the eight
  * interrupt pins. The remaining bits latch error conditions when the matching
  * enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the
- * register structure.
+ * register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their
+ * error text on a PIC); bits 63:46 are reserved.
  */
 /* word INT_STATUS_REG: 64 bits */
 #define PIC_INT_STATUS_REG_WIDTH                     64 /* established */
@@ -1235,7 +1262,8 @@
 
 /*
  * Multiple interrupt: set when a condition recurs before it is cleared. Bit 6
- * of the reset register clears it.
+ * of the reset register clears it. The header structure has no bits 45:42 here
+ * (see `INT_STATUS_REG`).
  */
 /* word MULT_INT_REG: 64 bits */
 #define PIC_MULT_INT_REG_WIDTH                       64 /* established */
@@ -1412,7 +1440,9 @@
  * PCI-X read request timeout error pointer (read buffer structure and
  * location). The 2.4-era offset list puts it in the low register page, but the
  * Altix structure puts the PCI-X error group at 0x600 and up. Which slot holds
- * this layout is unknown (README, revision differences).
+ * this layout is unknown (README, "Register field layouts";
+ * questions/pic-field-and-revision-open.md): a PIC specification, or a read of
+ * 0x638 and 0xf8 on a PIC, would settle it.
  */
 /* word PCIX_TIMEOUT_REG: 64 bits */
 #define PIC_PCIX_TIMEOUT_REG_WIDTH                   64 /* established */
@@ -1564,7 +1594,9 @@
 #define PIC_REQ_TIMEOUT_REG_TIME_OUT_INPLACE (PIC_REQ_TIMEOUT_REG_TIME_OUT_MASK << PIC_REQ_TIMEOUT_REG_TIME_OUT_SHIFT)
 
 /*
- * Read response buffer clear: write a one to discard a buffer.
+ * Read response buffer clear: a write clears the contents of the selected
+ * buffer (header). The header does not say which bit value selects a buffer; a
+ * one is the natural reading (inferred).
  */
 /* word RESP_CLEAR_REG: 64 bits */
 #define PIC_RESP_CLEAR_REG_WIDTH                     64 /* established */
@@ -1806,7 +1838,9 @@
 
 /*
  * Test pin control: selects output function and value for the test pins.
- * Diagnostic only.
+ * Diagnostic only. The header text says four test pins, while the layout has
+ * eight two-bit selectors and an eight-bit data field; which is right is
+ * unknown.
  */
 /* word TEST_PIN_CTRL_REG: 64 bits */
 #define PIC_TEST_PIN_CTRL_REG_WIDTH                  64 /* established */

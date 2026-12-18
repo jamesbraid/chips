@@ -2,71 +2,71 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 829a1d472a135ce181f6cb3933295f72f5e902a5d354d721881196111ccd5cdd -->
+<!-- input sha256 f05f0616fd100d02fb770c5685a989ba3a0cc9002366a3919ce642df7f4b73ce -->
 <genxml unit="pic_extra" prefix="PIC" title="PIC bits outside the census">
   <struct name="WID_STAT" size="8" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
-    <doc>Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. No code read writes it, so the access is read-only by use, not by a stated direction.</doc>
+    <doc>Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. The 2.4-era header's register list marks it read-only and no code read writes it. Layout: word `STATUS_REG`, where bit 33 is `pci_x_active`.</doc>
     <field name="pcix_mode" start="33" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="WID_ERR_UPPER" size="8" grade="established" register="yes" offset="0x10" access="unknown" reset="unknown">
-    <doc>Widget error address, upper word (`p_wid_err_upper`); the lower word is the census register `bus_err`. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="WID_ERR_UPPER" size="8" grade="established" register="yes" offset="0x10" access="r" reset="unknown">
+    <doc>Widget error address, upper word (`p_wid_err_upper`); the lower word is the census register `bus_err`. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `ERR_UPPER_REG`.</doc>
   </struct>
-  <struct name="WID_INT_UPPER" size="8" grade="established" register="yes" offset="0x30" access="unknown" reset="unknown">
-    <doc>Widget interrupt destination, upper word (`p_wid_int_upper`); the lower word is the census register `intr_dst_target_id`. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="WID_INT_UPPER" size="8" grade="established" register="yes" offset="0x30" access="rw" reset="unknown">
+    <doc>Widget interrupt destination, upper word (`p_wid_int_upper`); the lower word is the census register `intr_dst_target_id`. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `INT_DEST_UPPER_REG`.</doc>
   </struct>
-  <struct name="WID_TST_PIN_CTRL" size="8" grade="established" register="yes" offset="0x70" access="unknown" reset="unknown">
-    <doc>Test pin control (`p_wid_tst_pin_ctrl`), the one slot of the bridge-specific block between the response words and the address-lock error register. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="WID_TST_PIN_CTRL" size="8" grade="established" register="yes" offset="0x70" access="rw" reset="unknown">
+    <doc>Test pin control (`p_wid_tst_pin_ctrl`), the one slot of the bridge-specific block between the response words and the address-lock error register. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `TEST_PIN_CTRL_REG`.</doc>
   </struct>
-  <struct name="PCI_ERR_UPPER" size="8" grade="established" register="yes" offset="0xd0" access="unknown" reset="unknown">
-    <doc>PCI bus error address, upper word (`p_pci_err_upper`); the lower word is the census register `pci_bus_addr`. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="PCI_ERR_UPPER" size="8" grade="established" register="yes" offset="0xd0" access="r" reset="unknown">
+    <doc>PCI bus error address, upper word (`p_pci_err_upper`); the lower word is the census register `pci_bus_addr`. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `PCI_ERR_UPPER_REG`.</doc>
   </struct>
-  <struct name="BUF_ADDR_MATCH" size="8" grade="established" register="yes" offset="0x300" access="unknown" count="32" stride="8" reset="unknown">
-    <doc>Buffer address match registers: sixteen pairs, upper word then lower word, sixteen bytes per pair (`p_buf_addr_match[n].upper` and `.lower`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_ADDR_MATCH" size="8" grade="established" register="yes" offset="0x300" access="r" count="32" stride="8" reset="unknown">
+    <doc>Buffer address match registers: sixteen pairs, upper word then lower word, sixteen bytes per pair (`p_buf_addr_match[n].upper` and `.lower`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Per pair the upper word is the layout `BUF_MATCH_UPPER_REG` and the lower word `BUF_MATCH_LOWER_REG`.</doc>
   </struct>
-  <struct name="BUF_FLUSH_W_TOUCH" size="8" grade="established" register="yes" offset="0x400" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 0 (`p_buf_count[n].flush_w_touch`): eight blocks of eight words, 0x40 bytes apart. The header comment marks them even-numbered buffers only. The register names are the only description. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_FLUSH_W_TOUCH" size="8" grade="established" register="yes" offset="0x400" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 0 (`p_buf_count[n].flush_w_touch`): eight blocks of eight words, 0x40 bytes apart. The header comment marks them even-numbered buffers only; the 2.4-era header describes each counter (see the `BUF_*_REG` words). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_FLUSH_W_TOUCH_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_FLUSH_WO_TOUCH" size="8" grade="established" register="yes" offset="0x408" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 1 (`flush_wo_touch`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_FLUSH_WO_TOUCH" size="8" grade="established" register="yes" offset="0x408" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 1 (`flush_wo_touch`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_FLUSH_WO_TOUCH_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_INFLIGHT" size="8" grade="established" register="yes" offset="0x410" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 2 (`inflight`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_INFLIGHT" size="8" grade="established" register="yes" offset="0x410" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 2 (`inflight`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_INFLIGHT_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_PREFETCH" size="8" grade="established" register="yes" offset="0x418" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 3 (`prefetch`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_PREFETCH" size="8" grade="established" register="yes" offset="0x418" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 3 (`prefetch`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_PREFETCH_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_TOTAL_PCI_RETRY" size="8" grade="established" register="yes" offset="0x420" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 4 (`total_pci_retry`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_TOTAL_PCI_RETRY" size="8" grade="established" register="yes" offset="0x420" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 4 (`total_pci_retry`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_TOTAL_RETRY_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_MAX_PCI_RETRY" size="8" grade="established" register="yes" offset="0x428" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 5 (`max_pci_retry`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_MAX_PCI_RETRY" size="8" grade="established" register="yes" offset="0x428" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 5 (`max_pci_retry`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_MAX_RETRY_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_MAX_LATENCY" size="8" grade="established" register="yes" offset="0x430" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 6 (`max_latency`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_MAX_LATENCY" size="8" grade="established" register="yes" offset="0x430" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 6 (`max_latency`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Counter layout: word `BUF_MAX_LATENCY_REG`; a word write clears it.</doc>
   </struct>
-  <struct name="BUF_CLEAR_ALL" size="8" grade="established" register="yes" offset="0x438" access="unknown" count="8" stride="64" reset="unknown">
-    <doc>Performance monitor block n, word 7 (`clear_all`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="BUF_CLEAR_ALL" size="8" grade="established" register="yes" offset="0x438" access="rw" count="8" stride="64" reset="unknown">
+    <doc>Performance monitor block n, word 7 (`clear_all`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. The header says any access to it clears all seven counters of the same block.</doc>
   </struct>
   <struct name="PCIX_TIMEOUT" size="8" grade="established" register="yes" offset="0x638" access="unknown" reset="unknown">
-    <doc>PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block that follows the seven census registers. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+    <doc>PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block that follows the seven census registers. Offset, width and name are the header definition (the 2.4-era structure and the v5.3 structure agree on 0x638). The 2.4-era register list has no entry at 0x638, only a read-only read-request-timeout entry at 0xf8, so no direction is stated here; nothing in the SN2 driver or the IRIX objects reaches this register. Which of the two slots holds the `PCIX_TIMEOUT_REG` layout is unknown; a PIC specification, or a read of 0x638 and 0xf8 on a PIC, would settle it.</doc>
   </struct>
-  <struct name="PCIX_READ_BUF_ADDR" size="8" grade="established" register="yes" offset="0xa00" access="unknown" count="16" stride="16" reset="unknown">
-    <doc>PCI-X read buffer n, address word (`p_pcix_read_buf_64[n].p_buf_addr`); the attribute word of the same buffer follows it. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="PCIX_READ_BUF_ADDR" size="8" grade="established" register="yes" offset="0xa00" access="r" count="16" stride="16" reset="unknown">
+    <doc>PCI-X read buffer n, address word (`p_pcix_read_buf_64[n].p_buf_addr`); the attribute word of the same buffer follows it. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour.</doc>
   </struct>
-  <struct name="PCIX_READ_BUF_ATTR" size="8" grade="established" register="yes" offset="0xa08" access="unknown" count="16" stride="16" reset="unknown">
-    <doc>PCI-X read buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="PCIX_READ_BUF_ATTR" size="8" grade="established" register="yes" offset="0xa08" access="r" count="16" stride="16" reset="unknown">
+    <doc>PCI-X read buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `PCIX_READ_BUF_ATTR_REG`.</doc>
   </struct>
-  <struct name="PCIX_WRITE_BUF_ADDR" size="8" grade="established" register="yes" offset="0xb00" access="unknown" count="8" stride="32" reset="unknown">
-    <doc>PCI-X write buffer n, address word (`p_pcix_write_buf_64[n].p_buf_addr`); the attribute, valid and one unused word follow at eight-byte steps. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="PCIX_WRITE_BUF_ADDR" size="8" grade="established" register="yes" offset="0xb00" access="r" count="8" stride="32" reset="unknown">
+    <doc>PCI-X write buffer n, address word (`p_pcix_write_buf_64[n].p_buf_addr`); the attribute, valid and one unused word follow at eight-byte steps. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour.</doc>
   </struct>
-  <struct name="PCIX_WRITE_BUF_ATTR" size="8" grade="established" register="yes" offset="0xb08" access="unknown" count="8" stride="32" reset="unknown">
-    <doc>PCI-X write buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="PCIX_WRITE_BUF_ATTR" size="8" grade="established" register="yes" offset="0xb08" access="r" count="8" stride="32" reset="unknown">
+    <doc>PCI-X write buffer n, attribute word (`p_buf_attr`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `PCIX_WRITE_BUF_ATTR_REG`.</doc>
   </struct>
-  <struct name="PCIX_WRITE_BUF_VALID" size="8" grade="established" register="yes" offset="0xb10" access="unknown" count="8" stride="32" reset="unknown">
-    <doc>PCI-X write buffer n, valid word (`p_buf_valid`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+  <struct name="PCIX_WRITE_BUF_VALID" size="8" grade="established" register="yes" offset="0xb10" access="r" count="8" stride="32" reset="unknown">
+    <doc>PCI-X write buffer n, valid word (`p_buf_valid`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `PCIX_WRITE_BUF_VALID_REG`.</doc>
   </struct>
   <struct name="INT_ATE_MP" size="8" grade="established" register="yes" offset="0x12000" access="unknown" count="1024" stride="8" reset="unknown">
-    <doc>Second copy of the internal translation entries with manual parity generation (`p_int_ate_ram_mp`); the census register `int_ate` is the automatic-parity copy. No IRIX routine reaches this range. Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.</doc>
+    <doc>Second copy of the internal translation entries with manual parity generation (`p_int_ate_ram_mp`); the census register `int_ate` is the automatic-parity copy. No IRIX routine reaches this range. Offset, width and name are the header definition; the 2.4-era register list stops short of the translation RAM, so no direction is stated, and nothing in the SN2 driver or the IRIX objects reaches it. What a write here does to the automatic-parity copy is unknown; a PIC specification would settle it.</doc>
   </struct>
   <struct name="ARB_REG" size="8" grade="established">
     <doc>Arbitration: request wait tick and enable, grant freeze, bridge high and low priority enables, and device-broke bits (names only).</doc>
@@ -152,7 +152,7 @@
     <field name="barrier" start="8" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CONTROL_REG" size="8" grade="established">
-    <doc>Widget control. Fields from the register structure plus the mask definitions in bridge.h for the bits the structure leaves reserved (bus, device and function number, parity enables, no-snoop and relaxed ordering). IRIX attach writes bits 55:48, 31:29 and 21 (see README, "Control register").</doc>
+    <doc>Widget control. Fields from the register structure plus the mask definitions in bridge.h for the bits the structure leaves reserved (bus, device and function number, parity enables, no-snoop and relaxed ordering). IRIX attach writes bits 55:48, 31:29 and 21 (README, "Registers whose use is software expectation by reading the code" and "The bits 55:48 write in pic_attach2").</doc>
     <field name="no_snoop" start="62" size="1" type="uint" grade="established"/>
     <field name="relax_order" start="61" size="1" type="uint" grade="established"/>
     <field name="bus_num" start="48" size="8" type="uint" grade="established"/>
@@ -173,7 +173,7 @@
     <field name="widget_id" start="0" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="DEVICE_REG" size="8" grade="established">
-    <doc>Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19").</doc>
+    <doc>Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19 (swap_direct)").</doc>
     <field name="en_virtual1" start="29" size="1" type="uint" grade="established"/>
     <field name="en_error_lock" start="28" size="1" type="uint" grade="established"/>
     <field name="en_page_chk" start="27" size="1" type="uint" grade="established"/>
@@ -199,7 +199,7 @@
     <field name="dir_off" start="0" size="17" type="uint" grade="established"/>
   </struct>
   <struct name="ERR_INT_VIEW_REG" size="8" grade="established">
-    <doc>Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register.</doc>
+    <doc>Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no bits 45:42 here, as in the status word; by position they would match the status bits (inferred).</doc>
     <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
     <field name="bus_arb_broke" start="40" size="1" type="uint" grade="established"/>
     <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
@@ -242,7 +242,7 @@
     <field name="upp_addr" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="ID_REG" size="8" grade="established">
-    <doc>Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header. The compare value in the SN2 PROM for the low twelve bits is 0x049, which would make bit 0 read one (inferred, see README).</doc>
+    <doc>Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header. The compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the Origin 3000 CPU PROM requires bit 0 set, so bit 0 reads one on a real PIC (inferred; README, "What identifies a PIC"). A read of the register on a PIC would settle it.</doc>
     <field name="rev_num" start="28" size="4" type="uint" grade="established"/>
     <field name="part_num" start="12" size="16" type="uint" grade="established"/>
     <field name="mfg_num" start="1" size="11" type="uint" grade="established"/>
@@ -322,7 +322,7 @@
     <field name="clr_pkt" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="INT_RESET_REG" size="8" grade="established">
-    <doc>Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 6:0 carry the Bridge-family group strobes in bridge.h and 0x7f clears all of them: IRIX attach writes 0x7f. Whether a PIC honours the group strobes is unknown (README, "Open").</doc>
+    <doc>Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 6:0 carry the Bridge-family group strobes in bridge.h and 0x7f clears all of them: IRIX attach writes 0x7f. Whether a PIC honours the group strobes is unknown: a PIC specification, or a write of 0x7f with one error latched and a read of 0x100 and 0x170 afterwards, would settle it.</doc>
     <field name="pcix_split_msg_pe" start="45" size="1" type="uint" grade="established"/>
     <field name="pcix_split_emsg" start="44" size="1" type="uint" grade="established"/>
     <field name="pcix_split_to" start="43" size="1" type="uint" grade="established"/>
@@ -361,7 +361,7 @@
     <field name="multi_clr" start="6" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INT_STATUS_REG" size="8" grade="established">
-    <doc>Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure.</doc>
+    <doc>Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved.</doc>
     <field name="pcix_split_msg_pe" start="45" size="1" type="uint" grade="established"/>
     <field name="pcix_split_emsg" start="44" size="1" type="uint" grade="established"/>
     <field name="pcix_split_to" start="43" size="1" type="uint" grade="established"/>
@@ -416,7 +416,7 @@
     <field name="pci_dev_num" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MULT_INT_REG" size="8" grade="established">
-    <doc>Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it.</doc>
+    <doc>Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 here (see `INT_STATUS_REG`).</doc>
     <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
     <field name="bus_arb_broke" start="40" size="1" type="uint" grade="established"/>
     <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
@@ -476,7 +476,7 @@
     <field name="f_buffer_index" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="PCIX_TIMEOUT_REG" size="8" grade="established">
-    <doc>PCI-X read request timeout error pointer (read buffer structure and location). The 2.4-era offset list puts it in the low register page, but the Altix structure puts the PCI-X error group at 0x600 and up. Which slot holds this layout is unknown (README, revision differences).</doc>
+    <doc>PCI-X read request timeout error pointer (read buffer structure and location). The 2.4-era offset list puts it in the low register page, but the Altix structure puts the PCI-X error group at 0x600 and up. Which slot holds this layout is unknown (README, "Register field layouts"; questions/pic-field-and-revision-open.md): a PIC specification, or a read of 0x638 and 0xf8 on a PIC, would settle it.</doc>
     <field name="rd_buff_loc" start="4" size="5" type="uint" grade="established"/>
     <field name="rd_buff_struct" start="0" size="4" type="uint" grade="established"/>
   </struct>
@@ -533,7 +533,7 @@
     <field name="time_out" start="0" size="20" type="uint" grade="established"/>
   </struct>
   <struct name="RESP_CLEAR_REG" size="8" grade="established">
-    <doc>Read response buffer clear: write a one to discard a buffer.</doc>
+    <doc>Read response buffer clear: a write clears the contents of the selected buffer (header). The header does not say which bit value selects a buffer; a one is the natural reading (inferred).</doc>
     <field name="rrb_clear" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="RESP_ERR_LOWER_REG" size="8" grade="established">
@@ -619,7 +619,7 @@
     <field name="pci_misc_input" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="TEST_PIN_CTRL_REG" size="8" grade="established">
-    <doc>Test pin control: selects output function and value for the test pins. Diagnostic only.</doc>
+    <doc>Test pin control: selects output function and value for the test pins. Diagnostic only. The header text says four test pins, while the layout has eight two-bit selectors and an eight-bit data field; which is right is unknown.</doc>
     <field name="tdata_out" start="16" size="8" type="uint" grade="established"/>
     <field name="sel_tpin_7" start="14" size="2" type="uint" grade="established"/>
     <field name="sel_tpin_6" start="12" size="2" type="uint" grade="established"/>
