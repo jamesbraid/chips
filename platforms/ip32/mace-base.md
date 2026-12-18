@@ -152,8 +152,8 @@ CRIME bit. The device column is the inferred numbering above.
 
 | PCI device | INTA | INTB | INTC | INTD | Grade |
 |---|---|---|---|---|---|
-| 1, SCSI controller 0 | CRIME 8 (input 0) | unrouted | unrouted | unrouted | INTA established; B to D unrouted inferred (OpenBSD maps none, NetBSD refuses them; Linux's table sends all four pins to the SCSI interrupt) |
-| 2, SCSI controller 1 | CRIME 9 (input 1) | unrouted | unrouted | unrouted | INTA established; B to D unrouted inferred (Linux sends all four pins to the SCSI interrupt) |
+| 1, SCSI controller 0 | CRIME 8 (input 0) | unrouted | unrouted | unrouted | INTA established; B to D unrouted inferred (OpenBSD maps none, NetBSD refuses them; Linux's table sends all four pins to the SCSI interrupt; IRIX's table lists only INTA and leaves B to D at 0, which is no PCI input, so nothing is routed there) |
+| 2, SCSI controller 1 | CRIME 9 (input 1) | unrouted | unrouted | unrouted | INTA established; B to D unrouted inferred (Linux sends all four pins to the SCSI interrupt; IRIX leaves B to D at 0 as for controller 0) |
 | 3, option board | CRIME 10 (input 2) | CRIME 13 (input 5) | CRIME 14 (input 6) | CRIME 15 (input 7) | chip wiring established; the connector wiring on the O2 board is inferred |
 | 4, slot one | CRIME 11 (input 3) | CRIME 15 (input 7) | CRIME 13 (input 5) | CRIME 14 (input 6) | chip wiring established; no stock slot inferred |
 | 5, slot two | CRIME 12 (input 4) | CRIME 14 (input 6) | CRIME 15 (input 7) | CRIME 13 (input 5) | chip wiring established; no stock slot inferred |
@@ -164,8 +164,13 @@ CRIME bit. The device column is the inferred numbering above.
   is established by the other two tables. Which physical pin the second SCSI
   chip uses on the board is unknown.
 - Linux's `irq_tab_mace` and NetBSD rotate INTB to INTD for devices 4 and 5
-  the other way. The chip table is followed here. The disagreement is recorded
-  in the sources and is not resolved.
+  the other way. The chip table is followed here, and IRIX's own table for the
+  three slots agrees with it (established from the IRIX source). The disagreement
+  with Linux and NetBSD is recorded in the sources and is not resolved.
+- IRIX's table has one entry per slot and pin, and the SCSI rows give only INTA.
+  The B to D entries are therefore the table's zero fill, which is vector 0, the
+  first video input, not a PCI bit. No SCSI driver asks for them, so the zero is
+  a placeholder and not a route (inferred).
 - A card that raises INTA on the option board should set CRIME bit 10 and no
   other PCI bit. The O2 reference guide and PROM enumeration should find it at
   devfn `0x18`.
