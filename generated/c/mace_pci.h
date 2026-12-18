@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7 */
+/* input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d */
 /* O2 MACE PCI host bridge control registers */
 #ifndef MACE_PCI_GEN_H
 #define MACE_PCI_GEN_H
@@ -137,7 +137,8 @@
  * Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the
  * first MACE, revision 1.0 (established, printed page 165). Any write requests
  * buffer invalidation, whatever value it carries (established, printed page
- * 165). The reset value of the read is not stated.
+ * 165). Table 82 prints reset 0 for the register and table 86 prints "Rev.
+ * Info"; a read returns the revision, so no reset value applies.
  */
 /* rev: rw32, reset unknown; census: 4 sites, 4 routines */
 #define MACE_PCI_REV_OFFSET                          0xcu /* established */

@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7 -->
+<!-- input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d -->
 
 # O2 MACE PCI host bridge control registers
 
@@ -74,7 +74,7 @@ Enables for the PCI inputs (bits 0 to 7), SERR_N signalling (bit 8), parity-erro
 
 ### Register `rev`
 
-Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). The reset value of the read is not stated.
+Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). Table 82 prints reset 0 for the register and table 86 prints "Rev. Info"; a read returns the revision, so no reset value applies.
 
 ### Register `config_addr`
 

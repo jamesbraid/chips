@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7 */
+/* input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d */
 /* O2 MACE PCI host bridge control registers */
 /* Names are MACE_PCI_*; name source: ours (A register carries name_source
  * public when its own name is the spelling a public document prints: the NetBSD

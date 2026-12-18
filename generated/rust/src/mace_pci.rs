@@ -1,7 +1,7 @@
 // @generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7
+// input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d
 // O2 MACE PCI host bridge control registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

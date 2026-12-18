@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 110056bbc432eb56cfc8c01ebf784ca802f4275f40ca98ada893a8e20f9ec3a7 -->
+<!-- input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d -->
 <genxml unit="mace_pci" prefix="MACE_PCI" title="O2 MACE PCI host bridge control registers" from="published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers">
   <doc>MACE PCI control block: error capture, interrupt and error enables, read-buffer revision, and the configuration address and data ports. Offsets are from the block base (constant BASE). Only these six registers exist in the block, and they are not repeated across it (established, printed pages 161 and 181). A read of any other offset in the block returns 0xff in each byte position it covers, and a write to one is discarded (established, printed pages 161 and 162).</doc>
   <struct name="ERROR_ADDR" size="4" grade="established" from="census: 5 sites, 4 routines" register="yes" offset="0x0" access="r" reset="0x0">
@@ -46,7 +46,7 @@
     <field name="irq_enable" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="REV" size="4" grade="established" from="census: 4 sites, 4 routines" register="yes" offset="0xc" access="rw" reset="unknown">
-    <doc>Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). The reset value of the read is not stated.</doc>
+    <doc>Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). Table 82 prints reset 0 for the register and table 86 prints "Rev. Info"; a read returns the revision, so no reset value applies.</doc>
   </struct>
   <struct name="CONFIG_ADDR" size="4" grade="established" from="census: 15 sites, 6 routines" register="yes" offset="0xcf8" access="w" reset="unknown">
     <doc>Configuration address port, PCI mechanism 1, bus zero on the directly attached bus. Write-only, word accesses only (established, printed page 162, Table 82).</doc>

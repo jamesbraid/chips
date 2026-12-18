@@ -11,7 +11,7 @@ comment shows what its author believed; neither is a reset or a bit meaning.
 
 - **PCI error address is written by software.** The specification calls it read-only (table 83), and
   [`mace_pci`](../devices/mace_pci/registers.toml) `error_addr` is `r`. The census shows two stores to it in the `ide`
-  diagnostic, and NetBSD writes 0 to it at attach (`pci_mace.c`). Both stores may be a discarded write or a clear that the
+  diagnostic, and NetBSD writes 0 to it at attach (`pci_mace.c`), as does Linux's `mace_init` (`pci-ip32.c`). Both stores may be a discarded write or a clear that the
   page does not print. Route: read the two `ide` routines around those stores for what follows each write (a readback
   would show whether the diagnostic expects it to clear). The earlier statement that no IRIX routine writes it was true
   of the kernel only.

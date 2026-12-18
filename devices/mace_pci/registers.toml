@@ -91,7 +91,7 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_pci rev; NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_REV_INFO_R (read) and MACE_PCI_FLUSH_W (write)"
 from = "census: 4 sites, 4 routines"
 doc = """
-Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). The reset value of the read is not stated."""
+Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). Table 82 prints reset 0 for the register and table 86 prints "Rev. Info"; a read returns the revision, so no reset value applies."""
 
 [registers.config_addr]
 offset = 0xcf8
