@@ -2410,7 +2410,6 @@
 {"doc":"","grade":"named-only","row":5417,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":5424,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":5428,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":5429,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":5431,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":5433,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":5434,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -3345,7 +3344,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":12497,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12498,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12499,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12500,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":12501,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":12502,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":12506,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -4277,7 +4275,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":15568,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15569,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15570,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15571,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":15572,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":15573,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":15577,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -6203,7 +6200,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20097,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":20099,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":20103,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20104,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20106,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"understood","row":20108,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":20109,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -6249,7 +6245,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20261,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":20266,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":20270,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20271,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20273,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"understood","row":20275,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":20276,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -6301,7 +6296,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20439,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":20444,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":20448,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20449,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20451,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"understood","row":20453,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":20454,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -6347,7 +6341,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":20609,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":20611,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":20615,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20616,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20618,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"understood","row":20620,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":20621,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -9732,7 +9725,6 @@
 {"doc":"","grade":"named-only","row":37010,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":37017,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":37021,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":37022,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":37024,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":37026,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":37027,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -10682,7 +10674,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":44412,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44413,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44414,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44415,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":44416,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":44417,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":44421,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -11466,7 +11457,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":47213,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47214,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47215,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47216,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":47217,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":47218,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47226,"section":"IP30 boot set","state":"To do"}
@@ -12779,7 +12769,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50926,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":50928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":50932,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":50933,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":50935,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"understood","row":50937,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":50938,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -12825,7 +12814,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51090,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":51095,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":51099,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51100,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51102,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":51104,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":51105,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -12877,7 +12865,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51268,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":51273,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":51277,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51278,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51280,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"understood","row":51282,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":51283,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -12923,7 +12910,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51438,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":51440,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":51444,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51445,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51447,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"understood","row":51449,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":51450,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -15108,7 +15094,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":63546,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63547,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63548,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63549,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":63550,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":63551,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":63555,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -15966,7 +15951,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66339,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66340,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66341,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"named-only","row":66344,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":66344,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66345,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66347,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -16227,7 +16212,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67097,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67099,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67103,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67104,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67106,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67108,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67109,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -16271,7 +16255,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":67258,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67263,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67267,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67268,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67270,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67272,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67273,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -16321,7 +16304,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":67433,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67438,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67442,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67443,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67445,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67447,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67448,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -16365,7 +16347,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":67600,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67602,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67606,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67607,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67609,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67611,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67612,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -16547,94 +16528,94 @@
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68299,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68303,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68305,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68306,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68307,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68308,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68309,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68310,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68311,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68312,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68313,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68314,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68315,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68316,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68317,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68318,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68319,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68320,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68321,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68322,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68323,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68324,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68326,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68327,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68328,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68329,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68330,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68331,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68332,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68333,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68334,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68335,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68336,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68337,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68338,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68339,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68340,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68341,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68342,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68343,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68344,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68345,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68347,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68348,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68349,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68350,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68351,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68352,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68353,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68354,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68355,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68356,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68357,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68303,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68305,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68306,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68307,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68308,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68309,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68310,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68311,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68312,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68313,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68314,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68315,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68316,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68317,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68318,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68319,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68320,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68321,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68322,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68323,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68324,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68326,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68327,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68328,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68329,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68330,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68331,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68332,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68333,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68334,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68335,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68336,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68337,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68338,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68339,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68340,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68341,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68342,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68343,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68344,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68345,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68347,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68348,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68349,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68350,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68351,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68352,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68353,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68354,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68355,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68356,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68357,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68358,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68359,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68360,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68361,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68362,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68363,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68364,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68365,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68366,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68367,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68368,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68369,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68370,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68371,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68372,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68373,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68374,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68375,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68359,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68360,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68361,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68362,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68363,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68364,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68365,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68366,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68367,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68368,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68369,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68370,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68371,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68372,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68373,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68374,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68375,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"devices/mace_video_out/mace-video.md#defaults-written-by-mvpreg_initmace","grade":"understood","row":68376,"section":"Defaults written by `mvpreg_initmace`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68377,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68378,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68379,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68380,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68381,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68382,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68383,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68384,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68385,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68386,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68387,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68388,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"located","row":68389,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68378,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68379,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68380,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68381,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68382,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68383,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68384,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68385,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68386,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68387,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68388,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"understood","row":68389,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":68391,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":68392,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":68393,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -18051,7 +18032,6 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":79690,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79691,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79692,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79693,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":79694,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":79695,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79703,"section":"IP30 boot set","state":"To do"}
@@ -19955,7 +19935,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84943,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":84945,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":84949,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":84950,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":84952,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"understood","row":84954,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":84955,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -20001,7 +19980,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":85107,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":85112,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":85116,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":85117,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85119,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"understood","row":85121,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":85122,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -20053,7 +20031,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":85285,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":85290,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":85294,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":85295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85297,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksyncamutexo","grade":"understood","row":85299,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":85300,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -20099,7 +20076,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":85455,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":85457,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":85461,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":85462,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85464,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_statistics.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_statisticsamutexo","grade":"understood","row":85466,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_statistics.a(mutex.o)`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":85467,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
@@ -21908,6 +21884,7 @@
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106437,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":106440,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":106441,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":106444,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":106446,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106447,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":106449,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -22091,6 +22068,7 @@
 {"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":107295,"section":"Commands","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":107296,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":107297,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":107300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":107304,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107306,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":107309,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
