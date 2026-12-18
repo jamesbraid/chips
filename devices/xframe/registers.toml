@@ -99,7 +99,7 @@ doc = "Command register of the receive traffic interrupt table. The IRIX driver 
 value = 0x19c0
 grade = "established"
 from = "IRIX xg driver object (receive coalescing table load, disassembly)"
-doc = "Data 1 of the receive traffic interrupt table: timer value in bits 60:32, range enable bit 25, utilisation-based enable bit 24, ranges A, B and C at bit shifts 16, 8 and 0."
+doc = "Data 1 of the receive traffic interrupt table: timer value in bits 60:32, bit 25 and bit 24 (named timer auto-cancel and continuous-interrupt enable in the public Linux header; the IRIX parameter names for them are unmatched), ranges A, B and C at bit shifts 16, 8 and 0."
 
 [constants.RTI_DATA2_MEM_OFFSET]
 value = 0x19c8

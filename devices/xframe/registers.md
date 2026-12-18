@@ -1,7 +1,7 @@
 <!-- generated from devices/xframe/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d82c327efd3b764e2088fa78c81716f3a42cf8b238ec371c207f650d7dae77c8 -->
+<!-- input sha256 99b431dda9d2341685a03d2ad0aeecf36425873a44d908c8d705d13299e75760 -->
 
 # Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet card), the offsets, bits and layouts the held sources establish
 
@@ -44,7 +44,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `RING_MODE_3` | 0x1 | inferred | Linux s2io driver (ring mode values) | Ring-mode field value for the three-buffer receive descriptor form. The IRIX driver does not select it for jumbo frames. |
 | `RING_MODE_5` | 0x2 | inferred | Linux s2io driver (ring mode values) | Ring-mode field value for five-buffer receive descriptors. The IRIX driver selects it when the MTU is set to jumbo size. |
 | `RTI_COMMAND_MEM_OFFSET` | 0x19b8 | established | IRIX xg driver object (receive coalescing table load, disassembly) | Command register of the receive traffic interrupt table. The IRIX driver writes the value 0x1010000 to the upper word of the command register after loading the data registers, then polls strobe bit 0x10000 until it clears. |
-| `RTI_DATA1_MEM_OFFSET` | 0x19c0 | established | IRIX xg driver object (receive coalescing table load, disassembly) | Data 1 of the receive traffic interrupt table: timer value in bits 60:32, range enable bit 25, utilisation-based enable bit 24, ranges A, B and C at bit shifts 16, 8 and 0. |
+| `RTI_DATA1_MEM_OFFSET` | 0x19c0 | established | IRIX xg driver object (receive coalescing table load, disassembly) | Data 1 of the receive traffic interrupt table: timer value in bits 60:32, bit 25 and bit 24 (named timer auto-cancel and continuous-interrupt enable in the public Linux header; the IRIX parameter names for them are unmatched), ranges A, B and C at bit shifts 16, 8 and 0. |
 | `RTI_DATA2_MEM_OFFSET` | 0x19c8 | established | IRIX xg driver object (receive coalescing table load, disassembly) | Data 2 of the receive traffic interrupt table: four 16-bit frame counts, A in bits 63:48, B in 47:32, C in 31:16, D in 15:0. |
 | `RXD_FIVE_BUFFER_BYTES` | 0x40 | inferred | Linux s2io driver (receive descriptor layout) | Size in bytes of a five-buffer receive descriptor. |
 | `RXD_FIVE_BUFFER_CONTROL_WORDS` | 0x3 | inferred | Linux s2io driver (receive descriptor layout) | Control words in a five-buffer receive descriptor. |
