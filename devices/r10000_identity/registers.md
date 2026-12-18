@@ -1,7 +1,7 @@
 <!-- generated from devices/r10000_identity/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fff6a0c2d5ad572cbc8875de6b0b6347c6302dbe50d1ccdc89820314a243e462 -->
+<!-- input sha256 c17ccc7ccc6cf1ef47a7bd99c82d7b3e9888790808ced4ad3360f2be770c8e38 -->
 
 # R10000 family processor identity and secondary-cache configuration fields
 
@@ -29,7 +29,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `R16000_DISPLAY_MAJOR_OFFSET` | 0x2 | inferred |  | OpenBSD subtracts two from the major revision nibble when it prints an R16000. The printed revision is therefore the raw major nibble minus two: the printed 3.0 of a 1.0 GHz part is raw major 5, and a printed 2.1 is raw major 4. Read from a driver's print code, so it is a software convention, not a register value. |
 | `R16000_PRID_1GHZ` | 0xf50 | inferred |  | CP0 PRId low 16 bits of the 1.0 GHz R16000 that prints as revision 3.0. Inferred, not read: the PROM banner prints f50 for four processors, and the link from that print to a raw PRId read depends on a review of a PROM image that is not public. No raw read on a part exists. |
 | `R16000_REV_MAJOR_MIN` | 0x3 | software expectation | Linux 6.6 MIPS CPU probe | For implementation 0x0f, a revision whose major nibble is 3 or more is an R16000. The driver's test is major nibble greater than 2. Revisions 1.x and 2.x are R14000 by the same test. |
-| `R16000_TLB_ENTRIES` | 0x40 | inferred |  | TLB entry count the driver sets for implementation 0x0f. This is what software expects, not a count read from a part. |
+| `R16000_TLB_ENTRIES` | 0x40 | software expectation |  | TLB entry count the driver sets for implementation 0x0f. This is what software expects, not a count read from a part. |
 | `SCACHE_LINE_BASE_BYTES` | 0x40 | established | Linux 6.6 MIPS R4K cache setup | The secondary cache line size: 64 bytes shifted left by Config bit 13 (SB) (R10000 UM pp. 256-257; the Linux driver agrees). SB 0 gives 64 bytes and SB 1 gives 128 bytes. |
 | `SCACHE_SIZE_UNIT` | 0x80000 | established | Linux 6.6 MIPS R4K cache setup | The secondary cache size: this unit shifted left by the Config SS field (R10000 UM pp. 256-257; the Linux driver agrees). SS 0 is 512 KB, SS 1 is 1 MB, SS 2 is 2 MB, SS 3 is 4 MB and so on. |
 | `SCACHE_WAYS` | 0x2 | software expectation | Linux 6.6 MIPS R4K cache setup | The driver's secondary cache associativity for every R10000-family part: two ways. |

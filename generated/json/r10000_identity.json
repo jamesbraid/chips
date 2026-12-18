@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "fff6a0c2d5ad572cbc8875de6b0b6347c6302dbe50d1ccdc89820314a243e462",
+ "input_sha256": "c17ccc7ccc6cf1ef47a7bd99c82d7b3e9888790808ced4ad3360f2be770c8e38",
  "schema": "defs-flat/1",
  "source": "devices/r10000_identity/registers.toml",
  "profile": "public",
@@ -127,7 +127,7 @@
    "name": "R16000_TLB_ENTRIES",
    "value": 64,
    "count": 1,
-   "grade": "inferred"
+   "grade": "software expectation"
   },
   {
    "unit": "r10000_identity",

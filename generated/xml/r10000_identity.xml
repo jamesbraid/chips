@@ -2,7 +2,7 @@
 <!-- generated from devices/r10000_identity/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fff6a0c2d5ad572cbc8875de6b0b6347c6302dbe50d1ccdc89820314a243e462 -->
+<!-- input sha256 c17ccc7ccc6cf1ef47a7bd99c82d7b3e9888790808ced4ad3360f2be770c8e38 -->
 <genxml unit="r10000_identity" prefix="R10K" title="R10000 family processor identity and secondary-cache configuration fields" from="Linux v6.6 MIPS headers and CPU driver">
   <doc>Constants for the MIPS R10000 processor family as the public Linux kernel identifies it: the implementation and revision fields of the PRId register, the revision split that separates the R16000 from the R14000, and the Config fields that set the secondary cache size and line. This unit holds constants only; the processor's register layouts are in devices/r10000_identity/README.md. Grades: established means a manual states it for the R10000 (the page cites the printed page); software expectation means a public driver says it and nothing else does; inferred means a reasoned reading; unknown items are listed in the page.</doc>
   <constant name="CONF_SB_BIT" value="0xd" grade="established" from="Linux 6.6 MIPS Config register definitions"/>
@@ -18,7 +18,7 @@
   <constant name="R16000_DISPLAY_MAJOR_OFFSET" value="0x2" grade="inferred"/>
   <constant name="R16000_PRID_1GHZ" value="0xf50" grade="inferred"/>
   <constant name="R16000_REV_MAJOR_MIN" value="0x3" grade="software expectation" from="Linux 6.6 MIPS CPU probe"/>
-  <constant name="R16000_TLB_ENTRIES" value="0x40" grade="inferred"/>
+  <constant name="R16000_TLB_ENTRIES" value="0x40" grade="software expectation"/>
   <constant name="SCACHE_LINE_BASE_BYTES" value="0x40" grade="established" from="Linux 6.6 MIPS R4K cache setup"/>
   <constant name="SCACHE_SIZE_UNIT" value="0x80000" grade="established" from="Linux 6.6 MIPS R4K cache setup"/>
   <constant name="SCACHE_WAYS" value="0x2" grade="software expectation" from="Linux 6.6 MIPS R4K cache setup"/>
