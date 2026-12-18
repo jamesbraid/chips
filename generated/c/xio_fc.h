@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4b586bfe0a466f95fd7bb9403438583178fa5dd816c9c893ebb7ddb67dcf371c */
+/* input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d */
 /* XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register
  * contract */
 #ifndef XIO_FC_GEN_H
@@ -28,7 +28,7 @@
 #define XIO_FC_HOST_CTRL_RESET_WRITE                 0x43u /* established */
 #define XIO_FC_INT_BREAKPOINT                        0x200u /* inferred */
 #define XIO_FC_INT_HARDWARE_ERROR                    0x4000u /* established */
-#define XIO_FC_INT_HOST_COMPLETION                   0x400u /* inferred */
+#define XIO_FC_INT_HOST_CLOCK_EXPIRY                 0x400u /* inferred */
 #define XIO_FC_INT_LOOP_ATTENTION                    0x8u /* established */
 #define XIO_FC_INT_PCI_ERROR                         0x8000u /* established */
 #define XIO_FC_INT_SEQ_COMPLETION                    0x1000u /* established */

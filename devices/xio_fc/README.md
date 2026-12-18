@@ -24,7 +24,7 @@ Each row gives the short answer and the section that holds the evidence.
 
 | Question | Short answer | Section |
 |---|---|---|
-| What must bank-4 register 0x63 read, and what makes attach fail before any microcode load? | Any byte whose top six bits are 0xbc, 0x2c, 0xfc or 0x6c (the two low bits are ignored). Anything else, including 0, makes the driver mark the controller dead and print "error -2 in getting config" | [Config collection](#config-collection-the-first-chip-access-after-attach--gates-before-any-reset), [register row 0x63](#chip-host-register-map-primary-window-bar-0) |
+| What must bank-4 register 0x63 read, and what makes attach fail before any microcode load? | Any byte whose value with the two low bits cleared is 0xbc, 0x2c, 0xfc or 0x6c (the two low bits are ignored). Anything else, including 0, makes the driver mark the controller dead and print "error -2 in getting config" | [Config collection](#config-collection-the-first-chip-access-after-attach--gates-before-any-reset), [register row 0x63](#chip-host-register-map-primary-window-bar-0) |
 | What else can stop attach before the microcode load? | The pause acknowledge at 0x22 (an unbounded spin), the TCB-count probe (error -1), and nothing else: register 0x62 is write-only, the chip revision and ID are not tested. After config collection the init gates are the sequencer load check, the BIST byte and the RAM test | [Config collection](#config-collection-the-first-chip-access-after-attach--gates-before-any-reset), [Attach failure codes](#attach-failure-codes) |
 | What produces "error -2 in getting config" for each `scsi_ctlr` node, and is a SEEPROM or config query involved? | The link-speed check on 0x63 only. The SEEPROM is read later. The controller and its `hinv` entry exist before the check, so each port prints it | [Attach failure codes](#attach-failure-codes) |
 | What do the unsolicited-receive TCBs with control byte 0x21 = 1 ask the chip to do, and where is the completion handle? | Hold a receive buffer for a frame nobody asked for. Buffers: frame header at 0x24, next-TCB link at 0x44, payload at 0x58. Handle at 0x68 | [Unsolicited-receive TCBs](#unsolicited-receive-tcbs-control-byte-1) |
@@ -35,7 +35,7 @@ Each row gives the short answer and the section that holds the evidence.
 | What does bit 0x02 of sequencer control 0x00 do? | Sequencer reset: start at program address 0. The driver writes 0x40 (run) then 0x42 | [Register row 0x00](#chip-host-register-map-primary-window-bar-0) |
 | Which SEEPROM word 2 value means a media module? | Bit 8 (0x100) says the word is valid; bit 7 (0x80) picks current sensing over voltage sensing. 0x100 and 0x180 are both accepted; which one a real board carries is unknown | [Serial SEEPROM](#serial-seeprom-identity-store) |
 | What must the response-block pointer and the residual block hold for a short transfer? | Pointer zero in single-buffer mode, the 3-byte residual at +8, and the done status 0x04 with an FCP_RSP underrun | [Short transfers](#short-transfers-worked-example) |
-| What BAR types and sizes does a real AIC-1160 present? | BAR 0 and BAR 3 I/O, 256 bytes each; BARs 1 and 2 one 64-bit memory BAR of 4 KiB; no BAR 4 or 5; 64 KiB expansion ROM | [PCI BARs of the chip](#pci-bars-of-the-chip) |
+| What BAR types and sizes does a real AIC-1160 present? | BAR 0 and BAR 3 I/O, 256 bytes each; BARs 1 and 2 one 64-bit memory BAR of 4 KiB; none shown at 4 and 5 in the captured listing; 64 KiB expansion ROM | [PCI BARs of the chip](#pci-bars-of-the-chip) |
 
 ## Evidence and grading
 
@@ -47,7 +47,7 @@ established, or software expectation where the basis is the disassembled driver,
 unknown (names what would settle it). "Not re-read" on a row marks a grade carried from an earlier reading. Two evidence classes
 feed this sheet. Captured real-hardware behaviour (`hinv`, `/etc/ioconfig.conf`, kernel
 syslog and board markings) reported by owners on public `comp.sys.sgi.*` newsgroups
-establishes identity and IRIX-visible behaviour. Binary RE of the shipped `fcadp`
+establishes identity and IRIX-visible behaviour. `registers.toml` and its generated tables have no software-expectation grade and rate a driver read as established; the prose rates the same read software expectation unless the row is about what the driver itself does. Binary RE of the shipped `fcadp`
 driver objects establishes the PCI front door, register map, firmware-load handshake
 and command path.
 
@@ -89,34 +89,28 @@ install guide quoted verbatim by the poster. With no public register document, t
 disassembled driver (B1) is the sole source for the register and command contract
 below.
 
-### Corrections (2026-11-10)
+### Points the sections below depend on
 
-A re-check against the shipped driver and the user's guide changed the following. Readers who relied on the earlier text should note:
-
-- **Reset on attach.** Earlier text said `sh_initialize` resets the chip with a 0x43
-  write to host-control 0x22. It does not. The attach path (`fcadp_ctlrinit`, then
-  `sh_initialize`, then `sh_prepare_config`) writes only the pause value 0x40 to 0x22.
-  The 0x43 reset is issued only by the error-recovery routine `fc_reset_controller`
-  (timeouts, LIP and reset requests). The chip comes up on first attach from a paused,
-  never-reset state, with no 0x43 write before it.
-- **Multi-segment TCB.** Earlier text said 0x54 holds a scatter-gather entry count in
-  list mode (0x0b). The driver zeroes 0x54 in list mode; no count is written. The list
-  ends at the descriptor whose length byte 3 is 0x01. 0x54 is a byte count only in
-  single-buffer mode (0x08).
+- **Reset on attach.** The attach path (`fcadp_ctlrinit`, then `sh_initialize`, then
+  `sh_prepare_config`) writes only the pause value 0x40 to host-control 0x22. The 0x43
+  reset is issued only by the error-recovery routine `fc_reset_controller` (timeouts, LIP
+  and reset requests). The chip comes up on first attach from a paused, never-reset
+  state, with no 0x43 write before it.
+- **Multi-segment TCB.** In list mode (0x0b) the driver zeroes 0x54; no scatter-gather
+  count is written, and the list ends at the descriptor whose length byte 3 is 0x01.
+  0x54 is a byte count only in single-buffer mode (0x08).
 - **TCB 0x44** is the link to the next TCB slot in the driver's circular TCB queue, not
-  a response buffer. The unsolicited-TCB text already called it that.
+  a response buffer.
 - **No byte-swapping of control blocks in the shipped driver.** `fc_swapctl`, and
   `ulm_swap8` which forwards to it, are empty 8-byte stubs in the shipped objects
   (IP27, IP30, IP35), because the driver is built with the big-endian-host swap
   disabled. Descriptor lists, TCBs, the LIP result and the 16-byte residual block are
-  plain little-endian fields exactly as the chip wrote or reads them. Earlier text that
-  told readers to byte-reverse the residual block per 8-byte unit, or the list
-  per 16-byte stride, was wrong. Whether the host bridge swaps in hardware (the driver
-  asks for byte-stream DMA mapping) is a host property, not a property of this driver.
-- **No fabric.** Earlier text said the driver handles fabric login and works against
-  switches. The shipped driver has no fabric login, and the user's guide states the
+  plain little-endian fields exactly as the chip wrote or reads them. Whether the host
+  bridge swaps in hardware (the driver asks for byte-stream DMA mapping) is a host
+  property, not a property of this driver.
+- **No fabric.** The shipped driver has no fabric login, and the user's guide states the
   dual-channel XT-FC-2P and X9-FC-2P boards do not support fabric and run Class 3 and
-  FC-AL only. The newsgroup anecdotes (U4, U9) behind the old claim cannot override
+  FC-AL only. The newsgroup anecdotes (U4, U9) that mention switches cannot override
   either.
 - **Board identity.** XT-FC-2P (030-0927-00x) is the Origin 2000, Origin 200 and
   Onyx2 copper board. The Octane copper board is a separate code, X9-FC-2P
@@ -134,17 +128,17 @@ A re-check against the shipped driver and the user's guide changed the following
   port is still brought up (media type 0) and presents the invalid name.
 - **LIP TCB layout.** The loop-map buffer address is at LIP-TCB offset 0x38, not 0x58,
   and the frame header starts at 0x08 (details in the LIP section).
-- **TCB byte 0x07** (value 0x01 for a SCSI command) is regraded inferred: it is a chip
+- **TCB byte 0x07** (value 0x01 for a SCSI command) is inferred: it is a chip
   encoding, not the on-wire R_CTL (FCP_CMND is 0x06 on the wire).
-- **BAR type** was regraded inferred (inference from the command-register value 0x55). The later
-  `lspci` listing of an AIC-1160 card (see PCI BARs of the chip) shows BAR 0 and BAR 3 as I/O
-  space, which settles it for the chip.
-- Spot-checked and left as written: done-queue entry byte positions (the 6.5.30
-  back-end interrupt routine reads bytes 0, 1, 2, 3 directly), and the PLOGI/PRLI/ADISC
-  codes. ADISC is issued only when a target's flag asks for it; the abort builder is a
-  print stub and never fills a TCB. Register-to-bank assignments were sampled (bank 4
-  for the size-select, status-block, interrupt-enable and host-command registers) but
-  not every row was re-verified.
+- **BAR type.** The command-register value 0x55 only implies I/O and memory decoding.
+  The `lspci` listing of an AIC-1160 card (see PCI BARs of the chip) shows BAR 0 and
+  BAR 3 as I/O space, which settles it for the chip.
+- Spot-checked: done-queue entry byte positions (the 6.5.30 back-end interrupt routine
+  reads bytes 0, 1, 2, 3 directly), and the PLOGI/PRLI/ADISC codes. ADISC is issued
+  only when a target's flag asks for it; the abort builder is a print stub and never
+  fills a TCB. Register-to-bank assignments were sampled (bank 4 for the size-select,
+  status-block, interrupt-enable and host-command registers) but not every row was
+  re-verified.
 
 ## Product identity
 
@@ -232,7 +226,7 @@ path blocks, a SERDES for the FC serial link, and the optical MIA — which fixe
 | Chip revision | read from PCI config space and printed as "Adaptec AIC 1160 rev. %d found"; owners report revisions 1 and 2 | established (B1, U1/D1) |
 | BAR type — **I/O space, not memory** | The chip's register windows are **I/O-space BARs** (the BAR's low bit is set), **not** memory BARs. The driver enables the chip by writing the PCI command register with **0x55** (I/O-space-enable 0x01 + bus-master 0x04 + memory-write-and-invalidate 0x10 + parity-response 0x40); **memory-space-enable (0x02) is deliberately never set** (`fcadp.o:fcadpattach`). IRIX enables only I/O space, so BARs that were memory BARs would stay disabled and the first register access would fault. The 0x55 command write is read from the driver and its source; the driver never reads the type bit, but a Linux `lspci` listing of an AIC-1160 card shows BAR 0 and BAR 3 as I/O (next subsection). | established for the 0x55 write (B1, IRIX source); established for the I/O type on the AHA-F950 card (same chip), inferred for the XIO board |
 | PIO windows mapped | three 256-byte windows per function, mapped in `fcadp.o:fcadpattach`. Two are I/O-space PCI base-address registers and one is the chip's own PCI configuration space, requested as `pciio` spaces 7, 8 and 11: **space 7 is PCI config space** (not a BAR), **space 8 is BAR 0** and **space 11 is BAR 3** (the numeric arguments passed to the PIO mapping call). BAR 1 and BAR 2 exist on the chip but the driver zeroes them and never uses them (the IRIX source comments both writes as a workaround for a bug in the chip); IRIX still sizes all six BAR slots during enumeration. The driver stores the three pointers in a handle block at softc+0x80 in the order BAR 0, BAR 3, config (offsets 0, 8, 16). **BAR 0 (space 8) is the primary chip-register window**; **BAR 3 (space 11) is the sequencer-RAM window** (on-chip scratch RAM, TCB SRAM, scatter/gather RAM — "RAM" names what the window exposes, not a memory-space BAR); the third pointer is the chip's PCI config registers | established, including the BAR↔space mapping (B1) |
-| PCI command / config setup at attach | `fcadp.o:fcadpattach` writes command register 0x55 (above), cache-line size 32 (128-byte lines), latency timer 0xf0 (240 clocks), and **OR-sets config register 0x40 bit 0x04 = Dual-Address-Cycle enable** (arms 64-bit PCI DMA addressing). It also writes 0 to BAR 1 and BAR 2 (reason unknown). Config 0x40 is a writable device-config register whose bit 0x04 enables 64-bit DMA | established (B1) |
+| PCI command / config setup at attach | `fcadp.o:fcadpattach` writes command register 0x55 (above), cache-line size 32 (128-byte lines), latency timer 0xf0 (240 clocks), and **OR-sets config register 0x40 bit 0x04 = Dual-Address-Cycle enable** (arms 64-bit PCI DMA addressing). It also writes 0 to BAR 1 and BAR 2 (the IRIX source comments both writes as a workaround for a chip bug; the bug is not described). Config 0x40 is a writable device-config register whose bit 0x04 enables 64-bit DMA | established (B1) |
 | DMA | kernel buffers are run through `kvtophys` then `pcibr_dmatrans_addr`; the chip DMAs to/from the resulting PCI bus addresses. Descriptor and queue addresses are carried as **8-byte little-endian** fields, and 64-bit addressing is armed (config 0x40 bit 0x04 Dual-Address-Cycle enable, and the 64-bit DMA flag on the bridge translation), so the DMA path is **64-bit**, not 32-bit as an earlier draft guessed | established (B1) |
 | Interrupt | one level-style interrupt per function via `pciio_intr_alloc`/`_connect`, handler `fcadpintr` | established (B1) |
 | PCI error handling | the driver reads the PCI status register and logs master/target abort, parity and system-error bits (`hwintr.o` strings "PCI STATUS1 - …", "Signal Target Abort not set in PCI status register") | established (B1) |
@@ -249,7 +243,7 @@ the board; it agrees with the driver's use and with the kernel's I/O-only decode
 | 0 | 0x10 | I/O space | 256 bytes | primary register window (`PCIIO_SPACE_WIN(0)`) |
 | 1 and 2 | 0x14, 0x18 | one 64-bit non-prefetchable memory BAR, occupying both slots | 4 KiB | none; the driver writes 0 to both |
 | 3 | 0x1c | I/O space | 256 bytes | sequencer-RAM window (`PCIIO_SPACE_WIN(3)`) |
-| 4 and 5 | 0x20, 0x24 | not shown in the captured AHA-F950 listing, so unknown on the real chip (the model reads 0) | none | none |
+| 4 and 5 | 0x20, 0x24 | not shown in the captured AHA-F950 listing, so unknown on the real chip | none | none |
 | Expansion ROM | 0x30 | ROM | 64 KiB | none |
 
 IRIX source: `fcadpattach` (command 0x55, BAR 1 and 2 cleared, windows 0 and 3 mapped 256 bytes
@@ -319,21 +313,19 @@ reached:
 | Global cells | primary 0x38 | — | `0x55aa`, 8 bytes |
 | Command-channel buffer | bank-4 data 0x20 | address 0x9e | `0x55aa`, 128 bytes |
 
-The scatter/gather region (bank-2 register 0x60) is the one an earlier draft missed by
-placing the whole TCB-SRAM test in BAR 3; it is a distinct primary-window test and is the
-step that fails if only the BAR 3 window is implemented. (A separate, earlier check
-during config collection sizes the TCB count by writing the `0x66 dd 55 aa` pattern to the
+The scatter/gather region (bank-2 register 0x60) is not part of the TCB-SRAM test through BAR 3; it is a distinct primary-window test and is the
+step that fails if only the BAR 3 window is implemented. (A separate check, earlier in
+config collection, config collection sizes the TCB count by writing the `0x66 dd 55 aa` pattern to the
 TCB data **through the BAR 3 window** — that one touches only the BAR 3 window, which is
 why the two checks must be kept distinct.) The queue base addresses and the done-queue
 pass byte (next section) live in
-this scratch RAM, **not** in primary registers: the value the prior pass recorded as a
-"done-queue control register at 0x45" is scratch-RAM offset 0x45 in this window (the
+this scratch RAM, **not** in primary registers: there is no "done-queue control register at 0x45"; offset 0x45 is scratch RAM in this window (the
 done-queue pass byte), reached by selecting scratch page 0 with register 0x34 and
 accessing the window at 0x45. The **config-space window (space 7)** carries the chip's
-PCI configuration registers; the BIST byte the prior pass placed at a "third window
-+0x0f" is PCI config offset 0x0f (`hwconfig.o:sh_run_bist`), and the chip revision,
+PCI configuration registers; the BIST byte, at "third window
++0x0f", is PCI config offset 0x0f (`hwconfig.o:sh_run_bist`), and the chip revision,
 command and status bytes are read from the same config window. All three window maps
-are software expectation (software expectation, B1).
+are software expectation (B1).
 
 **Endianness.** The chip is a little-endian PCI device. The driver byte-swaps
 16-bit quantities on the register path — the microcode stream is swapped
@@ -412,7 +404,7 @@ checked against the 6.5.30 objects (`sh_get_configuration`, `sh_read_link_speed`
 The probe order inside `sh_get_configuration` is: pause loop, clear 0x24 and 0x25, clear the PCI
 error bits, select bank 4, write 0x62, read 0x63 (the -2 check), TCB-count probe (the -1 check),
 read the chip revision. The chip revision at config 0x08 is stored but never tested, no chip
-ID or revision register is read for a decision, and 0x62 is only written (value 0x81: eight-byte
+ID or revision register is read for a decision, and 0x62 is only written (value 0x81: eight 16-byte
 scatter-gather elements, four scratch pages), never read back. Pause acknowledge at 0x22 is
 checked only by the spin in step 1. In `sh_initialize` the order is: pause, RAM test (-3), BIST
 (-2), set the transmit clock bits of 0x63, program the loop and SERDES registers, microcode load
@@ -456,7 +448,7 @@ a time (`sh_output_paddr`).
 | New-TCB ring stride / count | Entries are **128-byte TCBs**; the ring holds as many entries as the TCB count the driver keeps: the probed count (one more than the largest candidate index that echoes, 1533 down to 509) capped at 512 by `fcadp_ctlrinit`, so 512 on a board with at least 1021 TCBs of SRAM. The producer index (register 0x2a, control-block offset 0x82) and the chip's consumer index (bank-4 register 0x6a, zeroed at init) wrap at that count | `fcadpattach` (allocates count × 128 bytes), `sh_init_hardware` | established |
 | **Done-queue base** | 8-byte host PCI address of the done queue written to scratch offset **0x08** | software-setup in `hwutil.o` → `sh_output_paddr` | software expectation |
 | **Done-queue size** | Negative entry count (the negated TCB count) written to scratch offset **0x48** (two's-complement, so the sequencer counts up to zero); entries are 4 bytes, one per TCB | software-setup in `hwutil.o` | software expectation |
-| **Done-queue pass byte** | Scratch offset **0x45** written `0xff` and read back — the "0x45" the prior pass read as a primary register is this scratch byte, reached through the sequencer-RAM window | `sh_setup_doneq` | software expectation |
+| **Done-queue pass byte** | Scratch offset **0x45** written `0xff` and read back — 0x45 is this scratch byte, not a primary register, reached through the sequencer-RAM window | `sh_setup_doneq` | software expectation |
 | **Host status block** | 8-byte host PCI address written to the bank-4 status-block DMA registers at **0x70–0x77** | `sh_init_hardware` | established |
 | **Completion arming** | Bank-4 register **0x29 bit `0x20`** arms completion/interrupt DMA posting. With the done-queue scratch set up, the per-source masks at 0x98/0x99 enabled, and the master interrupt enable at 0x22 bit `0x04`, this is what lets the chip post completions and raise interrupts; a doorbell write to 0x2a then starts command fetch | `sh_init_hardware`, `sh_deliver_tcb` | established |
 
@@ -484,7 +476,7 @@ is DMA'd for residual computation (software expectation, B1).
 
 The board SEEPROM is read through a **command-driven controller** — four cells in the
 bank-0 register set, not a bit-banged clock/chip-select/data-in/data-out interface
-(this corrects the earlier reading). Offset **0x6a** takes the word address (one byte store; the driver passes the word number as a byte and the write routines accept 0 to 0x3f),
+Offset **0x6a** takes the word address (one byte store; the driver passes the word number as a byte and the write routines accept 0 to 0x3f),
 offset **0x6b** takes the opcode and start bit and reports busy, and offsets
 **0x68/0x69** return the read-data low/high byte. A word read writes the address to
 0x6a, writes the read opcode (`0x61`, read-opcode bits + start) to 0x6b, spins on the
@@ -493,7 +485,7 @@ the access (`hwutil.o:sh_read_seeprom`, `sh_write_seeprom`; software expectation
 
 **Write sequence** (`hwutil.o:sh_write_seeprom`; the driver's own copy `fcadp.o:write_seeprom` issues the same cell writes, **software expectation**, both read in full, byte accesses throughout). Pause the sequencer and select bank 0. Write-enable: store `0xc0` to 0x6a, then `0x41` to 0x6b, and poll bit `0x01` of 0x6b until clear. For each word: store the word number to 0x6a, the low data byte to 0x68 and the high byte to 0x69, then `0x51` to 0x6b, poll bit `0x01` until clear, then wait for a delay loop of 32767 iterations in `sh_write_seeprom` (50 microseconds in `write_seeprom`), because busy drops early (the IRIX source's comment). Write-disable: store 0 to 0x6a and `0x41` to 0x6b, and poll. The read opcode `0x61`, the write `0x51` and the enable and disable `0x41` differ in the three command-select bits `0x40`, `0x20` and `0x10` of 0x6b, with `0x01` the start bit; the enable and disable choice is carried in the address cell (`0xc0` enable, 0 disable). That these are the usual serial-EEPROM read, write and write-enable cycles is **inferred** from the shape. The driver's `write_seeprom` first clears a write-protect bit (bit 7 of PCI config byte `0x4a`) by a read-cycle of word `0x20`, a 3-microsecond gap, then the config store, and sets it again the same way after the write; the page's target-abort probe below is the step before that.
 
-**Capacity.** Both write routines refuse a word number above `0x3f`, so the driver treats the part as 64 sixteen-bit words (**software expectation**, `sh_write_seeprom` in the 6.5.30 `hwutil.o`: a compare against 64 before the first store). The IRIX source also has a helper that accepts only words `0x20` to `0x3f`, with a comment that the part is protected on the first chip revision (A1); the shipped driver never calls it. The real part's size is unknown (the driver reads only words 0 to 6); a 64-word part matches both limits. A model that keeps more than 64 words has no source for them.
+**Capacity.** Both write routines refuse a word number above `0x3f`, so the driver treats the part as 64 sixteen-bit words (**software expectation**, `sh_write_seeprom` in the 6.5.30 `hwutil.o`: a compare against 64 before the first store). The IRIX source also has a helper that accepts only words `0x20` to `0x3f`, with a comment that the part is protected on the first chip revision; the shipped driver never calls it. The real part's size is unknown (the driver reads only words 0 to 6); a 64-word part matches both limits. A model that keeps more than 64 words has no source for them.
 
 | SEEPROM word(s) | Contents | Cite | Grade |
 |---|---|---|---|
@@ -577,8 +569,7 @@ is the same AIC-1160, revision 1 or 2, as on the public card whose BARs were mea
 4 KiB memory region, BAR 3 I/O 256 bytes, 64 KiB ROM), so the PROM's arithmetic gives **inferred** placements: port 0 BAR 0 I/O
 `0x200000`, BAR 1 memory `0x200000`, BAR 3 I/O `0x204000`, ROM `0x210000`; port 1 the same plus `0x200000` (BAR 0 `0x400000`,
 BAR 3 `0x404000`, ROM `0x410000`); each command word gets 7. BAR 3 is left unassigned only if BAR 1 reads back zero (the walk
-stops at the first absent BAR). Whether the XIO board's BAR 1 is present is unknown: the model's runs assume it reads zero, and
-the driver clears BARs 1 and 2 itself, which fits either. A config-space dump of a real XT-FC-2P before the kernel runs would
+stops at the first absent BAR). Whether the XIO board's BAR 1 is present is unknown: the driver clears BARs 1 and 2 itself, which fits either. A config-space dump of a real XT-FC-2P before the kernel runs would
 settle it. The full routine is in [the PROM assignment page](../../platforms/ip30/prom-pci-assignment.md).
 
 ### The same board on an Octane (IP30, IRIX 6.5.21)
@@ -603,7 +594,7 @@ allocator functions).
 | Where does the kernel allocate an I/O BAR? | From a per-Bridge pool, not from the device window. At Bridge attach it builds three pools: **I/O space starts at 0x200000, runs to about 0x10000000, in 1 MB units**; one memory range starts at 0x4000 and is 0xfc000 long in 16 KB units; the other 32-bit memory range starts at 0x200000 in 1 MB units. The pool is chosen from the BAR's recorded type. Every I/O BAR therefore takes a whole 1 MB unit, first fit, shared by all slots on the Bridge. Origin 2000 placements (BAR 0 = 0x200000, BAR 3 = 0x300000) follow from this | established (disassembly; the allocator and pool set-up are the same code in both kernels) |
 | Does it keep an address firmware already assigned? | It tries. The slot set-up reads each BAR; if the command register's I/O-decode bit is set it takes the BAR's address as firmware's assignment and asks the pool to reserve it. Later, only a BAR whose recorded address is below its size (unassigned) is given a fresh allocation | established for the mechanism; unknown for what the reserved size is in practice and when the reserve is skipped |
 | Does the kernel treat the AIC-1160 specially? | Yes: when it turns decoding on it enables bus master and **I/O decode only** for vendor 0x9004 device 0x1160, and I/O plus memory decode for other devices | established |
-| What BARs does the real chip present? | See [PCI BARs of the chip](#pci-bars-of-the-chip): BAR 0 and BAR 3 I/O 256 bytes, BARs 1 and 2 one 64-bit memory BAR of 4 KiB, none at 4 and 5, 64 KiB ROM. It agrees with the kernel's I/O-only decode | established for the chip (lspci of an AHA-F950 card); inferred for the XIO board |
+| What BARs does the real chip present? | See [PCI BARs of the chip](#pci-bars-of-the-chip): BAR 0 and BAR 3 I/O 256 bytes, BARs 1 and 2 one 64-bit memory BAR of 4 KiB, none shown at 4 and 5 in the captured listing, 64 KiB ROM. It agrees with the kernel's I/O-only decode | established for the chip (lspci of an AHA-F950 card); inferred for the XIO board |
 
 #### The firmware-placed BAR 0 and the kernel's reserve
 
@@ -697,8 +688,7 @@ The block carries, in order, a **32-byte FC frame header at 0x00–0x1f**, four 
 control bytes at 0x20–0x23 (the data direction/class at 0x21 and the data-descriptor
 mode at 0x23), a standard 32-byte FCP_CMND information unit at 0x24, and then a TCB
 descriptor area with the DMA addresses and lengths. The frame-header byte roles are
-pinned above (the earlier "FC header at 0x0c–0x23" reading was off by the header's
-start): OX_ID at 0x00, D_ID/AL_PA at 0x04, R_CTL at 0x07, TYPE at 0x0f, F_CTL around
+pinned above (the frame header occupies 0x00 to 0x17, not 0x0c to 0x23): OX_ID at 0x00, D_ID/AL_PA at 0x04, R_CTL at 0x07, TYPE at 0x0f, F_CTL around
 0x0e–0x11. The FCP_CMND interpretation is anchored by the CDB landing at 0x30: an
 FCP_CMND unit of FCP_LUN(8) + FCP_CNTL(4) + FCP_CDB(16) + FCP_DL(4) places its CDB at
 0x30 only if the unit starts at 0x24, and every field the driver writes lines up with
@@ -714,7 +704,7 @@ scatter-gather mapper.
 | 0x07 | 1 | **R_CTL byte** (chip encoding, not the wire value): **0x01** for a SCSI (FCP) command; 0x22 for a link-service request, 0x23 on the expected reply. The wire R_CTL of FCP_CMND is 0x06, so 0x01 (FC "solicited data") is not the on-wire category; it is not the on-wire value. 0x22/0x23 match the real ELS values | `fill_normal_tcb`/`fill_plogi_tcb`; software expectation that the bytes are written, inferred for their meaning |
 | 0x09 | 1 | Frame delimiter: **0x05** = class-3 normal | `fill_normal_tcb`; software expectation |
 | 0x0e–0x11 | 4 | **F_CTL / TYPE.** 0x0e = F_CTL2 (0x29 for a SCSI command); **0x0f = FC-4 TYPE: 0x08 = FCP (SCSI), 0x01 = extended link service**; 0x10 = F_CTL0 (0x08); 0x11 = F_CTL1 | `fill_normal_tcb`; software expectation for the stores at 0x0e (0x29), 0x0f (0x08) and 0x10 (0x08), re-read in the IP27 object; **the normal builder does not store at 0x11**, so F_CTL1's value for a SCSI command is whatever the block held before (unknown), and its name is inferred. The link-service builders (`fill_plogi_tcb`, `fill_adisc_tcb`) store a four-byte big-endian word at 0x10 to 0x13 (PLOGI constant `0x000100f4`): software expectation that the word is written; the field split inside it is inferred |
-| 0x13–0x15 | 3 | Sequence ID (0x13) and sequence count (0x14–0x15) | **inferred.** Re-read: `fill_normal_tcb` has no store to 0x13 to 0x15 (an earlier version of this row cited it as software expectation). The only store reaching 0x13 in the builders read is the link-service word above. The names follow the FC frame-header layout, not a store |
+| 0x13–0x15 | 3 | Sequence ID (0x13) and sequence count (0x14–0x15) | **inferred.** Re-read: `fill_normal_tcb` has no store to 0x13 to 0x15. The only store reaching 0x13 in the builders read is the link-service word above. The names follow the FC frame-header layout, not a store |
 | 0x1c | 1 | Loop open / fairness flags: **0x18** when host-unfair is set (open half-duplex), **0x40** otherwise (open half-duplex, arbitrate fair) | `fill_normal_tcb`; software expectation |
 | 0x21 | 1 | **TCB control byte — command-type discriminator.** 0x00 = SCSI read / no-data initiator command, **0x01 = unsolicited-receive buffer** (a posted receive TCB, below), **0x02 = SCSI write** (data-out direction bit), **0x0a = send-link-command / receive-link-reply** (every PLOGI / PRLI / ADISC). This is a primary way the sequencer tells a link service / receive buffer from a SCSI command | `fill_normal_tcb`/`fill_unsol_tcb`/`fill_plogi_tcb`; software expectation |
 | 0x23 | 1 | Data-descriptor mode: **0x08** = one directly-addressed data buffer, **0x0b** = scatter-gather list, **0x0c** = no data. Set by the mapper, overwriting an earlier value | `fcadp_map` / `fcadp_maplist`; software expectation |
@@ -741,7 +731,7 @@ detailed in the link-service section below (software expectation, B1).
 A scatter-gather descriptor is **16 bytes on a 16-byte stride**: an 8-byte
 little-endian PCI bus address at +0, a 4-byte little-endian byte count at +8, then
 **4 reserved bytes at +12**. The list has a **16-byte stride**
-(the earlier "12-byte" reading undercounted the entry). Per entry the driver writes
+(not 12 bytes: the entry includes the reserved tail). Per entry the driver writes
 only the first 12 bytes — the address with `assign_int64` and the count with
 `assign_int32` — and does not write the reserved tail in the per-entry loop; the driver then calls the control-block swap routine over the list, but that routine
 is an empty stub in the shipped objects, so nothing is reordered and the reserved bytes
@@ -835,7 +825,7 @@ size). It is a standard FCP_RSP IU:
 
 | Response-buffer offset | Width / order | Field | Grade |
 |---|---|---|---|
-| 0x0a | 1 | FCP status flags (the FCP_STATUS byte). Bits the driver tests: **0x01 = response-length valid, 0x02 = sense-length valid, 0x04 = residual overrun, 0x08 = residual underrun** (the earlier sheet mislabelled these and invented a "confirm" bit) | software expectation |
+| 0x0a | 1 | FCP status flags (the FCP_STATUS byte). Bits the driver tests: **0x01 = response-length valid, 0x02 = sense-length valid, 0x04 = residual overrun, 0x08 = residual underrun** | software expectation |
 | 0x0b | 1 | SCSI status byte (passed up as the command's SCSI status; 0x28 = queue-full is handled specially) | software expectation |
 | 0x0c | 4, big-endian | FCP residual byte count. On underrun the driver takes this as the command residual; on overrun it is reported as a CDB/data-length mismatch | software expectation |
 | 0x10 | 4 | FCP sense-data length | software expectation |
@@ -950,7 +940,7 @@ Bits the ISRs actually test (meanings inferred from the branch each guards):
 | 0x25 bit 7 | 0x8000 | PCI error interrupt | software expectation |
 | 0x25 bit 6 | 0x4000 | Hardware error interrupt — the ISR reads and latches the error-status register at 0x23 | established |
 | 0x25 bit 5 | 0x2000 | Software error interrupt | software expectation |
-| 0x25 bit 4 | 0x1000 | **Sequencer / completion interrupt** — this is the done-queue completion bit (**not** 0x25 bit 2, the completion-reporting-counter interrupt, which the driver does not rely on) | software expectation |
+| 0x25 bit 4 | 0x1000 | **Sequencer / completion interrupt** — this is the done-queue completion bit (**not** 0x25 bit 2, the host real-time-clock expiry, which is not a completion) | software expectation |
 | 0x25 bit 0 | 0x0100 | **`SEQ_LIP_INT`, "LIP READY"**: the mainline microcode is ready to be replaced by the loop-initialisation microcode, so the host may now deliver the LIP TCB. It is not a loop-state bit and not a done-queue entry. The back-end ISR sets its own "sequencer suspended" flag and, if a LIP is wanted, posts the LIP TCB (see the loop bring-up handshake and the order of events). The chip must raise this after the driver requests a LIP, or loop init times out | software expectation (name and handling from the IRIX source; the chip-side trigger is microcode behaviour, unknown) |
 
 **What actually gates the completion drain.** The front-end ISR does **not** gate the
@@ -962,13 +952,12 @@ bit 4 and raises the interrupt when it writes a completion, but the driver harve
 the completion from the pass byte regardless. **0x24 bit 3 is a separate thing** — the
 loop/attention interrupt, for link events, not completions (software expectation, B1).
 
-**Loop up / down / error, corrected.** The loop state is not read from the interrupt
+**Loop up / down / error.** The loop state is not read from the interrupt
 high byte; it is decoded from the loop-state register at **0xa1** after a 0x24 bit-3
 loop/attention interrupt: bit `0x80` = LIP received, bit `0x40` = bypass received (loop
 **down** / port bypassed), bit `0x20` = enable received (loop **up** / on loop). The
 back-end ISR passes these up as events `0x01` (LIP), `0x03` (bypass/loop-down) and
-`0x04` (on-loop/loop-up). The event codes `0x2a`, `0x2b` and `0x05` the prior pass read
-as "loop up / down / error" are in fact **sync-spindle (0x2a)**, **sync-clock (0x2b)**
+`0x04` (on-loop/loop-up). The event codes `0x2a`, `0x2b` and `0x05` are not loop up / down / error; they are **sync-spindle (0x2a)**, **sync-clock (0x2b)**
 and **sequencer-ready-for-a-LIP-TCB (0x05)**; confirmed against the binary's
 immediates and the strings "Spindle Sync" and "Clock Sync" in `hwintr.o`. Error notifications are a separate block of event
 codes (parity, PCI abort, loss-of-signal and loss-of-sync, SERDES fault) raised from
@@ -1045,8 +1034,7 @@ then re-posts the same handle with a fresh ring slot. A completion with status 0
 frame; any other status is logged as an error on that handle. IRIX source `fill_unsol_tcb`,
 `fc_unsol_complete`; the 6.5.30 objects store the same three addresses at 0x24, 0x58 and 0x44, the
 handle at 0x68 and 1 at 0x21, and `fc_unsol_complete` reads the header from the 0x24 buffer and
-the payload from the 0x58 buffer; established. Earlier text on this page gave the 0x24 and 0x58
-roles the other way round; the source and the objects settle it.
+the payload from the 0x58 buffer; established. The 0x24 buffer holds the header and the 0x58 buffer the payload, not the other way round.
 
 #### Primitive TCB (loop primitive requests)
 
@@ -1121,9 +1109,8 @@ the loop-init microcode and runs it, and the driver tags its own software comman
 as a LIP. The hardware LIP TCB uses a distinct layout from a SCSI/login TCB: its frame
 header sets the destination loop address to 0xef, R_CTL 0x22, TYPE 0x01 and a
 LIP-specific F_CTL2 of 0x38; it carries a selector telling the sequencer the valid
-AL_PA list is in **scratch-RAM page 1** (the host fills it; an earlier reading called it a loop-position table, superseded in the loop bring-up section); and it **names the loop-map result buffer
-in a 64-bit host-address field at LIP-TCB offset 0x38** (this corrects an earlier reading
-that put it at the SCSI TCB's 0x58: the LIP TCB has its own layout, given in the next
+AL_PA list is in **scratch-RAM page 1** (the host fills it; it is not a loop-position table the microcode fills in, see the loop bring-up section); and it **names the loop-map result buffer
+in a 64-bit host-address field at LIP-TCB offset 0x38** (not at the SCSI TCB's 0x58: the LIP TCB has its own layout, given in the next
 subsection). The
 host's preferred loop address is encoded as a bit position in the AL_PA bitmap from the
 tunable `fcadp_hostid` (default 125, B2) or the previously held address. The chip DMAs a
@@ -1257,8 +1244,7 @@ receive buffers, TCB 0 the primitive TCB). Mode/bank values below are the 0x2c s
    (`0x00, 0x01, 0x02, 0x04, 0x08, 0x0f, 0x10, 0x17 … 0xe8, 0xef`) with `0x00` appearing
    twice at the front (index 0 and 1); the 128 bytes in `hwutil.o`'s data are
    exactly this sorted set. This is the FC-AL valid-AL_PA list the loop microcode consults
-   (the LIP TCB's page selector says "the list is in page 1"). **It supersedes the earlier
-   statement that page 1 holds a loop-position table the microcode fills in**: the host
+   (the LIP TCB's page selector says "the list is in page 1"). **Page 1 does not hold a loop-position table the microcode fills in**: the host
    fills page 1 here; whether the microcode also scribbles on it is unknown. Then 0x34 ← 0
    (page 0).
 7. If the loop image is not the one resident (`sh_load_sequencer` type 2): stream it as
@@ -1377,12 +1363,11 @@ step 9 above holds for the mainline reload only); what the driver relies on is o
 pass value 0 (IRIX source `sh_setup_doneq`, the two scratch-offset lists; established for the offsets, unknown
 for the microcode's behaviour).
 
-**Corrections to earlier text.** (0) Interrupt-status 0x25 bit 2, listed above as
-"host-completion", is the **host real-time-clock expiry** (step 2); it is not a completion
-source. (b) The driver's own
-timer covers *both* the READY interrupt and the TCB completion from the first LIP request, so
-the chip has 3 s in total, not 3 s per phase. (c) The status block mirror is only an
-optimisation: the driver still works through the 0x24 PIO read without it.
+**Notes on the timing and the interrupt bits.** Interrupt-status 0x25 bit 2 is the **host
+real-time-clock expiry** (step 2), not a completion source. The driver's own timer covers
+*both* the READY interrupt and the TCB completion from the first LIP request, so the chip
+has 3 s in total, not 3 s per phase. The status block mirror is only an optimisation: the
+driver still works through the 0x24 PIO read without it.
 
 #### Registers touched around a LIP, decoded bank by bank
 
@@ -1511,7 +1496,7 @@ a 20-byte process-login payload:
 | 0x02 | 2 | Payload length | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
 | 0x04 | 1 | Type code — **0x08 (FCP)** | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
 | 0x05 | 1 | Type-code extension | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
-| 0x06 | 2 | Flags: originator/responder process valid, software expectation image pair, response code | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
+| 0x06 | 2 | Flags: originator/responder process valid, establish image pair, response code | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
 | 0x08 | 4 | Originator process associator | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
 | 0x0c | 4 | Responder process associator | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
 | 0x10 | 3 | Reserved | inferred (the standard process-login page shape: the driver copies 20 bytes whole and reads only the code byte, the byte at 0x13, and bytes +5 and +6 on a reject) |
@@ -1553,7 +1538,7 @@ byte, INQUIRY opcode 0x12).
 |---|---|
 | PCI vendor/device, BAR/PIO windows, bridge/DMA/interrupt path | software expectation |
 | Primary register offsets and bit-level semantics for pause (0x22=0x40 on attach; reset 0x22=0x43 only on error recovery), bank select (0x2c), sequencer load, doorbell (0x2a), interrupt status (0x24/0x25) and enable (0x22 bit 0x04), SEEPROM | software expectation |
-| BAR type: BAR 0 and BAR 3 are **I/O-space** BARs, 256 bytes each (BARs 1 and 2 one 64-bit memory BAR of 4 KiB, none shown at 4 and 5 in the captured listing, 64 KiB ROM); the driver enables command register 0x55 (I/O + master, never memory-space 0x02); config 0x40 bit 0x04 arms 64-bit DMA | software expectation for the writes and for the chip's BARs (lspci of an AIC-1160 card), inferred for the XIO board |
+| BAR type: BAR 0 and BAR 3 are **I/O-space** BARs, 256 bytes each (BARs 1 and 2 one 64-bit memory BAR of 4 KiB, none shown at 4 and 5 in the captured listing, 64 KiB ROM); the driver enables command register 0x55 (I/O + master, never memory-space 0x02); config 0x40 bit 0x04 arms 64-bit DMA | software expectation for the writes; established for the chip's BARs (lspci of an AIC-1160 card), inferred for the XIO board |
 | Config-collection gates (bank-4 0x63 link-speed must read 0xbe/0x2e/0xfe/0x6e, else "error -2 in getting config"; then TCB-count probe echoes 0x66dd55aa through BAR 3) | software expectation |
 | Init RAM test (`sh_init_1160_ram`) covers scratch pages (BAR 3), per-bank cells under all 8 banks, TCB data (BAR 3), **scatter/gather RAM at bank-2 register 0x60** (rewind 0x8b, index 0x64), global cells 0x38, command buffer bank-4 0x20/0x9e | software expectation |
 | SEEPROM word 0 low nibble must read 0xF (else reprogram path); WWN at words 3–6 must be non-zero / not all-ones / not the unprogrammed signature | software expectation |
@@ -1603,7 +1588,7 @@ Establishes the board's identity, composition, PCI front door, chip register map
 reset and firmware-load handshake, and command, loop and login behaviour from binary
 RE of the shipped driver. The command and completion path (TCB layout, scatter-gather
 descriptors, producer/doorbell post, done-queue entries and the FCP response) is
-mapped from the binary. Facts are graded established, inferred or unknown throughout; the remaining unknown items are
+mapped from the binary. Facts are graded established, software expectation, inferred or unknown throughout; the remaining unknown items are
 listed above.
 
 ## Behaviour checklist

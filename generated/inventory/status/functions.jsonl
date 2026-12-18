@@ -3178,7 +3178,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11737,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11738,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11739,"section":"Command / response path","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11740,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":11740,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":11741,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11742,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":11746,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
@@ -3189,7 +3189,7 @@
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11751,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11752,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11753,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11771,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":11771,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lun-0-inquiry-accepting-the-target-as-a-disk","grade":"named-only","row":11779,"section":"LUN-0 INQUIRY (accepting the target as a disk)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":11782,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":11783,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
@@ -3246,7 +3246,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11866,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11867,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11868,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11869,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":11869,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11871,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":11872,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11873,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -3257,8 +3257,8 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"located","row":11879,"section":"Chip host-register map (primary window, BAR 0)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11880,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11881,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11882,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11883,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":11882,"section":"Points the sections below depend on","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":11883,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"located","row":11884,"section":"Chip host-register map (primary window, BAR 0)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11887,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11888,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4477,8 +4477,8 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"understood","row":15965,"section":"Chip host-register map (primary window, BAR 0)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":15966,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15967,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":15968,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":15969,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":15968,"section":"Points the sections below depend on","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":15969,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"understood","row":15970,"section":"Chip host-register map (primary window, BAR 0)","state":"Done"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15973,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15974,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4491,11 +4491,11 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15982,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15983,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15984,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":15985,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":15985,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16000,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16001,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16002,"section":"Command / response path","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":16003,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":16003,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":16004,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16005,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":16009,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
@@ -4506,7 +4506,7 @@
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16014,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16015,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16016,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":16034,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":16034,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lun-0-inquiry-accepting-the-target-as-a-disk","grade":"named-only","row":16042,"section":"LUN-0 INQUIRY (accepting the target as a disk)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":16045,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":16046,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
@@ -10488,7 +10488,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43589,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43590,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43591,"section":"Command / response path","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43592,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":43592,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":43593,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43594,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":43598,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
@@ -10499,7 +10499,7 @@
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43603,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43604,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43605,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43623,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":43623,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lun-0-inquiry-accepting-the-target-as-a-disk","grade":"named-only","row":43631,"section":"LUN-0 INQUIRY (accepting the target as a disk)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":43634,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":43635,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
@@ -10556,7 +10556,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43718,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43719,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43720,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43721,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":43721,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43723,"section":"Evidence and grading","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":43724,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43725,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -10567,8 +10567,8 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"located","row":43731,"section":"Chip host-register map (primary window, BAR 0)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43732,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43733,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43734,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43735,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":43734,"section":"Points the sections below depend on","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":43735,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"located","row":43736,"section":"Chip host-register map (primary window, BAR 0)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43739,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43740,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -11583,7 +11583,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47446,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47447,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47448,"section":"Command / response path","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":47449,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":47449,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":47450,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47451,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":47455,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
@@ -11594,7 +11594,7 @@
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47460,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47461,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47462,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":47480,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":47480,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lun-0-inquiry-accepting-the-target-as-a-disk","grade":"named-only","row":47488,"section":"LUN-0 INQUIRY (accepting the target as a disk)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":47491,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":47492,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
@@ -18229,7 +18229,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80024,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80025,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80026,"section":"Command / response path","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":80027,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":80027,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":80028,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80029,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":80033,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
@@ -18240,7 +18240,7 @@
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80038,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80039,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80040,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":80058,"section":"Corrections (2026-11-10)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#points-the-sections-below-depend-on","grade":"named-only","row":80058,"section":"Points the sections below depend on","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lun-0-inquiry-accepting-the-target-as-a-disk","grade":"named-only","row":80066,"section":"LUN-0 INQUIRY (accepting the target as a disk)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":80069,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":80070,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}

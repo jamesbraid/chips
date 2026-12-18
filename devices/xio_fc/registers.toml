@@ -21,7 +21,7 @@ HOST_CTRL_PAUSE_AT_TOP = { value = 0x80, grade = "established", doc = "set to pa
 HOST_CTRL_RESET_WRITE = { value = 0x43, grade = "established", doc = "the value the error-recovery reset writes after a pause (pause plus 0x02 plus 0x01); the effect of the two low bits is [I]; this is a value written, not a reset value of the register ([U])" }
 INT_BREAKPOINT = { value = 0x200, grade = "inferred", doc = "register 0x25 bit 1: named by the sheet's register map; neither interrupt routine tests it on its own" }
 INT_HARDWARE_ERROR = { value = 0x4000, grade = "established", doc = "register 0x25 bit 6: the routine reads and latches the error-status register at 0x23" }
-INT_HOST_COMPLETION = { value = 0x400, grade = "inferred", doc = "register 0x25 bit 2: named by the sheet's register map; neither interrupt routine tests it on its own, and the driver does not depend on it" }
+INT_HOST_CLOCK_EXPIRY = { value = 0x400, grade = "inferred", doc = "register 0x25 bit 2: CRTC_HST_INT in the IRIX source, host real-time-clock expiry, not a completion; neither interrupt routine tests it on its own, and the driver does not depend on it" }
 INT_LOOP_ATTENTION = { value = 0x8, grade = "established", doc = "register 0x24 bit 3: the back-end routine then selects bank 1 and reads the loop-state register at 0xa1" }
 INT_PCI_ERROR = { value = 0x8000, grade = "established", doc = "register 0x25 bit 7" }
 INT_SEQ_COMPLETION = { value = 0x1000, grade = "established", doc = "register 0x25 bit 4: the done-queue completion bit; the driver drains the queue by scanning pass bytes regardless of this bit. Whether the per-source enable at 0x99 bit 4 is needed is [U]" }

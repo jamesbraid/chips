@@ -1,7 +1,7 @@
 <!-- generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4b586bfe0a466f95fd7bb9403438583178fa5dd816c9c893ebb7ddb67dcf371c -->
+<!-- input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d -->
 
 # XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 
@@ -30,7 +30,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `HOST_CTRL_RESET_WRITE` | 0x43 | established |  | the value the error-recovery reset writes after a pause (pause plus 0x02 plus 0x01); the effect of the two low bits is [I]; this is a value written, not a reset value of the register ([U]) |
 | `INT_BREAKPOINT` | 0x200 | inferred |  | register 0x25 bit 1: named by the sheet's register map; neither interrupt routine tests it on its own |
 | `INT_HARDWARE_ERROR` | 0x4000 | established |  | register 0x25 bit 6: the routine reads and latches the error-status register at 0x23 |
-| `INT_HOST_COMPLETION` | 0x400 | inferred |  | register 0x25 bit 2: named by the sheet's register map; neither interrupt routine tests it on its own, and the driver does not depend on it |
+| `INT_HOST_CLOCK_EXPIRY` | 0x400 | inferred |  | register 0x25 bit 2: CRTC_HST_INT in the IRIX source, host real-time-clock expiry, not a completion; neither interrupt routine tests it on its own, and the driver does not depend on it |
 | `INT_LOOP_ATTENTION` | 0x8 | established |  | register 0x24 bit 3: the back-end routine then selects bank 1 and reads the loop-state register at 0xa1 |
 | `INT_PCI_ERROR` | 0x8000 | established |  | register 0x25 bit 7 |
 | `INT_SEQ_COMPLETION` | 0x1000 | established |  | register 0x25 bit 4: the done-queue completion bit; the driver drains the queue by scanning pass bytes regardless of this bit. Whether the per-source enable at 0x99 bit 4 is needed is [U] |

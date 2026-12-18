@@ -1,7 +1,7 @@
 // @generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4b586bfe0a466f95fd7bb9403438583178fa5dd816c9c893ebb7ddb67dcf371c
+// input sha256 80f60123cba6adf760d6bc9afceb65b74cf3562492a6d32a4680874492647d3d
 // XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -24,7 +24,7 @@ pub const HOST_CTRL_PAUSE_AT_TOP: u32 = 0x80; // established
 pub const HOST_CTRL_RESET_WRITE: u32 = 0x43; // established
 pub const INT_BREAKPOINT: u32 = 0x200; // inferred
 pub const INT_HARDWARE_ERROR: u32 = 0x4000; // established
-pub const INT_HOST_COMPLETION: u32 = 0x400; // inferred
+pub const INT_HOST_CLOCK_EXPIRY: u32 = 0x400; // inferred
 pub const INT_LOOP_ATTENTION: u32 = 0x8; // established
 pub const INT_PCI_ERROR: u32 = 0x8000; // established
 pub const INT_SEQ_COMPLETION: u32 = 0x1000; // established
