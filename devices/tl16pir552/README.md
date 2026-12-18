@@ -9,7 +9,9 @@ page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the TI datasheet states it. **Inferred** means a
 reasoned reading of the datasheet, such as the bit order of a list it gives. **Unknown** means the
-sources do not settle it. No fact here was measured on a board.
+sources do not settle it. Where a fact rests on a photograph it is marked **observed**, on a reading of an IRIX
+object **software expectation**, and on the QEMU model's choice **approximation**. No register value here was
+measured on a board.
 
 ## Sources
 
@@ -22,8 +24,8 @@ sources do not settle it. No fact here was measured on a board.
 - **Public board photographs.** A revision B Fuel system board (`030-1707-005`) and an Origin 200 IP29
   system board. Both show the TL16PIR552PH marking. The Origin 200 board revision is not established.
 
-- The TI datasheet copy is the Library file `ti-tl16pir552ph-datasheet.pdf` ; the key pages are
-  1, 5 and 40 to 45. The Fuel guide pages used are printed pp. 6, 28 to 29 and 124 to 130. Two board photographs are held.
+- The TI datasheet copy is the Library file `ti-tl16pir552ph-datasheet.pdf`; the key pages are
+  1, 5 and 40 to 47. The Fuel guide pages used are printed pp. 6, 28 to 29 and 124 to 130. Two board photographs are held.
 
 ## Use on SGI boards (inferred)
 
@@ -32,6 +34,10 @@ sources do not settle it. No fact here was measured on a board.
   similarity. It is not established.
 - **Origin 200 IP29.** The marking corroborates use of this part on another SGI board family. The
   revision is not stated.
+- **Octane IP30.** A photograph of a revision D board of the `030-1467-` family shows the marking
+  (observed; see [the IP30 system board page](../../platforms/ip30/system-board.md) for the board
+  revisions). The part on other Octane revisions, including the owner's, is inferred. The QEMU model
+  fits the part on the Octane and Fuel and keeps a generic port on the Origin 200.
 
 ## Register contract (established, with gaps)
 
@@ -39,7 +45,8 @@ The register table, the mode values of the ECR, the CNFGA and CNFGB fields, and 
 the unit. These facts describe the TI part alone.
 
 - The offsets assume a parallel-port base of 378h, with chip selects PPCS and ECPCS. Whether Fuel exposes
-  this map unchanged is **unknown**. The chip-select groups are the TI document's, not established Fuel
+  this map unchanged is **unknown**; the offsets IRIX uses inside the IOC3 window are under
+  [Fuel wiring](#fuel-wiring-unknown). The chip-select groups are the TI document's, not established Fuel
   address ranges.
 - Reset: the active-high RESET input clears the UART and parallel-port internal registers (p. 5); the per-register
   values are under [Reset values](#reset-values).
@@ -56,7 +63,8 @@ the unit. These facts describe the TI part alone.
 - In configuration mode (ECR mode `111`) offsets 0 and 1 of the ECPCS select the read-only CNFGA and CNFGB, and offset 2 is
   still the ECR (TI p. 43). In the other modes offset 0 is the mode's own data register; offset 1 is CNFGB only in
   configuration mode.
-- Standard mode resets the FIFO (p. 41). In the test FIFO mode a write while the FIFO is full overruns, and a read while it is
+- Standard mode resets the FIFO (p. 41). The datasheet calls bidirectional mode the same as standard except for the direction
+  bit (p. 41), so it also resets the FIFO (inferred; the QEMU model empties its test FIFO on entry to either mode). In the test FIFO mode a write while the FIFO is full overruns, and a read while it is
   empty underruns, without stalling; the FULL and EMPTY bits of the ECR keep reporting the FIFO state (p. 45).
 
 ## Reset values
@@ -66,9 +74,12 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
 - After reset the UART registers match the TL16C450 set (p. 1). The active-high RESET input clears the UART and parallel-port
   registers; control outputs are open-drain in Centronics mode and push-pull otherwise (p. 5).
 - DSR: Table 16 (p. 43) gives bits 1 and 0 a default of 0; the bit 7 cell reads "Default" without a value and bits 6 to 3 show no default (they follow the input pins), so the register's
-  reset value is not fully stated. DCR: bits 7 and 6 set, bits 5 to 0 clear, so `0xc0` (Table 17, p. 44, default column).
+  reset value is not fully stated. DCR: bits 7 and 6 set, bits 5 to 0 clear, so `0xc0` (Table 17, p. 44, default column); INIT is active low, so this reset value
+  leaves the INIT output active. The QEMU model resets its control register to 0 for every part, which differs from the datasheet.
 - ECR: Table 20 (p. 45) has no reset column. The mode summary (Table 14, p. 42) names mode `000`, standard Centronics, as the default, which fixes bits 7 to 5; the other bits' reset values
   (DMAEN, SERVICEINTR, FULL, EMPTY) are not stated. Inferred: DMAEN clear, since DMA is off in the default mode.
+  The datasheet says the FIFO is disabled after a reset (p. 47), so FIFO empty set is a reasonable reading but is inferred, and
+  SERVICEINTR is unknown; a read of ECR before the first write on a board would settle both.
 - CNFGA reads `0x1f`. CNFGB reads bit 7 clear, bit 6 the sampled IRQ line, bits 5 to 3 `001` (IRQ7), bits 2 to 0 `011` (DMA 3)
   (p. 44). The IRQ-line sample depends on the board.
 - Unknown: the value of every register on a Fuel or Origin 200 board at power-on, since RESET wiring is a board fact;
@@ -95,8 +106,15 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
   ECP mode, and ECR service-interrupt and DMA behaviour. These are TI facts.
 - CNFGB reports IRQ7 and DMA channel 3. That is the part's own report of its selection. It does not
   establish which IOC3 input or DMA channel Fuel connects.
+- Interrupt rules (established for the part, pp. 45 to 47). ECR bit 2 (SERVICEINTR) set disables DMA and every service interrupt;
+  clearing it enables the selected condition and raises the interrupt at once if that condition already holds. The conditions are:
+  DMA terminal count received with DMAEN set; in programmed I/O, 12 or more free FIFO bytes (forward) or 12 or more queued bytes
+  (reverse); FAULT falling with ERRINTREN clear; and ACK rising with DCR bit 4 set (the datasheet's name for it differs, inferred
+  to be the same enable). At terminal count the part sets SERVICEINTR itself, which stops the DMA. DMA starts only when DMAEN is 1
+  and SERVICEINTR is 0. PINTR is a 3-state output that pulses low and then returns to high impedance so lines can be shared (p. 46; pin
+  description p. 5; pulse width 80 to 100 ns in ECP mode, p. 11).
 - What the IRIX driver arms (software expectation, IP35 `ecpplp.o`; see the [IOC3 interrupt table](../ioc3/interrupts.md) for the bit ratings): it connects `plpintr` to IOC3 shared-interrupt-status bits 18 to 21, which are the parallel pass-through (18), DMA context A done (19), context B done (20) and a PCI error on the port's DMA (21), and calls the IOC3 interrupt-register write routine for the pass-through bit (the IOC3 interrupt notes have the sequence). That the pass-through bit follows the part's service interrupt, which ECR bit 2 gates, is inferred. The DMA is not a channel of the part or an ISA channel: IRIX fills the two IOC3 parallel DMA contexts at `0x80` to `0x98` and starts them with bit 31 of the control word at `0x8c`, setting ECR bit 3 (DMA enable) and clearing ECR bit 2 on the part ([IOC3 parallel DMA registers](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources)). CNFGB's "DMA 3" and "IRQ7" are the part's report and no held software acts on them.
-- The IOC3's interrupt polarity for this path: the driver writes no polarity control. It only clears the status bits by writing the IOC3 status register `0x1c`, so the level that reaches the pass-through bit and the polarity of the service interrupt on the board are fixed by the IOC3 and the board and are **unknown**; would be settled by the IOC3 specification or a Fuel schematic. The QEMU model asserts service at terminal count and clears it on an ECR write; no measured level backs that (approximation).
+- The IOC3's interrupt polarity for this path: the driver writes no polarity control. It only clears the status bits by writing the IOC3 status register `0x1c`. The part's own output is a low pulse (above), so how the IOC3 and the board turn it into the level or latch behind the pass-through bit is **unknown**; would be settled by the IOC3 specification or a Fuel schematic. The QEMU model holds a service level from terminal count of a context marked last until the next ECR write, does not set ECR bit 2 at terminal count, and starts DMA on ECR bit 3 without checking bit 2; no measured level backs the first and the datasheet states the other two differently (approximation).
 - The Fuel IOC3 input to the Bridge, the board IRQ routing beyond the IOC3 and the assertion path through any bridge are **unknown** (the IOC3's PCI interrupt pin per board is on the [IOC3 board table](../ioc3/README.md#board-wiring)).
 - Whether the part's DMA request and acknowledge lines reach the IOC3 is **unknown**; the IRIX transfer path does not need them if the IOC3 contexts feed the FIFO through the super-I/O bus (inferred). No Fuel DMA address, descriptor, translation or byte-swap rule is established beyond the IOC3 page.
 
@@ -132,7 +150,9 @@ Not applicable to the part: the registers are single bytes. How IOC3 swaps the D
 ## Algorithms
 
 - **RLE decompression.** In ECP reverse mode the part decompresses run-length data: a count byte whose low seven bits give the
-  run length less one (0 is one byte, 127 is 128), then the repeated byte; compression is not supported (p. 42). Established for the part.
+  run length less one (0 is one byte, 127 is 128), then the repeated byte; hardware compression is not supported (p. 42). Decompression applies in ECP DMA mode in the reverse direction only (p. 46); in a command byte
+  bit 7 is zero for a run-length count and one for a channel address (p. 46, Table 21). To send compressed data, software writes the count
+  to ECPAFIFO and the data byte to ECPDFIFO (p. 42). Established for the part.
 
 ## Errata and driver workarounds
 
@@ -143,7 +163,7 @@ Not applicable to the part: the registers are single bytes. How IOC3 swaps the D
 
 - The TI datasheet does not establish the Fuel address decode, the IOC3 connection, the interrupt wiring or
   the DMA wiring. These are **unknown**.
-- Port base: IRIX does not use a PC I/O base such as 378h. It reaches the part inside the IOC3's window at data `0x20150`, status `0x20151`, control `0x20152`, FIFO `0x20158`, CNFGB `0x20159` and ECR `0x2015a` (IRIX numbering; the IOC3 pages give the byte-order rule), so the datasheet's PPCS offsets 0 to 2 are at `0x20150` to `0x20152` and its ECPCS offsets 0 to 2 at `0x20158` to `0x2015a` (software expectation, IP35 `ecpplp.o`). The PROM's use of the port is unknown (above).
+- Port base: IRIX does not use a PC I/O base such as 378h. It reaches the part inside the IOC3's window at data `0x20150`, status `0x20151`, control `0x20152`, FIFO `0x20158`, CNFGB `0x20159` and ECR `0x2015a` (IRIX numbering; the IOC3 pages give the byte-order rule), so the datasheet's PPCS offsets 0 to 2 are at `0x20150` to `0x20152` and its ECPCS offsets 0 to 2 at `0x20158` to `0x2015a` (software expectation, IP35 `ecpplp.o`). The EPP registers (PPCS offsets 3 to 7) would follow at `0x20153` to `0x20157` (inferred from the layout); the routines read above never touch them and the QEMU model logs them as unimplemented. The PROM's use of the port is unknown (above).
 - The Fuel guide's rear-panel description calls one port an "L1 diagnostic port" (printed p. 6) and
   another a USB-B maintenance port (printed p. 130). It does not say whether these are one connector or
   two. Which of them carries this part is **unknown**.

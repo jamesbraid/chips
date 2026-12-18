@@ -1,7 +1,7 @@
 // @generated from devices/tl16pir552/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 237aba12dd9894d588c321015e34c3bee6b456342592208e7c86cd6e54618baa
+// input sha256 910fd6f8e2b7cdd41b68d0e08f5ba29e4a8741b60fe0f8c884a7dad0b2e0a504
 // TI TL16PIR552 dual UART and IEEE 1284 parallel port, parallel-port register contract (Fuel and Origin 200 board part)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -329,6 +329,16 @@ pub mod dsr {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+    pub mod reserved_1 { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod timeout { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
@@ -344,6 +354,16 @@ pub mod dsr {
 pub mod dcr {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x2;
+    pub mod reserved_high { // bits 7:6, established
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod direction { // bits 5:5, established
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;

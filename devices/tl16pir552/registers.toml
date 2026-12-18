@@ -79,6 +79,7 @@ perror = { bits = [5, 5], grade = "established", from = "TI TL16PIR552 datasheet
 select_in = { bits = [4, 4], grade = "established", from = "TI TL16PIR552 datasheet, Table 16, p. 43", doc = "The SELECT input." }
 fault = { bits = [3, 3], grade = "established", from = "TI TL16PIR552 datasheet, Table 16, p. 43", doc = "The FAULT input." }
 print_intr = { bits = [2, 2], grade = "established", from = "TI TL16PIR552 datasheet, Table 16, p. 43", doc = "Print interrupt. Cleared by the rising edge of ACK, set by a read of this register." }
+reserved_1 = { bits = [1, 1], grade = "established", from = "TI TL16PIR552 datasheet, Table 16, p. 43", doc = "Reserved. Default zero." }
 timeout = { bits = [0, 0], grade = "established", from = "TI TL16PIR552 datasheet, Table 16, p. 43", doc = "Set when the 10 microsecond EPP timeout occurs, if enabled. Cleared by any write to this register." }
 
 [registers.dcr]
@@ -93,6 +94,7 @@ from = "TI TL16PIR552 datasheet, p. 44"
 doc = "Parallel control register."
 
 [registers.dcr.fields]
+reserved_high = { bits = [7, 6], grade = "established", from = "TI TL16PIR552 datasheet, Table 17, p. 44", doc = "Reserved. The default column gives both as one." }
 direction = { bits = [5, 5], grade = "established", from = "TI TL16PIR552 datasheet, p. 44", doc = "Direction. Puts the data lines in high impedance (reverse) when set. It has no effect in standard mode or in the parallel FIFO mode." }
 irq_on_ack = { bits = [4, 4], grade = "established", from = "TI TL16PIR552 datasheet, p. 44", doc = "Enables an interrupt on a rising ACK." }
 select_ctl = { bits = [3, 3], grade = "established", from = "TI TL16PIR552 datasheet, Table 17, p. 44", doc = "Drives the SELECT control line." }
@@ -163,7 +165,7 @@ from = "TI TL16PIR552 datasheet, p. 44"
 doc = "Configuration register A, read only. It reads the constant with the implementation ID in the top nibble and the low nibble reserved and read as ones."
 
 [registers.cnfga.fields]
-impl_id = { bits = [7, 4], grade = "established", from = "TI TL16PIR552 datasheet, p. 44", doc = "Implementation ID. Reads as one." }
+impl_id = { bits = [7, 4], grade = "established", from = "TI TL16PIR552 datasheet, p. 44", doc = "Implementation ID. Always reads 0001, the 8-bit implementation with a one-byte PWord." }
 reserved_low = { bits = [3, 0], grade = "established", from = "TI TL16PIR552 datasheet, p. 44", doc = "Reserved. Reads as ones." }
 
 [registers.cnfgb]

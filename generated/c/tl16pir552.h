@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 237aba12dd9894d588c321015e34c3bee6b456342592208e7c86cd6e54618baa */
+/* input sha256 910fd6f8e2b7cdd41b68d0e08f5ba29e4a8741b60fe0f8c884a7dad0b2e0a504 */
 /* TI TL16PIR552 dual UART and IEEE 1284 parallel port, parallel-port register
  * contract (Fuel and Origin 200 board part) */
 #ifndef TL16PIR552_GEN_H
@@ -141,6 +141,9 @@
 #define TL16PIR552_DSR_PRINT_INTR_SHIFT              2 /* established */
 #define TL16PIR552_DSR_PRINT_INTR_MASK               0x1u
 #define TL16PIR552_DSR_PRINT_INTR_INPLACE (TL16PIR552_DSR_PRINT_INTR_MASK << TL16PIR552_DSR_PRINT_INTR_SHIFT)
+#define TL16PIR552_DSR_RESERVED_1_SHIFT              1 /* established */
+#define TL16PIR552_DSR_RESERVED_1_MASK               0x1u
+#define TL16PIR552_DSR_RESERVED_1_INPLACE (TL16PIR552_DSR_RESERVED_1_MASK << TL16PIR552_DSR_RESERVED_1_SHIFT)
 #define TL16PIR552_DSR_TIMEOUT_SHIFT                 0 /* established */
 #define TL16PIR552_DSR_TIMEOUT_MASK                  0x1u
 #define TL16PIR552_DSR_TIMEOUT_INPLACE (TL16PIR552_DSR_TIMEOUT_MASK << TL16PIR552_DSR_TIMEOUT_SHIFT)
@@ -150,6 +153,9 @@
  */
 /* dcr: rw8, space ppcs, reset 0xc0 */
 #define TL16PIR552_DCR_OFFSET                        0x2u /* established */
+#define TL16PIR552_DCR_RESERVED_HIGH_SHIFT           6 /* established */
+#define TL16PIR552_DCR_RESERVED_HIGH_MASK            0x3u
+#define TL16PIR552_DCR_RESERVED_HIGH_INPLACE (TL16PIR552_DCR_RESERVED_HIGH_MASK << TL16PIR552_DCR_RESERVED_HIGH_SHIFT)
 #define TL16PIR552_DCR_DIRECTION_SHIFT               5 /* established */
 #define TL16PIR552_DCR_DIRECTION_MASK                0x1u
 #define TL16PIR552_DCR_DIRECTION_INPLACE (TL16PIR552_DCR_DIRECTION_MASK << TL16PIR552_DCR_DIRECTION_SHIFT)

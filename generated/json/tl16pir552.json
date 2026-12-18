@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "237aba12dd9894d588c321015e34c3bee6b456342592208e7c86cd6e54618baa",
+ "input_sha256": "910fd6f8e2b7cdd41b68d0e08f5ba29e4a8741b60fe0f8c884a7dad0b2e0a504",
  "schema": "defs-flat/1",
  "source": "devices/tl16pir552/registers.toml",
  "profile": "public",
@@ -327,6 +327,14 @@
   {
    "unit": "tl16pir552",
    "kind": "field",
+   "name": "dsr.reserved_1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "tl16pir552",
+   "kind": "field",
    "name": "dsr.timeout",
    "hi": 0,
    "lo": 0,
@@ -343,6 +351,14 @@
    "stride": 1,
    "space": "ppcs",
    "reset": 192,
+   "grade": "established"
+  },
+  {
+   "unit": "tl16pir552",
+   "kind": "field",
+   "name": "dcr.reserved_high",
+   "hi": 7,
+   "lo": 6,
    "grade": "established"
   },
   {

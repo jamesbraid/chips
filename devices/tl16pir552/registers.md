@@ -1,7 +1,7 @@
 <!-- generated from devices/tl16pir552/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 237aba12dd9894d588c321015e34c3bee6b456342592208e7c86cd6e54618baa -->
+<!-- input sha256 910fd6f8e2b7cdd41b68d0e08f5ba29e4a8741b60fe0f8c884a7dad0b2e0a504 -->
 
 # TI TL16PIR552 dual UART and IEEE 1284 parallel port, parallel-port register contract (Fuel and Origin 200 board part)
 
@@ -71,7 +71,7 @@ Configuration register A, read only. It reads the constant with the implementati
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `impl_id` | established |  |  | Implementation ID. Reads as one. |
+| 7:4 | `impl_id` | established |  |  | Implementation ID. Always reads 0001, the 8-bit implementation with a one-byte PWord. |
 | 3:0 | `reserved_low` | established |  |  | Reserved. Reads as ones. |
 
 ### Register `pp_fifo`
@@ -102,6 +102,7 @@ Status inputs, plus the PRINT and EPP TIMEOUT status. PRINT clears on a rising A
 | 4 | `select_in` | established |  |  | The SELECT input. |
 | 3 | `fault` | established |  |  | The FAULT input. |
 | 2 | `print_intr` | established |  |  | Print interrupt. Cleared by the rising edge of ACK, set by a read of this register. |
+| 1 | `reserved_1` | established |  |  | Reserved. Default zero. |
 | 0 | `timeout` | established |  |  | Set when the 10 microsecond EPP timeout occurs, if enabled. Cleared by any write to this register. |
 
 ### Register `dcr`
@@ -110,6 +111,7 @@ Parallel control register.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 7:6 | `reserved_high` | established |  |  | Reserved. The default column gives both as one. |
 | 5 | `direction` | established |  |  | Direction. Puts the data lines in high impedance (reverse) when set. It has no effect in standard mode or in the parallel FIFO mode. |
 | 4 | `irq_on_ack` | established |  |  | Enables an interrupt on a rising ACK. |
 | 3 | `select_ctl` | established |  |  | Drives the SELECT control line. |

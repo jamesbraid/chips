@@ -2,7 +2,7 @@
 <!-- generated from devices/tl16pir552/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 237aba12dd9894d588c321015e34c3bee6b456342592208e7c86cd6e54618baa -->
+<!-- input sha256 910fd6f8e2b7cdd41b68d0e08f5ba29e4a8741b60fe0f8c884a7dad0b2e0a504 -->
 <genxml unit="tl16pir552" prefix="TL16PIR552" title="TI TL16PIR552 dual UART and IEEE 1284 parallel port, parallel-port register contract (Fuel and Origin 200 board part)" from="TI TL16PIR552 datasheet, SLLS222A (December 1995, revised August 1996)">
   <doc>The parallel-port block of the TI TL16PIR552, the part marked on a revision B Fuel system board and on an Origin 200 system board. The registers are selected by three address bits and a chip select, and what an address holds depends on the mode in the ECR register, so each mode's view of the same address is its own space. Grades say how each item was derived: established means the TI datasheet states it, inferred means a reading of the datasheet's own list of bits or a reasoned extension, and unknown means the sources do not settle it. The UART channels are not described here. Fuel's wiring of this part to the IOC3, its address decode, its interrupt routing and its DMA connection are not established by these sources and are not listed. Reset values are unknown except where the datasheet states them.</doc>
   <space name="ppcs" unit="byte"/>
@@ -69,10 +69,12 @@
     <field name="select_in" start="4" size="1" type="uint" grade="established"/>
     <field name="fault" start="3" size="1" type="uint" grade="established"/>
     <field name="print_intr" start="2" size="1" type="uint" grade="established"/>
+    <field name="reserved_1" start="1" size="1" type="uint" grade="established"/>
     <field name="timeout" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DCR" size="1" grade="established" register="yes" offset="0x2" access="rw" space="ppcs" reset="0xc0">
     <doc>Parallel control register.</doc>
+    <field name="reserved_high" start="6" size="2" type="uint" grade="established"/>
     <field name="direction" start="5" size="1" type="uint" grade="established"/>
     <field name="irq_on_ack" start="4" size="1" type="uint" grade="established"/>
     <field name="select_ctl" start="3" size="1" type="uint" grade="established"/>
