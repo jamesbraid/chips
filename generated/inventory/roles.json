@@ -294,7 +294,7 @@
 "DP83843_PCSR_OFFSET":["rw space mii reset unknown"],
 "DP83843_PHYCTRL_OFFSET":["rw space mii reset unknown"],
 "DP8572A":["both parts power up with the oscillator fail flag set and the start bit clear and the rest random but the a s random mode byte can have bit # set and bits # # anything", "the hp # schematic r indigo sheet # names the clock dp a u # # khz crystal y battery pin id sent to the hpc s sheet"],
-"DP8573A":["dp a dp the indigo rtc the tod clock the battery clock the nvram clock chip the part behind hpc at id", "established is a data sheet page software expectation is what a shipped object the public irix source or a public driver does read in full inferred is reasoned unknown is unsettled", "the indigo ip with a dp a per its schematic"],
+"DP8573A":["dp a dp the indigo rtc the tod clock the battery clock the nvram clock chip the part behind hpc at id", "established is a data sheet page or a shipped object or the public irix source read in full the grades in id use it that way", "the indigo ip with a dp a per its schematic"],
 "DP8573A_CMP_DAY_OF_MONTH_OFFSET":["rw space dp a common reset unknown established"],
 "DP8573A_CMP_DAY_OF_WEEK_OFFSET":["rw space dp a common reset unknown established"],
 "DP8573A_CMP_HOURS_OFFSET":["rw space dp a common reset unknown established"],

@@ -8,14 +8,15 @@ the generated reference is [`registers.md`](registers.md). This page holds what 
 how software reaches it, what the shipped IP20 PROM and kernel do with it, and what a model must provide for the PROM to get past
 its clock check.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** is a data sheet page, **software expectation** is what a shipped object, the
-public IRIX source or a public driver does (read in full), **inferred** is reasoned, **unknown** is unsettled. Nothing was measured on a board.
+Labels follow [AGENTS.md](../../AGENTS.md): **established** is a data sheet page, or a shipped object or the public IRIX source read in full (the grades in `registers.toml` use it that way);
+**inferred** is reasoned; **unknown** is unsettled. Prose also tags a fact **software expectation** when it states what shipped software does rather than what the chip does; such a fact is established by the
+reading, and its toml grade is `established`. Nothing was measured on a board.
 
 Also called: DP8572A, DP8573, "the Indigo RTC", "the TOD clock", "the battery clock", "the NVRAM clock chip" (the part behind HPC1 at `0x1fb80e00`).
 
 ## Which part (software expectation for the software contract, unknown for the board)
 
-The brief for this unit said DP8572A. The evidence says the software contract is the **DP8573A**:
+The software contract is the **DP8573A**, although the R3000 board's schematic names a DP8572A:
 
 - The shipped clock header and structure are named for the 8573 (`dp8573clk.h`, `struct dp8573_clk`), as are the PROM library
   routines. Two kernel comments say "dp8572/8573" without choosing. NetBSD's clock driver for IP12 and IP20 includes `dp8573areg.h`.
@@ -216,8 +217,7 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 ## IP12 and 4.0.5G
 
 - **IP12.** The IP12 PROM 070-8086-002 (filed as the 4D/35 image in [references/prom-images.md](../../references/prom-images.md); whether it also served the R3000 Indigo is unknown) (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
-  time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. Inferred for the PROM: the routine was
-  read for the register sequence only, not in full. NetBSD uses the same window and lane for both boards.
+  time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. The IP12 PROM routine is read in full in the last bullet of this list. NetBSD uses the same window and lane for both boards.
 - **IP12 kernel (software expectation, 2026-11-23 review).** The IRIX 5.3 IP12 kernel's clock routine (`_clock_func`, `kernel.o 0x4e14`, read in full) reaches the chip with 32-bit word loads and stores (`lw`/`sw`) at `0x1fb80e00 + 4n`, the same width the IP20 PROM and kernel use
   (see "Software mixes access widths" above). Read data is truncated to the low byte (`sb` of each word, `andi 0xff` on the status return) and written values are byte values widened to words. Register 0 is changed with a word read-modify-write (`|= 0x40`), so the upper
   bytes of a word read are written back and must be harmless, as on IP20. This settles the access width the R3000 board's software uses; the byte lane (`4n+3`) is still NetBSD's and the shared layout's, not something this routine shows.
@@ -335,7 +335,7 @@ Wrong, fixed in the review commit: (1) the register-select bit is set by read-mo
 
 Added: the 12/24-hour bit 2 conflict (data sheet and NetBSD's code agree: set means 12-hour; only NetBSD's header comment says otherwise; IRIX leaves it clear); the ready wait's first command is START STOP UNIT; the IP12 image has no tod-clock messages.
 
-Grades: the sentence "a million polling reads take far longer than 10 ms of emulated time" is inferred, not measured. At the R4000's clock the loop is about seven instructions per read, so it holds. Under a host-time virtual clock without instruction counting it depends on how fast the emulator serves an uncached register read, so the model's tick source should be the clock the guest's polling advances, and a qtest should check that the hundredths byte changes within 1,000,000 reads. Unverified: the IP12 routine at `0xbfc0b80c` beyond its read path and the upper 24 bits of a word read.
+Grades: the sentence "a million polling reads take far longer than 10 ms of emulated time" is inferred, not measured. At the R4000's clock the loop is about seven instructions per read, so it holds. Under a host-time virtual clock without instruction counting it depends on how fast the emulator serves an uncached register read, so the model's tick source should be the clock the guest's polling advances, and a qtest should check that the hundredths byte changes within 1,000,000 reads. The IP12 routine at `0xbfc0b80c` was read beyond its read path later (see "IP12 and 4.0.5G"); what the upper 24 bits of a word read return stays unknown.
 
 ## Behaviour checklist
 
