@@ -48,9 +48,10 @@ bytes or listings are in this page.
 | Fact | Value | Grade |
 |---|---|---|
 | Marketing name | "OCTANE Digital Video" option (the guide's title and the `impactvideo` product description, "IMPACT Video Execution Environment"); the Usenet question about the board's other name asks whether it is the "D9-OCT-DIGVID" option and is unanswered in the corpus | E (guide, product), U (the order code D9-OCT-DIGVID) |
-| Board name in `hinv -m` | `GALILEO15 Board: part 030-0931-003 rev C` (two public posts, same board). The graphics board beside it prints `GM20 Board: part 030-0957-003 rev H` | E (captures, one board) |
+| Board name in `hinv -m` | `GALILEO15 Board: part 030-0931-003 rev C` (two public posts, same board). The project's archive of public `hinv -mv` listings (2026-12-17) adds three Octane listings: `030-0931-003` rev C with `Digital Video: unit 1, revision 4.2`, and `030-0931-004` rev C (two boards) with `revision 5.2`, all with `TMI: revision 2, CSC: revision 1`. The graphics board beside it prints `GM20 Board: part 030-0957-003 rev H` in the first post and `MOT20` at port 12 in the three archive listings | observed (captures; five boards) |
+| Location in `hinv -mv` | `/hw/node/xtalk/11` in all three archive listings, with the graphics board (`MOT20`, `Graphics board: EMXI`) at `/hw/node/xtalk/12`. The board's own widget is therefore Crossbow port 11. An older IDE-miniroot listing prints `GIO Bus: GALILEO15 (11)` | observed |
 | Chip family name | The driver's sysgen files and strings call it "Galileo 1.5" (`srv: ... video driver (Galileo 1.5)`). The ASICs on the board that the driver addresses are named by the driver as VGI1 (DMA engine), CC1, CSC, AB (alpha blender) and TMI (texture/video map interface) | E (names), U (which are SGI ASICs, FPGAs or third-party parts) |
-| Attach | A board in **slot B** of the Octane **XIO module** (the four-slot tray; graphics in slot A, or A and D), tied to the graphics board in slot A by **flex cables**, with a daughterboard on the video board. Software reaches it two ways: **registers** through the graphics board (HQ4, the ImpactSR family; see 2.3) and **DMA and interrupts** through a **Bridge widget in GIO mode** (which Bridge widget it hangs from is inferred) | E (guide for slots and cables; driver for the two paths) |
+| Attach | A board in **slot B** of the Octane **XIO module** (the four-slot tray; graphics in slot A, or A and D), tied to the graphics board in slot A by **flex cables**, with a daughterboard on the video board. Software reaches it two ways: **registers** through the graphics board (HQ4, the ImpactSR family; see 2.3) and **DMA and interrupts** through a **Bridge widget in GIO mode** (that this Bridge is the board's own widget, Crossbow port 11, is inferred from the location row below) | E (guide for slots and cables; driver for the two paths) |
 | Widget behind the GIO path | `giobr_init` registers for crosstalk part `0xc002`, manufacturer 54: the same identification as the PCI Bridge. `giobr_attach` accepts it only when widget status bit 5 is **clear** (GIO mode); the PCI attach path refuses a Bridge part whose bit 5 is clear, so the two drivers split one part number by mode ([bridge](../bridge/README.md)). That this Bridge sits on the XIO module beside slot B, rather than on the graphics board, is I | E |
 | Kernel driver | sysgen module **`srv`**, prefix `srv_`, flags `soc`, objects in `usr/cpu/sysgen/IP30boot/srv.a`, shipped by the `impactvideo.sw.eoe` subsystem, **not** in the IRIX base. Its `master.d` and `mtune` names: `gal15itimeout`, `srv_ignore_2vgi1`, `srv_ignore_vgi1_warning`, `srv_reset_delay`, `srv_check_for_missing_interrupt`, `csc_reset_delay`, `i2c_reset_delay`, `srv_poolsize` (default 50 MiB), `srv_number_of_pools` (default 2) | E |
 | Driver for the Indigo2 sibling | `mgv` (`IP22boot/mgv.a`, `IP28boot/mgv.a`, prefix `mgv_`), a GIO-bus driver with fixed vectors at `0x1f400000` and `0x1f600000`. It is the same video board generation on a different host | E |
@@ -74,7 +75,7 @@ All of this is `srv_main.o`, read in full (`_gameraProbeVideo`, `_srvProbeVideo`
 | Product id | `_srv_init` stores the value 17 (`0x11`) as the board's product id and the probe below expects the same value | E |
 | Presence probe | `_srvProbeVideo` calls `_gameraProbeVideo`, which for each of two graphics-board records (`MgrasBoards`) writes `0x4210` to graphics register base + `0x61000`, then reads one byte at base + `0x70008` and requires `0x11`. On a match it records the graphics base and the HQ4 revision (a byte of the graphics record). Without a match the driver prints `No SpeedRacer Pro Video (srv)` and fails | E |
 | PIO windows | `srv_attach` calls `giobr_bridge_config`, then `gioio_piotrans_addr(conn, 0, 0, 0, 0x400000)`: **4 MiB** at GIO slot 0, which is the VGI1 register file. When `srv_ignore_2vgi1` is 0 it also maps **2 MiB** at slot 1 (second VGI1). The default is 1 (ignore) | E |
-| Per-board record | A 9,504-byte record is allocated; board name `mgv` is copied in at +8; locks, sync variables and eight small tables (sizes 39, 129, 38, 20, 6, 172, 15, 15, 15 bytes) are set up | E |
+| Per-board record | A 9,504-byte record is allocated; board name `mgv` is copied in at +8; locks, sync variables and small tables (sizes 39, 129, 38, 20, 6, 172, 15, 15, 15 bytes) are set up | E |
 | Registers, one-time init | `srv_init_regs`: `_srv_reset` (below), then `_srv_init_edh`, `_srv_input_standard_detection`, `_srv_init_xpoint`, `_srv_init_videoin`, `_srv_init_videoout`, `_srv_init_genlock`, `_srv_init_CC`, `_srv_init_AB`, `_srv_init_CSC`, `_srv_init_TMI`, `_srv_init_cc1_io`, `_srv_setup_srv_bd`, `_srv_init_CC1Int`, `srv_gio_dma_init` (with mode 6), `_srv_init_i2c` | E (order), U (the values) |
 | Hang-off | `ksync_attach` registers the board with the kitchen-sync (framelock) layer; `idbg` commands `srv`, `srvintrlog`, `srvlog`, `srvpcc`, `srvpdrb`, `srvvgi1`, `srvvgi1d` | E |
 | Low memory | After init, if installed memory is above 1.5 GiB (`0x18000` pages, 16 KiB), the driver reserves `srv_number_of_pools * srv_poolsize` bytes of low memory with `srv_grab_lomem`; failure prints `Can't load srv driver:not enough low memory` and returns 12. The board's DMA reaches only low memory | E |
@@ -157,8 +158,7 @@ carries `dma_start`, `dma_end`, `status`, type, `msc`, two `ust` and `seq` pairs
 count; a **channel** carries `setup`, `status`, `int_enab`, `trig`, `h_param`, `v_param`, `stride`, `data_adr` and
 `desc_adr`. Buffers come from the digital-media streaming layer (`dms_*`) and are pinned (`userdma`, `kvtophys`),
 the GIO-side address comes from `gioio_dmatrans_addr`, and cache handling uses `cache_operation` plus the
-`srv_coherency_war` and `_heart_invalidate_war` switches. The byte layout of a descriptor entry, the register offsets
-and the burst-length controls (`SRV_VGI1_READ_BURSTLEN`, `SRV_VGI1_WRITE_BURSTLEN` in `mgv.so`) are **U** in this section; sections 14.1 and 19.3 and the [register map](srv-register-map.md) decode the register offsets and the channel words later, and the entry byte layout and the burst controls remain U.
+`srv_coherency_war` and `_heart_invalidate_war` switches. The register offsets and the channel words are decoded in sections 14.1 and 19.3 and the [register map](srv-register-map.md); 19.3 gives the descriptor entry the driver writes (a page address and a last-entry marker in bits 35:32), and what the board does with each field is **U**. The burst-length controls (`SRV_VGI1_READ_BURSTLEN`, `SRV_VGI1_WRITE_BURSTLEN` in `mgv.so`) remain **U**.
 
 ### 2.6 FPGA and microcode loading
 
@@ -180,7 +180,7 @@ board events. `srv_ioctl` (read in full) dispatches by command word:
 | `0x76640002` (`VID_GETBOARDINFO`) | argument block `{int index; u32 buffer; u32 length}` (12 bytes for an n32 caller, widened to 24 in the kernel); `copyout` of `min(length, 64)` bytes from per-board record +8 to the buffer; the ioctl's return value is the byte count | E |
 | `0x76640004` (`VID_ATTACH_BOARD`) | not a case of `srv_ioctl`; it falls to `srvPrivate`, which logs `srv_Private: Invalid ioctl` at note level and **returns 0**. Every command the driver does not know therefore succeeds | E |
 | `0x7664000a` | initialise the board: `srvInitialize` calls `srv_reset(board, 0)`, which writes CC indirect register 38 and re-runs `srv_init_regs` (the register sequence of 2.1) | E |
-| `0x6d67....` ("mg", 71 distinct sites in `mgv.so`) | the board's private commands: get and set config, window, mux select, CC1, CLUT load and read, digital in and out control, TMI control, key and effect read and write, auto-wipe, genlock and ksync control, EDH, trigger setup and wait, `PutFrame`, MSC and UST read, event queue and poll select, register read and write (`MGV_GETREG`, `MGV_SETREG`), VGI1 setup, DMA and unsetup, diagnostics | E (names), U (numbers and structures) |
+| `0x6d67....` ("mg", 71 distinct sites in `mgv.so`) | the board's private commands: get and set config, window, mux select, CC1, CLUT load and read, digital in and out control, TMI control, key and effect read and write, auto-wipe, genlock and ksync control, EDH, trigger setup and wait, `PutFrame`, MSC and UST read, event queue and poll select, register read and write (`MGV_GETREG`, `MGV_SETREG`), VGI1 setup, DMA and unsetup, diagnostics | E (names; the numbers are in 8.1 and 10.3), U (structures) |
 | `0x6b73....` ("ks") | kitchen-sync (framelock) controls | E |
 
 ## 3. What the Digital Video layer needs
@@ -218,28 +218,19 @@ The Discreet DL layer is read in section 9.
 
 | Unknown | Size | Route |
 |---|---|---|
-| VGI1 reset values and the meaning of the setup-word and status fields | the whole DMA contract; needed only to run video. Offsets, widths and the descriptor entry layout are decoded (sections 11, 14, 19.2, 19.3) | the reset values need a read-only capture of the board after power-on; the field meanings need a capturing board or the VGI1 chip documentation; neither is held |
-| What the HQ4 DCB window is, and the HQ4 revision byte the video driver reads | needed to answer the probe | the HQ4 graphics datasheet; read `mgras` init and `_srv_init_dcbctrl` callers; small |
-| Meaning of GAL direct 2 and 3, indirect 38, 147 and the other init values | needed for a faithful reset | the init routines are small; list every constant and map to the ioctl names; small |
+| VGI1 reset values and the meaning of the setup-word and status fields | the whole DMA contract; needed only to run video. Offsets, widths and the descriptor entry layout are decoded (sections 11, 14, 19.2, 19.3); the setup-word bits are in 20.4 and the status fields in 16.1 | the reset values need a read-only capture of the board after power-on; what the chip does with each field needs a capturing board or the VGI1 chip documentation; neither is held |
+| What the HQ4 DCB window is, and the HQ4 revision byte the video driver reads | answered in 8.3: the probe contract, the DCB address decode and the revision byte's effect | the chip-side meaning of each DCB block needs the HQ4 datasheet or a capture |
+| Meaning of GAL direct 2 and 3, indirect 38, 147 and the other init values | needed for a faithful reset. 2.1 gives the reset order; 10.4 gives the values written per block; the roles of the registers stay U | the init routines are small; a board capture or the Galileo documentation would give each register's role |
 | Which signal on the board raises each interrupt line | needed for events. The status registers and bits the handlers read are decoded (sections 14.3, 16.1, 18.2) | a board capture or schematic; not held |
-| What `0x6d67....` ioctl numbers are, and their argument structs | needed for any control beyond count and info | extract `vl_mgv.h`; match to `mgv.so` call sites; small |
-| What `/dev/graphics` info `mgv.so` needs | needed for enumeration on real IRIX | read `mgv.so` `mgvQueryXdevSource` and the `vs:` strings' routine; small |
-| What the Discreet layer calls | scope of the target | locate the named Flame, Flint and Smoke installers (section 4), then read their video library imports against `libvl` and `/dev/mgv`; small once held |
+| The argument structs of the `0x6d67....` ioctls | needed for any control beyond count and info. The numbers are in 8.1 and the handler per number in 10.3; the structs are U for most commands | extract `vl_mgv.h` from the `impactvideo` overlay, or read each handler's argument use in `srv.a` |
+| What `/dev/graphics` info `mgv.so` needs | answered in 8.2 and 13 | |
+| What the Discreet layer calls | answered in sections 9 and 10; Flame 7.0 and Smoke 4.0.3 are not read | read the other Discreet versions' video imports against `libvl` and `/dev/mgv` |
 | Flex-cable function; DV daughterboard role; GIO slot assignment on the XIO module | background | not needed for a software model; settle only if a capture exists |
-| Widget number the XIO module takes on an Octane | needed for `hinv -mv` location | a published `hinv -mv` capture with the option; none held |
+| Widget number the XIO module takes on an Octane | answered: Crossbow port 11 in three archived `hinv -mv` listings (section 1) | |
 
-## 6. Plan (passes 1 to 4 done in section 8; kept for the record)
+## 6. Plan
 
-Smallest set that makes a board that is present, enumerates and opens:
-
-1. **Extract `vl_mgv.h` and `vl_impact.h`** from the overlays and tabulate the `0x6d67` commands against `mgv.so`
-   (small, no disassembly of the driver). This gives the ioctl numbers and structure sizes.
-2. **Read `mgv.so` `mgvBind`, `mgvQueryXdevSource` and the open path** to the point where it declares a device found,
-   and record exactly what `/dev/graphics` and `/dev/mgv` must return (small).
-3. **Read the HQ4 side** (`MgrasBoards`, the DCB window and the revision byte) with the graphics-architecture owners,
-   so the probe write to `0x61000` and the read of `0x70008` can be modelled (small).
-4. **Decide the model boundary** (section 7) and write the qtest-style contract for count, info and init only.
-5. Later, for running video: the VGI1 pass (2.2 path B, 2.5), then the interrupt pass (2.4), then the long ioctl set.
+The four planned passes are done: sections 8 to 22 hold their results. What is still unknown is in section 5.
 
 ## 7. Verdict
 
@@ -247,17 +238,17 @@ A "present, enumerates, opens" model is **reachable from what is shipped**, and 
 three fixed ioctls (count, info, init), a character device `srv` in the hardware graph, and the probe contract against
 the graphics board. The hard coupling is that the board is addressed **through the ImpactSR graphics board's DCB window
 and through a GIO-mode Bridge widget on the XIO module**, so the work belongs with the graphics model and the XIO
-module model rather than as a standalone widget. Real video (DMA, interrupts, the other 70-odd private commands) is
-unmapped (section 5) and should wait. The Discreet requirement beyond VL has not been read. This is I, not E: it rests
+module model rather than as a standalone widget. Real video (DMA, interrupts, the other 70-odd private commands) is mapped in sections 9 to 22 at the level of
+what the driver writes and expects; what each field does on the board is unknown (section 5). This is I, not E: it rests
 on the 6.5.30 and early 6.5 drivers and the VL module, not on a run.
 
 ## 8. Present, enumerates, opens: the model contract
 
 What a QEMU model must present so that **unmodelled IRIX 6.5.30 `srv.a` and `mgv.so` attach, enumerate and open**,
 and `videod` lists the board. The device node, the three ioctls and the hinv line are produced by the unmodified guest
-driver; the model supplies hardware only. Graded as in the rest of this page. Passes 1 to 3 of the plan are folded in.
+driver; the model supplies hardware only. Graded as in the rest of this page.
 
-### 8.1 Ioctl numbers (pass 1)
+### 8.1 Ioctl numbers
 
 The programmer's-guide header names (`vl_mgv.h`, `vl_impact.h`) are not held (section 4); the `0x6d67....` numbers
 below are the immediates that precede an `ioctl` call in `mgv.so`, matched to the nearest exported function, so the
@@ -275,7 +266,7 @@ function column is approximate (E for the number, I for the attribution). The na
 
 `mgv.so` call sites also use `/dev/graphics` commands 101, 102 and 103 (8.2).
 
-### 8.2 What the open path requires (pass 2)
+### 8.2 What the open path requires
 
 `mgvDeviceInfo` (name `mgv`) names an init callback. It calls `RM_Open`, which reaches `SUPP_Open`, `MGV_OpenFD` and
 `MGV_FindResources` in `mgv.so`, read in full. Any failure returns nonzero and `videod` drops the module
@@ -299,7 +290,7 @@ floating-point value) and a flag at +53, then ioctl 103. Failure of any step pri
 Couldn't find gfx! Default to IMPACT on board 0`). The graphics driver is a separate model (section 2.3); it is not part
 of this contract. E. `/dev/opengl` is opened by `impact.so`, not `mgv.so`.
 
-### 8.3 The graphics-side coupling (pass 3)
+### 8.3 The graphics-side coupling
 
 Read in full: `_gameraProbeVideo`, `_srvProbeVideo`, `_srv_init_dcbctrl`, `_srv_reset` of `srv_main.o`/`srv_init.o`,
 `giobr.o`. The IMPACT graphics workspace's pages, which record the same HQ4 window from the graphics driver's side
@@ -422,7 +413,7 @@ traced: I.
 
 ## 10. Start-up path: from the Discreet layer to the DCB registers
 
-Pass 5. Companion table of every register access, bit by bit: [srv-register-map.md](srv-register-map.md). Grades as
+Companion table of every register access, bit by bit: [srv-register-map.md](srv-register-map.md). Grades as
 above (E read in full, I reasoned, U unknown). Kernel objects are the 6.5.30 `impactvideo` overlay's `srv.a` and
 `mgv.so`; the held Discreet guest disks carry **none of them** (10.1).
 
@@ -1299,7 +1290,7 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
   and Smoke 4.0.3 not read.
 - The programmer's-guide headers `vl_mgv.h` and `vl_impact.h` are not held, so the `0x6d67....` ioctl structures are not
   decoded.
-- No `hinv -mv` capture with a widget location for this board was found.
+- The widget location comes from three archived Octane listings (section 1); the board's own Bridge revision and widget part number are not printed by any of them.
 
 ## Behaviour checklist
 

@@ -21869,7 +21869,7 @@
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":106349,"section":"7. The VBOB link (DM2)","state":"To do"}
 {"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":106355,"section":"6. What each consumer reads or needs","state":"To do"}
 {"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":106356,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
-{"doc":"devices/octane-pci-module/README.md#limits-software-sees-and-what-irix-and-the-prom-show","grade":"understood","row":106360,"section":"Limits software sees, and what IRIX and the PROM show","state":"Done"}
+{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"understood","row":106360,"section":"1. Identity","state":"Done"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":106361,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":106363,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":106364,"section":"ARC system parameter block and call table (established)","state":"To do"}
