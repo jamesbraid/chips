@@ -5,7 +5,7 @@ settled parts are on [the GIO page](../platforms/ip20/gio.md) and [the board pag
 
 Status: **unknown** for everything below.
 
-- **Whether the real MC faults on a read of the graphics window with no board.** The PROM path is traced (review 2026-11-23, [GIO page](../platforms/ip20/gio.md#graphics-boards-no-product-id-probed-by-touching-the-board)):
+- **Whether the real MC faults on a read of the graphics window with no board.** The PROM path is traced ([GIO page](../platforms/ip20/gio.md#graphics-boards-no-product-id-probed-by-touching-the-board)):
   both PROMs probe with plain loads, no no-fault jump is set, and a data bus error would stop the PROM, yet no-graphics is a designed result.
   The common LG1 fit reads the GR2 address first, so a non-answering window read most likely completes without an exception
   (**inferred**). Still unknown: whether the MC latches `gio_err_stat.time` and raises its interrupt for it, and how option slots differ.

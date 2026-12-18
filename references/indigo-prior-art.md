@@ -5,7 +5,7 @@ A survey for the SGI Indigo in both generations, IP12 (R3000) and IP20 (R4000), 
 parts. It lists what other people already did, what we hold, and what is still open, then proposes an order of work.
 It sits beside [indigo-challenge-era-holdings.md](indigo-challenge-era-holdings.md), which lists documents and PROM
 images for the whole early 1990s family; this page adds the code, schematics, specifications and graphics material that page
-missed, and corrects some "not held" lines in earlier pages (see "Corrections" below).
+missed, and notes where other pages say "not held" for material this page finds (see "Other pages' holdings lines" below).
 
 Nothing here was verified on hardware. Grades are the surveyor's judgement of a source's usefulness, not a review.
 Restricted vendor-source hits turned up in several Library searches (the DS1286 clock headers, the system generation
@@ -237,7 +237,7 @@ Where prior art makes RE unnecessary: Seeq 8003 frame format and register set, W
 operation, Linux and NetBSD hardware-independent glue. Where it does not: HPC1, LG1, all of GR2, and everything about IP12's
 board glue beyond the schematic.
 
-## Corrections to earlier pages
+## Other pages' holdings lines
 
 - [indigo-challenge-era-holdings.md](indigo-challenge-era-holdings.md) lists the MC chip specification as not held. A
   specification for the Indy-generation MC is held (see section 4); whether it fits the IP20 revision is open. The HPC3

@@ -2,7 +2,7 @@
 
 This page lists the published documents that a search for chip-level documentation of the multi-node SGI parts (Origin 2000 Hub and router, Origin 3000 Bedrock and router, SN1 Synergy, SHub) identified, with what each covers; it is a bibliography and makes no claim beyond it.
 
-Entries are cited by number, title, author and year. The identification came from a prior search note; the documents were not re-opened for this page (carried from a prior note; not re-read here). Documents already cited elsewhere in this repository are skipped: the IP27 PROM Technical Manual `108-0170-001`, the Origin and Onyx2 Programmer's Reference `007-3410-001` and Theory of Operations `007-3439-002`, the Origin 3000 architecture manual `108-0240-002`, the field-diagnostics manuals `108-0263-002`, `108-0264-004` and `108-0286-005`, the Altix driver guide `007-4520`, and the Altix guides listed under [the SN2 manuals](INDEX.md#sgi-manuals-for-the-sn2-machines-altix-and-prism). Linux patent and driver sources are in [the published-sources list](published-sources.md).
+Entries are cited by number, title, author and year. The identification comes from a September 2026 search note; the documents were not re-opened for this page. Documents already cited elsewhere in this repository are skipped: the IP27 PROM Technical Manual `108-0170-001`, the Origin and Onyx2 Programmer's Reference `007-3410-001` and Theory of Operations `007-3439-002`, the Origin 3000 architecture manual `108-0240-002`, the field-diagnostics manuals `108-0263-002`, `108-0264-004` and `108-0286-005`, the Altix driver guide `007-4520`, and the Altix guides listed under [the SN2 manuals](INDEX.md#sgi-manuals-for-the-sn2-machines-altix-and-prism). Linux patent and driver sources are in [the published-sources list](published-sources.md).
 
 A patent states a designer's intent, not a register layout, and the mapping of a patent to a particular chip is stated only where the patent names it; the others are an inference from filing date, owner and inventors.
 
@@ -77,7 +77,7 @@ All are US patents of SGI inventors unless stated. "Names" says whether the pate
 | US6839820, US7464115, US8239566, US8036247, US8407424 | Later memory-access, synchronisation, NACK-fairness, clock and hierarchical-directory mechanisms | No programming contract |
 | US9252812 (SGI International) | Later NUMAlink serial encoding | Lineage only; not SN0 or SN1 evidence |
 
-Three earlier attributions were wrong and are not evidence for XBow: US5530814 and US5734334 are generic crossbar patents of another company, and US6628662 is prior art of a third. US7133958 is an unrelated device patent.
+Three attributions that appear in older notes are wrong and are not evidence for XBow: US5530814 and US5734334 are generic crossbar patents of another company, and US6628662 is prior art of a third. US7133958 is an unrelated device patent.
 
 ## Named in public sources and not found
 
@@ -87,4 +87,4 @@ These names show that the documents existed; no public copy was found. Routes tr
 
 ## Sources
 
-- Prior search note of September 2026 (carried; not re-opened here). Patents by number; papers by title, venue and year as listed.
+- Search note of September 2026 (not re-opened here). Patents by number; papers by title, venue and year as listed.

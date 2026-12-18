@@ -1543,7 +1543,7 @@ These are questions for the scope list; nothing here changes `tools/config/inven
   router (`kf_router_analyze`), and `sn0_fru_io.o` imports `pciio_error_extract`. Candidates for the keep list.
 - The I2C bus master (`i2c.o`) is listed under rule 3. It is the I2C master on the node's bus, and the scope text
   keeps controller objects on the same buses. The ELSC controller object `elsc.o` calls these routines and is also
-  listed under rule 3; the [chip-driver page](binaries-scope-chip-drivers.md) flags it for the same review. Candidates
+  listed under rule 3; the [chip-driver page](binaries-scope-chip-drivers.md) flags it for the same follow-up. Candidates
   for the keep list.
 - The parallel-port driver (`ecpplp.o`) is listed under rule 4, which removes drivers that do not drive a system ASIC.
   It imports `ioc3_intr_connect`, `ioc3_subdev_enabled` and `ioc3_write_ireg`, so it drives the IOC3 parallel port. The

@@ -225,11 +225,11 @@ the IP35 class. It is not the Challenge IO4 board.
 - Extreme graphics board technical reference. Only the upgrade instructions are held.
 - VGX and VGXT manuals. None held.
 - RealityEngine (RE1) field and hardware guides, including the RM and DG boards and the GE geometry engines. Only the upgrade instructions and the connector figure are held.
-- Public driver or microcode documentation for any of the graphics boards in this section. None found in this pass.
+- Public driver or microcode documentation for any of the graphics boards in this section. None found in this search.
 
 ### Release notes
 
-- IRIX release notes for Indigo, Challenge and Onyx. Not found in this pass. The catalogue holds release notes for other products only.
+- IRIX release notes for Indigo, Challenge and Onyx. Not found in this search. The catalogue holds release notes for other products only.
 
 ## How this page was checked
 

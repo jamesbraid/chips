@@ -130,7 +130,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | Athena | (?) L1_BRICKTYPE_ATHENA, brick letter + (an FPGA-port brick with SA and Daytona) Note: no product named by the header<br>(?) L1 prints "Athena" (type +) | - | linux-sn2:arch/ia64/include/asm/sn/l1.h:35@641358e48ce9<br>firmware 6.5.30/l1.bin@4207108 | PUBLIC; mapping unsure |
 | BEAST | IPXX product defs with ODSY graphics<br>SN1 product name (IP33) | IP33, IPXX | irix-657m-src (IRIX product build definitions, line 18)<br>irix-657m-src (IRIX product build definitions, line 4) | RESTRICTED |
 | Blackjack | Indigo R4000 | IP20 | netbsd-src:sys/arch/sgimips/README.IPn@07004b2a9dac<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
-| Borg | Visual Workstation 540 Note: Product per wiki only; prior pass found 320/540 ambiguity | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
+| Borg | Visual Workstation 540 Note: Product per wiki only; an earlier audit found the 320/540 ambiguity | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
 | Carlsbad | Altix ICE 8200 | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
 | Carlsbad 2 | Altix ICE 8400 | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
 | Carlsbad 3 | ICE X | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
@@ -1013,12 +1013,12 @@ chips-repo row that listed an Everest memory-bus ASIC set (CC, A, D, EPC) whose 
   odsy 23bc3a0, crime 13dc0be, gr2 b47e9b4 and gr4 433bc0c (both the origami-re branch), newport 1496704, cobalt 93b5273,
   voyager fcaf7d3, stonewire 46604d3. Top-level pages (README, AGENTS, COVERAGE, device and platform indexes) and the L1 brick
   tables in sysco and chips, plus a word search for each seed name.
-- **Resolution pass (2026-11-27):** thirteen conflicts were rechecked. It read the shipped IRIX 6.5 base and 6.5.30 media
+- **Conflict recheck (2026-11-27):** thirteen conflicts were rechecked. It read the shipped IRIX 6.5 base and 6.5.30 media
   (headers, kernel objects, the `topology` script, install tables, Insight books), the L1 and IP35 PROM firmware, the
   IRIX 6.5.5 and 6.5.7 source for each name, SGI parts catalog HMM-408-B and the manuals cited in the rows, the SGI
   Hardware Developer Handbook and O2 chip specifications, Usenet, and a few public web pages fetched live (The Register,
   a Hacker News thread, Wikipedia).
-- **Kernel and driver strings pass:** printable strings of 3,862 shipped kernel and driver objects under
+- **Kernel and driver strings:** printable strings of 3,862 shipped kernel and driver objects under
   `usr/cpu/sysgen/IP19boot`, `IP20boot`, `IP21boot`, `IP22boot`, `IP25boot`, `IP26boot`, `IP27boot`, `IP28boot`, `IP30boot`,
   `IP32boot` and `IP35boot` of the IRIX 6.5 base and 6.5.30 media, an IRIX 6.4 Origin, Onyx2 and Octane image, and a few
   patch and miniroot kernels. Candidates were IPnn numbers, upper-case and CamelCase tokens of three to twelve characters
@@ -1027,7 +1027,7 @@ chips-repo row that listed an Everest memory-bus ASIC set (CC, A, D, EPC) whose 
   (7 already listed; sources added to those rows), 5 MIPS CPU parts, 4 CPU-board suffix strings, 4 third-party chip parts
   (UART, SCSI, PCI bridge), IndyCam, XVM, IP11, SN00 and 10 unsure. SN00, DANG and DCD2 are added; the rest are rejected
   or left open under Gaps.
-- **IRIX source pass:** the 6.5.7 tree and the 6.5.5 `m` tree, compared with the names already here. It returned 19 new
+- **IRIX source:** the 6.5.7 tree and the 6.5.5 `m` tree, compared with the names already here. It returned 19 new
   candidate names and 140 further source lines for names already listed. IP4G, IP23, SNC and XBOX are added. The others
   are rejected: IP3 and IP8 (interrupt-pending bit names), IP22s (a plural), `ip30` (a lower-case alias), Onyx, Octane,
   Origin and Origin2000 (marketing names), SASH, DMON, SYMMON, CVIEW, GN and GR_SN (program and tool names), SNET (a kernel
@@ -1037,30 +1037,30 @@ chips-repo row that listed an Everest memory-bus ASIC set (CC, A, D, EPC) whose 
 
 ## Gaps
 
-- Coverage of the two full passes is described under What was searched. The IRIX source pass lists each candidate with a
+- Coverage of the two full searches is described under What was searched. The IRIX source search lists each candidate with a
   path and line, but its method is not recorded, so this page does not claim every file was read; a name that appears only
-  in a file that pass did not match is still missing. The kernel and driver strings pass covers only the objects under
+  in a file that search did not match is still missing. The kernel and driver strings search covers only the objects under
   `usr/cpu/sysgen/*boot` named there. It did not cover the `unix` images outside those trees, the graphics libraries
   (`libgd`, `libGL`), the IRIX books and man pages, or `gfxinfo` (not found at its install path). `hinv` was read for
   hardware names and skipped for disk, tape and SCSI vendor names.
 - The RE repositories were read at top level and through the L1 brick tables; their several hundred device and software
   pages were searched for the seed names only. Chip block names in graphics repositories (HQ2, RE3, GE11 and the like) are
   included from their top-level pages; the full per-chip register lists are not. The kudzu, crime, cobalt, newport and gr2
-  repositories were not searched for the resolution pass's names.
-- No accepted codename rests only on an untraced audit page now: the 26 names that did (AV1 / AV2, BAU, Cad Duo, CMAP, CrayLink, DG, DM2, DM3, DM8, FCI, FireGL, HIO, IA / ID, NUMAlink 3, NUMAlink 5, 6, 7, Octane Digital Video, Octane PCI module, RA, REX1, RM, RSS, S1, TE1, TRAM, VCAM, VM2) are chip, board or product names listed under Other names, by kind.
+  repositories were not searched for the conflict recheck's names.
+- No accepted codename rests only on an untraced audit page: the 26 names that did (AV1 / AV2, BAU, Cad Duo, CMAP, CrayLink, DG, DM2, DM3, DM8, FCI, FireGL, HIO, IA / ID, NUMAlink 3, NUMAlink 5, 6, 7, Octane Digital Video, Octane PCI module, RA, REX1, RM, RSS, S1, TE1, TRAM, VCAM, VM2) are chip, board or product names listed under Other names, by kind.
 - Wiki rows for the Altix ICE and UV IP numbers (IP83 to IP119) have the Wiki as their only source.
 - Most rows rest on captured copies of the Wiki and sgistuff pages. The sgistuff graphics pages, SGI Depot and the mail
   archives beyond public-inbox hits were not read.
-- Left open from the kernel strings pass: HIP1, HIP1A, HIP1B and HIP2. HIP1A and HIP1B sit in a table of Everest I/O
+- Left open from the kernel strings search: HIP1, HIP1A, HIP1B and HIP2. HIP1A and HIP1B sit in a table of Everest I/O
   adapter names (beside EPC, Fchip and SCIP) in the IP19, IP21 and IP25 kernels, while `-DHIP1` and `-DHIP2` are build flags
   of the Kona graphics objects and a Kona driver message mentions a "HIP2 graphics fifo". The two readings (an Everest
   adapter, a Kona host-interface variant) conflict, so the names are not accepted. The strings NVRAM, UpdateBoardParams and
   IodsyCheckBoardPointer are generic or symbol names.
-- Left open by the IP35 and Altix pass: no codename was found for the Altix 3000 (IP41), the Altix 3700 as a whole, the Origin 3000
+- Left open by the IP35 and Altix search: no codename was found for the Altix 3000 (IP41), the Altix 3700 as a whole, the Origin 3000
   C-brick node board or any brick letter itself (C, R, I, IX, P, PX, X, G, M, CR); what SN, Twister, TREX (beyond the R12000), Snowball,
   Rainier and Kcar abbreviate; which product the L1 types 8, 3, F, H, L and the Altix 4700 letters are; and whether the ARM L1 strings
   (compressed in the container) hold names the sysco readings did not list. The sgistuff and wiki code-name tables list Ultraviolet for the
-  Altix UV (IP93); it was not added because it is outside the IP35 and Altix 3000 pass.
+  Altix UV (IP93); it was not added because it is outside the IP35 and Altix 3000 search.
 - Seed names with no SGI use found: Whistler (Microsoft), Shamrock (vendor and place names only), Starpuft (the name is
   Stapuft), Cherokee (a power-supply vendor). Twibble occurs only as an unexplained string in the Visual Workstation
   firmware. Synergy is in the chips coverage audit only; it was not found in the SN directories of the public linux-sn2 tree.

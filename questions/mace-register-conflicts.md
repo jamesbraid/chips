@@ -13,8 +13,7 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   [`mace_pci`](../devices/mace_pci/registers.toml) `error_addr` is `r`. The census shows two stores to it in the `ide`
   diagnostic, and NetBSD writes 0 to it at attach (`pci_mace.c`), as does Linux's `mace_init` (`pci-ip32.c`). Both stores may be a discarded write or a clear that the
   page does not print. Route: read the two `ide` routines around those stores for what follows each write (a readback
-  would show whether the diagnostic expects it to clear). The earlier statement that no IRIX routine writes it was true
-  of the kernel only.
+  would show whether the diagnostic expects it to clear). No IRIX routine writes it outside the kernel: the statement that none does holds for the kernel only.
 - **Which polarity lights the LEDs.** The specification (table 54) and the public Linux header say bits 4 and 5 of
   [`mace_isa`](../devices/mace_isa/registers.toml) `misc` are active low: 0 lights the LED. The NetBSD header comments
   say 1 lights it. The kernel's LED routine stores bit 4 set and bit 5 clear for argument 0 and clears both bits for any
@@ -69,5 +68,5 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   the entry in [README.md](README.md) ("calendar-clock user RAM stride") holds the routes.
 
 Not an open conflict: the ring base register's reset. The merged unit gives it reset 0x1 from table 53 (bit 0 reset to
-one, the rest zero); the earlier crime unit left it unrecorded. The specification's reset column also gives the PCI
+one, the rest zero); the CRIME unit alone left it unrecorded. The specification's reset column also gives the PCI
 error flags 0x6 and the PCI control register 0, which the merge added.

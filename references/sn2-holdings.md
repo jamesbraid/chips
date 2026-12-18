@@ -40,8 +40,7 @@ Altix UV (x86): `arch/x86/include/asm/uv/uv_hub.h` and `uv_mmrs.h`, `arch/x86/pl
 has no UV5 section.
 
 Shipped binaries: SGI ProPack 4 and 6 ia64 kernels and modules, some with debug information
-([kudzu formats/xvm](https://github.com/jamesbraid/kudzu) reads one), and SGI's SN2 system firmware. Corrected on
-2026-11-14: an earlier version of this page said no Altix PROM was held. That came from a bounded search and was wrong.
+([kudzu formats/xvm](https://github.com/jamesbraid/kudzu) reads one), and SGI's SN2 system firmware (the PROM table below).
 
 ## System firmware
 

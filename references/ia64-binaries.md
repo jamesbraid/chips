@@ -48,7 +48,7 @@ Notes on the rows:
 We hold ProPack manuals (for example 007-3844-001, "SGI ProPack 1.2 for Linux -230 Edition Start Here"), other
 SGI manuals, and linux-ia64 list mail. It also holds IA-64 Linux installation media in its IRIX mirror tree: the ProPack 4
 SP3 CD1 to CD3 and QuickTransit 1.2 ISOs, found by our holdings ids in the media table, and the SLES 9 and SLES 11 ISOs
-from the same mirror. The earlier version of this page said our holdings held none of this. That was wrong: a search for
+from the same mirror. A search for
 "ProPack 4 SP3" on 2026-11-15 returned manuals and mail but not the ISOs, so a missed search does not prove absence. The
 We still hold no IA-64 kernel build outside those packages and no elilo or initrd outside the media.
 

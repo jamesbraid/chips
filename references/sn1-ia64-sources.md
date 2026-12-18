@@ -224,7 +224,7 @@ checked file by file.
 The table above covers only the v2.5 tree. The Linux/IA-64 project kept SGI's SN1 code in its own patch series, published
 at [kernel.org's ia64 ports directory](https://www.kernel.org/pub/linux/kernel/ports/ia64/). Each file is named for its
 base kernel and the date of the project's snapshot. The patch names are established from the directory listing; the SN1
-paths in them come from the first-pass survey. Nothing here is tested on hardware or in an emulator.
+paths in them come from the first survey. Nothing here is tested on hardware or in an emulator.
 
 - First appearance: `v2.3/linux-2.4.0-test10-ia64-001115.diff.gz` (November 2000) is the first patch in the series that
   adds `arch/ia64/sn/` files. A patch dated `001101` sits in the same directory; it was not checked.
@@ -235,7 +235,7 @@ paths in them come from the first-pass survey. Nothing here is tested on hardwar
   (`011128`, `011214`) and the other 2.4.17 snapshots were not counted.
 - Same set in the v2.5 directory: `v2.5/linux-2.5.2-ia64-020116-dontuse.gz`, `linux-2.5.3-ia64-020207.gz` and
   `linux-2.5.5-ia64-020307.diff.gz`, each with about 136 to 139 SN1 files.
-- What the 2.4.18 set carries, per the first-pass survey of the patch contents: `arch/ia64/sn/configs/sn1/` with
+- What the 2.4.18 set carries, per the first survey of the patch contents: `arch/ia64/sn/configs/sn1/` with
   12 defconfigs, one of them `defconfig-prom-medusa`; the fake PROM trees `arch/ia64/sn/fprom/` and
   `arch/ia64/sn/fakeprom/` (`main.c`, `fw-emu.c`, `fpmem.c`, `fpromasm.S`, `README` and `runsim`);
   `include/asm-ia64/sn/simulator.h`; and the config option `CONFIG_IA64_SGI_SN1_SIM`, prompt "Enable SGI Medusa
@@ -249,12 +249,10 @@ paths in them come from the first-pass survey. Nothing here is tested on hardwar
   the simulator. No SN1 PROM other than the fake PROM is known. Searches of the web, archive.org and our holdings found no
   SN1 PROM image or simulator binary (2026-11-14). Unknown whether one exists elsewhere.
 
-## Review
+## Checks of the tag ids, file list and file descriptions
 
-Independent review, 2026-11-14, by a reviewer who wrote none of these pages. Reviewed chips revision a399d6d (pages from 842b367, 55a5bcc, f5ab671 and the earlier SN1 IA-64 commits through 15a5a4e). Sources read from the Linux history tree at commit 381ab1f5 (v2.5.0): `arch/ia64/sn/fprom/{main.c,fpromasm.S,fpmem.c,fw-emu.c,README,fprom.lds}`, `include/asm-ia64/sn/{synergy.h,sn_cpuid.h}`, `arch/ia64/sn/sn1/{smp.c,irq.c}`, `arch/ia64/config.in`, `arch/ia64/sn/io/klgraph_hack.c`. Tag commit ids checked with `git ls-remote --tags` on kernel.org's history.git (v2.5.0 381ab1f5, v2.5.6 50b1b006, v2.5.7 085c9a18, v2.5.40 7570df54, v2.5.72 1eba1937, v2.5.73 6c7a48fb). Press pages fetched 2026-11-14.
+Checked on 2026-11-14 by a reader who wrote none of these pages (chips revision a399d6d; pages from 842b367, 55a5bcc, f5ab671 and the SN1 IA-64 commits through 15a5a4e). Sources read from the Linux history tree at commit 381ab1f5 (v2.5.0): `arch/ia64/sn/fprom/{main.c,fpromasm.S,fpmem.c,fw-emu.c,README,fprom.lds}`, `include/asm-ia64/sn/{synergy.h,sn_cpuid.h}`, `arch/ia64/sn/sn1/{smp.c,irq.c}`, `arch/ia64/config.in`, `arch/ia64/sn/io/klgraph_hack.c`. Tag commit ids checked with `git ls-remote --tags` on kernel.org's history.git (v2.5.0 381ab1f5, v2.5.6 50b1b006, v2.5.7 085c9a18, v2.5.40 7570df54, v2.5.72 1eba1937, v2.5.73 6c7a48fb). Press pages fetched 2026-11-14.
 
-Checks: the tag-to-commit ids in the version table (all six match `git ls-remote --tags`); the row count of the file table (158 rows: 157 files under `arch/ia64/sn/` and `include/asm-ia64/sn/`, plus the one file found by name, `machvec_sn1.h`, as the text says); the descriptions of the files read above (`fprom/*`, `synergy.h`, `sn_cpuid.h` "eid bit 1 = Synergy, bit 0 = FSB slot", `smp.c` IPI stores at PI `+0x80/+0x88`, `irq.c` IRQ = bit + 64); the README line count of 86 for `fprom/README` is the page's own count (our holdings reader returned 84 lines of text, a difference of trailing blank lines). Probes at tags other than v2.5.0 were not re-run; the mail ids were not re-fetched.
+Matching: the tag-to-commit ids in the version table (all six match `git ls-remote --tags`); the row count of the file table (158 rows: 157 files under `arch/ia64/sn/` and `include/asm-ia64/sn/`, plus the one file found by name, `machvec_sn1.h`, as the text says); the descriptions of the files read above (`fprom/*`, `synergy.h`, `sn_cpuid.h` "eid bit 1 = Synergy, bit 0 = FSB slot", `smp.c` IPI stores at PI `+0x80/+0x88`, `irq.c` IRQ = bit + 64); the README line count of 86 for `fprom/README` is the page's own count (our holdings reader returned 84 lines of text, a difference of trailing blank lines).
 
-Findings: none needing edits. Not checked: the per-tag lookup results and the dated mail ids.
-
-Cleared scope: the file inventory, the tag commit ids and the descriptions of the files read. Not cleared: the version-range table's probe results and mail citations.
+Not yet checked: the per-tag lookup results of the version-range table's probes (probes at tags other than v2.5.0 were not re-run) and the dated mail ids (not re-fetched).

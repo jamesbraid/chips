@@ -5,7 +5,7 @@ From [software/visws/hal-requirements.md](../software/visws/hal-requirements.md)
 ## What loads XP and what it hands the HAL
 
 [route: missing source] The firmware starts an ARC loader. Shipped XP's loader is BIOS-based and no public Microsoft source shows an ARC x86 path in it. The pre-release build 2223 disc is different: it still carries SGI's `ARCLDR.EXE` and
-`ARCSETUP.EXE`, and its `TXTSETUP.SIF` names `ARCldr.exe` for the SGI computer type ([build page](../software/visws/hal-builds/xp-2223.md)). That HAL's reads of the loader block, the memory descriptors and the processor table are now recorded
+`ARCSETUP.EXE`, and its `TXTSETUP.SIF` names `ARCldr.exe` for the SGI computer type ([build page](../software/visws/hal-builds/xp-2223.md)). That HAL's reads of the loader block, the memory descriptors and the processor table are recorded
 (HR-XP-22). Still open: what `ARCLDR.EXE` writes into the block (it is not a PE image and was not read), whether shipped XP kept any of this, and the setup block layout build 2223's setup driver expects. Settles it: reading the two
 loaders, or our own loader that supplies the fields listed in HR-XP-22 and the table at physical `0x1e00`.
 

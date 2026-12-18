@@ -1,6 +1,6 @@
 # R3000 Indigo (IP12): what the PIC1 pages still leave open
 
-The register map, the memory-bank encoding and sizing, the error registers, the GIO slot and timing registers and the graphics-DMA descriptor are now on [the PIC1 page](../devices/pic1/README.md) and
+The register map, the memory-bank encoding and sizing, the error registers, the GIO slot and timing registers and the graphics-DMA descriptor are on [the PIC1 page](../devices/pic1/README.md) and
 [the board page](../platforms/ip12/README.md), from the shipped IRIX 5.3 header for the board, the IRIX 5.3 kernel objects and field diagnostic, the 4.0.1 PROMs and the HP-1 schematic. What remains:
 
 - **Reset values of every register.** No held software reads a PIC1 register before writing it and uses the value: the PROM's power-on path, the other two PROM images, the kernel and the diagnostic were scanned on 2026-12-04 ([reset values](../devices/pic1/reset-values.md)); the only earlier reads are value-discarded flush loads of `cpuctrl`. The register-by-register table, the registers the PROM writes before reading and the smallest read-only test are in that page. Route: a physical read-only dump of an R3000 Indigo's PIC1 page at power-on (needs the owner's approval under the

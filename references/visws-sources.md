@@ -57,7 +57,7 @@ graphics pages), the 2.2 `irq.c`/`smp.c` hooks (only their `#ifdef` lines were s
 - *Silicon Graphics 320 and 540 Visual Workstation Audio/Video User's Guide*, 007-3870-001: held and read for the hardware features, audio and sync controls (chapters 1 to 3).
 - Intel *82371AB PIIX4* Technical Product Specification, 290562-001 (April 1997), and Specification Update 297738-017 (January 2002): not SGI's, but the PIIX4 is the board's ISA bridge. Held and read for the port map, GPIO, A20 and CMOS routing; see [platforms/visws/boards-320-540.md](../platforms/visws/boards-320-540.md#the-byte-at-port-0xfb2).
 - *Silicon Graphics SD1100 Serial Digital Video Interface Card Owner's Guide*, 007-3866-001 (1999, 38 pages) and *Silicon Graphics DA1100 Digital Audio Card Owner's Guide*, 007-3873-001 (1999, 84 pages): held and read in full for [option-cards.md](../software/visws/option-cards.md). The DA1100's own driver CD is not held.
-- Articles read for the second Windows pass: the Microprocessor Report piece (15 February 1999) and the Tech Monitor piece (5 January 1999). What they and the guides say about the chips is set out in [platforms/visws/documents.md](../platforms/visws/documents.md).
+- Articles read for the second Windows reading: the Microprocessor Report piece (15 February 1999) and the Tech Monitor piece (5 January 1999). What they and the guides say about the chips is set out in [platforms/visws/documents.md](../platforms/visws/documents.md).
 
 Both owner's guides are user documents: no register, chip name or interrupt wiring appears in what was read. Page numbers are the printed ones.
 

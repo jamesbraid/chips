@@ -5,7 +5,7 @@ the Linux platform headers are the only register source.
 
 1. **Reset values and side effects.** The kernel header states none, and no UV firmware is held. Route: a UV BIOS or
    hub datasheet; a UV system capture (needs approval). Status: unknown.
-2. **UV3 second MMIOH overlay register address.** Settled in review: the header at the linux-5.3 pin repeats 0x1603000 for both
+2. **UV3 second MMIOH overlay register address.** Settled by a check: the header at the linux-5.3 pin repeats 0x1603000 for both
    overlay registers, the header at the linux pin (`c339f4010dea`) gives the second one 0x1604000, and the UV3 map uses that (established). Kept only
    as a record of the 5.3 discrepancy.
 3. **Descriptor layout order.** Answered: the header is at 0x20 and the payload at 0x30, the order of the driver's struct

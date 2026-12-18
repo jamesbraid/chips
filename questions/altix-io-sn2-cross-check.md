@@ -32,7 +32,7 @@ IO9 is the board the Origin 350 also carries (the IOC4 page records its use ther
 TIOCP follows the bridge question above and is unknown.
 
 Not read for I/O topology: 3700 Bx2 (007-4377-002), 330 (007-4790-001), 4700 (007-4823-001) and the PX-brick chapter of the
-3000 guide. The IX-brick wiring of the 3000 guide is now read ([Altix 3000 page](../platforms/sn2/altix-3000.md#ix-brick-wiring)).
+3000 guide. The IX-brick wiring of the 3000 guide is read ([Altix 3000 page](../platforms/sn2/altix-3000.md#ix-brick-wiring)).
 A search of the Linux mail archive for TIOCP and Altix 350 returned nothing.
 Next: the chapter on the base compute module in the 350 guide, and the 4700 guide's blade I/O sections.
 

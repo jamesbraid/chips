@@ -1,7 +1,6 @@
 # SGI interconnect naming: every name, from the deepest source
 
-> **Earlier correction (2026-11-10).** The first version of this audit was wrong on
-> three points, verified against SGI's own manuals:
+> **Three points, checked against SGI's own manuals:**
 >
 > - **Ktown is an SGI hardware term.** 007-3439-002 (Origin/Onyx2 Theory of
 >   Operations), printed p73: "XIO can also run outside an enclosure, using the
@@ -13,8 +12,8 @@
 > - **PIC is an SGI hardware term, and it is not Xbridge.** 007-4377-001,
 >   printed p67: "Three PIC (PCI interface chip) ASICs are key components of the
 >   IX-brick architecture." Xbridge is a different chip (the Origin 300 I/O
->   bridge, 007-4365-002 p10). The earlier claim that SGI's guides call PIC
->   "Xbridge" conflated two chips.
+>   bridge, 007-4365-002 p10). SGI's guides do not call PIC
+>   "Xbridge"; the two are different chips.
 > - **"Software only" was too strong.** XTalk appears in SGI's own software
 >   guides (007-0911 series). PXBOW and XXBOW were not found by a search of held sources
 >   of the SGI manuals, which shows only that this search missed them, not that
@@ -22,78 +21,29 @@
 >   downgraded to "not found in the SGI manuals searched" until it is checked
 >   page by page.
 
-## Corrections (2026-11-10)
+## Points checked against primary sources
 
-A second check of this file against the primary sources found the following.
-Seven problems were reported; six were confirmed, one was partly right (the
-intro was right that XXBOW is in the headers, wrong about kernel objects), and
-none was rejected.
-
-**Facts and grades fixed**
-
-- *Intro overstated where PXBOW, XXBOW and PIC appear (partly right).* Only PXBOW
-  is in a shipped kernel object (the IP35 kernel). XXBOW is in no kernel or
-  firmware image, which section 3.5 already said. The intro and section 4 now
-  match.
-- *Crosstown2 and Xtown2 had different machine lists (confirmed).* Both
-  spellings label the same port in the same bricks (007-4264-001 uses Xtown2 for
-  the I-, P- and X-brick ports; 007-4377-001 p67 prints "Crosstown2 XIO port" in
-  the figure and "Xtown2" in the text beside it). They are now one row, and the
-  brick table uses both spellings.
-- *"Two consecutive widgets" for PIC (confirmed).* No source numbers the two
-  widgets. The sources say two widget headers with part ids 0xd102 and 0xd112.
-  Adjacency is now marked unknown, with a test.
-- *"Hub2" graded established (confirmed).* Two PROM strings plus the
-  revision table support the reading "revision 2 and later", but no source
-  defines the term. Now graded inferred, with a test.
-- *Origin 200 and the Crosstown board.* Checked: `Origin200_MG` does describe a
-  Crosstown board and status LEDs, so the Origin 200 stays in the Crosstown row.
-- *P-brick chip count conflict.* Re-read: 007-4240-002 p140 says three Xbridge
-  ASICs and OpenBSD `xbridge.c` says six; both exist, and the block diagram
-  was still not read. The X-brick has one (p152).
-- Kernel and firmware text claims (ktown and the VME-over-Xtown string in
-  `icrash`, the KTOWN script in `gfxtopology`, 12 CrayLink strings in the 6.5
-  base IP27 PROM against 12 NUMAlink and none in 6.5.30, 10 NUMAlink and none
-  in the IP35 PROM) were re-checked and hold. The unverified "about 2.77 million
-  strings" figure was dropped.
-- Public Linux ia64 files for TIOCA, TIOCE, SHub and the Crosstalk Crossbow
-  header exist in the 2018 history and carry the ids used here (TIOCA 0xe020,
-  TIOCE 0xce00, XXBOW 0xd000, PXBOW 0xd100). The SHub1/SHub2 and
-  LB/XB claims were not re-checked and are marked so.
-- Section 3.11: the "local block" and "crossbar" expansions for LB and XB rested
-  only on header comments and are now unknown. Section 3.12: the TPU expansion
-  is likewise dropped.
+- **Intro scope.** Only PXBOW is in a shipped kernel object (the IP35 kernel). XXBOW is in no kernel or firmware image (section 3.5). The intro and section 4 match this.
+- **Crosstown2 and Xtown2.** They are two spellings for the same port in the same bricks (007-4264-001 uses Xtown2 for the I-, P- and X-brick ports; 007-4377-001 p67 prints "Crosstown2 XIO port" in the figure and "Xtown2" in the text beside it). They are one row, and the brick table uses both spellings.
+- **Two consecutive widgets for PIC.** No source numbers the two. The sources give two widget headers with part ids 0xd102 and 0xd112. Adjacency is unknown, with a test.
+- **"Hub2".** Two PROM strings and the revision table support the reading "revision 2 and later", but no source defines the term. Graded inferred, with a test.
+- **Origin 200 and the Crosstown board.** `Origin200_MG` does describe a Crosstown board and status LEDs, so the Origin 200 stays in the Crosstown row.
+- **P-brick chip count.** 007-4240-002 p140 says three Xbridge ASICs and OpenBSD `xbridge.c` says six; both exist, and the block diagram is not yet read. The X-brick has one (p152).
+- **Kernel and firmware text.** The ktown and VME-over-Xtown strings in `icrash`, the KTOWN script in `gfxtopology`, 12 CrayLink strings in the 6.5 base IP27 PROM against 12 NUMAlink and none in 6.5.30, and 10 NUMAlink and none in the IP35 PROM match. The "about 2.77 million strings" figure is not used.
+- **Public Linux ia64 files.** TIOCA, TIOCE, SHub and the Crosstalk Crossbow header exist in the 2018 history and carry the ids used here (TIOCA 0xe020, TIOCE 0xce00, XXBOW 0xd000, PXBOW 0xd100). The SHub1/SHub2 and LB/XB claims are not yet checked and are marked so.
+- **Section 3.11 and 3.12.** The "local block" and "crossbar" expansions for LB and XB rest only on header comments and are unknown. The TPU expansion is not used.
 
 **Removed because it had no public or shipped-binary basis**
 
-- Internal identifiers: macro, function, flag, enumeration and part-prefix
-  names from the shipped headers and kernel objects, and the shipped file and
-  object names. Where a claim needed a pointer, it now says what kind of thing was
-  found, in plain words.
-- Quoted or paraphrased header comments, and the citations of SGI documents
-  that only the headers name.
-- Facts with no public or shipped-binary basis (the GSN widget ids, the Octane
-  Xtown diagnostic), now unknown. The "S only" marker is gone with them.
-  Names that public Linux or OpenBSD carry, and part and revision numbers, stay.
+- Quoted or paraphrased header comments, and the citations of SGI documents that only the headers name.
+- Facts with no public or shipped-binary basis (the GSN widget ids, the Octane Xtown diagnostic). They are unknown. The "S only" marker goes with them. Names that public Linux or OpenBSD carry, and part and revision numbers, stay.
 
----
+**Method.** This audit starts from the kernels, firmware and drivers, because chip, widget and board names live there, and uses the manuals to confirm and date them. Every name below was searched for in every source in section 1. Findings:
 
-**This rewrite.** The first audit led with manuals and only glanced at drivers.
-This one starts from the kernels, firmware and drivers, because chip, widget and
-board names live there, and uses the manuals to confirm and date them. Every
-name below was searched for in every source in section 1. What changed:
-
-- PXBOW, XXBOW and PIC are in the shipped 6.5.30 headers, and in public Linux
-  and OpenBSD. Of the three, only PXBOW also appears in a shipped kernel object
-  (the IP35 kernel, once). XXBOW is in no shipped kernel object or firmware
-  image. PIC is also in SGI's IX-brick and PX-brick guide.
-- "XTalk" and "xtalk" are SGI's own spelling, in shipped firmware text and in
-  the hardware-graph paths SGI's customer guides print.
-- KTOWN is in a shipped kernel archive and a shipped script, not only in
-  manuals.
-- TIO, SHub and TIOCP exist in the shipped 6.5.30 IP35 kernel as names (the
-  part numbers for TIOCP are in its bridge accessors). TIOCA and TIOCE are
-  Linux and OpenBSD names only.
+- PXBOW, XXBOW and PIC are in the shipped 6.5.30 headers, and in public Linux and OpenBSD. Of the three, only PXBOW also appears in a shipped kernel object (the IP35 kernel, once). XXBOW is in no shipped kernel object or firmware image. PIC is also in SGI's IX-brick and PX-brick guide.
+- "XTalk" and "xtalk" are SGI's own spelling, in shipped firmware text and in the hardware-graph paths SGI's customer guides print.
+- KTOWN is in a shipped kernel archive and a shipped script, not only in manuals.
+- TIO, SHub and TIOCP exist in the shipped 6.5.30 IP35 kernel as names (the part numbers for TIOCP are in its bridge accessors). TIOCA and TIOCE are Linux and OpenBSD names only.
 - "Hub II" is not a chip; "II" is the I/O interface block of Hub and Bedrock.
 
 ---
@@ -121,9 +71,8 @@ A local, unpublished Linux working branch sits in the reference tree. It is not
 a source here because it is not public.
 
 **Basis.** Everything in this file rests on shipped files, public drivers or
-manuals. An earlier revision recorded a few facts without such a basis (widget
-ids for one graphics device and the layout of an Octane diagnostic). They have
-been removed, and the shipped 6.5.30 material is the deepest source for the
+manuals. Facts without such a basis (widget ids for one graphics device and the
+layout of an Octane diagnostic) are not recorded; the shipped 6.5.30 material is the deepest source for the
 Origin 300 generation names.
 
 **Grades.** *Established*: read as text in the cited source. *Inferred*: a
@@ -206,8 +155,7 @@ package marking.
     switch driver objects; L and O `xtalk` directories.
 - **Grade.** XIO and Crosstalk: established as SGI hardware terms. XTalk and
   xtalk: **established as SGI's own spelling**, in shipped firmware text and in
-  customer guides. The first audit called it a spelling used only by operating
-  system software; it is SGI's software, and customers saw it.
+  customer guides. It is SGI's software spelling as well as a firmware one, and customers saw it.
 
 ### 3.2 Widget, Little Window, Big Window, SWIN
 
@@ -223,8 +171,8 @@ package marking.
   depending on model and N or M mode.
 - **Grade.** Established. SGI's hardware documentation says **Little Window
   (LWin)**. Software uses the prefix SWIN for the same region. What "S" stands
-  for in SWIN: **unknown** from any public source reached (the earlier claim
-  that it means "small" came from a shipped header comment and is dropped). Use
+  for in SWIN: **unknown** from any public source reached (the reading "small",
+  from a shipped header comment, is not used). Use
   Little Window in hardware text; name SWIN only when pointing at the Linux
   macro prefix.
 
@@ -471,8 +419,8 @@ package marking.
   interface. PI, MD, NI and II are established (M 007-3410-001 p30: "the four
   interfaces of the Hub (NI, PI, MD, II)"). The Bedrock error dumps also name
   two further blocks, LB and XB; their expansions are **unknown** (not defined
-  in any manual reached; the earlier "local block" and "crossbar" readings came
-  from header comments and are dropped). Test: a Bedrock block-diagram page.
+  in any manual reached; the "local block" and "crossbar" readings come from
+  header comments and are not used). Test: a Bedrock block-diagram page.
 - **Junkbus.** The slow-device bus of Hub and Bedrock. SGI's L1 text uses it
   as a name: `L1andL2Con_UG` ch03 says "Junkbus" refers to the hub ASIC in the
   C-brick in the `ioport` output, where `Origin_3K_OG` appendix B prints
@@ -523,9 +471,8 @@ same bricks, so the machine list does not separate them.
 | **Crosstown2 / Xtown2** | The IP35-generation XIO port and cable, 1.2 GB/s each direction (800 MB/s selectable on PIC bricks) | C-, I-, P-, X-, IX-, PX- and G-brick; Origin 300/3000/350, Onyx 300/3000/350 | M 007-4240-002 p71, p125, p135, p140; 007-4264-001 printed p2, p4, p5 and p20 ("Xtown2" for the I-, P- and X-brick ports); 007-4365-002 p1, p8; 007-4377-001 printed p67 (the figure label "Crosstown2 XIO port" beside the IX-brick PIC ports, while the text beside it says "Xtown2 XIO ports"), p78; I `Onyx300_UG` ch01 states the two are equal |
 | **Xtown** | Short spelling of Crosstown, cable and card | Origin 2000 era | I `OrOn2_SitePrep` ch02, ch05, appendix B (cable grounding warnings), `Onyx2_Rack_OG` ("XTOWN cable"), `DevDriver_PG` ch04, ch12, ch13 (a VME option cabled to an XIO slot); U `icrash` (a VME-over-Xtown string) |
 
-Grades. Crosstown, KTOWN, Ktown2, Crosstown2, Xtown2, Xtown: established. The
-first audit's statement that ktown is unconfirmed in public OS source is
-reversed: it is in shipped IRIX kernel text and a shipped script.
+Grades. Crosstown, KTOWN, Ktown2, Crosstown2, Xtown2, Xtown: established. KTOWN is in
+shipped IRIX kernel text and a shipped script, not only in public OS source.
 
 - **Unknown:** what the K in KTOWN stands for. Test: a Kona or InfiniteReality
   hardware guide (none reached).
@@ -552,7 +499,7 @@ A brick letter does not imply a chip outside this table.
 
 ---
 
-## 4. Name audit, corrected
+## 4. Name audit
 
 | Name | SGI term? Where | Grade |
 |---|---|---|

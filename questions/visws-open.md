@@ -56,7 +56,7 @@ machine running 2.6, or the 2.4 code for that board.
 ## Lithium: errors, type 1 decode across two bridges, the rest of the audio register file
 
 [missing source] No code reads an error register; how configuration cycles pick a bridge, what the bridges decode for
-memory and I/O, and the audio words other than the DMA control, configuration, pointer and counter registers (now confirmed by the NT driver) are unknown. The HAL gives each bridge a 64 MiB PCI memory window starting at PCI address `0x80000000` and an I/O half of `0x0000` to `0x7fff` or `0x8000` to `0xffff` (inferred from its static records, [nt-hal.md](../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)), but no code says how the bridge decodes them. Next: PROM, the Lithium specification.
+memory and I/O, and the audio words other than the DMA control, configuration, pointer and counter registers (confirmed by the NT driver) are unknown. The HAL gives each bridge a 64 MiB PCI memory window starting at PCI address `0x80000000` and an I/O half of `0x0000` to `0x7fff` or `0x8000` to `0xffff` (inferred from its static records, [nt-hal.md](../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)), but no code says how the bridge decodes them. Next: PROM, the Lithium specification.
 
 ## Processor table producer
 

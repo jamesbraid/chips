@@ -6,14 +6,14 @@ Status: **unknown** for everything below. What is established is on [the Prism o
 
 - **SHub generation.** No Prism guide for the deskside, Power or Team states it. The Extreme guide's CR-brick figure labels its
   nodes "SHUB 1.2" and "IP57 Node Card" (007-4774-001 p.60), the same label as the Altix 3700 Bx2 guide's CR-brick figure (SHub 1 with NUMAlink 4). A boot log or `/proc/sgi_sn` capture, or the `shub2` flag the PROM returns to
-  `ia64_sn_get_sn_info`, settles it per shape. Checked 2026-11-21: the two 2019 public boot logs (SAL 4.65) and the held T2/Linux image name no SHub.
+  `ia64_sn_get_sn_info`, settles it per shape. Checked: the two 2019 public boot logs (SAL 4.65) and the held T2/Linux image name no SHub.
 - **TIOCA wiring.** How many TIOCA chips an XG2N has, which SHub I/O port each pipe's bridge uses, and why `gfxtopology` lists a
   different brick's CPUs as closest for the second pipe of each XG2N (007-4751-001 p.18). The parts index names a "dual TIO
   riser" (inferred two TIOCAs). The deskside's wiring of AGP-5 and AGP-6, and what bridges the four deskside PCI-X buses, are
   unstated. Route: kernel boot log of a Prism (PCI bus numbers and `TIOCA` lines), a ProPack disk image's `dmesg` or
-  `/proc/bus/pci`, ProPack kernel DWARF. Checked 2026-11-21: the 2019 public logs enumerate no AGP or TIOCA device, and the
-  held image has no log. Partly answered 2026-11-21 (one AGP bridge per PROM-reported TIOCA bus; the count is open); see the kernel-source section below.
-- **GPU part.** Partly answered 2026-11-21. X2PRO-256: R350 (FireGL X2, likely `1002:4e4b`), **inferred**: all four editions of
+  `/proc/bus/pci`, ProPack kernel DWARF. Checked: the 2019 public logs enumerate no AGP or TIOCA device, and the
+  held image has no log. Partly answered (one AGP bridge per PROM-reported TIOCA bus; the count is open); see the kernel-source section below.
+- **GPU part.** Partly answered. X2PRO-256: R350 (FireGL X2, likely `1002:4e4b`), **inferred**: all four editions of
   the Prism user's guide (007-4701-001 to -004) print a sample `lspci` naming `Radeon R350 NG [FireGL X2]` and its
   `(Secondary)` function for the Prism graphics pipe, and the driver table's X2 row is R350 `4E4B` (no `X2PRO` string in
   the SP2, SP3 or SP4 build). The sample is a placeholder (`rev xx`), not a capture, and was not revised for the X3-256, so
@@ -31,19 +31,19 @@ Status: **unknown** for everything below. What is established is on [the Prism o
   boot capture of the EFI shell. The 2019 logs (kernels 3.8.13 and 4.14.83) print `PCDP: v3 at 0x31efead110`, the address of the
   EFI `HCDP=` entry, so the firmware passes a PCDP v3 table (observed, as posted). The dump does not show its entries,
   so whether one describes the graphics adapter is unknown.
-  Partly answered 2026-12-04 by reading the 5.04 EFI and SAL_B ([the VGA page](../software/firmware/snprom/efi-vga.md)): the EFI adds one 41-byte
+  Partly answered by reading the 5.04 EFI and SAL_B ([the VGA page](../software/firmware/snprom/efi-vga.md)): the EFI adds one 41-byte
   VGA device record for each PCI function of class `0x030000` that carries its VGA mini-port protocol and appears in `ConOutDev`
   (primary flag only for the device named by the `VGACons` shell variable); the SAL_B code runs a VGA-class device's expansion ROM
   through the BIOS emulator unless the POD variable `NoBiosEmu` is set. Still unknown: whether the boards carry a ROM, and whether
   any shipped default sets `VGACons`.
-  Partly answered 2026-11-22 by a Ghidra comparison of SAL 4.65 (snprom 10.15) and SAL 5.04 (10.54), recorded in
+  Partly answered by a Ghidra comparison of SAL 4.65 (snprom 10.15) and SAL 5.04 (10.54), recorded in
   [the Prism platform page](../platforms/sn2/prism.md#sal-465-against-sal-504-ghidra-read-2026-11-22): the two need the same L1
   requests, CPU rows and TIO and TIOCA discovery, so 5.04 is enough for a model (inferred; neither has been seen booting a Prism).
   TIOCA set-up needs the TIO lboard (type `0x12`) and an L1 slot type of `l`, `^` or `b` for the TIO's NASID, and tolerates a silent function;
   what an absent TIO chiplet returns when the PROM reads its ID word is unknown. The PROM assigns BARs itself from a first-fit pool starting at `0x100000`, so two 128 MiB BARs land at
-  `0x08000000` and `0x10000000` (inferred); it reports no root-window size, only a 1 MiB legacy memory mapping. How the 5.04 PROM numbers the TIOCA bus and segment is now read (segment mode by default; see the [SHub 1 TIO page](../devices/tio/prom-access-shub1.md#76-segment-mode-or-bus-mode-established-mechanism-one-hop-not-traced)). Still unknown: the card's BAR set, and the kernel's request in the 2019 logs. What the SHub 2 PROM does to a TIO's local block, ITTE and node-number register, and the rows a TIO model must answer, are in [the TIO PROM access page](../devices/tio/prom-access.md) (read in the SHub 2 builds only; the SHub 1 TIO class methods the Prism PROMs use were not read).
+  `0x08000000` and `0x10000000` (inferred); it reports no root-window size, only a 1 MiB legacy memory mapping. How the 5.04 PROM numbers the TIOCA bus and segment is read (segment mode by default; see the [SHub 1 TIO page](../devices/tio/prom-access-shub1.md#76-segment-mode-or-bus-mode-established-mechanism-one-hop-not-traced)). Still unknown: the card's BAR set, and the kernel's request in the 2019 logs. What the SHub 2 PROM does to a TIO's local block, ITTE and node-number register, and the rows a TIO model must answer, are in [the TIO PROM access page](../devices/tio/prom-access.md) (read in the SHub 2 builds only; the SHub 1 TIO class methods the Prism PROMs use were not read).
 - **Software versions.** `fglrx`, XFree86 and ProPack 4 SP2 kernel versions are not printed in any guide. Route: a ProPack disk
-  image's `rpm -qa` and `/etc/sgi-release`. The held image is T2/Linux and has neither. Partly answered 2026-11-21
+  image's `rpm -qa` and `/etc/sgi-release`. The held image is T2/Linux and has neither. Partly answered
   from the ProPack 4SP4 extensions disc; see the evidence section below.
 - **Minimum rackmount build.** Table 3-1 lists four processors as the minimum while the XG2N text allows zero CPUs. Route:
   a configuration list or an order guide; none held.
@@ -63,7 +63,7 @@ disc members. They sit inside the `km-rtgfx-fglrx` and `fglrx` RPMs. The disc's 
   Route: `/proc/sgi_sn/sn_topology` or `lspci` output from a running Prism.
 - **TIOCA count and pipe wiring.** The count per XG2N is unknown. Software expectation: one AGP bridge per TIOCA instance, bound
   to the last VGA-class AGP device on that instance's device list (`patches.rtgfx/sgi-agp`, from the patch text). The
-  2.6.5 and 2.6.16 `sgi-agp.c` read on 2026-11-21 bind to the last device on the list whatever its class; see the
+  2.6.5 and 2.6.16 `sgi-agp.c` read bind to the last device on the list whatever its class; see the
   kernel-source section below. The disc's `sgi-agp.ko` imports `tioca_list`, `tioca_gart_found` and `tioca_fastwrite_enable` (observed with `nm -u`).
   `gfxtopology` reads one `pcibus` line per pipe and prints the brick and closest CPU brick for each pipe (script text,
   established), which does not give a count. The dual TIO riser, the AGP-5 and AGP-6 wiring, and any bridge on the deskside
@@ -112,7 +112,7 @@ kernel expects; what the chip does is inferred. Full reading in [platforms/sn2/p
 - **PROM gate.** Established: the 2.6.5-7.308 setup checks only the SAL revision (4.06 or later), with no SHub test. The mainline
   3.2.78 search index shows the SHub 1 test (`is_shub1()`, `arch/ia64/sn/pci/tioca_provider.c:592`), so "SHub 1 only" belongs to
   mainline. Which tree first added it is unknown; the v5.3 text is not re-read here.
-- **Bring-up order and AGP binding (answered 2026-11-21, software expectation).** The eight register writes, the aperture
+- **Bring-up order and AGP binding (answered, software expectation).** The eight register writes, the aperture
   word (0x80200007 at 16 KiB pages), the flush rules and the AGP bridge's device choice are on [the Prism platform page](../platforms/sn2/prism.md#tioca-kernel-expectations-265-7308-read-2026-11-21).
   The count per node stays unknown: the kernel makes one TIOCA per type-4 bus record and reads nothing else.
 - **2019 128 MB BARs (v4.14.83 read).** Established for the code path: the 4.14.83 boot in the 2019 forum post ran the non-ACPI
@@ -141,8 +141,8 @@ kernel expects; what the chip does is inferred. Full reading in [platforms/sn2/p
   Route: a boot log of a Prism that prints `DSDT OEM Rev`, `TIOCA` lines and each BAR's claim result on 2.6.5 or 7.x; the
   SAL `GET_PCIDEV_INFO` values from the same boot.
 
-## Review
+## Check of the entries against their sources
 
-Independent review, 2026-11-14, by a reviewer who wrote none of these pages. Reviewed chips revision a399d6d (pages from ee45651 and a399d6d). Sources: the SGI printed manuals, printed pages; Linux v5.3 single files from raw.githubusercontent.com, `arch/ia64/include/asm/sn/{tioca.h,pcibus_provider_defs.h}`, `arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/sn/kernel/setup.c`, `drivers/char/agp/{sgi-agp.c,Kconfig}`; public github.com/jamesbraid/voyager `README.md`, `devices/README.md`, `questions/open-questions.md`.
+Checked on 2026-11-14 by a reader who wrote none of these pages (chips revision a399d6d; pages from ee45651 and a399d6d). Sources: the SGI printed manuals, printed pages; Linux v5.3 single files from raw.githubusercontent.com, `arch/ia64/include/asm/sn/{tioca.h,pcibus_provider_defs.h}`, `arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/sn/kernel/setup.c`, `drivers/char/agp/{sgi-agp.c,Kconfig}`; public github.com/jamesbraid/voyager `README.md`, `devices/README.md`, `questions/open-questions.md`.
 
-Checked each entry against the pages it summarises. The SHub-label entry matches Figure 3-3 (p.60); the SAL 4.06 constraint matches `tioca_bus_fixup` (SHub 1 only); the minimum-build entry matches the Table 3-1 against text mismatch; the L1 entry matches 007-3938-004 Table 3-1 (brick types `c i p r x n g ?`, printed p.47). No entry claims a fact as established. Finding: the Team module-count mismatch (overview review, finding 4) is not listed as a question; the owner may add it. Cleared scope: all seven entries as questions.
+Each entry was checked against the pages it summarises. The SHub-label entry matches Figure 3-3 (p.60); the SAL 4.06 constraint matches `tioca_bus_fixup` (SHub 1 only); the minimum-build entry matches the Table 3-1 against text mismatch; the L1 entry matches 007-3938-004 Table 3-1 (brick types `c i p r x n g ?`, printed p.47). No entry claims a fact as established. Not yet listed as a question: the Team module-count mismatch (item 4 of the overview check); the owner may add it. Checked and matching: all seven entries as questions.

@@ -12,7 +12,7 @@ sector preservation) and the differences are in [software/visws/firmware.md](../
 1.0002. Still not held: 1.1002 to 1.1004, and anything after 1.1005. Settled: the word at offset `0x1c` of the `SHDR` header is a
 checksum word that makes the table and compressed modules sum to zero (all five images). Open: the compiled floppy-making script of the
 1.1005 installer (how it places the image on the floppy), whether the loader tests that word, what Lithium `+0x40` and the
-audio host-control store at `0xff001000` (now read) mean, and what the 1.0004 CPU configuration check does on a mismatch. Next: the 1.1xxx packages from SGI's support
+audio host-control store at `0xff001000` (read) mean, and what the 1.0004 CPU configuration check does on a mismatch. Next: the 1.1xxx packages from SGI's support
 site (no stable address on record); decode the installer script.
 
 ## Shipping firmware version and early release notes
@@ -144,4 +144,4 @@ SGI's 2.2.10 existed; what `larc.exe` is; and whether any loader (`larc.exe` is 
 
 ## Ethernet interrupt control, NT 4.0 pointer and Server service
 
-[route: the first is now answered, see [the 8255x page](../devices/i8255x/README.md) (only the delay from the last acknowledge to INTA# falling remains unknown); a host-controller trace of an NT 4.0 start for the second; the guest's System event log for the third] (1) How soon the 8255x deasserts its level line after the last status bit is acknowledged. (2) Why a relative USB mouse does nothing under NT 4.0 with `sgiusb00.sys` although every descriptor condition the driver tests is met on paper. (3) The cause of system error 1130 when the NT 4.0 Server service starts after the PRO/100 driver is added: SGI's setup files set no Server service value and nothing held ties it to the adapter. See [ethernet-and-usb-input.md](../software/visws/ethernet-and-usb-input.md).
+[route: the first is answered, see [the 8255x page](../devices/i8255x/README.md) (only the delay from the last acknowledge to INTA# falling remains unknown); a host-controller trace of an NT 4.0 start for the second; the guest's System event log for the third] (1) How soon the 8255x deasserts its level line after the last status bit is acknowledged. (2) Why a relative USB mouse does nothing under NT 4.0 with `sgiusb00.sys` although every descriptor condition the driver tests is met on paper. (3) The cause of system error 1130 when the NT 4.0 Server service starts after the PRO/100 driver is added: SGI's setup files set no Server service value and nothing held ties it to the adapter. See [ethernet-and-usb-input.md](../software/visws/ethernet-and-usb-input.md).

@@ -26,7 +26,7 @@ brick and which is the 4700 blade is unknown (inferred only that SA is the brick
 
 ## Whether the Core Services driver shipped as a module
 
-Settled by review (2026-11-15). The SLES 9 SP3 SN2 kernel configuration sets `CONFIG_SGI_MBCS=m`, and that release's kernel package (2.6.5-7.244-sn2) carries `drivers/char/mbcs.ko`; the module's constants and the driver's completion-flag bug were read in a Ghidra listing (see the review on the [MBCS page](../devices/mbcs/README.md)). What stays unknown is whether any shipped system ran it.
+Settled by a check (2026-11-15). The SLES 9 SP3 SN2 kernel configuration sets `CONFIG_SGI_MBCS=m`, and that release's kernel package (2.6.5-7.244-sn2) carries `drivers/char/mbcs.ko`; the module's constants and the driver's completion-flag bug were read in a Ghidra listing (see the [MBCS page](../devices/mbcs/README.md)). What stays unknown is whether any shipped system ran it.
 
 ## The SSP packet format and the loader FPGA
 

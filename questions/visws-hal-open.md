@@ -27,7 +27,7 @@ firmware's use of the same ports (a search of the held PROM images for those por
 
 ## Which pins carry the board-type bits of port `0xfb2`
 
-[missing schematic] The PIIX4 datasheet is now held and settles the register layout: GPIREG at `+0x30` and GPOREG at `+0x34`, bits
+[missing schematic] The PIIX4 datasheet is held and settles the register layout: GPIREG at `+0x30` and GPOREG at `+0x34`, bits
 5:2 of `0xfb2` are GPI18 to GPI21 (non-multiplexed), and `0xfb5` bit 0 is GPO8 ([boards-320-540.md](../platforms/visws/boards-320-540.md#the-byte-at-port-0xfb2)).
 Which pins SGI wired to carry the board type, and what bits 1:0 and 7:6 carry, is unknown: the datasheet gives pin functions, not
 board wiring. Settles it: the board schematic, or a strap measurement of GPI18 to GPI21 on a real machine (a last resort, and only
@@ -61,8 +61,8 @@ Open: what a 330 or 530 is (no held guide names them) and the Windows 2000 selec
 ## Uniprocessor builds of the newer HALs and the Windows 2000 HAL
 
 [missing binary extraction for the uniprocessor builds] The multiprocessor builds of patches SG0020002 and SG0020021 were compared
-with 1.3 (same hot path and tables; see [nt-hal.md](../software/visws/nt-hal.md#follow-on-corrections-and-additions)); their
-uniprocessor builds were not. The Windows 2000 tables are now compared byte for byte in RTM and SP4
+with 1.3 (same hot path and tables; see [nt-hal.md](../software/visws/nt-hal.md#further-checks-against-halborg)); their
+uniprocessor builds were not. The Windows 2000 tables are compared byte for byte in RTM and SP4
 ([subsection](../software/visws/nt-hal.md#windows-2000-hal-tables)): the two images agree, and Windows 2000 has one more vector
 table, one more pin set and two more ISA tables than NT 4.0. Still open: which table each SYS TYPE and `INTRROUTE` value selects
 (the RTM selection code is not decoded), and the Windows 2000 code below the tables, which has no symbols. Settles it: decoding the

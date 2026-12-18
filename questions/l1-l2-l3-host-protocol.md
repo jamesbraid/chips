@@ -8,7 +8,7 @@ and [devices/l3/README.md](../devices/l3/README.md).
    (`shub2snprom`, held by no archive here) or the SHub 2 junk-bus map in an SGI manual.
 2. **Hardware FIFO depth of the junk-bus UART.** *[route: hardware residue]* Settled as software expectation: the SHub 1
    PROM enables the FIFO (FCR `0xc7`) and writes 16-byte bursts, and Linux sets `SN_SAL_UART_FIFO_DEPTH` to 16
-   ([UART page](../software/firmware/snprom/l1-requests.md#node-console-uart-part-and-link-read-2026-11-17-nothing-run-independently-reviewed-see-the-review-at-the-end)). Open: the part's own depth,
+   ([UART page](../software/firmware/snprom/l1-requests.md#node-console-uart-part-and-link-read-2026-11-17-nothing-run)). Open: the part's own depth,
    since the part is unnamed. Next: the board marking, or a read of the UART's identification registers.
 3. **No-argument requests.** *[route: software now]* Linux v2.5.0's builder omits the argument-count byte when a request
    has no arguments, and so does the SN2 PROM builder (`0xffa81f40`, read in Ghidra); the open part is the receivers. The sysco ColdFire parser reads the count only for frames of 8 bytes or more.

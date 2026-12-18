@@ -11,7 +11,7 @@ repository owner's agreement and a plan that names each register's side effects.
 - **Defaults path on the factory segment.** Whether the environment creation call (`0x810394d0`) behaves as read when it overwrites
   the factory image's empty `env` segment. The defaults path has not been run on a QEMU model or hardware. Route: a run that starts
   from the factory flash image, with the flash write enable modelled.
-- **Routines not re-read in review.** The descriptor editing routines (`0x810167a8`, `0x81016568`, `0x81016684`), the transfer-engine
+- **Routines not yet re-read.** The descriptor editing routines (`0x810167a8`, `0x81016568`, `0x81016684`), the transfer-engine
   window mapping (`0x810072b0`), the console ring and receive handler (`0x81017ea0` to `0x810181d8`), the serial open, ioctl, read,
   status and init routines, the timeout (`0x81023e90`), the path resolver and component search (`0x8100f640` to `0x810101e0`), Read,
   Write, Close, Seek and the other I/O entries, the menu runner and the graphical drawing, and the number parser behind `DEBUG`,
