@@ -74,7 +74,9 @@ followed there by the firmware's own routine pointers, not the loader's. `post1`
    the four serial DMA control doublewords `0x1f318000`, `0x1f318020`, `0x1f31c000`, `0x1f31c020`. Write 1 to the ISA ring base
    register `0x1f310000`, wait 256 passes of a two-instruction loop, write 0. Bit 9 of the serial controls is the DMA enable and
    bit 0 of the ring register the reset of the external controller (MACE page, specification bits); that this sequence stops
-   serial DMA and pulses the Super I/O reset is **inferred**, and what bit 10 of the serial controls does is **unknown**.
+   serial DMA and pulses the Super I/O reset is **inferred**. Bit 10 of the serial controls is the channel reset and the
+   value `0x400` is its reset value (specification, [mace_serial_dma](../../devices/mace_serial_dma/mace-serial-dma.md#channel-control)),
+   so the write returns each channel to its reset state.
 8. Initialise the caches and TLB (below), then the stack in cache (below), then call the loader main (below) with `a0` = the start
    reason and `a1` = battery byte `0x3f` read as a signed byte. When it returns the code branches back to `0xbfc00000`; the
    loader main does not return in practice (see "Loader main").

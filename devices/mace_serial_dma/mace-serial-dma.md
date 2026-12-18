@@ -11,22 +11,24 @@ frontend itself is in [mace-base.md](../../platforms/ip32/mace-base.md).
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** (a published document
 states it, with the page), **inferred** (a reasoned reading, with the
-reasoning) or **unknown**.
+reasoning) or **unknown**. **Software expectation** marks what shipped IRIX or
+Linux does, which is not a statement about the hardware.
 
 Sources:
 
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
   1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
   numbers are the printed ones. This page reads printed pages 122 to 130 and
-  the interrupt table on page 125. Page 133 and the ordering rule on page 179
-  are not reread here.
+  the interrupt table on page 125 and the interrupt map on page 179. Page 133
+  is not used.
 - **[crime]** SGI, *CRIME 1.5 Specification*, revision 0.3, June 2, 1997,
   stored as `references/documents/specs/crime-1.5-specification.pdf`. Section 3.1.5
   and Table 3-4, PDF pages 47 to 50, give the address space that MACE DMA
   uses.
 - Public Linux O2 interrupt code (`arch/mips/sgi-ip32/ip32-irq.c`) is cited
-  below only for what software does with the pair-request status bits. It was
-  not reread for this page.
+  below only for what software does with the pair-request status bits, as
+  summarised on the [mace_isa](../mace_isa/README.md#interrupts) page. This
+  page does not reread it.
 
 ## Register placement
 
@@ -75,6 +77,14 @@ pages 47 to 50), which is established:
 | `0x80000000` to `0xbfffffff` | no-ECC memory, through CRIME |
 | `0xc0000000` and up | reserved |
 
+IRIX writes the physical page address of a contiguous eight-page allocation as
+the ring base, with no offset added (software expectation: `isa_dma_buf_init`
+in the IP32 kernel object, 0x9010 to 0x9084; the other writes to the register
+are the reset values 1 and 0). Whether that address falls in the window above
+depends on where the allocation lands, so the shipped software's ring base can
+sit in the reserved low gigabyte. Audio ring IDs 0 to 2 share the block (see
+[mace_audio](../mace_audio/mace-audio.md#dma-rings)).
+
 How a ring base in the reserved low gigabyte would be decoded is unknown. The
 ring address formula gives no translation for it. The formula forms `Address[31:0]` from the base bits, ring ID and pointer with no implicit address prefix and no separate RAM-offset flag ([mace] 128), and CRIME marks the lower gigabyte reserved for internal and Super I/O DMA (PDF page 50), so adding a native prefix to a low base is not a hardware fact; whether an earlier chip, the board wiring or another path translates it is **unknown**. A transaction in the reserved low window would settle it if captured on a part.
 
@@ -95,9 +105,12 @@ is `0x400` (established, [mace] 127, table 58).
   disables the interrupt. Settings 1 to 3 mean the input ring is at least 25,
   50 or 75 percent full, and for an output ring they mean the ring is below
   those levels. Settings 4 to 7 mean empty, not empty, full and not full
-  (established, [mace] 127). The interrupt follows the selected condition, and
-  the threshold setting is separate from the DMA enable bit (established,
-  [mace] 125 and 127).
+  (established, [mace] 127). The threshold interrupts are levels that follow
+  the selected condition (established, [mace] 125 and 179). Whether the output
+  stays inactive while DMA enable is clear (a frozen channel), or while
+  channel reset is set beyond the reset's own "interrupt output inactive", is
+  not stated (unknown; would be settled by a status read on an O2 with a
+  threshold set and DMA enable clear, or by the MACE logic design, not held).
 
 ## Pointers and depth
 
@@ -113,7 +126,10 @@ is `0x400` (established, [mace] 127, table 58).
   input channel or empty on an output channel and stops. It resumes once
   software moves its pointer (established, [mace] 128).
 - Depth is the write pointer minus the read pointer, in blocks. Zero means
-  empty and all ones means full (established, [mace] 127, table 59). Page 128
+  empty and all ones means full (established, [mace] 127, table 59). Equal
+  pointers mean empty on an output ring, so at most 127 of the 128 blocks can
+  be queued (inferred); IRIX's free-space rule leaves one block unused, which
+  agrees (software expectation). Page 128
   says that equal pointers mean full on input. On an input ring, depth zero is
   empty on page 127, yet equal pointers, which also give depth zero, mean full
   on page 128. Page 128 also says the engine counts 64-bit words, while page
@@ -141,7 +157,13 @@ bit 4 through the serial and parallel group, described in
 | Receive overrun | 25 | 31 | Error; DMA stops and the channel is fatally stopped |
 
 - The pair-request bit is set when a transmit pair with its interrupt bit set
-  has been processed (established, [mace] 125 and 130).
+  has been processed (established, [mace] 125 and 130). It is per pair, so a
+  word of four pairs can set it up to four times; whether a second setting
+  while the bit is still set is merged is not stated (unknown).
+- The specification lists no memory-error status bit for a receive channel. What
+  a receive DMA address error does, whether it stops the channel silently or is
+  folded into the overrun bit, is not stated (unknown; would be settled by a
+  receive ring base pointed at unmapped memory on an O2).
 - The page does not say what a write to a pair-request bit does. The
   public Linux O2 interrupt code reads the status word and writes it back with
   the edge bit cleared. That is a software expectation, so the write behaviour
@@ -205,7 +227,9 @@ control byte and a data byte.
   should be enabled (established, [mace] 129).
 - When the modem interrupt line goes active, the engine halts DMA and leaves the
   transition to software (established, [mace] 129, section 5.2.5). The resume sequence is not
-  given (unknown).
+  given: whether DMA restarts when the line drops, when software reads the
+  modem status register, or only after a DMA enable cycle is unknown (would be
+  settled by toggling a modem input on an O2 with DMA running).
 - In 16650 mode the UART can do CTS flow control of the transmit stream, stopping and restarting it within one
   character time without software, and RTS flow control of the receive stream, with RTS going active whenever the
   UART FIFO is almost full (established, [mace] 128). The UART FIFO thresholds that count as almost full are not
@@ -277,7 +301,8 @@ saved control value back (software expectation).
 ## Timing and ordering
 
 - A delay pair holds the channel for the given number of milliseconds (established, [mace] 129, section 5.2.4).
-- The interrupt level follows the threshold condition continuously (established, [mace] 125 and 127).
+- The threshold interrupts are levels (established, [mace] 125 and 179), so they follow the threshold condition as the
+  depth changes (inferred).
 - Software writes the ring data before it moves the write pointer, as IRIX does (software expectation). The ring
   is 4 KiB and IRIX wraps its software pointers at that size ([mace] 123; software expectation).
 
@@ -328,8 +353,15 @@ These items are not settled by the pages read for this page:
 6. Writes to the pointers while a transfer is running, a ring base change while
    a channel is enabled, and simultaneous DMA and programmed I/O access to the
    same UART. The pages read do not state them.
-7. The modem-status resume protocol.
+7. The modem-status resume protocol (see UART interaction).
 8. What a ring base in the reserved low gigabyte does (see Ring placement).
 9. The alias pattern inside the 16 KiB register pages (see Register placement).
 10. Behaviour of a narrower access than 64 bits. Page 122 requires 64-bit
     access and does not say what anything narrower does.
+
+What would settle them: items 1 to 3 and 10 by PIO reads and writes on an O2 with
+a channel out of reset and DMA disabled (pointer write-back, depth with equal
+pointers, narrower accesses); items 4 to 6 by the MACE logic design (not held)
+or a DMA test against a ring at the end of RAM; item 8 by a bus trace of a
+transfer with a low ring base; item 9 by a read-back test of an address inside
+the 16 KiB page.
