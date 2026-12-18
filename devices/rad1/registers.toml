@@ -10,8 +10,8 @@ PCI_VENDOR = { value = 0x10a9, grade = "established", from = "IRIX 6.5.30 IP30 r
 PCI_DEVICE = { value = 5, grade = "established", from = "IRIX 6.5.30 IP30 rad_dd.o rad_init .text 0x4e9c", doc = "PCI device id the driver registers for" }
 REV_MEDIAIO = { value = 0x70, grade = "inferred", from = "IRIX 6.5.30 IP27 rad_dd.o rad_create_subsys; hinv revision 7.0 seen on Origin 2000 and Onyx2 captures", doc = "PCI revision byte presented by the MediaIO card: board mode 7, chip revision 0. Inferred from the mode dispatch and the hinv text, not from a config read" }
 REV_OCTANE = { value = 0xc0, grade = "established", from = "published hinv captures of Octane and Octane2 (revision 12.0); IRIX 6.5.30 IP30 rad_dd.o rad_create_subsys", doc = "PCI revision byte on the Octane base board: board mode 12, chip revision 0" }
-REV_PCI_BOARD = { value = 0xd0, grade = "inferred", from = "published hinv captures of Tezro, Origin 350 and Onyx 350 (revision 13.0); IRIX 6.5.30 IP30 rad_dd.o mode dispatch", doc = "PCI revision byte shown by the PCI audio board and Origin 3000-family base I/O: board mode 13. Inferred from hinv" }
-BAR0_SIZE = { value = 0x2000, grade = "inferred", from = "IRIX 6.5.30 IP30 rad_dd.o rad_attach .text 0x7568", doc = "Bytes of BAR0 the driver maps; a lower bound on the decode size. The BAR sizing response itself is not measured" }
+REV_PCI_BOARD = { value = 0xd0, grade = "inferred", from = "published hinv captures of Tezro, Origin 350 and Onyx 350 (revision 13.0); IRIX 6.5.30 IP30 rad_dd.o mode dispatch", doc = "PCI revision byte shown by the PCI audio board (the card in Tezro, Origin 350, Onyx 350, O2 and Origin 2000 captures): board mode 13. Inferred from hinv" }
+BAR0_SIZE = { value = 0x2000, grade = "inferred", from = "IRIX 6.5.30 IP35 rad_dd.o rad_attach .text 0x4fb4 (IP30 0x4d40); all four builds map 0x2000", doc = "Bytes of BAR0 the driver maps; a lower bound on the decode size. The BAR sizing response itself is not measured" }
 MODE_MEDIAIO = { value = 7, grade = "established", from = "IRIX 6.5.30 IP27 rad_dd.o rad_start_subsys mode dispatch", doc = "Board mode value (PCI revision high nibble) of the MediaIO card" }
 MODE_OCTANE = { value = 0xc, grade = "established", from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x92c-0x934", doc = "Board mode value of the Octane base board" }
 MODE_PCI_BOARD = { value = 0xd, grade = "established", from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x96c-0x974", doc = "Board mode value of the PCI audio board; it has no analog section" }
@@ -251,7 +251,7 @@ access = "r"
 width = 32
 grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_update_subsys (reads slot +0x74, the mirror of this register)"
-doc = "Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded; use is established, meaning inferred."
+doc = "Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded: the status-slot mirror is established, the register's role is inferred, and the sync-present polarity is unknown."
 
 [registers.chip_status1]
 offset = 0x38

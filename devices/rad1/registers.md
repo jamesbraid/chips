@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7c2b8f04c331c56726dec54ba4189de6bcdc39e76de2c62246da3ed57bf20f7e -->
+<!-- input sha256 0cdfb6291efd774c043ca6c0abe17fda592da8edfd6e5a1aa2c9400760c7fbf7 -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -201,7 +201,7 @@ Free-running counter that the driver reads for timestamps and a liveness check: 
 
 ### Register `sync_status`
 
-Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded; use is established, meaning inferred.
+Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded: the status-slot mirror is established, the register's role is inferred, and the sync-present polarity is unknown.
 
 ### Register `chip_status1`
 
@@ -683,7 +683,7 @@ Slot word at byte offset 0x78 of each status slot. Bits not listed are never rea
 | `RBUF_REQUEST_BOARD13` | 0x2 | established |  | Read-response buffers the driver asks the bridge for on the PCI audio board. Board 12 asks for three |
 | `REV_MEDIAIO` | 0x70 | inferred |  | PCI revision byte presented by the MediaIO card: board mode 7, chip revision 0. Inferred from the mode dispatch and the hinv text, not from a config read |
 | `REV_OCTANE` | 0xc0 | established |  | PCI revision byte on the Octane base board: board mode 12, chip revision 0 |
-| `REV_PCI_BOARD` | 0xd0 | inferred |  | PCI revision byte shown by the PCI audio board and Origin 3000-family base I/O: board mode 13. Inferred from hinv |
+| `REV_PCI_BOARD` | 0xd0 | inferred |  | PCI revision byte shown by the PCI audio board (the card in Tezro, Origin 350, Onyx 350, O2 and Origin 2000 captures): board mode 13. Inferred from hinv |
 | `RING_WORDS_ADAT` | 0x1000 | established |  | Ring size in 32-bit words (16 KiB) for the ADAT channels |
 | `RING_WORDS_ANALOG` | 0x400 | established |  | Ring size in 32-bit words (4 KiB) for the analog, AES3 and subcode channels |
 | `STATUS_INTERVAL_DRIVER` | 0xfa | established |  | Interval the driver stores before starting the ring; with the multiplier it gives field 8251 |

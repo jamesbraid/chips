@@ -1,7 +1,7 @@
 """generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 7c2b8f04c331c56726dec54ba4189de6bcdc39e76de2c62246da3ed57bf20f7e
+input sha256 0cdfb6291efd774c043ca6c0abe17fda592da8edfd6e5a1aa2c9400760c7fbf7
 SGI RAD digital audio ASIC (PCI 10a9:0005) register contract"""
 
 UNIT = 'rad1'

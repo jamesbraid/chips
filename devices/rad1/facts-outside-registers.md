@@ -68,6 +68,12 @@ audio board (revision `0xd0`, board 13).
   already assigned. It is a BAR value, not a read of BAR0 offset `0x310`, not a sizing probe and not a reset
   value. The BAR size is **unknown**: the IRIX driver maps `0x20` bytes of config space and `0x2000` bytes of BAR0
   but that does not give the size. Reset and write masks of both words are unmeasured.
+- **The whole configuration header, and the counter, at the PROM.** The same Octane2's PROM-monitor dump of config `0x00` to `0x3c` (word reads after PROM start-up) gave
+  `0x000510a9`, `0x04800006`, `0x000000c0`, `0` (cache line size 0, latency timer 0, header type 0, no BIST), `0x00600000` (BAR0) and zero in every later word: BARs 1 to 5,
+  CardBus pointer, subsystem id, expansion ROM, capability pointer, interrupt line 0 and interrupt pin 0. **Observed**; none is a reset value. So as the PROM left it the onboard RAD
+  requests no interrupt pin and shows no subsystem identity, second BAR or expansion ROM. Two word reads of BAR0 `0x30` through the Bridge window, several seconds apart (within about
+  8 s by the HEART counter), both returned 0, **observed**: at the PROM menu the counter holds zero and does not advance. That it stays stopped until a driver enables it is **inferred**;
+  whether zero is its power-up value is **unknown**; a read before any firmware step is not possible from the PROM monitor.
 - OpenBSD's `need_setup` path (`xbridge_device_setup`) reads config `0x04` of each present function and writes it
   back with I/O and memory enable cleared. It logs no value, so it adds no Status reading.
 - The IRIX board-12 path splits the revision byte into board number 12 and chip revision 0 (`0xc0`); board 7
@@ -106,7 +112,7 @@ audio board (revision `0xd0`, board 13).
   counter must advance after enable by at least 3 per 10 microseconds. The driver converts ticks with a fixed
   divisor of 960 (`.text` `0x54dc` to `0x5518`, offset calculation `0x339c` to `0x33c0`), so a 960 ns tick is
   **inferred**, not read. MediaIO's 800 ns does not carry over to Octane; the IP27 driver has a conditional 800 or
-  960 scale. Whether the counter runs before enable, stops on disable or resumes without clearing is **unknown**.
+  960 scale. Whether the counter runs before enable, stops on disable or resumes without clearing is **unknown**; the only read of it before any driver (see PCI reads above) found it at zero and still.
 - The IP30 enable routine writes `0x0e` then `0x0a` to `0x40`, disable writes `0x02`, and the board-12 reset writes
   nothing (`.text` `0x3308` to `0x3398`; reached only through the object's function-pointer table at `.rel.data`
   `0x298`, `0x2a0`, `0x2a8`). **Software expectation.** The order of the disable and enable calls at startup is
@@ -300,9 +306,9 @@ All **software expectation** (instruction reads); name guesses are **inferred**.
   +`0x9c0`, rate +`0x9b0`); +`0x9d8` and +`0xb98` kind `0x20000016` 44100 and 48000 Hz, the video reference. Reading the first two as the internal 44.1 and 48 kHz clocks
   and the next two as the clocks recovered from ADAT and AES3 is **inferred**.
 - Central control: `rad_set_clockgen` (`0x6e38` to `0x70ec`) writes `0xa4` (shadow `subsystem[0x7288]`, `0x6f94`) and `0xa0` (shadow `[0x7278]`, `0x7004`) and clears bit
-  `id + 8` of `0x80` (`0x7008` to `0x7028`). `rad_start_clockgen` (`0x7120` to `0x7154`) only updates the `[0x7240]` shadow of `0x80`. In the 6.5-base object
-  `0xa0` also appears in a 64-bit store of `0xffffffc400000000` (`0x4138`), so the register has been accessed at both 32 and 64 bits by the vendor
-  driver; the width at which hardware accepts it is **unknown**. `0x80` is written from the `[0x7240]` shadow and holds no DMA enable; it carries ADAT
+  `id + 8` of `0x80` (`0x7008` to `0x7028`). `rad_start_clockgen` (`0x7120` to `0x7154`) only updates the `[0x7240]` shadow of `0x80`. A 64-bit store at displacement `0xa0` in the 6.5-base object (`0x4138`, of `0xffffffc400000000`) is, like the other `sd` stores at that
+  displacement (see the access-width correction below), into a driver structure and not the register; only 32-bit stores reach `0xa0` in any object read, and the width
+  at which hardware accepts it is **unknown**. `0x80` is written from the `[0x7240]` shadow and holds no DMA enable; it carries ADAT
   receiver and clock-generator control bits; its other bits are undecoded.
 
 
@@ -310,7 +316,7 @@ All **software expectation** (instruction reads); name guesses are **inferred**.
 
 - `rad_init` (IP27 `0x76a4` to `0x76d4`) sets vendor `10a9`, device 5, driver class 5 before `pciio_driver_register` and otherwise only calls
   `kdsp_idbg_rad_addfuncs`. `rad_attach` (`0x7568` to `0x75ec`) makes two `pciio_piotrans_addr` calls, sets the PCI priority and calls
-  `rad_create_subsys` once; it registers no error handler. `rad_create_subsys` (`0x248c` to `0x2668`) makes only external calls (`pciio_config_get`,
+  `rad_create_subsys` once; it registers no error handler itself (`rad_create_subsys` does, below). `rad_create_subsys` (`0x248c` to `0x2668`) makes only external calls (`pciio_config_get`,
   `kmem_zalloc`, `kdsp_init_resource`, `pciio_error_register` at `0x2564`, `pcibr_rrb_alloc`, `hwgraph_char_device_add`, `device_info_set`,
   `device_inventory_add`) and ends at `kdsp_add_subsys` (`0x2644`), so the error handler, hardware-graph node and inventory record are built at attach.
   `rad_init_subsys` and `rad_create_ifs` are not in this chain (they run from the deferred subsystem start). **Software expectation.**
@@ -501,13 +507,13 @@ for board 13 are:
 
 - `0x4c` starts at `0x05000000` (board 12: `0x03000000`).
 - `0x54` starts at `0` (board 12: `0x40000000`).
-- `0x50` starts at `0x20000000` (board 12: `0x60000000`). The IP30 reading
-  leaves this value unknown; see Not settled.
+- `0x50` starts at `0x20000000` (board 12: `0x60000000`); the IP30, IP27 and
+  IP35 objects agree (see Not settled).
 - `0x84`, `0x88`, `0x8c` and `0x90` are written `0` at start. Board 12 writes
   `0x8c` = 2, `0x90` = 2 and `0x88` = 3 at the end of start, and does not write
   `0x84`.
-- No `0x40` write follows enable on board 13 in the IP27 and IP35 objects; see
-  Not settled for the one conflicting reading.
+- No `0x40` write follows enable on board 13 in the IP27, IP30 and IP35 objects;
+  board 13 writes `0x40` only in its reset routine (see Not settled and the UST section).
 
 **Software expectation** from the driver objects. Almost none of these registers are read
 back by the driver, so their readback behaviour is **unknown**.
@@ -800,7 +806,7 @@ is **inferred** to reload from the entry at each lap.
 |---|---|---|---|
 | `0x4c` | `0x05000000` | `0x03000000` | `0x05000000` |
 | `0x54` | `0x40000000` | `0x40000000` | `0` |
-| `0x50` | `0x60000000` | `0x60000000` | value carried in (see Not settled) |
+| `0x50` | `0x60000000` | `0x60000000` | `0x20000000` (the value loaded for `0x58`; see Not settled) |
 | `0x84` | `0` | not written | `0` |
 | `0x88` | `2` | `3` on IP30, the last start step after a delay of 1 s; not written in the IP27 start block | `0` |
 | `0x8c` | `2` | `2` on IP30 after the `0x80` write that clears bit 14; the IP27 start block does not write it | `0` |
@@ -811,9 +817,10 @@ is **inferred** to reload from the entry at each lap.
 In the IP27 start block mode 12 writes only `0x90` (no `0x84`, `0x88`, `0x8c`, no mux write), a narrower set than modes 7 and 13;
 the later IP30 writes to `0x8c` and `0x88` in the table come from the IP30 object. Shadow `0x7244` for `0x70` first holds `0x580`
 and is then overwritten with `0x1500`. Teardown (`rad_halt`, 6.5-base `0x76d4` to `0x77b8`, 6.5.30 `0x7408` to `0x74e4`): `0x70`
-is written with shadow `0x7244` OR `0x100` for every mode except 13, which writes nothing there; mode 12 writes `0x88` = 2 then 0
-(the IP27 reading says instead of `0x70`; whether the IP30 object also writes `0x70` at halt on board 12 was not compared:
-**unknown**, settled by tracing `0x70` at halt on a board 12 part). **Software expectation**; each register's meaning is in the register file.
+is written with shadow `0x7244` OR `0x100` for every mode except 13, which writes nothing there; mode 12 writes `0x88` = 2 then 0 as well.
+`rad_halt` has the same branch shape in the IP27, IP30 and IP35 objects (a compare with 13 skips the `0x70` store, a compare with 12 reaches the
+`0x88` stores), so board 12 writes both in each (from the branch structure; the store targets were not decoded in the readings, and the
+earlier 6.5-base reading that put the mode 12 `0x88` writes in place of `0x70` does not fit that shape). **Software expectation**; each register's meaning is in the register file.
 
 ### Counters the driver derives
 

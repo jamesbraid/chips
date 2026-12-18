@@ -1824,7 +1824,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3720,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3721,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005","grade":"named-only","row":3722,"section":"SGI RAD audio controller, PCI 10a9:0005","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#startup-values-by-board-mode","grade":"named-only","row":3723,"section":"Startup values by board mode","state":"To do"}
+{"doc":"devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005","grade":"named-only","row":3723,"section":"SGI RAD audio controller, PCI 10a9:0005","state":"To do"}
 {"doc":"","grade":"named-only","row":3724,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3725,"section":"","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3726,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -9178,7 +9178,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35421,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35422,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005","grade":"named-only","row":35423,"section":"SGI RAD audio controller, PCI 10a9:0005","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#startup-values-by-board-mode","grade":"named-only","row":35424,"section":"Startup values by board mode","state":"To do"}
+{"doc":"devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005","grade":"named-only","row":35424,"section":"SGI RAD audio controller, PCI 10a9:0005","state":"To do"}
 {"doc":"","grade":"named-only","row":35425,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":35426,"section":"","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35427,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}

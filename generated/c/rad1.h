@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7c2b8f04c331c56726dec54ba4189de6bcdc39e76de2c62246da3ed57bf20f7e */
+/* input sha256 0cdfb6291efd774c043ca6c0abe17fda592da8edfd6e5a1aa2c9400760c7fbf7 */
 /* SGI RAD digital audio ASIC (PCI 10a9:0005) register contract */
 #ifndef RAD1_GEN_H
 #define RAD1_GEN_H
@@ -232,8 +232,9 @@
 
 /*
  * Receiver and video-reference status. The driver reads it only through the
- * status slot copy. The bits are undecoded; use is established, meaning
- * inferred.
+ * status slot copy. The bits are undecoded: the status-slot mirror is
+ * established, the register's role is inferred, and the sync-present polarity
+ * is unknown.
  */
 /* sync_status: r32, reset unknown */
 #define RAD1_SYNC_STATUS_OFFSET                      0x34u /* inferred */

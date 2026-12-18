@@ -5,13 +5,13 @@ Visual Workstation DA1100, MediaIO, hinv "Iris Audio Processor: version RAD".
 
 Mode: **no-spec**. This page records the probe, window sizes and board dispatch of the driver `rad_dd.o`; the registers and the rest are on the pages named below. The
 driver is present in the IP27, IP30, IP32 and IP35 builds. It drives the SGI PCI Digital Audio Board (hinv
-`Iris Audio Processor: version RAD revision 12.0, number 1`, board installation guide 007-3502-003, p. 11, **established** as the
-board's report). Which other machines carry the same part on a board of their own (the Octane and Octane2 system module
-is the likely case, its audio ports are shown on the system module in 007-4207-002, p. 3) is **inferred** from the IP30 build
-carrying this driver; the only other PCI audio driver in that build, `mad_dd.o`, probes the ICE1724 (PCI 1412:1724).
+`Iris Audio Processor: version RAD revision 13.0, number 1` in published captures of machines that carry the card, **established**; the board
+installation guide 007-3502-003, p. 11, prints an example line reading 12.0, which the captures show is the Octane and Octane2 onboard part, not this card). The same part is on the Octane and Octane2 system board (PCI `10a9:0005`, revision `0xc0`, hinv "RAD revision 12.0") and on the MediaIO daughtercard (revision 7.0)
+(**established**, from captures; see [placement](facts-outside-registers.md#placement); the Octane's audio ports are shown on the system module in 007-4207-002, p. 3). That the IP30 build's
+`rad_dd.o` is the driver that runs it there is **inferred** from the build carrying it; the only other PCI audio driver in that build, `mad_dd.o`, probes the ICE1724 (PCI 1412:1724).
 
 - **Software expectation.** `rad_init` registers PCI vendor `0x10a9` (4265) and device `0x0005` with no flags in the IP27, IP30, IP32
-  and IP35 builds (`rad_dd.o`, IP35 SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`, `rad_init`
+  and IP35 builds (`rad_dd.o`; the offsets here are those of the objects in [readings/](readings/). [facts-outside-registers.md](facts-outside-registers.md) also cites an IP27 6.5.30 object whose offsets differ (`rad_halt` is at `0x7408` there and `0x50a0` in the readings); which release `readings/IP27-rad_dd.o.md` was made from is not recorded in it, and hashing the two objects would settle it. IP35 SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`, `rad_init`
   at `0x5110`; IP30 `0x4e9c`..`0x4ea0`; IP27 `0x506c`; IP32 `0x5074`).
 - **Software expectation.** `rad_attach` (IP35 `0x4fb4`) maps window space 7 for 32 bytes (config) and space 8 for 8192 bytes (BAR0), reads config
   `0x08` (size 4), and uses bits 7:4 as a board number; board 12 sets PCI priority 2, every other board priority 1
