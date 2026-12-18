@@ -8,11 +8,21 @@ bytes the tables were made from, and `retools/tools/inventory.py` fails on any d
 file system, plus `spec/` (text extractions of the published specifications, see references/documents/specs.md).
 
 ```files
+6.5.22/miniroot/unix.IP19
+6.5.22/miniroot/unix.IP25
+6.5.22/miniroot/unix.IP28
+6.5.22/miniroot/unix.IP32
+6.5.22/unix.IP27
+6.5.22/unix.IP30
+6.5.22/unix.IP35
+6.5.30/miniroot/unix.IP27
+6.5.30/miniroot/unix.IP35
 IP12/stand/fx.IP12
 IP12/stand/sash.IP12
 IP12/unix.IP12
 IP27/unix
 IP30/unix
+IP35/unix
 firmware/IP30prom.bin
 firmware/ip12prom.070-8086-002.bin
 firmware/ip12prom.070-8088-002.bin
@@ -20,6 +30,7 @@ firmware/ip12prom.070-8088-002.u56
 firmware/ip12prom.070-8088-xxx.bin
 firmware/ip12prom.070-8088-xxx.u56
 firmware/io6prom.img
+firmware/ip27prom-6.11.img
 firmware/ip27prom.img
 firmware/ip32prom.image
 firmware/ip35prom.img
@@ -30,6 +41,8 @@ sbin/stand/sash.ARCS
 sbin/stand/sash64
 sbin/stand/symmon.IP30
 sbin/stand/symmon.IP32
+sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin
+sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin
 ```
 
 What is held (each remaining gap is a question in questions/README.md):
@@ -40,12 +53,23 @@ What is held (each remaining gap is a question in questions/README.md):
   machine uses it.
 - Every `usr/cpu/sysgen/IPxxboot/` object and archive of the four builds (IP27 292 files, IP30 274, IP32 230,
   IP35 353), including the chip driver objects (`pic.o`, `pcibr.o`, `xbow.o`, `hubspc.o`, `ioc3.o`, `ioc4.o`,
-  `l1.o`, and so on). The linked IP35 and IP32 kernels are not held; the IP35 kernel exists only as `kernel.o`
-  plus these objects.
-- PROMs: IP27, IP30, IP32 and IP35 CPU PROMs and the I/O-board PROM (`io6prom.img`), all in `firmware/`. The
+  `l1.o`, and so on).
+- More kernels (all ELF with symbols and line tables). Linked kernels: `IP35/unix` (6.5.30, sha256
+  `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa`) and, for 6.5.22, `6.5.22/unix.IP27`
+  (`40e3f624...`), `6.5.22/unix.IP30` (`e913b702...`) and `6.5.22/unix.IP35` (`87563dbc...`). Installation-disc
+  kernels from the miniroot: `6.5.22/miniroot/unix.IP19` (`07f6a18e...`), `unix.IP25` (`97940413...`), `unix.IP28`
+  (`ddf8728b...`) and `unix.IP32` (`d83f181a...`), and for 6.5.30 `6.5.30/miniroot/unix.IP27` (`cbdb02ea...`) and
+  `unix.IP35` (`8404e226...`). They differ from the linked kernels of the same board, so cite the path with the hash.
+  The root holds no linked IP32, IP19, IP25 or IP28 kernel.
+- PROMs: IP27, IP30, IP32 and IP35 CPU PROMs and the I/O-board PROM (`io6prom.img`), all in `firmware/`, with
+  `ip27prom.img` the 6.156 build from 6.5.30 and `ip27prom-6.11.img` the 6.11 build (29 April 1998) from the 6.5
+  base media (sha256 `2247a76e51d9dff359315974b25c6ba9daabdc8745caadf7756836a23072fdfe`). The
   IP35 and IP27 images are promgen64 containers; `retools/tools/prom/promkit unpack` unpacks them (checksum verified).
 - Diagnostics and loaders in `sbin/stand/`: `ide` for IP30 and IP32, `symmon` for IP30 and IP32, `sash`.
   No `ide` for IP27 or IP35.
+- The SN2 PROMs of snprom 10.54 (build 70399), `shub1snprom.bin` (SAL 5.04) and `shub2snprom.bin` (SAL 1.54), under
+  `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/`; sizes and hashes are in the [SN2 table](#sn2-firmware-and-kernels).
+  The shared reference root holds only these two of that table's files, pinned by the manifest rather than `SHA256SUMS`.
 - System-controller firmware `l1.bin`, `l2.bin` and `mmscfw.bin` are listed on the media; only `mmscfw.bin` is a file here.
 - The R3000 Indigo (IP12) build, from the IRIX 5.3 install image (sha256 `a194caea…`): `IP12/unix.IP12` is the linked
   kernel from the miniroot, `IP12/stand/sash.IP12` and `IP12/stand/fx.IP12` are standalone programs from the image's
@@ -62,7 +86,7 @@ What is held (each remaining gap is a question in questions/README.md):
 Copy each build's whole `usr/cpu/sysgen/IPxxboot/` directory (the three installation overlay discs hold the
 files; later discs add a few objects to the same directories) into `root/IPxx/usr/cpu/sysgen/IPxxboot/`; copy
 `usr/cpu/firmware/*` into `root/firmware/` and `sbin/stand/*` into `root/sbin/stand/`; put the linked kernels
-`unix` for IP27 and IP30 at `root/IP27/unix` and `root/IP30/unix`. Then unpack every archive below into `ARCHIVE_members/` beside it and link each member into `root/IPxx/members/`
+`unix` for IP27, IP30 and IP35 at `root/IP27/unix`, `root/IP30/unix` and `root/IP35/unix`; the other kernels sit at the paths in the `files` block. Then unpack every archive below into `ARCHIVE_members/` beside it and link each member into `root/IPxx/members/`
 (retools no longer ships a script for this).
 
 ```archives

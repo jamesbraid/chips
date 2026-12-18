@@ -98,14 +98,17 @@
    "group": "kernel-IP27",
    "role": "kernel",
    "paths": [
-    "IP27/unix"
+    "IP27/unix",
+    "6.5.22/unix.IP27",
+    "6.5.30/miniroot/unix.IP27"
    ]
   },
   {
    "group": "kernel-IP30",
    "role": "kernel",
    "paths": [
-    "IP30/unix"
+    "IP30/unix",
+    "6.5.22/unix.IP30"
    ]
   },
   {
@@ -113,6 +116,43 @@
    "role": "kernel",
    "paths": [
     "IP12/unix.IP12"
+   ]
+  },
+  {
+   "group": "kernel-IP35",
+   "role": "kernel",
+   "paths": [
+    "IP35/unix",
+    "6.5.22/unix.IP35",
+    "6.5.30/miniroot/unix.IP35"
+   ]
+  },
+  {
+   "group": "kernel-IP19",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP19"
+   ]
+  },
+  {
+   "group": "kernel-IP25",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP25"
+   ]
+  },
+  {
+   "group": "kernel-IP28",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP28"
+   ]
+  },
+  {
+   "group": "kernel-IP32",
+   "role": "kernel",
+   "paths": [
+    "6.5.22/miniroot/unix.IP32"
    ]
   },
   {
@@ -151,7 +191,8 @@
    "arch": "mips",
    "layout": "sgi-prom",
    "paths": [
-    "firmware/ip27prom.img"
+    "firmware/ip27prom.img",
+    "firmware/ip27prom-6.11.img"
    ]
   },
   {
@@ -182,6 +223,14 @@
     "firmware/ip12prom.070-8086-002.bin",
     "firmware/ip12prom.070-8088-xxx.bin",
     "firmware/ip12prom.070-8088-002.bin"
+   ]
+  },
+  {
+   "group": "prom-snprom",
+   "role": "prom",
+   "paths": [
+    "sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin",
+    "sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin"
    ]
   },
   {

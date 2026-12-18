@@ -1,22 +1,22 @@
 {
-  "elf_images": 3097,
+  "elf_images": 3108,
   "families": {},
-  "images": 3360,
-  "key": "002d02dbdc912e6fd0c4d2fc71f9d34411d3ee0865fe1b093f11b68466ea2f03",
+  "images": 3373,
+  "key": "84b42bcbbd9a3adfe5f030111ca1b7ec9a54301a8e3e1d013297235297effada",
   "parts": {
-    "config": "aedd73d52a4df7f311b364e6807ff844630712f02bdc3a7f51a6156a98216657",
+    "config": "0bbe47cb68a5a182ffe9d6f1ab8ffae0b52b152ebe772b84a2ae5e765c1c52c4",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "manifest": "4684faf1c3075a01bae983adf78b206bd5c119b8bde7cb14793fce2d4843f471",
+    "manifest": "612e957d2f21899098b5f70e3d8ee73cacafaa342f776fdc44c2c1e2d798a186",
     "schema": 2,
     "tool": "27a090eb69d59d06f835b7277e8b23402412e6b047f1089c0ffa55b3d4acd571",
     "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32; pefile 2024.8.26; capstone 5.0.6"
   },
   "resolved_sites": 1258,
-  "root_files": 1021,
+  "root_files": 1034,
   "rows": {
-    "binaries": 3360,
-    "functions": 107410,
+    "binaries": 3373,
+    "functions": 239498,
     "ioctls": 6,
     "mmio": 87,
     "spec-registers": 174,
@@ -123,9 +123,9 @@
     }
   ],
   "sha256": {
-    "binaries.jsonl": "d9774011c3fdf82bc68c4e71228cec0e0f7abe0527c7988fb908c68468f48c95",
+    "binaries.jsonl": "e89415150bd9ee81bb30dbef98deeab7a2ad16e31eb315cd6cb1834886211169",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "functions.jsonl": "5a868729d4ddfcb0f1f9c8878072171e55231c9c56e6550ec2fb3409cce2b775",
+    "functions.jsonl": "03a0d6509b3c6469a95642b136a7f26e06bed357395ad2c965127dbad0ff1002",
     "ioctls.jsonl": "4f4a3c94135932cee0f8787ef9967f65114f4116c54c03c7fb655a44a1dd883a",
     "mmio.jsonl": "1b072cccea64c68a0bdfab06152b4d2f69e120996619b43876a85224a4220aca",
     "spec-registers.jsonl": "ec52a9ba394bff63f706a415ce3f26dbd24789a244f5213d5594864ad55b33d6",
