@@ -1,7 +1,7 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 481ec030aeca2a9c99be84c00644a50df50dfa1e7feb7cbc64e930579e6982e0 -->
+<!-- input sha256 20e2e2fdbac63f6e6c1f2c0dae8a6bb6327e00023b7cf5d793a4c79253760b89 -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -80,7 +80,7 @@ CPU control 0: refresh, parity reporting, watchdog enable, system and graphics r
 | 16 | `wr_st` | established |  | MC Chip Specification, section 5.1; shipped code | Warm restart: starts an R4000 reset sequence without resetting other chips or most of the MC. Refresh continues. The Indigo PROM stores this bit alone to apply a new endian setting after rewriting the serial EEPROM. Whether the restart reloads the little bit from the EEPROM is unknown (devices/mc/README.md, CPUCTRL0 byte-order bits). |
 | 15 | `prom_wr_en` | established |  | MC Chip Specification, section 5.1; shipped code | Clear: a CPU write to the boot PROM raises a bus-error interrupt. Set: writes are silently ignored. It does not block the write. |
 | 14 | `snoop_en` | established |  | MC Chip Specification, section 5.1; shipped code | Enable snoop logic for graphics DMA. |
-| 13 | `int_en` | established |  | MC Chip Specification, section 5.1; shipped code | Enable the interrupt writes the MC makes to the CPU. Without it the CPU never sees an interrupt. |
+| 13 | `int_en` | established |  | MC Chip Specification, section 5.1; shipped code | Enable the interrupt writes the MC makes to the CPU. The specification says that without it the CPU never sees an interrupt; the 5.3 LG1 driver clears it around a DMA-interrupt self-test, a conflict recorded in devices/mc/README.md (short answers). |
 | 12 | `cmd_par` | established |  | MC Chip Specification, section 5.1; shipped code | Report parity errors on the SysCmd bus. The specification notes early R4000 revisions do not drive correct SysCmd parity. |
 | 11 | `en_lock` | established |  | MC Chip Specification, section 5.1; shipped code | Let EISA lock memory away from the CPU; the specification says to leave it 0. Meaningless on the Indigo, which has no EISA. |
 | 10 | `grr` | established |  | MC Chip Specification, section 5.1; shipped code | Graphics reset, active low: clear asserts the graphics reset, set releases it. It resets to clear. |

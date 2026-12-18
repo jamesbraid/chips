@@ -12,7 +12,7 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":151,"section":"Sources","state":"To do"}
 {"doc":"devices/int2/README.md#status-and-mask-behaviour","grade":"named-only","row":154,"section":"Status and mask behaviour","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":155,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":156,"section":"Graphics probes against IP20","state":"To do"}
+{"doc":"devices/mc/README.md#short-answers-indigo-indy-and-indigo2","grade":"named-only","row":156,"section":"Short answers (Indigo, Indy and Indigo2)","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":168,"section":"Sources","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":220,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":249,"section":"Sources","state":"To do"}

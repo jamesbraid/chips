@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 481ec030aeca2a9c99be84c00644a50df50dfa1e7feb7cbc64e930579e6982e0 */
+/* input sha256 20e2e2fdbac63f6e6c1f2c0dae8a6bb6327e00023b7cf5d793a4c79253760b89 */
 /* SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control,
  * GIO arbitration, memory configuration, error reporting and the graphics DMA
  * engine */
