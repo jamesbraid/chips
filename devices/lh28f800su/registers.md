@@ -10,7 +10,7 @@ The 1 MiB flash part in x16 mode: block geometry, the compatible and extended co
 Unit `lh28f800su`, macro prefix `LH28F800SU`.
 Default source: Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

@@ -9,7 +9,7 @@ The SEEQ EDLC behind the Indy's HPC3: its eight byte-wide registers, the bank-se
 
 Unit `seeq_8003`, macro prefix `SEEQ_8003`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

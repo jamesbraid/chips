@@ -9,7 +9,7 @@ The SCSI controller behind the Indigo's HPC1. The CPU reaches it through two byt
 
 Unit `wd33c93`, macro prefix `WD33C93`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

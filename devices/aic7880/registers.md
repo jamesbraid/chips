@@ -10,7 +10,7 @@ The O2 onboard SCSI controller's complete register map: the PCI configuration re
 Unit `aic7880`, macro prefix `AIC7880`.
 Default source: Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

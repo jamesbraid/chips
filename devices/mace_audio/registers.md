@@ -10,7 +10,7 @@ MACE audio block: the codec reset, presence and command registers, and the three
 Unit `mace_audio`, macro prefix `MACE_AUDIO`.
 Default source: published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

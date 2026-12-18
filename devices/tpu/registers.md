@@ -10,7 +10,7 @@ Offsets, widths and field positions are the shipped register header; the driver 
 Unit `tpu`, macro prefix `TPU`.
 Default source: shipped register header and shipped driver objects, read in full.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

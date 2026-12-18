@@ -10,7 +10,7 @@ Offsets and widths are established: a load or store in the cited routine reaches
 Unit `ioc3`, macro prefix `IOC3`.
 Default source: census: loads and stores in the shipped binaries; names from the public Linux headers' register titles (comparison names; the offsets and roles were read from the shipped routines first); configuration-space rows are the window base 0x200000 plus the configuration offset.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

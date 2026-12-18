@@ -10,7 +10,7 @@ Register and word contract of the DM2 board's 16 MiB widget window, as the shipp
 Unit `dm2`, macro prefix `DM2`.
 Default source: shipped kernel driver and media library readings.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

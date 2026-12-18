@@ -10,7 +10,7 @@ The PCI-to-1394 link controller on the Origin 3000 and Onyx 3000 I-brick IO7 boa
 Unit `tsb12lv22`, macro prefix `TSB12LV22`.
 Default source: TI SLLS290, TSB12LV22 OHCI-Lynx PCI-Based IEEE 1394 Host Controller, July 1998 (pages cited per item).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

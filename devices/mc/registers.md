@@ -10,7 +10,7 @@ The MC gate array sits between the R4000, main memory and the GIO bus. This unit
 Unit `mc`, macro prefix `MC`.
 Default source: MC Chip Specification (R4000 project), revision 1.15.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

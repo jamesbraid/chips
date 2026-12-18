@@ -10,7 +10,7 @@ The TVO has no register window of its own and no host driver: the display-genera
 Unit `tvo`, macro prefix `TVO`.
 Default source: display-generator firmware, read as a listing.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

@@ -10,7 +10,7 @@ Offsets, bit positions and values come from the Linux Visual Workstation code (k
 Unit `cobalt`, macro prefix `COBALT`.
 Default source: SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual Workstation code (kernels 2.2 to 3.14): see software/visws/nt-hal.md and references/visws-sources.md.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

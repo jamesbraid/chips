@@ -9,7 +9,7 @@ SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; 
 
 Unit `shub2`, macro prefix `SHUB2`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

@@ -10,7 +10,7 @@ The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM i
 Unit `ds2502`, macro prefix `DS2502`.
 Default source: Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

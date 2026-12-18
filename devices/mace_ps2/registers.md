@@ -10,7 +10,7 @@ MACE PS/2 keyboard and mouse ports: one serial port per device, each with a tran
 Unit `mace_ps2`, macro prefix `MACE_PS2`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 139 to 146 and 181).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

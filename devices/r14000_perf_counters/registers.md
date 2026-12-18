@@ -10,7 +10,7 @@ Constants for the performance counters that the MIPS R12000, R14000 and R16000 e
 Unit `r14000_perf_counters`, macro prefix `R14KPC`.
 Default source: Linux MIPS performance-event driver (pinned tree), SGI SpeedShop User's Guide 007-3311-011, NEC VR10000 Series user's manual U10278EJ4V0UM00.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

@@ -9,7 +9,7 @@ Register contract of the PC87307 Super I/O: its configuration protocol, the nine
 
 Unit `ns_pc87307`, macro prefix `PC87307`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

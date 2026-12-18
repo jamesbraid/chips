@@ -10,7 +10,7 @@ The parallel-port block of the TI TL16PIR552, the part marked on a revision B Fu
 Unit `tl16pir552`, macro prefix `TL16PIR552`.
 Default source: TI TL16PIR552 datasheet, SLLS222A (December 1995, revised August 1996).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

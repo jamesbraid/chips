@@ -8,7 +8,7 @@
 Unit `hub_ni_extra`, macro prefix `HUB`.
 Default source: public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

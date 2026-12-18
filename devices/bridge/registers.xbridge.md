@@ -10,7 +10,7 @@ Offsets and widths are established: a load or store in the cited routine reaches
 Unit `xbridge`, macro prefix `XBRIDGE`.
 Default source: census: loads and stores in the shipped binaries; names from the public Linux Bridge register header and the public OpenBSD XBridge register header names by offset, else the shipped accessor name; every name is inferred (config register_names).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

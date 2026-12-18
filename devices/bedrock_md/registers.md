@@ -10,7 +10,7 @@ The memory and directory unit starts 7.5 MiB into the node's register space and 
 Unit `bedrock_md`, macro prefix `BEDROCK_MD`.
 Default source: Linux 2.5.40 SN1 memory-directory register header.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

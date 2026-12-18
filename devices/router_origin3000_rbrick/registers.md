@@ -10,7 +10,7 @@ Router register fields and link addresses that the shipped firmware and kernel u
 Unit `router_origin3000_rbrick`, macro prefix `RBRICK_ROUTER`.
 Default source: shipped kernel and firmware readings; names from the public Linux SN1 router header.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

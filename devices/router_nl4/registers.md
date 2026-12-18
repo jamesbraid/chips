@@ -10,7 +10,7 @@ Register numbers, names and bit ranges come from the register description table 
 Unit `router_nl4`, macro prefix `ROUTER_NL4`.
 Default source: SGI SN2 PROM image 10.54: NUMAlink 4 router register description table.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

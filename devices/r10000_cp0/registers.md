@@ -10,7 +10,7 @@ Coprocessor 0 register numbers of the Count and Compare timer, the Cause bit tha
 Unit `r10000_cp0`, macro prefix `R10KCP0`.
 Default source: MIPS R10000 Microprocessor User's Manual, version 2.0, section 14.8 (Count and Compare) and Figure 14-13 (Cause).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

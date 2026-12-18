@@ -10,7 +10,7 @@ The MII management registers of the DP83843 transceiver on the Origin 300 IO-8 b
 Unit `dp83843`, macro prefix `DP83843`.
 Default source: DP83843 revision B datasheet.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

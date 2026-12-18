@@ -9,7 +9,7 @@ The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family
 
 Unit `pic1`, macro prefix `PIC1`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

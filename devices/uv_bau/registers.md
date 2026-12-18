@@ -10,7 +10,7 @@ The BAU registers are in the per-generation hub units (names containing BAU). Th
 Unit `uv_bau`, macro prefix `UV_BAU`.
 Default source: Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

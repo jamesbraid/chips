@@ -9,7 +9,7 @@ Constants for the CP0 CacheErr register as the R10000 reports a secondary-cache 
 
 Unit `r10000_secondary_cache_ecc`, macro prefix `R10K`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

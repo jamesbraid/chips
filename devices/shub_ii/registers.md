@@ -10,7 +10,7 @@ Offsets are node-relative, the same numbers the SGI Linux ia64 header uses: the 
 Unit `shub_ii`, macro prefix `SHUB_II`.
 Default source: Linux v5.3 SGI SN2 platform I/O register header (GPL): names, offsets and field layouts; kernel use from the same tree's SN2 BTE and hub error code.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

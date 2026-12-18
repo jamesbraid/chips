@@ -10,7 +10,7 @@ The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receiv
 Unit `mace_ethernet`, macro prefix `MACE_ETHERNET`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

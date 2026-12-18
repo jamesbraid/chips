@@ -9,7 +9,7 @@ SGI's Linux Altix platform code (v5.3) defines the TIOCP register block as struc
 
 Unit `tiocp_extra`, macro prefix `TIOCP`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

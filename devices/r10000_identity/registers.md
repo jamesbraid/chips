@@ -10,7 +10,7 @@ Constants for the MIPS R10000 processor family as the public Linux kernel identi
 Unit `r10000_identity`, macro prefix `R10K`.
 Default source: Linux v6.6 MIPS headers and CPU driver.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

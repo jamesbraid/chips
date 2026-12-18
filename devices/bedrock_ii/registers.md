@@ -10,7 +10,7 @@ Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into 
 Unit `bedrock_ii`, macro prefix `BEDROCK_II`.
 Default source: Linux 2.5.40 SN1 register headers: names, offsets and field layouts.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

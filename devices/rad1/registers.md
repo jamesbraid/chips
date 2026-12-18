@@ -9,7 +9,7 @@ Register file of the RAD audio ASIC seen on the Octane base board (PCI revision 
 
 Unit `rad1`, macro prefix `RAD1`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

@@ -9,7 +9,7 @@ The Indigo's audio converter and digital-audio interface logic. The R4000 board'
 
 Unit `hal1`, macro prefix `HAL1`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

@@ -10,7 +10,7 @@ The first-generation peripheral controller of the Indigo: Ethernet, SCSI and par
 Unit `hpc1`, macro prefix `HPC1`.
 Default source: shipped code.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

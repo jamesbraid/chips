@@ -9,7 +9,7 @@ Constants for the floating-point control register (FCSR, the NEC manual's FSR, c
 
 Unit `r10000_fpu`, macro prefix `R10K`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

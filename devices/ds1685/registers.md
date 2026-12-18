@@ -10,7 +10,7 @@ The real-time clock and 242 bytes of battery-backed user RAM on the Octane and O
 Unit `ds1685`, macro prefix `DS1685`.
 Default source: Maxim DS1685 datasheet, document 19-5215 revision 10/12.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

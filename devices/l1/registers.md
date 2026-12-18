@@ -10,7 +10,7 @@ Offsets and widths are established: a load or store in the cited routine reaches
 Unit `l1`, macro prefix `L1`.
 Default source: census: loads and stores in the shipped binaries; names from the register role the L1 UART routines give it: a 16550-style register file with an 8-byte stride (a hypothesis the line-status, interrupt-identity and divisor-latch tests in the code support), or for 0x800090 and 0x800098 the place the interrupt poll tests and clears (role inferred).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

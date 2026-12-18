@@ -10,7 +10,7 @@ The DM5 has no PIO window, DMA or interrupt. The only host access is a message t
 Unit `dm5`, macro prefix `DM5`.
 Default source: shipped VPro X module and kernel driver, read as listings.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

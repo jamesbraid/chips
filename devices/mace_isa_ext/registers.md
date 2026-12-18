@@ -10,7 +10,7 @@ The external ISA space of MACE: the Centronics/EPP parallel port first, the ECP1
 Unit `mace_isa_ext`, macro prefix `MACE_ISA_EXT`.
 Default source: census: loads and stores in the shipped binaries (devices/mace/census/); MACE I/O ASIC Specification, chip revision 2.0, table 68.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

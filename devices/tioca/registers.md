@@ -9,7 +9,7 @@ Names, offsets and bit fields are the definitions of SGI's Linux Altix platform 
 
 Unit `tioca`, macro prefix `TIOCA`.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

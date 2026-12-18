@@ -10,7 +10,7 @@ MACE two-wire bus interface: the configuration and reset register, its alias, th
 Unit `mace_i2c`, macro prefix `MACE_I2C`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of the bus engine).
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

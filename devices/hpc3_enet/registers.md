@@ -10,7 +10,7 @@ The receive and transmit DMA channels of the HPC3 peripheral controller, which m
 Unit `hpc3_enet`, macro prefix `HPC3_ENET`.
 Default source: HPC3 Chip Specification, revision 1.4, 22 January 1993.
 
-Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
