@@ -13,12 +13,12 @@ Sources, each read in Ghidra with the vendor's symbol file applied, whole functi
 - The same driver for NT 4.0 (25,360 bytes, 2001-10-29 02:05 UTC, `e791a846d7a1...`) and the 1999 build from the recovery
   disc (28,720 bytes, 1999-04-27, `396c0f4daf6d...`). Both were compared with the Windows 2000 build for the whole hardware path
   (section 7); the mixer and registry code was not compared line by line.
-- The AD1843 data sheet, revision 0, 1996 (pages 28-29, 32, 37, 41-42, 45-49, 52), for register names and reset values.
+- The AD1843 data sheet, revision 0, 1996 (pages 28-29, 32, 37-42, 45-49, 52), for register names and reset values.
 - Linux 2.6.33, `sound/oss/vwsnd.c` (the Visual Workstation driver) and `Documentation/sound/oss/vwsnd`; `sound/mips/ad1843.c` and
   `include/sound/ad1843.h` (a later user of the same codec on another machine, used only as a second reading of the codec
   start-up). Linux is a software expectation, as everywhere in this repository.
 
-Grades: software expectation, inferred, unknown, as in the [rules](../../AGENTS.md).
+Grades: software expectation (what shipped or Linux code defines or assumes), inferred and unknown, as defined at the top of the [Lithium page](README.md); [registers.md](registers.md) also uses established where Linux and a shipped binary agree.
 
 ## Summary: what is software expectation for an NT or XP driver
 
@@ -89,7 +89,7 @@ the codec (data sheet page 28), which NT avoids by reading register 0 first.
    prints the same message. One read of register 0 and no retry; a busy that lasts too long and an INIT that lasts too long look the same to the driver.
 
 So the first read is no earlier than about 1 microsecond after release (later by the busy wait and the command), against an INIT of 400 to 800 microseconds from release (data sheet). Linux works only if either INIT is already clear at that read, or the command is held busy
-until INIT clears and for less than the poll limit (no more than about 1 ms to be safe at `HZ` 1000, whatever the poll start within a tick). Which of the two real hardware does is unknown. One possibility the data sheet might settle:
+until INIT clears and for less than the poll limit (no more than about 1 ms to be safe at `HZ` 1000, whatever the poll start within a tick). Which of the two real hardware does is unknown (the Lithium specification, or a timed read of host control and codec register 0 on a real machine, would settle it; [question 4](../../questions/visws-audio-open.md#4-how-long-the-codec-busy-flag-stays-set-and-link-failure)). One possibility the data sheet might settle:
 the probe already enabled the link before attach, so INIT had cleared once, and whether a reset pulse of 1 microsecond restarts the codec's initialisation is not stated by any page held here. A model
 that restarts INIT on any reset pulse and never reports busy fails this read; one that holds busy from release until INIT clears (400 to 800 microseconds) or ignores a pulse that short passes.
 
@@ -118,7 +118,7 @@ Run-time writes (`software expectation`, from the functions named):
 | the engine converts 8-bit and mono | register 26 is never rewritten after step 3, so the codec always runs 16-bit stereo and the engine's configuration word (format, stereo bit) does the conversion | whole-driver search for writes to 26 |
 | mixer volume, mute | regs 4, 5, 7 (mix gain and mute for the three inputs), 9 (DAC1 level); mute is bits 7 and 15 | `MixSetVolume` `0x102e0`, `MixSetMute` `0x1051e` |
 | record source and gain | reg 2: source `0x4040`, `0x6060` or `0x2020` (both channels: auxiliary 1, auxiliary 2, microphone); gain in bits 11:8 and 3:0; microphone boost toggles bits 12 and 4; reg 25: `0x00a0` is digital loopback from DAC1. The selector writes reg 2 as the absolute value, so it also clears microphone boost, and writes reg 25 as `0` for the three analog sources | `MixSetADCSelector` `0x1071e`, `MixSetADCHardware` `0x1043e`, `MixSetMicBoost` `0x106e0`; `sndIoctlSetLoopbackMode` `0x107b6` only writes reg 25 = `0x00a0` and ignores its input |
-| video-locked sampling (only when an application selects a sync source) | reg 16 (input) or 19 (output): top two bits set, low byte a base-rate and divisor code (NTSC rates 8000, 11025, 16000, 22050, 32000, 44056, 44100, 48000; 44056 only in mode 0) | `HwSetClkSyncSrc` `0x11282`, `HwSetClkVideoLockRate` `0x1130c`; data sheet pp. 37-38 (reg 16) and p. 41 (reg 19) |
+| video-locked sampling (only when an application selects a sync source) | reg 16 (input) or 19 (output): top two bits set, low byte a base-rate and divisor code (NTSC rates 8000, 11025, 16000, 22050, 32000, 44056, 44100, 48000; 44056 only in mode 0) | `HwSetClkSyncSrc` `0x11282`, `HwSetClkVideoLockRate` `0x1130c`; data sheet pp. 37-38 (reg 16) and pp. 40-41 (reg 19) |
 
 Data sheet registers the driver never touches: 1 (channel status and overrange), 3, 6, 10 to 14, 18, 21 to 24. Reading
 register 1 clears it on any access (data sheet p. 28), which is moot since nothing reads it.
@@ -274,7 +274,7 @@ No driver shows what the engine does with a codec command while the link is in r
   set when `HwInitializeCodec` finishes, so a stuck busy bit fails the load.
 - Linux: every access waits up to two ticks for busy to clear (no sticky flag); a write that times out is dropped and a read
   returns `-EBUSY` in place of the value (`li_ad1843_wait`, `li_read_ad1843_reg`, `li_write_ad1843_reg`).
-- What the real chip does (completes with stale data, drops the command, holds busy, raises the link-error status bit 15) is **unknown**.
+- What the real chip does (completes with stale data, drops the command, holds busy, raises the link-error status bit 15) is **unknown** ([question 4](../../questions/visws-audio-open.md#4-how-long-the-codec-busy-flag-stays-set-and-link-failure); the Lithium specification or a link-down test on a real machine would settle it).
   Treat the choice as the emulator's. The least harmful model, which both drivers survive, is to drop a write and return the
   data word unchanged for a read, with busy clear, while the link is disabled or in reset; a busy that never clears makes NT
   stall about 0.36 s and then fail to load.
@@ -282,20 +282,20 @@ No driver shows what the engine does with a codec command while the link is in r
 ## The system time counter and the public driver's line references
 
 Read from the public driver (linux-mips 2.4 branch `8ef7d46c94d5`, `drivers/sound/vwsnd.c`, 3,477 lines; the same
-file as in 2.6.33). Linux is a software expectation. Nothing here comes from the NT binaries.
+file as in 2.6.33). The line numbers below were rechecked against the pinned `references/code/linux-2.4.37` tree, whose copy of the file also has 3,477 lines. Linux is a software expectation. Nothing here comes from the NT binaries.
 
 **The counter at `0xff001200` (`ust_low` `+0x200`, `ust_high` `+0x204`).**
 
 - Width: 64 bits as two 32-bit words, low word first (lines 422-423, 787: the high word shifts left 32 over the low word). Software expectation as Linux's
   definition; the NT drivers use the same two words ([nt-drivers.md](../../software/visws/nt-drivers.md#unadjusted-system-time-sgiustsys-522)).
 - Rate: the driver calls it "microseconds since boot" (lines 422-423, 518-519) and says the high word "increments every 2^32
-  microseconds" (lines 768-769). The shipped time driver multiplies the read by 1000, which matches a microsecond count scaled to nanoseconds.
+  microseconds" (lines 767-768). The shipped time driver multiplies the read by 1000, which matches a microsecond count scaled to nanoseconds.
   So a 1 MHz free-running count is the best reading (inferred: two software statements agree, no measurement and no clock source named).
   The counter's clock is not named anywhere; "since boot" says it starts near zero at reset (inferred), and the time driver's zero write at load shows it is writable.
 - Use by the audio side: it exists to time-stamp media. A channel's time stamp (`+0x300`/`+0x308`) and sample counter (`+0x304`/`+0x30c`) are read as a pair
   (`li_read_USTMSC`, lines 755-788): high word, low word, counter, channel time stamp, high word again, retry until the two high reads agree. The channel
   time stamp is only 32 bits; Linux supplies the upper half from the system counter's high word (line 787). Linux reads the low word and discards it
-  (`now_low` is never used); the comment at lines 776-779 says the counter and channel-stamp reads are atomic ("ust will not increment after msc is read").
+  (`now_low` is never used); the comment at lines 774-778 says the counter and channel-stamp reads are atomic ("ust will not increment after msc is read").
   Whether the discarded read is what latches the pair is unknown; the NT driver reads counter then stamp without the low-word read, and works.
 - What happens in a model that does not count: the NT audio driver reads only `ust_high` (and the channel pair), and uses the result only to
   stamp the media stream counter that the position and A/V-sync calls report. Playback and the driver load do not depend on the count advancing.
@@ -312,7 +312,7 @@ NT driver, which does not connect it.
 
 **Sample rates.** Linux accepts 4,000 to 49,000 frames a second (`MIN_SPEED`, `MAX_SPEED`, lines 1551-1552; clamp at 2490-2493) and writes the
 rate in hertz to codec register 17 (DAC1, `ad1843_setup_dac`, line 1293) and register 20 (ADC, line 1321); the formats are 8-bit signed and unsigned,
-16-bit little endian, mu-law and A-law (lines 129-135, 1277-1281). The NT driver writes the same registers (see section 2) and the guides offer 44.1 and 48 kHz
+16-bit little endian, mu-law and A-law (lines 129-135, 1277-1281). The NT driver writes the same two registers with the roles swapped (register 17 for input, 20 for output; see section 2), and the guides offer 44.1 and 48 kHz
 ([documents](../../platforms/visws/documents.md)). The rates the NT driver accepts are the `sndQueryFormat` list in section 7 (4000 to 56000 Hz, 13 values). The list its multimedia DLL advertises was not read: unknown (route: `sgisound.dll`'s format table).
 
 **MIDI and game port: none.** Neither drivers' register files nor the Linux driver (no MIDI or joystick code in 3,477 lines) touch one; the guides call the audio hardware a codec

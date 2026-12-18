@@ -15,7 +15,7 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   Cobalt chip "interfaces ... the I/O system in the Lithium ASIC" ([cobalt](../cobalt/README.md)). A user in 1999
   compared it to the Octane's crossbar; no code supports that and it is not repeated as a fact.
 - **Two PCI host bridges, A and B (software expectation).** The kernel finds both by reading a standard PCI vendor and device
-  identification from a fixed physical window each: vendor `0x10a9` (SGI), device `0x1002` (these constants appear in no Windows binary read, so they rest on Linux alone: inferred). Bridge A's window is at
+  identification from a fixed physical window each: vendor `0x10a9` (SGI), device `0x1002` (Linux reads them, and the PROM's bridge set-up compares the dword at bridge A's window with `0x100210a9`, PROM 1.0006, which 1.1005 drops; no Windows binary reads them). Bridge A's window is at
   `0xfc000000` and carries the Ethernet device (the header says "Enet is dev 3"). Bridge B's is at `0xfd000000` and has
   the PIIX4 behind it. Each is a PCI bus of its own, with a bus number the kernel reads from the bridge. The owner's guides say the machines' slots are 64-bit, 33 MHz; on the 540 slots 1 to 4 take 5 V and universal cards and
   slots 5 and 6 take 3.3 V and universal cards (guide 007-3882-001, table A-5); a 1999 post from SGI's Belgian office says
@@ -199,7 +199,7 @@ The chip sits behind x86 processors, so its words are little-endian as the CPU s
 
 ## Revision differences
 
-Three generations are visible in shipped code, software expectation: the PROM maps the build-stamp word at `0xff01c004` to a Lithium generation and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table per generation, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
+Several generations are visible in shipped code, software expectation: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values and 6 above the last, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
 
 ## Interrupts from PCI devices (software expectation, with a caveat)
 
@@ -247,7 +247,7 @@ records a mismatch in extended CMOS and does not halt.
 - **`+0x40`.** The HAL uses its top byte for the bus number when the revision byte is zero (a read-modify-write); PROM 1.0002 and
   1.0004 read-modify-write it with fixed bits, and 1.0005, 1.0006 and 1.1005 do not (checked in all five images: the set-up
   routine of 1.0002 and 1.0004 has the `+0x40` stores before the `+0x48` store, the other three begin at the `+0x48` store).
-  Meaning unknown. In 1.0002 and 1.0004 the stores also clear bits 31:24, the byte the HAL uses for the bus number.
+  Meaning unknown. In 1.0002 and 1.0004 the stores also clear bits 31:24, the byte the HAL uses for the bus number (bridge A then gets bit 24 set).
 - **`+0x48`.** All ones are written by the PROM and nothing reads it. It is an error word in the NT USB driver's own message. Which
   events set it, and parity reporting, are unknown.
 - **`+0x58`.** The boot block ORs in the low five bits (before the self-test and main module), the self-test requires bits 1:0 to

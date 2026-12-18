@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8 */
+/* input sha256 8555be4d518fa8f66546c66c1db9b1bf27d461c78c4193d106bdf1252c585867 */
 /* Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge
  * window and the audio engine, as SGI's Linux platform code names them */
 #ifndef LITHIUM_GEN_H
@@ -14,9 +14,10 @@
 /*
  * Audio link controller. The driver resets the codec link by writing reset,
  * waiting a microsecond, then writing link_enable alone, and never reads the
- * register after that in the code read. PROM 1.1005 also stores link enable
- * plus bit 8 here, as a 32-bit write on Lithium generation 5
- * (software/visws/boot-path.md). The three low bits are named by the driver but
+ * register after that in the code read. PROM 1.0004 to 1.1005 also store link
+ * enable plus bit 8 here, as a 32-bit write on Lithium generation 5
+ * (software/visws/boot-path.md). Linux and the PROM access the register as 32
+ * bits, the NT driver as 16. The three low bits are named by the driver but
  * never tested. The codec's INIT flag clears 400 to 800 microseconds after its
  * RESET pin is released (data sheet, pages 28 and 52), so the timer starts at
  * the write that clears reset, not at link_enable (inferred: reset is taken to
@@ -85,7 +86,8 @@
  * Codec register access. A write starts a codec register read or write; the
  * driver waits until busy clears (about two ticks at most) before and after.
  * For a write it puts the data in codec_data first; for a read it reads
- * codec_data afterwards. What a command does while the link is in reset or not
+ * codec_data afterwards. Linux accesses it as a 32-bit word and the NT driver
+ * as a 16-bit halfword. What a command does while the link is in reset or not
  * enabled is not shown by any driver (see audio.md).
  */
 /* codec_command: rw32, space audio, reset unknown */
@@ -254,10 +256,10 @@
  * two counter words ust_low and ust_high (sgiust.sys 5.2.2, read in full), and
  * the NT audio driver zeroes the media stream counters audio1_msc and
  * audio2_msc when a stream starts (sgisound.sys 5.2.2;
- * software/visws/nt-drivers.md). Not re-read for this change. Whether the
- * hardware accepts a write here is unknown. The NT driver pairs it with
- * ust_high (read first, re-read afterwards, retried until equal) to form a
- * 64-bit time stamp for the media stream counter.
+ * software/visws/nt-drivers.md). Whether the hardware accepts a write here is
+ * unknown. The NT driver pairs it with ust_high (read first, re-read
+ * afterwards, retried until equal) to form a 64-bit time stamp for the media
+ * stream counter.
  */
 /* audio1_ust: r32, space audio, reset unknown */
 #define LITHIUM_AUDIO1_UST_OFFSET                    0x300u /* established */
@@ -340,8 +342,8 @@
  * A word on the second audio page, offset from physical 0xff00f000. The NT
  * audio driver stores the silence sample here before it starts DMA, in both
  * directions: 0x80808080 for 8-bit samples, 0 for 16-bit (sgisound.sys 5.2.2,
- * sndStartDMA, read in full for the Windows 2000 build only; not verified at
- * binary level in the other two builds here). Linux's Visual Workstation sound
+ * sndStartDMA, read in full for the Windows 2000 build only; the NT 4.0 builds
+ * do the same, see the audio page, section 7). Linux's Visual Workstation sound
  * driver writes it only once, with 0, when output stops; it never writes
  * 0x80808080. Linux's comment calls it an undocumented register holding the
  * zero sample, which the hardware repeats after an underflow with a bug that
@@ -357,8 +359,8 @@
  * 0x9c). Linux's comment calls them undocumented internal copies of the DMA
  * read and write pointers that the chip fails to zero when DMA stops, so it
  * zeroes them itself after stopping output. The NT driver zeroes both when it
- * starts output (sgisound.sys 5.2.2, sndStartDMA, Windows 2000 build; not
- * verified at binary level in the other two builds here). No driver reads them,
+ * starts output (sgisound.sys 5.2.2, sndStartDMA, Windows 2000 build; the NT
+ * 4.0 builds do the same, see the audio page, section 7). No driver reads them,
  * so access is write only as software uses it. Which word is which pointer is
  * unknown. The behaviour is Linux's statement only and the accesses are
  * established, so the role is inferred.
@@ -721,7 +723,7 @@
 #define LITHIUM_BUILD_STAMP_GENERATION_5             0x366c3dfbu
 /* established */
 #define LITHIUM_CFG_ENABLE                           0x80000000u
-#define LITHIUM_DEVICE_ID                            0x1002u /* inferred */
+#define LITHIUM_DEVICE_ID                            0x1002u /* established */
 #define LITHIUM_DMA_CHUNK                            0x20u /* inferred */
 #define LITHIUM_DMA_LIMIT                            0x80000000u /* unknown */
 /* established */
@@ -740,7 +742,7 @@
 /* established */
 #define LITHIUM_TABLE_WINDOW_PHYS                    0xff018000u
 #define LITHIUM_TABLE_WINDOW_SIZE                    0x4000u /* established */
-#define LITHIUM_VENDOR_ID                            0x10a9u /* inferred */
+#define LITHIUM_VENDOR_ID                            0x10a9u /* established */
 /* established */
 #define LITHIUM_VIDEO_IN1_PHYS                       0xfa000000u
 /* established */

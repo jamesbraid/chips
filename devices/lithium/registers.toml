@@ -1,7 +1,7 @@
 unit = "lithium"
 prefix = "LITHIUM"
 title = "Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them"
-doc = "Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped Windows binary agree (or the item is a window address both map); inferred means only Linux defines it, a software expectation of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here."
+doc = "Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped binary (a Windows driver or the HAL, or the PROM) agree (or the item is a window address both map); inferred means only Linux defines it, a software expectation of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here."
 from = "SGI NT 4.0 HAL halborg.dll 1.3, sgisound.sys 5.2.2 and sgiust.sys 5.2.2 (see devices/lithium/README.md); Linux visws code: include/asm-i386/lithium.h (2.2), include/asm-i386/mach-visws/lithium.h (2.6.20), arch/x86/include/asm/visws/lithium.h and arch/x86/kernel/visws_quirks.c (2.6.33), sound driver of 2.6.33"
 public_from = ["census:"]
 name_source = "ours"
@@ -119,7 +119,7 @@ offset = 0x000
 access = "rw"
 width = 32
 grade = "established"
-doc = "Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.1005 also stores link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). The three low bits are named by the driver but never tested. The codec's INIT flag clears 400 to 800 microseconds after its RESET pin is released (data sheet, pages 28 and 52), so the timer starts at the write that clears reset, not at link_enable (inferred: reset is taken to be the pin; both drivers clear reset and enable the link back to back, so no software tells the two apart)."
+doc = "Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.0004 to 1.1005 also store link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). Linux and the PROM access the register as 32 bits, the NT driver as 16. The three low bits are named by the driver but never tested. The codec's INIT flag clears 400 to 800 microseconds after its RESET pin is released (data sheet, pages 28 and 52), so the timer starts at the write that clears reset, not at link_enable (inferred: reset is taken to be the pin; both drivers clear reset and enable the link back to back, so no software tells the two apart)."
 
 [registers.host_ctl.fields]
 link_ready = { bits = [0, 0], grade = "inferred", doc = "Name only (LI_HC_LINK_READY)." }
@@ -164,10 +164,10 @@ offset = 0x018
 access = "rw"
 width = 32
 grade = "established"
-doc = "Codec register access. A write starts a codec register read or write; the driver waits until busy clears (about two ticks at most) before and after. For a write it puts the data in codec_data first; for a read it reads codec_data afterwards. What a command does while the link is in reset or not enabled is not shown by any driver (see audio.md)."
+doc = "Codec register access. A write starts a codec register read or write; the driver waits until busy clears (about two ticks at most) before and after. For a write it puts the data in codec_data first; for a read it reads codec_data afterwards. Linux accesses it as a 32-bit word and the NT driver as a 16-bit halfword. What a command does while the link is in reset or not enabled is not shown by any driver (see audio.md)."
 
 [registers.codec_command.fields]
-addr = { bits = [6, 0], grade = "established", doc = "Codec register number, 0 to 25 in use." }
+addr = { bits = [6, 0], grade = "established", doc = "Codec register number; the NT driver writes registers 0 to 28 (the data sheet defines 0 to 28)." }
 dir = { bits = [7, 7], grade = "established", doc = "1 read, 0 write." }
 busy = { bits = [15, 15], grade = "established", doc = "1 while a transfer is in progress." }
 
@@ -207,7 +207,7 @@ rptr = { bits = [15, 8], grade = "established", doc = "Read pointer, 32-byte chu
 tptr = { bits = [23, 16], grade = "inferred", doc = "Trigger pointer, 32-byte chunks. Linux always writes 0, so triggers fall at multiples of the trigger period; the NT driver never sets it." }
 tmask = { bits = [26, 24], grade = "inferred", doc = "Trigger mask. The hardware pointer is compared with tptr on the low (8 minus this) bits only, mask 0xff >> tmask: 0 compares all eight bits (one trigger per pass of the ring), 7 compares bit 0 only (a trigger every 2 steps). The period is 2^(8 - tmask) steps, which is how Linux sizes a fragment (tmask = 13 - log2 of its bytes). The vendor text quoted in Linux gives masks 0xff and 0x01 for 0 and 7; Linux's own formula beside it uses the complement, contradicts its other sentences and its use, and is not followed. The NT driver always leaves tmask 0." }
 dma_enable = { bits = [27, 27], grade = "established", doc = "1 runs the channel. The NT driver sets it last, after the base, configuration and size, and clears it again when it stops an input channel." }
-size = { bits = [30, 28], grade = "established", doc = "Ring size code: log2(ring bytes) minus 6. Linux writes 7 for 8 KiB; the NT driver writes 7 for an 8 KiB ring and 6 (4 KiB) for any other size it is configured with, and its default is 8 KiB. Codes below 2 are not used by Linux." }
+size = { bits = [30, 28], grade = "established", doc = "Ring size code: log2(ring bytes) minus 6. Linux writes 7 for 8 KiB; the NT driver always writes 7: it sets the 8 KiB size unconditionally, and its 4 KiB branch (code 6) is never reached. Codes below 2 are not used by Linux." }
 reset = { bits = [31, 31], grade = "inferred", doc = "1 resets the channel; the driver writes it alone before setting up." }
 
 [registers.comm1_cfg]
@@ -252,8 +252,8 @@ wptr = { bits = [7, 0], grade = "established", doc = "Write pointer, 32-byte chu
 rptr = { bits = [15, 8], grade = "established", doc = "Read pointer, 32-byte chunks. Hardware on output. The NT driver reads it as the byte at offset +1." }
 tptr = { bits = [23, 16], grade = "inferred", doc = "Trigger pointer, 32-byte chunks. Linux always writes 0, so triggers fall at multiples of the trigger period; the NT driver never sets it." }
 tmask = { bits = [26, 24], grade = "inferred", doc = "Trigger mask. The hardware pointer is compared with tptr on the low (8 minus this) bits only, mask 0xff >> tmask: 0 compares all eight bits (one trigger per pass of the ring), 7 compares bit 0 only (a trigger every 2 steps). The period is 2^(8 - tmask) steps, which is how Linux sizes a fragment (tmask = 13 - log2 of its bytes). The vendor text quoted in Linux gives masks 0xff and 0x01 for 0 and 7; Linux's own formula beside it uses the complement, contradicts its other sentences and its use, and is not followed. The NT driver always leaves tmask 0." }
-dma_enable = { bits = [27, 27], grade = "established", doc = "1 runs the channel. The NT driver sets it last, after the base, configuration and size, and clears it again when it stops an input channel." }
-size = { bits = [30, 28], grade = "established", doc = "Ring size code: log2(ring bytes) minus 6. Linux writes 7 for 8 KiB; the NT driver writes 7 for an 8 KiB ring and 6 (4 KiB) for any other size it is configured with, and its default is 8 KiB. Codes below 2 are not used by Linux." }
+dma_enable = { bits = [27, 27], grade = "established", doc = "1 runs the channel. The NT driver sets it last, after the base, configuration and size; for output it clears it only with the control-word write at the next start, not when it stops." }
+size = { bits = [30, 28], grade = "established", doc = "Ring size code: log2(ring bytes) minus 6. Linux writes 7 for 8 KiB; the NT driver always writes 7: it sets the 8 KiB size unconditionally, and its 4 KiB branch (code 6) is never reached. Codes below 2 are not used by Linux." }
 reset = { bits = [31, 31], grade = "inferred", doc = "1 resets the channel; the driver writes it alone before setting up." }
 
 [registers.comm2_cfg]
@@ -301,7 +301,7 @@ offset = 0x300
 access = "r"
 width = 32
 grade = "established"
-doc = "Time stamp of the input channel's last sample counter update. Read only as software uses it: no driver writes it. The load-time zeroing the NT notes describe goes to other words: the unadjusted-system-time driver zeroes the two counter words ust_low and ust_high (sgiust.sys 5.2.2, read in full), and the NT audio driver zeroes the media stream counters audio1_msc and audio2_msc when a stream starts (sgisound.sys 5.2.2; software/visws/nt-drivers.md). Not re-read for this change. Whether the hardware accepts a write here is unknown. The NT driver pairs it with ust_high (read first, re-read afterwards, retried until equal) to form a 64-bit time stamp for the media stream counter."
+doc = "Time stamp of the input channel's last sample counter update. Read only as software uses it: no driver writes it. The load-time zeroing the NT notes describe goes to other words: the unadjusted-system-time driver zeroes the two counter words ust_low and ust_high (sgiust.sys 5.2.2, read in full), and the NT audio driver zeroes the media stream counters audio1_msc and audio2_msc when a stream starts (sgisound.sys 5.2.2; software/visws/nt-drivers.md). Whether the hardware accepts a write here is unknown. The NT driver pairs it with ust_high (read first, re-read afterwards, retried until equal) to form a 64-bit time stamp for the media stream counter."
 
 [registers.audio1_msc]
 name_source = "public"
@@ -343,7 +343,7 @@ offset = 0x500
 access = "w"
 width = 32
 grade = "inferred"
-doc = "A word on the second audio page, offset from physical 0xff00f000. The NT audio driver stores the silence sample here before it starts DMA, in both directions: 0x80808080 for 8-bit samples, 0 for 16-bit (sgisound.sys 5.2.2, sndStartDMA, read in full for the Windows 2000 build only; not verified at binary level in the other two builds here). Linux's Visual Workstation sound driver writes it only once, with 0, when output stops; it never writes 0x80808080. Linux's comment calls it an undocumented register holding the zero sample, which the hardware repeats after an underflow with a bug that leaves the old value in place. That comment is the only statement of its role, so the role is inferred. No driver reads it, so access is write only as software uses it and the readable value is unknown."
+doc = "A word on the second audio page, offset from physical 0xff00f000. The NT audio driver stores the silence sample here before it starts DMA, in both directions: 0x80808080 for 8-bit samples, 0 for 16-bit (sgisound.sys 5.2.2, sndStartDMA, read in full for the Windows 2000 build only; the NT 4.0 builds do the same, see the audio page, section 7). Linux's Visual Workstation sound driver writes it only once, with 0, when output stops; it never writes 0x80808080. Linux's comment calls it an undocumented register holding the zero sample, which the hardware repeats after an underflow with a bug that leaves the old value in place. That comment is the only statement of its role, so the role is inferred. No driver reads it, so access is write only as software uses it and the readable value is unknown."
 
 [registers.dma_pointer_copy]
 space = "audio_page2"
@@ -353,7 +353,7 @@ stride = 4
 access = "w"
 width = 32
 grade = "inferred"
-doc = "Two words on the third audio page, offset from physical 0xff010000 (0x98 and 0x9c). Linux's comment calls them undocumented internal copies of the DMA read and write pointers that the chip fails to zero when DMA stops, so it zeroes them itself after stopping output. The NT driver zeroes both when it starts output (sgisound.sys 5.2.2, sndStartDMA, Windows 2000 build; not verified at binary level in the other two builds here). No driver reads them, so access is write only as software uses it. Which word is which pointer is unknown. The behaviour is Linux's statement only and the accesses are established, so the role is inferred."
+doc = "Two words on the third audio page, offset from physical 0xff010000 (0x98 and 0x9c). Linux's comment calls them undocumented internal copies of the DMA read and write pointers that the chip fails to zero when DMA stops, so it zeroes them itself after stopping output. The NT driver zeroes both when it starts output (sgisound.sys 5.2.2, sndStartDMA, Windows 2000 build; the NT 4.0 builds do the same, see the audio page, section 7). No driver reads them, so access is write only as software uses it. Which word is which pointer is unknown. The behaviour is Linux's statement only and the accesses are established, so the role is inferred."
 
 [registers.build_stamp]
 space = "stamp"
@@ -542,10 +542,10 @@ AUDIO_DMA_CHANNELS = { value = 7, grade = "inferred", doc = "Number of DMA chann
 PCI_A_PHYS = { value = 0xfc000000, grade = "established", doc = "Physical window of bridge A, the one with the Ethernet device." }
 PCI_B_PHYS = { value = 0xfd000000, grade = "established", doc = "Physical window of bridge B, the one with the PIIX4." }
 AUDIO_PHYS = { value = 0xff001000, grade = "established", doc = "Physical base of the audio engine's first register page." }
-AUDIO_PAGE1 = { value = 0xff00f000, grade = "established", doc = "Second audio page; one undocumented word far into the page is zeroed when output stops (see the device page)." }
-AUDIO_PAGE2 = { value = 0xff010000, grade = "established", doc = "Third audio page; two undocumented words (copies of the DMA pointers) are zeroed when output stops (see the device page)." }
-VENDOR_ID = { value = 0x10a9, grade = "inferred", doc = "PCI vendor id read from both bridges (SGI)." }
-DEVICE_ID = { value = 0x1002, grade = "inferred", doc = "PCI device id read from both bridges." }
+AUDIO_PAGE1 = { value = 0xff00f000, grade = "established", doc = "Second audio page; one undocumented word far into the page: the NT driver writes the silence sample there before DMA starts, Linux zeroes it when output stops (see the device page)." }
+AUDIO_PAGE2 = { value = 0xff010000, grade = "established", doc = "Third audio page; two undocumented words (copies of the DMA pointers) are zeroed when output starts (NT driver) or stops (Linux) (see the device page)." }
+VENDOR_ID = { value = 0x10a9, grade = "established", doc = "PCI vendor id read from both bridges (SGI). The PROM's bridge set-up compares the dword read at bridge A's window with 0x100210a9 (PROM 1.0006; 1.1005 drops the message), and Linux reads the same value; no Windows binary reads it." }
+DEVICE_ID = { value = 0x1002, grade = "established", doc = "PCI device id read from both bridges. Same evidence as the vendor id: the PROM compares the dword 0x100210a9 at bridge A's window (PROM 1.0006), and Linux reads it." }
 DMA_CHUNK = { value = 32, grade = "inferred", doc = "Bytes the audio DMA moves per pointer step." }
 BRIDGE_A_PCI_MEM_PHYS = { value = 0xf0000000, grade = "established", doc = "Processor physical address of bridge A's 64 MiB PCI memory window, which appears at PCI address 0x80000000 (established from the PROM 1.0006 mapping that pairs this address with bridge A; PROM 1.1005 maps the same; the HAL's initial bridge records carry a PCI-to-processor offset that agrees, though the layout of those records is inferred)." }
 BRIDGE_B_PCI_MEM_PHYS = { value = 0xf4000000, grade = "established", doc = "Processor physical address of bridge B's 64 MiB PCI memory window, at PCI address 0x80000000 (PROM 1.0006 mapping; the HAL's record offset agrees)." }

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8",
+ "input_sha256": "8555be4d518fa8f66546c66c1db9b1bf27d461c78c4193d106bdf1252c585867",
  "schema": "defs-flat/1",
  "source": "devices/lithium/registers.toml",
  "profile": "public",
@@ -1131,7 +1131,7 @@
    "name": "DEVICE_ID",
    "value": 4098,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "lithium",
@@ -1235,7 +1235,7 @@
    "name": "VENDOR_ID",
    "value": 4265,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "lithium",

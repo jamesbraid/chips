@@ -1,7 +1,7 @@
 // @generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8
+// input sha256 8555be4d518fa8f66546c66c1db9b1bf27d461c78c4193d106bdf1252c585867
 // Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -767,7 +767,7 @@ pub const BRIDGE_B_PCI_MEM_PHYS: u32 = 0xf4000000; // established
 pub const BRIDGE_WINDOW_MAP_SIZE: u32 = 0x1000; // established
 pub const BUILD_STAMP_GENERATION_5: u32 = 0x366c3dfb; // established
 pub const CFG_ENABLE: u32 = 0x80000000; // established
-pub const DEVICE_ID: u32 = 0x1002; // inferred
+pub const DEVICE_ID: u32 = 0x1002; // established
 pub const DMA_CHUNK: u32 = 0x20; // inferred
 pub const DMA_LIMIT: u32 = 0x80000000; // unknown
 pub const PCI_A_PHYS: u32 = 0xfc000000; // established
@@ -780,7 +780,7 @@ pub const STAMP_PHYS: u32 = 0xff01c000; // established
 pub const STATUS_MASTER_ABORT: u32 = 0x2000; // inferred
 pub const TABLE_WINDOW_PHYS: u32 = 0xff018000; // established
 pub const TABLE_WINDOW_SIZE: u32 = 0x4000; // established
-pub const VENDOR_ID: u32 = 0x10a9; // inferred
+pub const VENDOR_ID: u32 = 0x10a9; // established
 pub const VIDEO_IN1_PHYS: u32 = 0xfa000000; // established
 pub const VIDEO_IN2_PHYS: u32 = 0xfb000000; // established
 pub const VIDEO_IRQ_OUT1: u32 = 0x10; // established

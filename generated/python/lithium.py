@@ -1,7 +1,7 @@
 """generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8
+input sha256 8555be4d518fa8f66546c66c1db9b1bf27d461c78c4193d106bdf1252c585867
 Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them"""
 
 UNIT = 'lithium'
