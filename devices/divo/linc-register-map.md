@@ -152,10 +152,10 @@ index. Word 0 of the entry is the type.
 | `0x80` | firmware error report: word 1 is a code; codes `0x1f` to `0x31` go through a jump table, any other value is posted as an event | SE |
 | `0x800` | call the audio-library hook registered by `divo_al` (board index, packet) | SE |
 | `0x8000`, `0x80000000` | an image transfer finished: word 1 (below 2) selects the channel; the host copies the packet and runs the DMA bookkeeping | SE |
-| `0x10000`, `0x20000` | **synchronous reply**: word 1 is the value, word 2 the status code returned to the caller of an opcode-`0x10` read; `0x10000` also posts an event | SE for what the driver does; as far as the firmware's code shows, it sends these two types only as the field skip packet and replies to a register read with `0x04000000` (value in word 1, return code in word 2): see [video-in.md](video-in.md) section 5 |
+| `0x10000`, `0x20000` | field skip and repeat packet (the only use the firmware makes of these types); an earlier reading took them as the **synchronous reply** to an opcode-`0x10` read (word 1 the value, word 2 the status), but the firmware answers reads with `0x04000000` instead. Whether the driver also accepts these as a read reply is unresolved: [video-in.md](video-in.md) section 5 reads the handler as a clock and count update, and section 8 gives the route | SE for the driver's handling of the two packets (two readings, not reconciled); established (firmware) for what it sends |
 | `0x01000000` | mailbox consumer index in word 1 | SE |
 | `0x02000000` | firmware console text starting at byte 4; logged as a message | SE |
-| `0x04000000` | mailbox consumer index in word 1, word 2 stored beside it | SE |
+| `0x04000000` | mailbox consumer index in word 1, word 2 stored beside it and a waiting synchronous caller woken; this is the type the firmware sends as the reply to a register read (value in word 1, return code in word 2, [video-in.md](video-in.md) section 5) | SE (driver), established (firmware) |
 | `0x08000000` | block send complete: word 2 is the scratch slot (0 to 3) to release | SE (use), I (name from the adjacent error text) |
 | `0x10000000` | video descriptor complete: word 1 below 2 | SE (use), I (name) |
 | `0x20000000` | video packer load complete: word 1 is the slot to release | SE (use), I (name) |

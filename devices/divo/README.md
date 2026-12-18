@@ -55,7 +55,7 @@ Short answers:
 | B4 | Installed guest disks, opened read-only through qcow2 overlays: the Onyx2 6.5.21f base of the Discreet ladder and the working Inferno 4.6/4.7.2 disk (`/usr/discreet/...cfg/init.cfg`, kernel object set, `/usr/lib32`, `/etc/config`). No file under any private directory and no licence file was opened | what the guests have today |
 | M1 | SGI *DIVO (Digital Video Option) XIO Board Installation Instructions*, 108-0173-001 (held copy; contents, figures 2-12 and 2-13 read) | which XIO slots take the board |
 | M2 | SGI *DIVO Option and DIVO-DVC Option Release Notes* (the `divo.man.relnotes` subsystem of B2, chapters 1 to 6, read in full) | numbering, `hinv` lines, supported releases, known problems |
-| M3 | SGI *DIVO XIO Board Owner's Guide*, 007-3524-001 (listed in the SGI printed manuals index; **not read**; the page of the DM2 sibling cites 007-3524-004, which is not held) | user-visible behaviour only (no registers) |
+| M3 | SGI *DIVO XIO Board Owner's Guide*, 007-3524-001 (in the techpubs index, 142 pages; the PDF is not in the Library cache, so it is **not read**; [video-in.md](video-in.md) and [capture-data.md](capture-data.md) cite printed pages of 007-3524-004, "DIVO Option and DIVO-DVC Option Owner's Guide", as read; the Library index lists no -004, so those page citations could not be rechecked in this pass) | user-visible behaviour only (no registers) |
 | C1 | This repository: [dm2](../dm2/README.md) section 11 (the earlier lower-depth DIVO entry), [bridge](../bridge/README.md), [at29c040a](../at29c040a/README.md) | Bridge register meaning, flash part |
 
 Tools: Ghidra export (decompile navigation) over `divo_*.o` and `DIVO.so`, `objdump` spot checks as described above,
@@ -235,7 +235,7 @@ magic number ... reflashing"), taking about 45 s (DIVO) to 60 s (DIVO-DVC) per b
 | 12 | `444_12`, `4444_12`, `444_12_in_16_L`/`_R`, `4444_12_in_16_L`/`_R`, `242_12_in_16_L`/`_R`, `2424_12_in_16_L`/`_R` |
 | 13 | `444_13_in_16_L`/`_R`, `4444_13_in_16_L`/`_R` |
 
-The list also holds two compressed-video entries, `DV` and `SDTI_DV`, which have no component depth. The sampling digits follow the VL names (`4444` RGBA or YCbCrA, `444` three components, `242` and `2424` 4:2:2 and 4:2:2:4). The same module also has strings "Invalid VL_RICE_COMP_PRECISION value" and "64-bit packings not yet supported". What the board hardware does with a 13-bit packing, and whether any shipped application asks for one, is **unknown**: the table is the library's menu, not a hardware contract. The Inferno libraries (B3) were not searched for the 13-bit packing constants; an application names a packing by a VL constant, so the search is for those values in `libDlVideoVl.so`'s calls. The plug-in itself refuses the two `4444_13` names ("64-bit packings not yet supported") and the 2.4 package holds a packer file for `444_13_in_16_R` ([capture-data.md](capture-data.md#3-packings-the-plug-in-offers-and-the-size-of-a-row)). The DM2's list ([pixel-formats.md](../dm2/pixel-formats.md)) tops out at 12 bits, so the 13-bit forms are a DIVO difference. The ucode file names (`/usr/dmedia/ucode/DIVO/4444_8...`) show each packing is a packer image chosen by name, as on the DM2, so the packing is not a register (**inferred** from the file names).
+The list also holds two compressed-video entries, `DV` and `SDTI_DV`, which have no component depth. The sampling digits follow the VL names (`4444` RGBA or YCbCrA, `444` three components, `242` and `2424` 4:2:2 and 4:2:2:4). The same module also has strings "Invalid VL_RICE_COMP_PRECISION value" and "64-bit packings not yet supported". What the board hardware does with a 13-bit packing, and whether any shipped application asks for one, is **unknown**: the table is the library's menu, not a hardware contract. The Inferno libraries (B3) were not searched for the 13-bit packing constants; an application names a packing by a VL constant, so the search is for those values in `libDlVideoVl.so`'s calls. The plug-in itself refuses six names, the `4444_10_in_16`, `4444_12_in_16` and `4444_13_in_16` pairs ("64-bit packings not yet supported") and the 2.4 package holds a packer file for `444_13_in_16_R` ([capture-data.md](capture-data.md#3-packings-the-plug-in-offers-and-the-size-of-a-row)). The DM2's list ([pixel-formats.md](../dm2/pixel-formats.md)) tops out at 12 bits, so the 13-bit forms are a DIVO difference. The ucode file names (`/usr/dmedia/ucode/DIVO/4444_8...`) show each packing is a packer image chosen by name, as on the DM2, so the packing is not a register (**inferred** from the file names).
 
 ## 8. DIVO against DIVO-DVC
 
@@ -261,14 +261,14 @@ The list also holds two compressed-video entries, `DV` and `SDTI_DV`, which have
 | Whether Inferno 4.6 starts with a firmware stand-in that sends no frame packets | an experiment | a guest run |
 | Whether the 6.5.11 overlay loads on the 6.5.21f kernel of the guests. Partly answered: every kernel symbol the overlay's IP27 `divo.a` imports (115 undefined names, 16 of them its own members) is defined in the 6.5.22 IP27 kernel; the 6.5.21f kernel was not held, and structure layouts and the installer's version check were not compared | an experiment | install it on an overlay copy of the disk |
 | The exact flash part (identification `0x1fa4`). The driver's byte-program, sector-erase and chip-erase sequences are read and agree with [the register map](linc-register-map.md#4-the-flash); the AT29C040A datasheet lacks the erase command they use | one part | a part marking from a board photograph, or the implementer's choice |
-| Owner's guide 007-3524-001 content (LED meanings, jumpers) | 142 pages | read it; it holds no registers |
+| Owner's guide 007-3524-001 content (LED meanings, jumpers) | 142 pages | fetch the PDF from the techpubs mirror (the Library cache lacks it) and read it; it holds no registers |
 
 ## Not done in this pass
 
 * `lincprom` was read only for its accesses to the LINC window (reset code, `0xbfc00400`..`0xbfc00500`); the FPGA and packer images, `divo_idbg.o`, `divo_al.o` and the
   `mdivo.o` diagnostic module were not read, and `divofw` and `divo_dma.o` only along the capture path ([video-in.md](video-in.md)); `divotest` and `divo_confidence` were not run.
-* Inferno 5.5 and Flame 9.x video libraries were not unpacked; only 6.2.5's `DLviodso19` was read.
-* The IP30 (Octane) and IP35 builds of `divo.a` were not compared with IP27 beyond sizes.
+* Inferno 5.5 and Flame 9.x video libraries were not unpacked; only 6.2.5's `DLviodso19` was read. The route is to unpack those media and read `_detectDevice` as for 6.2.5.
+* The IP30 (Octane) and IP35 builds of `divo.a` were not compared with IP27 beyond sizes; the route is the constant-by-constant comparison used for the [DM3](../dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it) driver builds.
 * No model was built and no guest was run: everything here is software reading, so the "stand-in is enough" claims in
   sections 5 and 6 are predictions.
 
