@@ -41,7 +41,7 @@ holds the part's other CP0 registers.
 
 ## R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)
 
-No R4600 or R4700 manual is held. See [questions/ip22-r4600-cacheerr.md](../../questions/ip22-r4600-cacheerr.md).
+No R4600 or R4700 user's manual is held, only the R4600 Product Overview, whose Table 8 says the R4600 implements "only bits meaningful on R4000PC" of CacheErr (*established* for that sentence; which bits those are is the R4000 manual's primary-cache-only subset, *inferred*). See [questions/ip22-r4600-cacheerr.md](../../questions/ip22-r4600-cacheerr.md).
 
 The IRIX 6.5.22 IP22 `kernel.o` (`IP22boot`, sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`) has one cache-error path and no processor-specific decode of CacheErr.
 **Established** (read in full):

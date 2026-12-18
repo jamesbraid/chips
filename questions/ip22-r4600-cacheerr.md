@@ -6,7 +6,7 @@ manual sec. 7.2.10) are recorded in the [cache-error page](../platforms/ip22/cac
 [IP22 PROM page](../platforms/ip22/prom-software.md). The R4600 and R4700 layout is not.
 
 Tried (2026-12-10): the Library by processor name and by "CacheErr" (only the VR5000, RM7000 and R4000 manuals answer; the R4600 and R4700
-manuals are not held, and the one "R4600 Product Overview" listed elsewhere would not open); the stock IP22 PROM (it prints CacheErr as one
+manuals are not held, and the one "R4600 Product Overview" did not open then; it opens now and does not describe the register beyond its Table 8 line "only bits meaningful on R4000PC implemented"); the stock IP22 PROM (it prints CacheErr as one
 hex number and decodes no field, so it carries no layout); the IRIX 6.5.22 IP22 kernel objects (not searched for a decode); Linux
 `arch/mips/kernel/traps.c` (`cache_parity_error`, one decode for all processors, no R4600-specific text); NetBSD and OpenBSD (no decode).
 

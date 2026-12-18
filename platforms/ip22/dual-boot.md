@@ -138,7 +138,7 @@ Consequences for a selector:
 |---|---|---|
 | `WR_ST` re-reads the EEROM; whether it re-reads the MC's three bits | the MC's reset logic, or a run: set EEROM word 0 little-endian, store `WR_ST`, read `Config.BE` | yes |
 | A doubleword PROM read for a little-endian CPU puts the words in the right lanes | the HPC3's logic description, or an instruction fetch by a little-endian CPU | yes |
-| R5000, R4600 and R4700 module byte-order bit and whether the MC's EEROM carries it | the IDT R5000 manual (not held; the VR5000 and RM5271 manuals are), a module schematic, or a dump of the EEROM | no for a document; yes for a dump |
+| R5000, R4600 and R4700 module byte-order bit and whether the MC's EEROM carries it | the R4600 stream layout is held (Product Overview Table 3: `EndBit` at mode bit 8); still needed: the IDT R5000 and R4700 manuals (not held; the VR5000 and RM5271 manuals are), a module schematic, or a dump of the EEROM of an R5000, R4600 or R4700 module | no for a document; yes for a dump |
 | Capacity: a part that holds two builds, and whether the board takes it | the board's PROM wiring and the part type (unknown; no shipped tool reprograms it) | no (documents) |
 | Whether any little-endian PROM of the source ever ran | SGI-era evidence; none is held (reset-byte-order section 4) | no |
 | What an interrupted EEROM write leaves, and the part's write endurance | the part's data sheet (the part number is unknown) | no |
