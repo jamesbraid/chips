@@ -47,6 +47,9 @@ arithmetic on a stated value. **Unknown** means the datasheet does not settle it
 | `0xb0` | Write `0xd0` to resume | Suspends an erase, and resumes it. |
 
 - A program, an erase and a suspend each select compatible status output by themselves (p. 10). (established)
+- `0x50` clears only the listed error bits, so on an idle part a status read after it still shows ready (`0x80`). (inferred from the
+  bit list.) The datasheet does not say whether `0x50` also changes the read mode (unknown; would be settled by reading an array
+  word right after `0x50` on a part). The PROM and the update tool follow every operation with `0xffff`.
 - An array read follows the current read mode, even at an address read before.
 - A data cycle after a setup cycle is data, even when its low byte matches another opcode. (inferred from the
   table's next-cycle column)

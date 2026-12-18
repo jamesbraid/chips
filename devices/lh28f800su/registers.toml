@@ -29,7 +29,7 @@ ID_WORD1 = { value = 0x66a8, grade = "established", doc = "Identifier word read 
 
 WORD_PROGRAM_TYP_US = { value = 8, grade = "established", doc = "Typical word program time. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6." }
 BLOCK_ERASE_TYP_MS = { value = 700, grade = "established", doc = "Typical block erase time, 0.7 s. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6." }
-RP_RECOVERY_NS = { value = 400, grade = "established", doc = "Recovery interval after RP is released before the device returns to array mode. Printed reset section, pp. 4 and 7." }
+RP_RECOVERY_NS = { value = 400, grade = "established", doc = "Recovery interval after RP is released before the device returns to array mode: 400 ns at 5.0 V +/- 0.25 V (the 70 ns grade, p. 4; the AC table on p. 24 agrees). Page 7 gives 400 ns at +/- 0.5 V, where the AC tables give 480 ns." }
 
 [enums.gsr_op]
 values = { ok_or_running = { value = 0, grade = "established" }, sleep = { value = 1, grade = "established" }, failure = { value = 2, grade = "established" }, failure_or_abort = { value = 3, grade = "established" } }

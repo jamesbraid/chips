@@ -1,7 +1,7 @@
 <!-- generated from devices/lh28f800su/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bb0b59550e6544d158ce847b22f47828c5d0c9e18d6fba077ac7de6017c65b27 -->
+<!-- input sha256 9ffffa1375b419206bf9c434e3aeb6725486080e3815ddc4aed2d9bab05756a8 -->
 
 # Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier and status registers
 
@@ -100,5 +100,5 @@ Global status register, read through the extended-status mode at the GSR word ad
 | `CMD_UPLOAD_STATUS` | 0x97 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Status upload setup, confirmed by 0xd0. Copies the stored lock bits to the displayed BSR bit 6 fields. Both write addresses are not used. Printed p. 11. |
 | `ID_WORD0` | 0xb0 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Identifier word read at word address 0 after 0x90, with all other address pins zero. Printed p. 9. |
 | `ID_WORD1` | 0x66a8 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Identifier word read at word address 1 after 0x90, with all other address pins zero. Printed p. 9. |
-| `RP_RECOVERY_NS` | 0x190 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Recovery interval after RP is released before the device returns to array mode. Printed reset section, pp. 4 and 7. |
+| `RP_RECOVERY_NS` | 0x190 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Recovery interval after RP is released before the device returns to array mode: 400 ns at 5.0 V +/- 0.25 V (the 70 ns grade, p. 4; the AC table on p. 24 agrees). Page 7 gives 400 ns at +/- 0.5 V, where the AC tables give 480 ns. |
 | `WORD_PROGRAM_TYP_US` | 0x8 | established | Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996) | Typical word program time. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6. |

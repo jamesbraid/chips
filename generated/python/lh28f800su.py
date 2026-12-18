@@ -1,7 +1,7 @@
 """generated from devices/lh28f800su/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 bb0b59550e6544d158ce847b22f47828c5d0c9e18d6fba077ac7de6017c65b27
+input sha256 9ffffa1375b419206bf9c434e3aeb6725486080e3815ddc4aed2d9bab05756a8
 Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier and status registers"""
 
 UNIT = 'lh28f800su'
