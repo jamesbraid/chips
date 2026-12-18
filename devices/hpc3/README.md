@@ -9,7 +9,7 @@ eight DMA channels and ten PIO windows, which carries the boot PROM, audio, the 
 serial-EEPROM interface. This page holds what the chip does as a whole. The Ethernet channels are on [hpc3_enet](../hpc3_enet/README.md),
 the audio use of the PBUS channels is on [hal2](../hal2/README.md) and [its HPC3 registers](../hal2/registers-extra.md), byte order is in
 [byte-order.md](byte-order.md). The register inventory is split between those pages and the tables below; there is no machine-made unit for the
-SCSI, GIO64 and EEPROM registers yet. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+SCSI, GIO64 and EEPROM registers yet. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**, plus **software expectation** for what IRIX, the PROM or a public driver does.
 
 ## Sources
 
