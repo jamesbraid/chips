@@ -34,7 +34,20 @@ do not settle it, with the route that would. No fact here was measured on a boar
   `0x7ffb` hours, `0x7ffc` day, `0x7ffd` date, `0x7ffe` month, `0x7fff` year. The values are BCD in 24-hour form
   (page 3).
 - The day register, at `0x7ffc`, carries a battery voltage-level flag in bit 7, `BF`, and a frequency test
-  bit `FT` in bit 6 (Table 2, page 6).
+  bit `FT` in bit 6 (Table 2, page 6). With FT set and the oscillator running, the seconds register's LSB toggles at 512 Hz (page 5).
+- The layout is the DS1742's with the base moved to `0x7ff8`; Table 2 lists the fields in order. Unused bits (`X`) in minutes, hours, date and month
+  must be written 0 (note under Table 2, page 6):
+
+  | Offset | Content |
+  |---|---|
+  | `0x7ff8` | Control: bit 7 W, bit 6 R, bits 5 to 0 century, 00 to 39 |
+  | `0x7ff9` | Seconds 00 to 59; bit 7 OSC |
+  | `0x7ffa` | Minutes 00 to 59 |
+  | `0x7ffb` | Hours 00 to 23 |
+  | `0x7ffc` | Day 01 to 07; bit 7 BF, bit 6 FT |
+  | `0x7ffd` | Date 01 to 31 |
+  | `0x7ffe` | Month 01 to 12 |
+  | `0x7fff` | Year 00 to 99 |
 - The date range is two year digits plus the century byte (`0x7ff8` bits 5:0, 00 to 39), with month-length and
   leap-year correction stated valid to 2100 (page 1; see "Calendar arithmetic").
 
@@ -78,8 +91,9 @@ measured read named under "IO9 board".
 ## Bring-up sequence
 
 **Established** (pages 4 to 6; the setting-the-clock section was replaced in revision 6/13): to set the clock set W (control bit 7), load the eight registers, then write 00h to the control register,
-which clears W, loads the century bits from that write and transfers the new values; to read set R (bit 6), read, then write 00h; to start a stopped oscillator clear OSC (seconds bit 7). The unused X
-bits must be written 0. **Software expectation:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
+which clears W, loads the century bits from that write and transfers the new values; to read set R (bit 6), read, then write 00h; to start a stopped oscillator clear OSC (seconds bit 7). A control write that sets W or R ignores the century bits it carries and leaves the stored century alone (page 5). The unused X
+bits must be written 0. Unknown: whether a clock register write with W clear, or an OSC write without the W handshake, takes effect; the datasheet loads the registers only between a W set and clear.
+Would be settled by writing a seconds value with W clear on a revision-matched part and reading it back. Also unknown: whether the part advances the day-of-week register; the same part would settle it. **Software expectation:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
 
 ## Byte order and the byte bus
 

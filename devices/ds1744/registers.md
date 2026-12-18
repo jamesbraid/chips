@@ -1,11 +1,11 @@
 <!-- generated from devices/ds1744/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b5d17eac59842695d624daaad596f06b877f17bfefcdbbe686446be878c5d4fe -->
+<!-- input sha256 df8e135137d1fb0c4ac31151bbb2af9563dd246859ee806c8a3e0c014e5f28b5 -->
 
 # Dallas DS1744 nonvolatile timekeeping SRAM (32 KiB, byte-wide, with clock)
 
-The 32 KiB battery-backed SRAM with a clock in its top eight bytes. The register contract here covers what the sources state: the clock bytes at the top of the address range and the remaining bytes as RAM. Grades say how each item was derived: established means the manufacturer specification as the source records it, inferred means arithmetic on an established fact. The clock byte order and bit meanings, the reset state and the RAM layout are not stated by the sources and are not listed.
+The 32 KiB battery-backed SRAM with a clock in its top eight bytes. The register contract here covers what the sources state: the clock bytes at the top of the address range and the remaining bytes as RAM. Grades say how each item was derived: established means the manufacturer specification as the source records it, inferred means arithmetic on an established fact. The clock byte order and bit meanings are in Table 2 of the datasheet (page 6) and transcribed in the device README; the reset state and the RAM layout are not stated by the sources and are not listed.
 
 Unit `ds1744`, macro prefix `DS1744`.
 Default source: Analog Devices/Maxim DS1744 nonvolatile timekeeping SRAM datasheet, document 19-5502, revision 6/13.
@@ -33,6 +33,6 @@ Array of 32760 registers, stride 1.
 
 ### Register `clock`
 
-The eight clock and calendar bytes at the top of the chip. The sources give their order and bit meanings only through the chip's own register page, which this import did not read, so each byte is named here by position only.
+The eight clock and calendar bytes at the top of the chip. Table 2 (page 6) gives their order and bit meanings, which the device README transcribes; this entry names each byte by position only.
 
 Array of 8 registers, stride 1.

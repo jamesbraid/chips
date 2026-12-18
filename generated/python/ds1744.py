@@ -1,7 +1,7 @@
 """generated from devices/ds1744/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 b5d17eac59842695d624daaad596f06b877f17bfefcdbbe686446be878c5d4fe
+input sha256 df8e135137d1fb0c4ac31151bbb2af9563dd246859ee806c8a3e0c014e5f28b5
 Dallas DS1744 nonvolatile timekeeping SRAM (32 KiB, byte-wide, with clock)"""
 
 UNIT = 'ds1744'
