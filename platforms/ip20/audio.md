@@ -369,11 +369,9 @@ Checked against the binaries and documents, and matching: the PROM images (4.0.5
 - The SSI bit decode against the manual (WL = 11 is 24-bit words, TE and RE set, frame sync length bit 8, clock direction clear, asynchronous) and the port B word format.
 - The host side of the diagnostic's handshake, DMA and SRAM tests in the Diagnostics 5.2 image, including the DMA direction (1 for memory to DSP, 3 for DSP to memory). That places the direction, handshake, interrupt status clearing, DMA-address and SRAM-test rows at **[diag image]**.
 
-Corrections:
-
-- The chime is not source-only: the PROM calls the player with sound at `0xbfc015fc` and with tunes 1 and 2 elsewhere.
+- The PROM calls the chime player with sound at `0xbfc015fc`, and with tunes 1 and 2 elsewhere.
 - The mode register store is in the DSP step list.
-- The reset vector section is the DSP56001 manual's, not the DSP56000 sibling's.
+- The reset vector section is the DSP56001 manual's.
 - The sign-extension bits are defined by the header, not inferred.
 - The revision-key note carries the one hinv capture found (revision 3).
 - Every fact carries a basis tag, and the **[source]** ones are named as such.

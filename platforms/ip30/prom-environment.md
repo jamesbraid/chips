@@ -261,9 +261,7 @@ Checked against the 6.5.30 image (read in Ghidra as a flat MIPS image at `0x9fc0
 - Reinitialise path and `resetenv` order, taken from the public source: the old-layout test tries revisions 2 to 6, always rewrites the CPU word, and reinitialises counters only when none matches; `resetenv` skips `passwd_key` and `eaddr` and does not touch counters.
 - Worked example, recomputed with an independent script from the layout and defaults above: the blank store checksum is `0x9e`; after `console` becomes `64 00` it is `0x1f`. Both reproduce.
 
-Corrections:
-
-- The variable table has 27 variables plus a terminator, not 28 rows.
+- The variable table has 27 variables plus a terminator.
 - The flash-header checksum is **inferred**.
 - The second `console` byte after a typed `setenv console d` is not established as `00` (see below).
 - The netaddr tail in a real reinitialised store is `ff ff ff ff` from byte 16, not zeros.

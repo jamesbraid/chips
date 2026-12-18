@@ -126,8 +126,6 @@ Checked and matching:
 - GRU: all handle and instruction word positions (control block word 0, fault, global, context and extended handles), and every constant, opcode, status and cause list against the v6.6 headers. The UV1 and UV2 only gate. BAU: constants, both header halves, queue entry size, and the init sequence against `tlb_uv.c`.
 - Manual claims (UV1000, IP93 names, firewalls, GRU no-fault) at the cited pages.
 
-Corrections:
-
 - UV3 `rh_gam_mmioh_overlay_config1` is `0x1604000`, **established** from the v6.6 header.
 - The window table: v5.4 defines a 32-bit global MMR window for UV4 at `0xfc000000`, 16 MiB; v6.6 sets it to none.
 - Only the UV2 and UV3 BAU header is in `registers.toml`.

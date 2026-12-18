@@ -397,8 +397,6 @@ Checked against `if_ec2.o` (sha256 `b2da4407...6dc9f`) and both PROM images (4.0
 
 Checked and matching the code: the window at `+0x100 + 4n` with word accesses and the byte in bits 7:0; registers 0, 1 and 5 as the only host reads besides the probe; the `+0x3c` sequences (IRIX 7 then 4, PROM 5 then 4, probe 1 then 0) and the `0x80` transmit status read; `0x37` for IRIX and 4.0.5G against `0x10` for 4.0.5D; the gap arithmetic; NVRAM bytes 250 to 255 with the `0x08` first-byte test and the `eaddr_ok` prefixes; the two-lead-byte, no-FCS, one-status-byte layout with counts `0x632` and `0x5ed`; bit 31 as the polled flag.
 
-Corrections:
-
 - The completion-bit statement is a software expectation; the hardware rule stays inferred.
 - The gap tunable is stored back clamped.
 - The `+0x3c = 0xc` write and the counter-restart toggle are in the interrupt and register-read lists.

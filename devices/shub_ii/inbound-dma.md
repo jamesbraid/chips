@@ -239,13 +239,13 @@ Reviewer wrote none of it. Method: Ghidra (IA-64 module, `--sn2-prom --no-analys
 - Command word fields (Bridge 4.0 section 3.2.9 Table 15), 32-bit direct formula (Bridge 4.0 Table 45), 64-bit attribute bits (Bridge Table 46; XBridge Table 87), `PHYS_TO_DMA` split, Linux window choice and `sn_dma_flush` (`0x10f`, force-interrupt store, spin).
 - The header text for IIWA, IIDEM and ICRB matches the page. The 2.4 header says the outbound big-window entry's IOSP field becomes Crosstalk bit 47, which supports reading bit 47 as register space (still inferred for inbound).
 
-**Changed.**
+**Source notes.**
 - Source dates: Bridge cover 26 April 1998 (the 27 March 1997 is the page footer); XBridge cover 11 June 1998.
 - Table citations: XBridge 64-bit tables are 87, 88 and 90 (89 is the 32-bit space); Bridge 46, 47 and 49 (48 is the 32-bit space).
-- 64-bit direct swap: on the XBridge it comes from address bit 55, not a Device bit; now stated, graded inferred for the PIC.
+- 64-bit direct swap: on the XBridge it comes from address bit 55, not a Device bit; graded inferred for the PIC.
 - Consistent mappings never use the 32-bit direct window; the translated window is mandatory for 32-bit-mask devices; PCI-X mode gives such devices no mapping.
 - Node choice: the PIC's own node is record `+0x102` (NASID of its window pointer), the override condition is `+0x104 == 0x700`.
-- IIDEM: the PROM does not touch it anywhere in the image (previously "no write found in routines traced"); header says bits are set by writing 1; reset stays unknown, inferred all ones. IIWA and IIDEM have no reset value in the 2.4 header (it gives one only for ILAPR), so both stay unknown; IIWA is written by the PROM regardless.
+- IIDEM: the PROM does not touch it anywhere in the image; header says bits are set by writing 1; reset stays unknown, inferred all ones. IIWA and IIDEM have no reset value in the 2.4 header (it gives one only for ILAPR), so both stay unknown; IIWA is written by the PROM regardless.
 
 **PCI or PCI-X.** Unsettled by any held source. The PROM reads the mode from the PIC at attach (`pcireg_mode_get`) and Linux copies it from the PROM's record; the Altix 350 guides give slot speeds and say a PCI card on a bus forces PCI mode ([base I/O page](../../platforms/sn2/altix-350-base-io.md)), and neither says what the base I/O buses run in. Model both; bus 1, which carries the IO9's IOC4, is **unknown**.
 

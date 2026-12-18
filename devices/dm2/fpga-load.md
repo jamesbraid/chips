@@ -440,9 +440,9 @@ the vectors, the water marks and the request timeout, and expects the cause word
 | Whether `hdoc_hd_fast` or `hdoc_hd` goes with a real board's part number | I | A board capture of the `Part` field; the scoping datasheet's captures list only `030-1653-002` |
 | Behaviour of a failed load on the board (what the board does if INIT never comes) | U | Library prints and returns -1; nothing reads the board afterward. Needs a capture |
 
-## 10. Corrections to the scoping datasheet, section 6
+## 10. Scoping datasheet, section 6: what the routines show
 
-Found while reading the routines in full; the scoping datasheet itself is not edited here.
+From reading the routines in full. The scoping datasheet itself is not edited here.
 
 - It says the GIF programming finishes with "ten more clock pairs and poll DONE for up to ten tries, 20 units
   apart". The spacing is 120 units, and the wait comes before each read (section 3).

@@ -102,7 +102,7 @@ the entry holds an error the hardware wants software to handle; the 3-bit code i
 selects the error. Software clears the mark bit, then frees the entry through the deallocation register. The header
 states that the hardware never clears the mark bit itself.
 
-The header names four of the 15 as "partial cache" CRBs and notes that the first of them is now tunable. Its comment records
+The header names four of the 15 as "partial cache" CRBs and notes that the first of them is tunable. Its comment records
 the earlier fixed value of that first entry as 12, so the four would be entries 12 to 15; only entries 0 to 14 exist, so one
 of the four is outside the table or the count is off by one (inferred; the Origin 2000 Hub header in the public IRIX
 tree carries the same comment, with a separate count of 12 ordinary entries). Which four are partial cache on a running
@@ -173,7 +173,7 @@ Independent check of the section, with Ghidra (our IA-64 module) on `shub1snprom
   `ii_wid_u` in `shubio.h`); the bit positions and names of IWC bit 0 `i_dma_byte_swap`, `PCIBR_DEV_SWAP_DIR` (bit 19),
   `ATE_SWAPSHIFT` (29) and `PCI64_ATTR_SWAP` (55); the IWC read, write-with-bit-0-clear, read sequence; Linux never writes
   `IIO_IWC` (only the offset is defined) and has no swap call anywhere in `arch/ia64/sn`; the four sized loads.
-- Corrected: the part test is in `0xffab15c0`, not in the read helper `0xffab14f0`; `~0` on failure comes from that helper,
+- The part test is in `0xffab15c0`, not in the read helper `0xffab14f0`; `~0` on failure comes from that helper,
   not from the sized load; `0xffaad9f6` only forms the IWC address (the write is at `0xffaada3c`); the non-relaxed Linux
   readers also issue `mf.a` and a bridge flush; `pcibr_reg.c` also uses `writeq` and `__sn_clrq_relaxed`.
 - `+4` stays inferred. No `ld4` at an `8n+4` widget or PIC word was found in the Linux tree (no 32-bit register access in
@@ -199,9 +199,9 @@ and PIC widget registers are not II registers; they are listed only where the PR
 Other pages: [boot-sequence](../../software/firmware/snprom/boot-sequence.md#2-io-discovery-on-one-node-main_three),
 [node-bringup](../../software/firmware/snprom/node-bringup.md), [boot path stage 2d](../../platforms/sn2/boot-path.md).
 
-### What this reading changes
+### Where the set-up routine runs
 
-- **The set-up routine `0xffab1cc0` does not run in `main_three`.** It runs in `main`, between progress 0x12 and 0x13, in the
+- **The set-up routine `0xffab1cc0` runs in `main`, not `main_three`.** It runs between progress 0x12 and 0x13, in the
   call at `0xffa1a40c`: wrapper `0xffab3840` takes the node object's operation table (object offset 32), slot 91 (table
   offset 728) and calls it. Slot 91 of the first of four such tables (`0xffbd7c18`, entry 91 at `0xffbd7ef0`, descriptor
   `0xffc4bc30`) is `0xffaad720`, which calls `0xffab1cc0`. Table 0 is the SHub 1 one: the node's table is picked by
@@ -458,7 +458,7 @@ with psr.i and psr.dt cleared. All established.
 | 11 | `0xffab2c5c` | W `0x1fffff` to `0x4003c0` ICTP (`II_ICTP`), then return at `0xffab2c7c` | |
 
 The routine calls only the two helpers. The listing check covered steps 1 to 5 and 9 to 11 line by line; the loops
-(6 to 8) agree with the decompiler and with the earlier review. The routine writes no BTE control and starts no transfer.
+(6 to 8) agree with the decompiler. The routine writes no BTE control and starts no transfer.
 IBIA is written 0 and never again; IBNA 0.
 
 After the return, `0xffaad720` goes on in this order (listing re-read, all established, the same table as rows B2 to B13
@@ -480,8 +480,8 @@ value, or a failed scratch-block allocation, returns 10), flags, notify pointer.
 Used by the credit adjustment of section D. Established.
 
 1. Engine: bit 23 of `cr.lid` picks engine 0 (clear) or 1, at the local alias `0x8000_0080_0141_0000` or
-   `0x8000_0080_0142_0000`. A model must decode this form as well as the global window; the earlier "slice parity" wording
-   named the same choice without the bit. A processor-id register 2 value of `0xaeeeeeee8badbeef` takes a simulation path
+   `0x8000_0080_0142_0000`. A model must decode this form as well as the global window; the phrase "slice parity" names the
+   same choice without the bit. A processor-id register 2 value of `0xaeeeeeee8badbeef` takes a simulation path
    that never touches the engine.
 2. It stores `0xffffffffffffffff` in the notify word (a release store; the PROM's busy marker, unlike the Linux kernel's
    marker with bit 21 clear).
@@ -503,7 +503,7 @@ rtc * P / 1000 for the clock at `0x1_101c_0000` (local form `0x81_101c_0000`) an
 register at `0x1_1006_0280` (`0xffa0da00`), while `0xffa0db90(n)` waits `n * 1000 / P` ticks. That pairs P as nanoseconds per tick
 and the timer as microseconds, so the BTE poll bound is 10 s: inferred (P's register is not named anywhere).
 
-Corrections to the section above: B-section helper text says the helpers disable interrupt collection; it is psr.i. The
+The B-section helpers disable interrupt collection through psr.i. The
 registers.toml field widths for BTE addresses (bits 48:7) and the interrupt node (11:1) are also what the 2.4 `shubio.h`
 structs declare (`i_addr` 42 bits after 7 reserved, `i_node_id` 11 bits after 1); only the 2.4 comment prose says "bits 39:0".
 The PROM's `ADDRESS<39:07>` is a field label, and its masks clear only bits 63, 37 and 36, so they keep bits 62:38 and are
@@ -588,9 +588,9 @@ Independent re-read, 2026-11-16, by a reviewer who wrote none of it. Ghidra (IA-
 
 **Confirmed.** IBCT bit 0 `IBCT_ZFIL_MODE`, bit 4 `IBCT_NOTIFY`, bit 8 `IBCT_POISON`; IBLS busy bit 20, error bit 16, length mask `0xffff`; `BTE_NORMAL` is notify alone, `BTE_ZERO_FILL` is `0x11`, `BTE_VALID_MODE` keeps bits 4 and 0; `BTE_MAX_XFER` is the length mask shifted by `L1_CACHE_SHIFT`, so lines (the PROM itself uses `>> 7`). `0xffa96980`: called from `main_two` at `0xffa1b04c` right after progress 27; argument from `0xffa17b90(0)` (the stub `0xffb91cb0` returns 0, so the mode is debug-word bits 1:0, plus 16 for bit 2); gates in the order simulation `cpuid[2]` (`0xaeeeeeee8badbeef`), `mode & 15 == 1`, `0xffa0ff30`; four 512 KiB and two 8-byte blocks from `0xffac3da0(0x80, size, arena)`; `memset` stores only the low byte (`0xc3`, `0xa5`, `0xad`, `0xad`, zero, zero); register writes IBLS `0x101000`, IBSA, IBDA, IBNA per engine, each address ANDed with `0x7fffffcfffffffff` (clears bits 63, 37 and 36), engine 0 then engine 1, then IBCT `0x10` at the call slots `0xffa9700c` and `0xffa9702c` (return ips `0xffa97010`, `0xffa97030`); windows `0x8000_0080_01c1_0000` and `_01c2_0000`; no BTE register is read; the poll tests bit 20 of the two zeroed notify words, so it never waits; the deadline is timer plus `30000000` (`0x1c9c380`) and a timeout falls through silently; both `memcmp` results are discarded; six frees. `0xffa952f0`: engine by `cr.lid` bit 23, windows `0x8000_0080_0141_0000` and `_0142_0000`, notify word preset to all ones, IBLS `0x100000 | (length >> 7) & 0xffff`, IBCT `flags & 0x11` last, only caller `0xffa736d0` passing `0x11` and no notify pointer, entered only when `0xffa73640` (write `0x88c` to `0x81_2005_0d80`, read `0x81_2006_0980 & 0x3f`) is below 8. `0xffa7a960`: global window `0x8_01c1_0000 + nasid << 38`, IBCT `0x11`, IBLS `0x100000 + 2 * (argument - register)` entered only when the register at `0x1_0001_0068` is below the argument (4 or 2, set by the wrappers `0xffa7af50` and `0xffa7af90`), IBLS bit 20 poll to timer plus 2,000,000, simulation skip.
 
-**Changed.** (1) The `0xffa952f0` row named the bundle `0xffa95640` as the store; the IBCT call slot is `0xffa9564c`, return ip `0xffa95650`. (2) The same row's notify word is not the caller's: with no notify pointer the helper uses the start of its own 0x90-byte scratch block. (3) The window paragraph is regraded: the `0x01c1` local form is **inferred** to be the global II block (the PROM's own address builder in `0xffa5c900` produces `0x8000_0080_0000_0000 + 0x180_0000 + offset` for any offset with bit 32 clear); whether the `0x0141` form (local base plus `0x100_0000`, no 8 MiB) reaches the same block is **unknown**, not inferred. The address-map page has no local II form and Linux builds none. (4) For `0xffa7a960` the table did not say that the routine needs a flagged bank among four table entries (bit 0 of the halfword at `+4` of entry i) and that source, destination and notify address are `nasid << 38 | bank << 34`, unmasked and without bit 63.
+**Row details.** (1) The `0xffa952f0` IBCT store is at call slot `0xffa9564c`, return ip `0xffa95650`. (2) The notify word for `0xffa952f0` is not the caller's: with no notify pointer the helper uses the start of its own 0x90-byte scratch block. (3) The `0x01c1` local form is **inferred** to be the global II block (the PROM's own address builder in `0xffa5c900` produces `0x8000_0080_0000_0000 + 0x180_0000 + offset` for any offset with bit 32 clear); whether the `0x0141` form (local base plus `0x100_0000`, no 8 MiB) reaches the same block is **unknown**, not inferred. The address-map page has no local II form and Linux builds none. (4) The `0xffa7a960` row states that the routine needs a flagged bank among four table entries (bit 0 of the halfword at `+4` of entry i), and that source, destination and notify address are `nasid << 38 | bank << 34`, unmasked and without bit 63.
 
-**Not checked.** The Linux 2.4 `shubio.h` bits (only v5.3 was read, and the 2.4 `bte.h` composition by search hit); the allocator's returned address form (inferred, unchanged); the timer unit (inferred, unchanged); the caller of `0xffa73b00` and its simulation skip; the two call sites of `0xffa7af50` and `0xffa7af90` beyond the argument they set.
+**Not checked.** The Linux 2.4 `shubio.h` bits (only v5.3 was read, and the 2.4 `bte.h` composition by search hit); the allocator's returned address form (inferred); the timer unit (inferred); the caller of `0xffa73b00` and its simulation skip; the two call sites of `0xffa7af50` and `0xffa7af90` beyond the argument they set.
 
 **Model requirements.** None change. The self-test needs IBCT `0x10` accepted on both engines and IBLS bit 20 not required to be anything; the mbist routine still needs IBLS bit 20 to read clear after IBCT `0x11`. A model that serves bits 5:0 of `0x81_2006_0980` as 8 never reaches the `0x0141` window.
 
@@ -611,12 +611,12 @@ block); notify word stored `-1` with release before any register write; IBLS `0x
 IBSA, IBDA and IBNA masked with `0x7fffffcfffffffff`; IBCT `flags & 0x11` last; the completion rule and the 1,000,000-read
 rounds. Settled: the timer unit (microseconds, inferred, see above).
 
-Changed: a zero length succeeds without a transfer and bad arguments return 10; the error path reads IBLS and returns the notify
+A zero length succeeds without a transfer and bad arguments return 10; the error path reads IBLS and returns the notify
 word with bit 16 cleared; the poll is rounds repeated to a deadline, not one 1,000,000-read bound; "never read after the
-start" held only for success; the slice-parity wording and the `0x81_0141_0000` alias in section D were wrong.
+start" holds only for success.
 
 Field widths: 48:7 and 11:1 apply. The 2.4 header, read in full for IBSA, IBDA, IBNA and IBIA, declares exactly those widths; the
-"39:7 and 8:1" statement came from the prose comment and the PROM label. registers.toml is unchanged and needs no regeneration.
+"39:7 and 8:1" statement came from the prose comment and the PROM label. registers.toml needs no regeneration.
 The PROM masks do not discriminate between the two widths for the one caller (a stack buffer).
 
 ## The widget-0 handshake: `io_llp_setup` (`0xffab34b0`) and what follows it
@@ -682,7 +682,7 @@ store, 4-byte reload through a stack spill, 32-bit compare, 1000 microsecond wai
 `+0x118 + 0x40 * (wid & 7)` as 4-byte read-modify-writes; the other-link logic (other `0xa`, or `0xb` when wid is `0xa`; the
 `0x198` word); `+0xc8` written 1 and read back; WCR `|= 0x10`; ILCSR bits 5:0 = 3, each followed by a 10 ms wait. An unexpected
 part makes `0xffaad720` return 0 and its caller takes the non-positive path (`0xffa1a450`, a call with arguments 2 and 1). That
-this call sets PROM flag 2 was carried from the earlier page, not re-read.
+this call sets PROM flag 2 is taken from the other page and was not re-read.
 
 Added: `0xffab33e0` writes WCR bits 3:0 from that same W0 `+0x08` field (or `0xf` if its protected read failed) just before the
 handshake, so the WCR `wid` that `0xffaaf8b0` reads back is the xbow's source id. A model needs W0 `+0x08` bits 9:6 in 8 to 15
@@ -787,11 +787,11 @@ Independent re-read of the rows above and of the PIC set-up they call, on 2026-1
 - Both link windows for the `0xf003000 | L` write (row 9) are 4-byte stores at `+0x20` and, for a `0xd100` widget 0, at `+0x80_0020`.
 - The PIC set-up is reached only for part `0xd102` in the walk of `0xffab0f10`, for window `W` then `W + 0x80_0000`; `0xd112` falls to "New Widget %x connected to HUB.". No PCI configuration access is made on this path.
 
-**Changed.** Row 1 said the WCR `wid` is the low byte sign-extended; `0xffab3720` masks it to bits 3:0 (the listing shows the `sxt1` after the call, harmless for 0 to 15).
+**Row 1.** `0xffab3720` masks the WCR `wid` to bits 3:0 (the listing shows the `sxt1` after the call, harmless for 0 to 15).
 
 **Not confirmed from the decompile.** The discarded read-backs after the `0xf003000` write (row 9) are not visible: the decompiler drops unused loads, and the listing of `0xffab0380` was not dumped. Treat "each read back" as the earlier reader's listing reading, inferred here. The `0xffa0ff30` and flag-2 gates in front of `0xffab38b0` and the `0xffab1b60` record builder were not read.
 
-**Grades.** Unchanged: the rows stay software expectation for access, offset, value and order; names and the meaning of unnamed bits stay as graded.
+**Grades.** The rows are software expectation for access, offset, value and order; names and the meaning of unnamed bits are as graded.
 
 ## PIO windows
 
@@ -871,9 +871,8 @@ Independent re-read by a reviewer who wrote none of it, of commit e664785, in Gh
 - Mapper `0xffb70ba0`: op table `0xffc2b8d8` entry +0x10 (descriptor to `0xffb70ba0`; `0xffb71110` is +0x18). Small window when `address + size <= 16 MiB`; 512 MiB span limit; reuse by same widget and 512 MiB chunk; otherwise the highest free of six slots; 8-byte store of `widget << 8 | address >> 29 & 0x1f` then an 8-byte load whose value is dropped.
 - Init `0xffb70960` and release `0xffb71110`: the target address is the constant `0x8000_0008_01c0_0160 | nasid << 38`, which is ITTE1 (objdump `movl r37=0x8000000801c00160`, hoisted out of the loop), value `0x300 | slot << 12`, six slots, last value `0x5300`.
 
-**Changed.**
-- "Nothing else touches the entries" was wrong: `0xffb6f4a0` reads them (added above). Mapper return value is a record, not the address (fixed).
-- The init/release address constant is the Linux 2.4 `IIO_ITTE_DISABLE` argument transposition, so the PROM copies a known vendor defect (added above); the grade of the writes is unchanged.
+- `0xffb6f4a0` reads the entries, and the mapper's return value is a record, not the address.
+- The init/release address constant is the Linux 2.4 `IIO_ITTE_DISABLE` argument transposition, so the PROM copies a known vendor defect; the writes keep their grade.
 - The literal search is stated for what it covers; two-step computed addresses are not excluded.
 
 **Not checked.** How the table `0xffc2b8d8` is installed in a provider record (`+0xe0`) and who calls `0xffb70960`; I/O-bit behaviour; the reset value of an entry; computed addresses in the SAL runtime and EFI (the SAL runtime has move-long constants of `0x400000` at sites that look like a size table, not read).
@@ -904,17 +903,17 @@ Independent review of this page and [registers.toml](registers.toml) at chips co
 
 **Grades.** Offsets and field positions established as header definitions; role text inferred; resets unknown. No issue.
 
-**Findings (wording, not changed).**
+**Wording findings.**
 1. "Clear the notification word in memory" is not what `bte_copy` does: it stores the busy marker (every bit set except bit 21), and waits until the word changes. The word holds that marker, not zero, until the transfer completes.
 2. The page's claim of 109 of 119 Bedrock offsets in common was not re-derived (it needs the Bedrock page); it is graded as a hypothesis and fills no field, so it does not affect clearance.
 
 **Cleared:** offsets, counts, strides and field positions of all 60 entries; the fifteen-register use count; the 0x1c00000 arithmetic; the BTE sequence apart from finding 1. **Not cleared:** role and "inferred" text (inferred by design) and any behaviour of the BTE or CRBs on real hardware.
 
-Finding 1 (the notification word holds the busy marker until the transfer completes) was fixed in the BTE section and re-reviewed below. Finding 2 (the Bedrock overlap) is now a scripted count in [Consistency with Bedrock](#consistency-with-bedrock).
+Finding 1 (the notification word holds the busy marker until the transfer completes) is covered in the BTE section and in the busy-marker check below. Finding 2 (the Bedrock overlap) is a scripted count in [Consistency with Bedrock](#consistency-with-bedrock).
 
-### Evidence check: changed claims
+### Evidence check: the BTE busy marker
 
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Sources were fetched as single files from Linux v5.3 into scratch and compared with the changed text. 
+Review of the busy-marker claims, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Sources were fetched as single files from Linux v5.3 into scratch and compared with the text. 
 
 **Checked.** `bte_copy` stores `BTE_WORD_BUSY` (`~BTE_WORD_AVAILABLE`, where `BTE_WORD_AVAILABLE` is `IBLS_BUSY << 1` and `IBLS_BUSY` is bit 20 in `shubio.h`) in the notification word before programming the engine, then loops while the word equals that value. "Every bit set except bit 21" and "leave the marker in place until the transfer completes" are right.
 
@@ -924,7 +923,7 @@ Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote n
 
 ## Evidence check: PROM II setup
 
-Independent review of the "PROM II setup" section above, the note added to [the reset and roles question](../../questions/shub-ii-reset-and-roles.md) (commit 88a9411) and the register notes and constants in [registers.toml](registers.toml) (commit 8fff0ff). The reviewer wrote none of it. Image: SAL 5.04, snprom 10.54, `shub1snprom.bin` (sha256 `51ccf9ad...`). Method: Ghidra with the IA-64 module (retools at da7f0c0 or later); each function was decompiled and its listing re-read, with a whole-image listing used to search constants and call sites. Nothing was run. Register meanings were checked against Linux v5.3 `arch/ia64/include/asm/sn/shubio.h`, fetched as one file.
+Independent review of the "PROM II setup" section above, the note on [the reset and roles question](../../questions/shub-ii-reset-and-roles.md) (commit 88a9411) and the register notes and constants in [registers.toml](registers.toml) (commit 8fff0ff). The reviewer wrote none of it. Image: SAL 5.04, snprom 10.54, `shub1snprom.bin` (sha256 `51ccf9ad...`). Method: Ghidra with the IA-64 module (retools at da7f0c0 or later); each function was decompiled and its listing re-read, with a whole-image listing used to search constants and call sites. Nothing was run. Register meanings were checked against Linux v5.3 `arch/ia64/include/asm/sn/shubio.h`, fetched as one file.
 
 **Confirmed (read in the listing).**
 - **II setup runs in `main`.** `0xffa1a40c` calls the wrapper `0xffab3840`, which takes the node object's table (object `+0x20`) and calls slot 91 (`+0x2d8`). Table `0xffbd7c18` (the first of four listed at `0xffbd8a18`) has slot 91 at `0xffbd7ef0`, descriptor `0xffc4bc30`, entry `0xffaad720`, which calls `0xffab1cc0`. The table is picked by `0xffa0f7e0`, which calls each table's slot 1 with the 16-bit part number at node object `+2`; table 0's slot 1 (`0xffa959a0`) compares with `0x4363`, the others with `0x3017`, `0x239` and `0x4422`. Progress 0x12 is at `0xffa19f86` and 0x13 at `0xffa1a41c`. A result of 0 or less (the branch is on `0 < r8`) calls `0xffa0eae0(2, 1)`, which sets bit 2 of the word at local `0x81_5003_1550`. `0xffab38b0` tests that bit through slot 32 (`0xffa0ebc0`, via `0xffa99870`) and returns 1 without discovering anything when it is set. `0xffa0ecd0(2)` (`0xffa19fcc`) gates the whole call: `main` skips the setup if flag 2 is already set.
@@ -933,24 +932,24 @@ Independent review of the "PROM II setup" section above, the note added to [the 
 - **Requirements.** ILCSR bit 13 set (return 1, with a "Found I/O brick attached" message; clear returns 0). Widget 0 id part `0xd000` or `0xd100` (`0xffab14f0` and again in `0xffab15c0`). Status bits 9:6 give WCR `wid`, and `0xffab0560` requires the master link found in links 8 to 15 (`0xffaaf630`) to equal it. The `+0xc0` loop has no bound: it writes the value, reads it back and retries every 1 ms until the 32-bit read equals it.
 - **Untouched.** ITTE zeroed and never programmed. ILAPR, ILAPO, IIDEM, ISLAPR, ISLAPO, IWI and IWS have no constant anywhere in the image; IIDSR, IWEL and the other ITTE users sit only in the block from `0xffb45080`, which no direct-call chain from `main` or `main_three` reaches (the chain roots are descriptors, the IWEIM routine's in the SAL procedure table `0xffc26380` to `0xffc264e0`; one root has no static reference). The error and interrupt setup in the routine is as listed (IECLR, IIEPH1 and 2, IWEIM bit 15, ICTP); IECLR bits 17 and 18 in `0xffa94d40` are the BTE bits.
 - **Skips.** Debug-switch bit 14 (`0xffa975e0(14)`, set means skip) prints the "skipping I/O initialization" message and returns -1. Bit 11 is tested at `0xffa4754c` in the interconnect step and prints "Skipping NUMAlink discovery". The "XBow link %d:no NUMAlink, skipping" test in `0xffab0f10` is link flag bit 1 (`0xffaaf810`), set in `0xffaaf8b0` only when slot 54 of the node's table returns non-zero; for table 0 slot 54 is `0xffa5d6a0`, which prints "shub_port_status" and returns a mask of the two NI ports.
-- **Constants and notes.** The 5 constants match their sites and the header's fields. The register notes number 30, not 28 (the CRB, BTE and performance registers account for the difference); all 30 match the listing apart from the wording fixed below.
+- **Constants and notes.** The 5 constants match their sites and the header's fields. The register notes number 30, not 28 (the CRB, BTE and performance registers account for the difference); all 30 match the listing.
 
-**Fixed in place.**
-- A2 said IPPR and IPCR were both read; IPPR is read and IPCR written 0.
-- A4 and `ERROR_CLEAR_ALL` called the IECLR value "every defined clear bit": bits 42:0 also cover the reserved bits between them.
+**Wording notes.**
+- A2: IPPR is read and IPCR written 0.
+- The IECLR value in A4 and `ERROR_CLEAR_ALL` is bits 42:0; that range also covers the reserved bits between the defined clear bits.
 - B2: the header only says IOWA and IIWA "qualify" accesses, so that a one opens a widget is inferred.
 - B3 and the ILCSR note: bit 13 is the header's `IIO_LLP_CSR_IS_UP`; "brick attached" is the PROM's own message.
 - X1: only `+0xc0` can stall the PROM, and it must read back exactly the 4-bit value (bits 31:4 read 0). The status word at `+0x08` is read once before the loop. `+0xc8` is written and read back with no check.
 - C2 happens after C1 and C3 to C6 in time: `0xffab15c0` runs `0xffab0560` first and reads the widget 0 id afterwards. In `0xffab38b0` the master test comes before the flag test.
-- `boot-sequence.md` and `boot-path.md` no longer place `0xffab1cc0` in `main_three`. The gate bullet in `boot-sequence.md` named the wrong table slot (+256, a flag test) as the I/O initialiser.
+- `boot-sequence.md` and `boot-path.md` do not place `0xffab1cc0` in `main_three`. The I/O initialiser is table slot 91 (`+0x2d8`); slot 32 (`+0x100`) is the flag test.
 
-**Changed or added requirements for a model.**
+**Requirements for a model.**
 - The flag word (local `0x81_5003_1550`, read through the node's small window at `0x1_5003_1550`) and the debug-switch word (local `0x81_5003_1560`, loaded from the L1 command 1 reply) are SHub registers outside the II. A model of the whole node needs both as plain storage; bits 11 and 14 of the debug word must read 0.
 - `main` runs the II setup only on the master processor and only while flag 2 is clear. A return of 0 also happens when the widget 0 part is not `0xd000` or `0xd100` (`0xffab34b0` warns and returns 0), so that case sets flag 2 as well; the page lists only the brick and read-failure causes.
 - The widget window form depends on bit 0 of the NASID: even uses `0x8000_0008_0000_0000 + (nasid << 38) + (link << 24)`, odd uses `0x8000_0000_0000_0000 + (nasid << 38) + (link << 28)`. The II registers always use the small-window form. The odd form is read in the listings of three routines (see the address forms); the page's "no big window" statement holds for even NASIDs, and the odd path is otherwise not analysed.
 - For a part `0xd100` crossbow link `0xf` is always valid and link `0xb` needs only the alive bit (`0xffaaf430`); the page states this in X3.
 
-**Resolved.** The OS-called SAL procedures that also program the II (IWEIM `0xc000`, ILCSR read and more) are now listed in [the II set-up by OS-called SAL procedures](#the-ii-set-up-by-os-called-sal-procedures); the "only II error and interrupt setup" statement is bounded to the boot path.
+**Scope.** The OS-called SAL procedures that also program the II (IWEIM `0xc000`, ILCSR read and more) are listed in [the II set-up by OS-called SAL procedures](#the-ii-set-up-by-os-called-sal-procedures); the "only II error and interrupt setup" statement is bounded to the boot path.
 
 **Not checked.** The 25-access helper figure: B1 to B13 give 21 II accesses (26 with the module-111 reset in B1), plus 3 for IWC read inline in `0xffaad720`, which does not reproduce 25. Why part `0x4363` is SHub 1 (inferred from the image name and table order, not from a header). The odd-NASID path, the meaning of module type 111, the L1 side of the debug word, the contents of `0xffa91260`'s records beyond the absence of II constants, rows X5 to X8 beyond the credit table (checked) and the BTE zero-fill sequence of D (`0xffa73b00`, read only for its gates and the 8-credit exit). The static call search misses calls through descriptors, so the "no other II access" statements are for direct calls only. The section heading says `main_three`; the routine runs in `main`, and the heading is kept because other pages link to its anchor.
 

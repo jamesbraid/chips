@@ -290,7 +290,7 @@ mailbox protocol and the board bus map.
 | software expectations | [what the library reads back after a load](fpga-load.md#5-what-libdigvidso-reads-back-in-one-table-decides-a-load-worked-e) and [what Flame 9.0 asks for](pixel-formats.md#4-what-flame-90-asks-for-by-default) |
 | pixel formats and arithmetic | [pixel formats](pixel-formats.md#1-what-the-dm2-offers) and [the rules a model needs](pixel-formats.md#5-rules-a-model-needs) |
 | algorithms | [the board DMA address space formulas](dma.md#layout-of-the-board-dma-address-space-e-for-the-formulas-i-for-the-reasons) and [the output raster](pipes-timing.md#6-the-output-raster-from-the-vbob-timing-record) |
-| errata and driver workarounds | [the error cause bits and the quirk](gif-registers.md#32-the-error-cause-bits-and-the-quirk) and [corrections to the earlier pages](dma.md#8-corrections-to-the-scoping-page) |
+| errata and driver workarounds | [the error cause bits and the quirk](gif-registers.md#32-the-error-cause-bits-and-the-quirk) and [notes on the scoping page](dma.md#8-scoping-page-what-the-code-shows) |
 | board wiring | [identity](#1-identity-dm2), [the VBOB link](#7-the-vbob-link-dm2), [genlock](#8-genlock-dm2) and [VBOB messages](vbob.md#6-vbob-ports-routing-and-jacks) |
 
 Checklist: complete

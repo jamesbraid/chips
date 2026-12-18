@@ -306,7 +306,7 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
 | Whether a direct Origin 200 to pipe link works | Topology of the unsupported Origin 200 graphics build. | A capture of an Origin 200 with a single module and a pipe cabled from the Crosstown board. The only report (one forum post) says the base I/O feed passes through the cabinet's Crossbow, so it does not work. |
 | What the letters K and X stand for | Naming only. | A document that expands them. None read does. |
 
-## Corrections and disagreements between sources
+## Disagreements between sources
 
 - The Origin 300 guide (007-4365-002 p8) says the Crosstown2 connection "is made with a NUMAlink
   3 cable at 800 MB/s". The Origin 3000 guide (007-4240-002 p135) says Crosstown2 ports support 800 MB/s and 1200 MB/s,

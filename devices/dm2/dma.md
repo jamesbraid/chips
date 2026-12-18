@@ -188,7 +188,7 @@ Hardware error causes reach the XG error handler instead (scoping page, section 
 - **U.** Whether this is a deliberate platform difference (a workaround for the Octane2's XIO path, or a defect on the Origin builds) is not stated; it is the only observable difference in the DMA start path between boards, and the IP30 driver never issues the abort write from `xtdigvid_dma`. `xtdigvid_dma_abort` stores the same `shadow | 0x10` in all three builds (O30 0x14bcc), so the abort bit is still reachable on IP30.
 - The CPU-id load in the trace code differs (O30 `-15456`, O27 `-15328`); not a board effect.
 
-## 8. Corrections to the scoping page
+## 8. Scoping page: what the code shows
 
 1. Section 4 says the bodies of the DMA start and interrupt service are "inside one 97,484-byte symbol". The interrupt service is not in `xtdigvid_dma`: it sits after `xtdigvid_siglost_abort` (unnamed routines at 0x2ea60 and 0x34b9c, in 0x2ea60 to 0x3d180). `xtdigvid_dma` is the streaming loop plus its start path, and ends at 0x2d544.
 2. Section 4 lists the slot programming "at `0x180c`, `0x200c` and nearby" as a descriptor format the host writes. Those two words hold a bit-0 video enable and nothing else in this routine; the slot is armed by a valid bit in the DMA control register and no descriptor words are stored here.

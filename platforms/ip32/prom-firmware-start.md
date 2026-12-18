@@ -127,8 +127,6 @@ sit at the addresses on [prom-firmware-memory.md](prom-firmware-memory.md). The 
 
 Checked against the 4.18 instructions: the entry stub's stores and the stack, every call of the main sequence in order (the lamps argument, the BEV mask, the ISA-chip call, the reason-dependent hooks, the chain's call order and the memory-clear arguments), the halt-vector patcher and its five offsets and values, the dispatch table and its targets, the PRId fold and the family table, the R10000 initialiser (all size and line fields, the bit-13 path, the spin for a large index, the flush-range words and the routine table), the FlushAllCaches routine and its alias, the write-back routine (the mask that can never equal 5, the address mask, the three loops), the four stub copies, the two handler words and the flush sizes. All checked claims match.
 
-Corrections:
-
 - Family `0x04` goes to its own initialiser (`0x81005cc0`). Only `0x09` and `0x0e` go to the R10000 initialiser.
 - Reasons 0 and 1 run the audio set-up, the autoboot check and the menu. Reason 7 skips the audio step. Reason 2 runs the menu only. Reasons 3 to 6 take the other routines.
 - Grades come from the code reading; the cache operation count is model behaviour.

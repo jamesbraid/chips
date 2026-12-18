@@ -589,7 +589,7 @@ not hardware) went past the rows above. Each item says what in the image confirm
   only the `13f0` word, so "three writes" is the node set-up write plus the two barrier calls of the early boot (after
   discovery and after distribution). Established.
 - **Interrupt scrub.** The 20 zero stores at physical `0x1_0033_ffff_f600` are the scrub's stores (row 3 of the table in the
-  `main_three` section, now with the address formula and the routing-entry write). Without a node behind that window the model
+  `main_three` section, which gives the address formula and the routing-entry write). Without a node behind that window the model
   gets a bus error; the PROM routes them out of the up port.
 - **The loop-back is not an artefact of the stub.** The claim writes `SCRATCH1` with bit `54 + q` (row 7), and row 3 needs
   `LLP_STAT` nibble 9 on port q for the claim at all. The crawl `0xffa47290` steps every port of every entry whose record bit
@@ -1042,7 +1042,7 @@ Checked against `shub1snprom.bin` (sha256 `51ccf9ad...`) with this repository's 
 **Contract rows to read with care.**
 
 - S1 row 7 and the claim: the final `SCRATCH1` value depends on the stand-in's *other* port reading down; if it reads 9 both mask bits are set (as row 3 says).
-- S1 row 10: with the stand-in's word bit 40 clear (the S1 case) the table writes are plain writes with no read-back. "Read back what was written" is the stand-in's storage behaviour, not something the PROM checks in that pass.
+- S1 row 10: with the stand-in's word bit 40 clear (the S1 case) the table writes are plain writes with no read-back. "Read back what was written" is the stand-in's storage behaviour, not something the PROM checks on that row.
 - S1 row 11: "A has no router" means no entry with part `0x239` in the configuration (a count in `0xffa5b5d0`), which holds for S1 and not for S2.
 - S2 row 6 (L1 mailbox): "reads of 0 are the cheapest answer" is a guess; the page elsewhere says the wait per request is unread. Treat it as a stand-in choice until `0xffa80dd0` is read.
 - `0x1_1007_1000`, `0x1_1001_0008` and `0x1_1001_0088` are written only when the error summary reads non-zero; a stand-in that always returns 0 never sees them.

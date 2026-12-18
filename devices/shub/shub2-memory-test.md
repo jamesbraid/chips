@@ -75,7 +75,6 @@ Steps 17 to 24 are `0xff47b270` (writes), `0xff47b7a0` (poll) and the check at t
 
 **No pattern or error-port word is read back on a pass.** The pattern registers and `XBIST_ERR_H/L`, `YBIST_ERR_H/L` are read only by the error report `0xff4809e0` through `0xff47d260` (called from `0xff480e1c`), which runs when bit 41 reads set or the poll times out. `MMRBIST_ERR` is the exception: after command `0x10` the engine wrapper reads it and tests `DETECTED`, as above. `XBIST_MASK` (`0x3_8040`, `COMP_DIS` 31:0) is never named by an immediate in the image (no immediate equals any of the eight port mask offsets `0x3_8040`, `0x3_8840`, `0x4_8040`, and so on).
 
-<a id="3-the-credit-raise-is-a-bracket-correction-to-shub2-to-shellmd"></a>
 ## 3. The credit raise is called twice with different targets
 
 `0xff48b420` is entered twice on a normal run, with different targets:

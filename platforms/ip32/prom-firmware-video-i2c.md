@@ -141,10 +141,8 @@ The byte-read routines of both buses, the brightness-down, register-write and mo
 
 Checked against the 4.18 `firmware` segment, extracted from the held 4.18 and 4.8 images (sha256 `11230c35...` and `820585be...`), with the run-time map rebuilt from the load records: the monitor scan and EDID header check, the panel probe and its id mapping and strings, the `0x7f` probe, the DDC and panel send-byte routines (retry counts, delays, acknowledge polls), the SCL waits and their messages and gating word, the DDC start and stop (including the extra 5 us), the panel-on routine and its sequence, the expander read-modify-write routines, the command interface dispatch and its bound, the four variable lookups and their codes, `apply_av_timing` from entry to exit (all seven steps), the genlock routing, the register-table search, the chip descriptors, and the MACE controller's wait, after-byte and take-the-bus routines. All checked claims match.
 
-Corrections:
-
-- The brightness and register-writing routines are graded **inferred** (read once), not established.
-- The stored word at `0x810557c4` and the panel "wait" are described as what they are: the result of the `0x7f` probe.
+- The brightness and register-writing routines are graded **inferred** (read once).
+- The stored word at `0x810557c4` and the panel "wait" are the result of the `0x7f` probe.
 - The chip at `0x88` is probed by a read of its current register (probe register -2). Its descriptor layout is given on the page.
 - Nothing calls the command interface: confirmed by searching the whole segment for the address as a call, an immediate and a data word.
 - The replay test and its access counts are not part of the page; they are a property of the rebuild, not of the shipped code.
