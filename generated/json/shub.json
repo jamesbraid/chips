@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "e5859bd209f9a450e8e92fba6c18d843240fe1c533079b1d7314ba1e5c111cb3",
+ "input_sha256": "54d76eaa56801ffeb48a10fb258a729401aa6c6b942425a6b38951a4ecb4cce6",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.toml",
  "profile": "public",
@@ -48,7 +48,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6fbac (written 0 at engine start); bit 36 read at site 0xffa702c0 and 0xffa72500; no Linux v5.3 name"
   },
@@ -59,7 +59,7 @@
    "hi": 36,
    "lo": 36,
    "grade": "inferred",
-   "from": "SAL 5.04 PROM sites 0xffa702c0 and 0xffa72500"
+   "from": "SAL 5.04 PROM sites 0xffa702c0 and 0xffa72500; header SH_MMRBIST_ERR_DETECTED"
   },
   {
    "unit": "shub",
@@ -80,7 +80,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa725f6 (read in the failure report); no Linux v5.3 name"
   },
@@ -108,7 +108,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 10457394959,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7701c (write); no Linux v5.3 name"
   },
@@ -239,7 +239,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 10457394959,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76c3c (read), 0xffa7704c (write), 0xffa6dedc and 0xffa7ab9c (reads for the bank size); no Linux v5.3 name"
   },
@@ -370,7 +370,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 10457394959,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7707c (write), 0xffa6f2fc and 0xffa7838c (reads); no Linux v5.3 name"
   },
@@ -501,7 +501,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 1190149938389061644,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name"
   },
@@ -587,7 +587,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 5788696,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa770ac (write); no Linux v5.3 name"
   },
@@ -655,7 +655,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 10273536,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name"
   },
@@ -705,7 +705,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 1190149938389061644,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name"
   },
@@ -791,7 +791,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 5788696,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76c6c (read), 0xffa770dc (write); no Linux v5.3 name"
   },
@@ -859,7 +859,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 10273536,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7761c (read), 0xffa77b0c (write); no Linux v5.3 name"
   },
@@ -909,7 +909,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 1073742848,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7745c (write); no Linux v5.3 name"
   },
@@ -923,7 +923,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 65799,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa773cc (write), 0xffa7738c (revision read); no Linux v5.3 name"
   },
@@ -937,7 +937,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 2,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7ab6c (read), 0xffa7acdc and 0xffa7ad9c (writes)"
   },
@@ -951,7 +951,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 4,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name"
   },
@@ -965,7 +965,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6fb7c (written first when the engine starts); no Linux v5.3 name"
   },
@@ -979,7 +979,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name"
   },
@@ -1071,7 +1071,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
   },
@@ -1099,7 +1099,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B"
   },
@@ -1113,7 +1113,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6b10c (memctl_write_dir_access, the string the routine prints); no Linux v5.3 name"
   },
@@ -1136,7 +1136,7 @@
    "count": 4,
    "stride": 65536,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name"
   },
@@ -1150,7 +1150,7 @@
    "count": 4,
    "stride": 65536,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name"
   },
@@ -1164,7 +1164,7 @@
    "count": 4,
    "stride": 65536,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name"
   },
@@ -1178,7 +1178,7 @@
    "count": 4,
    "stride": 65536,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name"
   },
@@ -1192,7 +1192,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 16,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7861c (write); no Linux v5.3 name"
   },
@@ -1220,7 +1220,7 @@
    "count": 8,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7732c (write loop); no Linux v5.3 name"
   },
@@ -1234,7 +1234,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
   },
@@ -1262,7 +1262,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B"
   },
@@ -1276,7 +1276,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6b14c; no Linux v5.3 name"
   },
@@ -1490,7 +1490,7 @@
    "count": 6,
    "stride": 256,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM sites 0xffa23a20 (interrupts 0 and 1, PMI vector 1), 0xffa31290 (interrupts 2 and 3, INIT), 0xffb73b86 (interrupt 5, vector 0xe9)"
   },
@@ -1549,7 +1549,7 @@
    "count": 6,
    "stride": 256,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5)"
   },
@@ -1576,7 +1576,7 @@
    "count": 4,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1589,7 +1589,7 @@
    "count": 4,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1602,7 +1602,7 @@
    "count": 4,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1641,7 +1641,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa31966 (pid << 4 plus 8: agent bit set, type 0, vector 0); runtime plat_assert_berr"
   },
@@ -1655,7 +1655,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0)"
   },
@@ -1915,7 +1915,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 1077952576,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffc4e7f0 (offset and use); no Linux v5.3 name"
   },
@@ -1929,7 +1929,7 @@
    "count": 4,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0)"
   },
@@ -2252,7 +2252,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name"
   },
@@ -2483,7 +2483,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa319e6 (the counter plus the delay in ticks)"
   },
@@ -3119,7 +3119,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name"
   },
@@ -3133,7 +3133,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa246d6; no Linux v5.3 name"
   },
@@ -3147,7 +3147,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name"
   },

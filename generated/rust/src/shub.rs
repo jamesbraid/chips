@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e5859bd209f9a450e8e92fba6c18d843240fe1c533079b1d7314ba1e5c111cb3
+// input sha256 54d76eaa56801ffeb48a10fb258a729401aa6c6b942425a6b38951a4ecb4cce6
 // SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -32,7 +32,7 @@ pub mod chip_id {
         }
     }
 }
-/// Memory test engine status; the name is ours. Written 0 before every engine start. Bit 36 is read after each operation 16 poll (site 0xffa702c0, inside (established)
+/// Memory test engine error capture; the 2.4 header names this offset SH_MMRBIST_ERR (error capture for bist read errors): ADDR bits 32:0 (dword address  (established)
 pub mod md_mbist_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100000080;
@@ -57,17 +57,17 @@ pub mod md_mbist_status {
         }
     }
 }
-/// Memory test engine other-error value; the name is ours. Read only in the failure report, and only when bit 36 of md_mbist_status is found clear (the r (established)
+/// Memory test engine error summary; the 2.4 header names this offset SH_MEM_ERROR_SUMMARY (bit 0 illegal command, bit 1 non-existent address, bits 2 and (established)
 pub mod md_mbist_err {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1000000b8;
 }
-/// Memory test engine mask; the name is ours (inferred from the all-ones write only). Written with all ones each time the engine starts; never read. Must (established)
+/// Alias of the memory error summary (header SH_MEM_ERROR_SUMMARY_ALIAS, offset 0xc0 above the summary at 0xb8; the label is ours). Written with all ones (established)
 pub mod md_mbist_mask {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1000000c0;
 }
-/// Memory controller register, unnamed; the name is ours. One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with t (established)
+/// Memory controller register; the 2.4 header names the three (offsets 0x1_0001_0000, _0008 and _0010) SH_X_DIMM_CFG, SH_Y_DIMM_CFG and SH_JNR_DIMM_CFG:  (established)
 pub mod md_bank_cfg0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010000;
@@ -202,7 +202,7 @@ pub mod md_bank_cfg0 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with t (established)
+/// Memory controller register (header SH_Y_DIMM_CFG or SH_JNR_DIMM_CFG; see md_bank_cfg0 for the field layout). One of three registers (offsets 0x1_0001_ (established)
 pub mod md_bank_cfg1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010008;
@@ -337,7 +337,7 @@ pub mod md_bank_cfg1 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with t (established)
+/// Memory controller register (header SH_Y_DIMM_CFG or SH_JNR_DIMM_CFG; see md_bank_cfg0 for the field layout). One of three registers (offsets 0x1_0001_ (established)
 pub mod md_bank_cfg2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010010;
@@ -472,7 +472,7 @@ pub mod md_bank_cfg2 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. Timing word built from a 32-byte row of the timing table at flash site 0xffbe0650 (row = the ti (established)
+/// Memory controller register; the 2.4 header names this offset SH_X_CFG, the label is ours. Timing word built from a 32-byte row of the timing table at  (established)
 pub mod md_timing_0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010020;
@@ -557,7 +557,7 @@ pub mod md_timing_0 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. Six 4-bit timing fields from the 16-bit values at offsets 14, 16, 18, 20, 22 and 24 of the timi (established)
+/// Memory controller register; the 2.4 header names this offset SH_X_DQCT_CFG, the label is ours. Six 4-bit timing fields from the 16-bit values at offse (established)
 pub mod md_timing_1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010028;
@@ -622,7 +622,7 @@ pub mod md_timing_1 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it (established)
+/// Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, onc (established)
 pub mod md_refresh_0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010030;
@@ -667,7 +667,7 @@ pub mod md_refresh_0 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. Timing word built from a 32-byte row of the timing table at flash site 0xffbe0650 (row = the ti (established)
+/// Memory controller register; the 2.4 header names this offset SH_Y_CFG, the label is ours. Timing word built from a 32-byte row of the timing table at  (established)
 pub mod md_timing_2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010040;
@@ -752,7 +752,7 @@ pub mod md_timing_2 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. Six 4-bit timing fields from the 16-bit values at offsets 14, 16, 18, 20, 22 and 24 of the timi (established)
+/// Memory controller register; the 2.4 header names this offset SH_Y_DQCT_CFG, the label is ours. Six 4-bit timing fields from the 16-bit values at offse (established)
 pub mod md_timing_3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010048;
@@ -817,7 +817,7 @@ pub mod md_timing_3 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it (established)
+/// Memory controller register; the 2.4 header names this offset SH_Y_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, onc (established)
 pub mod md_refresh_1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010050;
@@ -862,7 +862,7 @@ pub mod md_refresh_1 {
         }
     }
 }
-/// Memory controller register, unnamed; the name is ours. Written once with the constant 0x4004e20; never read. Role unknown. See memory-init.md. (established)
+/// Memory controller register, unnamed; the name is ours. Written once with the constant 0x4004e20; never read. The 2.4 header names this offset SH_MEM_R (established)
 pub mod md_const_58 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010058;
@@ -872,22 +872,22 @@ pub mod md_ctl_60 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010060;
 }
-/// Memory controller register, unnamed; the name is ours. The credit routine (site 0xffa7a960) reads it for the first flagged bank, reads md_bank_cfg1, a (established)
+/// Memory controller register (SH_PIO_RQ_CRD_CTL in the 2.4 header; the label is ours). The credit routine (site 0xffa7a960) reads it for the first flagg (established)
 pub mod md_reg_0001_0068 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010068;
 }
-/// Memory controller register, unnamed; the name is ours. Written once with the constant 0x24; never read. Role unknown. See memory-init.md. (established)
+/// Memory controller register, unnamed; the name is ours. Written once with the constant 0x24; never read. The 2.4 header names this offset SH_PI_MD_RP_C (established)
 pub mod md_const_78 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100010078;
 }
-/// Memory test and DRAM initialisation engine, command or address word; the name is ours. Written with the caller's 64-bit word before the status and con (established)
+/// Memory test and DRAM initialisation engine, command or address word; the 2.4 header names this offset SH_MMRBIST_BASE (mmr/bist base address, DWORD_AD (established)
 pub mod md_mbist_cmd {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100020080;
 }
-/// Memory test and DRAM initialisation engine control; the name is ours. The PROM starts the engine by writing md_mbist_cmd, then 0 to md_mbist_status an (established)
+/// Memory test and DRAM initialisation engine control; the 2.4 header names this offset SH_MMRBIST_CTL: BLOCK_LENGTH 30:0 (dwords in the operation), CMD  (established)
 pub mod md_mbist_ctl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100020088;
@@ -932,7 +932,7 @@ pub mod md_mbist_ctl {
         }
     }
 }
-/// MD block register, unnamed; the name is ours. Initializing memory (site 0xffa782c0, which always runs) reads it, sets bit 3 and writes the result to t (established)
+/// MD block register; the label is ours. Initializing memory (site 0xffa782c0, which always runs) reads it, sets bit 3 and writes the result to this regi (established)
 pub mod md_reg_0003_0000 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100030000;
@@ -968,7 +968,7 @@ pub mod md_reg_0003_0400 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100030400;
 }
-/// Directory memory initial-value write, left queue port block (the block is the one the Linux header calls SH1_MD_DQLP_MMR_DIR_PRIVEC0 at the 0x300 offs (established)
+/// Directory memory initial-value write, left queue port block (the 2.4 header names this offset SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY, directory entry write da (established)
 pub mod md_dir_access_lp {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100031000;
@@ -1011,7 +1011,7 @@ pub mod md_bist_data_b1 {
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 65536;
 }
-/// As md_reg_0003_0000 for the right queue port block; the PROM only writes it, with the value it read from md_reg_0003_0000 with bit 3 set. The name is  (established)
+/// As md_reg_0003_0000 for the right queue port block (header SH_MD_DQRP_MMR_DIR_CONFIG, mask 0x1f, INIT 0x10); the PROM only writes it, with the value i (established)
 pub mod md_reg_0005_0000 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100050000;
@@ -1042,12 +1042,12 @@ pub mod md_dqrp_dir_privec {
     pub const COUNT: u32 = 7;
     pub const STRIDE: u64 = 16;
 }
-/// Same as md_reg_0003_0400 for the right queue port block, 0x100 above SH1_MD_DQRP_MMR_DIR_PRIVEC0 (md_dqrp_dir_privilege_vector). The same routine writ (established)
+/// Same as md_reg_0003_0400 for the right queue port block (header SH_MD_DQRP_MMR_DIR_TIMER). The same routine writes 0x1000 to it straight after md_reg_ (established)
 pub mod md_reg_0005_0400 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100050400;
 }
-/// As md_dir_access_lp for the right queue port block (SH1_MD_DQRP_MMR_DIR_PRIVEC0's block); the name is ours. (established)
+/// As md_dir_access_lp for the right queue port block (header SH_MD_DQRP_MMR_PIOWD_DIR_ENTRY); the label is ours. (established)
 pub mod md_dir_access_rp {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x100051000;
@@ -1554,12 +1554,12 @@ pub mod event_overflow_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110010088;
 }
-/// Local block register, unnamed; the name is ours (address). SAL_A writes 0x15031010 to it on each of its two entries (reason 3 and reason 0). The image (established)
+/// Local block register; the label is ours (address). The 2.4 header names this offset SH_JUNK_BUS_TIME (junk bus timing: FPROM_SETUP_HOLD bits 7:0, FPRO (established)
 pub mod lb_reg_1002_0000 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110020000;
 }
-/// Per-slice local block record, 128 bytes apart (index = slice & 3); the name is ours. SAL_B reads the running processor's entry in the lock routine and (established)
+/// Per-slice local block record, 128 bytes apart (index = slice & 3); the label is ours. The 2.4 header names these four offsets SH_JUNK_BUS_LED0 to SH_J (established)
 pub mod lb_slice_rec {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110030000;
@@ -1768,7 +1768,7 @@ pub mod ipi_access {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110060480;
 }
-/// DRAM bus clock select; the name is ours. The memory-controller set-up reads it and uses bits 1:0 as an index into a four-entry table held in flash (20 (inferred)
+/// DRAM bus clock select (field MD_CLK_SEL of the header register SH_JTAG_CONFIG); the label is ours. The memory-controller set-up reads it and uses bits (inferred)
 pub mod md_clk_sel {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110060500;

@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e5859bd209f9a450e8e92fba6c18d843240fe1c533079b1d7314ba1e5c111cb3 -->
+<!-- input sha256 54d76eaa56801ffeb48a10fb258a729401aa6c6b942425a6b38951a4ecb4cce6 -->
 
 # SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 
@@ -16,66 +16,66 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `chip_id` | 0x100000000 | r | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa0be1c (read), 0xffa0f8c0 (storage of the fields), 0xffa0f7e0 (table walk), 0xffa959a6 (compare against 17251) |
-| `md_mbist_status` | 0x100000080 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fbac (written 0 at engine start); bit 36 read at site 0xffa702c0 and 0xffa72500; no Linux v5.3 name |
-| `md_mbist_err` | 0x1000000b8 | r | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa725f6 (read in the failure report); no Linux v5.3 name |
+| `md_mbist_status` | 0x100000080 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_ERR INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fbac (written 0 at engine start); bit 36 read at site 0xffa702c0 and 0xffa72500; no Linux v5.3 name |
+| `md_mbist_err` | 0x1000000b8 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MEM_ERROR_SUMMARY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa725f6 (read in the failure report); no Linux v5.3 name |
 | `md_mbist_mask` | 0x1000000c0 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fbdc (written all ones at engine start); no Linux v5.3 name |
-| `md_bank_cfg0` | 0x100010000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7701c (write); no Linux v5.3 name |
-| `md_bank_cfg1` | 0x100010008 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa76c3c (read), 0xffa7704c (write), 0xffa6dedc and 0xffa7ab9c (reads for the bank size); no Linux v5.3 name |
-| `md_bank_cfg2` | 0x100010010 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7707c (write), 0xffa6f2fc and 0xffa7838c (reads); no Linux v5.3 name |
-| `md_timing_0` | 0x100010020 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name |
-| `md_timing_1` | 0x100010028 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa770ac (write); no Linux v5.3 name |
-| `md_refresh_0` | 0x100010030 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name |
-| `md_timing_2` | 0x100010040 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name |
-| `md_timing_3` | 0x100010048 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa76c6c (read), 0xffa770dc (write); no Linux v5.3 name |
-| `md_refresh_1` | 0x100010050 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7761c (read), 0xffa77b0c (write); no Linux v5.3 name |
-| `md_const_58` | 0x100010058 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7745c (write); no Linux v5.3 name |
-| `md_ctl_60` | 0x100010060 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa773cc (write), 0xffa7738c (revision read); no Linux v5.3 name |
-| `md_reg_0001_0068` | 0x100010068 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7ab6c (read), 0xffa7acdc and 0xffa7ad9c (writes) |
-| `md_const_78` | 0x100010078 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name |
-| `md_mbist_cmd` | 0x100020080 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fb7c (written first when the engine starts); no Linux v5.3 name |
-| `md_mbist_ctl` | 0x100020088 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name |
+| `md_bank_cfg0` | 0x100010000 | w | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7701c (write); no Linux v5.3 name |
+| `md_bank_cfg1` | 0x100010008 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c3c (read), 0xffa7704c (write), 0xffa6dedc and 0xffa7ab9c (reads for the bank size); no Linux v5.3 name |
+| `md_bank_cfg2` | 0x100010010 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JNR_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7707c (write), 0xffa6f2fc and 0xffa7838c (reads); no Linux v5.3 name |
+| `md_timing_0` | 0x100010020 | w | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name |
+| `md_timing_1` | 0x100010028 | w | 64 |  |  | 0x585418 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_DQCT_CFG INIT 0x585418; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa770ac (write); no Linux v5.3 name |
+| `md_refresh_0` | 0x100010030 | w | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name |
+| `md_timing_2` | 0x100010040 | rw | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name |
+| `md_timing_3` | 0x100010048 | rw | 64 |  |  | 0x585418 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_DQCT_CFG INIT 0x585418; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c6c (read), 0xffa770dc (write); no Linux v5.3 name |
+| `md_refresh_1` | 0x100010050 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7761c (read), 0xffa77b0c (write); no Linux v5.3 name |
+| `md_const_58` | 0x100010058 | w | 64 |  |  | 0x40000400 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MEM_RED_BLACK INIT 0x40000400; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7745c (write); no Linux v5.3 name |
+| `md_ctl_60` | 0x100010060 | w | 64 |  |  | 0x10107 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MISC_MEM_CFG INIT 0x10107; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa773cc (write), 0xffa7738c (revision read); no Linux v5.3 name |
+| `md_reg_0001_0068` | 0x100010068 | rw | 64 |  |  | 0x2 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PIO_RQ_CRD_CTL INIT 0x2; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7ab6c (read), 0xffa7acdc and 0xffa7ad9c (writes) |
+| `md_const_78` | 0x100010078 | w | 64 |  |  | 0x4 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_MD_RP_CRD_CTL INIT 0x4; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name |
+| `md_mbist_cmd` | 0x100020080 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_BASE INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fb7c (written first when the engine starts); no Linux v5.3 name |
+| `md_mbist_ctl` | 0x100020088 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_CTL INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name |
 | `md_reg_0003_0000` | 0x100030000 | rw | 64 |  |  | 0x10 (inferred) | established | SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name |
 | `md_dqlp_dir_presvec` | 0x100030100 | w | 64 | 4 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
 | `md_reg_0003_0200` | 0x100030200 | w | 64 | 8 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name |
-| `md_dqlp_dir_privilege_vector` | 0x100030300 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `md_dqlp_dir_privilege_vector` | 0x100030300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_DIR_PRIVEC0 INIT 0x0; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `md_dqlp_dir_privec` | 0x100030310 | w | 64 | 7 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
-| `md_reg_0003_0400` | 0x100030400 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B |
-| `md_dir_access_lp` | 0x100031000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6b10c (memctl_write_dir_access, the string the routine prints); no Linux v5.3 name |
-| `md_bist_data_a0` | 0x100038000 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_bist_data_b0` | 0x100038010 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_bist_data_a1` | 0x100038800 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_bist_data_b1` | 0x100038810 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_reg_0005_0000` | 0x100050000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7861c (write); no Linux v5.3 name |
+| `md_reg_0003_0400` | 0x100030400 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_DIR_TIMER INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B |
+| `md_dir_access_lp` | 0x100031000 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6b10c (memctl_write_dir_access, the string the routine prints); no Linux v5.3 name |
+| `md_bist_data_a0` | 0x100038000 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_XBIST_H (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
+| `md_bist_data_b0` | 0x100038010 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_XBIST_L (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
+| `md_bist_data_a1` | 0x100038800 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_YBIST_H (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
+| `md_bist_data_b1` | 0x100038810 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_YBIST_L (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
+| `md_reg_0005_0000` | 0x100050000 | w | 64 |  |  | 0x10 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_CONFIG INIT 0x10; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7861c (write); no Linux v5.3 name |
 | `md_dqrp_dir_presvec` | 0x100050100 | w | 64 | 4 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
-| `md_reg_0005_0200` | 0x100050200 | w | 64 | 8 |  | unknown | established | SAL 5.04 PROM site 0xffa7732c (write loop); no Linux v5.3 name |
-| `md_dqrp_dir_privilege_vector` | 0x100050300 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `md_reg_0005_0200` | 0x100050200 | w | 64 | 8 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_LOCVEC0 (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7732c (write loop); no Linux v5.3 name |
+| `md_dqrp_dir_privilege_vector` | 0x100050300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_PRIVEC0 INIT 0x0; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `md_dqrp_dir_privec` | 0x100050310 | w | 64 | 7 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
-| `md_reg_0005_0400` | 0x100050400 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B |
-| `md_dir_access_rp` | 0x100051000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6b14c; no Linux v5.3 name |
+| `md_reg_0005_0400` | 0x100050400 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_TIMER INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B |
+| `md_dir_access_rp` | 0x100051000 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_PIOWD_DIR_ENTRY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6b14c; no Linux v5.3 name |
 | `ii_int` | 0x110000000 | w | 64 | 2 |  | 0x0 (inferred) | established |  |
 | `ii_int_config` | 0x110000080 | rw | 64 | 2 |  | 0x0 (inferred) | established |  |
 | `ii_int_enable` | 0x110000200 | rw | 64 | 2 |  | 0x0 (inferred) | established |  |
 | `int_node_id_config` | 0x110000300 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0) |
 | `ipi_int` | 0x110000380 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `ipi_int_enable` | 0x110000400 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads |
-| `local_int_config` | 0x110000480 | rw | 64 | 6 |  | unknown | established | SAL 5.04 PROM sites 0xffa23a20 (interrupts 0 and 1, PMI vector 1), 0xffa31290 (interrupts 2 and 3, INIT), 0xffb73b86 (interrupt 5, vector 0xe9) |
-| `local_int_enable` | 0x110000500 | rw | 64 | 6 |  | unknown | established | SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5) |
+| `local_int_config` | 0x110000480 | rw | 64 | 6 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_LOCAL_INT0_CONFIG (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa23a20 (interrupts 0 and 1, PMI vector 1), 0xffa31290 (interrupts 2 and 3, INIT), 0xffb73b86 (interrupt 5, vector 0xe9) |
+| `local_int_enable` | 0x110000500 | rw | 64 | 6 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_LOCAL_INT0_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5) |
 | `proc_err_int_config` | 0x110000a80 | rw | 64 | 4 |  | 0x0 (inferred) | established |  |
-| `proc_adv_int_config` | 0x110000c80 | rw | 64 | 4 |  | unknown | established |  |
-| `proc_err_int_enable` | 0x110000e80 | rw | 64 | 4 |  | unknown | established |  |
-| `proc_adv_int_enable` | 0x110001080 | rw | 64 | 4 |  | unknown | established |  |
+| `proc_adv_int_config` | 0x110000c80 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ADV_INT_CONFIG (and its siblings) INIT 0x0; no source states a power-on default) | established |  |
+| `proc_err_int_enable` | 0x110000e80 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ERR_INT_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established |  |
+| `proc_adv_int_enable` | 0x110001080 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ADV_INT_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established |  |
 | `profile_int_config` | 0x110001280 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `profile_int_enable` | 0x110001300 | rw | 64 |  |  | 0x0 (inferred) | established |  |
-| `rtc0_int_config` | 0x110001380 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa31966 (pid << 4 plus 8: agent bit set, type 0, vector 0); runtime plat_assert_berr |
-| `rtc0_int_enable` | 0x110001400 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0) |
+| `rtc0_int_config` | 0x110001380 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_RTC0_INT_CONFIG INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa31966 (pid << 4 plus 8: agent bit set, type 0, vector 0); runtime plat_assert_berr |
+| `rtc0_int_enable` | 0x110001400 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_RTC0_INT_ENABLE INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0) |
 | `rtc_int_config` | 0x110001480 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc_int_enable` | 0x110001500 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_occurred` | 0x110010000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_occurred_alias` | 0x110010008 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_overflow` | 0x110010080 | rw | 64 |  |  | 0x0 (inferred) | inferred | SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it |
 | `event_overflow_alias` | 0x110010088 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa0bb46 (write 8) |
-| `lb_reg_1002_0000` | 0x110020000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffc4e7f0 (offset and use); no Linux v5.3 name |
-| `lb_slice_rec` | 0x110030000 | r | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0) |
+| `lb_reg_1002_0000` | 0x110020000 | w | 64 |  |  | 0x40404040 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JUNK_BUS_TIME INIT 0x40404040; no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e7f0 (offset and use); no Linux v5.3 name |
+| `lb_slice_rec` | 0x110030000 | r | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JUNK_BUS_LED0 (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0) |
 | `lb_liq_ctl` | 0x110040000 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_LB_LIQ_CTL_INIT macro, value zero; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_LB_LIQ_CTL, 'Local Block LIQ Control' (name, offset, mask 0x70f1f, fields); the PROM's register-name table carries the name (SAL 5.04 image, record 132 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa95ccc (read), 0xffa95cfc (write) |
 | `lb_max_rep_credit_cnt` | 0x110040100 | rw | 64 |  |  | 0x1f (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_LB_MAX_REP_CREDIT_CNT_INIT macro, value 0x1f) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_LB_MAX_REP_CREDIT_CNT (name, offset, mask 0x1f, field); the PROM's register-name table carries the name (record 134); SAL 5.04 PROM site 0xffa95f3c (read), 0xffa95f6c (write) |
 | `lb_max_req_credit_cnt` | 0x110040180 | rw | 64 |  |  | 0x1f (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_LB_MAX_REQ_CREDIT_CNT_INIT macro, value 0x1f) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_LB_MAX_REQ_CREDIT_CNT (name, offset, mask 0x1f, field); the PROM's register-name table carries the name (record 135); SAL 5.04 PROM site 0xffa95f7c (read), 0xffa95fbc (write) |
@@ -90,7 +90,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `io_perm` | 0x110060380 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_IO_PERM_INIT macro, 0; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IO_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0); the PROM's register-name table carries the name (SAL 5.04 image, record 536 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97c4c (write) |
 | `ioi_access` | 0x110060400 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_IOI_ACCESS_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 537 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97bec (write) |
 | `ipi_access` | 0x110060480 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `md_clk_sel` | 0x110060500 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name |
+| `md_clk_sel` | 0x110060500 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JTAG_CONFIG INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name |
 | `shub_id` | 0x110060580 | rw | 64 |  |  | 0x10300000000000 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `shubs_present` | 0x110060600 | w | 64 | 4 |  | 0xffffffffffffffff (inferred) | established | SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table) |
 | `vec_data` | 0x110066000 | w | 64 |  |  | 0x0 (inferred) | established |  |
@@ -100,10 +100,10 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `vec_status` | 0x110074100 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `ptc` | 0x1101a0000 | w | 64 | 2 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `ptc_parms` | 0x1101a0100 | rw | 64 |  |  | 0x7ffffffff (inferred) | inferred | SAL 5.04 PROM site 0xffa960a6 (write, then read back); the PROM's table lists it as SH_PTC_PARMS |
-| `int_cmpa` | 0x1101b0000 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa319e6 (the counter plus the delay in ticks) |
+| `int_cmpa` | 0x1101b0000 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_INT_CMPA INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa319e6 (the counter plus the delay in ticks) |
 | `int_cmp` | 0x1101b0080 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc` | 0x1101c0000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `scratch1` | 0x1101d0080 | rw | 64 |  |  | 0x0 | established |  |
+| `scratch1` | 0x1101d0080 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `scratch1_alias` | 0x1101d0088 | w | 64 |  |  | unknown | established |  |
 | `lb_l1_state` | 0x1101d0100 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffc4e790 and 0xffc4e7a0 (read-modify-write); the PROM's runtime also names the word sc_shub_state_reg and sc_shub_pushed_data_reg |
 | `lb_lock2` | 0x1101d0180 | w | 64 |  |  | 0x0 (inferred) | inferred |  |
@@ -122,9 +122,9 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `pi_crbp_error_mask` | 0x120050500 | rw | 64 |  |  | 0x1fffff (inferred) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_error_mask` | 0x120050a80 | rw | 64 |  |  | 0x7ffffffff (inferred) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_afi_first_error` | 0x120060080 | rw | 64 |  |  | 0x0 (inferred) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_reg_2006_0100` | 0x120060100 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name |
-| `pi_reg_2006_0180` | 0x120060180 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa246d6; no Linux v5.3 name |
-| `pi_reg_2006_0200` | 0x120060200 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name |
+| `pi_reg_2006_0100` | 0x120060100 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_ADDRESS_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name |
+| `pi_reg_2006_0180` | 0x120060180 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_LPRA_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246d6; no Linux v5.3 name |
+| `pi_reg_2006_0200` | 0x120060200 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_STATE_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name |
 | `pi_crbp_first_error` | 0x120060480 | rw | 64 |  |  | 0x0 (inferred) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_error_detail_1` | 0x120060500 | r | 64 |  |  | 0x0 (inferred) | established |  |
 | `pio_write_status` | 0x120070200 | r | 64 | 2 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
@@ -224,24 +224,24 @@ Chip identification word at node offset 0x1_0000_0000 (memory and directory bloc
 
 ### Register `md_mbist_status`
 
-Memory test engine status; the name is ours. Written 0 before every engine start. Bit 36 is read after each operation 16 poll (site 0xffa702c0, inside the compare wrapper) and treated as failure when set, so it must read 0 on a passing run; the failure report reads it again; with bit 36 set it runs a diagnosis (site 0xffa708e0) that reads bit 36 once more, with bit 36 clear it reads md_mbist_err. Operation 48, the directory write and the DRAM commands never read it. Bits 32:0 are read in the failure report as the failing address in 8-byte units. Plain storage satisfies the PROM. The flag name (compare error) is inferred. See memory-init.md.
+Memory test engine error capture; the 2.4 header names this offset SH_MMRBIST_ERR (error capture for bist read errors): ADDR bits 32:0 (dword address of the error), DETECTED bit 36, MULTIPLE_DETECTED bit 37, CANCELLED bit 38, so the PROM's use agrees with the header and the label is ours. Written 0 before every engine start. Bit 36 is read after each operation 16 poll (site 0xffa702c0, inside the compare wrapper) and treated as failure when set, so it must read 0 on a passing run; the failure report reads it again; with bit 36 set it runs a diagnosis (site 0xffa708e0) that reads bit 36 once more, with bit 36 clear it reads md_mbist_err. Operation 48, the directory write and the DRAM commands never read it. Bits 32:0 are read in the failure report as the failing address in 8-byte units. Plain storage satisfies the PROM. The header's name for bit 36 is DETECTED (error detected flag); that it means a compare error for operation 16 is inferred. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 36 | `cmp_err` | inferred |  | SAL 5.04 PROM sites 0xffa702c0 and 0xffa72500 | Set means the compare of an operation 16 run failed. Name is ours. |
-| 32:0 | `fail_addr` | inferred |  | SAL 5.04 PROM site 0xffa72500 (extract of 33 bits, times 8) | Failing address in 8-byte units, read only in the failure report. Name is ours. |
+| 36 | `cmp_err` | inferred |  | SAL 5.04 PROM sites 0xffa702c0 and 0xffa72500; header SH_MMRBIST_ERR_DETECTED | Set means the compare of an operation 16 run failed (the header's name is DETECTED, error detected flag). Our name. |
+| 32:0 | `fail_addr` | inferred |  | SAL 5.04 PROM site 0xffa72500 (extract of 33 bits, times 8) | Failing address in 8-byte units, read only in the failure report; the header's ADDR field is the same bits (dword address of the bist error). Our name. |
 
 ### Register `md_mbist_err`
 
-Memory test engine other-error value; the name is ours. Read only in the failure report, and only when bit 36 of md_mbist_status is found clear (the report then prints that the failure was not a compare error); not read on a passing run, so it needs no particular value. Its layout is unknown.
+Memory test engine error summary; the 2.4 header names this offset SH_MEM_ERROR_SUMMARY (bit 0 illegal command, bit 1 non-existent address, bits 2 and 3 directory parity errors of the left and right port, and more), so the label is ours. Read only in the failure report, and only when bit 36 of md_mbist_status is found clear (the report then prints that the failure was not a compare error); not read on a passing run, so it needs no particular value. Its field layout is the header's.
 
 ### Register `md_mbist_mask`
 
-Memory test engine mask; the name is ours (inferred from the all-ones write only). Written with all ones each time the engine starts; never read. Must return: plain storage.
+Alias of the memory error summary (header SH_MEM_ERROR_SUMMARY_ALIAS, offset 0xc0 above the summary at 0xb8; the label is ours). Written with all ones each time the engine starts, which on the header's alias convention clears the summary bits (inferred); never read. Must return: plain storage.
 
 ### Register `md_bank_cfg0`
 
-Memory controller register, unnamed; the name is ours. One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with the same 64-bit word, built by merging fields into the old value of _0008 (bits it does not deposit keep their old value): a timing index in bits 35:32 and one byte per bank at bit 8k with the density index, rank code and a two-bit field. For a 2 GiB node (one bank, density 3, rank 0) the low byte is 0x03 and banks 1 to 3 read 0x27, 0x47, 0x67 (density 7). This one is never read; accept the store. See memory-init.md.
+Memory controller register; the 2.4 header names the three (offsets 0x1_0001_0000, _0008 and _0010) SH_X_DIMM_CFG, SH_Y_DIMM_CFG and SH_JNR_DIMM_CFG: per DIMM one byte holding SIZE (2:0), 2BK (bit 3, two physical banks), REV (bit 4) and CS (6:5, chip select, address bits 35:34 match) and FREQ in bits 35:32. The label is ours. The memory set-up writes the three with the same 64-bit word, built by merging fields into the old value of _0008 (bits it does not deposit keep their old value): a timing index (FREQ) in bits 35:32 and one byte per bank at bit 8k with the density index (SIZE), rank code (2BK) and a two-bit chip-select match equal to the bank number. For a 2 GiB node (one bank, density 3, rank 0) the low byte is 0x03 and banks 1 to 3 read 0x27, 0x47, 0x67 (density 7). This one is never read; accept the store. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -261,7 +261,7 @@ Memory controller register, unnamed; the name is ours. One of three registers (o
 
 ### Register `md_bank_cfg1`
 
-Memory controller register, unnamed; the name is ours. One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with the same 64-bit word, built by merging fields into the old value of _0008 (bits it does not deposit keep their old value): a timing index in bits 35:32 and one byte per bank at bit 8k with the density index, rank code and a two-bit field. For a 2 GiB node (one bank, density 3, rank 0) the low byte is 0x03 and banks 1 to 3 read 0x27, 0x47, 0x67 (density 7). Read first by the set-up, then by the memory test and the credit routine to find each bank's size: it must read back what was written. See memory-init.md.
+Memory controller register (header SH_Y_DIMM_CFG or SH_JNR_DIMM_CFG; see md_bank_cfg0 for the field layout). One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with the same 64-bit word, built by merging fields into the old value of _0008 (bits it does not deposit keep their old value): a timing index in bits 35:32 and one byte per bank at bit 8k with the density index, rank code and a chip-select match equal to the bank number. For a 2 GiB node (one bank, density 3, rank 0) the low byte is 0x03 and banks 1 to 3 read 0x27, 0x47, 0x67 (density 7). Read first by the set-up, then by the memory test and the credit routine to find each bank's size: it must read back what was written. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -281,7 +281,7 @@ Memory controller register, unnamed; the name is ours. One of three registers (o
 
 ### Register `md_bank_cfg2`
 
-Memory controller register, unnamed; the name is ours. One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with the same 64-bit word, built by merging fields into the old value of _0008 (bits it does not deposit keep their old value): a timing index in bits 35:32 and one byte per bank at bit 8k with the density index, rank code and a two-bit field. For a 2 GiB node (one bank, density 3, rank 0) the low byte is 0x03 and banks 1 to 3 read 0x27, 0x47, 0x67 (density 7). The memory test driver reads it to skip banks whose density index is 7, and the size sum reads it too: it must read back what was written. See memory-init.md.
+Memory controller register (header SH_Y_DIMM_CFG or SH_JNR_DIMM_CFG; see md_bank_cfg0 for the field layout). One of three registers (offsets 0x1_0001_0000, _0008 and _0010) the memory set-up writes with the same 64-bit word, built by merging fields into the old value of _0008 (bits it does not deposit keep their old value): a timing index in bits 35:32 and one byte per bank at bit 8k with the density index, rank code and a chip-select match equal to the bank number. For a 2 GiB node (one bank, density 3, rank 0) the low byte is 0x03 and banks 1 to 3 read 0x27, 0x47, 0x67 (density 7). The memory test driver reads it to skip banks whose density index is 7, and the size sum reads it too: it must read back what was written. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -301,7 +301,7 @@ Memory controller register, unnamed; the name is ours. One of three registers (o
 
 ### Register `md_timing_0`
 
-Memory controller register, unnamed; the name is ours. Timing word built from a 32-byte row of the timing table at flash site 0xffbe0650 (row = the timing index). One of two registers (offsets _0020 and _0040) that carry the same word; bits 63:40 and 7:0 of the old value of _0040 are merged in (read at site 0xffa76c9c). Never read. Must return: plain storage. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_X_CFG, the label is ours. Timing word built from a 32-byte row of the timing table at flash site 0xffbe0650 (row = the timing index). One of two registers (offsets _0020 and _0040) that carry the same word; bits 63:40 and 7:0 of the old value of _0040 are merged in (read at site 0xffa76c9c). Never read on the one-bank node (the routine for a populated bank above 0, site 0xffae7b90, reads it). Must return: plain storage. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -316,7 +316,7 @@ Memory controller register, unnamed; the name is ours. Timing word built from a 
 
 ### Register `md_timing_1`
 
-Memory controller register, unnamed; the name is ours. Six 4-bit timing fields from the 16-bit values at offsets 14, 16, 18, 20, 22 and 24 of the timing-table row; the other bits keep the old value read from _0048 (site 0xffa76c6c). One of two registers (_0028 and _0048) that carry the same word. Never read. Must return: plain storage. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_X_DQCT_CFG, the label is ours. Six 4-bit timing fields from the 16-bit values at offsets 14, 16, 18, 20, 22 and 24 of the timing-table row; the other bits keep the old value read from _0048 (site 0xffa76c6c). One of two registers (_0028 and _0048) that carry the same word. Never read. Must return: plain storage. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -329,7 +329,7 @@ Memory controller register, unnamed; the name is ours. Six 4-bit timing fields f
 
 ### Register `md_refresh_0`
 
-Memory controller register, unnamed; the name is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Never read. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Never read. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -340,7 +340,7 @@ Memory controller register, unnamed; the name is ours. One word is written to bo
 
 ### Register `md_timing_2`
 
-Memory controller register, unnamed; the name is ours. Timing word built from a 32-byte row of the timing table at flash site 0xffbe0650 (row = the timing index). One of two registers (offsets _0020 and _0040) that carry the same word; bits 63:40 and 7:0 of the old value of _0040 are merged in (read at site 0xffa76c9c). Read once before the write, so any value is accepted before the first write. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_Y_CFG, the label is ours. Timing word built from a 32-byte row of the timing table at flash site 0xffbe0650 (row = the timing index). One of two registers (offsets _0020 and _0040) that carry the same word; bits 63:40 and 7:0 of the old value of _0040 are merged in (read at site 0xffa76c9c). Read once before the write, so any value is accepted before the first write. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -355,7 +355,7 @@ Memory controller register, unnamed; the name is ours. Timing word built from a 
 
 ### Register `md_timing_3`
 
-Memory controller register, unnamed; the name is ours. Six 4-bit timing fields from the 16-bit values at offsets 14, 16, 18, 20, 22 and 24 of the timing-table row; the other bits keep the old value read from _0048 (site 0xffa76c6c). One of two registers (_0028 and _0048) that carry the same word. Read once before the write, so any value is accepted before the first write. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_Y_DQCT_CFG, the label is ours. Six 4-bit timing fields from the 16-bit values at offsets 14, 16, 18, 20, 22 and 24 of the timing-table row; the other bits keep the old value read from _0048 (site 0xffa76c6c). One of two registers (_0028 and _0048) that carry the same word. Read once before the write, so any value is accepted before the first write. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -368,7 +368,7 @@ Memory controller register, unnamed; the name is ours. Six 4-bit timing fields f
 
 ### Register `md_refresh_1`
 
-Memory controller register, unnamed; the name is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Read once, before the write; keep what was written. See memory-init.md.
+Memory controller register; the 2.4 header names this offset SH_Y_REFRESH_CONTROL, the label is ours. One word is written to both _0030 and _0050, once, after the eight DRAM initialisation runs: it starts as the old value of _0050 with bit 23 cleared and these fields deposited. Read once, before the write; keep what was written. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -379,27 +379,27 @@ Memory controller register, unnamed; the name is ours. One word is written to bo
 
 ### Register `md_const_58`
 
-Memory controller register, unnamed; the name is ours. Written once with the constant 0x4004e20; never read. Role unknown. See memory-init.md.
+Memory controller register, unnamed; the name is ours. Written once with the constant 0x4004e20; never read. The 2.4 header names this offset SH_MEM_RED_BLACK (MD fairness watchdog timers: TIME bits 15:0, ERR_TIME bits 51:16; INIT 0x4000_0400), so the constant would set TIME 0x4e20 and ERR_TIME 0x400 (inferred). See memory-init.md.
 
 ### Register `md_ctl_60`
 
-Memory controller register, unnamed; the name is ours. Written 0x4047 when the SHub ID revision (bits 31:28 of 0x1_1006_0580) is above 2 and 0x4045 otherwise; never read. Role unknown. See memory-init.md.
+Memory controller register, unnamed; the name is ours. Written 0x4047 when the SHub ID revision (bits 31:28 of 0x1_1006_0580) is above 2 and 0x4045 otherwise; never read. The 2.4 header names this offset SH_MISC_MEM_CFG (INIT 0x10107): bit 0 EXPRESS_HEADER_ENABLE, bit 1 SPEC_HEADER_ENABLE, bit 2 JNR_BYPASS_ENABLE, bit 3 XN_RD_SAME_AS_PI, bits 9:4 LOW_WRITE_BUFFER_THRESHOLD, bits 17:12 LOW_VICTIM_BUFFER_THRESHOLD, bits 27:20 THROTTLE_CNT and more. Read with those positions, 0x4047 enables the express, speculative and junior-bypass paths with both thresholds 4, and 0x4045 leaves the speculative path off, which fits the revision test (inferred). See memory-init.md.
 
 ### Register `md_reg_0001_0068`
 
-Memory controller register, unnamed; the name is ours. The credit routine (site 0xffa7a960) reads it for the first flagged bank, reads md_bank_cfg1, and compares the 32-bit value with its argument, 4 when called from the memory test and 2 from Initializing memory (which always runs). Equal: nothing. Value below the argument: zero-fills the last 1/32 of the bank with engine operation 48, then writes the argument back (sign-extended from 32 bits), then zero-fills with the block transfer engine (IBLS0 written 0x100000 plus twice the difference, polled for bit 20 to clear; a timeout prints a message and returns). Value above: writes the argument back and zero-fills (value minus argument) times 32 8-byte words at the bank base with operation 48. The routine returns at once, touching nothing, when cpuid[2] equals 0xaeeeeeee8badbeef or no bank is flagged present. The register must read back what was written; the role of the value is unknown (a credit-like count, inferred from the comparison). See memory-init.md.
+Memory controller register (SH_PIO_RQ_CRD_CTL in the 2.4 header; the label is ours). The credit routine (site 0xffa7a960) reads it for the first flagged bank, reads md_bank_cfg1, and compares the 32-bit value with its argument, 4 when called from the memory test and 2 from Initializing memory (which always runs). Equal: nothing. Value below the argument: zero-fills the last 1/32 of the bank with engine operation 48, then writes the argument back (sign-extended from 32 bits), then zero-fills with the block transfer engine (IBLS0 written 0x100000 plus twice the difference, polled for bit 20 to clear; a timeout prints a message and returns). Value above: writes the argument back and zero-fills (value minus argument) times 32 8-byte words at the bank base with operation 48. The routine returns at once, touching nothing, when cpuid[2] equals 0xaeeeeeee8badbeef or no bank is flagged present. The register must read back what was written. The 2.4 header names this offset SH_PIO_RQ_CRD_CTL (pio_rq credit circulation control, DEPTH bits 5:0, INIT 2), which agrees with the credit-like count inferred from the comparison. See memory-init.md.
 
 ### Register `md_const_78`
 
-Memory controller register, unnamed; the name is ours. Written once with the constant 0x24; never read. Role unknown. See memory-init.md.
+Memory controller register, unnamed; the name is ours. Written once with the constant 0x24; never read. The 2.4 header names this offset SH_PI_MD_RP_CRD_CTL (pi_md_rp credit circulation control, DEPTH bits 5:0, total depth of buffering in sic packets, INIT 4), so 0x24 would set a depth of 36 (inferred). See memory-init.md.
 
 ### Register `md_mbist_cmd`
 
-Memory test and DRAM initialisation engine, command or address word; the name is ours. Written with the caller's 64-bit word before the status and control writes of every engine start: for operations 48 and 16 the byte address within the node where the pass starts (bank << 34, plus 32 times the pass number for operation 16), for operation 64 the directory address, for the DRAM initialisation commands (operations 7, 2, 1, 0) a command word. Never read in the passing path. Must return: plain storage. See memory-init.md.
+Memory test and DRAM initialisation engine, command or address word; the 2.4 header names this offset SH_MMRBIST_BASE (mmr/bist base address, DWORD_ADDR in bits 49:3, so a byte address with bits 2:0 clear); the label is ours. Written with the caller's 64-bit word before the status and control writes of every engine start: for operations 48 and 16 the byte address within the node where the pass starts (bank << 34, plus 32 times the pass number for operation 16), for operation 64 the directory address, for the DRAM initialisation commands (operations 7, 2, 1, 0) a command word. Never read in the passing path. Must return: plain storage. See memory-init.md.
 
 ### Register `md_mbist_ctl`
 
-Memory test and DRAM initialisation engine control; the name is ours. The PROM starts the engine by writing md_mbist_cmd, then 0 to md_mbist_status and all ones to md_mbist_mask, then this register with go set, an operation code in bits 38:32 and a 31-bit value. It then polls, keeping bits 41:40: it leaves the loop when they are not 01 (go set, fail clear), so 00 is done, 10 is done and failed, 11 is failed with go still set (the PROM then stores the value it read back with bit 40 cleared and polls bit 40 to clear), 01 is busy. The deadline is 20,000,000 microseconds, scaled from the real-time clock by the period in rtc_ctl. An expiry returns -3 (printed as MBIST TIMEOUT). Callers test bit 41 afterwards. Bits 38:0 are never read. A model where go clears at once and fail never sets satisfies the code. See memory-init.md.
+Memory test and DRAM initialisation engine control; the 2.4 header names this offset SH_MMRBIST_CTL: BLOCK_LENGTH 30:0 (dwords in the operation), CMD 38:32, IN_PROGRESS 40 (writing 1 starts the operation, hardware clears it on completion), FAIL 41, MEM_IDLE 42, RESET_STATE 44; the label is ours. The PROM starts the engine by writing md_mbist_cmd, then 0 to md_mbist_status and all ones to md_mbist_mask, then this register with go set, an operation code in bits 38:32 and a 31-bit value. It then polls, keeping bits 41:40: it leaves the loop when they are not 01 (go set, fail clear), so 00 is done, 10 is done and failed, 11 is failed with go still set (the PROM then stores the value it read back with bit 40 cleared and polls bit 40 to clear), 01 is busy. The deadline is 20,000,000 microseconds, scaled from the real-time clock by the period in rtc_ctl. An expiry returns -3 (printed as MBIST TIMEOUT). Callers test bit 41 afterwards. Bits 38:0 are never read. A model where go clears at once and fail never sets satisfies the code. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -410,7 +410,7 @@ Memory test and DRAM initialisation engine control; the name is ours. The PROM s
 
 ### Register `md_reg_0003_0000`
 
-MD block register, unnamed; the name is ours. Initializing memory (site 0xffa782c0, which always runs) reads it, sets bit 3 and writes the result to this register and to md_reg_0005_0000. A routine reached only through a function-descriptor table (site 0xffa733d0) writes a size class from 0 to 4 into bits 2:0 of both; another (site 0xffa78f70) reads bits 2:0 plus one as a shift. Whether the table path runs on a single node was not traced. Must return the stored value. The 2.4 header names this offset SH_MD_DQLP_MMR_DIR_CONFIG (mask 0x1f, INIT 0x10): bits 2:0 SYS_SIZE (system size code), bit 3 EN_DIRECC (enable directory ECC correction), bit 4 EN_DIRPOIS.
+MD block register; the label is ours. Initializing memory (site 0xffa782c0, which always runs) reads it, sets bit 3 and writes the result to this register and to md_reg_0005_0000. A routine reached only through a function-descriptor table (site 0xffa733d0) writes a size class from 0 to 4 into bits 2:0 of both; another (site 0xffa78f70) reads bits 2:0 plus one as a shift. Whether the table path runs on a single node was not traced. Must return the stored value. The 2.4 header names this offset SH_MD_DQLP_MMR_DIR_CONFIG (mask 0x1f, INIT 0x10): bits 2:0 SYS_SIZE (system size code), bit 3 EN_DIRECC (enable directory ECC correction), bit 4 EN_DIRPOIS.
 
 ### Register `md_dqlp_dir_presvec`
 
@@ -436,11 +436,11 @@ Array of 7 registers, stride 16.
 
 ### Register `md_reg_0003_0400`
 
-Memory and directory block register, unnamed; the name is ours. The memory controller set-up writes 0x1000 (bit 12) to it through the global window, between the control register md_ctl_60 and md_const_58. It is 0x100 above SH1_MD_DQLP_MMR_DIR_PRIVEC0 (md_dqlp_dir_privilege_vector); that it is the next privilege vector is not shown. Never read. A write-accepting register satisfies the PROM; the role is unknown.
+Memory and directory block register, unnamed; the name is ours. The memory controller set-up writes 0x1000 (bit 12) to it through the global window, between the control register md_ctl_60 and md_const_58. The 2.4 header names this offset SH_MD_DQLP_MMR_DIR_TIMER (mask 0x3f_ffff, INIT 0); the field layout and what 0x1000 sets are not read. Never read. A write-accepting register satisfies the PROM.
 
 ### Register `md_dir_access_lp`
 
-Directory memory initial-value write, left queue port block (the block is the one the Linux header calls SH1_MD_DQLP_MMR_DIR_PRIVEC0 at the 0x300 offset; the left reading is inferred from that name); the name is ours. The PROM stores the value shifted left 55 here and to md_dir_access_rp, then runs the engine with operation code 64. No separate initialise register for directory ECC was seen. The routine fails on a -3 timeout or bit 41 of md_mbist_ctl and does not test bit 36 of md_mbist_status. Never read; plain storage satisfies the PROM. Callers pass the value 7 for the first 64 KiB of node 0 and 6 for the 6 MiB PROM image copy (argument positions inferred). See memory-init.md.
+Directory memory initial-value write, left queue port block (the 2.4 header names this offset SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY, directory entry write data of the left port); the label is ours. The PROM stores the value shifted left 55 here and to md_dir_access_rp, then runs the engine with operation code 64. No separate initialise register for directory ECC was seen. The routine fails on a -3 timeout or bit 41 of md_mbist_ctl and does not test bit 36 of md_mbist_status. Never read; plain storage satisfies the PROM. Callers pass the value 7 for the first 64 KiB of node 0 and 6 for the 6 MiB PROM image copy (argument positions inferred). See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -472,7 +472,7 @@ Array of 4 registers, stride 65536.
 
 ### Register `md_reg_0005_0000`
 
-As md_reg_0003_0000 for the right queue port block; the PROM only writes it, with the value it read from md_reg_0003_0000 with bit 3 set. The name is ours.
+As md_reg_0003_0000 for the right queue port block (header SH_MD_DQRP_MMR_DIR_CONFIG, mask 0x1f, INIT 0x10); the PROM only writes it, with the value it read from md_reg_0003_0000 with bit 3 set. The label is ours.
 
 ### Register `md_dqrp_dir_presvec`
 
@@ -498,11 +498,11 @@ Array of 7 registers, stride 16.
 
 ### Register `md_reg_0005_0400`
 
-Same as md_reg_0003_0400 for the right queue port block, 0x100 above SH1_MD_DQRP_MMR_DIR_PRIVEC0 (md_dqrp_dir_privilege_vector). The same routine writes 0x1000 to it straight after md_reg_0003_0400. The name is ours; the role is unknown.
+Same as md_reg_0003_0400 for the right queue port block (header SH_MD_DQRP_MMR_DIR_TIMER). The same routine writes 0x1000 to it straight after md_reg_0003_0400. The label is ours.
 
 ### Register `md_dir_access_rp`
 
-As md_dir_access_lp for the right queue port block (SH1_MD_DQRP_MMR_DIR_PRIVEC0's block); the name is ours.
+As md_dir_access_lp for the right queue port block (header SH_MD_DQRP_MMR_PIOWD_DIR_ENTRY); the label is ours.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -649,7 +649,7 @@ Array of 3 registers, stride 256.
 
 ### Register `event_occurred`
 
-Pending interrupt events for the node (SHub interrupt event occurred). The kernel's interrupt acknowledge reads it, keeps the bits in the mask of the junk-bus UART, IPI and the two II interrupts, and writes that value to the alias to clear them; Linux only reads it. Bits the header names are established. SAL 5.04 reads it for the error bits (mask 0x7ef, sites 0xffa239a0 and 0xffa23fd6) and for bit 21 (site 0xffa31506), and writes bits 5 and 8 to this register itself (sites 0xffa32816 and 0xffa32996); a model should OR written bits in (inferred). Zero from reset is tolerated; the reset value is unknown. Bit 21 must read 0 for the PROM's INIT handling. See interrupts.md.
+Pending interrupt events for the node (SHub interrupt event occurred). The kernel's interrupt acknowledge reads it, keeps the bits in the mask of the junk-bus UART, IPI and the two II interrupts, and writes that value to the alias to clear them; Linux only reads it. Bits the header names are established. SAL 5.04 reads it for the error bits (mask 0x7ef, sites 0xffa239a0 and 0xffa23fd6) and for bit 21 (site 0xffa31506), and writes bits 5 and 8 to this register itself (sites 0xffa32816 and 0xffa32996); a model should OR written bits in (inferred). Zero from reset is tolerated; the reset value is unknown (the 2.4 SHub 1 header gives INIT 0, which the SHub 2 overlay cannot inherit). Bit 21 must read 0 for the PROM's INIT handling. See interrupts.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -680,11 +680,11 @@ Clear alias of event_overflow. The PROM writes 8 together with the same write to
 
 ### Register `lb_reg_1002_0000`
 
-Local block register, unnamed; the name is ours (address). SAL_A writes 0x15031010 to it on each of its two entries (reason 3 and reason 0). The image holds no other reference to the address, so it is never read back. The meaning of the value is unknown; a plain write-accepting register satisfies the PROM.
+Local block register; the label is ours (address). The 2.4 header names this offset SH_JUNK_BUS_TIME (junk bus timing: FPROM_SETUP_HOLD bits 7:0, FPROM_ENABLE 15:8, UART_SETUP_HOLD 23:16, UART_ENABLE 31:24; INIT 0x4040_4040). SAL_A writes 0x15031010 to it on each of its two entries (reason 3 and reason 0), which on those fields is flash setup/hold and enable 0x10 and UART setup/hold 0x03 and enable 0x15 (inferred). The image holds no other reference to the address, so it is never read back; a plain write-accepting register satisfies the PROM.
 
 ### Register `lb_slice_rec`
 
-Per-slice local block record, 128 bytes apart (index = slice & 3); the name is ours. SAL_B reads the running processor's entry in the lock routine and writes its low byte as a progress code, so any value is accepted; SAL_A reads it into r31 for reasons 1 and 2 and for a reason above 3, not for reason 0 (or 3). The meaning of the value is unknown.
+Per-slice local block record, 128 bytes apart (index = slice & 3); the label is ours. The 2.4 header names these four offsets SH_JUNK_BUS_LED0 to SH_JUNK_BUS_LED3 (junk bus LED data, one byte each, mask 0xff, INIT 0), which fits the PROM saving the low byte and writing it back as its progress code (inferred); the real LED latches are junk_bus_led. SAL_B reads the running processor's entry in the lock routine and writes its low byte as a progress code, so any value is accepted; SAL_A reads it into r31 for reasons 1 and 2 and for a reason above 3, not for reason 0 (or 3). The meaning of the value is unknown.
 
 Array of 4 registers, stride 128.
 
@@ -772,11 +772,11 @@ I/O interface (II) interrupt access permission bits: one access bit per group of
 
 ### Register `ipi_access`
 
-Which processors may send interprocessor interrupts to this one (header title: CPU interrupt access permission bits). The only use found is the cross-partition driver reading it as the target of a protected remote read; the driver comment says there is no special reason for that choice. So the register can be read without harm; its bit layout and write behaviour are unknown. The SHub 1 PROM writes 1 here once, as the winner of the node election in SAL_A (SAL 5.04 PROM site 0xffc4ea40); the meaning of 1 is unknown. The node set-up (site 0xffa97c7c) later writes the node mask of the permission registers here too (see prom-reset.md); the header gives INIT 0xffffffffffffffff and a 64-bit ACCESS_BITS field.
+Which processors may send interprocessor interrupts to this one (header title: CPU interrupt access permission bits). The only use found is the cross-partition driver reading it as the target of a protected remote read; the driver comment says there is no special reason for that choice. So the register can be read without harm; its bit layout and write behaviour are unknown. The SHub 1 PROM writes 1 here once, as the winner of the node election in SAL_A (SAL 5.04 PROM site 0xffc4ea40); the meaning of 1 is unknown. The node set-up (site 0xffa97c7c) later writes the node mask of the permission registers here too (see prom-reset.md); the header gives INIT 0xffffffffffffffff and a 64-bit ACCESS_BITS field. The reset value stays unknown here because the SHub 2 overlay shares this register and cannot inherit a SHub 1 header value; for SHub 1 the INIT is the inferred reset.
 
 ### Register `md_clk_sel`
 
-DRAM bus clock select; the name is ours. The memory-controller set-up reads it and uses bits 1:0 as an index into a four-entry table held in flash (200, 160, 133 and 100 MHz for 0 to 3, table read). The chosen clock and the DIMM's CAS latency must be a pair the PROM supports or it prints that the memory bus speed is not supported and goes on with unusable timing values. Never written by the PROM. Must return: any value whose bits 1:0 give a supported pair; zero (200 MHz) is the simplest. In the local block by address. Linux does not define it: the position and use are as observed in the PROM, the meaning (bus clock select) is inferred. See memory-init.md.
+DRAM bus clock select (field MD_CLK_SEL of the header register SH_JTAG_CONFIG); the label is ours. The memory-controller set-up reads it and uses bits 1:0 as an index into a four-entry table held in flash (200, 160, 133 and 100 MHz for 0 to 3, table read). The chosen clock and the DIMM's CAS latency must be a pair the PROM supports or it prints that the memory bus speed is not supported and goes on with unusable timing values. Never written by the PROM. Must return: any value whose bits 1:0 give a supported pair; zero (200 MHz) is the simplest. In the local block by address. Linux v5.3 does not define it. The 2.4 header names this offset SH_JTAG_CONFIG (SHub JTAG configuration), whose MD_CLK_SEL field (bits 1:0, select divide frequency of DRAMCLK) is the field the PROM reads, so the label names that field, not the register. See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -857,7 +857,7 @@ Array of 3 registers, stride 128.
 
 ### Register `rtc`
 
-Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock source rating 450, mask 55 bits) and for microsecond delays, because the CPU cycle counters are not synchronised across processors. The frequency is not in a register; the kernel asks firmware for it. The driver comment says the clock registers sit alone on a 64 KiB page, which is what lets user space map it read-only. The SHub 1 PROM (SAL 5.04) writes 0 to it at the SAL_B reset entry (0xffa94d20) and again to a node's counter in the interconnect phase, then reads it on every delay and timeout, so it must advance. Its tick period comes from rtc_ctl (SHub 1: 10 ns times the field plus one, 50 ns after the PROM's own write). See prom-reset.md.
+Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock source rating 450, mask 55 bits) and for microsecond delays, because the CPU cycle counters are not synchronised across processors. The frequency is not in a register; the kernel asks firmware for it. The driver comment says the clock registers sit alone on a 64 KiB page, which is what lets user space map it read-only. The SHub 1 PROM (SAL 5.04) writes 0 to it at the SAL_B reset entry (0xffa94d20) and again to a node's counter in the interconnect phase, then reads it on every delay and timeout, so it must advance. Its tick period comes from rtc_ctl (SHub 1: 10 ns times the field plus one, 50 ns after the PROM's own write). See prom-reset.md. The 2.4 SHub 1 header gives INIT 0 (inferred reset for SHub 1); the reset stays unknown here because the SHub 2 overlay shares this register and cannot inherit it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -1024,7 +1024,7 @@ Processor interface error detail 1. The PROM reads it once, after the forced PIO
 
 ### Register `pio_write_status`
 
-PIO write status, one per processor slice (header: PIO write status for CPU 0 and 1; processor interface, inferred). The kernel's memory-mapped-I/O write barrier spins until the pending write count shows idle. The kernel stores the address of the instance for its slice (the slice is the processor's position within the node) in its per-processor data.
+PIO write status, one per processor slice (header: PIO write status for CPU 0 and 1; processor interface, inferred). The kernel's memory-mapped-I/O write barrier spins until the pending write count shows idle. The kernel stores the address of the instance for its slice (the slice is the processor's position within the node) in its per-processor data. The reset value stays unknown: the 2.4 header's INIT is 0x8000_0000_0000_0000 (WRITES_OK set, pending count 0), but the kernel waits for the count to read all ones on SHub 1 (PIO_WRITE_STATUS_IDLE), and nothing held says which an idle SHub 1 returns; a read of an idle chip would settle it.
 
 Array of 2 registers, stride 128.
 
