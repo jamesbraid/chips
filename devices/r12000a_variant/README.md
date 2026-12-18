@@ -57,7 +57,7 @@ The mode word is read at reset. Only its low 25 bits are copied into CP0 Config 
 
 ### Layout and access
 
-- The syndrome is nine bits, at bits 31:23 of CP0 register 25, performance control 0. Established (section C.2, printed p. 358; footnote to Figure 11-23, printed p. 247).
+- The syndrome is nine bits, at bits 31:23 of CP0 register 25, performance control 0. Established (section C.2, printed p. 358; the same text in the performance counter chapter, printed p. 254; footnote to Figure 11-23, printed p. 247).
 - The R12000 and R12000L leave these bits unused, and their figure shows them as zero. Established (figure, printed p. 247).
 - The bits are read only. A write to the control register does not change them. Established (section C.2).
 - The register is not writable by any other means. Established (section C.2).
