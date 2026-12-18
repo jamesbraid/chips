@@ -1,7 +1,7 @@
 """generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 f921a610ee12413ca2020c7f7d7b11b1f146eede9b7ce7e96f8d305d10bd48bc
+input sha256 77368501a92aa1e0a4d6c28cfe729c34ba66e5a7fe561dd4f2210af739291496
 QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats"""
 
 UNIT = 'isp12160'

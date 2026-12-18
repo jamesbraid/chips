@@ -2,7 +2,7 @@
 <!-- generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f921a610ee12413ca2020c7f7d7b11b1f146eede9b7ce7e96f8d305d10bd48bc -->
+<!-- input sha256 77368501a92aa1e0a4d6c28cfe729c34ba66e5a7fe561dd4f2210af739291496 -->
 <genxml unit="isp12160" prefix="ISP12160" title="QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats" from="QLogic ISP12160A data sheet (1999); QLogic QLA12160 hardware installation guide (2001); IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; IRIX 6.5 Octane SCSI driver object; Linux qla1280, NetBSD isp and OpenBSD qlw drivers (pins in references/documents/INDEX.md); stock PROM 6.210 SCSI diagnostic">
   <doc>The two-channel QLogic SCSI host adapter on the Origin 300 IO-8 board and the Origin 350 IO9 board (PCI 1077:1216). No vendor programming manual is held, so the host register map, mailbox protocol and queue entry formats rest on the IRIX source and shipped controller object and on three public drivers that agree. Grades say how each item was derived: established means the IRIX source or shipped object and at least one public driver state it, or a vendor document does; inferred means one source only, a name without a use, or a reading of a value's meaning; reset values are unknown throughout. The RISC firmware is not described here.</doc>
   <space name="dma_bank" unit="byte"/>
@@ -58,10 +58,10 @@
     <field name="bios_enable" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="GPIO_DATA" size="2" grade="inferred" from="Linux qla1280 driver header; OpenBSD qlw driver header" register="yes" offset="0xcc" access="rw" reset="unknown">
-    <doc>General purpose I/O data. Named by Linux and OpenBSD; no driver here uses it.</doc>
+    <doc>General purpose I/O data. Named by Linux and OpenBSD. Linux writes the SCSI termination controls here on the parts after the ISP1040 (bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); no IRIX driver uses it.</doc>
   </struct>
   <struct name="GPIO_ENABLE" size="2" grade="inferred" from="Linux qla1280 driver header; OpenBSD qlw driver header" register="yes" offset="0xce" access="rw" reset="unknown">
-    <doc>General purpose I/O output enable. Same footing.</doc>
+    <doc>General purpose I/O output enable. Linux writes 0x8f here (bit 7 and bits 3:0) before setting the termination controls. Same footing.</doc>
   </struct>
   <struct name="CDMA_CFG" size="2" grade="established" from="OpenBSD qlw (QLW_CDMA_CFG_1080); NetBSD isp (CDMA_CONF at DMA bank offset 0x20 from the 0x60 base); IRIX 6.5 Bedrock-class controller object ql_reset_interface" register="yes" offset="0x80" access="rw" space="dma_bank" reset="unknown">
     <doc>Command DMA channel configuration, visible only with cfg_1 bank select 3. Bit 1 enables bus bursts (OpenBSD and IRIX set it); bit 0 is the direction, bit 2 interrupts to the RISC and bit 3 SXP-to-DMA (NetBSD and Linux names).</doc>

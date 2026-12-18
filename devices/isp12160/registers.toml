@@ -212,7 +212,7 @@ width = 16
 reset = "unknown"
 grade = "inferred"
 from = "Linux qla1280 driver header; OpenBSD qlw driver header"
-doc = "General purpose I/O data. Named by Linux and OpenBSD; no driver here uses it."
+doc = "General purpose I/O data. Named by Linux and OpenBSD. Linux writes the SCSI termination controls here on the parts after the ISP1040 (bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); no IRIX driver uses it."
 
 [registers.gpio_enable]
 offset = 0xce
@@ -221,7 +221,7 @@ width = 16
 reset = "unknown"
 grade = "inferred"
 from = "Linux qla1280 driver header; OpenBSD qlw driver header"
-doc = "General purpose I/O output enable. Same footing."
+doc = "General purpose I/O output enable. Linux writes 0x8f here (bit 7 and bits 3:0) before setting the termination controls. Same footing."
 
 [spaces.dma_bank]
 unit = "byte"

@@ -89,7 +89,7 @@ string, and the code, big-endian, the words summing to zero modulo 65536 (checke
 | IP35 6.211 | the same four, 40 bytes earlier (the Fibre Channel banner at `0x14df9d`) | the same | the same |
 
 - **The part's own image is among them.** The ISP12160 image in IP35 6.210 and 6.211 is "ISP1216 Firmware Version 10.04", 13,623 words (`0x3537`), loaded
-  at RISC address `0x1000` if the PROM's driver follows every source above (its call was not read). The IRIX 6.5.30 kernel object's copy of the same banner is 13,853 words, so the PROM and the kernel copies of the 10.04 banner differ in length. Observed on the image files; why is unknown.
+  at RISC address `0x1000` if the PROM's driver follows every source above (its call was not read). The IRIX 6.5.30 kernel object's copy of the same banner is 13,853 words, so the PROM and the kernel copies of the 10.04 banner differ in length. Observed on the image files; why is unknown, settled by diffing the two arrays word for word (the images are not committed, so this needs the binaries).
 - **The older images also hold a QLogic self-test image.** "ISP1020 Self Test Firmware Version 01.00" sits in the 6.11, 6.156 and IO6 images beside the
   ISP1020 one. The 6.5.30 Octane PROM image carries the ISP1020 02.55 array twice and the self-test image once.
 - **The IP27 ISP1020 array is the one in the source tree.** The 11,190-word (`0x2bb6`) array in the standalone-driver header equals the 6.156 image word for word
@@ -165,7 +165,7 @@ Read as the interrupt discriminator above and written to zero to release the mai
 bits 0 and 1 to read back as `0x3`; the test's own message labels bit 1 "busy". This page asserts only what the test needs: after those
 two writes bit 1 reads as set. That is the diagnostic's expectation (software expectation), not a chip fact. OpenBSD and IRIX name bit 1
 "status" but neither reads it, and no source states a rule for when the chip sets or clears it, so a model must not invent one: storing
-bits 0 and 1 as written satisfies the test, and the QEMU model stores both bits as written.
+bits 0 and 1 as written satisfies the test.
 
 ## Host-bus facts for a Windows NT driver
 
@@ -185,7 +185,7 @@ Software expectation unless marked; the Origin 300 IO-8 board diagnostic `io8bt`
 
 ## Reset
 
-Unknown: no source states a register reset value (see "What the contract rests on"); would be settled by the vendor's programming manual, which is not held (the Library has the 1999 data sheet, four pages with no register map), or by reading every register on a chip before firmware writes it. What the drivers depend on after reset is in [Mailbox protocol](#mailbox-protocol): `0x04` in configuration 1 with the RISC paused, semaphore 0, mailbox 0 leaving busy, and the chip's PCI configuration in [PCI configuration](#pci-configuration).
+Unknown: no source states a register reset value (see "What the contract rests on"); would be settled by the vendor's programming manual, which is not held (the Library has the 1999 data sheet, four pages with no register map), or by reading every register on a chip before firmware writes it. What the drivers depend on after reset is in [Mailbox protocol](#mailbox-protocol): `0x44` in configuration 1 with the RISC paused, semaphore 0, mailbox 0 leaving busy, and the chip's PCI configuration in [PCI configuration](#pci-configuration).
 
 ## Revision differences
 
@@ -201,7 +201,7 @@ Unknown: no source states a register reset value (see "What the contract rests o
 
 ## Board wiring
 
-One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300 IO-8 and at device 2 of the IO9's PIC on the Origin 350. The interrupt input follows the IRIX software rule for the device number ([the interrupt-input rule](../../platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule); the pin-level wiring is not documented). GPIO registers `0xcc` and `0xce` drive the SCSI terminators in Linux (`gpio_enable`, `gpio_data`: bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); which of these the SGI boards wire is unknown, and would be settled by the IO-8 or IO9 schematic or an IRIX `ql` attach trace.
+One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300 IO-8 and of the Fuel's IO-8 ([Fuel board](../../platforms/ip34/fuel-board.md), public captures), and at device 2 of the IO9's PIC on the Origin 350. The interrupt input follows the IRIX software rule for the device number ([the interrupt-input rule](../../platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule); the pin-level wiring is not documented). GPIO registers `0xcc` and `0xce` drive the SCSI terminators in Linux (`gpio_enable`, `gpio_data`: bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); which of these the SGI boards wire is unknown, and would be settled by the IO-8 or IO9 schematic or an IRIX `ql` attach trace.
 
 ## What stock software requests of the controller, beyond the register contract
 
@@ -220,20 +220,21 @@ field does not prove all 65,536 words are populated, so the physical RAM size an
 behaviour. Checksum (`0x0007`) takes a start address in mailbox 1; the image length is image word 3 (zero-based, the fourth word; see the image header above); the sum
 of that many 16-bit words modulo 65,536 comes back in mailboxes 1 and 2 and the command succeeds only if it is zero. The IRIX 6.5.30 object carries a
 separate 27,706-byte ISP12160 program of `0x361d` words whose header word 3 is also `0x361d` (software expectation; no program bytes are recorded
-here). The completion code for a malformed length or range is unknown (the QEMU model returns a parameter error); a firmware description or a trace of the command with a bad length on a real part would settle it.
+here). The completion code for a malformed length or range is unknown; a firmware description or a trace of the command with a bad length on a real part would settle it.
 
-**Missing-target status flags (software expectation, observed in emulator runs).** IRIX 6.5.30 validates the status-flag word of a completion for an
-absent target. With the word clear the kernel declares a hard error for every absent target it scans; with selection-timeout bit `0x0040` set it accepts the
-empty slot silently. Both were observed on an emulated Origin 200 with this adapter as a plug-in at PCI device 4; the two built-in single-channel adapters
-keep the bit and logged nothing. This is one consumer's requirement, not a hardware measurement: what real silicon reports in this word, how long it takes
-and what it leaves in the residual field are open.
+**Missing-target status flags (software expectation).** IRIX validates the status-flag word of a completion for an
+absent target: an incomplete completion with the got-target state flag clear is a selection timeout only when selection-timeout bit `0x0040` is set in the
+status flags, and otherwise a hard error for every absent target it scans ([the ISP1040 completions page](../isp1040/completions.md#absent-targets-and-selection-timeout),
+IRIX 6.5.7 source and the 6.5.30 objects; the ISP12160 branch of the 6.5.30 IP35 object was not read separately). An emulated Origin 200 with this adapter
+as a plug-in showed the same two outcomes. This is one consumer's requirement, not a hardware measurement: what real silicon reports in this word, how long it takes
+and what it leaves in the residual field are open, settled by a capture of status entries over a bus scan with absent targets.
 
 **Abort device and bus reset requests.** The selected IRIX object builds abort device (`0x0016`) with mailbox 1 holding channel in bit 15, target in bits
 14:8 and LUN in bits 7:0 and mailboxes 2 and 3 zero (scope: outstanding requests for one LUN on one target and channel, a bounded reading of the explicit
 selector, since the object exposes no request handle), and bus reset (`0x0018`) with mailbox 1 a byte read from the channel's state and mailbox 2 the channel
 number (the object alone does not name the mailbox-1 value or its units). The bus-reset shape matches Linux's mailbox placement. Abort device differs from
 command abort (`0x0015`, which carries a handle) and from target reset (`0x0017`, whose reviewed Linux selector omits the LUN). Whether the hold-off is per
-channel is unknown for the part itself; a reset of one channel quieting the other is not established. A QLogic firmware description, or a bus trace that resets one channel and then sends a command to the other during the delay, would settle it; the QEMU model keeps a delay per channel, which is one reading of the unknown.
+channel is unknown for the part itself; a reset of one channel quieting the other is not established. A QLogic firmware description, or a bus trace that resets one channel and then sends a command to the other during the delay, would settle it.
 
 **Semaphore busy bit.** The held QLogic documents (the 1999 ISP12160A data sheet, four pages, and the ISP1000, ISP1020B/1040B, ISP1040B, ISP1040C, ISP1080,
 ISP10160A, ISP1240 and ISP1280 data sheets) contain no register-level semaphore description and none of them contains the word "semaphore"; a scoped Library
@@ -279,7 +280,8 @@ Checklist: complete
 - The chip's reset value and capability bytes in PCI configuration space, and the width of its Latency Timer (the
   diagnostic's writes are recorded under PCI configuration).
 - The semaphore busy rule.
-- The operand layout of `0x3a` (reset delay parameters), the chip's selection timeout when unprogrammed, and whether a non-zero bus-reset
-  delay holds bus activity on the chip itself.
+- What the firmware does with `0x3a` (reset delay parameters; its operand layout is in Channels and bus resets), the chip's selection timeout
+  when unprogrammed, and whether a non-zero bus-reset delay holds bus activity on the chip itself. A firmware description, or a bus trace
+  of a command sent during a non-zero delay, would settle them.
 - The selection-retry count, and whether the firmware retries a selection on its own.
 - The register and DMA byte lanes on a little-endian CPU behind the PIC; that settles with the PIC lane question.
