@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 559e524331369d73195604d168e1b8682aba955f9d9710877b92eb8a2f753220 */
+/* input sha256 f9dd692e33556c0ea4ff9ee1d73b6d3f6d2da193f6b3201bf2b676b95772354c */
 /* ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base
  * I/O) */
 #ifndef ICS1890_GEN_H
