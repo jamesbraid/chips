@@ -11,8 +11,9 @@ code, so a layout it defines is a software expectation (the chip page's Altix se
 driver author's naming of the registers, not a measurement, so what the chip does behind a layout is inferred or unknown. The source is the Linux serial driver `drivers/tty/serial/ioc4_serial.c`
 at the `references/code/linux-5.3` pin (`4d856f72c10e`), which holds all the masks
 below (the driver was removed from later Linux trees, so the newest pin has no
-copy). The commit named in earlier versions, `c9bace5bce3e`, is not a submodule
-here and was not checked. The IOC3 comparison below reads `include/asm/sn/ioc3.h` in
+copy). The chip page's byte-order section also names a 4.19-era commit, `c9bace5bce3e`;
+its files could not be fetched, and every line the page cites for it matches the same
+line in the 5.3 pin. The IOC3 comparison below reads `include/asm/sn/ioc3.h` in
 the same pin.
 
 ## Ring pointers

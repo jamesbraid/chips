@@ -371,7 +371,7 @@ Short answer: **the chip numbers bytes big-endian across the lanes, the first by
 (inferred from four independent public facts below); on a big-endian host that means bit 19 must be clear, the
 lane-preserving map, and no bridge swap is relied on.** Sources: SGI's Linux 2.4 SN2 tree
 (`8ef7d46c94d54ae907217463caf30ad4de88211b`, an Itanium, little-endian host with a PIC) and mainline Linux
-(`5e647d79be7717edaf9928ebd57e2d482b9e310d`, 2.6.16; `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`, 4.19-era; that tree is not a pin here, so its line numbers below were not re-checked, and the `linux-5.3` pin holds the same driver files).
+(`5e647d79be7717edaf9928ebd57e2d482b9e310d`, 2.6.16; `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`, earlier cited as 4.19-era). That commit's files could not be fetched when this was checked, so every line number below cited for `c9bace5` was read in the `linux-5.3` pin (`4d856f72c10e`), which holds the same driver files at the same lines (`ioc4_serial.c` 588-607, `sgiioc4.c` 406, 446, 451, 465, both confirmed there).
 
 1. **The 2.4 SN2 IOC4 drivers ask the PIC to swap, on a little-endian host (software expectation as what the code does).**
    `arch/ia64/sn/io/sn2/ioc4/ioc4.c` line 293 calls `snia_pciio_endian_set(pci_handle, PCIDMA_ENDIAN_LITTLE,
@@ -382,13 +382,13 @@ lane-preserving map, and no bridge swap is relied on.** Sources: SGI's Linux 2.4
    sets address bit 55 (`pcibr_dvr.c` lines 2766 to 2772) or the translated-map swap. So SGI's own Linux driver runs
    IOC4 with the swapper on when the host is little-endian.
 2. **The IDE descriptor table is written big-endian (software expectation).** `sgiioc4.c` in 2.4 (lines 544, 588, 594, 608), in
-   mainline 2.6.16 (lines 474, 518, 523, 537) and later (`c9bace5` lines 406, 446, 451, 465) says the scatter-gather entry
+   mainline 2.6.16 (lines 474, 518, 523, 537) and later (the `linux-5.3` pin and `c9bace5`, lines 406, 446, 451, 465) says the scatter-gather entry
    "should be in the BIG-ENDIAN format" and stores address, length and end flag through `cpu_to_be32`. On an
    Itanium host that puts the most significant byte at the lowest address.
-3. **The serial rings carry no byte conversion (software expectation).** `ioc4_serial.c` (`c9bace5`) keeps each ring entry as two
+3. **The serial rings carry no byte conversion (software expectation).** `ioc4_serial.c` (`linux-5.3` pin and `c9bace5`) keeps each ring entry as two
    32-bit halves seen either as words or as four data bytes and four status bytes indexed alike (lines 588 to 607;
    filled at 1432 to 1453), allocates the rings with `pci_alloc_consistent` (line 1148) and has no `cpu_to_*`, `*_to_cpu`
-   or swab call anywhere in the file or in `sgiioc4.c`'s data path. Status masks use a repeated-byte pattern (line 603), so
+   or swab call anywhere in the file; `sgiioc4.c` converts only the descriptor words and the table base address (lines 392, 397, 446, 451, 465), never the data bytes. Status masks use a repeated-byte pattern (line 603), so
    they carry no order. Character `i` is `data[i]` and its status is `sc[i]`, in address order; the file contains no
    endianness register or bit for the chip, and neither do `drivers/misc/ioc4.c` or `include/linux/ioc4.h`.
 4. **The base-I/O chip family agrees (software expectation, other chips).** On big-endian hosts public Linux clears Device bit 19
