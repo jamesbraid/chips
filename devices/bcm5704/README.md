@@ -117,7 +117,9 @@ what differs or must be present for the 5704 is listed here.
   of the PCI-X status register (`tp->pcix_cap + PCI_X_STATUS`, line 16756). A model in PCI-X mode must report the
   function number there.
 - Dual-MAC control: config `0xb8` (`TG3PCI_DUAL_MAC_CTRL`; `p.346@PG105`, Table 194): bit 2 is "which MAC am I", bits 1:0 the
-  channel mask. The driver reads it through the memory BAR, not config space (`tr32`, `tg3_get_device_address`), so BAR 0
+  channel mask. Bits 31:3 read zero. Bit 2 is hardwired (0 for MAC0, 1 for MAC1) and read-only; bits 1:0 reset to `00` (both channels enabled) and
+  PCI configuration writes cannot change them, only firmware can; Table 195 (`p.346@PG105`) maps bit 2 and bits 1:0 to the PCI function number. So a function 0 reads `0x0` and a function 1 reads `0x4`
+  until firmware changes the channel field (established for the chip; what the 330's boot code programs is unknown, see the last table). The driver reads it through the memory BAR, not config space (`tr32`, `tg3_get_device_address`), so BAR 0
   offset `0xb8` must show the same value. It uses bit 2 to pick the NVRAM station-address offset (below). The dual-MAC modes of the chip are on `p.25@PG105`, Figure 8: both
   MACs as functions 0 and 1; only A as function 0; only B, answering as function 0; or one config space with two BARs.
   The 330 console shows two functions at one slot, which fits the first mode (both MACs enabled, each its own config space and BAR) and not the BAR-XBAR mode (one function) or the single-MAC modes; that is a reading of an unidentified two-function device, so it is inferred for the 330 and says nothing about the dual-MAC control value of a BCM5704 specifically. Established for the modes.
@@ -217,7 +219,7 @@ Software expectations from Linux `tg3`; no vendor errata sheet is held.
 
 ## Board wiring
 
-The 330's part sits at bus `02` device 1 with INTA and INTB on the two functions ([What the real 330 showed](#what-the-real-330-showed)); the full placement and unknowns are on [the Altix 330 page](../../platforms/sn2/altix-330-onboard-devices.md#where-the-parts-sit). On SGI Origin boards the BCM5704C and S appear behind SGI subsystem ids `10a9:8013` and `10a9:8014` only. The PHY sits at MII address 1 of each MAC. No GPIO assignment is documented for the 330; it would be settled by the board manual or a register dump.
+The 330's part sits at bus `02` device 1 with INTA and INTB on the two functions ([What the real 330 showed](#what-the-real-330-showed)); the full placement and unknowns are on [the Altix 330 page](../../platforms/sn2/altix-330-onboard-devices.md#where-the-parts-sit). IRIX's `tg` id table accepts the BCM5704C and S only behind the SGI subsystem ids `10a9:8013` and `10a9:8014` (software expectation); no Origin board's subsystem id was read from hardware, and what separates the two ids on a board is unknown (a configuration dump of an Origin board with the part would settle it). The PHY sits at MII address 1 of each MAC. No GPIO assignment is documented for the 330; it would be settled by the board manual or a register dump.
 
 ## Behaviour checklist
 
@@ -249,6 +251,6 @@ Checklist: complete
 | Where the station address lives (SRAM mailbox or NVRAM) and the NVRAM type | a `tg3` register dump of a 330, or ethtool `-e` |
 | Whether the two MACs are in the "both functions" mode on every 330 | the same `lspci` on several units (the console shows one unit, and shows two functions of an unidentified part) |
 | Which GPIO pins the 330's board uses (power, PHY reset, LED) | the board manual, or reads of `0x6808` (local control) and the GPIO bits after the board's firmware has run, on a real 330 |
-| The dual-MAC control value (config `0xb8`) the 330's firmware programs | a read of offset `0xb8` on a real 330 |
+| The channel field (bits 1:0) of the dual-MAC control register (config `0xb8`) after the 330's boot code has run; its reset value is `00` | a read of offset `0xb8` on a real 330 |
 
 Not yet independently reviewed.
