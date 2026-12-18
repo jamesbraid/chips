@@ -24,7 +24,7 @@ Sources:
 | Question | Answer | Grade |
 |---|---|---|
 | Card | IO10, the standard base I/O card on the Altix 350 (the later machine). A full-size PCI board in the lowest PCI slot (PCI 1) of a base compute module. | established (`-002` p.112, p.113; option note p.1) |
-| Chips on the card | An IOC4 (`10a9:100a`) and a Vitesse VSC 7174 SATA controller (`1725:7174`). No other chip is named by any held document. | IOC4 and VSC 7174 on the IO10: established (the Linux `ioc4_variant` rule in SGI's `ioc4.c` tests an IOC4 and a VSC 7174 together, graded as in the [SN2 README review](README.md)) |
+| Chips on the card | An IOC4 (`10a9:100a`) and a Vitesse VSC 7174 SATA controller (`1725:7174`). No other chip is named by any held document. | IOC4 and VSC 7174 on the IO10: established (the Linux `ioc4_variant` rule in SGI's `ioc4.c` tests an IOC4 and a VSC 7174 together, graded as in the [SN2 README](README.md)) |
 | Ethernet | One RJ-45 port, 10/100/1000 Mbit/s: the option note p.3 says "the Ethernet interface on the IO10 (RJ-45 connector jack) runs at 10/100/1000 Mbits per second" and Figure 1 labels it on the card's bracket; `-002` p.119 lists the base I/O card's autonegotiating Ethernet port. The controller part and its PCI slot are unknown. | port and speed: established (option note p.1 Figure 1, p.3; `-002` p.119); controller: unknown |
 | Serial | Four serial ports (S0 to S3) on a 36-pin MDR connector, split to four DB-9 by an optional cable | established (option note p.1 and Table 1, p.2) |
 | Disks | One or two internal SATA drives; the card does not drive SCSI internal disks | established (`-002` p.115; option note p.1) |
@@ -138,24 +138,17 @@ capture from an IO10 machine, or the PCI ID the Linux `tg3` driver binds on one.
 - **Flash part on the card, if any.** Settles: a parts list or a board photograph.
 - **Card revision.** Settles: the label on the card, or the production record.
 
-## Discrepancies found while writing this page
+## Discrepancies between the sources
 
 - `-001` (2004) predates the IO10 and names only the IO9 for the riser connector and the DVD. `-002` adds the IO10. Read
   the two revisions together; the IO10 text is only in `-002` and the option note.
 - The `-002` IO10 subsection omits the Ethernet port that the option note and `-002` p.119 give. Recorded above.
 
-## Review
+## Source checks
 
-Independent review, 2026-11-21, by a reviewer who wrote none of these pages. Reviewed chips commits bff4d94, b2e30a2 and 80f1819.
+Checked against 007-4374-001 (all four pages, Figure 1 viewed as an image), 007-4660-002 pp.112 to 122 and 007-4660-001 pp.71 and 105, and Linux v2.6.18 `ioc4.c`, `ioc4_serial.c`, `sgiioc4.c` and `sata_vsc.c`.
 
-Checked against 007-4374-001 (all four pages, Figure 1 viewed as an image), 007-4660-002 pp.112 to 122 and 007-4660-001 pp.71
-and 105, and Linux v2.6.18 `ioc4.c`, `ioc4_serial.c`, `sgiioc4.c`, `sata_vsc.c`.
-
-- Serial pinout, MDR connector, disks, slot, RT connectors, `ioc4_variant` rules and the line ranges: confirmed.
-- **Fixed.** The Ethernet section said the IO10 text does not mention Ethernet and that wiring and speed were unknown. The option
-  note p.3 states the IO10's RJ-45 interface runs at 10/100/1000 Mbit/s, and `-002` p.119 and Table 3-3 list the base I/O
-  card's Ethernet port. Figure 1 does show an RJ-45 jack labelled "Ethernet port" on the PCI 1 bracket. The page now says so; the
-  controller part stays unknown.
-- **Fixed.** "Only in the lowest base compute module" is the guide's wording for the IO9 (p.114), not the IO10.
-- **Fixed.** The label set was the six-rating set; chips AGENTS.md defines three, so the page now uses established, inferred,
-  unknown. The chip rows follow the SN2 README review's ruling that SGI-written Linux `ioc4.c` facts are established.
+- Serial pinout, MDR connector, disks, slot, RT connectors, `ioc4_variant` rules and the line ranges: matching.
+- Ethernet: the option note p.3 states the IO10's RJ-45 interface runs at 10/100/1000 Mbit/s. -002 p.119 and Table 3-3 list the base I/O card's Ethernet port. Figure 1 shows an RJ-45 jack labelled "Ethernet port" on the PCI 1 bracket. The controller part stays unknown.
+- "Only in the lowest base compute module" is the guide's wording for the IO9 (-002 p.114), not the IO10.
+- Grades use the three ratings in AGENTS.md (established, inferred, unknown). The chip rows follow the SN2 README's ruling that SGI-written Linux `ioc4.c` facts are established.

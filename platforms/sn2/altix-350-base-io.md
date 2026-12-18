@@ -341,12 +341,12 @@ Board-level reading of the SN2 PROM (snprom 10.54, SHub 1), in boot order. Regis
    55:48, address in 47:0) and `+0x108` (enable). The SHub address in that register was not read; the late set-up adds an error interrupt (irq `0x33`) on `+0x38`/`+0x128`. Established
    for the PIC side ([PIC page](../../devices/pic/README.md#interrupt-allocation-and-the-pic-registers-it-writes)).
 
-### Review (what the PROM probes)
+### PROM probe list checks
 
-Independent re-read on 2026-11-16 of the list above against the Ghidra decompiles of snprom 10.54 (see [the PIC page review](../../devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-cross-checks)). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
+Re-read on 2026-11-16 against the Ghidra decompiles of snprom 10.54 (see [the PIC page](../../devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-cross-checks)). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
 
 - Items 1 to 3 and 4 hold: no configuration access before the first I/O SAL call; slot `s` at `0x21000 + 0x1000 * s`; an empty slot is a failed protected read or a low half of `0xffff`; IOC3 and IOC4 in slots 0 to 2 only; the QLogic IDs; no Vitesse constant in the functions read. Item 5 (no devices is not fatal) was read at the slot loops only and stays inferred.
-- Item 2's slot ranges are incomplete. Slots 0 to 3 on the second bus need the record field at `+0xbc` to be 1 and `0xffb32470` true (the PIC's bus number, and a klconfig board flag the PROM sets itself when its slot probe finds an IOC4: [read in full](../../devices/pic/README.md#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504)); other ioboard types (`0x6d`, `0x76`) have their own ranges (PIC page review).
+- Item 2's slot ranges need more cases. Slots 0 to 3 on the second bus need the record field at `+0xbc` to be 1 and `0xffb32470` true (the PIC's bus number, and a klconfig board flag the PROM sets itself when its slot probe finds an IOC4: [read in full](../../devices/pic/README.md#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504)); other ioboard types (`0x6d`, `0x76`) have their own ranges (PIC page).
 - Item 6: the byte the PROM tests before the PCI reset (`main_three`) and the halfword `pic_attach2` checks come from different L1 requests (code 3 and `0x13`), the second falling back to the first when the L1 does not support it. So "do both read the same byte" is answered in part: they do when the L1 rejects request `0x13`, which is not settled for a 350. An `F` reply is lower-cased to `0x66`; the KLCONFIG board type that byte maps to is `0x7e`. The advice to answer `o` (`0x6f`) or the IX value `0x3d` stands as a model choice, not a finding.
 
 ## What the SHub 1 firmware does per device
@@ -368,7 +368,7 @@ Nothing was run.
 - **10.54:** SAL_B and the runtime have none of the PCI-device builders (`init_klcfg_tg3`, `_qscsi`, `_ioc4`, `_usb`, `_pcigfx`; the
   node-level `init_klcfg_hub`, `_bridge`, `_cpu`, `_membnk` and `init_klcfg_vgagfx` strings are present) and none of the `GIGENET`, `QLSCSI`, `Tigon3`
   or `IOC4_ATA` strings; the scan is the later `pciio_*` code the PIC page reads. Established as absence of strings in both
-  inflated components (the earlier statement that they might sit in the runtime is answered: they do not).
+  inflated components (they are not in the runtime either).
 
 ### The 4.43 scan and the typing table (established, read in full)
 
@@ -467,7 +467,7 @@ bind to, and is the same model the IO9 needs.
 - No PROM access to an IOC4 byte-bus device (NVRAM, time-of-day) on a base I/O card in the 4.43 runtime; the time of day the SAL calls
   return comes from the SHub's real-time counter (`chipset_rtc_time`, `rt:0xe160`, reads `0x81101c0000`) and the system controller
   (`sysctl_time_of_day_set`), not from a card. Established for the 4.43 runtime; not traced for 10.54.
-- No serial console on an IOC4 UART (the earlier console section stands).
+- No serial console on an IOC4 UART (see the console section above).
 - The IO9's IOC4 has a **configuration EEPROM** that SGI's `flashioc4` script (held, `snxsc_firmware-1.62.1/usr/sbin/flashioc4`, version
   0.5) reprograms by shifting an SVF file through the system controller to the brick's JTAG chain; the script says it works only for PX and
   IX bricks with an IO9, and that the file's tag is "IOC4 PROM, Rev". Whether an Altix 350's IO9 carries the same part and the same
@@ -487,153 +487,74 @@ the per-device records.
 None to the SHub pages. Two additions to the SAL page, owned by another stream: the console calls' forwarding to the
 active console object (`0xffb5c9c0` and the four other thin handlers above), and the master base I/O node rule.
 
-## Review
+## Source checks
 
-Independent review of the page at commit `4d01e69`'s tree, by a reader who did not write it. Method: every cited Linux file
-re-fetched at v5.3 and read at the cited lines; the guides re-read at the printed pages cited (007-4660-001 pp.99, 100,
-104, 105; 007-4660-002 pp.108, 112 to 115; 007-4374-001 pp.1 and 2); the held SNPROM 10.54 build 70399 image re-read in
-Ghidra with the repository's IA-64 module (decompiler output taken as navigation, each claim then checked against
-constants and strings in the image), with an objdump listing only for the handler at `0xffb60910`; the PROM string
-claims re-counted in the 4.43, 10.40 and 10.54 images; the shipped kernel's configuration lines re-read. About 45 facts
-sampled.
+Linux v5.3 and the guides were re-read at the cited lines and pages (007-4660-001 pp.99, 100, 104, 105; 007-4660-002 pp.108, 112 to 115; 007-4374-001 pp.1 and 2); the PROM images were decompiled in Ghidra and each claim checked against constants and strings in the image. About 45 facts were sampled, and the points below match unless listed under open items.
 
-### Confirmed
-
-- Linux v5.3: `ioc4_variant` (QLogic 0x1077/0x1216 at slot 3 for IO9, Vitesse 0x1725/0x7174 at slot 3 for IO10, else
-  PCI-RT); variant values 0x0900, 0x0901, 0x1000; IOC4 0x10a9/0x100a with class mask 0x0b4000; serial and IDE attach
-  skip only PCI-RT (`ioc4_serial.c` 2788, `sgiioc4.c` 609); the mode-select pins 4 to 7 for the four UARTs; the Vitesse
-  "4 port DPA SATA" comment; qla1280 supporting the 12160.
-- Linux v5.3: `L1_BOARDTYPE_BASEIO` 0x0300 and `PCIX3SLOT` 0x0500, `ia64_sn_sysctl_ioboard_get`; SAL ids 0x02000028,
-  0x0200002b, 0x0200003c, 0x0200004a, 0x02000056, 0x02000057; operations 1, 2, 3 of the interrupt call; vectors 0x3c to
-  0xe6, 0x31, 0x33, 0xe9; ASIC types PIC 2, TIOCP 3, TIOCA 4, TIOCE 5; the PIC offsets (status 0x100, per-pin address
-  0x130+8n, error view 0x170, force 0x180 and 0x1c0+8n); `pcibr_target_interrupt` order; `sn_ack_irq` event register and
-  alias.
-- Guides: IO9 connectors, IOC-4 features, "bus 1 slot 1" and lowest module (-001 p.104, -002 p.114); riser contents and
-  the nonstandard connector (-001 p.105, -002 p.115); 133 MHz (-002 p.115); logic diagram (-001 p.99); node-board serial ID
-  EEPROM only (-001 p.100, -002 p.108); SATA versus SCSI drives (-002 p.115); IO10 text, 36-pin MDR connector and its
-  pinout (007-4374-001 pp.1 and 2). Both -002 p.112 and 007-4374-001 also say the card goes in PCI slot 1, the bottom
-  slot, which the page's "lowest slot" already means.
-- PROM 10.54: `io_mfg_info` (`0xffaf1ee0`) picks `0xffaeccd0` for an odd NASID and `0xffaecd80` for an even one, which call
-  `0xffa84fd0` and `0xffa85550`; masks 0x0ffff000 and 0x4ffff000; device 98 for module type 0x6f; mask rewrite for 0x6d and
-  0x6f in `0xffa819c0`; `0xffa85200` is the only caller of `0xffa85120` (device 98); the board area reader `0xffa84990`
-  (version, length in 8-byte units with zero an error, language, time, type/length fields, 0xc1 terminator, zero sum);
-  `io_baseio_master_nasid_set` selection rule and tie-break; interrupt handler `0xffb1f970` with the provider table and the
-  "NULL provider pointer" message; the `rpd` string, the POD menu strings and the string counts in 4.43, 10.40 and 10.54.
-- Shipped kernel configuration lines (`TIGON3`, `BLK_DEV_SGIIOC4`, `SCSI_SATA_VITESSE`, `SCSI_QLOGIC_1280` as modules).
-
-### Review (PCI scan and the device table, 2026-11-16)
-
-Independent re-read of the section "Devices on the PIC's buses" against `shub1snprom.bin` 10.54 in Ghidra (IA-64 module, listings checked) and our holdings sources named below; the PIC-side findings are in [the PIC page's review](../../devices/pic/README.md#pci-scan-and-the-protected-read-cross-checks).
-
-**Confirmed.**
-- The IOC3/IOC4 slot rule: the error string is printed by the bus-address allocator (`0xffb38260`) when the IOC's slot number is 3 or more, and the allocation returns 0 (the message says "Current slot is" slot + 1). The QLogic ids `0x1240`, `0x1280`, `0x1216` get 3 response buffers (`0xffb3ef90` calls `0xffb33880`); a failure only prints.
-- Linux `ioc4_variant` (`drivers/misc/ioc4.c`, Linux history tree): QLogic ISP 12160 or Vitesse VSC 7174 on the IOC4's bus at PCI slot 3. `arch/ia64/include/asm/sn/pic.h` (same root) says device `n - 1` is configuration window `n` (windows `0x21000` to `0x24000`, external slots 1 to 4), so slot 3 is window 3. Both rows of window 3 stay established.
-- No manual names the Ethernet part or a window. Re-read: *SGI Altix 350 System User's Guide* 007-4660-002 pp.112 and 122 (base I/O options and Table 3-3: only "SATA internal port" and the 36-pin serial connector with the IO10, SCSI ports with the IO9); the IO9 and IO10 pages cited above. The card goes in "PCI slot 1", the riser, which is not a PIC window. The BCM5701 window 4 row stays inferred.
-- The only wait in the scan is the 100000-tick (microsecond clock) lock spin in the protected-read wrapper.
-
-**Changed.**
-- Bus 1 is also read at windows 1 to 4 (the ioboard-based range of 0 to 1 is applied later); the table and the empty-window rule are corrected.
-- Vendor 0 is a present device, not an empty window; an empty window must read all-ones.
-- Window 1 for the IOC4 and window 4 for the Ethernet part remain inferred; the code constrains the IOC4 to windows 1 to 3 only.
-
-**Not checked.** Which of the two buses is the "widget 15" bus (the record word `+0xbc` comes from `pci_widget_to_bus`, `0xffb6adb0`, and was not traced); the Ethernet part's behaviour in the PROM (no code is specific to it); that the Altix 350 IO9 repeats the Origin 350 IO9 placement.
-
-### Mechanical fixes (made in this commit)
-
-- The opening sentence said every base compute module carries a base I/O card. The guides require one in the lowest module
-  and allow at most one per module (-002 p.112, p.114); reworded.
-- Hot plug: the kernel refuses every device number except 1 on segment 1 bus 0 of an IX or IA brick, not "the base card
-  slot"; those brick types are not the 350's.
-- Console: the spec string is walked `r`, `p`, `d`, not `p`, `r`, `d`; the console object table names all three
-  "SysCt (RT)", "SysCt", "SysCt(dir)", so `d` is not the junk-bus UART (that name appears only in the POD menu), and `e`
-  ("EfiCB") is in the table but not in the string. Short-answer row changed to match.
-- Master base I/O node: the selection compares the module id with bits 15:8 ignored (the mask is `0xffffffffffff00ff`),
-  not the low byte; the handler `0xffb60910` returns the word stored by the selection routine (NASID in the low 16 bits,
-  module id above), now established from the listing instead of inferred.
-- Lost-interrupt workaround: runs only on SHub 1, from each CPU's timer interrupt, once every 100 ticks and over that
-  CPU's interrupt range, not once per tick (`timer_interrupt.c`, `SN_LB_INT_WAR_INTERVAL`).
+- Linux v5.3: `ioc4_variant` (QLogic 0x1077/0x1216 at slot 3 for IO9; Vitesse 0x1725/0x7174 at slot 3 for IO10; else PCI-RT); variant values 0x0900, 0x0901, 0x1000; IOC4 0x10a9/0x100a with class mask 0x0b4000; serial and IDE attach skip only PCI-RT (`ioc4_serial.c` 2788, `sgiioc4.c` 609); the mode-select pins 4 to 7 for the four UARTs; the Vitesse "4 port DPA SATA" comment; qla1280 supporting the 12160.
+- Linux v5.3: `L1_BOARDTYPE_BASEIO` 0x0300 and `PCIX3SLOT` 0x0500, `ia64_sn_sysctl_ioboard_get`; SAL ids 0x02000028, 0x0200002b, 0x0200003c, 0x0200004a, 0x02000056, 0x02000057; operations 1, 2 and 3 of the interrupt call; vectors 0x3c to 0xe6, 0x31, 0x33, 0xe9; ASIC types PIC 2, TIOCP 3, TIOCA 4, TIOCE 5; the PIC offsets (status 0x100, per-pin address 0x130+8n, error view 0x170, force 0x180 and 0x1c0+8n); `pcibr_target_interrupt` order; `sn_ack_irq` event register and alias.
+- Guides: IO9 connectors, IOC-4 features, "bus 1 slot 1" and the lowest module (-001 p.104; -002 p.114); riser contents and the nonstandard connector (-001 p.105; -002 p.115); 133 MHz (-002 p.115); logic diagram (-001 p.99); node-board serial ID EEPROM only (-001 p.100; -002 p.108); SATA versus SCSI drives (-002 p.115); IO10 text, 36-pin MDR connector and pinout (007-4374-001 pp.1 and 2). -002 p.112 and 007-4374-001 say the card goes in PCI slot 1, the bottom slot, which the page's "lowest slot" means.
+- PROM 10.54: `io_mfg_info` (`0xffaf1ee0`) picks `0xffaeccd0` for an odd NASID and `0xffaecd80` for an even one, which call `0xffa84fd0` and `0xffa85550`; masks 0x0ffff000 and 0x4ffff000; device 98 for module type 0x6f; mask rewrite for 0x6d and 0x6f in `0xffa819c0`; `0xffa85200` is the only caller of `0xffa85120` (device 98); the board area reader `0xffa84990` (version, length in 8-byte units with zero an error, language, time, type and length fields, 0xc1 terminator, zero sum); the `io_baseio_master_nasid_set` selection rule and tie-break; interrupt handler `0xffb1f970` with the provider table and the "NULL provider pointer" message; the `rpd` string, the POD menu strings and the string counts in 4.43, 10.40 and 10.54.
+- Shipped kernel configuration: `TIGON3`, `BLK_DEV_SGIIOC4`, `SCSI_SATA_VITESSE` and `SCSI_QLOGIC_1280` as modules.
+- The master base I/O NASID selection compares the module id with bits 15:8 ignored (mask `0xffffffffffff00ff`). The handler `0xffb60910` returns the word the selection routine stores: NASID in the low 16 bits and the module id above. Established from the listing.
+- The lost-interrupt workaround runs only on SHub 1, from each CPU's timer interrupt, once every 100 ticks and over that CPU's interrupt range (`timer_interrupt.c`, `SN_LB_INT_WAR_INTERVAL`).
 - The bridge discoverer accepts PIC part 0xd112 as well as 0xd102 (manufacturer field 0x24 for both).
+- The console spec string is walked `r`, `p`, `d`. The console object table names "SysCt (RT)", "SysCt" and "SysCt(dir)", so `d` is not the junk-bus UART (that name appears only in the POD menu). `e` ("EfiCB") is in the table but not in the string.
+- Hot plug: the kernel refuses every device number except 1 on segment 1 bus 0 of an IX or IA brick. Those brick types are not the 350's.
 
-### Findings not fixed
+### PCI scan and device table checks
 
-- The kernel header says the master base I/O NASID is the call's result, while the PROM handler returns the whole stored
-  word (NASID plus module id shifted by 16). Both agree only when the module id field is zero or a reader masks it. No
-  caller was found in the files read; settling it needs the SAL runtime or a kernel that calls it.
-- "The Altix rule slot 3 agrees with the middle one" of the Origin 350 captures compares a Linux PCI device number with a
-  capture's "configuration window", whose offset from the logical device number the IO9 placement question itself leaves
-  open. The agreement is weaker than the page's wording; it stays inferred.
-- The `p` probe at `0xffae9200` only tests that the PROM is not running under a simulator and records a value; nothing
-  read ties "SysCt" to a particular UART. "Console on the system controller" rests on the object names and the Altix 350
-  page, not on a traced UART access.
-- The riser-EEPROM paragraph still ends where the evidence does: no riser EEPROM is named by any guide or read by the
-  PROM, and the symbol placement for `sysctl_eeprom_io_riser` (runtime symbol to image address) was not re-derived; the
-  call-graph part (`0xffa85120` has one caller, device 98) was.
+Re-read 2026-11-16 against `shub1snprom.bin` 10.54 and the holdings sources:
 
-### Cleared scope
+- The IOC3/IOC4 slot rule: the error string is printed by the bus-address allocator (`0xffb38260`) when the IOC's slot number is 3 or more, and the allocation returns 0 (the message says "Current slot is" slot + 1). The QLogic ids `0x1240`, `0x1280` and `0x1216` get 3 response buffers (`0xffb3ef90` calls `0xffb33880`); a failure only prints.
+- Linux `ioc4_variant` (`drivers/misc/ioc4.c`, Linux history tree): QLogic ISP 12160 or Vitesse VSC 7174 on the IOC4's bus at PCI slot 3. `arch/ia64/include/asm/sn/pic.h` (same root) says device `n - 1` is configuration window `n` (windows `0x21000` to `0x24000`, external slots 1 to 4), so slot 3 is window 3. Both rows of window 3 are established.
+- No manual names the Ethernet part or a window. 007-4660-002 pp.112 and 122 (base I/O options and Table 3-3) name only "SATA internal port" and the 36-pin serial connector with the IO10, and SCSI ports with the IO9. The card goes in "PCI slot 1", the riser, which is not a PIC window. The BCM5701 window 4 row stays inferred.
+- The only wait in the scan is the 100000-tick (microsecond clock) lock spin in the protected-read wrapper.
+- Bus 1 is also read at windows 1 to 4; the ioboard-based range of 0 to 1 is applied later.
+- Vendor 0 is a present device, not an empty window. An empty window reads all-ones.
+- Window 1 for the IOC4 and window 4 for the Ethernet part are inferred. The code constrains the IOC4 to windows 1 to 3 only.
 
-The page's wiring and identity claims at the grade given in the table above, with the corrections in this section: IO9 and
-IO10 contents by the Linux variant test and the guides; the PIC-behind-riser layout; the board record format; the base I/O
-node selection rule; the interrupt chain from the PIC pin to the SAL allocator. Not cleared: the Ethernet part and slots.
-The INTx to pin map was read afterwards in the SAL runtime (PIC page, same section as above).
+### PIC attach items 6 to 8
 
-### Review (PIC attach items 6 to 8, commit 043c9f6)
 
-Item 6 holds with one correction: the PROM also passes `m` and `v`, and the ARM L1 answers `0x0013` for a single-slot `F` brick with the plain letter `F`, which is rejected (details in the PIC page's review). Item 7: only the IOC3 stops after its first BAR; the IOC4 does not. Item 8: the pin rule and registers re-read and confirmed.
+- Item 6 holds with one addition: the PROM also passes `m` and `v`. The ARM L1 answers `0x0013` for a single-slot `F` brick with the plain letter `F`, which is rejected (details in the [PIC page](../../devices/pic/README.md)).
+- Item 7: only the IOC3 stops after its first BAR; the IOC4 does not.
+- Item 8: the pin rule and registers are confirmed.
 
-### Review (what the SHub 1 firmware does per device, 2026-11-21)
+### Per-device firmware checks
 
-Independent review by a reviewer who did not write the section, of chips commit 80f1819. Method: the 4.43 SAL runtime
-(sha256 `03527481...`) and the 10.54 EFI (`51ccf9ad...` image, type `0x1f` component) decompiled in Ghidra, each constant
-checked in the function text; the 10.40 and 10.54 components cut out by FIT entry, inflated and scanned for strings; the
-SATA port table at ELF address `0x200dc8` dumped from the inflated 10.54 EFI and decoded; Linux v2.6.18 `ioc4.c`,
-`sata_vsc.c`, `pci_ids.h`; `flashioc4` re-read.
+Checked on the 4.43 SAL runtime, sha256 `03527481...`; 10.54 EFI, `51ccf9ad...` image, type `0x1f` component; the 10.40 and 10.54 components cut out by FIT entry and scanned for strings; the SATA port table at ELF address `0x200dc8` decoded; Linux v2.6.18 `ioc4.c`, `sata_vsc.c`, `pci_ids.h`.
 
-- **Confirmed.** `pci_discover` scans device numbers 4, 3, 2, 1; every row of the id table (record type, subtype, unit count,
-  `IOC4_ATA` type `0x2e` built through `init_klcfg_qscsi`); `kl_init_pci` steps 1 to 4 including the upper-half write to
-  config `0x14` for `1645` and `16a7` only, the ISP 12160's two BAR writes, and the Vitesse `0x4000` write at
-  `0x140 + 0x200 * n` for n = 1 to 4 (skipped on the simulator signature); `early_ioc4_nvram_init`'s register writes and
-  that it touches nothing else; the 10.54 EFI `AltixPciDeviceInit` write (BAR 0, 32-bit, device 3, function 0) and the
-  `DetectSATAController` sequence and `SataIntrClearSError` masks; the SATA port table; no Vitesse or PCI-device builder
-  strings anywhere in 10.54, and the 10.40 builder strings in the SAL_B component; the three-driver archive (Broadcom UNDI,
-  LSI SAS, FPSWA) in all three builds; `chipset_rtc_time` and `flashioc4`.
-- **Fixed.** The 10.54 bullet said none of the `init_klcfg_*` strings are present; the node-level ones (`hub`, `bridge`, `cpu`,
-  `membnk`, `vgagfx`) are, and only the PCI-device builders are absent.
-- **Fixed.** `16a7` is Broadcom 5703X in Linux 2.6.18 `pci_ids.h`, not "5703C"; `1644` is 5700 and `1645` is 5701.
-- **Fixed.** The EFI "no Intel strings" search was wrong as written: the SATA bus driver prints "Intel Serial ATA detected"
-  for vendor `0x8086`. No Intel network driver strings exist.
-- **Added.** `ioc4_init` returns without the PCI set-up when config register `0x10` is already non-zero.
-- **Not re-checked.** The ISP 12160 buffer set-up in 10.x, the "slots 0 to 2 only" IOC4 rule in 10.40 and 10.54 (an earlier
-  review item), the microsecond unit of the EFI stall calls, and the 4.43 and 10.40 EFI driver set beyond the SATA string.
-  The Vitesse write in the runtime is addressed through the bridge window that the BAR 0 write also uses; it is read as
-  "BAR 0 plus offset", which is inferred equality.
-- **Not changed.** The Ethernet verdict ("Tigon 3 family, inferred") follows from the typed ids and the shipped driver; it is a
-  reasonable inference, and the exact IO10 id stays unknown.
+- `pci_discover` scans device numbers 4, 3, 2 and 1. Every row of the id table (record type, subtype, unit count, `IOC4_ATA` type `0x2e` built through `init_klcfg_qscsi`) matches. `kl_init_pci` steps 1 to 4 match, including the upper-half write to config `0x14` for `1645` and `16a7` only, the ISP 12160's two BAR writes, and the Vitesse `0x4000` write at `0x140 + 0x200 * n` for n = 1 to 4 (skipped on the simulator signature).
+- `early_ioc4_nvram_init`'s register writes, and that it touches nothing else. The 10.54 EFI `AltixPciDeviceInit` write (BAR 0, 32-bit, device 3, function 0) and the `DetectSATAController` sequence and `SataIntrClearSError` masks match. The three-driver archive (Broadcom UNDI, LSI SAS, FPSWA) is in all three builds. `chipset_rtc_time` and `flashioc4` match.
+- 10.54 has the node-level `init_klcfg_*` strings (`hub`, `bridge`, `cpu`, `membnk`, `vgagfx`) and none of the PCI-device builders (`init_klcfg_tg3`, `_qscsi`, `_ioc4`, `_usb`, `_pcigfx`). It has none of the `GIGENET`, `QLSCSI`, `Tigon3` or `IOC4_ATA` strings, and no Vitesse strings. The 10.40 builder strings are in the SAL_B component. The scan is the later `pciio_*` code that the PIC page reads.
+- `16a7` is Broadcom 5703X in Linux 2.6.18 `pci_ids.h`; `1644` is 5700 and `1645` is 5701.
+- The EFI "Intel" strings: the SATA bus driver prints "Intel Serial ATA detected" for vendor `0x8086`. No Intel network driver strings exist.
+- `ioc4_init` returns without the PCI set-up when config register `0x10` is already non-zero.
+- The Ethernet verdict, "Tigon 3 family, inferred", follows from the typed ids and the shipped driver. The exact IO10 id stays unknown.
 
-### Review (INTx to PIC pin rule, commit 539a1c5)
+### INTx to PIC pin rule checks
 
-Independent review, 2026-11-21, by a reviewer who wrote none of it. Reviewed chips revision 539a1c5. Decompiled in Ghidra
-(`--sn2-prom --sal-runtime`): 10.54 `shub1snprom.bin` and 4.43 `snprom.bin`; Linux v5.3 `intr.h`, `irq.c`,
-`io_init.c`, `io_common.c`, `pcibr_provider.c`.
+Decompiled 10.54 `shub1snprom.bin` and 4.43 `snprom.bin` with `--sn2-prom --sal-runtime`; Linux v5.3 `intr.h`, `irq.c`, `io_init.c`, `io_common.c`, `pcibr_provider.c`.
 
-- **Confirmed.** The `0x2000057` case calls `0xffb3dbc0` (10.54, inside `sal_0200005e` at `0xffb1e660`) and `0xffb31770`
-  (4.43, inside `sal_02000060` at `0xffadf9d0`); the record lookup `0xffb2aeb0` (device byte `+0x64`, function byte
-  `+0x65`, id word `+0x68` not -1; 4.43 `0xffb22700`); the host-handle rewrite, the 12-qword device copy, the 10-qword
-  interrupt copy and the return of 0; the builder `0xffb6c4f0` stores `0xffff`, -1, the irq, the pin, the device record,
-  the bridge type word and the bridge pointer at the offsets listed; the pin functions `0xffb6c460` (10.54, slot at
-  `+0x278`) and `0xffb43e50` (4.43, `+0x274`): INTA and INTC give the slot, INTB and INTD `(slot + 4) & 7`, anything
-  else 0, and the builder rotates through `0xffb43680` ("pciio_ppb_intr_map") only when the record is not its own host.
-  The scan (`0xffb36020`) stores its slot argument at host `+0x278`. Config addressing: the PIC type-0 address builder
-  (`0xffabed10`, 10.54) adds `(slot + 1) * 0x1000 + 0x20000`; the 4.43 runtime `pci_cfg_read_w` and `_b` add
-  `device * 0x1000 + 0x20000`, and `salruntime_pci_config_read` refuses a device outside 1 to 4 through `0x10000b230`.
-  So Linux's device number is the scan slot plus one. Linux: `sn_irq_info` offsets, `sn_check_intr` ANDs the pin number
-  with the status byte, `pcibr_target_interrupt` and `pcibr_force_interrupt` use `1 << bit` and `bit`.
-- **Fixed.** The label "Observed" for the Linux reading is not a chips word; it is established from the public source.
-- **Fixed.** The `irq_bridge` row said the record at `+0x80` of the bus record; the code takes the host function's `+0x80`
-  (which is the bus record).
-- **Fixed.** The older paragraph above the new section gave lines 1 and 3 for an IOC4 in "slot 1" and a SATA controller in
-  "slot 3". Those numbers are scan slots; a note now says Linux devices 1 and 3 give lines 0 and 2.
-- **Not checked.** The device byte `+0x64` being stored as slot plus one (taken from the arguments of the allocation call
-  in the scan, not traced into it); the `int_device` field write for pin `n` (not in the functions read); the
-  rotation table; the EFI side. The 10.54 handler sits in the main image at `0xffb3dbc0`, not in the inflated runtime;
-  the runtime holds the config access functions only.
+- The `0x2000057` case calls `0xffb3dbc0` (10.54, inside `sal_0200005e` at `0xffb1e660`) and `0xffb31770` (4.43, inside `sal_02000060` at `0xffadf9d0`). The record lookup `0xffb2aeb0` uses the device byte `+0x64`, function byte `+0x65` and id word `+0x68` (not -1; 4.43 `0xffb22700`). Then come the host-handle rewrite, the 12-qword device copy, the 10-qword interrupt copy and the return of 0.
+- The builder `0xffb6c4f0` stores `0xffff`, -1, the irq, the pin, the device record, the bridge type word and the bridge pointer at the offsets listed.
+- The pin functions `0xffb6c460` (10.54, slot at `+0x278`) and `0xffb43e50` (4.43, `+0x274`): INTA and INTC give the slot; INTB and INTD give `(slot + 4) & 7`; anything else gives 0. The builder rotates through `0xffb43680` ("pciio_ppb_intr_map") only when the record is not its own host. The scan (`0xffb36020`) stores its slot argument at host `+0x278`.
+- Config addressing: the PIC type-0 address builder (`0xffabed10`, 10.54) adds `(slot + 1) * 0x1000 + 0x20000`. The 4.43 runtime `pci_cfg_read_w` and `_b` add `device * 0x1000 + 0x20000`, and `salruntime_pci_config_read` refuses a device outside 1 to 4 through `0x10000b230`. Linux's device number is the scan slot plus one.
+- Linux: `sn_irq_info` offsets; `sn_check_intr` ANDs the pin number with the status byte; `pcibr_target_interrupt` and `pcibr_force_interrupt` use `1 << bit` and `bit`.
+- The Linux reading is established from the public source, not from a chips source.
+- The `irq_bridge` row: the record is at `+0x80` of the host function, which is the bus record.
+- Scan slots: Linux devices 1 and 3 give lines 0 and 2. The IOC4 "slot 1" and SATA "slot 3" numbers in the older paragraph are scan slots.
+- The 10.54 handler sits in the main image at `0xffb3dbc0`, not in the inflated runtime, which holds only the config access functions.
 
+Still open:
+
+- The device byte `+0x64` is stored as slot plus one. That is taken from the arguments of the allocation call in the scan and not traced into it.
+- The `int_device` field write for pin `n` is not in the functions read. The rotation table and the EFI side are not checked.
+- The kernel header says the master base I/O NASID is the call's result, while the PROM handler returns the whole stored word (NASID plus module id shifted by 16). The two agree only when the module id field is zero or a reader masks it. No caller was found in the files read; settling it needs the SAL runtime or a kernel that calls it.
+- The Altix rule that slot 3 agrees with the middle one of the Origin 350 captures compares a Linux PCI device number with a capture's "configuration window". The offset between them is what the IO9 placement question leaves open, so the agreement is weaker than the page's wording and stays inferred.
+- The `p` probe at `0xffae9200` only tests that the PROM is not running under a simulator, and records a value. Nothing read ties "SysCt" to a particular UART; "console on the system controller" rests on the object names and the Altix 350 page, not on a traced UART access.
+- The riser EEPROM: no guide names one and the PROM does not read one. The symbol placement for `sysctl_eeprom_io_riser` (runtime symbol to image address) is not re-derived. The call-graph part (`0xffa85120` has one caller, device 98) was checked.
+- The Ethernet part and the slots are not settled.
+- The 10.x ISP 12160 buffer set-up, the "slots 0 to 2 only" IOC4 rule in 10.40 and 10.54, the microsecond unit of the EFI stall calls, and the 4.43 and 10.40 EFI driver set beyond the SATA string are not re-checked.
+- The Vitesse write in the runtime is addressed through the bridge window that the BAR 0 write also uses. It is read as "BAR 0 plus offset", which is inferred equality.

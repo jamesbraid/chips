@@ -27,7 +27,7 @@ The guide calls the node chip the "Super-Hub (SHub) ASIC": a crossbar between on
 the network interface (the name on -001 p.64, the crossbar sentence on p.65). Its figures label it "SHUB 2": the DIMM-group diagram (-001 Figure 6-10, p.118;
 the same in -002 and -003) and, in -003, the block diagram of a compute blade, titled "SHub 2.0 ASIC" with blocks PI,
 XN, MD, LB and two NI ports, each "NUMAlink 4 3.2 GB/s each direction" (Figure 3-5, p.73). So the 450's generation is
-stated by its own guide, which the [README](README.md) and the 4700 pages previously said it was not. The block list
+stated by its own guide. The block list
 is the same as the first-generation SHub's; the guide's own label is the evidence, not the block list.
 
 ### Blades and layout (established unless marked)

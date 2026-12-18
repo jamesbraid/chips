@@ -102,38 +102,29 @@ timer, and 0xe7 for XPC notify; device vectors run 0x3c to 0xe6 (`v5.3:arch/ia64
 The node physical address map is [address-map.md](address-map.md) and the SAL calls the kernel makes are in
 [../../software/sal/](../../software/sal/README.md).
 
-## Review
+## Source checks
 
-Independent review, 2026-11-14, by a reviewer who did not write these pages. Reviewed chips revision 15a5a4e (pages as of 54d699c, db2c26d, 939a0d4; manual index 60a97bd).
+Checked against the cited pages and Linux paths, and matching:
 
-Checks:
-- Machine table rows against each guide's cited pages (-001 pp.69, 71, 109, 112; -002 pp.66, 69; 007-4790-001 p.57; 007-4579-001 p.81; 007-4377-002 p.49; 007-4823-001 pp.47, 53; 007-4857-001 p.64; 007-4772-001 pp.19 to 27): all match.
-- "SHub 2.x based" for the Altix 4700: 007-3938-005 p.50 table 2-1 prints it for blade types C1 and C2 only. Matches; the grade `established` for the 4700 compute blades is fair, and the table correctly leaves other machines `unknown`.
+- Machine table rows against each guide's cited pages (-001 pp.69, 71, 109, 112; -002 pp.66, 69; 007-4790-001 p.57; 007-4579-001 p.81; 007-4377-002 p.49; 007-4823-001 pp.47, 53; 007-4857-001 p.64; 007-4772-001 pp.19 to 27).
+- "SHub 2.x based" for the Altix 4700: 007-3938-005 p.50 table 2-1 prints it for blade types C1 and C2 only. The table leaves other machines `unknown`.
 - Super-Bedrock (007-4579-001 p.81) against Super Hub (007-4377-002 p.49, 007-4823-001 p.47, 007-4660-002 p.68, 007-4790-001 p.57): as stated. The 3000's "NUMAlink 4" for the internal C-brick channel is printed on p.81 as quoted.
-- Linux v5.3 claims: `ia64_sn_get_sn_info` at `arch/ia64/sn/kernel/setup.c` line 594 and the TIO/SNIA node test at line 706 confirmed; `intr.h` vector list (0x30 to 0x38, 0xe7, 0x3c to 0xe6, `SGI_UART_VECTOR` 0xe9) confirmed; `ttySG0` at `sn_console.c` lines 59 to 60 confirmed. The `is_shub1()`/`is_shub2()` line ranges were not re-counted.
-- IOC4 variants: the function is `ioc4_variant` in the Linux history tree (line 225 comment) and the same text exists at v4.14 `drivers/misc/ioc4.c` lines 224 to 264; slot 3 detection of QLogic ISP12160 (IO9) and Vitesse VSC7174 (IO10) confirmed.
-- No copied manual text beyond short quoted phrases; no internal names or paths. One leftover process phrase ("stream B cross-checks it") was removed.
+- Linux v5.3: `ia64_sn_get_sn_info` at `arch/ia64/sn/kernel/setup.c` line 594 and the TIO/SNIA node test at line 706; the `intr.h` vector list; `ttySG0` at `sn_console.c` lines 59 to 60. The `is_shub1()` and `is_shub2()` line ranges have not been recounted.
+- IOC4 variants: `ioc4_variant` in the Linux history tree (line 225 comment); the same text is at v4.14 `drivers/misc/ioc4.c` lines 224 to 264. Slot 3 detection of QLogic ISP12160 (IO9) and Vitesse VSC7174 (IO10) matches.
+- No copied manual text beyond short quoted phrases; no internal names or paths.
 
-Findings:
-1. Grade finding (not edited, owner to decide): the grading rule in the shared tooling's evidence order puts SGI's Linux platform code (`arch/ia64/sn/`, `arch/ia64/include/asm/sn/`) first. `drivers/misc/ioc4.c` is outside those trees, so facts taken only from it (an IOC4 on the IO10, the Vitesse VSC 7174 on the IO10, the QLogic ISP 12160 on the IO9) sit at the public-driver step and are `inferred` until IRIX or platform source confirms them, not `established`.
-2. The 3000 table in this README and in altix-3000.md says PIC is `established` on the IX- and PX-brick from the driver guide's figure; that figure (007-4520-006 p.19) labels three "PCI-X Host Bridge Adapter" blocks and never says PIC. The PIC identification comes from the chips repository's own IX-brick page, so on this page it is `inferred` (not edited).
-3. Not verified: the linux-ia64 list message `20041201203852.GA26131@sgi.com` dating the SHub 2 patch series (no mail archive was searched); the 007-3938-005 revision log (the record-of-revision page has no extractable text).
+### Grades of the IOC4 and PIC facts
 
-Cleared scope: the machine table, the SHub-generation table and the PIC/TIO table as to the quoted pages and Linux paths; the "What a Linux guest sees" section. Not cleared: the grades listed in findings 1 and 2, and the Bx2 "probably 2" inference (timing only, correctly marked inferred).
+`drivers/misc/ioc4.c` (Linux history tree, copyright Silicon Graphics, Inc. 2005-2006) is one of the SGI-written Linux files that the evidence order in the shared tooling's analysis notes (`tools/README-analysis.md`, "Evidence order") counts wherever it lives. That is why the IOC4, ISP12160 and VSC7174 facts are `established` above.
 
-Manual index (`references/documents/INDEX.md`, 60a97bd): number, revision and printed-page ranges of the entries for 007-4660-001 and -002, 007-4374-001, 007-4790-001, 007-4579-001, 007-4377-002, 007-4823-001, 007-4857-001, 007-4772-001, 007-4520-006 and 007-3938-005 agree with the pages read; titles confirmed for 007-4374-001 ("SGI IO10 PCI Option for Altix 350") and 007-3938-005 (cover). Copyright years confirmed for 007-4660-001 (2004), -002 (2005) and 007-4790-001 (2005). Dates given for 007-4377-002 (November 2004), 007-4823-001 (March 2006) and 007-3938-005 (April 2006) were not re-confirmed from a cover or revision page. The library holds 007-3938-005 under a different shelf directory than the 4000-series guides; the index does not give paths, so no correction is needed.
+PIC on the IX- and PX-brick: 007-4604-001 p.4 is Figure 2, "Block Diagram of Three PIC ASICs (IX-brick)", with three blocks labelled "PIC ASIC"; 007-4605-001 p.3 is Figure 2, "Block Diagram of PX-brick", with the same three "PIC ASIC" blocks. The PX figure's title does not say "three PIC ASICs"; its text says it draws the same three.
 
-Findings addressed in 9995be1; renewed review needed for the changed claims.
+Manual index (`references/documents/INDEX.md`): number, revision and printed-page ranges of the entries for 007-4660-001 and -002, 007-4374-001, 007-4790-001, 007-4579-001, 007-4377-002, 007-4823-001, 007-4857-001, 007-4772-001, 007-4520-006 and 007-3938-005 agree with the pages read. Titles are confirmed for 007-4374-001 ("SGI IO10 PCI Option for Altix 350") and 007-3938-005 (cover). Copyright years are confirmed for 007-4660-001 (2004), -002 (2005) and 007-4790-001 (2005).
 
-### Renewed review
+Not yet confirmed:
 
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Checked against the printed pages in our holdings (SGI printed manuals); PDF page = printed page plus the offset noted per document. 
-
-**Checked.**
-- IOC4, ISP12160, VSC7174 graded established: `drivers/misc/ioc4.c` (Linux history tree, copyright Silicon Graphics, Inc. 2005-2006) is named in the Evidence order paragraph at c50bfeb among the SGI-written Linux files that count wherever they live, so the grade follows the rule. Old finding 1 is settled.
-- PIC on the IX- and PX-brick: 007-4604-001 p.4 is Figure 2, "Block Diagram of Three PIC ASICs (IX-brick)", with three blocks labelled "PIC ASIC"; 007-4605-001 p.3 is Figure 2, "Block Diagram of PX-brick", with the same three "PIC ASIC" blocks. The citation and the established grade are right. The PX figure's title does not say "three PIC ASICs"; the text says "draws the same three", which is accurate.
-- Linux v5.3 files cited earlier were not re-checked beyond the ones above.
-
-**Findings.** None.
-
-**Cleared:** the IOC4-family grade (old finding 1) and the PIC grade (old finding 2). The other Not-cleared items of the first review (the unverified mailing-list date and the revision log) were out of scope here and remain open.
+- The dates given for 007-4377-002 (November 2004), 007-4823-001 (March 2006) and 007-3938-005 (April 2006), from a cover or revision page.
+- The linux-ia64 list message `20041201203852.GA26131@sgi.com` that dates the SHub 2 patch series. No mail archive has been searched for it.
+- The 007-3938-005 revision log: its record-of-revision page has no extractable text.
+- The Bx2 "probably 2" timing inference, which stays `inferred`.
+- Linux v5.3 files beyond those listed above.

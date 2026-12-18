@@ -128,7 +128,7 @@ An idle boot does not exercise the card's interrupt on any machine. The driver e
 ## 4. Checks in the image and the tree
 
 - Third-party report: the commit messages of `44674bf1b75a` and `eb5ca12536d3` say the pair was tested on a Prism with two FireGL X3 (R420) cards through the TIOCA, and that the firmware had enabled AGP. This is *inferred* evidence for R420 only; nothing reports an R350 under this kernel.
-- The ISO kernel differs from `641358e48ce9` (the earlier read) in the AGP, TIOCA and radeon directories only by the VRAM change in `r300.c`.
+- The ISO kernel differs from `641358e48ce9` in the AGP, TIOCA and radeon directories only by the VRAM change in `r300.c`.
 
 ## Still unknown, and what would settle it
 

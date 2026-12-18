@@ -83,7 +83,7 @@ for a Bedrock on the 350.
 | IOC4 on the IO10 | The Linux IOC4 base driver treats the IO10 as an IOC4 card: it lists three variants, IO9, IO10 and PCI-RT, "each brings out different combinations of IOC4 signals" (Linux history tree, drivers/misc/ioc4.c, function `ioc4_variant`, line 225) | established that an IOC4 is on the IO10; **unknown** which of its functions the IO10 uses: the guide says serial ports come out on the 36-pin MDR connector (-002 p.112) and says nothing about the IOC4 |
 | SATA controller on the IO10 | A Vitesse VSC 7174 at PCI slot 3 on the IO10's bus, as the driver finds it (same `ioc4_variant`); a 2008 mailing-list post (list not recorded, not retrieved) says IO10 boards cannot boot without the Vitesse SATA driver | established from the driver; the guide says only "serial ATA" (-002 pp.112 to 113); the boot claim is unknown (not retrieved) |
 | SCSI controller on the IO9 | A QLogic ISP 12160 at PCI slot 3 on the IO9's bus (same function) | established from the driver; the guide says Ultra160 SCSI (-001 p.99 diagram and p.197) |
-| Ethernet on the IO9 and IO10 | One 10/100/1000 BaseT port | established as a port (-001 p.104; -002 p.72); the controller part is **unknown** (not named in either guide, not searched in the Linux sources yet) |
+| Ethernet on the IO9 and IO10 | One 10/100/1000 BaseT port | established as a port (-001 p.104; -002 p.72); the controller part is **unknown** (not named in either guide, not searched in the Linux sources) |
 | NUMAlink | Two ports per module, 3.2 GB/s each direction (-001 pp.109, 112) | established. -002 calls it NUMAlink-4 (pp.66, 69), so for the later machine the router generation is known by name; -001 left it unnumbered |
 | L1 controller | On the interface board with the power-supply interface and NUMAlink connectors (-001 p.105; -002 p.114) | established |
 
@@ -242,34 +242,22 @@ calls. A single module has no router and uses no network ports. Its SHub generat
   blocks beside the SHub on -001 p.99 and -002 p.107 and says nothing about a router).
 - The single-plane cabling conflict (Routers above) and the router's L1 index in an Altix 350 L2 list (Router L1 above).
 
-## Review
+## Source checks
 
-Independent review, 2026-11-14, by a reviewer who did not write these pages. Reviewed chips revision 15a5a4e (pages as of 54d699c, db2c26d, 939a0d4; manual index 60a97bd).
+Checked against 007-4660-001 and -002 at the cited printed pages, and matching except as listed under open items:
 
-Checks, against 007-4660-001 and -002 at the cited printed pages:
-- IO10 standard, IO9 optional: -002 p.112 ("standard IO10 ... or the optional IO9"), p.113 (standard IO10 card), p.114 (optional IO9) confirmed. -001 p.104 says the IO9 "is required" at initial release and p.69 calls it factory-installed. The page's -001 and -002 split is right. IO10 disks serial ATA, no SCSI drives; IO9 no SATA (p.112) confirmed. 007-4374-001 pp.1 to 2: 36-pin MDR connector, four modem-control ports S0 to S3, Ethernet port, no SCSI disks, no chips named: confirmed.
-- Memory: -001 p.71 Table 2-1 says 96 GB; -001 p.68 says "up to 192 GB"; -002 p.66 says 192 GB and p.68 says 384 GB. The page records exactly this conflict and marks the limit unknown. Per-module 24 GB (-001 pp.70, 96, 102) confirmed. Note: the introduction's "up to 384 GB" for -002 gives only one of the two printed figures; the Memory row is the accurate statement.
-- NUMAlink: -001 never numbers it (pp.69, 109, 112 say "NUMAlink", 3.2 GB/s each direction per port, 6.4 GB/s full duplex); -002 pp.68, 69 say "NUMAlink-4" and "Super Hub (SHub)". Confirmed. -002 pp.66 to 69: routers join eight to sixteen modules, up to 32 processors, 64 slots, single-plane and dual-plane port wording confirmed.
-- Table 2-1 (p.71) minimums and maximums (modules 8, processors 16, slots 32, compute rack and L2 "None"), ring and Table 2-2 (p.72), base module contents (pp.96, 99, 100 to 106), SHub block list (-001 p.104; -002 p.112), PCI riser with PIC ASIC (p.105), IOC-4 on the IO9 with IDE, NVRAM and time-of-day (p.104; -002 p.114), IP57 board with twelve DIMM slots in groups of four and group 0 required (pp.100, 102 to 103), caches (p.101 Table 3-1), bandwidths (p.112 Table 3-2): all confirmed.
-- Chips on the IO10 and IO9: the only silicon claims beyond the guides are the IOC4 (all three card variants), the Vitesse VSC 7174 and the QLogic ISP 12160, all taken from the IOC4 driver's `ioc4_variant` and labelled as such; no other chip is claimed. The Ethernet controller is correctly `unknown`. The 2008 patch message cited for the IO10 SATA driver was not retrieved.
-- "Bedrock" sentence on -001 p.101 is correctly treated as not evidence of a Bedrock.
-- Linux v5.3: `sn_sal.h` lines 40 to 49 (console calls), `sn_console.c` ttySG0, `intr.h` vectors, `sn_intr_alloc` in `arch/ia64/sn/kernel/irq.c`: confirmed.
+- IO10 standard, IO9 optional: -002 p.112 ("standard IO10 ... or the optional IO9"), p.113 (standard IO10 card), p.114 (optional IO9). -001 p.104 says the IO9 "is required" at initial release, and p.69 calls it factory-installed. IO10 disks are serial ATA with no SCSI drives; IO9 has no SATA (p.112). 007-4374-001 pp.1 to 2: 36-pin MDR connector, four modem-control ports S0 to S3, Ethernet port, no SCSI disks, no chips named.
+- Memory: -001 p.71 Table 2-1 says 96 GB; -001 p.68 says "up to 192 GB"; -002 p.66 says 192 GB, and p.68 says "up to 384 GB" in the NUMAlink sentence. The Memory row states the conflict and marks the limit unknown. Per-module 24 GB (-001 pp.70, 96, 102). -002 p.66 also mentions 17U and 39U racks; the page does not use them.
+- NUMAlink: -001 never numbers it (pp.69, 109, 112 say "NUMAlink", 3.2 GB/s each direction per port, 6.4 GB/s full duplex). -002 pp.68 and 69 say "NUMAlink-4" and "Super Hub (SHub)". -002 pp.66 to 69: routers join eight to sixteen modules, up to 32 processors, 64 slots; single-plane and dual-plane port wording.
+- Table 2-1 (p.71) minimums and maximums (modules 8, processors 16, slots 32, compute rack and L2 "None"), ring and Table 2-2 (p.72), base module contents (pp.96, 99, 100 to 106), SHub block list (-001 p.104; -002 p.112), PCI riser with PIC ASIC (p.105), IOC-4 on the IO9 with IDE, NVRAM and time-of-day (p.104; -002 p.114), IP57 board with twelve DIMM slots in groups of four and group 0 required (pp.100, 102 to 103), caches (p.101 Table 3-1), bandwidths (p.112 Table 3-2).
+- Chips on the IO10 and IO9: the silicon claims beyond the guides are the IOC4 (all three card variants), the Vitesse VSC 7174 and the QLogic ISP 12160, all taken from the IOC4 driver's `ioc4_variant` and labelled as such. No other chip is claimed. The Ethernet controller is `unknown`. The 2008 patch message cited for the IO10 SATA driver was not retrieved.
+- The "Bedrock" sentence on -001 p.101 is not evidence of a Bedrock.
+- Linux v5.3: `sn_sal.h` lines 40 to 49 (console calls), `sn_console.c` ttySG0, `intr.h` vectors, `sn_intr_alloc` in `arch/ia64/sn/kernel/irq.c`.
 
-Findings:
-1. Grade finding (not edited, owner to decide): the grading rule in the shared tooling's evidence order puts SGI's Linux platform code (`arch/ia64/sn/`, `arch/ia64/include/asm/sn/`) first. `drivers/misc/ioc4.c` is outside those trees, so facts taken only from it (an IOC4 on the IO10, the Vitesse VSC 7174 on the IO10, the QLogic ISP 12160 on the IO9) sit at the public-driver step and are `inferred` until IRIX or platform source confirms them, not `established`.
-2. The "Interrupts" section's sentence about "a stream A and B question" was internal process wording and was removed (mechanical).
-3. The module table row for the CPU expansion module cites p.70; the statement is also on -002 p.100. No correction needed.
+The IOC4 driver is outside the trees the evidence order ranks first (`arch/ia64/sn/`, `arch/ia64/include/asm/sn/`). Its facts (an IOC4 on the IO10, the Vitesse VSC 7174 on the IO10, the QLogic ISP 12160 on the IO9) are graded `established` under the rule in the SN2 README, which counts that file as SGI's platform code.
 
-Cleared scope: every manual-derived fact on this page (modules, limits, IP57, SHub block list, IO10 versus IO9, ring and router topology, console and L1 ports). Not cleared: the `established` grade on the IO10 and IO9 chip rows (finding 1) until relabelled or confirmed.
+Still open:
 
-Findings addressed in 9995be1; renewed review needed for the changed claims.
-
-### Renewed review
-
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Checked against the printed pages in our holdings (SGI printed manuals); PDF page = printed page plus the offset noted per document. 
-
-**Checked.** 007-4660-002 printed p.66 (PDF 94): "up to 192 GB of memory" with 32 processors, one or two routers and 64 slots; p.68 (PDF 96): the NUMAlink "create a single contiguous memory in the system of up to 384 GB". The introduction now gives both figures and points to the Memory row, which already marks the limit unknown. Right. (p.66 also mentions 17U and 39U racks; the page does not use them.)
-
-**Findings.** None.
-
-**Cleared:** the memory wording. The IOC4, VSC 7174 and ISP 12160 rows stay established under the rule, as recorded in the SN2 README's renewed review.
+- Which of the IOC4's functions the IO10 uses: the guide says serial ports come out on the 36-pin MDR connector (-002 p.112) and says nothing about the IOC4.
+- Whether an IO10 board boots without the Vitesse SATA driver (the 2008 mailing-list claim, not retrieved).
+- The Ethernet controller part, which neither guide names.

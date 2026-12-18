@@ -35,7 +35,7 @@ All established in the files above, software expectation as to meaning.
 - **Fragment shader**: voyager counts 66 more registers in `reg_srcs/r420` than in `r300` (`US_CODE_BANK`, `US_CODE_EXT`, `US_ALU_EXT_ADDR_0..63`). Mesa gives an R400-class chip 512 ALU, 512 texture and 512 total fragment instructions against 64, 32 and 96 (`r300_screen.c:448-450`) and 64 temporaries against 32 (`:464`). The instruction encoding beyond the address extension is not in these files (unknown).
 - **Bus bring-up**: `r420_init` reads a BIOS (`radeon_get_bios`), initialises ATOM or COMBIOS, resets the GPU, requires a posted card (`radeon_boot_test_post_card`), initialises AGP, then `r300_mc_init` and `r420_startup`. A failed `r420_startup` leaves acceleration off but returns success. `r420_init` enables bus mastering for the R420 family. For AGP the difference with the R350 is in `radeon_agp_init`: chips up to RV350 (so the R350) AND the bridge mode with the card's own `RADEON_AGP_STATUS` register (MMIO `0x0f5c`), the R420 uses the bridge mode alone ([GART and AGP page](../../devices/tioca/gart-and-agp.md#4-what-radeon-with-agpmode8-needs-from-the-host-bridge)). The AGP GART registers on the chip side are the same as R300's.
 
-## 4. What Mesa's `r300` driver distinguishes (not in the earlier delta page)
+## 4. What Mesa's `r300` driver distinguishes
 
 Mesa orders the families R300, R350, RV350, RV370, RV380, R420, ... (`amd_family.h`), and tests `family >= CHIP_RV350` for `is_rv350`, so **R350 is not "rv350" and R420 is** (`r300_chipset.c:127`). All established as source:
 

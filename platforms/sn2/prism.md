@@ -453,7 +453,7 @@ Unknown:
   `booting generic kernel on platform sn2`, `SAL 3.2: SGI SN2 version 4.65` and six ACPI tables with SGI SN2 OEM IDs
   (established, as posted). Neither names a SHub, a PROM build, a TIOCA or AGP device, or the shape; the raw HTML of page 2
   of the thread has no `tioca`, `shub` or `agp` text. The 4.14.83 log lists PCI host bridges 0001:00 to 0006:00 and a boot VGA device at 0006:00:00.0
-  and a second function 0006:00:00.1; each function's prefetchable BAR 0 is 128 MB (0x08000000-0x0fffffff and 0x10000000-0x17ffffff) and neither could be placed by the kernel (corrected 2026-11-21: this page said one 256 MB BAR). The 3.8.13 log puts an SGI IOC4 (10a9:100a), a PCI-to-PCI bridge (104c:ac28,
+  and a second function 0006:00:00.1; each function's prefetchable BAR 0 is 128 MB (0x08000000-0x0fffffff and 0x10000000-0x17ffffff) and neither could be placed by the kernel. The 3.8.13 log puts an SGI IOC4 (10a9:100a), a PCI-to-PCI bridge (104c:ac28,
   `PCI2050` in pci.ids), a Vitesse SATA controller (1725:7174) and a Broadcom NIC (14e4:1645) on domain 0001 bus 0. The 4.14.83
   log has USB functions (OHCI and EHCI drivers) at 0001:01:02.0 to 0001:01:02.2, behind that bridge. Whether the bridge is PCI-X
   is unknown: the log prints no bus mode. The shape stays unknown; this device set fits a rackmount base I/O module as well as
@@ -481,7 +481,7 @@ component ends at its stream end. Nothing was disassembled or run. A string show
 The holdings evidence lists 31 snprom RPMs (2004 to 2008). This scan reads 29 of them: the 28 in the mirror's ProPack 4 directory
 (`yourepo.tar.gz`, 4.20 build 41216 to 10.54) and snprom 4.04 from the ProPack 4 CD 2 image in the same tarball. The 10.40 RPM on the
 ProPack 4 SP4 CD 2 is byte-identical to the mirror copy (sha256 `84a0d30c...`). Snprom 4.20 build 41216 carries the same `snprom.bin`
-as build 40503, so it has no row of its own. The 3.32 row is from the earlier scan; its RPM is not in the copy read here.
+as build 40503, so it has no row of its own. The 3.32 row is from a scan of its image; its RPM is not in the copy read here.
 
 | Package | Image | SAL banner | Built | SAL 4.06 or later | sha256 (first 12) |
 |---|---|---|---|---|---|
@@ -575,7 +575,7 @@ Rackmount and Prism Deskside (established as text). No build before 10.20 has a 
 
 **Other shub1 builds that list Prism.** Every build from 10.20 to 10.53 (17 builds, with the same two Prism lines in each README).
 Whether any of them accepts a Prism is unknown. No image contains a Prism string, and the PROM does not branch on the board name
-(boot-path review), so the strings cannot settle acceptance.
+(boot-path page), so the strings cannot settle acceptance.
 
 **Earliest build that could boot a Prism.** No build can be shown to boot one. Inferred from SGI's list and the SHub 1 generation:
 the 10.20 image (SAL 4.70) is the earliest held shub1 image the vendor lists for Prism, and the 10.54 image (SAL 5.04) the newest. The
@@ -584,7 +584,7 @@ SHub 2 images are not Prism images by SGI's list. The 2019 Prism logs print `SGI
 number alone; the log's build date would settle it, and the logs were not read again for this page.
 
 **Unsure.**
-- The 3.32 row comes from the earlier scan and was not run again here.
+- The 3.32 row comes from the scan of its image and was not run again here.
 - The 4.06 column assumes the banner version is the revision the Linux check reads; that is inferred, not read from the revision field.
 - The 1.x series fails the numeric check, but the Linux check runs only on the SHub 1 path, so it says nothing about SHub 2.
 - The code behind the TIOCA strings was read for 4.65 and 5.04 only (next two sections); no other build was read.
@@ -721,14 +721,14 @@ SAL calls `SN_SAL_IOIF_GET_PCIBUS_INFO` (`0x02000056`) and `SN_SAL_IOIF_GET_PCID
   bus and segment words at `+0x8` and `+0xc` are filled: for 5.04, by a flag that starts in segment mode ([the SHub 1 TIO page](../../devices/tio/prom-access-shub1.md#76-segment-mode-or-bus-mode-established-mechanism-one-hop-not-traced)); not traced for 4.65.
 - *Root window and the 5.04 difference (established).* No size field exists in the record. In 4.65 the generic `pciio_bus_fixup` (`10.15@0xffb3aab0`) maps, when the bases are zero, 0x10000 bytes (64 KiB) of PCI I/O space at offset 0 for the legacy I/O base
   and 0x100000 bytes (1 MiB) of PCI memory space at offset 0 for the legacy memory base, through the generic PIO map allocator (`10.15@0xffb37c70`). Its per-ASIC bus-fixup hook is NULL for a TIOCA (entry 1 of the type-4 operations table at `0xffc18e00`).
-  5.04 has a TIOCA fix-up, `tioca_bus_fixup` at `10.54@0xffb7d700` (the function at `0xffb30330` that an earlier reading cited is `pcibr_bus_fixup`, the PIC one). It sets the same 64 KiB I/O base (record `+0x10`) and 1 MiB legacy memory base (`+0x18`), and also maps three memory windows
+  5.04 has a TIOCA fix-up, `tioca_bus_fixup` at `10.54@0xffb7d700` (`0xffb30330` is `pcibr_bus_fixup`, the PIC one, not the TIOCA routine). It sets the same 64 KiB I/O base (record `+0x10`) and 1 MiB legacy memory base (`+0x18`), and also maps three memory windows
   up front: PCI `0x100000` to `0x3fffffff`, `0x40000000` to `0x7fffffff` and `0x80000000` to `0xbfffffff`. 4.65 has no such windows. Both builds still map each BAR in `pciio_device_setup` (4.65 `0xffb3a2f0`; 5.04 `0xffb3ef90`, whose three PIO-map calls are at `0xffb3f1bc`, `0xffb3f31c` and `0xffb3f54c`).
   Effect on the records (inferred): `0x02000056` has no field for the windows, so its fields and sizes are unchanged; the addresses chosen for the legacy bases come from the PIO allocator and were not compared. The windows may change the PIO address words `0x02000057`
   returns, and a BAR above `0xbfffffff` has no 5.04 window (the BAR pool reaches `0xffffffff`); neither was traced (unknown). `tioca_space_to_xtalk` (`10.15@0xffb6dcb0`, identical in 5.04 at `0xffb7de00`) maps TIOCA legacy memory (spaces 4 to 6) to window offset `0x8000000`
   when the range ends below 128 MiB, and refuses it (returns 0) when the offset field (bits 31:24) of the window control register at TIOCA base `+0x8` is non-zero; otherwise `0x40000000`. I/O maps to `0x3000000`, config to `0x1000000` (config limit 0xff), and a BAR (spaces 8 to 13) to its assigned PCI address plus
   `0x40000000` for memory. The kernel's 1 MiB root window equals the legacy memory size (inferred as the origin of the kernel's constant; the Linux side is the other section).
 - *`0x02000057` (established).* `10.15@0xffb39670` and `10.54@0xffb3dbc0` are the same code. They find the device record by segment, bus and devfn, and rewrite quadword 7 as device and function bits, the parent bus number at bits 39:32 and the first argument shifted left 40 (the segment per the SAL README's call
-  description; the earlier reading said the NASID, and the code shows only "first argument"). They copy 12 quadwords to the device buffer and, when quadword 11 (the interrupt record) is non-null, 10 quadwords from it to the interrupt buffer, and return 0.
+  description; the code shows only "first argument", not the NASID). They copy 12 quadwords to the device buffer and, when quadword 11 (the interrupt record) is non-null, 10 quadwords from it to the interrupt buffer, and return 0.
   `pciio_device_setup` (`10.15@0xffb3a2f0`, "pciio_pio_addr: win %d is in space %s") fills the first seven: quadwords 0 to 5 are the PIO addresses of BAR 0 to 5 (PIO map of space `8 + i`, I/O BARs first, then memory BARs), and quadword 6 is the expansion ROM (space 1).
   The per-BAR table (type at `+0xa0`, flags `+0xa4`, PCI address `+0xa8`, size `+0xb0`, stride `0x38`) lies outside the copy, so no PCI address, size or flag is returned (established).
 - *Where BAR values come from (established).* Not a copy of config space. `tioca_pci_init` (`10.15@0xffb6b4c0`, `10.54@0xffb7a680`, same pool constants) builds three first-fit pools per TIOCA:
@@ -836,23 +836,21 @@ Still wanted from a ProPack image; a listing of these would settle most of the u
 
 The open questions are in [questions/prism-open.md](../../questions/prism-open.md).
 
-## Review
+## Source checks
 
-Independent review, 2026-11-14, by a reviewer who wrote none of these pages. Reviewed chips revision a399d6d (pages from ee45651 and a399d6d). Sources: the SGI printed manuals, printed pages; Linux v5.3 single files from raw.githubusercontent.com, `arch/ia64/include/asm/sn/{tioca.h,pcibus_provider_defs.h}`, `arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/sn/kernel/setup.c`, `drivers/char/agp/{sgi-agp.c,Kconfig}`; public github.com/jamesbraid/voyager `README.md`, `devices/README.md`, `questions/open-questions.md`.
+Checked against the printed pages, and matching unless listed under open items. Linux v5.3 single files were read from the raw tree: `arch/ia64/include/asm/sn/{tioca.h,pcibus_provider_defs.h}`, `arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/sn/kernel/setup.c`, `drivers/char/agp/{sgi-agp.c,Kconfig}`. The public voyager repository's README, devices README and open questions were read for the carry-over section.
 
-Checks, all confirmed unless listed under findings:
-- Document identities and dates from each record of revision: 007-4701-003 and -004 (Oct 2004, Feb 2005, May 2005 with the FireGL X3-256 card and no L2 text, Oct 2005 ProPack 4 SP2), 007-4772-001 (Apr 2005) and -002 (Oct 2005), 007-4774-001 (May 2005) and -002 (Oct 2005), 007-4602-003 (Jul 2005 adds Prism), 007-3938-004 (p.iii adds the Prism). The 22 and 26 page offsets (007-4774-001 PDF 86 is printed p.60; 007-4772 PDF 7 is vii).
-- Smallest configurations: 007-4701-003 p.28 ("two-module system with two graphics pipes, up to 48 GB, 4 PCI/PCI-X slots"), Table 3-1 (p.60: 1 compute, 1 graphics, 4 processors, 2 GB, one SATA disk) and Table 3-2 (p.61: 8 GB, 8 to 16 processors). The deskside floor (one or two processors, one optional second pipe) matches 007-4772-001 p.7 and the page's own caveat that no SKU is named.
-- "SHUB 1.2" and "IP57 Node Card": 007-4774-001 Figure 3-3 (PDF 86, printed p.60) prints "SHUB 1.2" four times and "IP57 Node Card" four times, with `XIO` and `NI0/NI1` labels; the page grades the label as the figure's text and the generation as unknown, and records the conflict with the NUMAlink-4 text instead of resolving it. Right.
-- Board names FireGL X2PRO-256 and X3-256 are as printed; the page claims no GPU part as established (R420 and R350 are labelled external, not SGI evidence, unknown or inferred). Right.
-- TIOCA against v5.3: `TIOCA_PART_NUM 0xE020`, `TIOCA_MFGR_NUM 0x24`, `TIOCA_REV_A 1`; `PCIIO_ASIC_TYPE_TIOCA 4`; `CA_APERATURE_BASE 0x80000000` and size = `CA_AGP_MAPPED_SIZE + CA_PCI32_MAPPED_SIZE`, both `0x40000000` with the header comments saying "2GB" (the page's remark is right); 4 KiB or 16 KiB GART pages; GART prefetch disabled with the SGI bug number in the comment; AGP mode word `(0x7D<<24)|(1<<9)|(1<<5)|(1<<4)|(1<<3)|2` with "8x transfer only"; `is_shub1() && sn_sal_rev() < 0x0406` with the "4.06 or greater" message, so SHub 2 is skipped; `ca_closest_nasid`; PCDP scan comment in `setup.c`.
-- voyager statements against the three public pages: R300 on the X1, R350 on the X2, subsystem pair `1002:0152` inferred, "sg2 names the family", aperture words set to size 0 and base -1, 256 MB split 128/128 for the X2.
+- Document identities and dates from each record of revision: 007-4701-003 and -004 (Oct 2004, Feb 2005, May 2005 with the FireGL X3-256 card and no L2 text, Oct 2005 with ProPack 4 SP2); 007-4772-001 (Apr 2005) and -002 (Oct 2005); 007-4774-001 (May 2005) and -002 (Oct 2005); 007-4602-003 (Jul 2005, adds Prism); 007-3938-004 (p.iii, adds Prism). The page offsets are 22 and 26: 007-4774-001 PDF p.86 is printed p.60, and 007-4772 PDF p.7 is vii.
+- The 007-4772-002 deskside row: the record of revision gives only ProPack 4 SP2 for -002; the contents list the diagnostics and XF86Config chapters.
+- Smallest configurations: 007-4701-003 p.28 ("two-module system with two graphics pipes, up to 48 GB, 4 PCI/PCI-X slots"); Table 3-1 (p.60: one compute, one graphics, 4 processors, 2 GB, one SATA disk); Table 3-2 (p.61: 8 GB, 8 to 16 processors). The deskside floor (one or two processors, one optional second pipe) matches 007-4772-001 p.7. The page names no SKU.
+- "SHUB 1.2" and "IP57 Node Card": 007-4774-001 Figure 3-3 (PDF p.86, printed p.60) prints "SHUB 1.2" four times and "IP57 Node Card" four times, with `XIO` and `NI0`/`NI1` labels. The page grades the label as the figure's text and the generation as unknown, and it records the conflict with the NUMAlink-4 text instead of resolving it.
+- Board names FireGL X2PRO-256 and X3-256 are as printed. The page claims no GPU part as established; R420 and R350 are labelled external, not SGI evidence, and unknown or inferred.
+- TIOCA against v5.3: `TIOCA_PART_NUM 0xE020`, `TIOCA_MFGR_NUM 0x24`, `TIOCA_REV_A 1`; `PCIIO_ASIC_TYPE_TIOCA 4`; `CA_APERATURE_BASE 0x80000000` with size `CA_AGP_MAPPED_SIZE + CA_PCI32_MAPPED_SIZE`, both `0x40000000`, and the header comments say "2GB"; 4 KiB or 16 KiB GART pages; GART prefetch disabled, with the SGI bug number in the comment; AGP mode word `(0x7D<<24)|(1<<9)|(1<<5)|(1<<4)|(1<<3)|2` with "8x transfer only"; `is_shub1() && sn_sal_rev() < 0x0406` with the "4.06 or greater" message, so SHub 2 is skipped; `ca_closest_nasid`; the PCDP scan comment in `setup.c`.
+- voyager statements against the public pages: R300 on the X1, R350 on the X2, subsystem pair `1002:0152` inferred, "sg2 names the family", aperture words set to size 0 and base -1, and 256 MB split 128/128 for the X2. voyager's README also lists IRIX software; its source is not cited. voyager's boards sit behind a PIC- or XBridge-fronted slot, which voyager leaves open.
 
-Findings:
-1. Mechanical, fixed: the held-PDF path pattern is wrong for 007-3938 (it is under `manuals/3000`, not `4000`); the -002 deskside row said the revision "adds" a diagnostics and XF86Config chapter, but the record of revision says only ProPack 4 SP2 (the contents do list the chapters), so the row now says that.
-2. Mechanical, fixed: the voyager section said voyager "reads only" binaries, radeon drivers and AMD references; its README also lists IRIX software (source not cited). It also said voyager's boards sit behind a PIC-fronted slot; voyager's open question says PIC against XBridge is unsettled (a PIC is established only as a case the IRIX kernel handles). The page now says PIC or XBridge, left open.
-3. Not edited: `drivers/char/agp/sgi-agp.c` and its Kconfig sit outside the platform-code trees the evidence order ranks first, yet the AGP 8x-only statement is graded established. The SN2 README's recorded decision keeps the equivalent IOC4 driver rows established, so this follows precedent; the owner can relabel.
-4. Not edited: the Team module count. Table 3-2 allows 1 compute plus 2 graphics (three modules) up to 5 plus 4 (nine), while the cabling text (p.65) says four to eight modules; prism-power-team.md quotes the text only.
-5. Not checked: the 2005 mailing-list message ids and dates for the TIOCA patch series, the parts-index line numbers, the Prism XL page, 007-4663-002, 007-4784, 007-4796 (titles only) and the ATI external listings. Those statements stay as the author graded them (the external ones are not evidence).
+Open:
 
-Cleared scope: document identities and dates, the revision history, configuration limits, the SHub-label handling, board names, every v5.3 TIOCA statement, the firmware requirement, and the voyager carry-over after the fixes above. Not cleared: the parts-index and mailing-list citations (finding 5).
+- `drivers/char/agp/sgi-agp.c` and its Kconfig sit outside the platform-code trees the evidence order ranks first, yet the AGP 8x-only statement is graded established. This follows the SN2 README's IOC4 precedent. The owner may relabel it.
+- The Team module count: Table 3-2 allows 1 compute plus 2 graphics (three modules) up to 5 plus 4 (nine), while the cabling text (p.65) says four to eight modules. [prism-power-team.md](prism-power-team.md) quotes the text only.
+- Not checked: the 2005 mailing-list message ids and dates for the TIOCA patch series; the parts-index line numbers; the Prism XL page; 007-4663-002, 007-4784 and 007-4796 (titles only); and the ATI external listings. Those statements stay as the author graded them. The external ones are not evidence.
+- The parts-index and mailing-list citations are not yet checked.

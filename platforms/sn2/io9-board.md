@@ -28,7 +28,7 @@ Sources:
 | Question | Answer | Grade |
 |---|---|---|
 | Card | IO9, the optional base I/O card of the Altix 350 (the earlier machine), in bus 1 slot 1, the bottom slot, of the lowest base module. One per module. | established (`-002` p.112, p.114; `-001` p.105) |
-| Chips | An IOC4 (`10a9:100a`), a QLogic ISP 12160 Ultra3 SCSI host adapter (`1077:1216`) and a Broadcom BCM5701 gigabit Ethernet controller (`14e4:1645`) | IOC4 and ISP 12160 on the IO9: established (the Linux `ioc4_variant` rule in SGI's `ioc4.c`, graded as in the [SN2 README review](README.md)), with the Origin 350 capture as a sibling; BCM5701 on the Altix IO9: inferred |
+| Chips | An IOC4 (`10a9:100a`), a QLogic ISP 12160 Ultra3 SCSI host adapter (`1077:1216`) and a Broadcom BCM5701 gigabit Ethernet controller (`14e4:1645`) | IOC4 and ISP 12160 on the IO9: established (the Linux `ioc4_variant` rule in SGI's `ioc4.c`, graded as in the [SN2 README](README.md)), with the Origin 350 capture as a sibling; BCM5701 on the Altix IO9: inferred |
 | External connectors | One external VHDCI 68-pin SCSI connector, one 10/100/1000BaseT Ethernet connector, and the RTO and RTI real-time interrupt connectors | established (`-002` p.114) |
 | Internal storage | Ultra3 SCSI disks, one or two, up to 160 MB/s, on the module's left front | established (`-002` p.115); `-001` p.71 gives SCSI disks for the Altix 350 but no transfer rate |
 | DVD-ROM | One IDE channel from the IOC4 for the DVD (`-002` p.114). The DVD requires a base I/O card (`-002` p.115). | established |
@@ -136,14 +136,14 @@ repository's hardware rules.
   DVD belong to the IO9. `-002` adds the IO10 and says the DVD needs "a base I/O card" in general.
 - The Origin 350 is a sibling product. Its IO9 supplies the chip identity used here, and its PCI numbering is not the Altix's.
 
-## Review
+## Source checks
 
-Independent review, 2026-11-21, by a reviewer who wrote none of these pages. Reviewed chips commits bff4d94, b2e30a2 and 80f1819.
+Checked against 007-4660-002 pp.112 to 122, 007-4660-001 pp.71 and 105, Linux v2.6.18 `ioc4.c`, `ioc4_serial.c`, `pci_ids.h`, `qla1280.c` and `tg3.c`, and `questions/ip35-io9-pci-wiring.md`.
 
-Checked against 007-4660-002 pp.112 to 122, 007-4660-001 pp.71 and 105, Linux v2.6.18 `ioc4.c`, `ioc4_serial.c`, `pci_ids.h`,
-`qla1280.c`, `tg3.c`, and `questions/ip35-io9-pci-wiring.md`.
+- Connectors, IOC4 features, disks, DVD, slot, the `ioc4_variant` rule, PCI ids and table line numbers: matching. The Origin 350 capture is not re-derived here; it is quoted from the question page.
+- The serial row cites -002 p.119, which labels the multi-port serial connector "IO10 only".
+- Grades use the three ratings in AGENTS.md. Sibling captures are inferred for the Altix.
 
-- Connectors, IOC4 features, disks, DVD, slot, `ioc4_variant` rule, PCI ids and table line numbers: confirmed. The Origin 350
-  capture was not re-derived; it is quoted from the question page.
-- **Fixed.** The serial row now cites `-002` p.119, which labels the multi-port serial connector "IO10 only".
-- **Fixed.** Labels moved to the three-rating set of chips AGENTS.md; sibling captures are inferred for the Altix.
+Open:
+
+- The Origin 350 IO9 capture is not re-derived here. Its logical numbers are read by the question page.

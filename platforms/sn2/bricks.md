@@ -143,37 +143,27 @@ That reading is **inferred**.
 See [../../questions/altix-brick-identity.md](../../questions/altix-brick-identity.md) for the type characters, the
 EEPROM and the KLCONFIG contents.
 
-## Review
+## Source checks
 
-Independent review of this page, [brick-identity.md](brick-identity.md) and the question page. Checked 45 facts. Linux
-facts against `module.h`, `l1.h`, `klconfig.h`, `geo.h`, `klconflib.c`, `setup.c`, `io_common.c`, `io_init.c`,
-`sn_sal.h`, `sn_hwperf.[ch]`, `arch.h` and `tiocx.c` at v5.3, and `module.h` and `l1.h` at v2.6.12. Manual claims
-against the printed pages of `007-4579-001`, `007-4377-002` and `007-4660-002`. No binary was read, because the pages
-make no binary claim, so no Ghidra check applied.
+Checked 45 facts. Linux facts were checked against `module.h`, `l1.h`, `klconfig.h`, `geo.h`, `klconflib.c`, `setup.c`, `io_common.c`, `io_init.c`, `sn_sal.h`, `sn_hwperf.[ch]`, `arch.h` and `tiocx.c` at v5.3, and `module.h` and `l1.h` at v2.6.12. Manual claims were checked against the printed pages of `007-4579-001`, `007-4377-002` and `007-4660-002`. No binary was read, so no Ghidra check applied.
 
-**Confirmed.** Module id bit layout; brick-type constants 0 to 17 and the `brick_types` string order; no reader of
-`brick_types`; fold table in `format_module_id`; the L1 type codes in the table (except as fixed below);
-the 0x2b, 0x7a codes and the missing DAYTONA, 1932, 191010 codes in v2.6.12; `kl_config_hdr_t` layout (offset at byte
-20, 112 bytes); board classes and kinds; 24 component slots and 32-byte name; `build_cnode_tables` behaviour with no
-emptiness test and the NULL-header `BUG_ON`; all SAL call numbers and the `GET_SN_INFO` bit fields; geoid structure,
-`sn_generate_path` format with no fold, hwperf location formats and name matches, ENUM_OBJECTS op 12; odd NASID is a
-TIO; the M-brick comments in `arch.h` and `setup.c`. Manual: C-brick contents, rear panel, front panel and 1.6 and
-1.2 GB/s links; options of 0 or 4 processors and 8 to 32 DIMMs; CR-brick internals (two NL4 routers, eight Dnet
-connectors, XIO from nodes 1 and 3, p.72); R-brick ports and USB hub; IX-brick XIO 10 and 11 and dual-port option;
-power bay counts; 350 SHub block list, interface board contents, CMPX riser and serial ID EEPROM.
+Matching: module id bit layout; brick-type constants 0 to 17 and the `brick_types` string order; no reader of `brick_types`; fold table in `format_module_id`; the L1 type codes in the table; the 0x2b and 0x7a codes, and the absence of the DAYTONA, 1932 and 191010 codes in v2.6.12; `kl_config_hdr_t` layout (offset at byte 20, 112 bytes); board classes and kinds; 24 component slots and a 32-byte name; `build_cnode_tables` behaviour, with no emptiness test and the NULL-header `BUG_ON`; all SAL call numbers and the `GET_SN_INFO` bit fields; geoid structure, `sn_generate_path` format with no fold, hwperf location formats and name matches, ENUM_OBJECTS op 12; odd NASID is a TIO; the M-brick comments in `arch.h` and `setup.c`.
 
-**Mechanical fixes made.**
-- C-brick heartbeat LEDs are four in total, a pair per node, not four pairs (p.105).
-- The rack class digit is from the `module.h` comment; the guide does not state it.
-- The `l1.h` characters for 0x2c and 0x2e are `,` and `.`; the header comments print them swapped.
+Manual: C-brick contents, rear panel, front panel and 1.6 and 1.2 GB/s links; options of 0 or 4 processors and 8 to 32 DIMMs; CR-brick internals (two NL4 routers, eight Dnet connectors, XIO from nodes 1 and 3, p.72); R-brick ports and USB hub; IX-brick XIO 10 and 11 and dual-port option; power bay counts; 350 SHub block list, interface board contents, CMPX riser and serial ID EEPROM.
+
+Corrections, stated as the facts now on the page:
+
+- C-brick heartbeat LEDs: four in total, a pair per node, not four pairs (p.105).
+- The rack class digit comes from the `module.h` comment. No guide states it.
+- In `l1.h`, the characters for 0x2c and 0x2e are `,` and `.`. The header comments print them swapped.
 - TIOCX tests the board code `L1_BOARDTYPE_DAYTONA` (0x0800), not the brick code 0x7a.
-- The kernel does not read `brd_geoid` in the files read; it uses type, NASID and next offset.
-- Altix 350 rear labels filled in for the base module (Figure 3-8); the CPU expansion module's lack of PCI regraded
-  to inferred, since Figure 4-6 prints PCI 1 to 4.
+- The kernel does not read `brd_geoid` in the files read. It uses type, NASID and the next offset.
+- Altix 350 rear labels for the base module are from Figure 3-8. The CPU expansion module's lack of PCI is inferred, since its Figure 4-6 prints PCI 1 to 4.
 
-**Findings not fixed.** None that change meaning. The router-ASIC generation per brick and the CR-brick type character
-remain open, correctly.
+Open:
 
-**Cleared scope.** The module id, L1 code, KLCONFIG and SAL tables and the C-brick, CR-brick, R-brick and IX/PX
-summaries. Not cleared: the 350 CPU expansion PCI statement beyond inferred; the IX/PX PIC-per-bus layout, which was not
-re-read; Bx2 IX/PX pages 76 to 96.
+- The router-ASIC generation per brick.
+- The CR-brick type character.
+- The 350 CPU expansion module's PCI statement, which stays inferred.
+- The IX and PX PIC-per-bus layout, not re-read.
+- Bx2 IX and PX pages 76 to 96, not checked.

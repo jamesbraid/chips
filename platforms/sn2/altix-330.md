@@ -24,7 +24,7 @@ p.80 (power supply) and the console note, `007-4805-001`. Printed page = PDF pag
 - Base I/O is on the node board, not on a card: the base module has "factory-installed disk drive(s), base I/O, and
   memory" (p.70). Figure 3-4 (p.76) labels an LSI SAS/SATA controller, a Broadcom dual GigE, a NEC USB host controller, a
   Silicon Image PCI-to-IDE bridge for the DVD-ROM, a PIC, a 133 MHz PCI-X bus and 66 MHz and 33 MHz PCI buses. The picture
-  matches these labels (checked 2026-11-21; the drawn label reads "Silcon Image"). The 133 MHz PCI-X bus (B0) carries the
+  matches these labels (the drawn label reads "Silcon Image"). The 133 MHz PCI-X bus (B0) carries the
   internal PCI-X slot and the LSI controller. The 66 MHz PCI bus (B1) carries the Broadcom and two PCI bridges. One bridge
   leads to a 33 MHz segment with the NEC USB host controller, the other to a 33 MHz segment with the Silicon Image bridge
   that feeds the DVD-ROM. The contents list no riser card and no add-in base I/O card.
@@ -82,61 +82,25 @@ Searches that found no part number or capture for these chips:
 - Held evidence: `sn2-holdings-inventory-20261114.md` and `sn2-bringup-material-20261114.md` name no 330 part. A text
   search of the evidence notes for "altix 330" matched notes, not captures; the other matches were not opened.
 
-Open: the Broadcom and NEC parts and IDs. A boot log or `lspci` from a 330 would settle them. Not yet independently
-reviewed.
+Open: the Broadcom and NEC parts and IDs. A boot log or `lspci` from a 330 would settle them. Not yet checked against a
+second source.
 
 The register contracts of these four parts, the evidence behind the Broadcom and NEC guesses and what a model needs
 for Linux to probe each are on [the onboard devices page](altix-330-onboard-devices.md).
 
-## Review
+## Source checks
 
-Independent review, 2026-11-14, by a reviewer who did not write these pages. Reviewed chips revision 15a5a4e (pages as of 54d699c, db2c26d, 939a0d4; manual index 60a97bd).
+Checked against 007-4790-001 printed pages, and matching: p.57 (NUMAlink-4, Super Hub, up to 16 processors in one image); p.58 (module-to-module or single-plane router, up to eight modules, 16 processors); p.70 (one or two processors, up to 16 GB on 4 or 8 DIMMs, one PCI/PCI-X slot with 33 and 66 MHz PCI and 66, 100 and 133 MHz PCI-X, one or two SATA or SAS disks, slim DVD-ROM, one power supply, one NUMAlink-4 port, one USB L1 port, two Ethernet, two USB type A, external SAS/SATA); p.79 (SHub blocks identical to the 350). The contents entry at p.61 was not opened. The 2005 date and contributor page match.
 
-Checks against 007-4790-001 (printed pages): p.57 (NUMAlink-4, Super Hub, up to 16 processors in one image), p.58 (module-to-module or single-plane router, up to eight modules, 16 processors), p.70 (one or two processors, up to 16 GB on 4 or 8 DIMMs, one PCI/PCI-X slot with 33/66 PCI and 66/100/133 PCI-X, one or two SATA or SAS disks, slim DVD-ROM, one power supply, one NUMAlink-4 port, one USB L1 port, two Ethernet, two USB type A, external SAS/SATA), p.79 (SHub blocks identical to the 350): all confirmed. The contents entry at p.61 was not opened. The 2005 date and contributor page confirmed.
+Base I/O and comparison checks, against Figure 3-4 as a picture (PDF p.100, rendered at 130 and 300 dpi) and the text:
 
-Findings:
-1. The comparison table's 350 column uses only the first 350 guide (SCSI through the IO9). The second guide (-002) makes the IO10 (serial ATA) the standard base I/O card, so the "Disks" and "Base I/O" rows are right only for the 2004 machine; the closing line "All established from the two guides" should say that. Not edited (a content change).
-2. The statement that the 350 guide does not number NUMAlink was true only of -001; fixed (mechanical).
-3. "Up to seven others" in the introduction follows from eight modules (p.70) but with one NUMAlink port beyond two modules needs the router (p.58); the Established list says so.
+- Figure 3-4 labels match the base I/O bullet: 133 MHz PCI-X bus B0 runs to the internal PCI-X slot and the LSI SAS/SATA controller; 66 MHz PCI bus B1 runs to the Broadcom dual GigE and two PCI bridges; one bridge leads over a 33 MHz line to the NEC USB host controller, the other over a 33 MHz line to the Silicon Image PCI-to-IDE chip, which connects to the DVD-ROM drive. The label reads "Silcon Image". The figure also labels a 1200 MB/s link between the SHub's II block and the PIC, and "NUMAlink 3/4" on the port; the page records neither.
+- Text: p.47 L2 quote, p.70 base I/O sentence, p.75 eight DIMM slots, p.78 DDR1 SDRAM in groups of four, p.79 "Super Hub (SHub)" with no generation.
+- The 350 column: IP57 in the -001 contents; DDR SDRAM on 4, 8 or 12 DIMMs (-002 printed p.110); the riser with a PIC ASIC (-001 printed p.105); "L2 controller: None to 1" (-001 printed p.71).
+- The "IP67" label is on Figure 3-4 (p.76), not on p.75.
+- The 350 base I/O rows follow each guide: -002 p.112 says the Altix 350 "is available with either the standard IO10 base I/O card or the optional IO9"; IO10 modules "do not support SCSI internal hard drives" and IO9 cards "do not support SATA drives".
 
-Cleared scope: the 330 facts in "What is established" and the NUMAlink wording. Not cleared: the 350 comparison column for the later machine (finding 1).
+Open:
 
-Findings addressed in 9995be1; renewed review needed for the changed claims.
-
-### Renewed review
-
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Checked against the printed pages in our holdings (SGI printed manuals); PDF page = printed page plus the offset noted per document. 
-
-**Checked.** The comparison rows now split the 350 column by guide. 007-4660-002 printed p.112 (PDF page 140): the Altix 350 "is available with either the standard IO10 base I/O card or the optional IO9"; IO10 modules "do not support SCSI internal hard drives" and IO9 cards "do not support SATA drives". The -001 half (IO9, SCSI) was cleared in the first review (-001 p.104). The closing sentence now names the 330 guide and both 350 guides.
-
-**Findings.** None.
-
-**Cleared:** the 350 comparison rows for both revisions.
-
-### Changes of 2026-11-21
-
-Not reviewed. Changed claims: the sources line, the node-board, memory, base I/O and L2 bullets, and the comparison rows
-for node board, memory, riser and L2. Renewed independent review is needed before these are cleared. The figure's bus
-wiring was reviewed below; the other claims were checked in the review that follows.
-
-### Review of the changes of 2026-11-21
-
-Independent review, 2026-11-21, by a reviewer who wrote none of these pages. Reviewed chips revision 1c3917d. Read
-007-4790-001 printed pp.47, 70, 75, 76, 78 and 79 from the held PDF (PDF index is printed page plus 24); the Altix 350
-guides 007-4660-001 (offset 24) and -002 (offset 28) for the comparison column. Figure 3-4 was viewed as a picture
-(PDF page 100, rendered at 130 and 300 dpi).
-
-Confirmed against the picture: every label the base I/O bullet names. The 133 MHz PCI-X bus B0 runs to the internal
-PCI-X slot and the LSI SAS/SATA controller; the 66 MHz PCI bus B1 runs to the Broadcom dual GigE and to two PCI bridges;
-one bridge leads over a 33 MHz PCI line to the NEC USB host controller, the other over a 33 MHz line to the Silicon
-Image PCI-to-IDE chip, which connects to the DVD-ROM drive. The label reads "Silcon Image". The figure also labels a
-1200 MB/s link between the SHub's II block and the PIC and "NUMAlink 3/4" on the port; the page records neither.
-Confirmed in the text: p.47 L2 quote, p.70 base I/O sentence, p.75 eight DIMM slots, p.78 DDR1 SDRAM and groups of four,
-p.79 "Super Hub (SHub)" with no generation. The 350 column: IP57 in the -001 contents, DDR SDRAM on 4, 8 or 12 DIMMs
-(-002 printed p.110), the riser with a PIC ASIC (-001 printed p.105), "L2 controller: None to 1" (-001 printed p.71).
-
-Corrected: the "IP67" label is on the figure (p.76), not on p.75; a paragraph under the comparison table still said the
-chips were read from the text layer only and the picture was unchecked.
-
-Findings: none other. Cleared: the sources line, node-board, memory, base I/O and L2 bullets and the four comparison
-rows.
+- The Broadcom and NEC part numbers and PCI IDs. A boot log or `lspci` from a 330 would settle them.
+- Whether the 330's SHub, PIC and L1 firmware match the 350's.

@@ -150,7 +150,7 @@ image is not held (unknown).
 0. **Serial console without graphics.** Nothing graphical is needed to boot Linux on a Prism (`console=ttySG0`, `radeon` blacklisted);
    a TIOCA with no function behind it is tolerated (an empty vendor read is skipped). This is the Prism machine's baseline, not a
    graphics deliverable.
-1. **Read the EFI's VGA path before modelling anything** (a reading task, no model code). Done 2026-12-04: [the VGA page](../../software/firmware/snprom/efi-vga.md)
+1. **Read the EFI's VGA path before modelling anything** (a reading task, no model code). The reading is on [the VGA page](../../software/firmware/snprom/efi-vga.md)
    decodes `PciVgaMiniPort`/`VgaClass` binding, the BIOS-emulator contract, `SnSelectVGAConsole`/SAL `0x5d`, `PcdpSetup` and
    `GraphicsConsole`. Result: the EFI does not need the card's ROM run, only a card already in colour text mode (step 3 stays small
    for a device that powers up in text mode).
@@ -168,17 +168,17 @@ image is not held (unknown).
 4. **Linux framebuffer (2D, no acceleration).** `radeon` on R350 or R420 with the ISO kernel's `agpmode=8`: posted card, a BIOS
    (ATOM or COMBIOS) from the ROM, the memory controller (`MC_FB_LOCATION` at MC 0, `AGP_BASE`, `MC_AGP_LOCATION`), CRTC and PLL
    registers, the GART or AGP aperture path through the TIOCA, and the ring/scratch writes `r420_startup` makes. Prerequisites: a
-   Prism ROM image or a defined stand-in for the BIOS tables (an approximation that needs a stated limit and review), voyager's
+   Prism ROM image or a defined stand-in for the BIOS tables (an approximation that needs a stated limit and an independent check), voyager's
    display and CP register pages, and for R420 the delta list. Whether `radeon` shows a display with a non-executing CP is read
    only as code (`r420_init` tolerates a failed startup); not tested.
 5. **3D engine.** The R300-family reference engine from voyager's contract, the R350 first (`R300_cp.bin`), then the R420 delta. Prerequisites:
    the engine itself, the soft-float and shader-arithmetic decisions (unknown: the R3xx shader rounding is not specified by any
-   document held), the AGP/GART chip path, and fglrx behaviour if era-correct software is wanted (closed, unread). Mesa's `r300_dri.so`
+   document held), the AGP/GART chip path, and fglrx behaviour if era-correct software is wanted (not read). Mesa's `r300_dri.so`
    on the ISO is the only guest that exercises it today.
 
 Booting the Altix 330, Altix 350 and a Prism needs none of steps 2 to 5; step 1 is the only one that could change what the PROM requires.
 
-## 6. Reading of 2026-12-04: the contract for one pipe, in four pages
+## 6. The contract for one pipe, in four pages
 
 - **EFI VGA path** ([VGA page](../../software/firmware/snprom/efi-vga.md)): GOP absent, UGA GUIDs present but no producer; the EFI shows an
   80x25 text console through `PciVgaMiniPort` and `VgaClass` on a class `0x030000` function with I/O and memory decode on, and never

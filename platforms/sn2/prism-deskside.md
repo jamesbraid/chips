@@ -58,37 +58,19 @@ command goes to the PROM (-001 p.13; -002 p.14). It states no PCI interrupt rout
 
 Not covered: the maintenance chapter (pp.35 to 89), the cooling and power sections, and the -002 regulatory chapters.
 
-## Review
+## Source checks
 
-Independent review, 2026-11-14, by a reviewer who did not write these pages. Reviewed chips revision 15a5a4e (pages as of 54d699c, db2c26d, 939a0d4; manual index 60a97bd).
+Checked against 007-4772-001 printed pages, and matching: p.7 (rear panel: base I/O card, static daughter card with USB, DB-9, `IS IN` and `IS REPEAT`; "one or (optionally) two graphics boards (pipes)"; AGP-5 and AGP-6 on the Figure 1-4 rear view); p.20 (four to twelve DIMMs, 2 to 24 GB, DDR SDRAM, groups of four); p.21 (group 0 required; DIMMs incompatible with the listed earlier machines; base I/O board with IDE, serial ATA, 36-pin MDR serial connector, RTI and RTO "not supported with Linux", Gigabit Ethernet, NVRAM and clock); p.23 (static I/O daughter card: four USB A, L1 diagnostic USB-B, L1 console DB9, IS IN and IS Repeat; the AGP-5 and AGP-6 labels are on this figure); p.25 (two internal disks, disk 1 holds Linux, DVD-ROM bay, graphics slots at centre-rear); p.27 (eight 64-bit PCI-X slots on four buses, up to 133 MHz; bus 1 holds the daughter board and base I/O board).
 
-Checks against 007-4772-001 (printed pages): p.20 (four to twelve DIMMs, 2 to 24 GB, DDR SDRAM, groups of four), p.21 (group 0 required; DIMMs incompatible with the listed earlier machines; base I/O board with IDE, serial ATA, 36-pin MDR serial connector, RTI/RTO "not supported with Linux", Gigabit Ethernet, NVRAM and clock), p.23 (static I/O daughter card: USB A, L1 USB-B, L1 console DB9, IS IN and IS Repeat), p.25 (two internal disks, disk 1 holds Linux, DVD-ROM bay, graphics slots at centre-rear; the AGP-5 and AGP-6 labels are on the p.23 figure), p.27 (eight 64-bit PCI-X slots on four buses, up to 133 MHz, bus 1 holds the daughter board and base I/O board): all confirmed except as noted.
+The slot wording conflicts in the guide. p.21 says "installed in PCI slot 1, (the top PCI slot)". p.27 says "The system's base I/O board always occupies bus 1, slot 1, and the static I/O daughter board is permanently installed in the top slot (bus 1, slot 2)". The page records both and takes bus 1 slot 1.
 
-Findings:
-1. The page cites the daughter-card connector list to p.27; the connector list is on p.23 and p.27 names the connectors only in one sentence ("USB, L1 USB, serial console, and Image Sync"). Add p.23 (not edited, harmless).
-2. The guide is inconsistent about the base I/O slot: p.21 says "PCI slot 1, (the top PCI slot)" while p.27 puts the daughter board in the top slot (bus 1 slot 2) and the base I/O board in bus 1 slot 1. The page repeats "top slot (bus 1 slot 1)"; this is the guide's own wording conflict and should be noted wherever slot order is stated.
-3. No chip claim: the TIOCA inference for AGP is correctly marked inferred.
+Record of revision: -001 April 2005; -002 October 2005, ProPack 4 SP2. The -002 contents list diagnostics from p.116 and XF86Config changes from p.122.
 
-Cleared scope: all board, slot and memory facts above. Not cleared: the slot-order wording (finding 2).
+### Prism additions checks
 
-Findings addressed in 9995be1; renewed review needed for the changed claims.
+Checked against Linux v5.3 `arch/ia64/include/asm/sn/tioca.h` and `pcibus_provider_defs.h`, `arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/sn/kernel/setup.c` and `drivers/char/agp/{sgi-agp.c,Kconfig}`, and the public voyager repository's README, devices README and open questions. The Itanium 2 inference is marked inferred. The TIOCA wiring of AGP-5 and AGP-6 and the PIC question are unknown.
 
-### Renewed review
+Open:
 
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Checked against the printed pages in our holdings (SGI printed manuals); PDF page = printed page plus the offset noted per document. 
-
-**Checked.** 007-4772-001 (PDF page = printed page + 22). p.21 (PDF 43): "installed in PCI slot 1, (the top PCI slot)". p.27 (PDF 49): "The system's base I/O board always occupies bus 1, slot 1, and the static I/O daughter board is permanently installed in the top slot (bus 1, slot 2)". The page records both and takes bus 1 slot 1; right. p.23 (PDF 45): the daughter-card connector list (four USB A, L1 diagnostic USB-B, L1 console DB9, IS IN and IS Repeat). The page now cites pp.23, 27. Right.
-
-**Findings.** None.
-
-**Cleared:** the slot conflict note and the connector citation.
-
-### Review of the Prism additions
-
-Independent review, 2026-11-14, by a reviewer who wrote none of these pages. Reviewed chips revision a399d6d (pages from ee45651 and a399d6d). Sources: the SGI printed manuals, printed pages; Linux v5.3 single files from raw.githubusercontent.com, `arch/ia64/include/asm/sn/{tioca.h,pcibus_provider_defs.h}`, `arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/sn/kernel/setup.c`, `drivers/char/agp/{sgi-agp.c,Kconfig}`; public github.com/jamesbraid/voyager `README.md`, `devices/README.md`, `questions/open-questions.md`.
-
-Checks: 007-4772-001 p.7 (rear panel: base I/O card, static daughter card with USB, DB-9 and `IS IN` and `IS REPEAT`, "one or (optionally) two graphics boards (pipes)", AGP-5 and AGP-6 on the Figure 1-4 rear view); the record of revision (-001 April 2005, -002 October 2005, ProPack 4 SP2) and the -002 contents (diagnostics from p.116 and XF86Config changes from p.122). The processor, NUMAlink-absence, AGP 4X/8X (p.26), compositor (p.10) and ImageSync (p.19) statements were not re-read page by page beyond p.7; they rest on the earlier review of -001. The Itanium-2 inference is marked inferred.
-
-Findings: none needing edits. The TIOCA wiring of AGP-5 and AGP-6 and the PIC question are left unknown, as they should be.
-
-Cleared scope: the rear-panel, graphics-pipe-count and revision statements and the TIOCA cross-reference. Not cleared: the p.17 to p.33 processor, AGP and display statements until re-read.
+- The processor, NUMAlink-absence, AGP 4X/8X (p.26), compositor (p.10) and ImageSync (p.19) statements rest on the -001 reading and were not re-read page by page beyond p.7.
+- The processor, AGP and display statements on pp.17 to 33 are not yet re-read.

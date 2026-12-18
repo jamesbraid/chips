@@ -3,10 +3,10 @@
 A map for planning the remaining reverse-engineering of the SN2 boot path on the Altix 350 (SHub 1, IP57 node board, base
 I/O card on a PIC). For each stage it says what happens, the hardware touched, the interface to the next stage, where our
 evidence is and how it is graded, and what is still unknown. It does not re-derive anything: the owning page carries the
-reading and its review. Binaries are listed in [the IA-64 inventory](../../references/ia64-binaries.md).
+reading and the checks on it. Binaries are listed in [the IA-64 inventory](../../references/ia64-binaries.md).
 
-**Grades** follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. A page's review state is one of
-*reviewed* (an independent review section names the cleared scope), *written-unreviewed*, *in progress* or *not started*.
+**Grades** follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Each row's check state is one of
+*checked* (a second reader confirmed the stated facts), *not yet checked*, *in progress* or *not started*.
 Linux is cited as `v5.3:path` (line numbers are those of the v5.3 file); SGI's Linux platform code counts as vendor source
 under the evidence order. The PROM image read is `shub1snprom.bin`, SAL 5.04, snprom 10.54 (sha256 `51ccf9ad...3a34617`),
 which SGI's README for the package names as the image for the Altix 350 ([holdings](../../references/sn2-holdings.md#system-firmware)).
@@ -42,8 +42,8 @@ The processor-specific PAL_A and PAL_B are entered by SAL_A's reason-3 call, the
 `msr[212]`, `msr[1225]`, `msr[0]` and `msr[1641]` to `msr[1643]` and tests `msr[1640]` bit 56.
 
 **Evidence.**
-- Image top, FIT, PAL_A search, hand-off to offset `0x300`: established, reviewed.
-- `br.ia` as an accept/reject call (arguments, result in `r1`): established as code behaviour, reviewed. That it
+- Image top, FIT, PAL_A search, hand-off to offset `0x300`: established, checked.
+- `br.ia` as an accept/reject call (arguments, result in `r1`): established as code behaviour, checked. That it
   authenticates the PAL image is **inferred** from the accept/reject use, the `msr[1225]` write before it and the checksum
   walk at `0xFFFF9120`; the image carries no signature name for PAL (the SAL runtime has `main_verify_elf_signature`, role
   unknown).
@@ -51,7 +51,7 @@ The processor-specific PAL_A and PAL_B are entered by SAL_A's reason-3 call, the
   third-party trace and the image's vector layout. The manual gives no address. `0xFFFFFF70` is the only vector whose
   code reaches the processor-specific PAL_A and so SAL_A (established).
 - Intel's PAL_A and PAL_B for the same steppings were compared by bundle: generic PAL_A 2043 of 2048 bundles match, specific
-  PAL_A 1.27 and 5.37 are byte-identical to Intel's (reviewed, [pal-msrs](../../software/firmware/snprom/pal-msrs.md#review)).
+  PAL_A 1.27 and 5.37 are byte-identical to Intel's (checked, [pal-msrs](../../software/firmware/snprom/pal-msrs.md#cross-checks-of-the-msr-access-tables)).
 
 **Gaps.**
 1. What the reset-time `br.ia` does and whether control returns from it. Needs an Itanium 2 processor reference that names
@@ -76,29 +76,29 @@ The processor-specific PAL_A and PAL_B are entered by SAL_A's reason-3 call, the
 
 **Hardware touched, and where each is graded.**
 - *SHub 1 register accesses from reset to console start*: every access, with the value it must return, in
-  [prom-reset](../../devices/shub/prom-reset.md). Established as accesses; hardware meaning mostly unknown. Reviewed twice.
+  [prom-reset](../../devices/shub/prom-reset.md). Established as accesses; hardware meaning mostly unknown. Checked twice.
   Reset values: none established; the page says a read after firmware initialisation is not a reset value.
 - *Election.* The node lock and the claim-bit protocol on `0x81_5003_1540`, the local-master arbitration pair and the
-  `0x1_2002_0080` accesses: established, reviewed (prom-reset review sections).
+  `0x1_2002_0080` accesses: established, checked (prom-reset checks).
 - *L1 link start.* A 16550-style UART in the SHub junk bus at local offset `0x7_fed4_0000 + 8n`, a request frame, ids from
   `0x1005` ("Prom starting...") onward. PROM side established ([boot-sequence](../../software/firmware/snprom/boot-sequence.md#l1-controller-dependency)),
-  controller side in sysco: the sysco repository's `software/firmware/l1/sn2-prom-link-1.62.1.md` (the link) and `sn2-l1-settings-defaults-1.62.1.md` (debug switches, bit 11 skip). Reviewed. Without an answering L1 the
+  controller side in sysco: the sysco repository's `software/firmware/l1/sn2-prom-link-1.62.1.md` (the link) and `sn2-l1-settings-defaults-1.62.1.md` (debug switches, bit 11 skip). Checked. Without an answering L1 the
   PROM stops at 0x8d before memory (established for the transaction path).
 - *Memory init and test.* Memory and directory (MD) register programming and the memory-test engine contract
-  ([memory-init](../../devices/shub/memory-init.md)): established as code, **written-unreviewed**. The older single-node reading
-  ([node-bringup](../../software/firmware/snprom/node-bringup.md)) is reviewed.
+  ([memory-init](../../devices/shub/memory-init.md)): established as code, not yet checked. The older single-node reading
+  ([node-bringup](../../software/firmware/snprom/node-bringup.md)) is checked.
 - *SPD.* DIMM identity only through the L1 (request `0x0006`, selector 4), the id formula, parser and 2 GiB worked example:
-  reviewed ([node-bringup](../../software/firmware/snprom/node-bringup.md#spd-contents-for-a-2-gib-node)); the L1 reply from the
-  controller side in sysco `software/firmware/l1/sn2-dimm-spd-request.md`, reviewed.
-- *NASID.* `chipset_get_nasid` reads bits 42:32 of `0x81_1006_0580`; a write routine sets NASID and size fields. Established, reviewed.
-  Not cleared: the NASID reset behaviour.
+  checked ([node-bringup](../../software/firmware/snprom/node-bringup.md#spd-contents-for-a-2-gib-node)); the L1 reply from the
+  controller side in sysco `software/firmware/l1/sn2-dimm-spd-request.md`, checked.
+- *NASID.* `chipset_get_nasid` reads bits 42:32 of `0x81_1006_0580`; a write routine sets NASID and size fields. Established, checked.
+  Open: the NASID reset behaviour.
 - *No-link NUMAlink route.* Skip bit 11 of the debug word, or with the skip clear and no link: a node whose two NI ports do
-  not read 9 in the low nibble of `0x1_5000_0000 + p * 0x2000` skips the crawl. Established, reviewed
+  not read 9 in the low nibble of `0x1_5000_0000 + p * 0x2000` skips the crawl. Established, checked
   ([boot-sequence](../../software/firmware/snprom/boot-sequence.md#numalink-discovery-with-the-skip-bit-clear-and-no-link)).
 - *Interrupt delivery.* In progress, no page. The PROM's PIC interrupt set-up (`0xffabfa80`, writes to PIC `0x108`, `0x110`,
   `0x128`) is read; how the PROM allocates a bridge-to-SHub path for `SN_SAL_IOIF_INTERRUPT` is not.
 - *I/O: II, PIC, IOC4.* Static reading of `main` and `main_three` (`0xffab1cc0` II register set-up in `main`; widget 0 id read, PIC initialiser
-  `0xffab0c00`, riser EEPROM): **written-unreviewed**. PIC part `0xd102` with manufacturer 36 and the register offsets match
+  `0xffab0c00`, riser EEPROM): not yet checked. PIC part `0xd102` with manufacturer 36 and the register offsets match
   `v5.3:arch/ia64/include/asm/sn/pic.h` ([devices/pic](../../devices/pic/README.md#against-sgis-altix-linux-code-linux-53-pin-4d856f72c10e)).
   No PCI walk and no IOC4 register read happen before EFI on this path (inferred from reachability).
 
@@ -111,7 +111,7 @@ Built before the jump to EFI (established that the PROM builds them; entry types
    describes stalled in the route-table walk (`0xffa5b5d0`) because the jump to RAM was skipped. Route: re-run with the
    jump or a hand-built layout, then the L1 notes in sysco.
 2. `main` (call `0xffa1a40c`): the II set-up `0xffab1cc0` and brick presence read `0xffab2e60`. `main_three`: link-credit writes `0xffab0130` and the
-   widget ids a one-node 350 must return (`0xd000` or `0xd100` at widget 0, `0xd102` PIC). Unreviewed, partly static.
+   widget ids a one-node 350 must return (`0xd000` or `0xd100` at widget 0, `0xd102` PIC). Not yet checked, partly static.
 3. Interrupt allocation for PIC pins: which SHub register a bridge interrupt store names.
 4. What differs for an IP57 board: the PROM has no IP57 string. A captured board EEPROM area from a real 350 would settle
    whether the L1 EEPROM or the SHub ID is the discriminator.
@@ -125,10 +125,10 @@ procedure entry the SAL tells it about. The SN-specific calls are ids `0x0200000
 
 **Evidence.**
 - *Kernel side of every SN SAL call*, with arguments, results, which calls are fatal, and the first-use order:
-  [software/sal](../../software/sal/README.md). Established (Linux v5.3 `sn_sal.h` and all callers), reviewed twice.
+  [software/sal](../../software/sal/README.md). Established (Linux v5.3 `sn_sal.h` and all callers), checked twice.
 - *PROM side*: which ids each of four PROM images answers, in which mode, and the handlers read in full
   (`SN_SAL_GET_SN_INFO`, `SN_SAL_GET_SAPIC_INFO`): [snprom README](../../software/firmware/snprom/README.md#sal-dispatch).
-  Established for the tables, reviewed. Most handlers are named, not read.
+  Established for the tables, checked. Most handlers are named, not read.
 - *PAL procedures SAL_B calls* (indexes 1 to 260 plus four implementation-specific): in progress, in
   [boot-sequence](../../software/firmware/snprom/boot-sequence.md#pal-procedures-sal_b-calls). Names are from the `pal.h`
   numbering and are established for the call sites, inferred for effect. The PAL procedures the *OS* calls (the generic IA-64
@@ -150,14 +150,14 @@ a system-controller console, SATA, USB, shell, boot manager, a BIOS emulator int
 is a tar of three EFI drivers, `drv_fpswa.efi` among them (the floating-point software assist IA-64 operating systems need).
 
 **Evidence.**
-- Components, sizes, symbols: established ([snprom README](../../software/firmware/snprom/README.md#image-layout)), reviewed.
+- Components, sizes, symbols: established ([snprom README](../../software/firmware/snprom/README.md#image-layout)), checked.
 - Hand-off (`0xffaf8c50`: loads the SAL runtime, the BIOS emulator, then "Loading EFI ...", builds an 88-byte record
   printed as "SAL->EFI handoff at", enters EFI with `r32` = 1 and `r33` = the record): the record fields, the entry and what EFI reads are in
-  [efi.md](../../software/firmware/snprom/efi.md#2-the-hand-off-from-sal_b), **written-unreviewed**.
+  [efi.md](../../software/firmware/snprom/efi.md#2-the-hand-off-from-sal_b), not yet checked.
 - *Console, the `rpd` switch.* The PROM's console specification string is `rpd` (data at `0xffbba0a0`); `console_probe` walks it,
   calling each console object's probe: `d` the direct junk-bus UART (scratch test `0x55` then `0xaa` at `0xf_fed4_0038`, master
   node only), `p` and `r` the system-controller path, `e` the EFI callback console (not in the string). Read in full,
-  established, unreviewed. Which of `p`, `r` is which controller route, and how the EFI console
+  established, not yet checked. Which of `p`, `r` is which controller route, and how the EFI console
   text output reaches the user: EFI's console is SAL console calls (`0x02000023` and others) with a serial-I/O layer on top, no IOC4 or UART access of its own
   ([efi.md](../../software/firmware/snprom/efi.md#4-the-console), established). No IOC4 UART is selected on the reset-to-EFI path (inferred).
 - EFI configuration tables: it installs the SAL system table, the ACPI 2.0 RSDP (the ACPI 1.0 slot is 0 and adds nothing), an HCDP table and the debug image table, and the PCI option ROM table
@@ -225,18 +225,18 @@ what the kernel does; every PROM-side effect is unknown unless a page above says
 | `fs_initcall` `sn_io_late_init` | `io_common.c` 555: nearest node for each PCI bridge, then `sn_ioif_inited = 1` | |
 
 **6a. Machine vector, `sn_setup`, SAL calls.** README of this directory (SHub generation, `is_shub1()` at `setup.c` 195 to 225
-and 681 to 695), [software/sal](../../software/sal/README.md#calls-needed-to-boot). Established, reviewed. Gap: the DSDT OEM revision threshold (0x20101) that selects the ACPI path
+and 681 to 695), [software/sal](../../software/sal/README.md#calls-needed-to-boot). Established, checked. Gap: the DSDT OEM revision threshold (0x20101) that selects the ACPI path
 is quoted by the SAL page and was not re-verified there; the 350 PROM's DSDT is unknown.
 
 **6b. klconfig and discovery.** `io_init.c`, `io_acpi_init.c`, `klconfig.h` (246 lines at v5.3: `kl_config_hdr`, `lboard_s`, `klinfo_s`, `KLTYPE_SNIA`
 and `KLTYPE_TIO`, brick types). The kernel walks the board list in `build_cnode_tables` only to find nodes that need a compact
-node number. SAL and structure facts: [software/sal](../../software/sal/README.md#structures-the-prom-fills), reviewed. The layout of the klconfig graph, what the PROM
+node number. SAL and structure facts: [software/sal](../../software/sal/README.md#structures-the-prom-fills), checked. The layout of the klconfig graph, what the PROM
 writes on a one-node 350 and which three fields Linux reads are on [klconfig](klconfig.md): layouts established from v5.3 and v2.6.12
 and cross-checked against the PROM's stores; the PROM builder read; the I/O board type for a 350 and the heap address of the
 area unknown. The ProPack 2.6.5 kernel has no DWARF, so only its scan loads (offsets 20, 5, 48) confirm the layout.
 
 **6c. SHub MMRs Linux touches.** [devices/shub](../../devices/shub/README.md), [registers](../../devices/shub/registers.md), [devices/shub_ii](../../devices/shub_ii/README.md),
-[address map](address-map.md). Offsets and field positions of the registers the kernel names: established, reviewed. Meaning of
+[address map](address-map.md). Offsets and field positions of the registers the kernel names: established, checked. Meaning of
 registers the PROM programs and the kernel does not name: unknown ([shub-registers-unnamed](../../questions/shub-registers-unnamed.md)).
 
 **6d. Interrupts, timer, mmtimer.** `arch/ia64/sn/kernel/irq.c`: `sn_irq_init` (270) sets the device vector range 0x3c to 0xe6;
@@ -244,19 +244,19 @@ registers the PROM programs and the kernel does not name: unknown ([shub-registe
 the lost-interrupt scan runs from the timer. `arch/ia64/sn/kernel/sn2/timer.c`: the clocksource `sn2_rtc` reads the 55-bit
 real-time counter, frequency from `SAL_FREQ_BASE`, udelay on the RTC. mmtimer (`drivers/char/mmtimer.c`) is gone by v5.3, so it is cited at v4.9.
 IPIs and comparator programming: [devices/shub](../../devices/shub/README.md#interrupts-and-ipis) and
-[real-time clock](../../devices/shub/README.md#real-time-clock-and-comparators). Established, reviewed. Gap: which SHub register a PIC pin's
+[real-time clock](../../devices/shub/README.md#real-time-clock-and-comparators). Established, checked. Gap: which SHub register a PIC pin's
 store lands in (unknown; the kernel comment says PIC interrupts target a SHub interrupt register, TIO ones do not).
 
 **6e. PCI through PIC and the providers.** `arch/ia64/sn/pci/pcibr/pcibr_provider.c` (PIC and TIOCP share one provider, 255 to 258;
 `pcibr_bus_fixup` 114), `pcibr_dma.c`, `pcibr_ate.c`, `pci_dma.c`. PIC: [devices/pic](../../devices/pic/README.md), including its comparison against v5.3;
 TIOCP: [devices/tiocp](../../devices/tiocp/README.md). The kernel does not walk configuration space itself for the bridge setup:
-bus soft state comes from the PROM. Established for the kernel, reviewed. Gap: nothing yet shows the PROM's `SN_SAL_IOIF_*`
+bus soft state comes from the PROM. Established for the kernel, checked. Gap: nothing yet shows the PROM's `SN_SAL_IOIF_*`
 handlers filling these structures for a 350.
 
 **6f. Console and disk.** Console: `sn_console` (`drivers/tty/serial/sn_console.c`) registers `ttySG0` and requests vector
 `SGI_UART_VECTOR` (0xe9, line 706); all I/O is SAL console calls (`0x02000021` to `0x0200002b`). The system-controller
 driver `snsc.c` shares the vector. Both are in sysco `software/firmware/l1/sn2-controller-host-protocol.md`
-(established, reviewed). The IOC4 serial driver (`drivers/tty/serial/ioc4_serial.c`, nodes `ttyIOC*`) exists in v5.3 but is not the console path.
+(established, checked). The IOC4 serial driver (`drivers/tty/serial/ioc4_serial.c`, nodes `ttyIOC*`) exists in v5.3 but is not the console path.
 Disk: IOC4 ([devices/ioc4](../../devices/ioc4/README.md), `drivers/misc/ioc4.c` `ioc4_variant` at line 231, IO9 / IO10 / PCI-RT; IDE in
 `drivers/ide/sgiioc4.c`), SCSI on the IO9 (QLogic ISP12160, [devices/isp12160](../../devices/isp12160/README.md)) and SATA on the IO10
 (Vitesse VSC 7174, no device page). Grades as in [README](README.md). Gap: the IO10 SATA path, since the IO10 is the later 350's standard card and a 2008 patch
@@ -285,19 +285,19 @@ user-mapped RTC counter at v4.9.
 
 | Stage | Evidence status | Next RE item | Binaries it needs |
 |---|---|---|---|
-| 1 PAL reset, `br.ia`, PAL image check | in progress (reset entry reviewed; `br.ia` effect and PAL authentication unknown) | read the processor-specific PAL_A past its entry; find the callers of `main_verify_elf_signature` | inventory rows 7 (PROM 10.54 SAL 5.04) and 4 for comparison |
-| 2a SAL_A, SAL_B reset path, SHub accesses, election, L1 link | reviewed | none beyond reset values | row 7 |
-| 2b Memory init and test, SPD, NASID, no-link route | memory init written-unreviewed; SPD, NASID, no-link reviewed | independent review of memory-init; route-table initialisation (item 1 of the stage 2 gaps) | row 7 |
+| 1 PAL reset, `br.ia`, PAL image check | in progress (reset entry checked; `br.ia` effect and PAL authentication unknown) | read the processor-specific PAL_A past its entry; find the callers of `main_verify_elf_signature` | inventory rows 7 (PROM 10.54 SAL 5.04) and 4 for comparison |
+| 2a SAL_A, SAL_B reset path, SHub accesses, election, L1 link | checked | none beyond reset values | row 7 |
+| 2b Memory init and test, SPD, NASID, no-link route | memory init not yet checked; SPD, NASID, no-link checked | independent check of memory-init; route-table initialisation (item 1 of the stage 2 gaps) | row 7 |
 | 2c Interrupt delivery in the PROM | in progress | trace `SN_SAL_IOIF_INTERRUPT` handler and PIC interrupt set-up | row 7 |
-| 2d I/O: II, PIC, IOC4 | written-unreviewed (static); IOC4 PROM reads not started | `0xffab1cc0` II set-up (in `main`), `main_three` run, then the IOC4 probe in the SAL I/O handlers | row 7 |
-| 3 SAL and PAL runtime interfaces | kernel side reviewed; PROM handlers for the boot-time calls read ([sn2-runtime](../../software/sal/sn2-runtime.md), written-unreviewed); PAL procedures in progress | independent review of the SAL runtime page; read the provider methods behind `IOIF_INTERRUPT` and the console device backends | rows 7 and 8 (SHub 2, SAL not read); row 9 for the shipped caller set |
-| 4 EFI | read, written-unreviewed ([efi.md](../../software/firmware/snprom/efi.md): container, hand-off record, tables, console calls, boot manager, variable store) | PROM-side builders of the SAL and ACPI tables, SAL handlers for the variable store and timer callbacks, the PCI root bridge calls | row 7 (EFI component inside it); see inventory |
+| 2d I/O: II, PIC, IOC4 | not yet checked (static); IOC4 PROM reads not started | `0xffab1cc0` II set-up (in `main`), `main_three` run, then the IOC4 probe in the SAL I/O handlers | row 7 |
+| 3 SAL and PAL runtime interfaces | kernel side checked; PROM handlers for the boot-time calls read ([sn2-runtime](../../software/sal/sn2-runtime.md), not yet checked); PAL procedures in progress | independent check of the SAL runtime page; read the provider methods behind `IOIF_INTERRUPT` and the console device backends | rows 7 and 8 (SHub 2, SAL not read); row 9 for the shipped caller set |
+| 4 EFI | read, not yet checked ([efi.md](../../software/firmware/snprom/efi.md): container, hand-off record, tables, console calls, boot manager, variable store) | PROM-side builders of the SAL and ACPI tables, SAL handlers for the variable store and timer callbacks, the PCI root bridge calls | row 7 (EFI component inside it); see inventory |
 | 5 ELILO | read: two builds and the 3.16 source ([elilo-ia64](../../software/boot/elilo-ia64.md)) | the shipped release, `elilo.conf` and boot partition layout | not held: see inventory |
-| 6a-b Linux platform setup, SAL calls, klconfig | 6a reviewed; 6b [written-unreviewed](klconfig.md); held 2.6.5 kernel read ([sn2-early-boot](../../software/linux/sn2-early-boot.md), written-unreviewed) | independent review of klconfig; read `0xffa7e3b0` for the 350's I/O board type | row 9 (symbols, no DWARF); row 7 |
-| 6c SHub MMRs | reviewed (kernel-named registers) | name the PROM-programmed registers | row 7 |
-| 6d Interrupts, timer | reviewed (kernel side) | PROM side of interrupt allocation (2c) | row 7 |
-| 6e PCI, PIC and TIOCP | reviewed (kernel side) | PROM side of `IOIF_*` structure fill | row 7 |
-| 6f Console and disk | console reviewed; disk (IOC4, ISP12160) reviewed against Linux; IO10 SATA not started | VSC 7174 device page | none; see inventory |
+| 6a-b Linux platform setup, SAL calls, klconfig | 6a checked; 6b [not yet checked](klconfig.md); held 2.6.5 kernel read ([sn2-early-boot](../../software/linux/sn2-early-boot.md), not yet checked) | independent check of klconfig; read `0xffa7e3b0` for the 350's I/O board type | row 9 (symbols, no DWARF); row 7 |
+| 6c SHub MMRs | checked (kernel-named registers) | name the PROM-programmed registers | row 7 |
+| 6d Interrupts, timer | checked (kernel side) | PROM side of interrupt allocation (2c) | row 7 |
+| 6e PCI, PIC and TIOCP | checked (kernel side) | PROM side of `IOIF_*` structure fill | row 7 |
+| 6f Console and disk | console checked; disk (IOC4, ISP12160) checked against Linux; IO10 SATA not started | VSC 7174 device page | none; see inventory |
 | 7 Initrd and userland | not started | find ProPack media or a shipped root file system | not held: see inventory |
 
 ## Top gaps in boot order

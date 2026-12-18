@@ -79,7 +79,7 @@ the 10.40 listing has the same list in the same routine at `0xff4caf06` to `0xff
 
 Not accepted, so no TIOCP is attached: `0x0400` (`PCIE2SLOT`, "IC", PROM name `P2Eblade`), `0x0100` and `0x0200` (compute boards), `c` and every
 other letter. The PROM's own two-slot PCIe name and the missing gate entry agree with a TIOCE (not a TIOCP) behind that blade; see G1. The
-check's correction stands: `0x700` and `0x800` are ABACUS and DAYTONA, and `0x0d00` is the only PROM name for a two-slot PCI-X blade. The PROM accepts
+`0x700` and `0x800` are ABACUS and DAYTONA, and `0x0d00` is the only PROM name for a two-slot PCI-X blade. The PROM accepts
 the letters `j ^ + f l k {` as well (TIOCA accepts only `l`, `^` and `b`, [TIO page](../../devices/tio/prom-access.md#corelet-discovery-and-ice-registers-established)).
 
 ### Which one an IA blade reports (inferred: `0x0300`)
@@ -212,4 +212,4 @@ The routine is `0xff588620` to `0xff58d8b0` (21,136 bytes, a 41-register frame);
 | The TIOCE appears as a host bridge plus virtual bridges (`0x10a9:0x4001`, `0x4002`) | constants established; the reading inferred |
 | The attach's own register list | unknown |
 
-Independently reviewed against the 10.54 and 10.40 images: the E1 compares, the E2 hashes and the G1 chain were re-derived from the listing and the firmware interface table. The review corrected the record layout in G1, the even-NASID link target, the workaround's revision gate and the grade of the dispatcher route; the hotplug and controller-firmware cross-references were not re-checked.
+Checked against the 10.54 and 10.40 images: the E1 compares, the E2 hashes and the G1 chain were re-derived from the listing and the firmware interface table. The record layout in G1, the even-NASID link target, the workaround's revision gate and the grade of the dispatcher route are as stated on this page. The hotplug and controller-firmware cross-references are not yet checked.

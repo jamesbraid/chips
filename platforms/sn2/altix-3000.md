@@ -138,7 +138,7 @@ gives a ceiling, not a measured speed.
   IOC4, an Ethernet chipset (Broadcom BCM5701 in 007-4579-001 Figure 6-3, p.115) and a SCSI controller (QLogic in Figure 6-3).
   Figure 2-3 labels them "Bus 1 Slot 1", "Bus 1 Slot 3" (Ethernet) and "Bus 1 Slot 4" (SCSI); the driver guide says the device
   number is the slot number (p.54).
-- **Device numbers: IOC4 1, SCSI 3, Ethernet 4 (established by capture; settles the earlier conflict).** An Altix 3300 with
+- **Device numbers: IOC4 1, SCSI 3, Ethernet 4 (established by capture; the capture fixes the Ethernet and SCSI labels of Figure 2-3).** An Altix 3300 with
   one IX-brick posted its console output to comp.sys.sgi.admin on 15 July 2005 (message-id
   `1121468096.910061.279690@g49g2000cwa.googlegroups.com`, SAL 3.01 rel030813). The SAL prints the Ethernet adapter as
   `tg0 (widget 12, slot 4)` and both SCSI adapters as `pci id 3`. Linux 2.4.20 then reports the `tg3` NIC at `01:04.0`, the
@@ -291,7 +291,7 @@ is inferred, since the README names images, not chips.
 - **Unknown**: no register read from a 3300 or 3700 exists. The SHub 1 identity part word at `0x1_0000_0000` would
   settle the stepping (1.1 or 1.2), and the generation flag `SN_SAL_GET_SN_INFO` returns would confirm it. The Bx2
   is SHub 1.2: its guide's CR-brick figure says so and the same README lists it for the SHub 1 image (established,
-  see [the Bx2 page](altix-3700-bx2.md); the earlier reading as SHub 2 rested on dates and is withdrawn).
+  see [the Bx2 page](altix-3700-bx2.md); dates alone do not decide the generation).
 
 SHub 2 board values, checked in `shub2snprom.bin` 10.54 (function at `0xff4824e0`, read in Ghidra): the board value is
 stored at `0x5003_1240` of the node window, then compared; `0x7b` and `0x200` take the stacked-DIMM adjacency check
@@ -321,7 +321,7 @@ From the text layer of 007-4579-001:
 Still unknown from these pages: which C-brick LINK connector reaches which R-brick port, the R-brick to R-brick
 pairings, and the cable layout for two to eight C-bricks. A cabling guide or a configured system would settle them.
 
-Reviewed 2026-11-23 against 007-4579-001.
+Checked against 007-4579-001 on 2026-11-23.
 
 ## Open
 
@@ -341,103 +341,32 @@ Reviewed 2026-11-23 against 007-4579-001.
   internal channel (p.81). The plan's NUMAlink 3 claim needs its own source.
 - The C-brick L1 type character: not settled (sysco `sn2-brick-packages.md`).
 
-## Review
+## Source checks
 
-Independent review, 2026-11-14, by a reviewer who did not write these pages. Reviewed chips revision 15a5a4e (pages as of 54d699c, db2c26d, 939a0d4; manual index 60a97bd).
+Checked against the held manuals, and matching unless a line says otherwise. Page numbers are printed pages (PDF index for 007-4579-001 is printed page plus 24).
 
-Checks against 007-4579-001: p.79 (3700: up to 512 processors, one IX-brick per 64, four 8-port routers per 32, 40U rack, L2 per rack with C-bricks, touch display on rack 001), p.81 (third-generation NUMAflex "NUMA 3", Super-Bedrock, 6.4-GB/s "NUMAlink 4" internal channel, 8-port router ASIC, up to 2 TB, 64 processors per coherent domain), p.99 (3U C-brick, two nodes, 16 DIMM slots each), p.108 (same frequency, DIMMs in groups of eight, 48 VDC about 1125 W): all confirmed. 007-4520-006 pp.16 to 19: SC-brick with two SHubs, sixteen DIMM slots per SHub, two 6.4-GB/s NUMAlink and two 2.4-GB/s Xtown2 channels, one L1, DB9 console; IX-brick IOC4 contents and the three-adapter figure: confirmed.
+- 007-4579-001 p.77 (3300): up to 12 processors, one IX-brick, "no routers", one power bay, a 17U rack holding up to three C-bricks, optional L2 and no touch display. p.87 repeats the 17U rack and gives the 2U 8-port R-brick with "two Super-Bedrock ASICs".
+- p.79 (3700): up to 512 processors, one IX-brick per 64, four 8-port routers per 32, "requires a minimum of one 40U tall rack", L2 per rack with C-bricks, touch display on rack 001. The 40U figure is for the 3700 only.
+- p.81: third-generation NUMAflex "NUMA 3", Super-Bedrock ASIC, "single 6.4-GB/s NUMAlink 4 channel" for the internal link, 8-port router ASIC, "highly specialized cables", up to 2 TB, 64 processors per coherent domain.
+- p.99: 3U C-brick, two nodes, 16 DIMM slots each, one custom ASIC. p.108: DIMMs in groups of eight, 48 VDC, about 1125 W.
+- p.101: two internal 3.2-GB/s channels, one per node; two external 1.6-GB/s channels; two 1.2-GB/s Xtown2 channels, one per node. The page does not name NUMAlink 4. Figure 5-2 labels the node arrows "3.2 GB/s" and "2.4 GB/s full duplex"; p.101 gives 1.6 and 1.2 GB/s each way.
+- 007-4520-006 pp.16 to 19: SC-brick with two SHubs, sixteen DIMM slots per SHub, two 6.4-GB/s NUMAlink and two 2.4-GB/s Xtown2 channels, one L1, DB9 console; IX-brick IOC4 contents and the three-adapter figure.
+- PIC: 007-4604-001 p.4 and 007-4605-001 p.3 label the bridge chips "PIC ASIC". The driver guide's figure (p.19) says "PCI-X Host Bridge Adapter" and never says PIC; the PIC name comes from the addenda.
+- IX-brick wiring: the figure readings (middle PIC faces the C-brick, Ports C and D reach the other PICs, Port A is the upper box, XIO 10 and 11 positions on the IX rear, Figures 3-4 and 2-1 routing, router ports 1, 6, 7 and 8); widget pairs 12, 13 and 15; IO9 device numbers 1, 3 and 4 in both Usenet posts; the widget table rows `0x3d` and `0x23`; the Bx2 "SHUB 1.2" label.
+- `XBOW_PORT_C` (0xc) and `XBOW_PORT_F` (0xf) in `arch/ia64/sn/include/xtalk/xbow.h` of Linux v5.3 (ports 8 to F).
+- The "Crosstown" name for Xtown2 is the page's gloss, labelled inferred in the SC-brick paragraph; the guide does not spell it.
 
-Findings:
-1. The chips table says "three PIC host bridge adapters ... established". The driver guide's figure (p.19) says "PCI-X Host Bridge Adapter" and never PIC. The PIC identification is from the chips repository's IX-brick page; on this page it is `inferred` (not edited).
-2. "Crosstown" is the page's gloss of "Xtown2"; the guide does not spell it. Labelled by the page as inferred in the SC-brick paragraph; acceptable.
-3. The "17U or 40U racks" in the introduction was not found in the pages read (p.79 gives 40U only for the 3700); the 17U figure is unverified.
+### SHub generation checks
 
-Cleared scope: the C-brick, R-brick, model-limit and SC-brick facts as cited. Not cleared: the PIC grade (finding 1) and the 17U rack figure.
+- `README.snprom` lists the 3300, 3700 and 3700 Bx2 (and 330, 350 and Prism) for `shub1snprom.bin`, and only the 4700 and 450 for `shub2snprom.bin`.
+- `shub2snprom.bin` carries "SHUB2 does not support XIO I/O." and "SAL 1.54 ... IP65"; the SHub 1 images do not. The 3.32, 4.20 and 4.43 banners and the "SHUB 1.1 present" strings match.
+- `l1-1.62.1.bin` brick type names (table at `0x5908b`): "Opus IP65" is the only name with the SHub 2 board.
+- C-brick XIO text: 007-4579-001 PDF p.129 (printed p.105).
+- Board-value routine (`shub2snprom.bin` 10.54, function `0xff4824e0`): the value is stored at `0x5003_1240` of the node window, then compared. `0x7b` and `0x200` take the stacked-DIMM check, `0xa00` and `0xe00` return with no check, and any other value prints "unknown board type".
 
-Findings addressed in 9995be1; renewed review needed for the changed claims.
+Still open:
 
-### Renewed review
-
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Checked against the printed pages in our holdings (SGI printed manuals); PDF page = printed page plus the offset noted per document. 
-
-**Checked.** 007-4579-001 printed p.79: the 3700 "requires a minimum of one 40U tall rack"; no 17U figure appears on the page, and the intro now says only "the 3700 in 40U racks (p.79)". The 3300's rack is not claimed. PIC row: 007-4604-001 p.4 and 007-4605-001 p.3 label "PIC ASIC"; the row now says the Altix guide's figure uses "PCI-X Host Bridge Adapter" and the name PIC comes from the addenda. Right.
-
-**Findings.** None.
-
-**Cleared:** the 17U removal and the PIC row. The first review's other cleared scope stands.
-
-### Changes of 2026-11-20
-
-Not reviewed. The 17U rack is restored: it is on p.77 and p.87, which the 2026-11-14 check did not read. Changed
-claims: the 3300 bullet and its 17U figure, the node-chip naming and identity, the internal and external channel
-rates and counts, the SC-brick rates against p.101, and the Router row. Renewed independent review is needed before
-these are cleared.
-
-### Review of the changes of 2026-11-20
-
-Independent review, 2026-11-21, by a reviewer who wrote none of these pages. Reviewed chips revision fee9859. Read
-007-4579-001 printed pp.77, 79, 81, 87, 99 and 101 from the held PDF (PDF index is printed page plus 24).
-
-Confirmed: p.77 (3300: up to 12 processors, one IX-brick, "no routers", one power bay, 17U rack, optional L2 and no
-touch display, up to three C-bricks in the model list); p.79 (3700 figures, L2 touch display on rack 001); p.81
-(Super-Bedrock ASIC, "single 6.4-GB/s NUMAlink 4 channel", 8-port router ASIC, "highly specialized cables", 2 TB); p.87
-(17U rack for the 3300, 2U 8-port R-brick, "two Super-Bedrock ASICs"); p.99 (two nodes, 16 DIMM slots each, one custom
-ASIC); p.101 (two internal 3.2-GB/s channels, two external 1.6-GB/s channels, two 1.2-GB/s Xtown2 channels; the page does
-not name NUMAlink 4). The one-versus-two channel conflict is real and recorded as open. The 3300 index row, the
-snprom image paragraph and the references index row agree with the guide. Grades are right: the node-chip identity is
-inferred, the NUMAlink 4 label is the guide's statement for the internal channel only.
-
-Findings: none. Cleared: the 3300 bullet, node-chip naming, channel counts and rates, and the Router row.
-
-### Changes of 2026-11-21
-
-Not reviewed. Changed claims: the sources line, the memory and NUMAlink 3 cable bullets, the Figure 5-2 reading and the
-channel, clock and DDR open items. Renewed independent review is needed before these are cleared.
-
-### Review of the SHub generation section (2026-11-21)
-
-Independent review, 2026-11-21, by a reviewer who wrote none of it. Reviewed chips revision c7b162e. Checked in the held
-snprom 10.54, 4.43, 4.20 and 3.32 packages and `l1-1.62.1.bin`, and in Ghidra (`shub2snprom.bin`, function `0xff4824e0`).
-
-Confirmed: `README.snprom` lists the 3300, 3700 and 3700 Bx2 (and 330, 350, Prism) for `shub1snprom.bin` and only the
-4700 and 450 for `shub2snprom.bin`; `shub2snprom.bin` carries "SHUB2 does not support XIO I/O." and "SAL 1.54 ... IP65",
-the SHub 1 images do not; the 3.32, 4.20 and 4.43 banners and the "SHUB 1.1 present" strings; the `l1-1.62.1.bin` brick
-type names (table at `0x5908b`, `Opus IP65` the only name with the SHub 2 board); the C-brick XIO text (007-4579-001 PDF 129, printed
-p.105). The board-value routine takes `0x7b`, `0x200`, `0xa00`, `0xe00` as the commit says: the value is stored to
-`0x5003_1240` (a store helper, not a read), `0x7b` and `0x200` run the stacked-DIMM check, `0xa00` and `0xe00` return,
-others print "unknown board type".
-
-Corrected: the "predate the SHub 2 line" bullet was labelled established but rests on dates, and the build command lines
-of 3.32 and 4.43 already carry `HWREGS_SHUB_II`, `CONFIG_TIO` and `CONFIG_NL4R`; it is now inferred with that caveat. The
-verdict now states that the image-to-chip step is inferred. Fixed a "quoted above" reference with no quote, a "next
-section" that is the previous one, and the claim that `0xa00` was newly found (the SHub 2 pages already list it).
-
-Not settled: the 3000 C-brick's L1 type; the SHub 1 stepping. The Bx2 is SHub 1.2 (see the generation section above).
-
-### IX-brick wiring (2026-11-21)
-
-Not reviewed. Changed claims: the IX-brick wiring section, the sources line and the open items in the IX-brick page's
-unknowns table that this section now answers. Renewed independent review is needed before these are cleared.
-
-### IX-brick device numbers (2026-11-22)
-
-Not reviewed. Changed claims: the IO9 device numbers (IOC4 1, SCSI 3, Ethernet 4, from the Altix 3300 capture), the
-widget-number reading and the bus 1 table row. Renewed independent review is needed before these are cleared.
-
-### Review (2026-11-23)
-
-Independent review, 2026-11-23, by a reviewer who wrote none of these pages. Examined chips revision f2d9873e. Scope: the
-changes dated 2026-11-21 and 2026-11-22 (IX-brick wiring, device numbers and widget reading, channel counts, the 17U rack,
-routed layout, router port roles, the SHub generation grades and the Bx2 SHub 1.2 statement). Read in the held PDFs:
-007-4579-001 pp.28, 33, 77, 80, 81, 82, 87, 88, 99, 101, 102, 105, 106, 113, 115, 120, 121, 137; 007-4520-006 pp.17 to 19,
-37, 38, 52, 54, 55; 007-4604-001 pp.2, 4, 10; 007-4605-001 p.3; 007-4377-002 Figure 3-3; the two Usenet posts; `README.snprom`;
-and the `0xffc2b2d8` table in `shub1snprom.bin` (sha256 `51ccf9ad...`).
-
-Confirmed: the figure readings (middle PIC faces the C-brick, Ports C and D to the other PICs, Port A upper box, XIO 10 and
-11 positions on the IX rear, Figures 3-4 and 2-1 routing, router ports 1, 6, 7, 8), widget 12, 13, 15 pairs, the IO9 device
-numbers 1, 3, 4 in both posts, the widget table rows `0x3d` and `0x23`, the 17U rack on pp.77 and 87, the counts, and the
-Bx2 "SHUB 1.2" label. Grades fit. Corrected: the p.101 Xtown2 line read "two per node" where the guide gives two in total,
-one per node; the device-2 and `0xffc2b2d8` source wording. Not verified: the `030-1771` card part in Origin 350 captures. The `XBOW_PORT_C` and `XBOW_PORT_F` values are in
-`arch/ia64/sn/include/xtalk/xbow.h` of Linux v5.3 (ports 8 to F). Figure 5-2 also labels each node's network and I/O
-arrows "3.2 GB/s" and "2.4 GB/s full duplex", which is p.101's 1.6 and 1.2 GB/s each way. The "Not reviewed" notes above are
-cleared by this review.
+- The 3000 C-brick's L1 type.
+- The SHub 1 stepping.
+- The one-versus-two channel conflict (p.81's single 6.4-GB/s channel against p.101's two 3.2-GB/s channels) stays open.
+- The `030-1771` card part in the Origin 350 captures: not verified.

@@ -154,56 +154,30 @@ The installer kernel's uncached byte loads of physical `0x1_008e_1610..17` ([ins
 - Inferred, SHub 2: the bit 33 and bit 32 decode of the local and global MMR windows.
 - Unknown: which V a SHub 2 chip reports; the memory layout inside a node's offset.
 
-## Review
+## Source checks
 
-Independent review of this page at chips commit 788b7be against Linux v5.3 `addrs.h`, `arch.h`, `shubio.h`, the SN2 setup, BTE, I/O and driver code that uses them, and `mspec.c`. The reviewer did not write the page.
+Checked against Linux v5.3 `addrs.h`, `arch.h`, `shubio.h`, the SN2 setup, BTE, I/O and driver code that uses them, and `mspec.c`; matching:
 
-**Checked, every formula.**
-- Field relation `AS shift = NASID shift - 2`, the 2-bit AS mask, AS values 1, 2 and 3 and their macros, `TO_PHYS_MASK`, `CAC_BASE`, `AMO_BASE`, `IS_TIO_NASID` (bit 0), `NODE_OFFSET` and the 64 GiB size at shift 38.
-- `SH1_LOCAL_MMR_OFFSET` 0x80_0000_0000, `SH2_LOCAL_MMR_OFFSET` 0x2_0000_0000, `SH1_GLOBAL_MMR_OFFSET` 0x8_0000_0000, `SH2_GLOBAL_MMR_OFFSET` 0x3_0000_0000, the uncached region and the region 4 (bit 63) base for physical mode. All exact. The "node field value 2 at shift 38" and "top bit of a 36-bit offset" readings of the SHub 1 values are arithmetic-consistent and graded inferred.
-- Register address macros: local, global, global physical, the `SH1_IS_BIG_WINDOW_ADDR` split on bit 32, small window 1 plus 0x800000 for II offsets, direct global for offsets with bit 32 set, and the SHub 2 TIO form with `1 << (NASID_SHIFT - 2)`.
-- The 0x1c00000 arithmetic: small window 1 is global base plus (1 << 24); plus 0x800000; plus the II block start 0x400000 = 0x1c00000. Correct. (The phrase "puts the II registers 0x1c00000 into a window" means the block starts there; register N sits at 0x1800000 + N.)
-- Window sizes and masks: small windows 24 bits, widget mask 0xf; big windows 29 bits, window mask 0x7; `NODE_BWIN_BASE0` = global base plus 512 MiB; TIO small windows 28 bits, mask 3; TIO big windows 30 bits, mask 7; `TIO_HWIN_SHIFT_BITS` 33; coretalk nasid at 40 (mask 0x3fff), chiplet at 38, offset mask 0x3fffffffff; seven translation entries and the big window 6 stand-in for small window 0.
-- DMA formulas: `PHYS_TO_DMA`, `SH1_TIO_PHYS_TO_DMA`, `SH2_TIO_PHYS_TO_DMA` with the N-4 bit offset and the two bank bits moved to 37:36; the BTE source and destination conversion.
-- AMO encodings (load 0/8/16/24, store 0/24/32, cache clear 56, 64-byte variables), the SHub 2 four-line AMO cache flush (in `mspec_zero_block`, before a zero-fill BTE copy), the `SN_SAL_GET_SN_INFO` bit positions and the header comment's 23:15 versus the code's 23:16, the fallback values (mask 0x7ff, shift 38, size 10, sharing 8, coherency = NASID >> 9), and the two simulator I/O bases and port formula.
+- Field relation `AS shift = NASID shift - 2`, the 2-bit AS mask, AS values 1, 2 and 3 and their macros, `TO_PHYS_MASK`, `CAC_BASE`, `AMO_BASE`, `IS_TIO_NASID` (bit 0), `NODE_OFFSET`, and the 64 GiB size at shift 38.
+- `SH1_LOCAL_MMR_OFFSET` 0x80_0000_0000, `SH2_LOCAL_MMR_OFFSET` 0x2_0000_0000, `SH1_GLOBAL_MMR_OFFSET` 0x8_0000_0000, `SH2_GLOBAL_MMR_OFFSET` 0x3_0000_0000, the uncached region and the region 4 (bit 63) base for physical mode. The SHub 1 values "node field value 2 at shift 38" and "top bit of a 36-bit offset" are arithmetic-consistent and `inferred`.
+- Register address macros: local, global, global physical, `SH1_IS_BIG_WINDOW_ADDR` split on bit 32, small window 1 plus 0x800000 for II offsets, direct global for offsets with bit 32 set, and the SHub 2 TIO form with `1 << (NASID_SHIFT - 2)`.
+- The 0x1c00000 arithmetic: small window 1 is the global base plus (1 << 24), plus 0x800000, plus the II block start 0x400000 gives 0x1c00000. The block starts there; register N sits at 0x1800000 + N.
+- Window sizes and masks: small windows 24 bits with widget mask 0xf; big windows 29 bits with window mask 0x7; `NODE_BWIN_BASE0` is the global base plus 512 MiB; TIO small windows 28 bits with mask 3; TIO big windows 30 bits with mask 7; `TIO_HWIN_SHIFT_BITS` 33; coretalk NASID at 40 (mask 0x3fff), chiplet at 38, offset mask 0x3fffffffff; seven translation entries, and big window 6 stands in for small window 0.
+- Big window reach per widget, from the `shubio.h` translation-table comment: 16 GiB in M-mode (five offset bits with SysAD[28:0]); in N-mode, five bits with SysAD[27:0] plus the IOSP bit as Crosstalk[47], 8 GiB.
+- DMA formulas: `PHYS_TO_DMA`, `SH1_TIO_PHYS_TO_DMA` and `SH2_TIO_PHYS_TO_DMA`, with the N-4 bit offset and the two bank bits moved to 37:36; and the BTE source and destination conversion.
+- AMO encodings: the offsets and names (`FETCHOP_LOAD` 0, `_INCREMENT` 8, `_DECREMENT` 16, `_CLEAR` 24, `_STORE` 0, `_AND` 24, `_OR` 32, `_CLEAR_CACHE` 56) are in `mspec.h`. Its comment covers only the 64-byte variable layout and the aliasing hazard, so the operation meanings are `inferred` from the names. The SHub 2 four-line AMO cache flush is in `mspec_zero_block`, before a zero-fill BTE copy.
+- `SN_SAL_GET_SN_INFO` bit positions: the header comment's 23:15 against the code's 23:16 (the code is used). The fallback values (mask 0x7ff, shift 38, size 10, sharing 8, coherency = NASID >> 9) and the two simulator I/O bases and port formula.
+- Decode of `0x1_008e_1610` as in the decode section above: local resources space, node field 0, `established` as arithmetic over the header's layout.
+- Accesses to undefined MMR offsets: `SH_PI_ERROR_SUMMARY` is `0x1_2006_0680`; bit 25 `ADDR_ACCESS` ("Access to Address is not supported") is at `shub_mmr.h` lines 7791 to 7794, next to bit 24 `REQ_FORMAT`. `SH_PI_ERROR_MASK` is `0x1_2005_0a80`, INIT `0x7ffffffff`, with `ADDR_ACCESS` at bit 25 (lines 6334 to 6466): a set bit masks detection.
+- The PROM function `0xffa23600` looks up `AttrCheck` with no buffer; only the sign of the status is used, so any value, including an empty one, counts as set. It writes `0x8020_0000` to `SH_PI_ERROR_MASK` when the attribute is present (list at `0xffbd92d8`) and `0x8320_0000` when it is absent (`0xffbd9388`). The earlier lists at `0xffbd9280` and `0xffbd9330` hold `0x1_8020_0000` and `0x1_8320_0000`. `0x8320_0000` is bits 31, 25, 24 and 21.
+- The approximation in that section is labelled as one, states its limitation and gives a discriminating test: a real read of an AS 0 offset above 4 GiB.
+- The two quoted header comment fragments (the "low NASID bit is 0" line and the local-memory space id) are short and attributed.
 
-**Grades.** Constants, macros and formulas are established as definitions, as stated; hardware meaning is marked inferred. No fact is graded above what the source defines, with the exceptions below.
+Still open:
 
-**Findings (judgement or wording, not changed).**
-1. The AMO table is headed "established as the encodings the kernel issues". The offsets and the macro names are established; the operation meanings (increment, decrement, clear, AND, OR, clear cached copy) are read from the macro names and the header comment's description and should be graded inferred.
-2. The big window reach "16 GiB of a widget" is the header's M-mode figure (five offset bits plus 29). The same header comment gives an N-mode figure of 8 GiB (28 bits plus five, plus an I/O space bit). The page does not say which mode applies to the fallback layout.
-3. The DSDT OEM revision threshold 0x20101 is in `acpi.h`. The code that fills `sn_acpi_rev` from the table was not found in the files fetched; the "decided by the DSDT's OEM revision" statement (on the SAL page) is therefore plausible but not verified here.
-4. The page quotes two header comment fragments (the "low NASID bit is 0" line and the local-memory space id); both are short and attributed, no longer passages are copied.
-
-**Cleared:** every address macro, constant and formula listed above (all were read against the source), and the inferred 0x1c00000 arithmetic. **Not cleared:** the node-field reading of AS = 0 on SHub 1 (inferred, no second source), the meaning of GET space and of the TIO chiplet ids (inferred from names), the SHub 2 NASID shift, now read from the PROM (shub2.md), and the memory layout inside a node (unknown).
-
-Findings 1-8 addressed in the commit "docs: address the SN2 SHub review findings"; renewed review needed for the changed claims.
-
-### Renewed review
-
-Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote none of them. Reviewed chips commit f5ab671 (contains 1d4f24f and 9995be1). Grading rule: sgi-retools `tools/README-analysis.md` "Evidence order" at c50bfeb. Sources were fetched as single files from Linux v5.3 into scratch and compared with the changed text. 
-
-**Checked.**
-- AMO table: the offsets and names (`FETCHOP_LOAD` 0, `_INCREMENT` 8, `_DECREMENT` 16, `_CLEAR` 24, `_STORE` 0, `_AND` 24, `_OR` 32, `_CLEAR_CACHE` 56) are in `mspec.h`; that header's comment describes only the 64-byte variable layout and the aliasing hazard, not the operations. The operation column is therefore inferred from the names alone. The page said "and the header comment's description"; corrected (mechanical).
-- Big window reach: the translation-table comment in `shubio.h` gives 16 GiB per widget for M-mode (five offset bits with SysAD[28:0]) and, for N-mode, five bits with SysAD[27:0] plus the IOSP bit as Crosstalk[47], 8 GiB. The page's wording matches.
-
-**Findings.** One mechanical wording fix, made. **Cleared:** findings 1 and 2 of the first review as now worded. **Not cleared:** as before (finding 3, the AS = 0 node-field reading, GET space, SHub 2 NASID shift).
-
-## Review (accesses to undefined MMR offsets, commit 3666ff7)
-
-Independent review of chips commit `3666ff7` (the address-map section), examined at that revision. The reviewer wrote none of it. Method: the SGI Linux 2.4 `shub_mmr.h` from our holdings (Linux/MIPS tree, `include/asm-ia64/sn/sn2/shub_mmr.h`), read as text; the PROM `shub1snprom.bin` (SAL 5.04) re-read in the Ghidra IA-64 module and as image bytes. Nothing was run.
-
-**Confirmed.**
-- Decode: `0x1_008e_1610` has bits 38 and up clear (node field 0), bits 37:36 clear (AS 0) and bit 35 clear, so it is local resources space with space id 0 under the page's own AS = 0 table. The AS 3 memory base `0x30_0000_0000` follows from `3 << 36`.
-- `SH_PI_ERROR_SUMMARY` is `0x1_2006_0680`; bit 25 `ADDR_ACCESS` ("Access to Address is not supported") is at `shub_mmr.h` line 7791-7794, next to bit 24 `REQ_FORMAT` ("FSB request format not supported"). `SH_PI_ERROR_MASK` is `0x1_2005_0a80`, INIT `0x7ffffffff`, `ADDR_ACCESS` at bit 25 (lines 6334-6466): a set bit masks detection.
-- The PROM function `0xffa23600` looks up `AttrCheck` with no buffer (only the sign of the status is used, so any value, including an empty one, counts as set) and writes `0x8020_0000` to `SH_PI_ERROR_MASK` when it is present (list at `0xffbd92d8`) and `0x8320_0000` when it is absent (`0xffbd9388`); the earlier lists at `0xffbd9280` and `0xffbd9330` hold `0x1_8020_0000` and `0x1_8320_0000`. `0x8320_0000` is bits 31, 25, 24 and 21.
-- The approximation is labelled as one, states its limitation and gives a discriminating test (a real read of an AS 0 offset above 4 GiB).
-
-**Findings.**
-1. **The register-range figures do not match the 2.4 header.** The page says the registers for this range "stop at `0x1_0005_1000` and resume at `0x1_0183_0200`". In the 2.4 header the `0x1_0005_xxxx` block continues to `SH_MD_DQRP_MMR_DIR_TBLMASK` `0x1_0005_4020` and the BIST registers at `0x1_0005_8xxx`, `0x1_0006_8xxx` and `0x1_0006_9000`; the last one below `0x1_1000_0000` is `SH_MD_DQRS_MMR_YAMOPW_ERR` at `0x1_0006_a000`; nothing in the header is at `0x1_0183_0200`. The conclusion (`0x1_008e_xxxx` is a hole even with bit 35 set) is unchanged. Fix the two figures and drop "I did not enumerate". (The enumeration used a regex over the `#define` lines of our text rendering of the file; a register defined another way would be missed.)
-2. **The flash is not "below 4 GiB" in the PROM's own access path.** The PROM maps the node flash at `(nasid << 38) | 0x8000000fff800000`, i.e. offset `0xf_ff80_0000`, which has bit 35 set and is therefore the node's global window, not the compatibility space. The sentence "the compatibility space holds only the 16 MiB alias, the flash at `0xff80_0000` and the port-space window" is about the processor-side window and stays true, but a reader will want the second flash address named, because the occupant list of AS 0 offsets above 4 GiB is the page's argument. This does not affect the `0x1_008e_1610` decode. See [PROM variables](../../software/firmware/snprom/efi-boot.md#prom-variables).
-3. Grade: the decode is labelled "established as arithmetic over the header's layout"; it is that, provided the header's space-id reading of the node field (stated in the AS = 0 section) is itself the grade of that section. No change needed.
-
-**Verdict.** Accept, with finding 1 fixed. "Complete with zeros" is correctly an approximation and not hardware behaviour.
-
-**Not verified.** The forced write error at `0x1_1005_0608` and the "no machine check" claim (taken from [prom-reset.md](../../devices/shub/prom-reset.md), not re-read); which early mask list the PROM selects by default; the v5.3 `huberror.c` and `mca.c` statements; that real Altix machines survive the load.
+- The node-field reading of AS = 0 on SHub 1 is `inferred`; no second source.
+- The meaning of GET space, and of the TIO chiplet ids, is `inferred` from the names.
+- The SHub 2 NASID shift is taken from the PROM (shub2.md).
+- The memory layout inside a node's offset is `unknown`.
+- The DSDT OEM revision threshold 0x20101 is in `acpi.h`. The code that fills `sn_acpi_rev` from the table was not in the files fetched, so the "decided by the DSDT's OEM revision" statement on the SAL page is plausible but unverified.
+- Not verified: the forced write error at `0x1_1005_0608` and the "no machine check" claim (from [prom-reset.md](../../devices/shub/prom-reset.md), not re-read); which early mask list the PROM selects by default; the v5.3 `huberror.c` and `mca.c` statements; and that real Altix machines survive the load.

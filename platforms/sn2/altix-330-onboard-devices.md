@@ -125,4 +125,4 @@ count, NVRAM interface, transceiver and family code, as the Broadcom page lists.
 | How the NEC clock gets set | the PROM's PCI initialisation of that function; the µPD720101 user's manual `S16336E` |
 | Whether a current kernel sees anything different from the 2005 log (SAL 4.30, Linux 2.6.8) | a boot log of a 330 on a current kernel |
 
-Each unknown is also in [the open questions](../../questions/altix-330-onboard-devices.md). Not yet independently reviewed.
+Each unknown is also in [the open questions](../../questions/altix-330-onboard-devices.md). Not yet checked by a second reader.
