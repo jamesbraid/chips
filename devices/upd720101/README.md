@@ -4,11 +4,11 @@ Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD72010x, `ohci-p
 
 The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working identification of the Altix 330's USB host. Mode: **partly spec-backed**. NEC's data sheet for the µPD720101 is held (`S16265EJ4V0DS`, 4th edition, June 2004). It
 describes the chip's structure, pins and port routing, and carries no register map and no PCI ids: both are in the
-µPD720101 user's manual `S16336E`, which is public; the PCI configuration and EHCI capability words read from it are
-in "The user's manual" below. The register interface behind those functions is the published
+µPD720101 user's manual `S16336EJ4V0UM` (public; read in full for the PCI configuration, EHCI register and root-hub
+chapters, see Sources), which this page cites by printed page. The register interface behind those functions is the published
 OpenHCI 1.0a and EHCI 1.0 interface; the OpenHCI specification is held and used on
-[the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification is not held and is not read here. Linux
-supplies the rest.
+[the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification is not held and is not read here (the NEC
+manual's EHCI chapter restates the register fields, and Linux supplies the descriptor formats).
 
 **Interrupt pins by function (NEC uPD720101, also searched as upd720100, 1033:0035 and 1033:00e0).** OHCI core 1 (function 0) reads
 interrupt pin 1 and drives INTA0; OHCI core 2 (function 1) reads pin 2 and drives INTB0; the EHCI core (function 2) reads pin 3
@@ -28,8 +28,12 @@ Sources, each cited where used:
 
 - NEC *µPD720101 USB2.0 Host Controller* data sheet, `S16265EJ4V0DS` (4th edition, June 2004). Cited as
   `p.N@S16265EJ4V0DS` by printed page; the PDF page is the printed page plus 1 (the first data sheet page, the feature list, is p.1).
+- NEC *µPD720101 USB2.0 Host Controller User's Manual*, `S16336EJ4V0UM`, 4th edition, September 2004. Cited as
+  `p.N@S16336EJ4V0UM` by printed page. Not in the Library cache; read from the public copy at
+  `bitsavers.informatik.uni-stuttgart.de/components/nec/_dataSheets/uPD720101-um_200409.pdf`, SHA-256
+  `e905a4342aa303d16e5231f1192147fcc83c542ba149f716cea42f7ac27ee17b`. The fifth edition was not read.
 - Linux `c339f4010dea` (current mainline, 2026-10-28): `drivers/usb/host/ohci-pci.c`, `ohci-hcd.c`, `ohci.h`,
-  `ehci-pci.c`, `ehci-hcd.c`, `include/linux/pci_ids.h`. Cited as `path@c339f4010dea`.
+  `ehci-pci.c`, `ehci-hcd.c`, `include/linux/pci_ids.h`, `include/linux/usb/ehci_def.h`. Cited as `path@c339f4010dea`.
 - The debian-ia64 list post "Has anyone ever got Debian to install on an SGI Altix?", message-id
   `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk` (2005-08-26): the kernel log of an Altix 330. Cited as
   "the 330 console".
@@ -84,10 +88,11 @@ The driver messages for these functions were not in the capture, so no revision,
   core (`p.3`).
 - PCI power management 1.1: the `PME0` pin carries the wakeup of each core (`p.1`, `p.3`).
 - Clock: "System clock frequency should be set from system software (BIOS) or EEPROM" (`p.1`); a 30 MHz crystal or a
-  48 MHz clock input; the serial EEPROM pins are `SRCLK`, `SRMOD`, `SRDTA` (`p.5`). Linux has no code for it (no NEC
-  clock programming in the host drivers read), so on a real 330 the PROM or an EEPROM sets it. A model that powers up
-  with the clock already running is the same thing to the guest. Software expectation for the absence of Linux code;
-  unknown how the 330 does it.
+  48 MHz clock input; the serial EEPROM pins are `SRCLK`, `SRMOD`, `SRDTA` (`p.5`). The choice is `EXT2.Clock_sel` (config
+  `0xe4` bit 5), which resets to 0, the 30 MHz crystal, and can be loaded from the serial ROM (established, `p.41@S16336EJ4V0UM`),
+  so a board that uses the crystal needs no software write. Linux has no code for it (no NEC clock programming in the host
+  drivers read). A model that powers up with the clock already running is the same thing to the guest. Software expectation
+  for the absence of Linux code; which clock input the 330 board wires, and whether its PROM or serial ROM sets `Clock_sel`, is **unknown**.
 - The data sheet gives no PCI configuration space, no BARs and no device ids; those are in the user's manual `S16336E`
   (named on `p.1`; read, see "The user's manual" below).
 
@@ -105,12 +110,13 @@ The driver messages for these functions were not in the capture, so no revision,
 - Each function has one memory BAR with the operational registers directly mapped ("operational registers direct-mapped
   to PCI memory space", `p.1`); the sizes are in the user's manual (see below): 4 KB for each OHCI core, 256 bytes for the EHCI core.
 - Two OHCI functions and an EHCI function in one PCI device means two companion controllers: the EHCI `HCSPARAMS` has
-  `N_CC` = 2 (inferred from the data sheet's two OHCI cores) and `N_PORTS` equal to the enabled port count.
-  `N_PCC`, the ports per companion controller, is a function of the routing above: for two enabled ports, 1 each
-  (inferred; for five ports it would be 3 and 2, which `HCS_N_PCC` cannot express as one number). Linux checks
+  `N_CC` = 2 and `N_PORTS` equal to the enabled port count (established, `p.76@S16336EJ4V0UM`).
+  `N_PCC`, the ports per companion controller, is set by the `Port No` field of `EXT1`: 3, 2, 2 and 1 for five, four, three and
+  two enabled ports (established, same page; the 330's two ports give 1). Linux checks
   only that `N_CC * N_PCC >= N_PORTS` when `N_CC * N_PCC` is non-zero (`ehci-pci.c`, line 287, with the product masked to four bits), and the check only changes anything
   for Genesys parts; nothing breaks if a model gets `N_PCC` wrong for NEC, but the port-ownership handoff
   (`PORT_OWNER`) must put port 1 with function 0 and port 2 with function 1 for the companion routing the data sheet gives.
+  The manual also sets `HcRhDescriptorA.NDP` per core from the same field (below).
 
 ## What the Linux drivers do with a NEC part
 
@@ -126,8 +132,9 @@ OHCI (`ohci-pci.c`, `ohci-hcd.c`, `ohci.h`):
 - Everything else is plain OpenHCI 1.0a: the driver reads `HcRhDescriptorA` for the port count (`RH_A_NDP`, line 508),
   runs a host-controller reset and waits for `HCR` to clear, then checks `HcFmInterval` and `HcPeriodicStart` are non-zero;
   zero after the reset makes it retry once with a reset quirk and then fail setup with `-EOVERFLOW` (`ohci-hcd.c`,
-  lines 636 to 653). What `HcRhDescriptorA.NDP` reports for each OHCI core of a
-  partly-routed chip (all enabled ports, or only that core's) is **unknown**; the driver accepts either.
+  lines 640 to 653). `HcRhDescriptorA.NDP` reports only that core's ports, set by the `Port No` field of `EXT1`: OHCI 1 / OHCI 2 are
+  3 / 2 for five ports, 2 / 2 for four, 2 / 1 for three and 1 / 1 for two (established, Table 4-31, `p.67@S16336EJ4V0UM`).
+  A `HcRhPortStatus` register past the core's `NDP` reads `0xffffffff` (`p.70@S16336EJ4V0UM`, Table 4-33).
 - The data sheet lists legacy support as a chip feature (`p.1`). At setup the Linux OHCI driver checks the
   interrupt-routing bit (`HcControl.IR`); if set it asks for ownership (`OCR`) and waits up to five seconds for the bit to
   clear (`ohci-hcd.c`, lines 472 to 492). A model that starts with the bit clear skips the handoff.
@@ -137,13 +144,13 @@ EHCI (`ehci-pci.c`, `ehci-hcd.c`):
 - `ehci-pci.c` line 265 handles `PCI_VENDOR_ID_NEC` together with Intel and AMD: `need_io_watchdog = 0`, which turns off
   the driver's I/O watchdog timer (it exists for chips that lose interrupts). That is the only NEC special case.
 - `ehci_run` writes `CMD_RUN` before the root hub reports connections, with a comment that "Philips, Intel, and maybe
-  others need CMD_RUN before the root hub will detect new devices (why?); NEC doesn't" (`ehci-hcd.c`, line 610); the
+  others need CMD_RUN before the root hub will detect new devices (why?); NEC doesn't" (`ehci-hcd.c`, line 613); the
   driver does it for every part, so a model that works only after `CMD_RUN` is fine.
 - The driver reads `SBRN` from config `0x60` (a model returns `0x20` for USB 2.0) and, when the device is not
   wake-capable, config `0x62` (`PORT_WAKE`) (`ehci-pci.c`, lines 308 to 326). Read-only in the model.
 - The EHCI controller walks asynchronous and periodic schedules by DMA, with 32-bit pointers unless `HCCPARAMS` bit 0
-  (64-bit capability) is set; the driver enables 64-bit DMA only on a 64-bit capable chip. The data sheet does not say
-  whether the 720101 has the 64-bit bit. Unknown; clear is safe.
+  (64-bit capability) is set; the driver enables 64-bit DMA only on a 64-bit capable chip. The chip's `HCCPARAMS` bit 0 is 0, so
+  its schedules use 32-bit pointers and `CTRLDSSEGMENT` is unused (established, `p.77` and `p.83@S16336EJ4V0UM`).
 - The EHCI core on a chip with companion controllers hands low-speed and full-speed ports to the OHCI cores through
   `CONFIGFLAG` and `PORT_OWNER`; Linux does this with its standard companion code. Software expectation.
 
@@ -166,8 +173,8 @@ routines, the message "USB (OHCI interface)" and a keyboard and mouse class driv
 controller or a configuration flag (the same scan finds the OHCI strings, so the scan works). **Inferred:** the PROM never writes
 the EHCI CONFIGFLAG register, so a NEC part reaches IRIX with CONFIGFLAG at its reset value. That value is 0 (established, user's
 manual p. 84, in the table below; it agrees with the EHCI specification), which routes every port to the companion OHCI cores
-until a driver sets it (the Linux EHCI driver writes `FLAG_CF` itself when it starts, `ehci-hcd.c` in Linux
-`db2ddb87143519e20a95aa36c60b36107b736a58`, software expectation).
+until a driver sets it (the Linux EHCI driver writes `FLAG_CF` itself when it starts, `ehci_run` in `ehci-hcd.c@c339f4010dea`,
+line 636, software expectation).
 This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
 
 ### The user's manual: EHCI BAR size, `HCCPARAMS`, `HCSPARAMS`, `CONFIGFLAG` (established)
@@ -178,12 +185,14 @@ This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
 |---|---|---|
 | EHCI memory BAR (config offset `0x10`) | memory space, 32-bit type, not prefetchable; bits 7:4 read as zero, so the window is **256 bytes** (the OHCI functions' BAR has bits 11:4 zero: 4 KB) | Table 4-23, p. 52 (OHCI: Table 4-6, p. 36) |
 | `CAPLENGTH`, `HCIVERSION` | `CAPLENGTH` `0x20`; the manual prints `10h` for the version field and "Complies with Enhanced HCI R1.0" (p. 76). `HCIVERSION` is a 16-bit BCD value at BAR + 2 in EHCI, so the manual's `10h` is read as the same version as `0x0100`; inferred, since the printed form is one byte | p. 76 |
-| `HCSPARAMS` | `N_PORTS` 5, `PPC` 1, port routing rules 1, `N_PCC` 3, `N_CC` 2, no indicators, no debug port; the port count follows the `Port No` field of the PCI `EXT1` register (5, 4, 3 or 2 ports), and `PPC` follows `EXT1` bit 21. Value for the five-port default: `0x00002395` | p. 76; `EXT1` p. 52 on |
+| `HCSPARAMS` | `N_PORTS` 5, `PPC` 1, port routing rules 1, `N_PCC` 3, `N_CC` 2, no indicators, no debug port; the port count follows the `Port No` field of the PCI `EXT1` register (5, 4, 3 or 2 ports), and `PPC` follows `EXT1` bit 21. Per `Port No` (`N_PORTS`, `N_PCC`): 5 (5, 3), 4 (4, 2), 3 (3, 2), 2 (2, 1). Value for the five-port default: `0x00002395`; four ports `0x00002294`, two ports `0x00002192` | p. 76; `EXT1` Table 4-10, p. 40 |
 | `HCCPARAMS` (BAR + `0x08`) | **`0x0000e806`**: 64-bit addressing 0, programmable frame list 1, asynchronous park 1, isochronous scheduling threshold 0, `EECP` `0xe8` | p. 77 |
 | `HCSP_PORTROUTE` | `0x01010`: ports 1, 3 and 5 to OHCI 1; ports 2 and 4 to OHCI 2 | p. 77 |
 | `CONFIGFLAG` (BAR + `0x20 + 0x40` = `0x60`) | `CF` bit 0, reset **0**; reset by hardware only on auxiliary power-on or a host controller reset; 0 routes each port to its companion OHCI, 1 routes all ports to the EHCI | p. 84 |
 | EHCI configuration space | vendor `0x1033`, device `0x00e0`, revision `0x04` ("Version 1.0"), class `0x0c0320`, subsystem vendor `0x1033` and subsystem id `0x00e0` (both loadable from a serial ROM, writable while `ID_Write_Enable` is set), `Cap_ptr` `0x40` (power management), interrupt pin **3 (INTC)**, `Min_Gnt` `0x10`, `Max_Lat` `0x22`, `SBRN` `0x20`, `FLADJ` `0x20`, `USBLEGSUP` at `0xe8` reset `0x00000001` | pp. 48 to 50 |
-| OHCI configuration space | device `0x0035`, revision `0x43`, class `0x0c0310`, subsystem `1033:0035`; interrupt pin 1 (INTA) for OHCI 1 and 2 (INTB) for OHCI 2 | pp. 33 to 47 |
+| OHCI configuration space | device `0x0035`, revision `0x43`, class `0x0c0310`, subsystem `1033:0035` (both loadable from a serial ROM, writable while `ID_Write_Enable` is set); interrupt pin 1 (INTA) for OHCI 1 and 2 (INTB) for OHCI 2; header type `0x80` (multifunction) on OHCI 1 and `0x00` on OHCI 2 and the EHCI; `Cap_ptr` `0x40` (power management); `Min_Gnt` `0x01`, `Max_Lat` `0x2a` | pp. 33 to 47 (OHCI 1 p. 34, OHCI 2 p. 43) |
+| `EXT1` and `EXT2` (config `0xe0`, `0xe4`; the OHCI 1 and EHCI copies are the same register) | `EXT1`: `Port No` bits 2:0, reset 5 (valid values 2 to 5); `Legc_mode` bit 3; `ID_Write_Enable` bit 7; `PPC_setting` bit 21, reset 1; the other fields are NEC private and must keep their reset values. `EXT2`: `Ehci_mask` bit 0 (1 disables the EHCI function; NEC recommends it when the EHCI is unused), `Clock_sel` bit 5 (0 is the 30 MHz crystal, 1 the 48 MHz oscillator), reset 0. Every `EXT1` field except `ID_Write_Enable` can be loaded from the serial ROM before configuration access starts | Tables 4-10 and 4-11, pp. 40 to 41; Tables 4-26 and 4-27, pp. 55 to 56 |
+| Operational registers at reset (EHCI, offsets from BAR + `0x20`) | `USBCMD` `0x00080b00` (interrupt threshold `0x08`, park count 3, park enable 1, the rest 0); `USBSTS` `0x00001000` (halted); `USBINTR`, `FRINDEX`, `CTRLDSSEGMENT` 0 (the last read-only); `PERIODICLISTBASE` and `ASYNCLISTADDR` not specified (`XXh`); `CONFIGFLAG` 0; each valid `PORTSC` `0x00002000` (port owner 1, port power 0, no device, disabled). A `PORTSC` of a port the `Port No` field leaves out reads `0xffffffff`. NEC private registers sit at BAR + `0xec` and `0xf0` and the serial-ROM registers `I2C_CMD`, `I2C_WND0` and `I2C_WND1` at `0xf4`, `0xf8` and `0xfc`; software must not touch the private ones | Table 4-34, p. 75; pp. 78 to 88 |
 
 The interrupt pins settle the earlier statement that INTA, INTB and INTC belong to OHCI 1, OHCI 2 and the EHCI in that order: it is now read from the manual's
 configuration tables, not only the data sheet. The IRIX 6.5.30 IP35 objects hold no EHCI driver (no `ehci` string in any `IP35boot` object, and `usb.a` is OHCI-only), so IRIX
@@ -197,17 +206,18 @@ Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the p
   Table 7-1).
 - **EHCI function:** capability registers at the BAR base (`CAPLENGTH` `0x20`, `HCIVERSION` `0x0100`, `HCSPARAMS`,
   `HCCPARAMS` `0x0000e806`, `HCSP_PORTROUTE`) and operational registers from `0x20`, with `CONFIGFLAG` at `0x60` (see the
-  table in "The user's manual" above; established, user's manual pp. 76 to 84). The EHCI specification and a local copy of the user's manual are not held; the bit layout of the operational registers below is the one Linux's `ehci_def.h` uses for every EHCI controller (software expectation), which the part, as an EHCI 1.0 core, is inferred to follow.
+  table in "The user's manual" above; established, user's manual pp. 76 to 84). The EHCI specification is not held; the bit layout below is Linux's `ehci_def.h` for every EHCI controller (software expectation), checked against the NEC manual's register tables (pp. 78 to 88, established), with the differences noted in the table.
 
   | Register (offset from BAR + `0x20`) | Bits (Linux) |
   |---|---|
-  | `USBCMD` (`+0x00`) | 23:16 interrupt threshold, 15 per-port change event enable, 11 asynchronous park enable with 9:8 park count, 7 light reset, 6 interrupt on async advance doorbell, 5 asynchronous schedule enable, 4 periodic schedule enable, 1 host controller reset, 0 run/stop |
+  | `USBCMD` (`+0x00`) | 23:16 interrupt threshold, 15 per-port change event enable (Linux; reserved and read-only in the NEC manual, so not implemented), 11 asynchronous park enable with 9:8 park count, 7 light reset (not supported, reads 0), 6 interrupt on async advance doorbell, 5 asynchronous schedule enable, 4 periodic schedule enable, 3:2 frame list size (1024, 512 or 256 elements), 1 host controller reset, 0 run/stop |
   | `USBSTS` (`+0x04`) | 15 asynchronous schedule status, 14 periodic schedule status, 13 reclamation, 12 halted, 5 interrupt on async advance, 4 host system error, 3 frame list rollover, 2 port change detect, 1 error interrupt, 0 transfer interrupt |
   | `USBINTR` (`+0x08`) | enable bits for the `USBSTS` bits 5:0 |
   | `PORTSC` n (`+0x44 + 4 * (n - 1)`) | 22:20 wake enables, 19:16 port test control, 13 port owner (companion controller owns the port), 12 port power, 11:10 line status, 8 port reset, 7 suspend, 6 force resume, 5 over-current change, 4 over-current active, 3 port-enable change, 2 port enable, 1 connect-status change, 0 current connect status |
   | `CONFIGFLAG` (`+0x40`, BAR + `0x60`) | 0 configured flag |
 
-  The NEC manual's own register chapter (pp. 76 to 84, read earlier for the capability words) was not re-read for this table, so the bit meanings above are not confirmed against the part's chapter; a re-read against it would settle that.
+  The NEC manual's `USBSTS`, `USBINTR`, `PORTSC` and `CONFIGFLAG` bits match this table; its `PORTSC` also has wake-enable bits 22:20 as listed and reserved bits 31:23 (pp. 80 to 88).
+- **Legacy keyboard and mouse registers.** When the `LEGC` pin is high the chip carries the OpenHCI legacy-support registers at OHCI 1 memory offsets `0x100` (`HceControl`), `0x104` (`HceInput`), `0x108` (`HceOutput`) and `0x10c` (`HceStatus`), and can intercept I/O ports `0x60` and `0x64` (`Legc_mode` in `EXT1` chooses whether through the OHCI 1 I/O BAR). Established for the chip (pp. 88 to 91); whether the Altix 330 ties `LEGC` high is **unknown** and no held IA-64 or IRIX software uses it; would be settled by the 330 board schematic or `HcRevision` bit 8 on a 330.
 - **PCI configuration:** per function in the user's manual, Tables 4-6 (OHCI) and 4-23 (EHCI), pp. 36 and 52.
 - **Port count a model should present.** The chip's EHCI `N_PORTS` follows the `Port No` field of the PCI `EXT1` register
   (5, 4, 3 or 2), five by default (user's manual p. 52 and p. 76; established). A model has to pick one: two matches the
@@ -215,15 +225,19 @@ Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the p
   following the Onyx 350 card (QEMU manual page `nec-usb-hcd`, approximation). It differs from the chip in two ways the
   guest can see: the chip's `HCSP_PORTROUTE` gives OHCI 1 the odd ports and OHCI 2 the even ones (`0x01010`), where QEMU's
   companion link gives the first OHCI ports 1 and 2 and the second ports 3 and 4; and its `HCSPARAMS` has the port-power
-  control and port-routing-rule bits set, which the QEMU core leaves clear (so its `HCSPARAMS` reads `0x2204` where the chip's four-port value would be `0x2394`, inferred from the five-port default).
+  control and port-routing-rule bits set, which the QEMU core leaves clear (so its `HCSPARAMS` reads `0x2204` where the chip's four-port value is `0x2294`, established from the manual's per-port-count table; the companion counts match).
 - This repository has no `registers.toml` for the part.
 
 ## Reset values
 
-`CONFIGFLAG` resets to 0, only on auxiliary power-on or a host controller reset; the PCI revision, class code, subsystem
-ids, interrupt pins and BAR sizes have the reset values in the user's manual tables above (established, user's
-manual). The reset values of the OHCI operational registers are the specification's, as on the Lucent OHCI page. The
-EHCI operational register reset values: the chip's chapter was not re-read and no copy is held here, so the reset values other than `CONFIGFLAG` are **unknown**; Linux relies only on `CMD_RESET` clearing itself and `USBSTS` halted (bit 12) setting after a reset (software expectation). A re-read of the manual's pp. 76 to 84 would settle it.
+Established for the chip from the user's manual: `CONFIGFLAG` resets to 0, only on auxiliary power-on or a host controller reset; the
+PCI revision, class code, subsystem ids, interrupt pins, `EXT1` and `EXT2` and BAR sizes have the reset values in the manual
+tables above, and so do the EHCI operational registers (`USBCMD` `0x00080b00`, `USBSTS` `0x00001000`, `PORTSC` `0x00002000`; the
+table row "Operational registers at reset"). `PERIODICLISTBASE` and `ASYNCLISTADDR` are unspecified (`XXh`). The OHCI operational
+registers reset as the OpenHCI specification says, as on the Lucent OHCI page, except `HcRhDescriptorA.NDP` and the legacy bit of
+`HcRevision`, which follow `Port No` and the `LEGC` pin. A host controller reset restores the operational registers (not the PCI
+configuration) and hands every port back to the companion controllers (`p.78@S16336EJ4V0UM`). What a board's serial ROM loads
+into `EXT1`, `EXT2` and the subsystem ids at power-on is **unknown**; would be settled by a read of those registers on a board.
 
 ## Bring-up sequence
 
@@ -231,8 +245,8 @@ EHCI operational register reset values: the chip's chapter was not re-read and n
   with Linux's reset, `HcFmInterval` and `HcPeriodicStart` checks and the optional ownership handoff described under
   "What the Linux drivers do with a NEC part" (software expectation).
 - **EHCI:** Linux sets `CMD_RUN` before the root hub reports connections and then writes `CONFIGFLAG` to route every
-  port to the EHCI core (software expectation, `ehci-hcd.c` as cited above). The clock comes from firmware or the serial
-  ROM; see "What the data sheet establishes".
+  port to the EHCI core (software expectation, `ehci-hcd.c` as cited above). The clock input is chosen by `EXT2.Clock_sel`;
+  see "What the data sheet establishes".
 
 ## Interrupts
 
@@ -251,7 +265,7 @@ data sheet p. 3).
   transaction error, missed micro-frame, split state and ping), then five buffer pointers and five high halves; a queue
   head is `next`, two information words (endpoint, speed, head, toggle control, hub address and port, split masks),
   `current` and an overlay of the transfer descriptor, 32-byte aligned (software expectation, Linux `ehci.h` at
-  `db2ddb871435`; the specification is not held). Pointers are 32-bit because `HCCPARAMS` bit 0 is 0.
+  `c339f4010dea`; the specification is not held). Pointers are 32-bit because `HCCPARAMS` bit 0 is 0.
 
 ## Byte order
 
@@ -267,9 +281,13 @@ workaround for NEC unrecoverable errors is under "What the Linux drivers do with
 
 ## Timing and ordering
 
-The data sheet gives the frame interval through the specifications' own registers and gives no further timing in the held
-text; the crystal or clock input must be running before the controller is used (`p.1`). Unknown beyond that; would be
-settled by the user's manual's timing chapter.
+The frame interval comes through the specifications' own registers. The crystal or clock input must be running before the
+controller is used (`p.1`). Established for the chip from the user's manual: PCI reset must stay active at least 1 ms after the
+supply is stable and at least 100 µs after the PCI clock starts (`p.141@S16336EJ4V0UM`); the system clock is 30 MHz (crystal) or
+48 MHz (oscillator) within 500 ppm, 100 ppm recommended, duty 40 to 60 percent (`p.140`); a serial-ROM page write takes about 2 ms
+and a sequential read about 5 ms, the next command waits at least 12 and 15 ms, and PCI configuration reads wait more than 5 ms after
+a sequential read starts (`p.126`). The chip's timing between a `PORTSC` reset and its enable is the USB 2.0 reset sequence, which
+the manual defers to the USB specification. The Altix 330's own start-up timing is **unknown**; would be settled by a board schematic.
 
 ## Revision differences
 
@@ -332,7 +350,7 @@ Checklist: complete
 | Whether the part is a µPD720101 or a µPD720100/A | `lspci -nnvv` of a 330 (revision ids, EHCI `HCIVERSION` 0x0100 versus 0x0095) |
 | Subsystem ids and serial-ROM contents of the 330's part (the revisions and BAR sizes of the chip are in the manual tables above) | the same `lspci -vv` |
 | Enabled port count and which ports are wired out | `/sys/bus/usb/devices/usb*/maxchild` of a 330; `HCSPARAMS` |
-| `N_PCC`, and NDP of each OHCI core | register dump of a 330 (`ohci-pci` debugfs, `ehci_dbg`) |
-| Which firmware sets the 30 MHz or 48 MHz clock, and how | the 330 PROM's PCI initialisation of this device (no 330 PROM image is held; the IP35 PROM never touches the EHCI function), or the board's serial-ROM contents |
+| The 330's `EXT1` `Port No` value, which fixes `N_PORTS`, `N_PCC` and each OHCI core's `NDP` through the manual's tables | `HCSPARAMS` and `HcRhDescriptorA` of a 330 (`ohci-pci` debugfs, `ehci_dbg`) |
+| Which clock input the 330 wires and whether anything writes `Clock_sel` (reset 0 selects the 30 MHz crystal) | the board's schematic, or the 330 PROM's PCI initialisation of this device (no 330 PROM image is held; the IP35 PROM never touches the EHCI function), or the board's serial-ROM contents |
 
 Not yet independently reviewed.

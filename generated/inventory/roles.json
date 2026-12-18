@@ -173,7 +173,6 @@
 "COBALT_MC_ERROR_ADDRESS_OFFSET":["r space mc reset unknown"],
 "COBALT_MC_ERROR_STATUS_OFFSET":["rw space mc reset unknown"],
 "COBALT_MC_ERROR_SYNDROME_OFFSET":["r space mc reset unknown"],
-"CONFIGFLAG":["id resets to # only on auxiliary power on or a host controller reset"],
 "CONFIG_ADDRESS":["word registers at id and id the kernel s use is always # bit a subset of what the specification allows"],
 "COVERAGE.md":["id says the seeq c data sheet is not held and that the mc has no source"],
 "CP0":["bits # # are the d field uncorrectable secondary data error written id in the manual so one bit per way with way # in bit # and way # in bit #", "bits # # are the secondary block index sidx", "bits # # are the ta field uncorrectable tag address array error also id established printed p", "bits # # are the unit select", "cp status bits sr nmi and sr sr distinguish nmi from soft reset at the reset vector", "index # random # entrylo # entrylo # context # pagemask # wired # badvaddr # count # entryhi # compare # status # cause # epc # prid # config # lladdr # xcontext # ecc # cacheerr # taglo # taghi # and errorepc #", "the constants for these fields are in devices r secondary cache ecc registers toml", "the data sheet gives no field layouts for status cause config prid ecc or cacheerr and no reset values", "the figure shows no watch registers and no performance counter"],
