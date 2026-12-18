@@ -1,7 +1,7 @@
 <!-- generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f502ee0735665b70e7b2c2b9e082be99efb3faab1546ca037c88ac91e4f0740c -->
+<!-- input sha256 c4386a1305706d77d9432a3212587349c03bf769fac3cac75bff66ebad325ad4 -->
 
 # TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it
 
@@ -46,7 +46,7 @@ Option mode word. The TVO path keeps a saved copy of it in the firmware's displa
 
 ### Register `i2c_data`
 
-Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used. The reset stores 0x50 here after the 0x80 control write, and the initialisation routine later reads it back and requires the low byte to be 0x50.
+Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used. The initialisation routine later reads it back and requires the low byte to be 0x50.
 
 ### Register `i2c_ctl`
 

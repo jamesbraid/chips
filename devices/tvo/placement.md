@@ -41,8 +41,9 @@ The widget through which the pipe attaches is the Ktown2, not the TVO: the TVO h
 | Hardware inventory (`hinv`) | no line | software expectation |
 | Marketing code | "TVO (HD-GVO) daughterboard" | established (007-4264-002 p. 43) |
 | VBOB part | 013-2746-004 or greater for HD GVO spares | established (007-4636-001 p. 1) |
+
 - **Unknown: which capture the word `0xf9191002` came from.** The reverse-engineering notes attribute it to an Onyx 350
   capture (the entry above). A second note attributes `0xf9191002` and `0xf9391002` to an Onyx 3000 capture, pipes 0
-  and 1. The word is left out of any contract until a capture says which. Settled by the full `hinv -vm` or `gfxinfo -vv` text
+  and 1; the second word's bits 21-19 decode to 7, not 3, so if that attribution is right pipe 1 carries a different option (inferred from the decode; the option 7 meaning is not held). The word is left out of any contract until a capture says which. Settled by the full `hinv -vm` or `gfxinfo -vv` text
   of each source capture.
 

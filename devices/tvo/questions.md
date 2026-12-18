@@ -1,7 +1,7 @@
 # TVO open questions
 
 Every unknown of the [TVO unit](README.md) with the smallest test. No hardware was contacted; each physical read needs the repository
-owner's agreement first, and none is proposed because the first four have a document or software route.
+owner's agreement first, and none is proposed: every row names a document, capture or software route that needs no hardware.
 
 | # | Unknown | Smallest test | Route class |
 |---|---|---|---|

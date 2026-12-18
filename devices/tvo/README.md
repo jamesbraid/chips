@@ -21,7 +21,8 @@ VPro-side counterpart of a different kind (see [the placement note](../../softwa
 
 | Grade | Meaning |
 |---|---|
-| **established** | stated by a published SGI document (title, number, printed page), or read in full from a shipped binary: for a binary this is what the software requires or does, a **software expectation**, not what hardware does |
+| **established** | stated by a published SGI document (title, number, printed page) or by a file listing of the shipped media. What a binary does is graded software expectation instead |
+| **software expectation** | what a shipped binary requires or does, read in full; it shows what software assumes, not what the board does |
 | **observed** | printed by a published capture, for that system only |
 | **inferred** | reasoned; the reasoning is given |
 | **unknown** | not settled; the route is in [questions.md](questions.md) |
@@ -83,7 +84,7 @@ Addresses are of the firmware image `arm1.u` (IRIX 6.5.30m); each word is a soft
 |---|---|---|
 | `option_mode` (bus 0x8400, ARM 0x621000) | write, bits 12-11 = 1 | `dgMakeTvoFetal` 0x0c00a548 (store 0x0c00a584); `DoDGRqstDataFormat` 0x0c00c280 for ids 0x5e-0x60 (store 0x0c00c348) |
 | `pixel_mux` (bus 0x6300, ARM 0x618c00) | read, replace bits 5-0 and 6, write | `DoDGRqstLoadFormat`, 0x0c00b6e8 to 0x0c00b74c |
-| `i2c_ctl` (bus 0xa001, ARM 0x628004) | write 0x80, 0xc1, 0xc5, 0xc3; read status | `i2c_init` 0x0c00d6fc, `i2c_start` 0x0c00de40, `i2c_stop` 0x0c00df58, `i2c_sendbyte` 0x0c00dfb4, `i2c_recvbyte` 0x0c00e054 |
+| `i2c_ctl` (bus 0xa001, ARM 0x628004) | write 0x80, 0xc1, 0xc5, 0xc3 (and 0xa0, 0xc0 during initialisation, 0x40 before the last received byte); read status | `i2c_init` 0x0c00d6fc, `i2c_start` 0x0c00de40, `i2c_stop` 0x0c00df58, `i2c_sendbyte` 0x0c00dfb4, `i2c_recvbyte` 0x0c00e054 |
 | `i2c_data` (bus 0xa000, ARM 0x628000) | write slave address, bytes, 0x50 at reset; read received bytes | same routines |
 | command packets | slave 0xee: nine configuration transactions, data-format packet, phase packets, blank packet; reply read from 0xef | `dgConfigureHDGVO` 0x0c00caa4, `dgSendHDGVOFormatInfo` 0x0c00cea4, `DoDGRqstDataFormat`, the phase handlers at 0x0c011780 and 0x0c011a4c, `DoDGRqstVBOBCommand` 0x0c011d8c, `DoDGRqstGetVBOBReply` 0x0c011e0c |
 
@@ -99,7 +100,7 @@ The installed X module reaches these only through display requests 17, 83, 88, 9
 | interrupts | [interfaces](#2-interfaces): none of its own; the video-output chips raise the pipe's interrupts |
 | DMA and descriptor formats | Not applicable: inferred, not measured. No shipped software sets up a host DMA for the board and it reads the display generator's frame buffer through the video-output chips, so the host moves no data to it (graded inferred in [interfaces](#2-interfaces)); a hardware description of the board would confirm it |
 | byte order | [the firmware's accesses](#3-the-firmwares-accesses-by-address): display-bus words are 32-bit, one word per address; the serial packets are byte-wide |
-| error behaviour | Unknown: no shipped software reads a reply for the TVO, so error reporting is not known; would be settled by the breakout box's operating firmware |
+| error behaviour | Unknown: the firmware has a request that reads a reply from the breakout box (slave `0xef`), but no shipped caller of it for the TVO was found (open question 7) and no software reads an error or lock bit, so error reporting is not known; would be settled by the breakout box's operating firmware or the X module's caller of that request |
 | timing and ordering | [the firmware's accesses](#3-the-firmwares-accesses-by-address) and [the chain](guest-software.md#1-the-chain) |
 | revision differences | [what the TVO is](#1-what-the-tvo-is) (part 030-1511 rev C in one capture) and [identity records](placement.md#4-identity-records) |
 | software expectations | [guest software](guest-software.md#3-how-discreet-selects-it) |

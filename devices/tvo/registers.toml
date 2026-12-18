@@ -57,7 +57,7 @@ access = "rw"
 width = 32
 grade = "software expectation"
 space = "dg_bus"
-doc = "Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used. The reset stores 0x50 here after the 0x80 control write, and the initialisation routine later reads it back and requires the low byte to be 0x50."
+doc = "Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used. The initialisation routine later reads it back and requires the low byte to be 0x50."
 
 [registers.i2c_ctl]
 offset = 0xa001

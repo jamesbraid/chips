@@ -1,7 +1,7 @@
 // @generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f502ee0735665b70e7b2c2b9e082be99efb3faab1546ca037c88ac91e4f0740c
+// input sha256 c4386a1305706d77d9432a3212587349c03bf769fac3cac75bff66ebad325ad4
 // TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
