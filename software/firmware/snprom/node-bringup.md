@@ -76,7 +76,7 @@ Every register in the table was a plain store in the trace and was never read ba
 **The memory test and DRAM initialisation engine (established for the completion logic).** One engine, started
 by writing `0x1_0002_0080` (address or command word), `0x1_0000_0080` (0), `0x1_0000_00c0` (all ones), then
 `0x1_0002_0088` with bit 40 (go), operation code in bits 38:32, value in bits 30:0. `0xffa6fc60` polls `0x1_0002_0088`
-until `(value & 0x300_0000_0000) != 0x100_0000_0000`, with a deadline of 20,000,000 ticks of the clock at `0x1_101c_0000`
+until `(value & 0x300_0000_0000) != 0x100_0000_0000`, with a deadline of 20,000,000 microseconds on the clock built from `0x1_101c_0000`
 (timeout: "MBIST TIMEOUT"). After the poll the caller reads bit 41 of `0x1_0002_0088` and then bit 36 of `0x1_0000_0080` on every pass (`0xffa70290`, `0xffa702c0`);
 either set is failure (-2). The error report (`0xffa72500`) reads bit 36 again and, if it is clear, reads `0x1_0000_00b8` (a failure that was not a compare error); if it is set the report runs a diagnosis. DRAM initialisation uses the same register with operation codes 7, 2, 0, 0, 2, 1, 1, 0 for the first bank
 (the command words are in [boot-sequence.md](boot-sequence.md#memory-discovery-what-is-read-and-what-an-interpreter-run-of-the-image-shows);
@@ -86,7 +86,7 @@ memory test, as requested"; the controlling value is a caller argument, not read
 
 **Directory initialisation (new; function read in full, meaning inferred).** `memctl_write_dir_access` (`0xffa6b060`;
 the string "memctl_write_dir_access: Bist timed out" names it) stores `value << 55` to `0x1_0003_1000` and then to
-`0x1_0005_1000` (global window, node in bits 38 up), runs the engine with operation code 64 and the 20,000,000-tick
+`0x1_0005_1000` (global window, node in bits 38 up), runs the engine with operation code 64 and the 20,000,000-microsecond
 deadline, and fails on timeout (-3) or bit 41 of `0x1_0002_0088`. Callers are `0xffa738d0` (in `main_two`, after the jump to RAM, so after the point
 this page covers), `0xfface570` (the PROM-to-RAM copy) and `0xffb1a8c0`. So directory memory is written through the same
 engine by value, with no separate ECC-initialise register seen (inferred: no other directory register is touched in the
@@ -94,11 +94,11 @@ function). The two `0x..1000` registers are unnamed.
 
 **Block transfer zero fill (established logic).** `memctl_mbist_credit_war` (`0xffa7a960`) programs the I/O
 interface's block transfer engine 0 (IBLS0 at `0x8_01c1_0000 + (nasid << 38)`, that is II offset `0x41_0000`) with bit 20
-set and polls it to clear, 2,000,000-tick deadline. The PROM never checks that memory was zeroed.
+set and polls it to clear, 2,000,000-microsecond deadline. The PROM never checks that memory was zeroed.
 
-**Polling loops in this section.** (a) engine busy, `0x1_0002_0088` bit 40, 20,000,000 ticks; (b) IBLS0 bit 20,
-2,000,000 ticks; (c) every delay loop compares the clock at `0x1_101c_0000`, which must advance (established that it
-is read; the tick rate was not measured).
+**Polling loops in this section.** (a) engine busy, `0x1_0002_0088` bit 40, 20,000,000 microseconds; (b) IBLS0 bit 20,
+2,000,000 microseconds; (c) every delay loop compares the clock at `0x1_101c_0000`, which must advance (established that it
+is read; the RTC period was not measured).
 
 ## 2. DIMM identity: SPD only through the L1
 
@@ -253,11 +253,11 @@ this is read from the default initialisations at `0xffa4d3c0` and `0xffa4d3d6` o
 (1) reads the node id; (2) for each slice not equal to the caller's own, reads bit `slice` of `0x1_2002_0080` through
 `0xffa11560` (a per-slice presence bit; the meaning is inferred from use) and builds a mask and a count of other
 present processors; (3) sets bit `26 + slice` of the scratch word `0x1_5003_1550` for the running processor
-(`0xffa0eae0`, a read-modify-write under the lock at `0x1_101d_0200` and `_0208`); (4) waits, in 500-tick steps up to 5,000,000
-ticks, until those bits are set for every other present processor; (5) later `0xffa0ff30` returns 1 for the processor
+(`0xffa0eae0`, a read-modify-write under the lock at `0x1_101d_0200` and `_0208`); (4) waits, in 500-microsecond steps up to 5,000,000
+microseconds, until those bits are set for every other present processor; (5) later `0xffa0ff30` returns 1 for the processor
 whose number is lowest among the set bits. With no other processor present the loop ends at once and the
 single processor is the node's master. The lock is taken by reading `0x1_101d_0208` and treating zero as acquired (retry
-with a back-off until a deadline of 1,000,000 ticks, after which it writes zero to `0x1_101d_0200` and keeps polling), released by
+with a back-off until a deadline of 1,000,000 microseconds, after which it writes zero to `0x1_101d_0200` and keeps polling), released by
 writing zero to `0x1_101d_0200` (`0xffa0ed30`, `0xffa0ee40`; the
 function that sets the bit under the lock is `0xffa0e740`). Whether a read of the register has a side effect in the
 chip is unknown; a plain register that always reads zero satisfies the code.
@@ -300,6 +300,8 @@ for a decision except where noted:
 | `0x1_2005_0300`, `0x1_2000_0180`, `0x1_2006_0100`, `_0180`, `_0200` | `0xffa24510`, `0xffa245f0`, `0xffa25460` (reached through tables; order not located) | write low 7 bits of an argument with bit 63 to `0x1_2005_0300`, OR bit 63 into `0x1_2000_0180`; read the three `0x1_2006_xxxx` registers | `SH1_PI_CAM_CONTROL` (`0x1_2005_0300`) |
 | `0x1_1005_0608` then `0x1_2007_0200` | `pio_wt_st_force_err` (`0xffa24cc0`, early in `main_two`) | store, then spin until bit 0 or bit 2 of the status is set; clear through the alias at `0x..0208` | `SH1_PIO_WRITE_STATUS_0` and `_ALIAS` |
 
+**SHub revision (unknown for the real Altix 350 chip).** The revision compare (`2 < rev`) picks the `0x4047` and `0x3b03f7` values for 3 or more and `0x4045` and `0x3f1` for 0 to 2. Three sources disagree on the input, and none is a read of a real 350: the interpreter trace of the image assumed revision 3; the 2.4 header's INIT for `SH_SHUB_ID` (`0x0010300000000000`) has bits 31:28 clear, revision 0, but the header's INIT is a macro, not a power-on claim, and the revision field is a chip constant (inferred); the PROM runtime's name table calls revision 3 "SHub 1.2" and the Altix 330 and 3700 Bx2 guides label their node chip "SHub 1.2" (software expectation and established for those two machines; the 350 guides do not name the generation). Those two machines are siblings, not evidence for the 350, so the input a model should use is **unknown**: revision 3 is what the trace ran with and matches the sibling labels, revision 0 follows only from a header macro (inferred). Which revision a real 350's SHub reports would be settled by a read of the chip word at node offset `0x1_0000_0000` or a SHub 1 programmer's reference. See also [the SHub reset page](../../../devices/shub/prom-reset.md).
+
 The graded parts: the SAL_A rows and the progress rows are established. The `0xffa976e0` row is established as
 code; that it re-arms an error mask is inferred from the progress codes 0x59 and 0x5a it writes and the revision split
 (the same split as `0x4047` and `0x4045` in section 1, suggesting two chip revisions with different error bit sets).
@@ -316,10 +318,10 @@ uses before the controller is up is RAM-less cache preload at `0x1000000`, see [
 | Register (offset) | Read site | Required value or behaviour | Grade |
 |---|---|---|---|
 | `0x1_0000_0000` chip identification | `chipset_init_chip` `0xffa0f8c0` | bounded read must not fault; part number (value >> 12, 16 bits) 17251 = `0x4363`; revision in bits 31:28 | established (check at `0xffa959a6`) |
-| `0x1_1006_0580` SHub ID (`SH1_SHUB_ID`) | `0xffa0dcf0` and about 15 more sites | read-write; bits 42:32 NASID (any value at reset; must read back what `0xffa95a30` writes); bits 31:28 revision (3 in the trace; above 2 selects the `0x4047` and `0x3b03f7` values); bits 52:48 and 45:44 stored | established as reads and writes; reset value unknown |
+| `0x1_1006_0580` SHub ID (`SH1_SHUB_ID`) | `0xffa0dcf0` and about 15 more sites | read-write; bits 42:32 NASID (any value at reset; must read back what `0xffa95a30` writes); bits 31:28 revision (above 2 selects the `0x4047` and `0x3b03f7` values; the interpreter trace assumed 3, the 2.4 header's INIT gives 0, which takes the `0x4045` and `0x3f1` values; see the revision note below); bits 52:48 and 45:44 stored | established as reads and writes; reset value unknown |
 | `0x1_1006_0500` | `0xffa77e0c` | bits 1:0 = 0 (200 MHz) or 1 to 3; must be a supported pair with the DIMM CAS | established |
 | `0x1_0001_00xx`, `0x1_0003_xxxx`, `0x1_0005_xxxx` | `0xffa76bf0` | store what is written; zero before the first store | inferred (trace) |
-| `0x1_0002_0088` MBIST control | `0xffa6fc60`, `0xffa6fb30` | after a write with bit 40 set, bit 40 reads 0 within 20,000,000 clock ticks; bit 41 never set | established (logic), inferred (hardware) |
+| `0x1_0002_0088` MBIST control | `0xffa6fc60`, `0xffa6fb30` | after a write with bit 40 set, bit 40 reads 0 within 20,000,000 microseconds; bit 41 never set | established (logic), inferred (hardware) |
 | `0x1_0002_0080`, `0x1_0000_0080`, `0x1_0000_00c0` | `0xffa6fb30` | plain storage; bit 36 of `0x1_0000_0080` is read after each operation-16 pass of the memory test (not after the other operations) and must read 0 (set is failure) | established |
 | `0x1_0003_1000`, `0x1_0005_1000` | `0xffa6b060` | plain storage; engine completes as above | established |
 | IBLS0 `0x8_01c1_0000` | `0xffa7a960` | bit 20 reads 0 after a write with it set | established |
