@@ -2,7 +2,7 @@
 <!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6864a21157f4ac6f90959f8212402dca7abcc0cebe3a17a6ca49f3cd1c38b61d -->
+<!-- input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6 -->
 <genxml unit="ad1843" prefix="AD1843" title="Analog Devices AD1843 stereo codec: the 29 internal registers" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages.">
   <doc>The AD1843 serial-port codec used by the O2 MACE audio interface. Register numbers are the codec's own, not MACE byte offsets, and are reached through the MACE codec command register (devices/mace_audio/registers.toml, codec_control). Each register is 16 bits. Field masks follow the published register table; bits the table does not define are not listed.</doc>
   <space name="codec_reg" unit="reg"/>
@@ -43,7 +43,7 @@
     <value name="alaw" value="3" grade="established"/>
   </enum>
   <struct name="STATUS_ID" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x0" access="r" space="codec_reg" reset="0xc001">
-    <doc>INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; the revision of a fitted part is not measured here (established, register pages 28-50 and summary page 52).</doc>
+    <doc>INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (observed, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52).</doc>
     <field name="init" start="15" size="1" type="uint" grade="established"/>
     <field name="pdno" start="14" size="1" type="uint" grade="established"/>
     <field name="id" start="0" size="4" type="uint" grade="established"/>
@@ -154,7 +154,7 @@
     <field name="rad2m" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="CLOCK_SELECT" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xf" access="rw" space="codec_reg" reset="0x0">
-    <doc>Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 53 reads the right ADC code 2 as clock 2, as for the other three selectors (inferred).</doc>
+    <doc>Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning generator 2 is read by analogy with the other three selectors (inferred; page 53 does not show it).</doc>
     <field name="da2c" start="10" size="2" type="clock_select" grade="established"/>
     <field name="da1c" start="8" size="2" type="clock_select" grade="established"/>
     <field name="adrc" start="2" size="2" type="clock_select" grade="inferred"/>
@@ -165,7 +165,7 @@
     <field name="c1ref" start="15" size="1" type="uint" grade="established"/>
     <field name="c1vid" start="14" size="1" type="uint" grade="established"/>
     <field name="c1pllg" start="13" size="1" type="uint" grade="established"/>
-    <field name="c1p200" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="c1p200" start="12" size="1" type="uint" grade="established"/>
     <field name="c1x8_7" start="11" size="1" type="uint" grade="established"/>
     <field name="c1c128" start="10" size="1" type="uint" grade="established"/>
     <field name="c1m_7_4" start="4" size="4" type="uint" grade="established"/>

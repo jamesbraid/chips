@@ -1,7 +1,7 @@
 // @generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6864a21157f4ac6f90959f8212402dca7abcc0cebe3a17a6ca49f3cd1c38b61d
+// input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6
 // Analog Devices AD1843 stereo codec: the 29 internal registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1044,7 +1044,7 @@ pub mod clock1_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod c1p200 { // bits 12:12, inferred
+    pub mod c1p200 { // bits 12:12, established
         pub const SHIFT: u32 = 12;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

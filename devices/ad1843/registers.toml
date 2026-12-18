@@ -74,7 +74,7 @@ grade = "established"
 reset = 0xc001
 reset_from = "AD1843 REV.0 (1996) page 28"
 doc = """
-INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; the revision of a fitted part is not measured here (established, register pages 28-50 and summary page 52)."""
+INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (observed, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52)."""
 
 [registers.status_id.fields]
 init = { bits = [15, 15], grade = "established", doc = "INIT. Blocks control writes while it is set." }
@@ -323,7 +323,7 @@ space = "codec_reg"
 grade = "established"
 reset = 0x0
 reset_from = "AD1843 REV.0 (1996) page 37"
-doc = "Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 53 reads the right ADC code 2 as clock 2, as for the other three selectors (inferred)."
+doc = "Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning generator 2 is read by analogy with the other three selectors (inferred; page 53 does not show it)."
 
 [registers.clock_select.fields]
 da2c = { bits = [11, 10], grade = "established", enum = "clock_select" }
@@ -346,7 +346,7 @@ Mode of generator 1. Clock 2 and clock 3 use the same layout at registers 19 and
 c1ref = { bits = [15, 15], grade = "established", doc = "Reference select. 0 references the generator to the XTALI crystal or master clock input, with the sample rate from the hz register and the phase shiftable. 1 references it to the SYNC pin, with the sample phase locked and the hz and phase registers ignored (AD1843 REV.0 page 37)." }
 c1vid = { bits = [14, 14], grade = "established", doc = "Video lock mode, used only when the reference is the SYNC pin and written zero otherwise. 0 is normal lock with a bit clock. 1 is video lock, where the conversion rate comes from the clock modifier bits and no bit clock is produced (AD1843 REV.0 page 38)." }
 c1pllg = { bits = [13, 13], grade = "established", doc = "PLL loop gain. 0 selects finite loop gain, the nominal setting. 1 selects infinite gain, which may help locking to some SYNC inputs and may add conversion noise (AD1843 REV.0 page 38)." }
-c1p200 = { bits = [12, 12], grade = "inferred", doc = "Adds 200 Hz to the BIT rate. The bit is established; the order in which it combines with the other scalers is an interpretation (see devices/mace_audio/mace-audio.md)." }
+c1p200 = { bits = [12, 12], grade = "established", doc = "Adds 200 Hz to the BIT pin rate; ignored in video lock mode and no effect on CONV (AD1843 REV.0 page 38). How it combines with the 8/7 scaler and with code F is not stated and is treated as unknown (see devices/mace_audio/mace-audio.md)." }
 c1x8_7 = { bits = [11, 11], grade = "established", doc = "Scales the conversion rate by 8/7." }
 c1c128 = { bits = [10, 10], grade = "established", doc = "Scales the CONV output by 128." }
 c1m_7_4 = { bits = [7, 4], grade = "established", doc = "Conversion code, see the BIT and CONV table in devices/mace_audio/mace-audio.md." }
@@ -394,7 +394,7 @@ doc = "Mode of generator 2, same layout and reset as clock1_mode (established, r
 c2ref = { bits = [15, 15], grade = "established" }
 c2vid = { bits = [14, 14], grade = "established" }
 c2pllg = { bits = [13, 13], grade = "established" }
-c2p200 = { bits = [12, 12], grade = "established" }
+c2p200 = { bits = [12, 12], grade = "established", doc = "Same as c1p200 for generator 2 (AD1843 REV.0 page 41)." }
 c2x8_7 = { bits = [11, 11], grade = "established" }
 c2c128 = { bits = [10, 10], grade = "established" }
 c2m_7_4 = { bits = [7, 4], grade = "established" }
@@ -441,7 +441,7 @@ doc = "Mode of generator 3, same layout and reset as clock1_mode (established, r
 c3ref = { bits = [15, 15], grade = "established" }
 c3vid = { bits = [14, 14], grade = "established" }
 c3pllg = { bits = [13, 13], grade = "established" }
-c3p200 = { bits = [12, 12], grade = "established" }
+c3p200 = { bits = [12, 12], grade = "established", doc = "Same as c1p200 for generator 3 (AD1843 REV.0 page 44)." }
 c3x8_7 = { bits = [11, 11], grade = "established" }
 c3c128 = { bits = [10, 10], grade = "established" }
 c3m_7_4 = { bits = [7, 4], grade = "established" }

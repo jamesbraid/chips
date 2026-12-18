@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6864a21157f4ac6f90959f8212402dca7abcc0cebe3a17a6ca49f3cd1c38b61d */
+/* input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6 */
 /* Analog Devices AD1843 stereo codec: the 29 internal registers */
 #ifndef AD1843_GEN_H
 #define AD1843_GEN_H
@@ -50,8 +50,9 @@
  * INIT, the converter power-down state and the silicon revision. Read-only
  * ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts
  * in initialisation. The revision field is read-only and resets to 1, the
- * first-silicon value in the table; the revision of a fitted part is not
- * measured here (established, register pages 28-50 and summary page 52).
+ * first-silicon value in the table; a public OpenBSD capture of one O2 prints
+ * revision 1 for its fitted part (observed, that machine only; no register read
+ * is held here) (established, register pages 28-50 and summary page 52).
  */
 /* status_id: r16, space codec_reg, reset 0xc001; Analog Devices AD1843
  * Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and
@@ -413,8 +414,9 @@
 /*
  * Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to
  * 3 are generators 1 to 3. The published table lists code 1 twice for the ADC
- * selectors. Page 53 reads the right ADC code 2 as clock 2, as for the other
- * three selectors (inferred).
+ * selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning
+ * generator 2 is read by analogy with the other three selectors (inferred; page
+ * 53 does not show it).
  */
 /* clock_select: rw16, space codec_reg, reset 0x0; Analog Devices AD1843
  * Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and
@@ -452,7 +454,7 @@
 #define AD1843_CLOCK1_MODE_C1PLLG_SHIFT              13 /* established */
 #define AD1843_CLOCK1_MODE_C1PLLG_MASK               0x1u
 #define AD1843_CLOCK1_MODE_C1PLLG_INPLACE (AD1843_CLOCK1_MODE_C1PLLG_MASK << AD1843_CLOCK1_MODE_C1PLLG_SHIFT)
-#define AD1843_CLOCK1_MODE_C1P200_SHIFT              12 /* inferred */
+#define AD1843_CLOCK1_MODE_C1P200_SHIFT              12 /* established */
 #define AD1843_CLOCK1_MODE_C1P200_MASK               0x1u
 #define AD1843_CLOCK1_MODE_C1P200_INPLACE (AD1843_CLOCK1_MODE_C1P200_MASK << AD1843_CLOCK1_MODE_C1P200_SHIFT)
 #define AD1843_CLOCK1_MODE_C1X8_7_SHIFT              11 /* established */

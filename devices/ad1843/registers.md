@@ -1,7 +1,7 @@
 <!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6864a21157f4ac6f90959f8212402dca7abcc0cebe3a17a6ca49f3cd1c38b61d -->
+<!-- input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6 -->
 
 # Analog Devices AD1843 stereo codec: the 29 internal registers
 
@@ -54,7 +54,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `status_id`
 
-INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; the revision of a fitted part is not measured here (established, register pages 28-50 and summary page 52).
+INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (observed, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -225,7 +225,7 @@ Digital mix of the ADC data into DAC2. Same layout and code-63 rule as adc_to_da
 
 ### Register `clock_select`
 
-Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 53 reads the right ADC code 2 as clock 2, as for the other three selectors (inferred).
+Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 37 prints code 1 twice for the right ADC; code 2 meaning generator 2 is read by analogy with the other three selectors (inferred; page 53 does not show it).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -243,7 +243,7 @@ Mode of generator 1. Clock 2 and clock 3 use the same layout at registers 19 and
 | 15 | `c1ref` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Reference select. 0 references the generator to the XTALI crystal or master clock input, with the sample rate from the hz register and the phase shiftable. 1 references it to the SYNC pin, with the sample phase locked and the hz and phase registers ignored (AD1843 REV.0 page 37). |
 | 14 | `c1vid` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Video lock mode, used only when the reference is the SYNC pin and written zero otherwise. 0 is normal lock with a bit clock. 1 is video lock, where the conversion rate comes from the clock modifier bits and no bit clock is produced (AD1843 REV.0 page 38). |
 | 13 | `c1pllg` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | PLL loop gain. 0 selects finite loop gain, the nominal setting. 1 selects infinite gain, which may help locking to some SYNC inputs and may add conversion noise (AD1843 REV.0 page 38). |
-| 12 | `c1p200` | inferred |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Adds 200 Hz to the BIT rate. The bit is established; the order in which it combines with the other scalers is an interpretation (see devices/mace_audio/mace-audio.md). |
+| 12 | `c1p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Adds 200 Hz to the BIT pin rate; ignored in video lock mode and no effect on CONV (AD1843 REV.0 page 38). How it combines with the 8/7 scaler and with code F is not stated and is treated as unknown (see devices/mace_audio/mace-audio.md). |
 | 11 | `c1x8_7` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Scales the conversion rate by 8/7. |
 | 10 | `c1c128` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Scales the CONV output by 128. |
 | 7:4 | `c1m_7_4` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Conversion code, see the BIT and CONV table in devices/mace_audio/mace-audio.md. |
@@ -275,7 +275,7 @@ Mode of generator 2, same layout and reset as clock1_mode (established, register
 | 15 | `c2ref` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 14 | `c2vid` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 13 | `c2pllg` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
-| 12 | `c2p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
+| 12 | `c2p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Same as c1p200 for generator 2 (AD1843 REV.0 page 41). |
 | 11 | `c2x8_7` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 10 | `c2c128` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 7:4 | `c2m_7_4` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
@@ -307,7 +307,7 @@ Mode of generator 3, same layout and reset as clock1_mode (established, register
 | 15 | `c3ref` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 14 | `c3vid` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 13 | `c3pllg` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
-| 12 | `c3p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
+| 12 | `c3p200` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. | Same as c1p200 for generator 3 (AD1843 REV.0 page 44). |
 | 11 | `c3x8_7` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 10 | `c3c128` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
 | 7:4 | `c3m_7_4` | established |  | Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages. |  |
