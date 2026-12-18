@@ -32,7 +32,7 @@ grade = "established"
 reset = 0x23012049
 reset_grade = "software expectation"
 reset_from = "IP35 PROM 6.210 register table, entry LB_REV_ID at image offset 0x161410 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Revision and identity. The header says this register carries the chip identity and sets the node's ID and the size of each region. The manufacturer, part and revision fields are assigned by IBM under the IEEE 1149.1 scheme, and the header does not say whether they are writable. The I/O interface's widget identification register echoes the manufacturer and revision fields."
+doc = "Revision and identity. The header says this register carries the chip identity and sets the node's ID and the size of each region. The manufacturer, part and revision fields are assigned by IBM under the IEEE 1149.1 scheme, and the header does not say whether they are writable. The header says the I/O interface's widget identification register echoes the manufacturer and revision fields; the PROM table's resets give it revision 1 against this register's 2, so the echo is not confirmed."
 
 [registers.rev_id.fields]
 manufacturer = { bits = [11, 1], grade = "established", doc = "Manufacturer code, assigned by IBM under the header's scheme. The value is not stated in the header." }

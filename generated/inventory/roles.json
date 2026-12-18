@@ -1394,7 +1394,7 @@
 "PI_CPU_NUM":["bit # is the slot # cpu a # cpu b bit # the interface # pi # pi public header", "id id bit # is the slot # processor a # processor b and bit # the interface # pi # pi"],
 "PI_ERR_STATUS0":["the two registers a guest reads repeatedly after starting failsoftd are these established for the registers and the bits tested"],
 "PI_RT_COMPARE_A":["id id and id id are per processor # bit write only to software one timeout timer per processor counted in counter cycles"],
-"PI_RT_COUNT":["id id is a # bit free running counter"],
+"PI_RT_COUNT":["id id is a free running counter in a # bit register slot"],
 "PI_RT_LOCAL_CTRL":["a related register id id is a global clock filter control whose layout the source disables as changed in a later hub"],
 "PI_RT_PEND_A":["set if the real time interrupt for the processor is pending irix acknowledges by storing zero"],
 "PM20":["id # # # rev g and rev d with id", "id # # # rev j with id"],

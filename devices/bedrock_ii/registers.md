@@ -1,11 +1,11 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4dba277abf961e791b7eabaa53a976e23399b19dfb2b592d2caf6b30ba659c2f -->
+<!-- input sha256 751d5877d66545e548c743f30b85d11610c405d7579c012b0a67175fee41c050 -->
 
 # Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 
-Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. Reset values are unknown unless a header states one. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.
+Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.
 
 Unit `bedrock_ii`, macro prefix `BEDROCK_II`.
 Default source: Linux 2.5.40 SN1 register headers: names, offsets and field layouts.
@@ -70,7 +70,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `widget_id`
 
-Widget identification. Echoes the manufacturer and revision fields of the local block's revision register and carries the Bedrock's crosstalk part. Its value follows the local revision register.
+Widget identification. Widget identification: manufacturer, part and revision. The header says it echoes the manufacturer and revision of the local block's revision register, but the PROM register table's resets give revision 1 here and 2 there, and an Origin 350 boot prints revision 3 from this word, so the echo is not confirmed.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

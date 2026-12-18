@@ -21,13 +21,13 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The revision register holds the chip identity, this node's number and the region size. Its fields are the
   manufacturer (11:1), part (27:12), revision (31:28), node (39:32) and region size (47:46). The header says
   the register sets the node's ID.
-- Layout of the identity word (the registered name is `LB_REV_ID`, local-block offset `0x0`, node offset `0x600000`): bit 0 is a fixed one (IEEE 1149.1 identification), manufacturer 11:1, part 27:12, revision 31:28, node 39:32, region size 47:46 (same positions as the I/O interface's widget identification, where bits 31:0 are echoed). The PROM register table gives `0x23012049` as the reset value: revision 2, part `0x3012`, manufacturer `0x24`, node 0, region size 0, i.e. a Bedrock 1.1 with node number 0 before the PROM writes it; this is the PROM's table, not a read from an Origin 350 (no raw read is in the published captures). Established: the layout from the shipped header; software expectation: the reset value.
+- Layout of the identity word (the registered name is `LB_REV_ID`, local-block offset `0x0`, node offset `0x600000`): bit 0 is a fixed one (IEEE 1149.1 identification), manufacturer 11:1, part 27:12, revision 31:28, node 39:32, region size 47:46 (the same positions as the I/O interface's widget identification, which the header says echoes the manufacturer and revision; the PROM table's revisions differ, see [bedrock_ii](../bedrock_ii/README.md#byte-order-revisions-and-wiring)). The PROM register table gives `0x23012049` as the reset value: revision 2, part `0x3012`, manufacturer `0x24`, node 0, region size 0, i.e. a Bedrock 1.1 with node number 0 before the PROM writes it; this is the PROM's table, not a read from an Origin 350 (no raw read is in the published captures). Established: the layout from the shipped header; software expectation: the reset value.
 - The part field for the hub chip is `0x3012`. The revision field is 1 for Bedrock 1.0 and 2 for Bedrock 1.1.
 - Region size is 0 for one node per region, 1 for two nodes per region, 2 for four (N mode), and 3 is marked
   invalid by the header.
 - The header says IBM assigns the manufacturer, part and revision values under IEEE 1149.1. It does not say whether
-  those fields accept writes, and it gives no reset value for the register. The widget identification register in the
-  I/O interface echoes the manufacturer and revision fields.
+  those fields accept writes, and it gives no reset value for the register. The header says the widget identification register in the
+  I/O interface echoes the manufacturer and revision fields; that is not confirmed (the PROM table's resets give it revision 1 against this register's 2).
 - No raw reading of this word from an Origin 350 is in the published captures. The captures print decoded text only. A
   Tezro PROM 6.210 line reads `ASIC BEDROCK Rev 2`, which matches the field value 2. An Origin 350 OpenBSD boot reads
   `Bedrock revision 3`, which is not one of the values 1 and 2 this page lists. It does not come from this register:

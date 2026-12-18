@@ -10,11 +10,11 @@ No Bedrock specification is held. The sources are the SN1 register headers in th
 public Linux ia64 consumers, OpenBSD's SGI crossbar code, the out-of-tree Linux MIPS IP35 port, and two SGI
 manuals (the Origin 3000 System Architecture, 108-0240-002, for the unit's role, and the Origin 300 field
 diagnostics, 108-0264-004, for its vocabulary). IRIX 6.5.30 kernel behaviour and the stock IP35 PROM 6.210 come
-from disassembly, which is a software expectation and not a hardware read. The verification pass re-read the register
-offsets against the Linux 2.5.40 header (`include/asm-ia64/sn/sn1/hubio.h` in the `references/code/linux-2.5.40` pin) and
-did not re-read the disassembly statements below, which are therefore unverified. The widget part numbers `0xc104` and
-`0xc105`, the window base `0x1c00000` and the request-buffer field meanings were removed because their only basis was a note
-of another project, not a binary read here. Route for those: read the IP35 kernel's I/O error scan and widget probe in full.
+from disassembly, which is a software expectation and not a hardware read. The register offsets were checked against the
+Linux 2.5.40 header (`include/asm-ia64/sn/sn1/hubio.h` in the `references/code/linux-2.5.40` pin); the disassembly statements
+below were not re-read since they were written and are unverified. The widget part numbers `0xc104` and `0xc105`, the window
+base `0x1c00000` and the request-buffer field meanings are not recorded, because their only basis was a note of another
+project, not a binary read here. Route for those: read the IP35 kernel's I/O error scan and widget probe in full.
 Every fact below is graded in the defs file or here.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -119,9 +119,9 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   Origin 300 would settle it.
 - The misc error mask (`0x4001e8`) is write-one-to-set in the header. The companion header calls bits 0, 4 and 8
   shut-down flags, and the IRIX error handler reads them that way. The register description and the later chip's
-  recovery write both say a source is re-enabled by setting its bit, so the bits read as enables. The reset value
-  of 0x111 (widget 0 and both engines enabled) is inferred from that recovery write. A read after PROM hand-off on
-  an Origin 300 would settle it.
+  recovery write both say a source is re-enabled by setting its bit, so the bits read as enables. The PROM register
+  table lists 0x111 (widget 0 and both engines enabled; software expectation); that the bits mean "enabled" is inferred
+  from the recovery write. A read after PROM hand-off on an Origin 300 would settle the value.
 
 ## Link control and the PROM's link test
 
@@ -170,14 +170,15 @@ register that firmware provably never wrote.
 |---|---|---|
 | local access protection | `0x0fffffffffffffff` | software expectation (PROM 6.210 register table); the header says only that every region is permitted |
 | scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
-| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred (but an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see the review below) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
-| widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master |
+| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred (but an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
+| widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master. The PROM register table's reset is `0x4011` (port field 1, tag mode set, destination credits 2, bit 17 clear; software expectation), so `0xa` is what the PROM leaves, not the table's reset |
+| link control and status | `0x3fc03ff040a` | software expectation (PROM 6.210 register table, entry `II_ILCSR`): null timeout 10, link enable set, maximum retry `0x3ff`, maximum burst `0x3fc`, link status clear. The printed values below are a later state |
 | outbound widget access, inbound widget access | 0 and 0 | software expectation (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
 | inbound device error mask (`+0x400120`) | all ones | software expectation (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
-| miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | inferred from the register description and a later chip's recovery write; no source states it |
+| miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | software expectation for the value (PROM 6.210 register table, entry `II_IMEM`); that the bits mean "enabled" is inferred from the register description and a later chip's recovery write |
 | translation entries | unknown | a fresh entry reading widget 0 is a model choice |
 
-Link control and status is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (observed, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
+The link control and status word the PROM prints is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (observed, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
 
 Settled by: a read of the three registers before the PROM's first store, or a Bedrock specification. (The table gives the values the PROM expects; it is not a read of the chip.)
 
@@ -234,8 +235,10 @@ evidence. Unknown: the word a real Bedrock returns. A read of the widget identif
 - Byte order. All registers are 64 bit. DMA byte swap is a bit in the bus address the bridge emits (the out-of-tree port
   builds it as master widget 63:60, barrier 56, swap 55 and precise 58 over the physical address), so swapping is the
   bridge's and the address's, not a mode of this unit. Rating: software expectation, public source.
-- Revisions. The widget identification returns the same revision as the local block's revision register (see the
-  [local block](../bedrock_lb/README.md)). The data-available select differs between the IP45 (3) and IP53 (0) in the printed
+- Revisions. The widget identification carries its own revision field, which need not equal the local block's (see the
+  [local block](../bedrock_lb/README.md)): the PROM table's resets give revision 1 for the widget identification and 2 for the
+  local block's revision register, and an Origin 350 OpenBSD boot prints revision 3 from the widget word. Which revision
+  silicon reports is unknown; a read of both words on one node would settle it. The data-available select differs between the IP45 (3) and IP53 (0) in the printed
   link word. No other difference is known; a Bedrock revision guide would settle it.
 - Board wiring. On an Origin 3000 C-brick the II port is an external Crosstown2 connector
   (Origin 3000 System Architecture 108-0240-002, p. 2-16), so the link word depends on the cable; see

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4dba277abf961e791b7eabaa53a976e23399b19dfb2b592d2caf6b30ba659c2f */
+/* input sha256 751d5877d66545e548c743f30b85d11610c405d7579c012b0a67175fee41c050 */
 /* Bedrock I/O interface (II) registers: field layouts, block transfer engines
  * and reset values */
 #ifndef BEDROCK_II_GEN_H
@@ -12,9 +12,11 @@
 
 
 /*
- * Widget identification. Echoes the manufacturer and revision fields of the
- * local block's revision register and carries the Bedrock's crosstalk part. Its
- * value follows the local revision register.
+ * Widget identification. Widget identification: manufacturer, part and
+ * revision. The header says it echoes the manufacturer and revision of the
+ * local block's revision register, but the PROM register table's resets give
+ * revision 1 here and 2 there, and an Origin 350 boot prints revision 3 from
+ * this word, so the echo is not confirmed.
  */
 /* widget_id: r64, reset 0x1c110049; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */

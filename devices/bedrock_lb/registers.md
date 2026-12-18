@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_lb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 661feb9b28f745090c3b8039f1d819302c3d9d2bf1878b0388d7996baed4fb6b -->
+<!-- input sha256 2aef922c5d6bd9a52528e14e2c11a748af748de8a4d98751b07e6591665462c9 -->
 
 # Bedrock local block (LB) registers: field layouts, reset statements and the vector engine
 
@@ -53,7 +53,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `rev_id`
 
-Revision and identity. The header says this register carries the chip identity and sets the node's ID and the size of each region. The manufacturer, part and revision fields are assigned by IBM under the IEEE 1149.1 scheme, and the header does not say whether they are writable. The I/O interface's widget identification register echoes the manufacturer and revision fields.
+Revision and identity. The header says this register carries the chip identity and sets the node's ID and the size of each region. The manufacturer, part and revision fields are assigned by IBM under the IEEE 1149.1 scheme, and the header does not say whether they are writable. The header says the I/O interface's widget identification register echoes the manufacturer and revision fields; the PROM table's resets give it revision 1 against this register's 2, so the echo is not confirmed.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

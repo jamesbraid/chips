@@ -1,7 +1,7 @@
 unit = "bedrock_ii"
 prefix = "BEDROCK_II"
 title = "Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values"
-doc = "Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. Reset values are unknown unless a header states one. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc."
+doc = "Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc."
 from = "Linux 2.5.40 SN1 register headers: names, offsets and field layouts"
 public_from = ["Linux 2.5.40", "Linux ia64", "OpenBSD", "Origin 3000 System Architecture", "Origin 300 field diagnostics", "IRIX 6.5.30 kernel disassembly", "stock IP35 PROM 6.210 disassembly", "Bridge ASIC Specification", "shipped IRIX"]
 
@@ -24,7 +24,7 @@ grade = "established"
 reset = 0x1c110049
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_WID at image offset 0x15fa18 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Widget identification. Echoes the manufacturer and revision fields of the local block's revision register and carries the Bedrock's crosstalk part. Its value follows the local revision register."
+doc = "Widget identification. Widget identification: manufacturer, part and revision. The header says it echoes the manufacturer and revision of the local block's revision register, but the PROM register table's resets give revision 1 here and 2 there, and an Origin 350 boot prints revision 3 from this word, so the echo is not confirmed."
 
 [registers.widget_id.fields]
 manufacturer = { bits = [11, 1], grade = "established" }
