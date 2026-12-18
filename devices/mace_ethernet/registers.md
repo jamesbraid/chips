@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3272372cafd656f3d3abcf311e20d22cc133a1eb8e85b5426ce7642ccd44d3a1 -->
+<!-- input sha256 12dfef126d445c622131ee90620e985a2e5efe7c552e2aa7b05efbf1b7ea58ce -->
 
 # O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 
@@ -83,7 +83,7 @@ Transmit and receive DMA control. Bits not listed read zero (printed pages 73 an
 | 11 | `rx_gather_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 asks for back-to-back packets to be gathered into one 4 KiB cluster. The packing and close rules are not stated (printed page 80). |
 | 10 | `rx_runt_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 receives packets shorter than 64 bytes. 0 discards them (printed page 73). |
 | 9 | `rx_interrupt_enable` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 enables the receive interrupt output. The prose on pages 73 and 74 says the output is active when the threshold differs from the FIFO count. The Boolean printed on page 73 says the reverse, equal means active, so the polarity is unresolved and the prose reading is kept as inferred. |
-| 8:4 | `rx_interrupt_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Water mark compared with the receive cluster FIFO count. Equal disables the output and unequal enables it, per the prose on pages 73 and 74. The page gives a range of 0 to 16 (printed page 80). Values above 16 are not described. |
+| 8:4 | `rx_interrupt_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Water mark compared with the receive cluster FIFO count. Equal disables the output and unequal enables it, per the prose on pages 73 and 74; the Boolean on page 73 says the reverse, so the polarity is unresolved (see rx_interrupt_enable). The page gives a range of 0 to 16 (printed page 80). Values above 16 are not described. |
 | 3:2 | `tx_ring_size` | established | tx_ring_size (kib8=0, kib16=1, kib32=2, kib64=3) | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Transmit ring size, 8, 16, 32 or 64 KiB (printed pages 73 and 78). |
 | 1 | `tx_dma_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 runs the transmit channel. 0 masks the non-fatal transmit interrupts (printed page 73). |
 | 0 | `tx_interrupt_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 makes the interrupt output follow an empty transmit ring. 0 keeps it inactive (printed page 73). |

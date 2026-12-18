@@ -215,8 +215,9 @@ what the chip does. No capture is used.
   sequence; the checksum does include it (see below). Linux, OpenBSD and NetBSD
   all subtract four bytes from the length before passing a packet up, so the
   length includes the check sequence (software expectation, inferred; `meth.c`
-  and `if_mec.c` receive paths). The datasheet's "established" for this is not
-  supported by the specification text.
+  and `if_mec.c` receive paths). The specification text says only that the length
+  "records the true length of the packet in bytes" ([mace] 81). Settled by:
+  receiving a frame of known length on a real O2 and reading the status length.
 - The sequence number tells software whether a cluster holds more than one
   packet. It can be compared between consecutive clusters, or against the value
   in interrupt status (established, [mace] 81 and 72).
@@ -466,7 +467,7 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
   inner segments are not a multiple of eight bytes (so revision 0 needs dword-length segments), and it
   resets the whole MAC on a transmit abort for any revision below 2. Revision 2 is tested for by the driver but
   no specification held describes it.
-- Linux prints the revision at probe and does not branch on it (software expectation, `meth.c`). OpenBSD was not checked.
+- Linux prints the revision at probe and does not branch on it (software expectation, `meth.c`). OpenBSD's use of the revision field was not read; settled by reading `if_mec.c` for the revision field.
 - Unknown: the behaviour of a revision above 1, and any other revision 0 differences; would be settled by an
   earlier or later MACE specification (not held) or by reading the revision of fitted parts.
 
@@ -503,15 +504,14 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
   expectation). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
   unknown; would be settled by an O2 motherboard schematic (not held) or a register 2 and 3 read from a machine.
 
-## Driver and specification evidence added from the O2 Ethernet datasheets
+## Driver and specification evidence
 
 **Reset ordering in public drivers (software expectation).** NetBSD writes DMA control zero before and
 after the MAC core reset and then rebuilds ring and receive FIFO state before enabling DMA (`if_mec.c:861-899, 913-934, 1383-1384`). Linux's close
 disables DMA and its transmit timeout repeats reset, rebuilds the rings and re-enables DMA (`meth.c:271-305, 357-369, 730-753`). OpenBSD stops DMA
 before pulsing core reset and initialises ring and FIFO before enabling DMA (`if_mec.c:603-689, 1014-1041`): `mec_init` calls `mec_stop` (DMA control
-zero), then `mec_reset` (core reset pulse, then DMA control zero again), then sets up the ring and FIFO and enables DMA. The two OpenBSD descriptions
-that earlier read as a conflict, "stops DMA before the pulse" and "pulses reset and then writes DMA control zero", are both right: one is the stop
-routine and the other the reset routine, read at the OpenBSD sgi port revision `2df91d80c104` (2026-12-14). None of the three writes producer zero before the first transmit.
+zero), then `mec_reset` (core reset pulse, then DMA control zero again), then sets up the ring and FIFO and enables DMA. The stop routine and the reset routine are
+separate (read at the OpenBSD sgi port revision `2df91d80c104`). None of the three writes producer zero before the first transmit.
 
 **Transmit ring and pointers.** OpenBSD and NetBSD compare their modulo-64 consumers against the nine-bit read alias (OpenBSD `if_mec.c:118-120, 995-996`,
 `if_mecreg.h:78`; NetBSD `if_mec.c:133-135, 1383-1388`); Linux compares against an eight-bit alias (`meth.h:4, 96`). All three publish the write index
@@ -524,16 +524,14 @@ status bits must not retain command bits (p. 79; established).
 **Receive.** OpenBSD also expects packet bytes at buffer offset 34 with start offset four (`if_mec.c:193-220, 1309-1325`). OpenBSD and NetBSD repost
 sixteen receive buffers after their stop and reset sequences. Packet data starts at `bucket + 8 * start offset + 2`, with two zero padding bytes
 immediately before it, and status is the first doubleword of the first 256-byte bucket (MACE pp. 80 to 81; established). Whether the length in status
-includes the four-byte FCS: the O2 Ethernet datasheet calls it established (pp. 80 to 81), but the specification text read here (section 4.5.5) says only
+includes the four-byte FCS: the specification text (section 4.5.5) says only
 that the length "records the true length of the packet in bytes", and section 4.5.3 says software subtracts unwanted header bytes and the CRC from the
-checksum. Nothing there states the FCS is in the length, so the length rating is inferred from the drivers (software expectation) and the datasheet's
-"established" is not supported by the text.
+checksum. Nothing there states the FCS is in the length, so the length rating is inferred from the drivers (software expectation; see Receive packets, buckets and status).
 
 **Receive checksum.** NetBSD consumes the partial checksum: it subtracts network-order Ethernet header words and subtracts the CRC with a different
 byte arrangement when the frame length is odd (`if_mec.c:1746-1835`). The checksum field is named but not read by Linux (`meth.h:67-87`) or OpenBSD
 (`if_mec.c:201-220`). From NetBSD's consumer the pairing is network-order adjacent 16-bit words, with an odd last byte contributing in bits 15:8 and
-the low byte zero, and the sum covers the Ethernet bytes followed by the four FCS bytes, uncomplemented with carry folded (inferred); this refines the
-earlier "unknown" for byte pairing and odd-length handling; the rating is inferred.
+the low byte zero, and the sum covers the Ethernet bytes followed by the four FCS bytes, uncomplemented with carry folded (inferred from the consumer, not measured).
 
 **Station address and interrupt route.** Linux (`ip32-setup.c:80-84`, `meth.c:99-110, 825-840`) and OpenBSD (`machdep.c:210-225`, `if_mec.c:420-430,
 663-687`) put the first octet in bits 47:40, while MACE p. 77 puts the first wire octet at bits 7:0 (conflict, already noted above, now with the
@@ -555,19 +553,20 @@ refilling to equality without write-one-to-clear and reading status on hardware.
 
 - Unknown: whether a diagnostic write feeds back into the Ethernet condition
   that drives the group, and whether the chip ever sends the group value again
-  without a change.
-- Unknown: whether any reset clears a diagnostic value that was written.
+  without a change. Settled by: reading CRIME's interrupt status around a diagnostic write on a real O2.
+- Unknown: whether any reset clears a diagnostic value that was written (same read after a MAC core reset).
 - Unknown: the effect of the upper 32 bits of a 64-bit write, and the lane rule for
   accesses narrower than 64 bits. The specification gives only the 64-bit access rule;
-  IRIX's narrow accesses are under Software expectations.
+  IRIX's narrow accesses are under Software expectations. Settled by: a write with a known upper word to each
+  register on a real O2, and a read back at each narrow offset.
 - Unknown: the receive DMA memory-error event. The specification gives a
   transmit memory-error flag and a receive FIFO overflow flag, but no receive
-  memory-error flag.
+  memory-error flag. Settled by: pointing a pushed cluster address at unmapped memory on a real O2 and reading interrupt status.
 - Unknown: the DMA reset that the specification's transmit pointer text (printed page 74) says clears the read pointer. The DMA control table lists
   no such bit. Settled by: reading the transmit read alias after an isolated MAC core reset pulse, and after each DMA control write, on a part.
-- Unknown: whether a physical capture matches the packet mapping above. No
-  capture of this register is in the repository.
+- Unknown: whether the diagnostic interrupt-request register feeds the packet fields as inferred above. No
+  capture of this register is in the repository; settled by writing a one-slot enable and value and reading CRIME's interrupt status.
 - Unknown: whether the DMA enable bits read back as zero after a fatal stop, and
   what restarts DMA after one (established that fatal flags stop DMA, [mace] 72).
   The driver code clears its own enables after an underflow, which says nothing
-  about the chip's readback.
+  about the chip's readback. Settled by: forcing a transmit memory error on a real O2 and reading DMA control.

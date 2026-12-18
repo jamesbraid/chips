@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3272372cafd656f3d3abcf311e20d22cc133a1eb8e85b5426ce7642ccd44d3a1 */
+/* input sha256 12dfef126d445c622131ee90620e985a2e5efe7c552e2aa7b05efbf1b7ea58ce */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 #ifndef MACE_ETHERNET_GEN_H
