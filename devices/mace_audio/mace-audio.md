@@ -207,9 +207,8 @@ model behaviour, not hardware evidence.
   (established, [ad1843] 10, pin descriptions).
 - A hardware RESET or PWRDWN returns every register to its reset value and blocks
   writes (established, [ad1843] register pages 28 to 50).
-- INIT clears about 600 µs after reset release with the reference present. The
-  published typical interval is 400 to 800 µs (established, [ad1843]
-  initialisation text).
+- INIT usually clears 400 to 800 µs after reset release with the reference
+  present (established, [ad1843] 28 and 52; the data sheet gives no maximum).
 - Clearing PDNI starts converter startup. PDNO stays asserted until startup or
   power-down completes. Power-down takes 5 ms (established, [ad1843]
   initialisation text).
@@ -509,7 +508,7 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   configuration word, so no audio difference is documented (established for the document, [mace] 57 to 59 and 167).
 - Unknown: whether the audio block of MACE 1.0 differs from 2.0 in behaviour; would be settled by the MACE 1.0
   specification, which is not held, or by a first-revision O2 audio register capture.
-- Codec silicon revision: see Open questions (the AD1843 revision field reads 1 in the table; a fitted part has not been read).
+- Codec silicon revision: register 0 resets to revision code 1 in the data sheet (established, [ad1843] 28), and a public OpenBSD boot capture of an O2 prints `AD1843 rev 1` (observed for that machine, [the AD1843 page](../ad1843/README.md)). Whether other units or later steppings differ is unknown (see Open questions).
 
 ## Software expectations and workarounds
 
@@ -596,8 +595,8 @@ to 170 us after reset release and replace it 380 to 480 us later. Settled by rea
 - The DAC gain-change timeout: 384 conversion samples or 10 to 12 ms (see Analog routing and levels).
 - The internal rate as a multiple of the reference (512 times, or the explicit
   conditions). Settled by: running a codec at a rate near 54 kHz on a real O2.
-- The silicon revision of a fitted codec. The table reset gives 1, the first silicon
-  revision. A fitted part has not been read; settled by reading codec register 0 on a real O2.
+- Whether other O2 units or later codec steppings read a revision other than 1 (one public capture
+  reads 1). Settled by register 0 from another O2 or an Analog Devices revision history.
 - Whether silicon applies the 24-to-16-bit clip rule as printed for every input.
   Settled by: playing boundary samples through a real O2 and capturing the codec output.
 - The codec's sync pin labels (Sync[3] to Sync[1] or Sync[2:0]); see Codec topology.
