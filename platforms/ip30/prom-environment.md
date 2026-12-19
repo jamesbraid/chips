@@ -249,6 +249,7 @@ covers whatever is stored.
 4. Whether the first-stage PROM (a separate image not in `IP30prom.bin`) ever differs from the shared source; it was read from source only.
 5. The diagnostics byte at offset 0: reserved by the header, who writes it was not traced.
 6. Flash PDS summing routine and compress/erase timing: source read, library routine for the sum not read, nothing observed on hardware.
+7. The main PROM's header word at flash offset `0x3000c` is the body length that the first stage sums; its check is read from the image and described in [the flash page](flash.md#the-main-prom-header-and-the-first-stages-check-of-it).
 
 ## Checks against the 6.5.30 image
 
