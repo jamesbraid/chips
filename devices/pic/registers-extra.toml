@@ -311,7 +311,7 @@ f_bad_pkt = { bits = [16, 16], grade = "established", doc = "Force bad packet (n
 llp_xbar_crd = { bits = [15, 12], grade = "established", doc = "Link-layer crossbar credit count." }
 clr_rllp_cnt = { bits = [11, 11], grade = "established", doc = "Clear the receive link-layer counter." }
 clr_tllp_cnt = { bits = [10, 10], grade = "established", doc = "Clear the transmit link-layer counter." }
-sys_end = { bits = [9, 9], grade = "established", doc = "System endianness select (name only; the sense of the two states is not stated)." }
+sys_end = { bits = [9, 9], grade = "established", doc = "System endianness select. The name is established; the sense (1 big-endian, 0 little-endian) is inferred from the Bridge and XBridge specifications and from the little-endian SN2 PROMs clearing it, with no PIC document (facts-outside-census, system endianness)." }
 pci_speed = { bits = [5, 4], grade = "established", doc = "PCI bus speed field. IRIX reads bits 5:4 through its speed accessor (established); the code values are not stated." }
 widget_id = { bits = [3, 0], grade = "established", doc = "This widget number on the Crosstalk link (inferred from the name; IRIX attach merges the widget number into the register)." }
 

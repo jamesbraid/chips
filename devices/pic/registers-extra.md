@@ -1,7 +1,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ac177e167d3090317abd9e4125d18d8ebb5c7431cc4518e766f8d88c658a74a8 -->
+<!-- input sha256 0a06cc4b96ea1d952fff94110172c5865ff199e0a5747d096f14b1f155a66e47 -->
 
 # PIC bits outside the census
 
@@ -360,7 +360,7 @@ Widget control. Fields from the register structure plus the mask definitions in 
 | 15:12 | `llp_xbar_crd` | established |  |  | Link-layer crossbar credit count. |
 | 11 | `clr_rllp_cnt` | established |  |  | Clear the receive link-layer counter. |
 | 10 | `clr_tllp_cnt` | established |  |  | Clear the transmit link-layer counter. |
-| 9 | `sys_end` | established |  |  | System endianness select (name only; the sense of the two states is not stated). |
+| 9 | `sys_end` | established |  |  | System endianness select. The name is established; the sense (1 big-endian, 0 little-endian) is inferred from the Bridge and XBridge specifications and from the little-endian SN2 PROMs clearing it, with no PIC document (facts-outside-census, system endianness). |
 | 5:4 | `pci_speed` | established |  |  | PCI bus speed field. IRIX reads bits 5:4 through its speed accessor (established); the code values are not stated. |
 | 3:0 | `widget_id` | established |  |  | This widget number on the Crosstalk link (inferred from the name; IRIX attach merges the widget number into the register). |
 
