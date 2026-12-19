@@ -64,7 +64,8 @@ IPMI-style type/length byte (bits 5:0 length, `0xC0 | n` for n bytes of 8-bit te
 | 2 | language code | |
 | 3 to 5 | manufacturing date | converted by `eeprom_xlate_board_mfr_date`, not decoded here |
 | 6 on | four type/length fields: manufacturer, product name, serial number, part number | |
-| next | SGI group: one type/length field, two plain bytes, one type/length field | the example below has `00`, `c2 5f`, `45` + five bytes |
+| next | one plain byte, skipped (the file-identifier byte of the standard layout) | `00` in every capture |
+| next | SGI group: one type/length field, two plain bytes, one type/length field | the captures hold `c2 5f` plus a revision letter (a two-character text, underscore then letter), then `01 02`, then `c2 30 30` (text `00`) |
 | next | three type/length fields (the parser's "crypt" group) | the example holds three 4-byte binary fields |
 | next | first network field: type/length then the text | **the Ethernet address**: the whole field is copied, NUL-terminated |
 | next | second network field | copied, not used by `ibrick_mac_addr_get` |
@@ -72,7 +73,7 @@ IPMI-style type/length byte (bits 5:0 length, `0xC0 | n` for n bytes of 8-bit te
 
 `ibrick_mac_addr_get` returns success only when the parser saw a network group and its first byte is nonzero; it copies `length & 0x3f`
 bytes of the first network field to the caller's buffer. In version 2 and later each group after the SGI group is preceded by a field whose
-first data byte is a tag: 0 crypt group, 1 crypt then network group, 2 end of fields, 3 a configuration group of eight fields.
+first data byte is a tag: 0 crypt group, 1 crypt then network group, 2 end of fields, 3 a configuration group of ten fields. The parser takes one tagged group and then stops (it goes straight to the checksum), and a tag above 3 prints a message and stops too. Established (code read in `read_board_ia` and the config-group routine).
 
 **Observed example.** The Origin 300 guide prints the L1 `eeprom` command output for a sample node board and IO8 (PDF p. 208). The IO8
 board information area there is 80 bytes (header length byte `0x0a`, format byte `0x00`), manufacturer `CELESTICA`, product `IO8`, a
@@ -80,6 +81,12 @@ six-character serial, part number `030_1673_003`, three binary fields, and then 
 hex digits, an address in SGI's 08:00:69 block; `0xc1` (end of fields) follows, then a pad byte and the checksum `0x6c`. I re-summed all 80
 bytes of this transcription and the 72 bytes of the node record: both are zero modulo 256 and both lengths equal the length byte times
 eight, which supports the digits. The Ethernet address is 12 hex digits without separators, not the colon form.
+
+**What follows the part number (observed, 19 board records in one forum thread plus the guide's IO8 and node records; layout established from the parser).** The thread is Nekonomicon thread 16725883; its records are Fuel node boards, Odyssey, XIO, PIMM, IO9 and IP59 node boards. Every one continues `00 c2 5f <letter> 01 02 c2 30 30`, as does the guide's IO8. The `00` is the skipped plain byte. `c2 5f <letter>` is a two-character text field, and the letter is the board revision (A through H appear). The two plain bytes are `01 02` in every record. The last text field holds `00`. Then come the crypt fields and, on IO8 and Fuel MAC records, the network field. Read as the parser does, the SGI group is one type/length field, two plain bytes and one type/length field. What the two plain bytes mean is **unknown**; nothing the IP35 kernel reads for the station address depends on them (software expectation, `eeprom.o` of the IP35 kernel). A writer that emits the skipped byte, a type/length revision text, two plain bytes and a type/length text parses identically whatever the revision text's length, because every field is length-framed.
+
+**Version 2 (observed once, established from the parser).** One capture, the IP59 node board, has format byte `02`. After the SGI group it carries the tag field `01 03`, then ten fields: seven four-byte binary fields (the sixth and seventh hold 200 and 1000), then three text fields (`6_5_20`, `6__132`, `1_26_05`), then `c1` and the checksum. The tag and the ten-field count are read from the routine; the meaning of the values is unknown beyond the two numbers looking like clock rates in MHz (inferred, one capture).
+
+**A Fuel's MAC record (observed in two captures).** The same thread prints a Fuel's `MAC` record: manufacturer `NA`, product `MAC ADDRESS`, serial and part `NA`, the skipped byte, revision text `NA`, plain bytes `01 02`, text `NA`, three crypt fields of `ff ff ff ff`, then a network field of twelve digits in the SGI block (08:00:69:10:40:CA and 08:00:69:0B:C3:C2) and an empty second network field before `c1`. So a shipped Fuel's EEPROM holds the digits in this layout; the digits are per unit.
 
 The L1 1.44.0 writer that sysco read copies a 12-character setting over a placeholder at BIA offset 0x42 of its own record layout (the
 area at EEPROM 0x18, 0x58 bytes). The guide's older record has the area at EEPROM 0x30 and the text at 0x41. The two are different record
@@ -117,10 +124,10 @@ of a board area at EEPROM `0x18`, 0x58 bytes, checksum at EEPROM `0x6f`), so a h
   BaseIO diagram draws separate IOC3 and Bridge NICs with no family code or page payload. Unknown: a real IO8's identity-part route and whether
   it has one; would be settled by an identified revision-2 drawing or a register or ROM capture.
 
-## 4. What stays unknown, and the smallest test
+## 4. What stays unknown
 
-| Question | Grade | Smallest read-only test |
+| Question | Grade | Best reading |
 | --- | --- | --- |
-| Which EEPROM component and record layout a real Origin 300 IO8 returns | unknown | the L1 console `eeprom` command (documented as a read of the EEPROM data) on one Origin 300, saved verbatim |
-| What a shipped Fuel's MAC EEPROM and request 8 hold (the form is settled in section 3: twelve digits) | unknown (value) | an L1 system-serial-number read (request 8) on a Fuel, saved verbatim |
-| Whether the IO8 or a Fuel IO carries an IOC3 one-wire part | unknown | a board photograph of the IOC3 neighbourhood; a read of the IOC3 one-wire port is a write sequence and is not a read-only test |
+| Which EEPROM component an Origin 300 IO8 returns | inferred | component 1; the guide's `eeprom` listing shows an IO8 record with the layout of section 2 |
+| What a shipped Fuel's MAC EEPROM holds | observed (layout), unit-specific (digits) | the layout above; the digits are per unit |
+| Whether the IO8 or a Fuel IO carries an IOC3 one-wire part | unknown, only the board can answer | approximation: none consulted, because IRIX never reads it on the normal path |
