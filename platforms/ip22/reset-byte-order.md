@@ -121,7 +121,7 @@ interface to the system identification EEROM"). Which words those occupy is **un
   *established*. The kernel header names the write-enable address and no use was found in the PROM, IP22 kernel and header sources, and the shipped `flash` tool
   knows only the Everest, Racer and SN boards; so no shipped software reprograms an IP22 or IP24 PROM in place (the tool strings are
   established, the absence in other code is inferred). A PROM swap is therefore the way to change the PROM, *inferred*; the part type
-  (mask ROM, EPROM or flash) is **unknown**.
+  (mask ROM, EPROM or flash) is **unknown**. What settles it: the marking on the PROM package of an IP22 or IP24 board (a photograph of the part is enough), or the PROM page of an IP22 board schematic; a program-and-read-back test through the HPC3 write enable is not proposed.
 
 ### The other processors
 
