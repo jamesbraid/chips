@@ -19,7 +19,7 @@ checksum here are the same design, with the differences listed below.
   hold every table row except `ConsolePath`, `oldConsolePath` and `dbgname`, including the neighbouring-memory bytes described under "How `setenv`
   writes", exactly as the code predicts. Nothing was read
   from a real machine.
-- Only 6.210 was read. 6.211 (patch 7208) was not.
+- 6.210 was read in full for this page. 6.211 (patch 7208, outer segment sha256 `25f60c7f...`) was compared routine by routine (2026-12-18): the monitor's checksum, writer, validity, setter, defaults, `resetenv`, `setenv`, base-lookup, product-test, mirror and inventory routines, the CPU PROM's flash-log routines from `0x1fc12e70` to `0x1fc14d9c`, and all 48 rows of the variable table (name, offset, length and default string) have the same instruction shapes and values. Only data addresses move (the monitor's data by `0x10` to `0x28`, code by `0x8` to `0x18`). Software expectation; the comparison is mechanical and nothing was run.
 
 ## Which store holds `console`
 
@@ -217,7 +217,7 @@ also write the checksum, and anything short of that makes the PROM wipe the vari
 1. The Fuel and I-brick NVRAM parts and the IOC3 wiring; the IO9's part is only inferred as DS1742-compatible.
 2. Whether the CPU PROM reads `console` or `ConsolePath` from the base I/O NVRAM (a console-device probe prints "nvram is invalid" for a bad one); not traced.
 3. The order of program operations inside one 64-byte flash entry, and so what an interrupted append leaves.
-4. The 6.211 monitor and CPU PROM; the table and loop here are 6.210.
+4. A Tezro-specific (IP53) PROM, if one differs from the 6.211 payload compared above; none is held.
 5. The meaning of the second type value `2` in the flash log, and the defaults the CPU PROM uses for variables other than `ConsoleDevice`.
 
 ## Checked against the 6.210 I/O monitor

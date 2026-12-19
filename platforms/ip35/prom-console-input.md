@@ -54,6 +54,6 @@ The diagnostic also writes `0xc00880` to the control register, waits 10 ms, clea
 ## Unknown
 
 - Whether the transmit-pending bit of the control register ever clears when no device is attached, and any timeout bit that makes it. Settling it needs a hardware read of the control register after a send to an empty port (a physical test, not proposed here).
-- The 6.211 PROM and any Tezro-specific (IP53) PROM: not read; only 6.210 is in the root.
+- 6.211 (patch 7208) was compared with 6.210 (2026-12-18) for the console choice, serial path, console open, graphics install, USB keyboard test, USB class code and the IOC3 and IOC4 register setup routines named above: identical instruction shapes, only data addresses move, and the strings quoted here are present once in each. Software expectation (mechanical comparison, nothing run). A Tezro-specific (IP53) PROM, if it differs from the 6.211 payload, is not held.
 - A capture of a Tezro or Origin 350 with the keyboard unplugged. The PROM logic is shared, so the same lines are expected.
 - Whether `console=d` set in NVRAM and a missing keyboard changes the IRIX miniroot behaviour; this page covers only the PROM.

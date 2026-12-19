@@ -4,7 +4,7 @@ During hub I/O initialisation the CPU PROM asks the system controller (L1) for t
 
 Also searched as: request `0x000a`, L1 link-speed request, IP59, Cx-brick, "set to 400Mhz", the firmware source of `0x000a`.
 
-Grades follow [AGENTS.md](../../AGENTS.md). Method: IP35 CPU PROM 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b` (load `0xc00000001fc00000`), disassembled with objdump; the routines named were read in full. Only 6.210 was read. No hardware was read and no real L1 reply was seen.
+Grades follow [AGENTS.md](../../AGENTS.md). Method: IP35 CPU PROM 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b` (load `0xc00000001fc00000`), disassembled with objdump; the routines named were read in full. The 6.211 routines were compared with these (see the table at the end). No hardware was read and no real L1 reply was seen.
 
 ## What the code does (established)
 
@@ -42,7 +42,7 @@ Read in the Origin 300 L1 controller image from IRIX 6.5.30 (firmware 1.44.0, fi
 |---|---|
 | What the real L1 returns for request `0xa` on an Origin 350, and the rate the link runs at | a raw frame capture on a real system, or the stored settings bytes `0x2e`, `0x2f` and `0x46` of that controller |
 | Meaning of the letters (`#`, `%`, `=`, `P`, `V`, `I`, `N`, `X`) as brick types, and which an Origin 350's I/O module reports | the L1 side (the controller decides the character from its board names; see [platforms/ip35/ip35-prom-l1-brick-class.md](ip35-prom-l1-brick-class.md)) |
-| Whether 6.211 differs | reading it |
+| Whether 6.211 differs | Read: no. The 6.211 (patch 7208) hub I/O initialisation, link request, observed-rate, type-normalising routines and both jump tables (52 and 54 entries) have the same instruction shapes and case grouping as 6.210; only addresses move (code by 8 bytes, data by 16). Software expectation (mechanical comparison, 2026-12-18). |
 | What `0x1fc4eb50` does | reading it |
 
 ## Sources
