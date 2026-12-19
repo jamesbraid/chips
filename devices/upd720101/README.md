@@ -175,7 +175,8 @@ the EHCI CONFIGFLAG register, so a NEC part reaches IRIX with CONFIGFLAG at its 
 manual p. 84, in the table below; it agrees with the EHCI specification), which routes every port to the companion OHCI cores
 until a driver sets it (the Linux EHCI driver writes `FLAG_CF` itself when it starts, `ehci_run` in `ehci-hcd.c@c339f4010dea`,
 line 636, software expectation).
-This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
+The PROM's PCI device table settles the same question from code. In IP35 PROM 6.210's I/O monitor the table of PCI drivers is keyed by vendor and device number. Its USB entries are the Lucent/AT&T parts `11c1:5801` and `11c1:5802`, an OPTi part `1045:c861` and the NEC OHCI function `1033:0035`, and all four name the same attach routine (`0xc000000013075044`, load address `0xc000000013000000`; the table sits at `0xc000000013125ad8` to `0xc000000013125b2c`). There is no entry for the NEC EHCI function `1033:00e0`, and the image holds no other occurrence of that pair. So no PROM code maps the EHCI registers, writes `CONFIGFLAG`, or claims or releases the controller through the extended capability that carries the legacy-support handoff (`USBLEGSUP`): the PROM never leaves the EHCI function owned by firmware, and IRIX, with no EHCI driver, never sets `CONFIGFLAG` either, so every port stays routed to the OHCI companions at the part's reset value 0. Software expectation (the table read in full; the attach routine is identified by its four OHCI ids, not by tracing it). Whether the generic enumerator touches the function's configuration space beyond ID, BAR sizing and the command register was not traced; nothing in this table suggests it does (unknown).
+This is for the IO9 and the Onyx 350 USB card; the PROM image above is the Origin 350/Onyx 350 build's.
 
 ### The user's manual: EHCI BAR size, `HCCPARAMS`, `HCSPARAMS`, `CONFIGFLAG` (established)
 
