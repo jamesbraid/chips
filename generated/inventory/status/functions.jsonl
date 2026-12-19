@@ -3697,7 +3697,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":14231,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":14235,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":14236,"section":"","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":14331,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":14332,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":14335,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":14337,"section":"The one-wire (NIC) identity records","state":"To do"}
@@ -5510,7 +5509,6 @@
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":25451,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":25487,"section":"1. Facts","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":25515,"section":"Answer","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":25620,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":25629,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":25630,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":25632,"section":"Register inventory","state":"To do"}
@@ -12844,7 +12842,6 @@
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":70086,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":70122,"section":"1. Facts","state":"To do"}
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":70150,"section":"Answer","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":70255,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":70264,"section":"1. Facts","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":70265,"section":"Register inventory","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":70267,"section":"Register inventory","state":"To do"}
@@ -22449,7 +22446,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":116834,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":116838,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":116839,"section":"","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":116934,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":116935,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":116938,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":116940,"section":"The one-wire (NIC) identity records","state":"To do"}
@@ -29006,7 +29002,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":143548,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":143552,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":143553,"section":"","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":143648,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":143649,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":143652,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":143654,"section":"The one-wire (NIC) identity records","state":"To do"}
@@ -32591,7 +32586,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":157900,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":157904,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":157905,"section":"","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":158000,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":158001,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":158004,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":158006,"section":"The one-wire (NIC) identity records","state":"To do"}
@@ -36321,7 +36315,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":173760,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":173764,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":173765,"section":"","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":173860,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":173861,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":173864,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":173866,"section":"The one-wire (NIC) identity records","state":"To do"}
@@ -39774,7 +39767,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":186923,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":186927,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":186928,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":187023,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":187024,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":187027,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":187029,"section":"The one-wire (NIC) identity records","state":"To do"}
@@ -57389,7 +57381,6 @@
 {"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":266293,"section":"Answer","state":"To do"}
 {"doc":"","grade":"named-only","row":266297,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":266298,"section":"","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":266393,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":266394,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":266397,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":266399,"section":"The one-wire (NIC) identity records","state":"To do"}
