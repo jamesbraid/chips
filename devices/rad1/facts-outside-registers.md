@@ -341,8 +341,8 @@ All **software expectation** (instruction reads); name guesses are **inferred**.
   record is unpacked and passed to `kdsp_update_default_subcode` for three streams (`0x84dc` to `0x855c`), and each record advances a 64-bit per-stream frame count
   by `0xc0` = 192 (`0x8550` to `0x855c`; type 7 at `0x8430` to `0x843c`), consistent with one record per 192-frame AES3 block (**inferred**). A waiting `audiostate`
   sleeps in `psema` on its subcode object's `+0x48` and the mixer tick posts it for each waiter whose `+0x58` word is set; that a full record is what sets it is **inferred**.
-  Unknown: whether a physical RAD produces subcode records with no AES3 source and at what rate (a capture of `0x10` and the type 6 slot pointer on a running Octane
-  with the input unplugged would settle it), the analog input's frame layout and what a silent input reads as (a recording with the input shorted), and the meaning of
+  With no AES3 source the receiver reports no valid input. The published audio library header names the resulting rate value ("the AES receiver was unable to lock to the input clock, probably implying that there is no input signal", `AL_RATE_NO_DIGITAL_INPUT`, -9; the `ALgetparams` manual page says "digital input signal not valid"), and the driver side matches it: slot bit 19 set, rate code 0, rate 0 and the AES master clock's byte set to 1 after the 500-pass debounce (see the receiver checks above). Software expectation for the driver and the library; the chip's own lock indication is inferred to be what drives bit 19.
+  Only silicon settles whether a physical RAD produces subcode records with no AES3 source, and what the type 2 channel's samples hold. Best reading (inferred): none, because a record is one 192-frame channel-status block and an unlocked receiver has no block framing; the samples of an unlocked input are unknown. Unknown: the analog input's frame layout and what a silent input reads as (a recording with the input shorted), and the meaning of
   `0xa0` bit 25 (a capture of the startup words with it cleared).
 
 
