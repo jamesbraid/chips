@@ -82,6 +82,22 @@ Battery-RAM use (established accesses, **inferred** purpose): the first stage wr
 On the normal reset path `$25` has just been zeroed, so these bytes are cleared. The code shifts with the 32-bit `srl`, so bytes `0x3b`..`0x3e` are zero on every path, whatever `$25` held (established, `0xbfc00524`..`0xbfc00560` in 4.18). When Status.BEV is set (the normal reset
 path, `0xbfc00594` to `0xbfc005f0`) it increments byte `0x3f`. No environment variable is stored there.
 
+## The container header and what writes it
+
+The 0x100-byte header in front of the shipped 4.18 image (`ip32prom.image`, sha256 `11230c35...`) is read here against what IRIX's installer does with it. Software expectation throughout: the layout and the checks come from reading IRIX's installer command and the header it parses, and the field values from the held 4.18 file. The shipped `/sbin/flashinst` of both the 6.5-base and 6.5.30 media carries the same usage text, the five refusal messages (bad magic number, bad PROM checksum, bad PROM revision, unsupported cpu type, image size too large) and the name of the kernel's IP32 flash-write request; the field-by-field disassembly of those binaries was not repeated. The flash holds none of the header, so the PROM never checks it (the header-less `ip32prom.o2-seed.bin` above is the body alone).
+
+| Offset | Word | 4.18 value | Checked by the installer |
+|---|---|---|---|
+| +0x00 | magic, the bytes `PROM` | `PROM` | yes: refuses a file with another magic |
+| +0x04 | checksum | 0 | yes: the 32-bit words of the body (length from +0x0c, starting at +0x100) must sum, with this word, to zero modulo 2^32; the held body sums to 0 |
+| +0x08 | flash offset to start writing at | 0x4400 | used as the start offset unless overridden; must be a multiple of 0x100. 0x4400 is the start of `post1`, so a normal update leaves the first-stage loader and the `env` segment alone |
+| +0x0c | length, counted from flash offset 0 | 0x69600 (431 616, the body size) | yes: must not exceed 512 KiB; the bytes written are length minus the start offset |
+| +0x10, +0x14 | PROM version, major then minor | 4, 18 | yes: skipped unless the installed PROM's revision, read from the hardware inventory, is older than the image's |
+| +0x18 | CPU-module mask | 0x4f | yes: the machine's CPU must be in it (bits 0 R4600, 1 R4600SC, 2 R5000, 3 R5000SC, 4 R5000-LM, 5 R5000SC-LM, 6 R10000, 7 R10000MP, 8 R10000-LM, 9 R10000MP-LM), so 4.18 covers R4600, R4600SC, R5000, R5000SC and R10000 |
+| +0x1c to +0xff | not a field | build residue, not zero (the word at +0x1c is 2, later words look like stack contents) | no |
+
+Who writes it: IRIX's installer runs the `flashinst` command as an exit step after installing the base software, in whole-flash, quiet, no-prompt mode, which writes from flash offset 0 (including the first-stage loader) instead of from the header's offset; the command maps the file and writes through the kernel's IP32 flash-write request of `syssgi`. The 4.18 command monitor's 28-command table (see "Boot menu and monitor commands") names no command that writes the flash (established for 4.18). Still **unknown**: whether any shipped release's `flashinst` differs in a field check (settled by disassembling the held `/sbin/flashinst` of each release), and whether an earlier PROM's monitor can write the flash from a file.
+
 ## Memory and cache initialisation
 
 First stage (established, `0xbfc008f0`..`0xbfc00a58`): before any DRAM is used, a routine writes cache tags with
