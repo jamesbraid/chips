@@ -72,6 +72,7 @@ Pad numbers are those of the third-party project's eight-pad footprint, which is
 | What each pad connects to on the module, in particular pad 3's net and pad 4's level | The R5000 and RM-series module schematic, or a service document with the module's drawing. None is held. |
 | Whether CRIME 1.1 pulses `DCOK` on bit 11 and what it does for bit 10 | A CRIME 1.1 specification, or the R5000-era motherboard schematic. Only 1.5 is held. |
 | Which net feeds the R5000 family's `VccOk` | The same schematics. |
+| The bytes the third-party mode-PROM emulator's own host link carries (how the project's tool loads a stream into it) | Not an SGI fact: the protocol is the project's and its host tool and firmware source are not held; searched the Library and this repository (2026-12-18), no hit. The project's source, or a capture of its host link with the device in hand. The pad table above does not depend on it. |
 | Whether any software restart re-reads the stream on an R5000-family module | A measured capture of `VccOk` or the mode clock across a bit-11 write; or a log from an in-system emulator of how many stream requests it saw across a software restart. Both are physical measurements and are not requested here. |
 
 ## 3. Does any held document list the module connector's signals?
