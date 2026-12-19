@@ -58,6 +58,7 @@ and the Bridge, which IRIX programs the same way).
 - **Unknown:** whether the Hub applies its inbound widget access bit (`IIO_IIWA`) to an interrupt write, and what it does with a
   write whose node field is unreachable. Routes tried: the 6.5.7 headers, the kernel's Hub routines, the Crossbow and Bridge
   specifications; no Hub specification is held.
+  What settles it: a Hub specification, or on a two-node system a widget interrupt aimed at the far node, read as a write to the far node's pending-interrupt register (with the inbound-access bit set and clear), and one aimed at a node number no router table reaches.
 
 The graphics pipe's side is in the kona workspace's `devices/xg`.
 
