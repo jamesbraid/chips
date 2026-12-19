@@ -221,8 +221,13 @@ The free positions are therefore bus E, widget 14, devices 1 and 2 (a real
 Fuel's add-in card was observed at device 2, on the 66 MHz bus), and bus F,
 widget 15, devices 2 and 3, whose slot labels are unknown.
 
-What would settle F: a Fuel `hinv -mv` with a card in F slot 1 alone (the
-half-length slot) prints its device, and so which slot is device 2.
+Which guide label (F slot 1 or 2) is device 2 is **unknown**, and no held
+capture settles it. The adapter list of the same real Fuel does fix what sits
+where: it prints in widget order, bus E first and each bus by ascending device
+(the onboard QLogic at widget 15 device 1 follows the two bus E cards, and the
+onboard IOC3 and USB at devices 4 and 5 come last). On that reading the ICE1724
+audio card is on bus F device 2, the SAS board is bus E device 2 and the
+FireWire board is bus F device 3 (inferred, one machine).
 
 **Audio on a real Fuel.** The same page's Fuel inventory lists `Iris Audio
 Processor: version MAD revision 1, number 1` with adapter `1412:1724` (the
