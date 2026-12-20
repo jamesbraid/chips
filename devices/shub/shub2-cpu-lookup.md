@@ -131,9 +131,11 @@ SAL_B has its own copy of the search at `0xff500150`, with the same masks, compa
 | `0xff4b62b0` | `+0x40` | The `cputest -p e` (early) control word |
 | `0xff4b6330`, `0xff545490` | `+0x58`, key | The stepping name; "processor stepping:%s cpuid[3]:0x%016lx" for a record, **"stepping table entry for cpuid = 0x%016lx not found"** when the key field read is zero |
 
-The meaning of the bits in the feature, bus and test words was not read (unknown); only that PAL gets them.
+**What the words mean (established for the architected bits, SDM rev 2.3 volume 2, 245318).** Feature set 0 value `0x0100000000000000` is bit 56 of PAL_PROC_GET/SET_FEATURES (Table 11-112, p. 2:447): disable a BINIT on internal processor time-out. The Montecito A0 and A1 value `0x0001000000000000` is bit 48, which the table reserves (bits 51:48), so it is not an architected feature. The bus word `0x1680000000000000` sets bits 60, 58, 57 and 55 of PAL_BUS_GET/SET_FEATURES (Table 11-63, p. 2:368): disable bus initialization event signalling, disable bus requester BERR# signalling, disable bus requester internal error signalling and disable response error checking. The test words are self-test control words (Figure 11-10, p. 2:295): a one in an implemented bit skips that test, bit 0 is the longest-running test, so `0x51` skips the tests behind bits 0, 4 and 6 and `0x10000051` also bit 28; which tests those are is implementation-specific and not stated in the held manuals. Feature sets 16 and above (`0x10`, `0x12`) are implementation-specific by the same table and are not defined in the held Itanium 2 reference manuals (251110-001 to -003) or the hardware developer's manual 251109-001: unknown.
 
 ## 3. Madison 9M against Montecito
+
+Intel's Itanium 2 specification update 251141-063, identification table, lists the 9 MB A2 part (S-spec SL8CU, 1600/400) with CPUID register 3 bits 39:0 = `001F020204h` and the 9 MB A1 part (SL87H) with `001F020104h`, so a Madison 9M reports the key `0x1f020204` that the PROM table carries (established as Intel's published identification; no captured dump is held).
 
 | | Madison 9M `0x1f020204` | Montecito `0x2000_0r04`, r = 1, 2, 3, 4, 5, 7 |
 |---|---|---|
@@ -186,9 +188,8 @@ So for a 9M model with a valid FIT, SAL_A's lookup does not affect normal boot: 
 ## Still unknown, and what would settle it
 
 - **The instruction at `0xffad0a50` does not decode** (the bundle shows a `data8`; it sits in the set-bit loop of section 6, which loops either way). Route: decode the bundle by hand against the IA-64 encoding tables.
-- **What the feature, bus and test word bits mean** (`0x0100000000000000` for set 0, `0x1680000000000000`, `0x51`, `0x10000051`, the sets 0x10 and 0x12 values). Route: the Intel Itanium Architecture Software Developer's Manual, Volume 2, PAL chapter (PAL_PROC_GET_FEATURES 17, PAL_BUS_GET_FEATURES 9, PAL_TEST_PROC 258) gives the architected bits; the implementation-specific feature sets 0x10 and 0x12 and the test control word are in the Itanium 2 and Montecito processor reference manuals, if they publish them.
+- **What feature sets `0x10` and `0x12` and the test-control bits behind `0x51` and `0x10000051` do.** Implementation-specific and not defined in the held manuals (section 2 decodes the architected words). Route: Madison or Montecito PAL or processor-specific documentation, not held.
 - **The family `0x20` block in the switch-to-RAM function (`0xff4d4420`) and the hook at `0xff5354d0`.** Route: read them; relevant only when a Montecito is modelled.
 - **Whether a one-processor node 0 passes `number_cpus_and_nodes` and the klconfig CPU steps** (section 4). Route: read `0xff5045b0` and its callers; the SHub 2 slice data it walks.
 - **Whether the Madison PAL 1.27 or 2.25 answers procedure 42 with -1** (the PROM handles both). Route: PAL_B 2.25 dispatch table.
-- **That a hardware Madison 9M reports `0x1f020204`.** The key is in the PROM table; the part's own cpuid is not in any document read here. Route: the Itanium 2 processor specification updates (cpuid revision values), the Intel Itanium Architecture Software Developer's Manual, Volume 1 (cpuid register 3 layout), or a captured cpuid dump.
 - **The real hardware's behaviour for any of the above.** Nothing here was run.
