@@ -110,17 +110,17 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
   operations and extended control 2 depend on pins (the PHY address at control bit 10, the LED address pins, NOD/REP and HW/SW) or have
   bits with no default, so their reset is left unknown and the per-bit defaults are in the field docs.
 
-## Cross-checks
+### Public headers and datasheet text
 
 - Linux `include/uapi/linux/mii.h` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`) agrees with registers 0 to 6 bit for
   bit, including the identifier layout; its names (`MII_BMCR`, `BMSR_*`, `ADVERTISE_*`, `LPA_*`, `EXPANSION_*`) are cited as the
   public names. Its 1000BASE-T and later bits that fall on this part's reserved bits are not ICS1890 bits. The public `meth.c`
-  driver's ICS1890 identifier `0x0015F42` agrees with registers 2 and 3.
+  driver's ICS1890 identifier `0x0015F42` agrees with registers 2 and 3 (software expectation).
 - NetBSD `sys/dev/mii` ICS PHY register header (pin `07004b2a9dac`) names registers 16 to 19 and mostly agrees (PHY address mask
   `0x07c0`, scrambler test, invalid error code test, stream cipher disable, the QuickPoll bits, jabber and polarity, the auto-power-down
   bit). It disagrees with the datasheet in five places, listed with their routes under
   [Open questions](#open-questions); the map follows the datasheet.
-- The datasheet's own prose cross-references disagree with its register tables in three places: the control register text
+- The datasheet's own prose cross-references disagree with its register tables in three places (established, datasheet text): the control register text
   puts the QuickPoll data-rate bit at `17:14` (the table, and the pin descriptions, say bit 15), the QuickPoll text heads
   the auto-negotiation complete bit as bit 5 (the table says bit 4, and the overview says `17:4`), and the register 19
   text names the transmitted-fault source as `4:15` (the table puts remote fault at register 4 bit 13). The map follows the
