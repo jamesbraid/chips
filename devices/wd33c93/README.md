@@ -25,11 +25,11 @@ so they hold for the part, not for any board measurement.
   object as linked for relocation) and `kernel.o` (`wd93_init`, `wd93_resetbus`, `wd93_go`, `wd93dma_flush`, `wd93_int_present`
   and the `scuzzy` table).
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A, sha256 `e6e1f1ed...ba97f82f`; addresses in the `0xbfc00000` window. The
-  4.0.5G Rev B image (070-8116-005, sha256 `ae35c097...d939bd`) was compared against it in the review (see the review section); the SCSI routines are the same
+  4.0.5G Rev B image (070-8116-005, sha256 `ae35c097...d939bd`) was compared against it ([below](#prom-405g-against-405d-software-expectation)); the SCSI routines are the same
   except for data addresses and the SCSI DMA descriptor stride. Addresses below are 4.0.5D unless marked.
 - **NetBSD** `sys/dev/ic/wd33c93.c`, `wd33c93reg.h`, `sys/arch/sgimips/hpc/wdsc.c` and `hpcreg.h` (public drivers, used for
   names, the HPC1 offsets and the revision probe). A public NetBSD boot capture of an R3000 Indigo (IP12) reports "WD33C93A SCSI,
-  rev=0" and a 200 ns synchronous period at offset 12 for a disk; nothing equivalent was seen for the R4000 board.
+  rev=0" and a 200 ns synchronous period at offset 12 for a disk (taken from the published report, not re-read); nothing equivalent was seen for the R4000 board.
 - Notes from other projects were not used for any fact.
 
 ## Where it sits and how the CPU reaches it (software expectation)
@@ -106,7 +106,7 @@ The command register's SBT bit makes an information-transfer command move exactl
 
 Reset values: registers `0x01` to `0x16` read zero after a Reset command (own ID keeps what the driver wrote; index `0x03` is an exception, see the revision paragraph below), `0x17` reads `0x00` or `0x01` (see below), the command
 register reads zero, and the auxiliary status register reads `0x80` after a hardware reset (data sheet 6.3.1 and 6.3.2). These are
-**established for the part**. After a power-on hard reset the registers `0x01` to `0x15` are unaffected, so their power-on value is
+**established for the part**. After a power-on hard reset the registers `0x01` to `0x15` are unaffected (the data sheet's statement, not a measurement), so their power-on value is
 unknown; the PROM never depends on one because it issues a Reset command before using any of them.
 
 ## Controller presence test (software expectation)
@@ -277,12 +277,22 @@ entries.
   choice and a model must follow each entry's own next-pointer word, not assume a size (inferred: the hardware's use of that word is the HPC1 page's). In the kernel the words at entry offsets `+0` and `+4` are the count (low 13 bits, flags above) and the
   buffer address, which `wd93dma_flush` edits to account for the residue. The HPC1 page owns the descriptor layout.
 
+## PROM 4.0.5G against 4.0.5D (software expectation)
+
+The 4.0.5G reset routine (`0xbfc17564`, flag test at `0xbfc176a4`), wait routine, presence test, select probe, table copy
+and DMA reset pulse (`0xbfc2d148`, a 25 microsecond pulse of the channel's control register) are instruction for
+instruction the 4.0.5D code. The measured differences are data addresses (the string is at `0xbfc51180`, the port table
+at `0xbfc59e20`), the DMA descriptor stride (`n << 4` at `0xbfc2d1d4` against `n * 12` at `0xbfc27658` to `0xbfc2766c`),
+a different descriptor-list allocator (4.0.5D `0xbfc276a0`, 4.0.5G `0xbfc2d208`) and a different flush wrapper (4.0.5D
+`0xbfc27774`, 4.0.5G `0xbfc2d29c`). The DMA differences belong to the HPC1 contract and were not decoded further. The
+other code in the SCSI region sits at a constant offset of `+0x2d80` from its 4.0.5D address.
+
 ## What a model needs to boot the PROM and IRIX
 
 - The two ports with the lane and auto-increment above, byte access only.
 - Reset (command and hardware): status `0x01` with EAF, `0x00` without, INT within about 1 ms, registers cleared as listed.
 - Select-with-ATN against a present and an absent target: `0x11` then `0x8e` for a present one; for an absent one, with the timeout
-  register zero no interrupt (the PROM's probe times out after 250 ms and gives up), with a non-zero timeout status `0x42`.
+  register zero no interrupt (the PROM's probe times out after 250 ms, count `0x3d090` microseconds, and gives up), with a non-zero timeout status `0x42`.
   The PROM writes timeout `0x40` after its reset, so absent targets give `0x42` on a real part.
 - Select-with-ATN-and-Transfer with phase tracking, the command phase register, the transfer count and the HPC1 DMA channel; status
   `0x16` with the status byte in the LUN register. The chip sends the Identify message `1r000ttt` itself (r is source ID bit 7, ttt the
@@ -388,17 +398,3 @@ are under Open questions.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
-
-## Evidence check: objects, PROMs and data sheet
-
-Examined revision `05015b92`. Independent re-read against the shipped objects and sources: `wd93.o` and `kernel.o` of the 6.5 IP20 boot directory disassembled with relocations; the 4.0.5D and 4.0.5G PROMs freshly disassembled and compared with absolute addresses and data offsets masked; the data sheet text; the public IRIX header and NetBSD files. Nothing ran on a board or in an emulator.
-
-Confirmed: the two ports at `+0x122` and `+0x126` (`scuzzy` words `0xbfb80122`, `0xbfb80126`, the same two words and six more in the PROM table at `0xbfc52f80`, copied to controller offsets `0x150` and `0x154`; NetBSD's probe takes bits 15:8 for an HPC1); the presence test (PROM entry `0xbfc1307c`, `wd93_earlyinit` `0x10e8`, indexes 0 to 7); the reset sequence in both PROM `0xbfc147e4` and `wd93reset` `0x2a74` (own ID `0xa8 | id` or `0x80 | id`, read of index `0x17` when INT is up, command 0, wait with count 1000, flag `0x1000`, status compared with 1, Control `0x2d` or `0x8d`, timeout `0x40` or `0x20`, source ID `0x80`); the failure message strings and call sites; index `0x03` read and the below-11 test giving chip type 4 or 8; commands `0x00`, `0x04`, `0x06`, `0x08`, `0x20`, `0xa0` and the 250 ms select wait (count `0x3d090` microseconds); statuses `0x11` and `0x8e` for the device probe; Control bit layout (`0x2d` is burst DMA, IDI, EDI, HSP; `0x8d` is single-byte DMA); timeout arithmetic (`0x40`, 256 ms at 20 MHz); the interrupt (`wd93_init` calls `setlclvector(2, wd93intr, 0)`, and the public header defines the SCSI bit as `0x04` of local I/O 0 with vector 2); reset values from the data sheet; the aux status value `0x80` after a hardware reset.
-
-Wrong, fixed in the review commit: the Reset command clears registers `0x01` to `0x16`, not `0x00` (own ID is sampled and kept); the register file's own ID text claimed the presence test needs all eight bits, but it only writes 0 to 7; commands `0x01`, `0x02` and `0x03` were graded inferred although the value written to the command register is the retry routine's call argument, which is read directly (and Abort is issued by `ack_msgin` and `do_trinfo`, not on a timeout path); the PROM string-print site is the call at `0xbfc1494c`, the `0xbfc14940` instruction only loads the address; the reset wait's budget is shared between its two phases, which the page now states; the descriptor size is 16 bytes only in the kernel and 4.0.5G, 12 bytes in the 4.0.5D PROM.
-
-4.0.5G (software expectation, by comparison): the reset routine (`0xbfc17564`, flag test at `0xbfc176a4`), the wait routine, the presence test, the select probe, the table copy and the DMA reset pulse (`0xbfc2d148`, a 25 microsecond pulse of the channel's control register) are instruction for instruction the 4.0.5D code. The measured differences are data addresses (the string is at `0xbfc51180`, the port table at `0xbfc59e20`) and the DMA descriptor stride (`n << 4` at `0xbfc2d1d4` against `n * 12` at `0xbfc27658` to `0xbfc2766c`), plus a different descriptor-list allocator (4.0.5D `0xbfc276a0`, 4.0.5G `0xbfc2d208`) and flush wrapper (4.0.5D `0xbfc27774`, 4.0.5G `0xbfc2d29c`). Those DMA differences belong to the HPC1 contract and were not decoded further. The other code in the SCSI region sits at a constant offset of `+0x2d80` from its 4.0.5D address.
-
-What the model must produce to avoid "sc%d controller didn't reset correctly": after the guest writes command 0 to the command register, INT (auxiliary status bit 7) must be set on a read within the 125-read budget in step 6 above, counting one for each microsecond that CIP was seen set; the following status read must return `0x01` (own ID bit 3 set) or `0x00` and clear INT. The routine does not look at the status value before printing: the message means INT never rose. A model that raises INT synchronously in the command write satisfies both programs.
-
-Grades unchanged but unverified here: the NetBSD capture of an R3000 Indigo ("WD33C93A, rev=0") was not re-read; whether the HPC1 control pulse drives SCSI RST stays inferred; the hardware-reset claim that registers `0x01` to `0x15` are unaffected is the data sheet's, not a measurement.
