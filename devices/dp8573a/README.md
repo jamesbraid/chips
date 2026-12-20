@@ -184,7 +184,7 @@ made for this page, so the "forever" is explained but not reproduced.
 A model satisfies the PROM when:
 
 1. The hundredths register changes on its own while mode bit 3 is set, at 10 ms of **guest-visible** time or faster (a read of any fixed value, or a counter that ticks only on guest writes, fails). A million
-   polling reads take far longer than 10 ms of emulated time at the CPU's clock, so a tick source on the emulated virtual clock passes.
+   polling reads take far longer than 10 ms of emulated time at the CPU's clock (inferred, not measured: the loop is about seven instructions per read), so a tick source on the emulated virtual clock passes. Under a host-time clock without instruction counting it depends on how fast the emulator serves an uncached register read, so the tick source should be the clock the guest's polling advances; a qtest should check that the hundredths byte changes within 1,000,000 reads.
 2. The seconds register and the rest advance with it (the SCSI waits need real elapsed seconds).
 3. Main status select works, so that writing 0 then reading the counters and time save bytes returns the counters.
 4. The time save latch works (write 0x80 then 0 to the time save control register freezes the five bytes); a model with plain RAM there returns zeros, month 0 fails validation and the clock is reset to the epoch on every call.
@@ -323,18 +323,6 @@ hour bit contradicts its own code ("Behaviour a model has to get right").
 HPC1 window at `0x1fb80e00`, four-byte stride, register `n` on byte lane 3 ("Window and byte lane"). Crystal: 32.768 kHz on the R3000 board
 (schematic sheet 16, public). The chip's `INTR` goes to the HPC1 sheet on the R3000 board; whether `INTR`, `MFO` or `PFAIL` reach INT2 is **Unknown**
 on both boards ("Interrupt routing (unknown)"). The part number on the R4000 board is unknown ("Unknown", below).
-
-## Evidence check: firmware listings
-
-Examined revision `d75106aa`. An independent re-read of the claims below against the held images and sources; the 4.0.5D and 4.0.5G listings were produced by a fresh disassembly (Capstone, MIPS64 big-endian) of the images in the Library and compared with absolute addresses masked, `kernel.o` was disassembled with relocations. Nothing ran on a board or in an emulator.
-
-Confirmed: window and lane (`register n` at `0x1fb80e00 + 4n + 3`; the public header's structure puts the counters at words 5 to 14, compare RAM at 19 to 24, time save at 25 to 29, RAM at 30 and 31); main status bit 6 paging of registers 1 to 4 (data sheet Table III, header `RTC_RS`); the clock routine `0xbfc2c73c` (read and write sequences, five time-save bytes cleared first, epoch write of seven counter bytes then mode `0x18 | (year counter & 3)`); get-time `0xbfc2c390` (two attempts, "Initializing tod clock." then "Can't set tod clock." on the second, validation limits, year 1970 to 2069); the motion test `0xbfc2c878` (reads the hundredths byte through `0x1fb80e14`, 1,000,000 re-reads from `0xf423f`, returns 0 when it moved); the start-up RAM test (`0xa5` and `0x5a` at `0x1fb80e57` and `0x1fb80e5b`, restored); the time-save latch (`0x80` then `0` to time save control); mode `0x18`; interrupt control 1 `0x80`; kernel addresses (`inittodr` `0x4a3c`, `resettodr` `0x4bd8`, `rtodc` `0x4bf4`, `wtodc` `0x4df8`, `chktimedrift` `0x529c`, read helper `0x50e0`, write helper `0x518c`, bad-clock helpers `0x5254`, `0x526c`, `0x5288`); the SCSI ready wait at `0xbfc04884` to `0xbfc049f0` (deadline is the clock's seconds plus `0x46`); the entry-point table words at `0xbfc53390` and `0xbfc540e0`; the DP8573A naming (the header, structure and PROM library are 8573; the 8572A section differs by page select in main status bit 7, Julian-day counters at 12 and 13, crystal select in the mode register and the low-battery and delay-enable bits in time save control; the Indigo software touches none of these).
-
-Wrong, fixed in the review commit: (1) the register-select bit is set by read-modify-write in the read routines and by a plain store of `0x40` in the write routines, not the other way round; (2) the kernel's clock floor is `0x04000000` seconds (16 February 1972), not 1988 (the source comment says 1988; the constant is `1 << 26`), and the bad-clock flag is set in three cases, not one (below the floor, below the floor and behind the file system, and above the floor but behind the file system); (3) the open question about 4.0.5G is settled: the clock code is identical, with no six-failure give-up (the give-up exists only in the later public library source).
-
-Added: the 12/24-hour bit 2 conflict (data sheet and NetBSD's code agree: set means 12-hour; only NetBSD's header comment says otherwise; IRIX leaves it clear); the ready wait's first command is START STOP UNIT; the IP12 image has no tod-clock messages.
-
-Grades: the sentence "a million polling reads take far longer than 10 ms of emulated time" is inferred, not measured. At the R4000's clock the loop is about seven instructions per read, so it holds. Under a host-time virtual clock without instruction counting it depends on how fast the emulator serves an uncached register read, so the model's tick source should be the clock the guest's polling advances, and a qtest should check that the hundredths byte changes within 1,000,000 reads. The IP12 routine at `0xbfc0b80c` was read beyond its read path later (see "IP12 and 4.0.5G"); what the upper 24 bits of a word read return stays unknown.
 
 ## Behaviour checklist
 
