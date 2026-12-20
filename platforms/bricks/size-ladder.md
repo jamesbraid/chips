@@ -8,7 +8,7 @@ product and configuration reference. It holds no register facts and clears no mo
 Labels follow the repository rules. **Established** means a published manual states it; the cell names the
 document, its revision and the printed page. **Inferred** means nobody states it and the reasoning follows.
 **Unknown** names what would settle it. Firmware readings appear only in the
-[cross-check against the L1 and L2 firmware](#cross-check-against-the-l1-and-l2-firmware). Where two sources
+[what the L1 and L2 firmware fix](#what-the-l1-and-l2-firmware-fix). Where two sources
 disagree, both are given.
 
 ## Sources
@@ -326,20 +326,20 @@ contents (p. 13), but no page numbers a D-only rack.
 | The PROM finds I-bricks as widgets behind a node's XIO link, by widget identity and not by rack; nothing retained ties a node, rack or bay to an I-brick except the cable | inferred (no PROM routine on rack placement was found in the readings; none was searched for) |
 | One L2 controller serves each rack that holds C-bricks (Cx-bricks); the L2 has one USB host controller with four ports; a rack with an R-brick needs an L2. The L2 is optional in an Origin 3200 and required with every 3400 and 3800 | established, Config guide p. 42 (four USB ports; required with an R-brick); Internal config section 3.18.2 (printed p. 48); Owner's guide p. 75 (in every tall rack with C-bricks) and p. 76 (Figure 3-3); 3900 site guide p. 19 |
 
-## Cross-check against the L1 and L2 firmware
+## What the L1 and L2 firmware fix
 
-Compared with readings of the L1 and L2 firmware 1.44.0 from the IRIX 6.5.30 media: the L2 image (SHA-256
+Readings of the L1 and L2 firmware 1.44.0 from the IRIX 6.5.30 media: the L2 image (SHA-256
 `6bcfda07a24cb4d56850922dab17a98223abcd14221d307e3a8c3778434e8761`) and the L1 image (SHA-256
 `c355c542554a41b23b69dca4c201c566e8352e8f9fb870d2365c74cdd8ab0c0f`). Neither controller carries a field indexed by
-processors, so the counts above have no firmware check. What the firmware does fix (each firmware reading is
-established unless marked):
+processors, so the counts above have no firmware source. What the firmware does fix, set beside the manuals (each
+firmware reading is established unless marked):
 
-| Subject | Firmware | Manual | Result |
+| Subject | Firmware | Manual | Against the manuals |
 | --- | --- | --- | --- |
 | Rack range | L1 stores a 10-bit rack (0 to 1023) and prints it as three decimal digits; the L2's routing and power commands keep the low byte of the rack (1 to 255) and never match a rack above 255; the partition tables use a 6-bit rack field | racks 001 to 018 and 101 to 132 (3800), 001 to 004 and 101 to 102 (3900) | agrees: every manual rack number fits under 255 and the manuals never use more than 24 racks |
 | Partition numbers | 0 to 63 | "unique ID between 1 and 63", 0 meaning unpartitioned (Cx partitioning p. 4) | agrees |
 | Bay range | L1 console accepts 1 to 39; the L2 selects 1 to 63 | 39U rack, bays 1 to 39 | agrees (firmware is a superset) |
-| Power-up order | routers first, in two passes over fixed slot lists that reach slot 51; then I/O and graphics bricks over slots 1 to 40; then compute bricks and the rest over slots 1 to 40; a final reset broadcast reaches everything | highest bay used by any manual is U38 (R-brick) and U36 (3400 optional C/D/I/P/X) | agrees: nothing in the manuals sits above U40. Whether a brick above U40 exists is unknown in the firmware readings too. Every router bay the manuals use (U19, U25, U27, U38 and the 3900 router-rack bays U08 to U38) appears in one of the two router passes (the first pass lists slots 1, 2, 5, 6, ... 49, the second the same plus 2, ending at 51; the L2 power-up slot lists are in the sysco power queue note). The second pass and the 1 to 40 passes were not re-read against the latest firmware and keep their grade |
+| Power-up order | routers first, in two passes over fixed slot lists that reach slot 51; then I/O and graphics bricks over slots 1 to 40; then compute bricks and the rest over slots 1 to 40; a final reset broadcast reaches everything | highest bay used by any manual is U38 (R-brick) and U36 (3400 optional C/D/I/P/X) | agrees: nothing in the manuals sits above U40. Whether a brick above U40 exists is unknown in the firmware readings too. Every router bay the manuals use (U19, U25, U27, U38 and the 3900 router-rack bays U08 to U38) appears in one of the two router passes (the first pass lists slots 1, 2, 5, 6, ... 49, the second the same plus 2, ending at 51; the L2 power-up slot lists are in the sysco power queue note). The second pass and the 1 to 40 passes come from an earlier reading of the firmware |
 | Router role | a stored setting, one of ordinary, meta or repeater (default ordinary); set with the `router` command; "effective on power up or reset"; one image adds three meta levels but no level reaches the router pins | role "depends on location" (Config guide p. 7; Architecture p. 2-19) and the command is listed (L1/L2 guide p. 91; Owner's guide p. 263) | agrees; the location rule says what to set, the firmware stores it. Levels are firmware-only and are not needed for the shipped sizes |
 | Six-port and eight-port | the L1 1.44.0 command table has `router 6 port`, `router 6 port confirm` and `router 8 port` for brick types that include the R-brick | the L1/L2 guide says these are "only used on Altix 3000 series systems with NUMAlink 4" (p. 92); Architecture p. 2-20 says the 3400's R-bricks have two ports disabled | **firmware and L1/L2 guide disagree**: the commands exist in an image that serves Origin 3000 R-bricks. The firmware reading supports the 3400 disablement mechanism; the guide's note is narrower than the image. Which two ports are disabled is inferred from [the R-brick page](rbrick.md): records 6 and 7 stay down, ports 7 and 8 |
 | Rack digits printed by the L2 | the L2's partition library prints a six-bit rack in a packed three-digit form: values 0 to 7 as `001` to `008`, 8 to 31 as `011` to `038`, 32 to 63 as `101` to `174`. The digits are not decimal | decimal rack numbers throughout | **unknown, possible disagreement**: typing `011` into the L2's partition parser gives the packed value 8, while the L1's decimal rack for the manual's `011` is 11, and decimal 101 does not fit six bits. The firmware readings do not say how the L2 converts the L1's decimal rack for partition use. A partitioned multi-rack 3800 or 3900 console session settles it. The packed digits do reproduce the labels of the Owner's guide figure (type, quadrant, position: `101`, `102`, `111` and `112` are values 32, 33, 36 and 37, since the 32 values 32 to 63 print as 101 to 104, 111 to 114, ... 171 to 174), which is an **inference** that the partition library prints racks in the manual's labels, not a statement |
@@ -406,7 +406,7 @@ established unless marked):
 | Whether SGI shipped an Origin 3800 in a layout other than the printed ones between 128 and 512 processors | a system with 160 to 480 processors in a public `hinv` |
 | Origin 3900 router port per cable above four Cx-bricks, and the role split of its R-bricks | a 3900 `hinv` with router ports, an L2 `config`, or a cabling guide for it |
 | I/O rack cabling (XIO port to bay) and I-bricks per partition at 128 to 512 processors | a multi-rack `hinv` or L2 `config` |
-| Partition identifier width: the manual's partitioning chapter calls its definitions "not final" and a partition ID "a 16-bit quantity" (Internal config section 6.2, printed p. 86), while the L2's partition byte and database stop at 8 and 6 bits (see the firmware cross-check) | A multi-rack partition table dump, or the L2 partition-record notes in the sysco repository |
+| Partition identifier width: the manual's partitioning chapter calls its definitions "not final" and a partition ID "a 16-bit quantity" (Internal config section 6.2, printed p. 86), while the L2's partition byte and database stop at 8 and 6 bits (see [what the firmware fixes](#what-the-l1-and-l2-firmware-fix)) | A multi-rack partition table dump, or the L2 partition-record notes in the sysco repository |
 | Whether the Appendix D processor-step phrase "4, 128, and 256" describes a real purchase path | A configuration price list for the 3800 |
 
 ## Sources not used
