@@ -7,8 +7,8 @@ describes the chip's structure, pins and port routing, and carries no register m
 µPD720101 user's manual `S16336EJ4V0UM` (public; read in full for the PCI configuration, EHCI register and root-hub
 chapters, see Sources), which this page cites by printed page. The register interface behind those functions is the published
 OpenHCI 1.0a and EHCI 1.0 interface; the OpenHCI specification is held and used on
-[the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification is not held and is not read here (the NEC
-manual's EHCI chapter restates the register fields, and Linux supplies the descriptor formats).
+[the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification (revision 1.0, held) is read only for the USBCMD fields and the queue head layout cited below (the NEC
+manual's EHCI chapter restates the register fields).
 
 **Interrupt pins by function (NEC uPD720101, also searched as upd720100, 1033:0035 and 1033:00e0).** OHCI core 1 (function 0) reads
 interrupt pin 1 and drives INTA0; OHCI core 2 (function 1) reads pin 2 and drives INTB0; the EHCI core (function 2) reads pin 3
@@ -207,7 +207,7 @@ Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the p
   Table 7-1).
 - **EHCI function:** capability registers at the BAR base (`CAPLENGTH` `0x20`, `HCIVERSION` `0x0100`, `HCSPARAMS`,
   `HCCPARAMS` `0x0000e806`, `HCSP_PORTROUTE`) and operational registers from `0x20`, with `CONFIGFLAG` at `0x60` (see the
-  table in "The user's manual" above; established, user's manual pp. 76 to 84). The EHCI specification is not held; the bit layout below is Linux's `ehci_def.h` for every EHCI controller (software expectation), checked against the NEC manual's register tables (pp. 78 to 88, established), with the differences noted in the table.
+  table in "The user's manual" above; established, user's manual pp. 76 to 84). The bit layout below is Linux's `ehci_def.h` for every EHCI controller (software expectation), checked against the NEC manual's register tables (pp. 78 to 88, established), with the differences noted in the table. The `USBCMD` row was also checked against Intel *Enhanced Host Controller Interface Specification for Universal Serial Bus*, revision 1.0 (12 March 2002; Library `datasheets/intel-ehci-specification-1.0.pdf`), Table 2-9 (printed pp. 18 and 19): bits 23:16, 11, 9:8, 7, 6, 5, 4 and 3:2 are as the row states and bit 15 is reserved there, so the per-port change event enable is Linux's later-revision name. The other registers have not been compared with the specification.
 
   | Register (offset from BAR + `0x20`) | Bits (Linux) |
   |---|---|
@@ -254,7 +254,7 @@ into `EXT1`, `EXT2` and the subsystem ids at power-on is **unknown**; would be s
 Three pins: INTA0 to OHCI #1, INTB0 to OHCI #2, INTC0 to the EHCI core; the pins read as interrupt pins 1, 2 and 3 in
 configuration space (established, data sheet p. 3 and the user's manual configuration tables, pp. 36 to 52); the 330
 console shows the three separate (observed). Event bits are the OpenHCI ones on the Lucent page for the OHCI cores and
-the EHCI specification's for the EHCI core (not held). `SMI0` and `PME0` carry each core's SMI and wakeup (established,
+the EHCI specification's for the EHCI core (revision 1.0 is held and was not read for this page). `SMI0` and `PME0` carry each core's SMI and wakeup (established,
 data sheet p. 3).
 
 ## DMA and descriptor formats
@@ -266,7 +266,7 @@ data sheet p. 3).
   transaction error, missed micro-frame, split state and ping), then five buffer pointers and five high halves; a queue
   head is `next`, two information words (endpoint, speed, head, toggle control, hub address and port, split masks),
   `current` and an overlay of the transfer descriptor, 32-byte aligned (software expectation, Linux `ehci.h` at
-  `c339f4010dea`; the specification is not held). Pointers are 32-bit because `HCCPARAMS` bit 0 is 0.
+  `c339f4010dea`; the queue head layout and its 32-byte alignment (head link pointer bits 31:5) are also in EHCI revision 1.0, Figure 3-7, printed p. 46). Pointers are 32-bit because `HCCPARAMS` bit 0 is 0.
 
 ## Byte order
 
