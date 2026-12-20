@@ -153,7 +153,7 @@ CRIME bit. The device column is the inferred numbering above.
 | PCI device | INTA | INTB | INTC | INTD | Grade |
 |---|---|---|---|---|---|
 | 1, SCSI controller 0 | CRIME 8 (input 0) | unrouted | unrouted | unrouted | INTA established; B to D unrouted inferred (OpenBSD maps none, NetBSD refuses them; Linux's table sends all four pins to the SCSI interrupt; IRIX's table lists only INTA and leaves B to D at 0, which is no PCI input, so nothing is routed there) |
-| 2, SCSI controller 1 | CRIME 9 (input 1) | unrouted | unrouted | unrouted | INTA established; B to D unrouted inferred (Linux sends all four pins to the SCSI interrupt; IRIX leaves B to D at 0 as for controller 0) |
+| 2, SCSI controller 1 | CRIME 9 (input 1) | unrouted | unrouted | unrouted | Input 1 to CRIME 9 established; the pin the second chip drives is unknown and table 87 labels the input INTB#, so the INTA column names the input, not a known pin; B to D unrouted inferred (Linux sends all four pins to the SCSI interrupt; IRIX leaves B to D at 0 as for controller 0) |
 | 3, option board | CRIME 10 (input 2) | CRIME 13 (input 5) | CRIME 14 (input 6) | CRIME 15 (input 7) | chip wiring established; the connector wiring on the O2 board is inferred |
 | 4, slot one | CRIME 11 (input 3) | CRIME 15 (input 7) | CRIME 13 (input 5) | CRIME 14 (input 6) | chip wiring established; no stock slot inferred |
 | 5, slot two | CRIME 12 (input 4) | CRIME 14 (input 6) | CRIME 15 (input 7) | CRIME 13 (input 5) | chip wiring established; no stock slot inferred |
