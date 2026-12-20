@@ -34,7 +34,7 @@ The kernel's DMA view of a physical address (`PHYS_TO_DMA`, [address map](../../
 
 | Bits | Content | Grade |
 |---|---|---|
-| 47 | clear for memory. Set for the register window: the interrupt address the kernel builds is `nasid << 36 \| 1 << 47 \| offset of the II interrupt register` | bit 47 construction software expectation (2.4 kernel, [interrupt page](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1)); "register space" meaning inferred; what a DMA with bit 47 set does is unknown |
+| 47 | clear for memory. Set for the register window: the interrupt address the kernel builds is `nasid << 36 \| 1 << 47 \| offset of the II interrupt register` | bit 47 construction software expectation (2.4 kernel, [interrupt page](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1)); "register space" meaning inferred (the 2.4 SN2 header says the outbound big-window entry's IOSP field becomes Crosstalk bit 47, which supports it for outbound; still inferred for inbound); what a DMA with bit 47 set does is unknown |
 | 46:36 | NASID (11 bits). Node bit 0 of the NASID sits where bit 36 of a processor address would be, so the NASID's low two bits take the place of the address-space bits | software expectation as the macro; the PROM computes the same: the PIC attach helper `0xffb6bd50` takes the NASID from the window pointer (bits 48:38), shifts the field down two places and uses that as the base |
 | 35:0 | byte offset within the node's memory (64 GiB) | software expectation as the macro |
 
@@ -53,7 +53,7 @@ Not read: what the II does with the two NASID bits that overlap the address-spac
 
 Fields: `dir_w_id` bits 23:20, `dir_add512` bit 17, `dir_off` bits 16:0 ([PIC registers](../pic/registers-extra.md), `DIR_MAP_REG`). `dir_off` counts 2 GiB units of Crosstalk address (bit 0 is address bit 31). Bit 17 adds 512 MiB and applies only when `dir_off` is 0 (Bridge 4.0 section 4.3.3; a MIPS kseg convenience).
 
-What the SHub 1 PROM programs, from the attach helper `0xffb6bd50` and the setters it calls (`0xffab7af0` for the offset, `0xffab7850` for the widget, `0xffab7e50` and `0xffab8110` for bit 17; the setters first identify the chip from the identification word, part `0xd102` or `0xd112`, manufacturer `0x24`): **software expectation**.
+What the SHub 1 PROM programs, from the attach helper `0xffb6bd50` and the setters it calls (`0xffab7af0` for the offset, `0xffab7850` for the widget, `0xffab7e50` and `0xffab8110` for bit 17; the setters first identify the chip from the identification word, part `0xd102`, `0xd112`, `0xe000` or `0xe010`, manufacturer `0x24`): **software expectation**.
 
 | Quantity | Value | Where from |
 |---|---|---|
@@ -68,7 +68,7 @@ So a 32-bit direct DMA reaches the first 2 GiB of the node offset space of the c
 
 ### Translation entries
 
-Table: `p_int_ate_ram`, 1024 doublewords at PIC `+0x10000`. No source names an external entry RAM on the PIC (the Bridge's `+0x80000` array has no counterpart in SGI's PIC header, and whether the PIC has one is unknown; see [the PIC page](../pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code); Bridge 4.0 section 4.3.4 has 128 internal entries and up to 64K external). The PROM stores the count `0x400` in the node record at the start of the attach and later writes zero to every entry, so all start invalid (`0xffb6e5ac`, software expectation).
+Table: `p_int_ate_ram`, 1024 doublewords at PIC `+0x10000`. No source names an external entry RAM on the PIC (the Bridge's `+0x80000` array has no counterpart in SGI's PIC header, and whether the PIC has one is unknown; see [the PIC page](../pic/README.md#registers-whose-use-is-software-expectation-by-reading-the-code); Bridge 4.0 section 4.3.4 has 128 internal entries and up to 64K external). The PROM stores the count `0x400` in the node record at the start of the attach and later writes zero to every entry, so all start invalid (`0xffb6e5ac`; the zero-fill loop calls an entry writer, `0xffabf2c0`, that stores at `0x10000 + 8 * index`; its body beyond that address arithmetic was not read; software expectation).
 
 | Bits | Name | Meaning | Grade |
 |---|---|---|---|
@@ -98,13 +98,13 @@ The top 16 bits of a 64-bit direct address carry attributes. The Altix header's 
 | 55 | `SWAP` | swap | remote map field (55:48) | defined; the kernel never sets it |
 | 54 | `VIRTUAL1` | unused | part of remote map | defined; never set |
 
-Software expectation as declarations. In 64-bit mode only coherent and GBR come from the Device register on the XBridge, and swap comes from address bit 55 (XBridge 0.5 Table 90); on the Bridge swap is a Device bit (Bridge 4.0 Table 49). The PIC header declares bit 55 as `SWAP`, so the XBridge reading is the likelier one for the PIC (inferred). What the SHub does when the coherent bit is clear is unknown.
+Software expectation as declarations. In 64-bit mode only coherent and GBR come from the Device register on the XBridge, and swap comes from address bit 55 (XBridge 0.5 Table 90); on the Bridge swap is a Device bit (Bridge 4.0 Table 49). The PIC header declares bit 55 as `SWAP`, so the XBridge reading is the likelier one for the PIC (inferred). The 64-bit tables are XBridge 0.5 Tables 87, 88 and 90 (89 is the 32-bit space) and Bridge 4.0 Tables 46, 47 and 49 (48 is the 32-bit space). What the SHub does when the coherent bit is clear is unknown.
 
 ### Which window Linux SN2 uses
 
 `pcibr_dma_map` (`pcibr_dma.c`): a device mask below `0x7fffffff` gets no mapping (returns 0). A full 64-bit mask (`~0`) gets 64-bit direct with `PREF` (streaming) or `BAR` (consistent). Anything between gets, for a streaming mapping, 32-bit direct if the PIC is in conventional PCI mode and the address lies in the 2 GiB starting at the PROM's base; otherwise a run of translation entries with `PREF` (streaming) or `BAR` (consistent), never in PCI-X mode (the PIC cannot page-map 32-bit addresses there, and the direct window is refused too, so such a device gets no mapping). A consistent (descriptor) mapping never uses the 32-bit direct window: a full 64-bit coherent mask gets 64-bit direct with `BAR`, anything else always gets translation entries with `BAR` (`pcibr_dma_map_consistent`). The translated window is therefore required by any 32-bit-mask device. Software expectation.
 
-For the Altix 350's two main DMA masters: the IOC4's ATA engine uses 32-bit PCI addresses (the IDE layer's default mask; the driver sets none, inferred from `sgiioc4.c`), so on a PCI-mode bus it takes the direct window for a streaming buffer whose node offset is under 2 GiB and translation entries otherwise; its descriptor memory always takes translation entries. The QLogic ISP 12160 on the IO9 card sets a 64-bit mask when the host supports one; whether the card's bus is in PCI or PCI-X mode on a running machine is not in the sources read. **Unknown.**
+For the Altix 350's two main DMA masters: the IOC4's ATA engine uses 32-bit PCI addresses (the IDE layer's default mask; the driver sets none, inferred from `sgiioc4.c`), so on a PCI-mode bus it takes the direct window for a streaming buffer whose node offset is under 2 GiB and translation entries otherwise; its descriptor memory always takes translation entries. The QLogic ISP 12160 on the IO9 card sets a 64-bit mask when the host supports one; whether the card's bus is in PCI or PCI-X mode on a running machine is not in the sources read. **Unknown.** The PROM reads the mode from the PIC at attach (`pcireg_mode_get`) and Linux copies it from the PROM's record; the Altix 350 guides give slot speeds and say a PCI card on a bus forces PCI mode ([base I/O page](../../platforms/sn2/altix-350-base-io.md)), and neither says what the base I/O buses run in. Model both; bus 1, which carries the IO9's IOC4, is unknown.
 
 ### What the PROM programs (and what it does not)
 
@@ -226,27 +226,4 @@ For a PIC bus master (an IOC4 ATA engine, a QLogic SCSI controller) to read and 
 | Whether a forced interrupt flushes the device's buffered writes | a PIC specification |
 | Number of DMA writes in flight and the credit arithmetic in the II | an SHub specification |
 
-## Evidence check: inbound DMA
-
-### Disassembly checks, 2026-11-16
-
-Reviewer wrote none of it. Method: Ghidra (IA-64 module, `--sn2-prom --no-analysis`) decompiles of `0xffb6bd50`, `0xffab7af0`, `0xffab7850`, `0xffab7e50`, `0xffab8110`, `0xffab0c00`, `0xffac0420`, `0xffa788b0`, `0xffb37e70`, `0xffab1cc0`, `0xffaad720`, `0xffab30e0`, `0xffab33e0`, `0xffab3580`, `0xffab34b0` and `0xffb6d9c0`, plus a whole-image listing for immediates; the specifications' text; Linux `pcibr_dma.c`, `pcibr_provider.h`, `addrs.h` and the 2.4 SN2 `shubio.h` (revision `8ef7d46c94d5`).
-
-**Confirmed.**
-- Direct map: base `nasid << 36`, `dir_off = x >> 31`, `dir_w_id` from record `+0x60`, bit 17 set only for `x == 0x20000000`; setters at `+0x80` use the field positions stated. The part check (`0xd102`, `0xd112`, `0xe000`, `0xe010`; manufacturer `0x24`) is as written. `0xffa788b0` reads `nasid << 38 | 0x8000000900010010` and sums four bank fields. The widget in `0xffab0c00` comes from the II widget control `wid` read (`0xffab3720`, bits 3:0).
-- Table count `0x400` in the record at `+0x50`; the zero-fill loop calls an entry writer (`0xffabf2c0`) that stores at `0x10000 + 8 * index`. Control bit 21 cleared in `pic_attach2`.
-- IIWA and IOWA both written `0xff01` (`0xffab30e0`); WCR `wid` (bits 3:0, the write also clears bit 4) and destination credits (bits 15:13) set by `0xffab33e0` and `0xffab3580`; IWC bit 0 cleared by read-modify-write at `0xffaad9f6`. The CRB clear is `0xffab1cc0`.
-- Command word fields (Bridge 4.0 section 3.2.9 Table 15), 32-bit direct formula (Bridge 4.0 Table 45), 64-bit attribute bits (Bridge Table 46; XBridge Table 87), `PHYS_TO_DMA` split, Linux window choice and `sn_dma_flush` (`0x10f`, force-interrupt store, spin).
-- The header text for IIWA, IIDEM and ICRB matches the page. The 2.4 header says the outbound big-window entry's IOSP field becomes Crosstalk bit 47, which supports reading bit 47 as register space (still inferred for inbound).
-
-**Source notes.**
-- Source dates: Bridge cover 26 April 1998 (the 27 March 1997 is the page footer); XBridge cover 11 June 1998.
-- Table citations: XBridge 64-bit tables are 87, 88 and 90 (89 is the 32-bit space); Bridge 46, 47 and 49 (48 is the 32-bit space).
-- 64-bit direct swap: on the XBridge it comes from address bit 55, not a Device bit; graded inferred for the PIC.
-- Consistent mappings never use the 32-bit direct window; the translated window is mandatory for 32-bit-mask devices; PCI-X mode gives such devices no mapping.
-- Node choice: the PIC's own node is record `+0x102` (NASID of its window pointer), the override condition is `+0x104 == 0x700`.
-- IIDEM: the PROM does not touch it anywhere in the image; header says bits are set by writing 1; reset stays unknown, inferred all ones. IIWA and IIDEM have no reset value in the 2.4 header (it gives one only for ILAPR), so both stay unknown; IIWA is written by the PROM regardless.
-
-**PCI or PCI-X.** Unsettled by any held source. The PROM reads the mode from the PIC at attach (`pcireg_mode_get`) and Linux copies it from the PROM's record; the Altix 350 guides give slot speeds and say a PCI card on a bus forces PCI mode ([base I/O page](../../platforms/sn2/altix-350-base-io.md)), and neither says what the base I/O buses run in. Model both; bus 1, which carries the IO9's IOC4, is **unknown**.
-
-**Not checked.** The body of the entry writer beyond its address arithmetic; the writer of `+0x60`; what `0x700` denotes; Bridge section 7.3 and Crossbow Tables 1, 2, 12 and 25 (page text taken as written); IPRB and IPRTE header text; the community `nsafran1217/linux-sn2` tree (not readable in our holdings; the Linux mainline tree copy shows the same `sn_dma_flush` signature, not diffed); v5.3 against the history snapshot beyond the files read.
+Not checked: the writer of node-record `+0x60`; what `0x700` denotes; Bridge 4.0 section 7.3 and Crossbow Tables 1, 2, 12 and 25 (page text taken as written); the IPRB and IPRTE header text; the community `nsafran1217/linux-sn2` tree (not readable in our holdings; the Linux mainline tree copy shows the same `sn_dma_flush` signature, not diffed); Linux v5.3 against the history snapshot beyond the files read.
