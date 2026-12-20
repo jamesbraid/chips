@@ -62,7 +62,7 @@ capable `0x20`, bit 7 fast back-to-back `0x80`, DEVSEL timing in bits 10:9 (`0x2
 IOC4 to report 66 MHz capable with medium DEVSEL and no Command bits set, the 12160 to add fast back-to-back and a
 capability list, and so on (names established as the header's; that the parts implement them is the PROM's
 expectation). These Status bits are read-only capability fields in the PCI specification (PCI Local Bus Specification
-2.1, section 6.2.3), so a driver cannot have set them: the expectation is about the device, not about software
+2.2, section 6.2.3), so a driver cannot have set them: the expectation is about the device, not about software
 initialisation.
 
 ## What public software and captures say about the IOC4 word
@@ -88,6 +88,6 @@ initialisation.
   unpacked segment sha256 above): `0x1fc4247c` to `0x1fc42d90`, strings at `0x1fc84a48` and `0x1fc84c28` to `0x1fc84d18`.
 - Linux (linux-mips) `c9bace5bce3ea330dec7696e4bf54b2f48b5cba8`: `include/uapi/linux/pci_regs.h`,
   `drivers/misc/ioc4.c`.
-- PCI Local Bus Specification, revision 2.1, section 6.2.3 (Status register). Carried from a prior note; not re-read, and no PCI specification is among the manuals in `references/documents`. Unchecked: the Status bit meanings above are the public Linux header's names; section 6.2.3 of the PCI specification (revision 2.1 or 2.2) would confirm them and the read-only claim.
+- PCI Local Bus Specification, revision 2.2 (1998; Library `io-chip/pci-local-bus-spec-2.2-1998.pdf`), section 6.2.3 (Device Status), the status register bits table on printed pp. 197 and 198: bit 4 (capabilities list), bit 5 (66 MHz capable) and bit 7 (fast back-to-back capable) are optional read-only bits, and bits 10:9 (DEVSEL timing) are read-only. Established. The bit names in the PROM comparison above are the public Linux header's.
 - Linux-kernel mailing list, 2005-03-10, "Re: AGP bogosities" (`lspci -v` transcript). Carried from a prior note.
 - OpenBSD on SGI, part 5 ("Hardware galore"), 2009, Origin 350 dmesg. Carried from a prior note.
