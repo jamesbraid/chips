@@ -70,7 +70,7 @@ clock, the interrupt controller and the DSP firmware interface. This page record
   IP12 images 070-8086-002 and 070-8088-xxx (4.0.1 Rev C) were scanned for the accesses they make to the HPC1 window.
 - **Public drivers.** NetBSD sgimips (`hpcreg.h`, `hpc.c`, `if_sq.c`, `sqvar.h`, `haudreg.h`) is level 3 and agrees with the IRIX objects wherever
   both are read. NetBSD's offsets for byte-wide devices are not raw addresses (its `wdsc.c` says so, and it attaches the WD33C93 of the
-  IP12 at `0x11f` where the IRIX header and both PROMs use `0x122`): never take a byte-device offset from it.
+  IP12 at `0x11f` where the IRIX header and both PROMs use `0x122`): never take a byte-device offset from it. Its SCSI offsets (`+0x88` to `+0x9c`), parallel (`+0xa8` to `+0xbc`) and Ethernet (`+0x10` to `+0x5c`) match `registers.toml`; it calls `+0x54` and `+0x20` the current buffer pointers where this page, following the IRIX dump labels, calls them current descriptor pointers.
 - An independent emulator model of the HPC1 was read as a cross-check only; nothing below rests on it.
 - Nothing was measured on a board.
 
@@ -530,6 +530,8 @@ PROM report the clock path as failed ("RTC path test *FAILED*") after about a mi
 zeroes registers 25 to 29 (`+0xe64` to `+0xe74`), writes 0x80 then 0 to register 4 (`+0xe10`) and zero to register 0. **Software expectation** for the
 accesses; the register names are NetBSD's for the DP8573A (**inferred** for the part wired here; [DP8573A page](../dp8573a/README.md)).
 
+**4.0.5D against 4.0.5G (software expectation).** The whole EEPROM block (`0xbfc2a6d0` to `0xbfc2b3c8` in 4.0.5D, base `0xbfc30490` in 4.0.5G) matches instruction for instruction after masking addresses; the byte-order flip, the walking-one test, the SCSI and RTC power-on checks, the DSP load and its table bytes match, and the `+0xc3` routine is the same (`0xbfc08e00` in 4.0.5D, `0xbfc0ba00` in 4.0.5G). The one difference among HPC1 window accesses is the 8254 control byte: the same three byte stores (`0x02`, `0x42`, `0x42`) go to `+0x1f0` in 4.0.5D (the lane-0 exception the INT2 page notes) and to `+0x1ff` in 4.0.5G (`0xbfc00938` to `0xbfc00954`); they belong to the INT2 page, not to the HPC1. A constant-address scan of both images shows no other HPC1 offset added or removed (inferred: a scan, indirect accesses are not enumerated).
+
 ## Misc, reset and unexplored
 
 - **Reset values:** none known. The PROM clears `+0x94` and writes the Ethernet and DSP controls before it uses them, which rules out
@@ -587,35 +589,6 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 - **Reset values.** None of the HPC1 registers has a known reset value: no PROM or kernel path reads one before writing it. Settled by a read of a never-written register on a board.
 - **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) settles the instruction set, the ready rule and the 8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (**inferred** yes, since PRWRITE and PRDS are self-timed programming cycles), or how the board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it. Settled by a board photograph for the part and the PE strap, or a read of an unwritten part's protect register.
 - **EEPROM word 0 after the byte-order flip.** The flip XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the checksum algorithm excludes that byte, so the stored checksum would no longer validate. The MC specification says the first three EEROM bits are the MC's (endian mode, HPC interface width, one reserved) and that the endian bit is duplicated later for the processor, so `0x8400` is consistent with flipping the MC's bit 15 and the processor's copy (**inferred**; MC specification 1.15, section 2.9, page 15). The checksum byte is rewritten by the reinitialisation that the next boot's validity gate triggers (see the open point above; 4.0.5G has the same routine). What is still unknown is how the MC takes its mode from bits that the checksum then overwrites. Settled by a read of word 0 on a board after a flip and again after the next boot (the MC specification text is already used above), or a trace of those two boots.
-
-## PROM and driver cross-checks
-
-Claims on this page checked against both IP20 PROMs (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`, both disassembled in
-full), the IP20 `kernel.o`, `if_ec2.o`, `wd93.o`, `hpcplp.o` and `zduart.o`, and NetBSD `hpcreg.h`, `sqvar.h`, `if_sq.c`. The FM93CS56 data sheet is held and the EEPROM section cites it.
-
-| Claim | Result |
-|---|---|
-| `+0xac` takes a walking one from bit 27 to bit 0 and reads it back | **CONFIRMED** at `0xbfc02908`..`0xbfc02930` (`0xbfc02940`..`0xbfc02958` is the failure spin loop). "Holds 28 bits" is a lower bound: a 32-bit register passes. Width and reset otherwise unknown |
-| `+0xc0` first read, bit-0 test, zero store | **CONFIRMED** (`0xbfc003fc`). Nothing compared; no value is required. The `+0xc3` access is a guarded byte store of zero first ([endian byte](#endian-and-revision-byte-0xc0)) |
-| `+0xc3` set `0x1f` / mask `0xe0` after the PROM's little-endian test | **CONFIRMED** (`0xbfc08e00`), identical in 4.0.5G (`0xbfc0ba00`) |
-| EEPROM bit layout, 11-bit instruction, opcodes, 16-bit read, write, enable, disable | **CONFIRMED**; the start-bit and dummy-bit behaviour is in the EEPROM section |
-| EEPROM ready poll "bit 4 reads one, up to 200 reads, 100 us" | **CONFIRMED**; the only write failure path (see above) |
-| NVRAM layout, checksum algorithm | **CONFIRMED** (`0xbfc2a6d0` seed `0xa5`, word 0 low byte only, rotate left 1 per word); validity also needs byte 1 = 6 (`0xbfc2b044`) |
-| Protect register read | It is an 8-bit read, not 16, and passes on `0xff` |
-| Word 0 flip vs checksum | **UNVERIFIED**: contradiction with the MC page's EEPROM-loaded bits, open |
-| SCC `+0xd00` block layout | **CONFIRMED** (channel order and clock expectation in the serial section). INT2 line: local source 5 (**software expectation**, see [interrupts](../../platforms/ip20/interrupts.md)) |
-| RTC window `+0xe00`, `+0xe57`/`+0xe5b` byte test | **CONFIRMED** (writes `0xa5` and `0x5a`, restores both, flags a failure bit on mismatch) |
-| 8254 | Not an HPC1 matter. the same three byte stores (`0x02`, `0x42`, `0x42`) go to `+0x1f0` in 4.0.5D (the lane-0 exception the INT2 page already notes) and to `+0x1ff`, the 8254 control byte, in 4.0.5G (`0xbfc00938`..`0xbfc00954`). Belongs to the INT2 page |
-| Board revision word `+0x50000` | **CONFIRMED** read; the HPC decoding it is unknown as stated |
-| DSP SRAM, 396-word copy, 80 pairs | **CONFIRMED**; pass criterion written out above. A copy that ends at `0xbfbe8e2c` is **not** what either PROM's loops do (they end at `0xbfbe876c`): it comes from a different image or an emulator fault |
-| SCSI/Ethernet descriptors: flags and count in word 0, buffer in word 1, end of chain bit 31 of word 1, 13-bit count | **CONFIRMED** against `kernel.o` (`wd93dma_flush` masks `0x1fff` and `0x0fffffff`), `if_ec2.o` and NetBSD (`SQ_INIT_RXDESC`) |
-| SCSI start `0x90`/`0x80`, flush bit 1, poll bit 7 up to 512 | **CONFIRMED** (`wd93_go`, `wd93dma_flush`) |
-| `enet_ctl` bit 2 "both drivers keep it set" | **Not kept set by both drivers**: NetBSD writes 3 then 0 (`sq_reset`), leaving it clear, while IRIX writes 7 then 4. The public header names the bit loopback-enable. Polarity is unknown |
-| Register offsets in `registers.toml` against NetBSD | **CONFIRMED** for SCSI (`+0x88`..`+0x9c`), parallel (`+0xa8`..`+0xbc`), Ethernet `+0x10`..`+0x5c`. NetBSD calls `+0x54` and `+0x20` the current buffer pointers where the page, following the IRIX dump labels, calls them current descriptor pointers |
-
-**4.0.5D against 4.0.5G.** The whole EEPROM block (`0xbfc2a6d0`..`0xbfc2b3c8` in 4.0.5D, base `0xbfc30490` in 4.0.5G) matches instruction for instruction after masking addresses;
-the byte-order flip, the walking-one test, the SCSI and RTC power-on checks, the DSP load and its table bytes match. The `+0xc3` routine matches. Only difference found among HPC1 window
-accesses: the 8254 control byte above. Constant-address scan of both images shows no other HPC1 offset added or removed (a heuristic scan; indirect accesses were not enumerated).
 
 ## Behaviour checklist
 
