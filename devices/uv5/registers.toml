@@ -2,7 +2,7 @@ unit = "uv5"
 prefix = "UV5"
 title = "UV5 (UV 500 generation) hub MMR map"
 doc = "Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none."
-from = "Linux SGI UV platform MMR header (GPL), the references/code/linux pin (v6.6 era)"
+from = "Linux SGI UV platform MMR header (GPL), the references/code/linux pin c339f4010dea (a mainline tree of October 2026; its uv_mmrs.h is the v6.6 one)"
 public_from = ["Linux SGI UV platform (current mainline)"]
 
 [c]

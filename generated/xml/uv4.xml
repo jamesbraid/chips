@@ -2,7 +2,7 @@
 <!-- generated from devices/uv4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e05707aa72db173ea691e2b0ec9747d4e5c1a4a08c0338498edd02380897511d -->
+<!-- input sha256 65ffd04e4c69ebb5a23c1f6d6a7f0dafde152df553eabe34020da68402216481 -->
 <genxml unit="uv4" prefix="UV4" title="UV4 (UV 400 generation, includes the UV4A revision) hub MMR map">
   <doc>Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">

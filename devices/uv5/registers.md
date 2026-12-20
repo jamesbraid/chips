@@ -1,7 +1,7 @@
 <!-- generated from devices/uv5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 feb1159b543c80fed63c7ac18a6a748a76371da7ddd2903865668e23767b9ae1 -->
+<!-- input sha256 7287e0a184ee1b55d583bfdd5903af7dc86245452b73a0bd292eb8ea10298660 -->
 
 # UV5 (UV 500 generation) hub MMR map
 

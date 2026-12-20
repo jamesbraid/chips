@@ -1,7 +1,7 @@
 // @generated from devices/uv4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e05707aa72db173ea691e2b0ec9747d4e5c1a4a08c0338498edd02380897511d
+// input sha256 65ffd04e4c69ebb5a23c1f6d6a7f0dafde152df553eabe34020da68402216481
 // UV4 (UV 400 generation, includes the UV4A revision) hub MMR map
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

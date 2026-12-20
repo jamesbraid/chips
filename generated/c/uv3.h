@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c222d2ddbcfa28c8fdea8e72660bc51809f9e42e7ee65142d6a9c1ef0293e801 */
+/* input sha256 dd2731b8a9b12eceb9180fb2e8765c809813361c8debaef6462c5d31c79cbad2 */
 /* UV3 (UV 300 generation) hub MMR map */
 #ifndef UV3_GEN_H
 #define UV3_GEN_H

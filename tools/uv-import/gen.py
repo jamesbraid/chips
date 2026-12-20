@@ -35,10 +35,10 @@ lines.append(f'prefix = "UV{gen}"')
 lines.append(f'title = "{TITLE[gen]} hub MMR map"')
 lines.append('doc = "Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none."')
 if gen == '5':
-    lines.append('from = "Linux SGI UV platform MMR header (GPL), the references/code/linux pin (v6.6 era)"')
+    lines.append('from = "Linux SGI UV platform MMR header (GPL), the references/code/linux pin c339f4010dea (a mainline tree of October 2026; its uv_mmrs.h is the v6.6 one)"')
     lines.append('public_from = ["Linux SGI UV platform (current mainline)"]')
 else:
-    lines.append('from = "Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin"')
+    lines.append('from = "Linux SGI UV platform MMR header (GPL), the references/code/linux-5.3 pin 4d856f72c10e (Linux 5.3)"')
     lines.append('public_from = ["Linux 5.3 SGI UV platform", "Linux SGI UV platform (current mainline)"]')
 lines.append('')
 lines.append('[c]')
