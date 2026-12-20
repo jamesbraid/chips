@@ -1,0 +1,2 @@
+# Old findings of check-held-docs. PATH<TAB>RULE<TAB>COUNT<TAB>REASON.
+devices/tigon/README.md	not-held-but-held	1	the page means the 007-3935 software product, which is not held; only its 4-page manual is
