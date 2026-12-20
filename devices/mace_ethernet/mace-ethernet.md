@@ -196,7 +196,7 @@ what the chip does. No capture is used.
   whether the FIFO has 16 or 32 entries (software expectation, inferred).
   NetBSD defines the alias as `0x1f00`, five bits shifted by 8
   (`MEC_INT_RX_MCL_FIFO_ALIAS`, `sys/arch/sgimips/mace/if_mecreg.h` line 76), which
-  agrees with the specification's five-bit alias. OpenBSD (SGI port, `sys/arch/sgi/dev/if_mecreg.h` and `if_mec.c`, `2df91d80c104636deeef8124252ddd5951b55fbf`) also defines the five-bit alias but masks the extracted value down to its descriptor index before it walks completions, and its comment questions modulo-32 counting; NetBSD defines the five-bit alias and separate generation fields, and its receive loop walks packets whose status word is valid rather than counting the alias. Neither driver says what bit 12 means (software expectation; none measures generation readback or the wrap). Five alias bits do not by themselves imply a 32-entry FIFO: storage is 16 addresses ([mace] 75, 80). A model that toggles each generation when its index goes from 15 to 0 makes the five-bit alias count pops modulo 32; that is one reading consistent with the layout (inferred), not a measured rule.
+  agrees with the specification's five-bit alias. OpenBSD (SGI port, `sys/arch/sgi/dev/if_mecreg.h` and `if_mec.c`, `7011342f6a72`) also defines the five-bit alias but masks the extracted value down to its descriptor index before it walks completions, and its comment questions modulo-32 counting; NetBSD defines the five-bit alias and separate generation fields, and its receive loop walks packets whose status word is valid rather than counting the alias. Neither driver says what bit 12 means (software expectation; none measures generation readback or the wrap). Five alias bits do not by themselves imply a 32-entry FIFO: storage is 16 addresses ([mace] 75, 80). A model that toggles each generation when its index goes from 15 to 0 makes the five-bit alias count pops modulo 32; that is one reading consistent with the layout (inferred), not a measured rule.
 
 ## Receive packets, buckets and status
 
@@ -514,7 +514,7 @@ after the MAC core reset and then rebuilds ring and receive FIFO state before en
 disables DMA and its transmit timeout repeats reset, rebuilds the rings and re-enables DMA (`meth.c:271-305, 357-369, 730-753`). OpenBSD stops DMA
 before pulsing core reset and initialises ring and FIFO before enabling DMA (`if_mec.c:603-689, 1014-1041`): `mec_init` calls `mec_stop` (DMA control
 zero), then `mec_reset` (core reset pulse, then DMA control zero again), then sets up the ring and FIFO and enables DMA. The stop routine and the reset routine are
-separate (read at the OpenBSD sgi port revision `2df91d80c104`). None of the three writes producer zero before the first transmit.
+separate (read at the OpenBSD pin `7011342f6a72`). None of the three writes producer zero before the first transmit.
 
 **Transmit ring and pointers.** OpenBSD and NetBSD compare their modulo-64 consumers against the nine-bit read alias (OpenBSD `if_mec.c:118-120, 995-996`,
 `if_mecreg.h:78`; NetBSD `if_mec.c:133-135, 1383-1388`); Linux compares against an eight-bit alias (`meth.h:4, 96`). All three publish the write index
