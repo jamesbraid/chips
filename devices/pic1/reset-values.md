@@ -49,10 +49,10 @@ So, on the continuing path, the first PIC1 register store is the `dabr` probe at
   states it; a read that raised a bus error would enter the exception vector at that instruction.
 - **`sysid` and `mode`.** Read-only registers that report the board's straps. Their values are board constants, not reset defaults. Sheet 8, the PIC1 sheet, in the Library's scan of the schematic shows `CPU.FPPRES-` entering PIC1 but no pin identifiable as a `mode` or revision strap, so which pins feed them is **unknown**; a pin list for U76 (not held) or a probe of the board would settle it.
 
-## Register by register (2026-12-09)
+## Reset values register by register
 
-Re-scanned on 2026-12-09 for the whole `0x1fa00000` window in the three PROM images, the 5.3 `kernel.o` and the graphics drivers, following `lui` bases ten instructions ahead and keeping
-the enclosing function name. The first accesses agree with the table above, and no PROM image reads a writable register and uses the value before the PROM has written it. A "flush" is a load whose result is thrown
+The scan covers the whole `0x1fa00000` window in the three PROM images, the 5.3 `kernel.o` and the graphics drivers, following `lui` bases ten instructions ahead and keeping
+the enclosing function name. No PROM image reads a writable register and uses the value before the PROM has written it. A "flush" is a load whose result is thrown
 away. Rev C addresses unless named; Rev D repeats the order at shifted addresses; 070-8086-002 does not (see the notes in the table). [binary, established for the access order; nothing was measured on a board]
 
 | Register | First access in the PROM | Value read before first write? | Reset value |
