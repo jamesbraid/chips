@@ -51,7 +51,7 @@ not a reading, and their access is **unknown** (a PROM store to or load from an 
 
 | Router | Part number (bits 27:12 of register 0) | Where | Grade |
 |---|---|---|---|
-| Origin 3000 router (IP35 family) | `0x3017` | Origin 3000 R-brick; the SHub 1 PROM also carries a match function for this value, and the PROM has an `NL3router` name | the value established in both sets of binaries; that the Altix 3000 R-brick carries the same chip is inferred from the identical value and the guide's "router chip, eight-port crossbar" (007-4579-001 p.135). SAL 5.04's accepted part numbers, its NL3 method table and every register it reaches on one: [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one-read-2026-11-22) |
+| Origin 3000 router (IP35 family) | `0x3017` | Origin 3000 R-brick; the SHub 1 PROM also carries a match function for this value, and the PROM has an `NL3router` name | the value established in both sets of binaries; that the Altix 3000 R-brick carries the same chip is inferred from the identical value and the guide's "router chip, eight-port crossbar" (007-4579-001 p.135). SAL 5.04's accepted part numbers, its NL3 method table and every register it reaches on one: [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one) |
 | NUMAlink 4 router | `0x239` (569) | Altix 350 router option, 3700 Bx2 CR-brick, 4700 and 450 IRU routers, Dense router module | software expectation: the PROM's per-chip match function compares the identification halfword with 569 and its name entry is `NL4router` |
 
 Which of the two a 3700 R-brick carries is unknown, and the SHub 1 PROM cannot tell: it accepts both `0x3017` and `0x239` (see
@@ -80,7 +80,7 @@ table was made. The SHub 1 PROM reaches an NL3 router with the same port-block f
 read in `0xffa64d10`, `0xffa642e0` and the SAL runtime's hwperf table of `0x10000` to `0x40828`), at the global
 registers `0x10`, `0x20` and `0x28`, at `+0x8`, `+0x18` and `+0x88` of each block, and at the two tables (`+0x100`, 16
 entries; `+0x200`, 128 entries), which agrees with the header positions above; the registers it uses that this list does not
-name (`0x50`, `0x100`, `0x118`, `0x518`, `0x240` to `0x278`, `0x50000`) are in [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one-read-2026-11-22).
+name (`0x50`, `0x100`, `0x118`, `0x518`, `0x240` to `0x278`, `0x50000`) are in [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one).
 
 ## How software reaches the router
 

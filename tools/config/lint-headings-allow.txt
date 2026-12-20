@@ -4,17 +4,12 @@ devices/crosstalk/host-ends.md	label-line	2	existing when the check was added
 devices/dm2/interrupts-status.md	label-line	1	existing when the check was added
 devices/dm3/questions.md	heading-check-record	1	existing when the check was added
 devices/dm8/README.md	heading-check-record	1	existing when the check was added
-devices/hub/io-interface.md	heading-dated	1	existing when the check was added
-devices/hub_md/README.md	heading-dated	1	existing when the check was added
-devices/hub_ni/README.md	heading-dated	1	existing when the check was added
-devices/hub_pi/README.md	heading-dated	1	existing when the check was added
 devices/ioc4/byte-lanes.md	label-line	1	existing when the check was added
 devices/l1/host-link.md	heading-check-record	1	existing when the check was added
 devices/lithium/README.md	heading-check-record	1	existing when the check was added
 devices/mscsi/README.md	label-line	1	existing when the check was added
 devices/pic/README.md	label-line	1	existing when the check was added
 devices/router_nl4/README.md	heading-check-record	1	existing when the check was added
-devices/shub/README.md	heading-check-record	1	existing when the check was added
 devices/shub/interrupts.md	heading-check-record	1	existing when the check was added
 devices/shub/prom-reset.md	heading-check-record	3	existing when the check was added
 devices/shub/prom-reset.md	label-line	1	existing when the check was added
@@ -22,7 +17,7 @@ devices/shub/shub2.md	heading-verification-record	3	existing when the check was 
 devices/shub/shub2.md	label-line	3	existing when the check was added
 devices/shub_ii/README.md	label-line	3	existing when the check was added
 devices/shub_ii/inbound-dma.md	label-line	1	existing when the check was added
-devices/tio/prom-access-shub1.md	heading-dated	9	existing when the check was added
+devices/tio/prom-access-shub1.md	heading-dated	1	existing when the check was added
 devices/tio/prom-access-shub1.md	label-line	1	existing when the check was added
 devices/tioca/README.md	heading-dated	1	existing when the check was added
 devices/tsb12lv22/README.md	label-line	1	existing when the check was added
@@ -87,8 +82,6 @@ platforms/sn2/altix-3000.md	heading-check-record	1	existing when the check was a
 platforms/sn2/altix-3000.md	label-line	1	existing when the check was added
 platforms/sn2/altix-330.md	heading-check-record	1	existing when the check was added
 platforms/sn2/altix-330.md	label-line	1	existing when the check was added
-platforms/sn2/altix-350-base-io.md	heading-check-record	1	existing when the check was added
-platforms/sn2/altix-350.md	heading-check-record	1	existing when the check was added
 platforms/sn2/altix-3700-bx2.md	heading-check-record	1	existing when the check was added
 platforms/sn2/altix-3700-bx2.md	label-line	1	existing when the check was added
 platforms/sn2/altix-4700-io-chain.md	label-line	1	existing when the check was added
@@ -98,10 +91,8 @@ platforms/sn2/altix-4700.md	heading-check-record	1	existing when the check was a
 platforms/sn2/altix-4700.md	label-line	1	existing when the check was added
 platforms/sn2/bricks.md	heading-check-record	1	existing when the check was added
 platforms/sn2/bricks.md	label-line	1	existing when the check was added
-platforms/sn2/io10-board.md	heading-check-record	1	existing when the check was added
 platforms/sn2/io9-board.md	heading-check-record	1	existing when the check was added
 platforms/sn2/io9-board.md	label-line	1	existing when the check was added
-platforms/sn2/klconfig.md	heading-check-record	1	existing when the check was added
 platforms/sn2/klconfig.md	label-line	1	existing when the check was added
 platforms/sn2/prism-deskside.md	heading-check-record	1	existing when the check was added
 platforms/sn2/prism-deskside.md	label-line	2	existing when the check was added
@@ -109,8 +100,8 @@ platforms/sn2/prism-extreme.md	heading-check-record	1	existing when the check wa
 platforms/sn2/prism-extreme.md	label-line	1	existing when the check was added
 platforms/sn2/prism-power-team.md	heading-check-record	1	existing when the check was added
 platforms/sn2/prism-power-team.md	label-line	1	existing when the check was added
-platforms/sn2/prism.md	heading-check-record	2	existing when the check was added
-platforms/sn2/prism.md	heading-dated	6	existing when the check was added
+platforms/sn2/prism.md	heading-check-record	1	existing when the check was added
+platforms/sn2/prism.md	heading-dated	3	existing when the check was added
 platforms/sn2/prism.md	label-line	1	existing when the check was added
 platforms/sn2/prom-scratch.md	heading-check-record	1	existing when the check was added
 platforms/sn2/prom-scratch.md	label-line	1	existing when the check was added
@@ -148,7 +139,6 @@ software/firmware/snprom/l1-requests.md	label-line	22	existing when the check wa
 software/firmware/snprom/node-bringup.md	heading-check-record	2	existing when the check was added
 software/firmware/snprom/node-bringup.md	label-line	8	existing when the check was added
 software/firmware/snprom/numalink-neighbours.md	heading-check-record	1	existing when the check was added
-software/firmware/snprom/numalink-neighbours.md	heading-dated	3	existing when the check was added
 software/firmware/snprom/numalink-neighbours.md	label-line	4	existing when the check was added
 software/firmware/snprom/os-handoff-tables.md	label-line	2	existing when the check was added
 software/firmware/snprom/pal-authentication.md	label-line	1	existing when the check was added

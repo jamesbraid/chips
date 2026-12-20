@@ -242,7 +242,7 @@ calls. A single module has no router and uses no network ports. Its SHub generat
   blocks beside the SHub on -001 p.99 and -002 p.107 and says nothing about a router).
 - The single-plane cabling conflict (Routers above) and the router's L1 index in an Altix 350 L2 list (Router L1 above).
 
-## Source checks
+## Sources
 
 Checked against 007-4660-001 and -002 at the cited printed pages, and matching except as listed under open items:
 

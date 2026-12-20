@@ -7,7 +7,7 @@ reset-value status are in [devices/hub/registers.md](../hub/registers.md). The f
 [devices/hub_ni/registers-extra.md](registers-extra.md), built from
 [devices/hub_ni/registers-extra.toml](registers-extra.toml).
 
-## Added from the public header
+## From the public header
 
 The field layouts, enumerations, the offsets the census does not reach, and the software default
 constants come from the public Linux SN0 Hub network interface header (arch/mips/include/asm/sn/sn0/hubni.h). The header
@@ -299,7 +299,7 @@ discovery could change it. Would be settled by stock-PROM discovery on a multi-m
 | revision differences | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
 | software expectations | [Behaviour notes](#behaviour-notes) |
 | pixel formats and arithmetic | Not applicable: the unit carries packets and never interprets pixel data |
-| algorithms | Not applicable: no hash or CRC at register level; the routing tables are plain lookup tables ([Added from the public header](#added-from-the-public-header)) |
+| algorithms | Not applicable: no hash or CRC at register level; the routing tables are plain lookup tables ([Added from the public header](#from-the-public-header)) |
 | errata and driver workarounds | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
 | board wiring | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
 

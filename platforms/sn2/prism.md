@@ -59,7 +59,7 @@ Names this page answers to: Silicon Graphics Prism, XG2N graphics module, FireGL
 - **Which SHub port serves each pipe.** Unknown. The guide's `gfxtopology` sample prints the two pipes of one XG2N on ports 1 and 2 of its brick; the PROM attaches a TIO over NUMAlink, not through an XIO widget ([TIO page, 7.1](../../devices/tio/prom-access-shub1.md#71-attachment-over-numalink-established-for-the-prom-not-through-the-shubs-xio-port)), so the two "ports" are not shown to be SHub I/O ports.
 - **SHub generation.** The Extreme guide's CR-brick block diagram (007-4774-001 Figure 3-3, p.60) labels each node "SHUB 1.2" (established as the label); the PROM that boots a Prism is the SHub 1 image `shub1snprom.bin` (established). SHub 1 for the Deskside, Power and Team shapes is inferred.
 - **What a missing TIO chiplet returns, and the slot letter.** Real hardware is unknown; the PROM needs word 0 (or all ones) to match no part, and the model returns 0 ([TIO page, section 3](../../devices/tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)). The PROM attaches a TIOCA only for L1 slot letters `l`, `^` and `b`; the 2019 boot log's `0006:00` fits `l` with slab 2 (inferred; [enumeration page](prism-pipe-enumeration.md#1-the-bus-number-and-the-device-slot)). The guide prints brick letter `c` for every module in its sample, which is the brick letter, not shown to be the PROM's slot letter.
-- **TIOCA bring-up, register order, SAL calls and storage order:** [TIOCA kernel expectations](#tioca-kernel-expectations-265-7308-read-2026-11-21), [TIOCA attach order](../../devices/tioca/storage-attach-order.md), [what the PROM does after the ID read](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read).
+- **TIOCA bring-up, register order, SAL calls and storage order:** [TIOCA kernel expectations](#tioca-kernel-expectations-265-7308), [TIOCA attach order](../../devices/tioca/storage-attach-order.md), [what the PROM does after the ID read](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read).
 
 ## Smallest documented configuration
 
@@ -183,7 +183,7 @@ How the AGP boards attach to a node, from the manuals plus the parts index (infe
   procedure removes a "PCI/PCI-X support bracket", disconnects a 7-pin keyed synchronization cable from the card to the
   riser board, and pulls the card from "the main connector on the riser board" (007-4701-003 pp.91 to 94; established).
 
-## TIOCA kernel expectations, 2.6.5-7.308 (read 2026-11-21)
+## TIOCA kernel expectations, 2.6.5-7.308
 
 Source: the 2.6.5-7.308 kernel source from the ProPack 4 SP4 extensions set, read with the build's own configuration
 (IA64 SN2 on, 16 KiB pages, `CONFIG_AGP_SGI_TIOCA=m`). Each row is a software expectation: what the kernel does and what it
@@ -342,7 +342,7 @@ Changes from the 2.6.5 record (b04c657), v4.14.83 against 2.6.5:
   v4.14.83:drivers/char/agp/sgi-agp.c:296-300 only skip. The mode word and 1 GiB aperture are unchanged
   (v4.14.83:drivers/char/agp/sgi-agp.c:104-105, 309-316). The AGP driver does not load on this boot.
 
-### Same BAR path on linux-sn2 and 2.6.5-7.308 (read 2026-11-22)
+### Same BAR path on linux-sn2 and 2.6.5-7.308
 
 linux-sn2 is the 7.3 SN2 tree (HEAD 641358e). Its SN2 port is one commit, b2907419d758 (2026-04-04), on top of the
 upstream removal in cf07cb1ff4ea (2019), so its SN2 code is a port of the 4.14 code with local changes. Two later
@@ -741,7 +741,7 @@ SAL calls `SN_SAL_IOIF_GET_PCIBUS_INFO` (`0x02000056`) and `SN_SAL_IOIF_GET_PCID
   is unknown). Smaller BARs take addresses from `0x100000` upward, also outside a 1 MiB window. The result depends on what was allocated before: a 128 MiB or larger BAR ahead of them, or two BARs of 64 MiB or more ahead of them, shifts both addresses (a 128 MiB BAR ahead takes `0x08000000`; two 64 MiB BARs take `0x04000000` and `0x08000000`); smaller BARs do not. Both builds assign identically, so the addresses do not separate 4.65 from 5.04.
 - *Unknown.* For 4.65, the bus and segment numbering that `0x02000056` matches (5.04: segment mode by default, linked above), how a TIOCA object reaches the lists the lookup walks, whether 5.04's three memory windows change the PIO addresses `0x02000057` returns, and the card's BAR set.
 
-### From the node walk to the EFI shell: what the PROM asks of a TIO, a TIOCA and an OPbrick PIC (read 2026-11-27)
+### From the node walk to the EFI shell: what the PROM asks of a TIO, a TIOCA and an OPbrick PIC
 
 A model run of the 5.04 image reached the EFI shell with a TIO, a DORADO's TIOCA on corelet 2 and an OPbrick (a PIC with two buses on widget 15). It is model behaviour; the image was read for the rest.
 Three lines of that boot need an answer from the model, none is an EFI driver:
@@ -808,7 +808,7 @@ Cannot transfer:
 - voyager's open questions (bus clock and width behind a pipe, PIC topology) are Onyx4-specific; on Prism the answer is
   "AGP 8x on a TIOCA" for the bus, and the topology question becomes the TIOCA-per-pipe question here.
 
-## The held Prism disk image (checked 2026-11-21)
+## The held Prism disk image
 
 The held image is a 4.18 GB ISO (SHA-256 `4fde2ed38816307ff1b33fbcb2a0cb4a97f80de13edfab0aabfa9f107d98d898`). It was copied,
 checked against that hash, and its root filesystem read from the copy; nothing was run. It is a T2/Linux 26-svn community

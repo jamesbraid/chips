@@ -144,7 +144,7 @@ capture from an IO10 machine, or the PCI ID the Linux `tg3` driver binds on one.
   the two revisions together; the IO10 text is only in `-002` and the option note.
 - The `-002` IO10 subsection omits the Ethernet port that the option note and `-002` p.119 give. Recorded above.
 
-## Source checks
+## Sources
 
 Checked against 007-4374-001 (all four pages, Figure 1 viewed as an image), 007-4660-002 pp.112 to 122 and 007-4660-001 pp.71 and 105, and Linux v2.6.18 `ioc4.c`, `ioc4_serial.c`, `sgiioc4.c` and `sata_vsc.c`.
 

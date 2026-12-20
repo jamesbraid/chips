@@ -12,7 +12,7 @@ constants in [devices/hub/registers-extra.toml](registers-extra.toml). The heade
 masks. It gives no access types and no reset values. Resets that appear in `registers.toml` come from the IRIX register table (software expectation, see
 [Hub reset expectations](README.md#reset-expectations)); the hardware reset of every register is unknown.
 
-## Added from the public header
+## From the public header
 
 - **Widget identification** at `0x400000` (inferred as a whole). Revision in bits 31:28 and part
   number in bits 27:12 (established). The header's comment gives the Hub's part number as `0xc101`.

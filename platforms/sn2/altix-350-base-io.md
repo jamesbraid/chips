@@ -487,7 +487,7 @@ the per-device records.
 None to the SHub pages. Two additions to the SAL page, owned by another stream: the console calls' forwarding to the
 active console object (`0xffb5c9c0` and the four other thin handlers above), and the master base I/O node rule.
 
-## Source checks
+## Sources
 
 Linux v5.3 and the guides were re-read at the cited lines and pages (007-4660-001 pp.99, 100, 104, 105; 007-4660-002 pp.108, 112 to 115; 007-4374-001 pp.1 and 2); the PROM images were decompiled in Ghidra and each claim checked against constants and strings in the image. About 45 facts were sampled, and the points below match unless listed under open items.
 

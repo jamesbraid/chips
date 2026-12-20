@@ -20,7 +20,7 @@ is a value the code needs, never a silicon measurement. Companion pages: [what t
   word. It is the whole of the argument-less `0x0003` request (rack, bay and board type), the same eleven bytes as the wire example on [the L1 page](../../software/firmware/snprom/l1-requests.md#conventions-used-below).
 - **Silence is survivable after numbering, and parks the boot processor before it (established for the code).** A request with no reply frame ends after 3,000,000 ticks with `-24`, and the PROM runs the node-die routine for
   the object's NASID. For a TIO that already has its node number the NASID is the TIO's and the PROM goes on
-  ([section 8 of the TIO page](prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer-read-2026-11-25)). The first five requests, sent by vector during discovery,
+  ([section 8 of the TIO page](prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer)). The first five requests, sent by vector during discovery,
   carry the placeholder NASID of the local node, so the same silence runs the die routine for the local node and halts the boot processor ([what silence does](#what-silence-does)). A transmitter that never goes idle costs 5 s per word first.
 - **The route is the object's chip class (established).** No routine on the path picks a port or a path; see [route](#how-the-route-is-chosen).
 

@@ -19,7 +19,7 @@ Mapped uncached accesses, the region-present register and the memory configurati
 - The public OpenBSD IP27 kernel file `sys/arch/sgi/sgi/ip27_machdep.c` at commit
   `2df91d80c104636deeef8124252ddd5951b55fbf`, for the counter rate. This is a software expectation.
 
-## Added from the public header
+## From the public header
 
 Registers the census does not reach are in [devices/hub_pi/registers-extra.toml](registers-extra.toml). The header gives names, offsets
 and fields but no access type; access comes from the IRIX register table where it lists the register and from the census load and

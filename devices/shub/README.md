@@ -235,7 +235,7 @@ That the chips enforce exactly that is **inferred**.
 
 Everything the PROM programs beyond the register names the 2.4 header gives; the network interface; the memory controller and directory beyond those names; reset values (the header INIT values are macro defaults); the meaning of the SHub 2 chip word and node-id fields beyond what [shub2.md](shub2.md#2-the-identification-register) reads from the firmware; what the PTC and PIO status do in hardware beyond the kernel's use. Routes: a Linux ia64 PROM or ProPack kernel image would settle the PROM's register programming; an SGI SHub programmer's reference, if one is ever found, would settle the rest. See [questions](../../questions/shub-registers-unnamed.md).
 
-## Source checks
+## Sources
 
 The offsets and field positions of the registers Linux defines, in [registers.toml](registers.toml) and [registers.shub2.toml](registers.shub2.toml), were compared by script with the Linux v5.3 header's `SH1_` and `SH2_` constants and shift and mask macros (v4.9 for the real-time clock driver): the IPI message, event bits, identification revision and nodes-per-bit, RTC and comparator widths and masks, the PIO status deadlock bit and count, the PTC shifts and the SHub 2 address mask, and the SHub 2 BTE offsets, stride, busy bit, mode shift and error code position. The behaviour statements above were compared with the callers they name. A few facts worth knowing when reading them:
 

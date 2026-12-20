@@ -423,7 +423,7 @@ Items 1 to 3 let the PROM finish building; items 4 to 6 shape the contents; item
 Sources read: Linux `v5.3` and `v2.6.12` `klconfig.h`, `geo.h`, `module.h`, `types.h`, `arch/ia64/sn/kernel/{setup,io_init,io_common,io_acpi_init,klconflib}.c`
 (the last at v2.6.12 only), `sn_hwperf.c`, `sn_sal.h`, `addrs.h`; the SAL 5.04 SHub 1 PROM; the held 2.6.5 kernel's `sn_setup`.
 
-## Source checks
+## Sources
 
 Checked by a reader who did not write the page, at chips revision fc1a4eb. Linux was checked at v5.3 and v2.6.12 (`klconfig.h`, `geo.h`, `types.h`, `setup.c`, `io_init.c`, `sn_sal.h`, `l1.h`). The SAL 5.04 SHub 1 image (sha256 `51ccf9ad...3a34617`) was read in the IA-64 Ghidra module and against `ia64-linux-gnu-objdump`. Decompiler output was used for navigation; each store was read against the disassembly or the decompiled store. The held 2.6.5 kernel was read with objdump only, because the exporter does not handle its IA-64 ELF, so those readings are disassembly readings.
 

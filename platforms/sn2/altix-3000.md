@@ -28,7 +28,7 @@ Each answer points at the section that holds the detail.
   channels, one per node" is the same link counted from each node's port (inferred reading). See [the C-brick bullets](#established-007-4579-001).
 - **Router generation of the 3700: not printed, unknown.** The SHub 1 PROM accepts exactly two router parts, `0x3017`
   (it names it "NL3router") and `0x239` ("NL4router"), so the PROM does not reveal which one a 3700 R-brick carries
-  (established for the PROM's code; [PROM section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one-read-2026-11-22)).
+  (established for the PROM's code; [PROM section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one)).
   The guide gives the R-brick link rate as 1.6 GB/s each way (p.101, Table 8-2 p.142), the rate the Origin 3900 R-brick
   prints for its NUMAlink 3 links (`007-4653-001` Table 7-2) and half the 3.2 GB/s of the NUMAlink 4 routers (Altix 350,
   `007-4660-002` Table 6-2). That points to NUMAlink 3 for the 3700 R-brick: inferred, from a rate match only. The Bx2's

@@ -14,7 +14,7 @@ refresh and fills the directory: [memory-sizing-and-init.md](memory-sizing-and-i
 
 Mapped uncached accesses, the region-present register and the memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 
-## Added from the public header
+## From the public header
 
 The field layouts, bank-size codes and default constants come from the public Linux SN0 Hub
 memory and directory header (Linux v7.2-rc7). The header

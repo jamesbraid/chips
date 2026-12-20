@@ -728,7 +728,7 @@ filled contiguously because the bank mask check prints the fatal text first.
   the UART lock, reads line status `+0x28` and the byte at `+0x00` until no byte is ready, then drops the lock. It returns -24 only
   through the wait above.
 
-### A node with no processor: where the store to `0x1_2000_0000` comes from (read 2026-11-25)
+### A node with no processor: where the store to `0x1_2000_0000` comes from
 
 Question from an emulator run: a second node with no processors made the model refuse an 8-byte store of `0x1_0001_0000_0000` at offset `0x1_2000_0000` of that node's SHub (global window, `0x8000_0009_2000_0000 | nasid << 38`,
 logged as "PAL reported a fault"), and the run ended. Same image and method as above; nothing was run. Established unless marked.
@@ -742,7 +742,7 @@ logged as "PAL reported a fault"), and the run ended. Same image and method as a
   The same value is also stored at progress 29 for every claimed node by the route install (`0xffa5e880`, call at `0xffa5f82c`, with the route word, so as a **vector** write); a model that implements the vector path to the target must accept that one too.
 - **No fault is reported.** `SH_CRB_MESSAGE_CONTROL` has no reset or fault meaning in any source held ([l1-requests.md](l1-requests.md)); the PROM prints nothing for the store. "PAL reported a fault" is the model's own text for an offset it does not decode. SAL_A's "PAL early self-test failed" store is the
   same value in the local window `0x81_2000_0000`, but it needs a processor on the node, which this node lacks.
-- **What the model must do.** Accept the 8-byte store (and the reads and writes in the die routine's list: [the TIO page, section 8](../../../devices/tio/prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer-read-2026-11-25), which are the same accesses against a SHub), or answer the `0x100b`
+- **What the model must do.** Accept the 8-byte store (and the reads and writes in the die routine's list: [the TIO page, section 8](../../../devices/tio/prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer), which are the same accesses against a SHub), or answer the `0x100b`
   so the die routine never runs (an approximation).
 - **To tell the two causes apart (unknown which ran).** The die routine first rewrites `0x1_5003_1500 + 0x10 k`, k = 0 to 3, with a low byte of `0x8d`, and stores `0x8d` to the node's LED words (`0xf_fed0_0000`, `0xf_fed2_0000`); a log of the node's stores shows those four writes
   before the `0x1_2000_0000` one if the die routine ran. Without them the direct store came from another caller.
@@ -773,7 +773,7 @@ Plain storage for `0x1_5003_1540`, a read of `0x1_101d_0188` that returns 0 and 
 | Unexpected | a request frame the PROM never sends (any code outside rows 1 to 9) is a finding, not something to answer; a second `0x100b` (row 8, only for a node with a brick) and a `0x1005` (row 9) are expected | inferred |
 
 
-## Contract rows: the scrub stores, the clock and the atomics (read 2026-11-22)
+## Contract rows: the scrub stores, the clock and the atomics
 
 Same image and method as [the scrub and clock section of boot-sequence.md](boot-sequence.md#the-icc-underflow-workaround-stores-and-the-clock-distribution-sal-504-read-2026-11-22), which has the reading behind each row. Ghidra decompile and an `ia64-linux-gnu-objdump` listing; nothing was run. Rows say what A (the node running the PROM that reaches a neighbour) does and what it expects back. A stand-in is a claimed node whose registers are plain storage (S1).
 
@@ -789,7 +789,7 @@ Same image and method as [the scrub and clock section of boot-sequence.md](boot-
 | 8 | Barrier flags (tree barrier, global barrier) | Plain 8-byte stores and polls of `0x1_5003_13f0`, `13d0`, `1570`, `1580` (tree) and bit 17 of `SCRATCH1` (global), by vector request or global window | The value written is read back by the owner; no read-modify-write is atomic across nodes (each node only changes its own word) | established |
 | 9 | Fetch-op (AMO, address space 2) | None found in the lock, the barriers, the latch `0xffa1a6d0` or the board walk. No fetch-increment, fetch-clear, AND or OR operation, and no uncached-versus-fetch-op distinction, is used by these sites; there is nothing a stand-in must answer for them | A scan of the 64-bit `movl` immediates in `0xffa00000` to `0xffba0000` (PROM and SAL_B) for an address with bit 63 and bits 37:36 = 2 found one: `0xffb033a0`, a word handler of a stack machine (operand stack at `+0x410`, depth at `+0x510`, 32 entries; descriptor `0xffc4ce80`, table entry `0xffc4dcb0`, slot 98 of the table at `0xffc4d9a0`) that pops an address, ANDs `0x7fffffcfffffffff` and ORs `0x8000_0020_0000_0000`. Its dispatcher was not found. Two other `0x20_0000_0000` immediates (`0xffb23fa6`, ORed with a NASID shifted by 35, and `0xffb2fe06`, a compare) were not traced. Ordinary-memory atomics exist (`fetchadd8` at `0xffb0fcd0`, `0xffb0fd80`, `0xffb0fd90`, `0xffb0fe40`, a ticket lock; `cmpxchg4` at `0xffa14ae0`, `0xffa14b20`, `0xffa14b80`; `cmpxchg8` at `0xffae7a20`); none was traced to fetch-op space | inferred (a scan is not a proof: an address built by shifts would be missed); the Linux AMO encodings are in [address-map.md](../../../platforms/sn2/address-map.md#amo-space-as--2) |
 
-## NUMAlink 3 router (part `0x3017`): what the PROM accepts and does to one (read 2026-11-22)
+## NUMAlink 3 router (part `0x3017`): what the PROM accepts and does to one
 
 Read in the SHub 1 image (`shub1snprom.bin`, sha256 `51ccf9ad...`) from an `ia64-linux-gnu-objdump -D` listing of the whole
 image (base `0xffa00000`) and, for the SAL runtime component, of the inflated ELF (gzip stream at image offset `0x252000`).
@@ -985,14 +985,14 @@ rest), not a router register access; as [the router README](../../../devices/rou
   board walk (`0xffaeedf0`, `0xffaef420`, `0xffaefa20`), and the mask `0xffa97960` writes for the stand-in's NASID. Route:
   read those bodies with the stand-in's NASID; a run with the stand-in under the interpreter would show model behaviour only,
   never hardware.
-- What hardware does with the ICC underflow workaround's 20 stores at `0xffae3160` ([row 1 above](#contract-rows-the-scrub-stores-the-clock-and-the-atomics-read-2026-11-22); they do leave A's NI port when a
+- What hardware does with the ICC underflow workaround's 20 stores at `0xffae3160` ([row 1 above](#contract-rows-the-scrub-stores-the-clock-and-the-atomics); they do leave A's NI port when a
   port is up, row 3 of the `main_three` table); route: a capture of the CRB words (`0x1_2006_0100` to `0x1_2006_0200`) after them. What the `cpu_bits` 14 and 15 branches at `0xffad76a0` and `0xffad7736` do is also open.
 - Who stores the upstream-connection byte (component `+0x7c`) that picks each node's clock mode, and what reads status 211 afterwards; route: the three routines closing `0xffaf1350` (`0xffaeedf0`, `0xffaef420`, `0xffaefa20`) and the readers of status `0xd3`.
 - Whether a node in slave clock mode counts on its own until the network clock arrives; route: the 2.4 header's field text for `SH_GC_SRC_CTRL` against the router's `RTC_SOURCE` fields.
 - What `0xffa5c900` ("nl4r_mip_clear") accesses when the table has a router.
 - The meaning of `SCRATCH1` bits 16 and 46 to 53, and of the debug-word fields behind bits 18 and 19: no reader found. Bits 18 to
   20 are read (OR-ed over the non-claimed nodes into `cpu_bits` 14, 15 and 13 by `0xffa44ba0`); what those `cpu_bits` do is open.
-- NUMAlink 3 router ([section above](#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one-read-2026-11-22)):
+- NUMAlink 3 router ([section above](#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one)):
   the effect and width of every register the PROM touches, which UART index is which, and what `0x50000` returns; route: a
   register capture from a matching R-brick, or the sysco repository's router L1 side. Whether a 3700 R-brick reports
   `0x3017`: route: one read of its register 0.
