@@ -110,7 +110,7 @@ is `0x400` (established, [mace] 127, table 58).
   stays inactive while DMA enable is clear (a frozen channel), or while
   channel reset is set beyond the reset's own "interrupt output inactive", is
   not stated (unknown; would be settled by a status read on an O2 with a
-  threshold set and DMA enable clear, or by the MACE logic design, not held).
+  threshold set and DMA enable clear; the held specification, printed pages 127 and 128, says only that the channel is frozen).
 
 ## Pointers and depth
 
@@ -361,7 +361,7 @@ These items are not settled by the pages read for this page:
 
 What would settle them: items 1 to 3 and 10 by PIO reads and writes on an O2 with
 a channel out of reset and DMA disabled (pointer write-back, depth with equal
-pointers, narrower accesses); items 4 to 6 by the MACE logic design (not held)
-or a DMA test against a ring at the end of RAM; item 8 by a bus trace of a
+pointers, narrower accesses); items 4 to 6 by a DMA test against a ring at the end of RAM
+(the held specification, printed pages 122 to 131, has no logic design and does not give them); item 8 by a bus trace of a
 transfer with a low ring base; item 9 by a read-back test of an address inside
 the 16 KiB page.

@@ -56,7 +56,7 @@ Unknown: whether the timer block differs between MACE 1.0 and MACE 2.0; would be
 
 IRIX reads the counter as a doubleword, extends it to 64 bits in software and takes video time stamps from the snapshot doublewords (see [the video page](../mace_video_out/mace-video.md#timer-block) and the MACE page's [sequences](../mace/README.md#other-sequences-software-expectation)). Linux and NetBSD both use the same register layout: three compares numbered 1 to 3 and the audio and video pairs.
 
-The diagnostic bit that puts the timer into test mode is bit 7 of the miscellaneous control register (see [mace_isa](../mace_isa/README.md)); what test mode does is not published (unknown, would be settled by the MACE hardware description).
+The diagnostic bit that puts the timer into test mode is bit 7 of the miscellaneous control register (see [mace_isa](../mace_isa/README.md)); what test mode does is not published (unknown; the held specification names bit 7 "Test UST Timer" and nothing more, printed page 124, and the timer chapter, printed pages 147 and 148, does not mention test mode).
 
 ## Errata and driver workarounds
 

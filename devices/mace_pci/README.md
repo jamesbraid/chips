@@ -151,7 +151,7 @@ Unknown: what a second error does to the captured address; would be settled by t
 - Software must still do its own CPU cache maintenance: the system has no hardware cache coherent I/O (printed page 157, "optional cache coherency signals are not supported").
 - Link level ordering (established, printed pages 171 and 172): transactions from CRIME to one MACE subsystem complete in issue order, but two PIO writes to different subsystems may complete out of order; CRIME keeps at most two PIO writes or one PIO read outstanding; transactions CRIME starts and transactions MACE starts have no ordering between them.
 - The specification contradicts itself on interrupt ordering: the interrupt map (printed page 179) requires interrupt messages to be strongly ordered with DMA writes from the same source and bans out-of-band signalling, while the system interface chapter (printed page 172) says interrupt packets bypass pending memory writes in CRIME and software should flush with one PIO read. Which holds on the fitted CRIME is unknown; it would be settled by a CRIME specification revision statement or a hardware test of a DMA write followed at once by its interrupt, and software that does the PIO read is safe either way.
-- Unknown: the effect of a PCI interrupt arriving during an outstanding prefetch; would be settled by the MACE host bridge description, not held.
+- Unknown: the effect of a PCI interrupt arriving during an outstanding prefetch; would be settled by a test on a real O2. The held specification says only that flushing or interrupt-triggered invalidation while a read is in progress is broken in host bridge revision 0 (printed page 167) and is silent on revision 1 (MACE 2.0).
 
 ## Revision differences
 
@@ -195,7 +195,7 @@ Chip wiring is established from the specification (printed pages 164, 166 and 17
 | 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | chip wiring established, connector wiring inferred |
 | 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | chip wiring established, absence of a slot inferred |
 
-Unknown: slot width and signalling voltage; would be settled by an O2 schematic or a measurement of the slot, since the hardware guides read here do not state them. Unknown: whether `PCIRst_N` follows the system reset input; would be settled by the MACE reset description or a schematic, neither held. The PCI reset facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-reset).
+Unknown: slot width and signalling voltage; would be settled by an O2 schematic or a measurement of the slot, since the hardware guides read here do not state them. Unknown: whether `PCIRst_N` follows the system reset input; would be settled by a schematic, not held. The held specification's pin list shows `PCIRst_N` as an output of the chip (printed page 188), `SysReset` as an input (page 194) and `RstISA` as an output (page 185), and does not say what drives `PCIRst_N`. The PCI reset facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-reset).
 
 ## Behaviour checklist
 

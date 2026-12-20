@@ -39,8 +39,8 @@ Sources:
   The specification does not give a full clock period. The clock frequency and
   bit timing are unknown. The attached device supplies the clock, so a logic-analyser
   capture of the clock and data lines with a keyboard on an O2 would settle the
-  frequency; the port's own limits would need the MACE hardware description's pin
-  timing table (not held).
+  frequency; the port's own limits are not in the held specification, whose pin list
+  (printed pages 184 to 195) has no timing table.
 
 - The four registers are defined on 64-bit aligned boundaries and are read or written with 64-bit programmed I/O. Every bit the specification does not define reads as zero (established, [mace] 140, table 70). What a narrower access does is unknown (see Unknown); byte, halfword and word reads and writes of each register from the PROM monitor on an O2 would settle it.
 
@@ -270,7 +270,7 @@ programmed I/O.
 ## Unknown
 
 - The clock frequency and the bit-level timing of the serial stream. A logic-analyser capture of a keyboard
-  on a real O2, or the MACE hardware description's pin timing table (not held), would settle them.
+  on a real O2 would settle them; the held specification has no pin timing table.
 - Whether the transmit-enable timeout the table mentions exists: the design source has none (inferred). The IRIX
   20834-poll idle wait is the driver's patience, not the part's timeout. Would be settled by setting transmit
   enable with the buffer empty and the device silent, then watching whether the bit clears by itself.

@@ -23,7 +23,7 @@ facts are software expectations from their public source.
 - DP-RAM (`0x2000` to `0x3ff8`, 1024 doublewords): PIO writes need miscellaneous control bit 6 (established, [mace] 122
   and 124). What it holds, who else reads it and its reset contents are not stated, and no shipped routine reaches it by
   a constant address (the census, [the MACE page](../mace/README.md)); unknown. It would be settled by the routines that
-  take the address from a driver record (open question in questions/README.md) or the MACE logic description (not held).
+  take the address from a driver record (open question in questions/README.md). The held MACE specification lists the range only as "DP-RAM Programmed IO access" (table 52, printed page 122) and its only other DP-RAM text concerns the Ethernet block (printed pages 84 and 86), so it does not settle this.
 
 ## Reset values
 
@@ -35,8 +35,8 @@ facts are software expectations from their public source.
   registers reset to unspecified (printed X) (established, [mace] 132, tables 65 and 66). The diagnostic register
   resets to zero (established, [mace] 132, table 67).
 - Interrupt status and mask: the specification prints no reset value for the mask, and status bits follow their
-  sources (see Interrupts). Unknown: the mask reset value; would be settled by the MACE logic description (not
-  held) or by a read of the mask before any software write on a real machine. A guest cannot assume zero:
+  sources (see Interrupts). Unknown: the mask reset value; the held specification's table 52 and interrupt table (printed pages 122 and 125) print
+  none, and it has no logic description to give it. A read of the mask before any software write on a real machine would settle it. A guest cannot assume zero:
   IRIX and Linux both write the mask before enabling a source, so neither depends on the reset value (software
   expectation).
 

@@ -431,7 +431,7 @@ binaries show only which bits are read and cleared), the rest are open or partia
    reports the same three cases: bit 21 as a memory access, bit 20 as a configuration access, neither as unknown (software expectation).
    What sets 26, 24 and 23 (detected system error, detected parity error, read buffer overrun) is **unknown**: the specification gives only the
    names, and neither public handler (Linux `pci-ip32.c`, NetBSD `pci_mace.c`) says more than to print them. Settled by: a read of the flags after a
-   deliberate access to an unclaimed PCI memory window and to an unclaimed I/O window on a real O2, or the MACE logic description (not held).
+   deliberate access to an unclaimed PCI memory window and to an unclaimed I/O window on a real O2. The held MACE specification (table 84, printed page 163) gives the names only, and has no host bridge logic description to settle them.
    The kernel's `0x3d000000` mask and NetBSD's per-bit messages show the bits software expects, not their causes.
 2. **What is latched on a failed or timed-out access? (established by the specification for PCI.)** The PCI error
    address register holds the PCI address of the failing PIO and is valid only while one of flags 16 to 19 is set;
