@@ -6474,7 +6474,6 @@
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":29865,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":29866,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":29867,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#evidence-check-graphics-dma-registers-and-engine","grade":"named-only","row":29868,"section":"Evidence check: graphics DMA registers and engine","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":29869,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":29870,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":29871,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
@@ -10101,7 +10100,6 @@
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":51693,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":51694,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":51695,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#evidence-check-graphics-dma-registers-and-engine","grade":"named-only","row":51696,"section":"Evidence check: graphics DMA registers and engine","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":51697,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip20/serial.md#irix-serial-driver-established-unless-marked","grade":"named-only","row":51699,"section":"IRIX serial driver (established unless marked)","state":"To do"}
 {"doc":"platforms/ip20/serial.md#mouse-port-0","grade":"named-only","row":51708,"section":"Mouse (port 0)","state":"To do"}
@@ -13790,7 +13788,6 @@
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":74222,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":74223,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":74224,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#evidence-check-graphics-dma-registers-and-engine","grade":"named-only","row":74225,"section":"Evidence check: graphics DMA registers and engine","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":74226,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip20/serial.md#irix-serial-driver-established-unless-marked","grade":"named-only","row":74228,"section":"IRIX serial driver (established unless marked)","state":"To do"}
 {"doc":"platforms/ip20/serial.md#mouse-port-0","grade":"named-only","row":74237,"section":"Mouse (port 0)","state":"To do"}
@@ -15664,7 +15661,6 @@
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":84950,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":84951,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":84952,"section":"Graphics DMA engine","state":"To do"}
-{"doc":"devices/mc/README.md#evidence-check-graphics-dma-registers-and-engine","grade":"named-only","row":84953,"section":"Evidence check: graphics DMA registers and engine","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":84954,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip20/serial.md#irix-serial-driver-established-unless-marked","grade":"named-only","row":84956,"section":"IRIX serial driver (established unless marked)","state":"To do"}
 {"doc":"platforms/ip20/serial.md#mouse-port-0","grade":"named-only","row":84965,"section":"Mouse (port 0)","state":"To do"}
