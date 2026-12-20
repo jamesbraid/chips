@@ -6,10 +6,10 @@ of this in the boot sequence. Register names and bit positions are in [registers
 reaches a router is in [node-access.md](node-access.md); the unit page is [README.md](README.md).
 
 Method. Ghidra (IA-64 module, `--sn2-prom`, no auto-analysis, decompile of each function named) on SHub 2 SAL 10.54
-(`shub2snprom.bin`, snprom 10.54) and SHub 1 SAL 5.04 (`shub1snprom.bin`, snprom 10.54). Every constant quoted was
+(`shub2snprom.bin`, snprom 10.54, base `0xff400000`) and SHub 1 SAL 5.04 (`shub1snprom.bin`, snprom 10.54, base `0xffa00000`). Every constant quoted was
 read again in an `ia64-linux-gnu-objdump` listing of the same image (run in the re-run container); the two agree
 unless a line says otherwise. Names are the PROM's own strings and register table. The SHub 1 4.43 image
-(`snprom.bin`, snprom 4.43) was compared by its listing only. Reviewed: see [the evidence check](#evidence-check-global-configuration).
+(`snprom.bin`, snprom 4.43) was compared by its listing only.
 
 Grades follow [AGENTS.md](../../AGENTS.md). **software expectation**: the whole routine read; **inferred**: reasoned, reasoning
 given; **unknown**: not settled. Addresses are the SHub 2 image's unless marked SHub 1.
@@ -72,7 +72,7 @@ The meaning (inferred, from the register and field names and the clock-distribut
 global real-time clock on one port and forwards it out of every connected port; each connected port, and the router's
 own local block, is told which port the clock comes from. The upstream port is the port the PROM's discovery request
 entered by. The router's method slot `0x1a0` returns `INPORT` (bits 43:40 of register 0) minus 1, and both the
-discovery crawl (`0xff44e52c`) and the hop code (`0xff4681ac`) add 1 back, so the stored upstream port is the 1-based
+discovery crawl (`0xff44e52c`) and the hop code (`0xff4681ac`) add 1 back (the slot `0x1a0` method is at `0xff470d50`), so the stored upstream port is the 1-based
 `INPORT`; `nl4r_config_global` subtracts 1 again to form the select. Hardware semantics of the select
 encoding are unknown; no write of the select to an unconnected port is made.
 
@@ -292,7 +292,7 @@ Software expectation as call structure (SHub 2 10.54), not traced as a timeline:
   router board it builds the router's handle from the stored route, calls **`nl4r_config_global` with the upstream
   port** the walk entered by, then **`nl4r_config_port` for each of ports 1 to 8 that has a neighbour**, and queues
   the neighbours (a router neighbour is followed through `0xff502790`; a node neighbour is queued). The slot `0x330`
-  and `0x338` calls are in `0xff502d50` itself. That is where
+  and `0x338` calls are in `0xff502d50` itself, at `0xff502ef0` and `0xff5030c0`. That is where
   the clock routing is set; it is run from the PROM's klconfig numbering, not from the discovery crawl.
 - `0xff4e7470` runs `Erecting partition fences` (`nl4r_fence_ports`); the clear of "MIP" state
   (`nl4r_mip_clear`) runs when a link is found down. Neither was read.
@@ -308,7 +308,7 @@ Software expectation by comparing what was read:
   `nl4r_config_global` (`0xffaaab20`), `nl4r_config_port` (`0xffaab070`) and the NUMAlink 3 pair `nl3r_config_global`
   (`0xffaaa4e0`) and `nl3r_config_port` (`0xffaaa740`). The SHub 2 images have no `nl3r_` routine.
 - The SHub 1 routines write the same registers with the same values, with the vector request's address carrying the
-  SHub 1 bias: bit 38 is set (`0x40_0100_1900` for `RTC_SOURCE`, `0x40_0000_2000`-form for the init list); the port
+  SHub 1 bias: bit 38 is set (`0x40_0100_1900` for `RTC_SOURCE`, read at `0xffaaaca6`; `0x40_0000_2000`-form for the init list); the port
   base is `0x40_0800_0000 + (n - 1) * 0x1000000`. The two lists of writes (seven and six) are identical in value.
   `nl4r_init_global` and the distribution routine (`Distributing routing tables`, `0xffa5b5d0`) match the SHub 2
   instruction for instruction after the addresses are removed; `nl4r_config_port` and the board walk (`0xffaedff0`)
@@ -395,7 +395,7 @@ back, call node slot `0x160` and write its result to `0x2008`, unlock. `nl4r_ini
 **Table writes (`0xffa67cb0`, slot `0x1d8`, with `0xffa695f0`; software expectation as the registers written).** For each port: local
 table at `port base + 0 + 8 * entry` (512 entries), global table at `+0x1000` (256), neighbour table at `+0x1800` (8),
 each entry `VALID` (bit 63) with the turn count of the next section of [boot-sequence.md](../../software/firmware/snprom/boot-sequence.md#numalink-discovery-with-a-linked-port-the-neighbour-crawl-sal-504); then the multicast translation entries (six writes from the table at `0xffbdfc90`: `0x4e00`, `0x4e08`, `0x4e10`, `0x4e18`, `0x4e40` and `0x4f80`, when bit 0 of the entry's flag halfword is clear; two writes `0x4e00` and `0x4e08` from `0xffbdfcf0` when it is set), the multicast destination table
-(`0x4e80` + 8 * i) and `0x4f90` (`MCAST_DEST_VEC_0`), the local-block tables at `0x5000` and `0x6000`, `GLOBAL_PARM0` (`0x10`), `0x4000` (`LB_DATELINE`) and a read-modify-write of `PROTECTION_CONFIG` (`0x1003018`), then `SCRATCH0` bit 40. The dump routine
+(`0x4e80` + 8 * i) and `0x4f90` (`MCAST_DEST_VEC_0`), the local-block tables at `0x5000` and `0x6000`, `GLOBAL_PARM0` (`0x10`), `0x4000` (`LB_DATELINE`) and a read-modify-write of `PROTECTION_CONFIG` (`0x1003018`), then `SCRATCH0` bit 40. Each table entry is `VALID | nibble`. A router not yet marked programmed gets every entry written unconditionally; for a programmed one an entry equal to `0x800000000000000f` is left alone and the others are written only when the read-back differs. The dump routine
 `0xffa69760` reads the same tables back and prints each local-table row as one 32-bit word, one nibble per port 1 to 8
 (the low four bits of that port's entry) in the format "%03x:%08lx", then the global table the same way and the eight
 neighbour rows as four-digit words.
@@ -470,28 +470,7 @@ The router registers above (`RTC_SOURCE`, `RTC_INTRN_CNTRL`) carry the clock bet
   not read.
 - Whether a SHub 1 Altix 350 PROM has a different path for the three-node-and-fewer case (rings need no router) than
   for the router case: the route calculation is the same routine, and it was read only for a lone node.
-
-## Evidence check: global configuration
-
-Independent review, 2026-11-21, by a reviewer who wrote none of this page. Reviewed chips revision fee9859. Method: a
-fresh `ia64-linux-gnu-objdump` listing of `shub2snprom.bin` (snprom 10.54, base `0xff400000`) and `shub1snprom.bin`
-(base `0xffa00000`); Altix 350 guide 007-4660-002 printed pp.69 and 149 read from the held PDF.
-
-Checked and confirmed in the listing: the lock (`0xff4b3000` reads `0x1038`, timeout `0x989680`; unlock at `0xff4b3050`
-writes 0 to `0x1030`); `nl4r_init_global` (period from bits 13:4 of `0x2_1006_0700`, times 10 plus 10; the helper
-`0xff4b31c0` called with port 8 writes period/10-1 to `0x1001908`, then sets the low nibble of `0x1001900` to `0xf`; the
-sixteen `FREE` writes to `0x4f00` on); `nl4r_config_global` (invalid-port warning on 0, `upstream - 1` into the
-fields, slot `0x160`, router handle method slots `0x330` and `0x338` called inside `0xff502d50` at `0xff502ef0` and
-`0xff5030c0`); the table writer's constants (loop bounds 512, 256 and 8 over `0x8000000`, `0x8001000`, `0x8001800`;
-16 multicast entries; local-block tables at `0x5000` and `0x6000`; `GLOBAL_PARM0` mask `0xff0000`; `LB_DATELINE`
-`0x4000` from bit 4; `PROTECTION_CONFIG` `0x1003018` with `NODE_ID` at bits 21:8 and the bit-22 shifts); `INPORT`
-minus 1 in the method at `0xff470d50` and the `+1` at `0xff44e52c`; the SHub 1 bias (bit 38, port base
-`0x40_0800_0000`) and the `0x239` compare at `0xffa5c5a6`; the Altix 350 guide's p.69 prose against its tables.
-
-Finding, fixed: the SHub 1 `RTC_SOURCE` request address was printed `0x40_0000_1900`; the listing (`0xffaaaca6`)
-has `0x40_0100_1900`.
-
-Not re-checked: the multicast translation constants of step 6, the dateline flag byte, the SHub 1 4.43 comparison, the
-instruction-match ratio and the dump routine `0xff473510`, the Altix 350 tables 2-3 and 2-4. Grades as written stand.
-
-Independent review of chips `792d8f5` (step 4 of the cache_advert list and the table-write row). The reviewer wrote none of it. Method as in [numalink-neighbours.md](../../software/firmware/snprom/numalink-neighbours.md#checked-against-the-image-routers-barriers-and-the-mailbox): `0xffa67cb0`, `0xffa668b0` and the multicast tables decompiled and read as raw words. Confirmed: the six and two multicast writes and their values, selected by bit 0 of the flag halfword; the port block address `0x800_0000 + (n - 1) * 0x100_0000`; the entry rule `VALID | nibble`, written unconditionally for a router not yet marked programmed (for a programmed one an entry equal to `0x800000000000000f` is left alone and others are written only when the read-back differs); the three requests and the error-reply prints. Corrected: "six writes ... plus `0x4f80`" counted seven; the table holds six entries including `0x4f80`. Not checked: the nine bits 30:22 of `PROTECTION_CONFIG` and the dump routine.
+- Not re-read in the listing: the multicast translation constants of step 6, the dateline flag byte, the SHub 1 4.43
+  comparison, the instruction-match ratio between the SHub 1 and SHub 2 routines, the dump routines `0xff473510` and
+  `0xffa69760`, the nine `FORCE_LOCAL_LUT` bits 30:22 of `PROTECTION_CONFIG`, and the Altix 350 guide's tables 2-3 and
+  2-4.

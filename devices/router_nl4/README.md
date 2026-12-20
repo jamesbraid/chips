@@ -25,7 +25,8 @@ Linux platform code or a published manual), **inferred** (reasoned, reasoning gi
   own link registers). Everything register-level below therefore comes from the PROM.
 - **Published manuals** (SGI printed manuals 007-4823-001 Altix 4700 guide pp.61, 65, 66; 007-4579-001 Altix 3000 guide pp.135
   and 140; the CR-brick and Altix 350 pages already in [../../platforms/sn2/](../../platforms/sn2/README.md)). Result:
-  product and port facts only. No manual held states a router register.
+  product and port facts only. No manual held states a router register. The Altix 4700 guide pages support the dense
+  router module's link LEDs and its 32 NUMAlink channels at 3.2 GB/s each way (second-hand, not re-read).
 - **The held SN2 PROM images** (SNPROM 10.54 build 70399, both the SHub 1 and the SHub 2 image; 10.40, 10.11, 4.43
   checked for the same strings). Each carries the register description tables its error and dump code uses, one table
   per chip family. The NUMAlink 4 router's table (names prefixed `R4_`) gives 242 register groups, 753 registers
@@ -59,7 +60,7 @@ The Altix 350 router option, the 3700 Bx2 CR-brick and the 4700 and 450 IRU rout
 
 The PROM dispatches on the chip identification word through a table of per-chip method tables. The SHub 2 images
 hold three entries (SHub 2, `0x239`, TIO `0x4422`) in that table, though the SHub 2 image's discovery code also
-compares a chip's part number with `0x3017` at six sites (for example `0xff45b4bc`, `0xff4b8f9c`), so it knows the
+compares a chip's part number with `0x3017` at six sites (`0xff45b4bc`, `0xff45f2ac`, `0xff465ffc`, `0xff46b930`, `0xff46bf2c`, `0xff4b8f9c`), so it knows the
 NUMAlink 3 router part too (whether a shipped SHub 2 system can hold one is unknown: the held product pages list NUMAlink 4
 routers for the SHub 2 systems, which suggests inherited code (inferred); the six sites were not decoded, and a SHub 2
 inventory listing a `0x3017` router would settle it); the SHub 1 images hold four (SHub 1 `0x4363`, `0x3017`, `0x239`,
@@ -250,72 +251,22 @@ What the PROM programs into a router, in order, and how the Altix 350 attaches m
 - The vector routine's constants (`0x10067080`, `0x10067100`, `0x10074000`, `0x10074100`, the `0x1c8` operation code,
   the poison value written to the read-data register, the 1,024-try polls) were read twice, once in the decompiler
   output and once in the objdump listing of the image.
+- The chip-match functions (`0xff4a9540`, `0xff4af370`) compare `0x239`; the state-word register number is 4096 for the
+  router and `0x901d0080` for TIO ([node-access.md](node-access.md)). The global-initialisation routine is around
+  `0xff4c7d30` and the port-configuration routine at `0xff4c8580`; their table writes are listed in
+  [global-config.md](global-config.md).
+- All 753 registers of the SHub 2 10.54 `R4_` table agree with registers.toml: every number, every non-reserved
+  field's bit range and flags value, and the `r`/`rw` derivation from the flags (5,323 fields, no mismatch). The
+  block-select pattern (bits 27:24) holds for all 753: blocks 0, 1, 2 and 8 to 15.
+- In the NUMAlink 3 `RR_` table, global registers `0x0` to `0x48`, `RR_VECTOR_HW_BAR` at `0x8000` and the port-block
+  offsets (PARMS `0x10000`/`0x10800`, ERROR_CLEAR +0x88, tables +0x100/+0x200) match the port-block formula.
+- Not read: the 10.40, 10.11 and 4.43 tables (only the strings are known to be present); the SHub 1 dispatch table
+  and its four entries; the name pointer the router match function returns; SAL `hwperf_op` and any ProPack module's
+  use of router registers; 2.6.x and ProPack kernel files.
 - The SHub 1 PROM's `VEC_RDDATA`, `VEC_RETURN` and `VEC_STATUS` sit at the same relative positions as SHub 2's with a
   `0x1_0000_0000` bias, but `VEC_DATA`, `VEC_PARMS` and `VEC_ROUTE` are `0x1000` lower (`0x1_1006_6000` against
   `0x1006_7000`; node-access.md). The field layouts agree except the status register's source field, which is 14 bits in
   SHub 1 and 16 in SHub 2.
-
-## Evidence check: held images and Linux files
-
-**Reviewed.** Commits 35b9caf and 6843841 on chips main, checked from the held images and the cited Linux files. Binary
-claims were re-run: Ghidra (`--sn2-prom`) on SHub 2 SAL 10.54 for the vector routine at `0xff419e80` and the
-port-configuration routine at `0xff4c8580`; objdump to cross-check the vector routine's constants, the chip-match
-functions (`0xff4a9540`, `0xff4af370`) and the global-initialisation routine around `0xff4c7d30`. The register table
-was re-parsed independently (not from the writer's script): record layout of 16-byte registers and 8-byte fields, found
-from the table's descriptor in the image. Linux v5.3 `sn_hwperf.c`, `sn_hwperf.h`, `sn_sal.h`, `klconfig.h`,
-`module.h`, `shub_mmr.h` and v2.6.24 `shubio.h` were fetched and read; manual pages were read in our holdings at the
-printed page numbers.
-
-**Confirmed.**
-- All 753 registers of the 10.54 SHub 2 `R4_` table agree with registers.toml: every number, every non-reserved
-  field's bit range and flags value, and the `r`/`rw` derivation from the flags (no mismatch in 5,323 fields). No
-  duplicate numbers; the table ends after `SCRATCH9_ALIAS`.
-- SHub 2 and SHub 1 vector registers (numbers, field ranges, the 14 versus 16 bit `SOURCE` field), NI link block
-  registers, NI table addresses (NI1 at +0x2000 on SHub 2, +0x1000 on SHub 1) and table sizes from the spacing.
-- The NUMAlink 3 `RR_` table: global registers 0x0 to 0x48, `RR_VECTOR_HW_BAR` at `0x8000`, and the port-block offsets
-  (PARMS 0x10000/0x10800, ERROR_CLEAR +0x88, tables +0x100/+0x200) match the formula.
-- Vector routine: `0x10067080`, `0x10067100`, `0x10074000`, `0x10074100`, `0x1c8`, poison value, 1,024 polls, 5,000,000
-  lock timeout, the retry factor of 4 up to 8 tries, the status decode (types 4/5/6 give -4/-5/-6, other types -3,
-  success only for type 0 on a read or type 1 on a write, with matching tag and address), `NI_PORT` from the first nibble minus one, the `0xf` in nibble
-  8 when the rest is zero, and the route-0 local path. Ghidra and objdump agree.
-- Chip-match functions: `0x239` compare, and the state-word register number 4096 for the router and `0x901d0080` for TIO.
-- Port configuration: the six table entries are the writes the page lists, including `0x5c0000000006` (bits 46, 44, 43,
-  42, 2, 1 are the named report-mask bits). Global initialisation: seven table writes (one is `PORT_PERF_WIN` with
-  `0xc000000000000000`) then sixteen writes of bit 63 at `0x4f00` stride 8 (objdump reading).
-- Linux: SAL op numbers, the object and port structures, name matching for NL3/NL4 routers, the `LLP3`/`LLP4` printing and
-  its comment, the klconfig router class and types, `MODULE_RBRICK` 1, no router register in `shub_mmr.h` or `shubio.h`.
-- Manuals: the Dense router module (007-4823-001 printed p.61) has an L1 controller and four router ASICs; the R-brick
-  (007-4579-001 printed pp.135, 140) is an eight-port crossbar with link connectors 1 to 8 or A to H.
-- Notes files `*-open.md` index row in questions/README.md and devices/README.md row exist.
-
-**Mechanical fixes (made here).**
-- node-access.md, read sequence step 3: the first poll reads `VEC_PARMS` (`BUSY`, bit 63), not `VEC_STATUS`
-  (movl `0x10067080` before the loop in objdump; the decompiler agrees).
-- README flag list: the router table has no flag 9 (it is the node's `VEC_STATUS_ALIAS` flag); flag 7 examples widened.
-- Access rule for flag 8 (scratch aliases): they carry neither flag bit, so the recorded `r` is a default; text and unit
-  doc corrected.
-- `FORCE1` value, and the global-initialisation list now names `0x2030` as the report mask.
-
-**Findings not fixed.**
-- The SHub 2 PROM compares part number `0x3017` at six sites (`0xff45b4bc`, `0xff45f2ac` area, `0xff465ffc`,
-  `0xff46b930`, `0xff46bf2c`, `0xff4b8f9c`), so the SHub 2 firmware's discovery code handles NUMAlink 3 routers too. Whether
-  an SHub 2 system can contain one is unknown (see Generations for what would settle it).
-- The 8-bit and 64-bit scratch alias registers (flag 8) are probably write-only variants (inferred from the NUMAlink 3
-  `_WZ` and `_SZ` alias names in the public Linux router header); the generated `r` is unproven. Unknown; a PROM store
-  to, or load from, the alias addresses (one doubleword above each scratch register) would settle it. The only alias
-  access read is the lock read at `0x1038`, which is a 1-bit alias, not one of these.
-- Block-select claim (bits 27:24) holds for all 753 registers (blocks 0, 1, 2, 8 to 15). Block 2's six arbiter and queue
-  test-point selects and block 1's `LB1_TEST_POINT_SELECT_512` are in the address table.
-
-**Not checked.** The 10.40, 10.11 and 4.43 tables (only the strings were confirmed present); the SHub 1 dispatch table
-and its four entries; the name pointer returned by the router match function; SAL `hwperf_op` and any ProPack module
-use of router registers; 2.6.x and ProPack kernel files. A read of the Altix 4700 guide (007-4823-001) printed pp.61, 65 and 66 and
-found them to support the dense router module's link LEDs and its 32 NUMAlink channels at 3.2 GB/s each way
-(taken from that read's report, not re-read here). `nl4r_config_global` is read in [global-config.md](global-config.md).
-
-**Cleared scope.** Register numbers, names, bit ranges and flags (established as table contents, 10.54 SHub 2 image); vector
-send and read sequence; node link and vector registers; what Linux does and does not do with routers; open
-questions as listed. Roles, reset values and all "inferred" or "unknown" items stay as graded.
 
 ## Behaviour checklist
 
