@@ -32,7 +32,7 @@ repository owner's agreement and a plan that names each register's side effects.
 - **Graphical menu and `ESC[35h`.** What the console-mode escape selects on a display and how the graphical menu behaves; no model
   has run it. Route: a display-console model run with the menu on screen.
 
-## GBE, video i2c and keyboard pages (2026-11-23)
+## GBE, video i2c and keyboard
 
 Status: **unknown**. Routes: read the named routine in the held image, or a model run that exercises it.
 
