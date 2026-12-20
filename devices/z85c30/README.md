@@ -286,7 +286,7 @@ interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach an
 
 IRIX 6.5.5 public source (the serial driver and its Z8530 header, read for this page, own words): baud constant 3672000 with a divide factor of 16; interrupt-driven transmit and
 receive with a per-port shadow of WR1 and WR15; the CTS, DCD and break interrupt enables toggled as ports open and close; a CMOS-feature probe through WR15. The
-PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetBSD `sgimips` and Linux `ip22zilog` drivers agree on the clock constant and the byte offsets.
+PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetBSD `sgimips` and Linux `ip22zilog` drivers agree on the clock constant and the byte offsets. A model that runs the PROM's lamp helper and IRIX's probe needs write register 7 prime and its extended read (how the two are reached is **inferred** from the shipped code; the specification is silent), and a control-port write to register 8 must transmit a byte as a data-port write does. More in the [IP20 serial page](../../platforms/ip20/serial.md#chip-layout-and-port-checks).
 
 ## Errata and driver workarounds
 
@@ -331,13 +331,3 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
-
-## Evidence check: write registers against the Zilog specification
-
-Independent review against the Zilog specification, both PROMs and the IRIX objects. Corrected: the write register 8 entry said the Indigo
-never uses pointer 8, which the PROM's early console contradicts; the PROM's write register 15 values were given as `0x01` (they are `0x81`,
-or `0x09` on the mouse channel); the point-high wording; and the reset section now records the one reset value the specification does state
-(FIFO enable clear). Added read register 5 as an **inferred** entry. The specification is silent on how write register 7 prime is reached and
-on which read register returns it, so those two stay **inferred** from the shipped code; the QEMU model needs both for the PROM's lamp helper
-and for IRIX's probe, and needs a control-port write to register 8 to transmit. Details are on the
-[IP20 serial page](../../platforms/ip20/serial.md#chip-layout-and-port-checks).
