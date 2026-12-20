@@ -15,7 +15,7 @@ The enumeration contract for one pipe: where it sits, how many PCI functions it 
 | Functions | the PROM probes function 0, and functions 1 to 7 only when function 0 reports a multifunction header. The pipe is two functions, `.0` and `.1` | established for the probe; inferred for "two" (2019 log, SGI guide sample) |
 | Function 0 class | `0x030000` (VGA-compatible controller). Three consumers require exactly this: SAL `0x5d`, `PciVgaMiniPort` and `sgi-agp`; the PROM's own VGA logic too | established |
 | Function 1 class | a display-controller class (the SGI guide names it "Display controller"); the sub-class is not tested by any code read. Not claimed by the VGA drivers or `sgi-agp` | class `0x03` inferred, sub-class unknown |
-| IDs | `1002:4e4b` (R350 GL, FireGL X2 AGP Pro) and `1002:4a4d` (R420 GL, FireGL X3-256); secondary functions `4e6b` and `4a6d` by pattern | list and driver table established; which board carries which, and the secondaries, inferred |
+| IDs | `1002:4e4b` (R350 GL, FireGL X2 AGP Pro) and `1002:4a4d` (R420 GL, FireGL X3-256); secondary functions `4e6b` (by pattern) and `4a6d` (observed) | list and driver table established; which board carries which, and the `4e6b` secondary, inferred; `4a6d` observed |
 | AGP capability | capability id 2 on function 0 with status bit 3 (AGP 3.0 mode) and bit 1 (8x) both set; otherwise the bus stays in PCI mode | established |
 | BARs | sized and placed by the PROM from fixed pools; none are hard-wired | established |
 | Expansion ROM BAR | sized and placed by the PROM; copied (not executed) by the EFI; executed by SAL_B for a VGA function | established |
@@ -56,7 +56,7 @@ The table was read in full (19 rows); the rows for `^` and `b` carry `2 1 3 ...`
 ## 3. IDs
 
 - `1002:4e4b` is "R350 GL [FireGL X2 AGP Pro]" and `1002:4a4d` is "R420 GL [FireGL X3-256]" in the PCI ID list; Linux maps them to `CHIP_R350` and `CHIP_R420 | RADEON_NEW_MEMMAP` (`drm_pciids.h`); the fglrx 8.12.1 chip table pairs "FireGL X2-256/X2-256t" with `4E4B` and "FireGL X3-256" with `4A4D` (read in [the Prism open questions](../../questions/prism-open.md)). **Which of these a given Prism board reports** is inferred: the X2PRO-256 and X3-256 board names come from the Prism guides, the chip IDs from names. A community commit message states a Prism with two FireGL X3 cards ("Tested on a Prism with two FireGL X3 cards", linux-sn2 `641358e48ce9`): third-party text, inferred at best.
-- **Secondary IDs.** The list has no row for a FireGL X2 or X3 secondary. Every listed pair of this family differs by 0x20 (`4e47/4e67`, `4e48/4e68`, `4e49/4e69`, `4e4a/4e6a`, `4a50/4a70`), so the secondaries would be `1002:4e6b` and `1002:4a6d`. **Inferred** from five pairs; the PCI ID of a real Prism secondary is not held. Revision and subsystem IDs: unknown.
+- **Secondary IDs.** The list has no row for a FireGL X2 or X3 secondary. Every listed pair of this family differs by 0x20 (`4e47/4e67`, `4e48/4e68`, `4e49/4e69`, `4e4a/4e6a`, `4a50/4a70`), so the secondaries would be `1002:4e6b` and `1002:4a6d`. `4e6b` is **inferred** from five pairs; no real FireGL X2 secondary is held. `1002:4a6d` is **observed**: a published six-pipe Prism `lspci` listing shows each `R420 JM [FireGL X3]` (rev 80) with a second function `1002:4a6d` of class `0x038000` (the voyager repository's `software/linux-sn2/r420-delta.md`). Subsystem IDs: unknown.
 - The PROM never tests vendor or device; it prints them and stores function 0's in the klconfig record (established).
 
 ## 4. The AGP capability the PROM checks

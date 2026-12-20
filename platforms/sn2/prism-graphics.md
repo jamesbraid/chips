@@ -184,7 +184,7 @@ Booting the Altix 330, Altix 350 and a Prism needs none of steps 2 to 5; step 1 
   80x25 text console through `PciVgaMiniPort` and `VgaClass` on a class `0x030000` function with I/O and memory decode on, and never
   runs the card's ROM; SAL_B does, through the x86 emulator, unless `NoBiosEmu`.
 - **Enumeration** ([pipe page](prism-pipe-enumeration.md)): behind a TIOCA, device 0 of a one-device bus, two functions, IDs
-  `1002:4e4b` or `1002:4a4d` (secondaries `4e6b`, `4a6d` by pattern, inferred); the PROM's AGP gate is status bits 3 and 1 and
+  `1002:4e4b` or `1002:4a4d` (secondaries: `4a6d` observed in a published six-pipe Prism `lspci` listing, `4e6b` by pattern, inferred); the PROM's AGP gate is status bits 3 and 1 and
   it writes command `0x7d006322`; BARs and ROM are sized and placed by the PROM from fixed pools.
 - **GART and AGP** ([GART page](../../devices/tioca/gart-and-agp.md)): the ordered register writes Linux makes, the bridge mode word
   `0x7d00023a` that `sgi-agp` registers, and what `agpmode=8` needs.
