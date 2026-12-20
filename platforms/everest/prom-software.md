@@ -119,7 +119,7 @@ The reset-time setting is in each IP19 slice's EAROM or in the IP25 PROM's mode 
 | `0x2000` | board table: 16 slots of 108 bytes, `0x2000` to `0x26bf` | established for the read; written by the earlier stage |
 | `0x26d0` | total memory size word (unit below); read only | established for the read; writer unknown |
 | `0x26d4` | adapter number of the master IO4's EPC (used as `ioa << 16` in the console and NVRAM addresses); read only | established for the read, inferred for the role |
-| `0x26d8` | flag word; read only. Bit 7 selects the console, bits 0 and 15 are tested in the main routine | bit 7 established; bits 0 and 15 unknown |
+| `0x26d8` | flag word; read only. Bit 7 selects the console, bits 0 and 15 are tested in the main routine | established (bit 7); unknown (bits 0 and 15) |
 | `0x26dc` | buffer the monitor fills with the system serial number it gets from the system controller (`0x81815f50`), compared with the NVRAM copy | inferred from the warning strings |
 | `0x3000` | processor table: 52 entries of 64 bytes, tag `0xbaddeed2` in word 0 of a valid entry; all seven users skip entries without it, and the launch loop at `0x81800860` starts CPU `n` only when the tag matches and byte `+9` equals the index | established for the read; other fields unknown |
 | `0x4000` upward | free memory | established |

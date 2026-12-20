@@ -205,7 +205,7 @@ The lower 2 GiB split into two views of the first 1 GiB of host RAM.
 
 | PCI address | View | Behaviour | Grade |
 |---|---|---|---|
-| `0x00000000` to `0x3fffffff` | byte swapped | Window existence established ([mace] 159). A fully enabled, aligned 64-bit write of `0x0807060504030201` delivers `0x0102030405060708` to memory ([guide] 380). | window established; the 64-bit example established |
+| `0x00000000` to `0x3fffffff` | byte swapped | Window existence established ([mace] 159). A fully enabled, aligned 64-bit write of `0x0807060504030201` delivers `0x0102030405060708` to memory ([guide] 380). | established (window); established (the 64-bit example) |
 | same | byte swapped | For device-to-memory transfers, the byte at PCI address `A+i` lands at RAM byte `r+i` at every width (the ordered-stream mode, [guide] 558). Memory-to-device reads follow the same window but have no document of their own. Linux, OpenBSD and NetBSD use this window for ordinary PCI DMA. | inferred |
 | `0x40000000` to `0x7fffffff` | native | Window existence established ([mace] 159). Values keep their numeric value. A byte at offset `p` sits at `p ^ 3`, a halfword at `p ^ 2`, and the two halves of a 64-bit value arrive swapped ([guide] 558 to 559). | window established; per-byte rule inferred (the guide names two modes, not these windows) |
 | `0x80000000` and up | PCI-to-PCI | Not host RAM (established, [mace] 159 to 160). PCI device memory BARs belong here (established, [mace] 159). | established |

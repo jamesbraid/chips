@@ -48,7 +48,7 @@ image.
 | Row count | 42, then a zero row at `0x11ca8608` | established [software expectation] |
 | Order of the first rows | `OSLoadOptions`, `AutoLoad`, `dbgtty`, `root`, `swap`, `dumpdev`, `tg0mode`, `fastmem`, `nonstop`, `rbaud`, `SystemPartition`, `OSLoadPartition`, `OSLoader`, `OSLoadFilename`, `AltOSPath`, `TimeZone`, `console` ... `netpasswd_key` | established [software expectation] |
 | Offsets and lengths | every row's offset, length and default agree with the layout table in [PROM environment](prom-environment.md) | established [software expectation] |
-| `AltOSPath` | NVRAM offset `0x477`, 50 bytes, default empty. Where the monitor uses it was not traced. | row established; use unknown |
+| `AltOSPath` | NVRAM offset `0x477`, 50 bytes, default empty. Where the monitor uses it was not traced. | established (row); unknown (use) |
 | Offset `0x467` | the `nogui` row, length 1. No row for a byte-order request. | established [software expectation] |
 
 The zero row is followed at once by pointer data of another table (`0x11ca8638`), so a 43rd row cannot be appended in place. The table's highest offset is `tg0mode`

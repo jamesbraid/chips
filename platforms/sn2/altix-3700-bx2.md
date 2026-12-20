@@ -76,13 +76,13 @@ settle from the figure.
 | # | From | Port or pin | To | Figure, page | Grade |
 |---|---|---|---|---|---|
 | 1 | Node 0 | NI0 | Router A, port D | 5-2, p.68 | established |
-| 2 | Node 0 | NI1 | Router B, port B, via top connector TB1 right cell, dashed midplane line (row 22), bottom connector TB3 right cell | 5-2, p.68 | endpoints observed; dashed segment unknown |
+| 2 | Node 0 | NI1 | Router B, port B, via top connector TB1 right cell, dashed midplane line (row 22), bottom connector TB3 right cell | 5-2, p.68 | observed (endpoints); unknown (dashed segment) |
 | 3 | Node 1 | NI0 | Router A, port C | 5-2, p.68 | established |
-| 4 | Node 1 | NI1 | Router B, port E, via top connector TB2 right cell, dashed midplane line (row 24), bottom connector TB4 right cell | 5-2, p.68 | endpoints observed; dashed segment unknown |
-| 5 | Node 2 | one bottom pin (side and NI label unknown) | Router A, port B, via TB2 left cell, dashed midplane line (row 23), TB4 left cell | 5-2, p.68 | endpoints observed; dashed segment unknown |
-| 6 | Node 2 | one bottom pin (side and NI label unknown) | Router B, port D, direct to the bottom connector | 5-2, p.68 | endpoints observed; pin side unknown |
-| 7 | Node 3 | one bottom pin (side and NI label unknown) | Router B, port C, direct to the bottom connector | 5-2, p.68 | endpoints observed; pin side unknown |
-| 8 | Node 3 | one bottom pin (side and NI label unknown) | Router A, port E, via TB1 left cell, dashed midplane line (row 21), TB3 left cell | 5-2, p.68 | endpoints observed; dashed segment unknown |
+| 4 | Node 1 | NI1 | Router B, port E, via top connector TB2 right cell, dashed midplane line (row 24), bottom connector TB4 right cell | 5-2, p.68 | observed (endpoints); unknown (dashed segment) |
+| 5 | Node 2 | one bottom pin (side and NI label unknown) | Router A, port B, via TB2 left cell, dashed midplane line (row 23), TB4 left cell | 5-2, p.68 | observed (endpoints); unknown (dashed segment) |
+| 6 | Node 2 | one bottom pin (side and NI label unknown) | Router B, port D, direct to the bottom connector | 5-2, p.68 | observed (endpoints); unknown (pin side) |
+| 7 | Node 3 | one bottom pin (side and NI label unknown) | Router B, port C, direct to the bottom connector | 5-2, p.68 | observed (endpoints); unknown (pin side) |
+| 8 | Node 3 | one bottom pin (side and NI label unknown) | Router A, port E, via TB1 left cell, dashed midplane line (row 21), TB3 left cell | 5-2, p.68 | observed (endpoints); unknown (dashed segment) |
 | 9 | Router A | port A | Rtr A 3 | 5-2, p.68 | established |
 | 10 | Router A | port F | Rtr A 0 | 5-2, p.68 | established |
 | 11 | Router A | port G | Rtr A 1 | 5-2, p.68 | established |

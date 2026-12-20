@@ -22,7 +22,7 @@ No hardware was read and nothing was run.
 | Shape | Pipes | Board | GPU | Grade |
 |---|---|---|---|---|
 | Deskside | 1 or 2, slots AGP-5 and AGP-6 (007-4772-001 pp.7, 19, 25) | none named in the guide | unknown: no document names a chip for the deskside board | established for pipes; unknown for GPU |
-| Power | 1 to 2 XG2N modules, 2 or 4 pipes (007-4701-003 pp.60, 61) | FireGL X2PRO-256 or X3-256 (007-4701-003 p.iii, Figs 1-1, 1-2, pp.3, 4) | X2PRO: R350; X3: R420 | boards established; chips inferred |
+| Power | 1 to 2 XG2N modules, 2 or 4 pipes (007-4701-003 pp.60, 61) | FireGL X2PRO-256 or X3-256 (007-4701-003 p.iii, Figs 1-1, 1-2, pp.3, 4) | X2PRO: R350; X3: R420 | established (boards); inferred (chips) |
 | Team | 2 to 4 XG2N modules, 4 to 8 pipes (same tables) | same | same | same |
 | Extreme | up to 8 pipes in a rack; the system limit is 8 pipes and 128 CPUs in -001 (007-4774-001 printed p.57, PDF 83) but 256 CPUs and 16 pipes in -002 (007-4774-002 printed p.57, PDF 85), whose own chapter intro says 128 CPUs (printed p.55, PDF 83) | same XG2N | same | established as printed; the two editions disagree |
 

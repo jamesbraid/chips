@@ -192,8 +192,8 @@ Chip wiring is established from the specification (printed pages 164, 166 and 17
 |---|---|---|---|
 | 1 | onboard SCSI controller 0 | 8 (input 0) | INTA established by the chip tables |
 | 2 | onboard SCSI controller 1 | 9 (input 1) | INTA established; the second chip's physical pin is unknown (settled by an O2 schematic); the table 87 label says INTB# |
-| 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | chip wiring established, connector wiring inferred |
-| 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | chip wiring established, absence of a slot inferred |
+| 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | established (chip wiring); inferred (connector wiring) |
+| 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | established (chip wiring); inferred (absence of a slot) |
 
 Unknown: slot width and signalling voltage; would be settled by an O2 schematic or a measurement of the slot, since the hardware guides read here do not state them. Unknown: whether `PCIRst_N` follows the system reset input; would be settled by a schematic, not held. The held specification's pin list shows `PCIRst_N` as an output of the chip (printed page 188), `SysReset` as an input (page 194) and `RstISA` as an output (page 185), and does not say what drives `PCIRst_N`. The PCI reset facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-reset).
 

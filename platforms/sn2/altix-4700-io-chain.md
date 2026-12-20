@@ -209,7 +209,7 @@ The routine is `0xff588620` to `0xff58d8b0` (21,136 bytes, a 41-register frame);
 | The 10.54 loader loads the archive's members | software expectation |
 | TIOCE is matched by data (source id 1, part `0xce00`) in a four-entry registry, looked up by a scan of widgets 0 to 3 whose call chain up to the I/O dispatcher cases `0x55` and `0x5b` was read | established |
 | That scan is the deferred hub and bus initialisation the first `0x55` call runs, and so the route by which the kernel sees a TIOCE | inferred (callers read, behaviour not traced) |
-| The TIOCE appears as a host bridge plus virtual bridges (`0x10a9:0x4001`, `0x4002`) | constants established; the reading inferred |
+| The TIOCE appears as a host bridge plus virtual bridges (`0x10a9:0x4001`, `0x4002`) | established (constants); inferred (the reading) |
 | The attach's own register list | unknown |
 
 Checked against the 10.54 and 10.40 images: the E1 compares, the E2 hashes and the G1 chain were re-derived from the listing and the firmware interface table. The record layout in G1, the even-NASID link target, the workaround's revision gate and the grade of the dispatcher route are as stated on this page. The hotplug and controller-firmware cross-references are not yet checked.

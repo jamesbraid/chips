@@ -340,8 +340,8 @@ an alias macro without ever defining the address. Instead there are separate mec
 | II request-buffer ("CRB") timeout | `0x4003b8` | 7:0, reset unknown | IRIX 6.5.30 IP27 `per_hub_init` writes `0xff`; Linux writes `0xff` | established values |
 | II request-buffer timeout prescale | `0x4003c0` | 23:0 | IRIX 6.5.30 writes **`0x1000`**; Linux writes **`0x800`** with a comment: 5 ms, "less than the processor-interface timeout of 10 ms" | established values; unit **unknown**. The public SN1 header says an internal counter counts up to the prescale value, then every valid request-buffer timer increments and the counter restarts, so one timeout step is about one prescale count; it does not say how long a count is in II clocks. Settling test: a timed read of an unclaimed widget address at two prescale values (hardware, not assumed), or an II clock-period statement in a published document |
 | PI maximum request-buffer timeout | PI `0x30` | 7:0, reset unknown | IRIX writes `0xd0` or `0xfe` depending on two kernel conditions | values established; conditions not read |
-| PI request-buffer scale factor | PI `0x38` | 23:0 on Bedrock; Hub width and reset unknown | IRIX writes `0xd400` or `0xc000` with the matching value above | values established |
-| II tail timeout | `0x4001f0` | 25:0, reset unknown | no held code writes it | layout inferred |
+| PI request-buffer scale factor | PI `0x38` | 23:0 on Bedrock; Hub width and reset unknown | IRIX writes `0xd400` or `0xc000` with the matching value above | established (values) |
+| II tail timeout | `0x4001f0` | 25:0, reset unknown | no held code writes it | inferred (layout) |
 | II credit-count timeout | `0x4001e0` | 25:0 (public SN1 header, the Bedrock-generation chip; the Origin 2000 header names the register only) | no held code writes it | Hub layout **inferred**: the SN1 header describes a sibling chip, which is a hypothesis for the Hub and does not fill a field. Bedrock layout is established from that header (see the Bedrock table below); role as in section 4.4; no software consumer in anything held. Settling test for the Hub: the public Linux SN0 Hub register header's field definitions for this register, or a timed read on hardware this repository does not assume |
 
 - **Correction.** The II pair at `0x4003b8`/`0x4003c0` times out entries in the II's request
@@ -469,9 +469,9 @@ Same Little Window / Big Window structure as the Hub, with these differences:
 | II request-buffer timeout | `0x4003b8` | 7:0 | IP35 kernel `per_hub_init` stores `0xff` (disassembly) | established |
 | II request-buffer prescale | `0x4003c0` | 23:0 | IP35 kernel `per_hub_init` stores `0x00fffffe` when a global count is `0x21` or more, else `0xfffe` (disassembly). The global is the 32-bit word at the symbol `maxnodes`, compared signed with 0x21 (routine fact tool on the IP35 `kernel.o`): a node-count limit by its name (inferred), so the branch a system takes follows its configured size, not the binary alone | values established; unit unknown, settling test as for the Origin 2000 pair above |
 | II credit-count timeout | `0x4001e0` | 25:0 | counts 128-clock ticks while outbound credits are below 1 (direct) or 2 (crossbar); saturates and raises one interrupt (SN1 header) | layout established; no consumer |
-| II tail timeout | `0x4001f0` | 25:0 | SN1 header | layout established |
-| II read-response timeout | `0x4001f0` | prescaler 54:32, timeout 59:55 | SN1 header; unit unknown | layout established |
-| PI request-buffer timeout and scale | PI `0x30` (7:0), `0x38` (23:0) | reset not given | SN1 header | layout established |
+| II tail timeout | `0x4001f0` | 25:0 | SN1 header | established (layout) |
+| II read-response timeout | `0x4001f0` | prescaler 54:32, timeout 59:55 | SN1 header; unit unknown | established (layout) |
+| PI request-buffer timeout and scale | PI `0x30` (7:0), `0x38` (23:0) | reset not given | SN1 header | established (layout) |
 
 Bedrock's header documents a programmable read-response timeout (the `0x4001f0` fields) that
 works on an eight-entry "PIO read address table" at `0x400308` + 8n whose entries carry a

@@ -11,7 +11,7 @@ are its bytes reached, and which year does the clock count from? Ratings follow 
 | Where | Byte bus device 0 at BAR0 `+0x80000`, one part holding both the NVRAM and the clock. Devices 1 to 3 are named at `+0xa0000`, `+0xc0000`, `+0xe0000` and used by nothing held | window and use software expectation; devices 1 to 3 unused |
 | Which part | Not named by any source. It is at least 32 KiB as software uses it (the PROM's variable area runs to `+0x7fd0`) and its clock is in the top eight bytes. The M48T35 and DS1744 families fit; a DS1742W (2 KiB) fits only if the board aliases it | part **unknown**; the map a software expectation |
 | Which map | Layout 1: control byte `+0x7ff8`, BCD seconds `+0x7ff9`, minutes `+0x7ffa`, hours `+0x7ffb`, weekday `+0x7ffc`, date `+0x7ffd`, month `+0x7ffe`, year `+0x7fff`. IRIX takes it for an IOC4 without probing. The PROM monitor probes at run time and handles layout 2 as well | software expectation as code |
-| Byte lanes | Byte accesses only. At natural offsets on a big-endian host; offset XOR 3 on a little-endian host | big-endian side software expectation; XOR inferred |
+| Byte lanes | Byte accesses only. At natural offsets on a big-endian host; offset XOR 3 on a little-endian host | software expectation (big-endian side); inferred (XOR) |
 | Year base | 1968 in the IRIX 6.5.30 IP35 kernel, OpenBSD and the 2015 Linux IP35 port; **1970** in the IP35 PROM 6.210 monitor | software expectation for each; the PROM disagrees with IRIX by two years |
 
 **The M48T35 datasheet.** Searched as M48T35, M48T35Y, ST Timekeeper. ST *M48T35, M48T35Y* (Doc ID 2611 rev 10, pp. 7 and 12) matches layout 1: 32 KiB of byte-wide

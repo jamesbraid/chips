@@ -115,7 +115,7 @@ The owner's-guide slot counts that narrow the bridge's position (the tower's bus
 | Printed "class 6 subclass 6" is the base class printed twice | established (printer) |
 | PROM scan covers devices 0 to 7 of each head, type 0 only; no secondary-bus handling | established (6.210) |
 | IRIX attaches a PCI-to-PCI bridge driver to 104c:ac28 and enumerates behind it | established (kernel objects); not observed in a capture |
-| Hardware-graph name `pci-x/0/2/ppb_<n>`, first `n` = 16 | name established; value inferred |
+| Hardware-graph name `pci-x/0/2/ppb_<n>`, first `n` = 16 | established (name); inferred (value) |
 | Secondary bus holds the tower's ICE1724 | inferred |
 | Other devices behind it | unknown |
 | Bridge sits on the interface board or daughtercard, not the IO9 | inferred |

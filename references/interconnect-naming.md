@@ -512,12 +512,12 @@ A brick letter does not imply a chip outside this table.
 | LLP, credit | manuals, firmware | established |
 | CrayLink, NUMAlink | firmware (1998, later), manuals | established |
 | XBOW / Crossbow | manuals, firmware, headers, `hinv` | established |
-| XXBOW | shipped 6.5.30 header; Linux, OpenBSD; no kernel or firmware | name established, meaning inferred |
-| PXBOW | shipped 6.5.30 header, one name in the IP35 kernel; Linux, OpenBSD | name established, meaning inferred |
+| XXBOW | shipped 6.5.30 header; Linux, OpenBSD; no kernel or firmware | established (name); inferred (meaning) |
+| PXBOW | shipped 6.5.30 header, one name in the IP35 kernel; Linux, OpenBSD | established (name); inferred (meaning) |
 | Bridge | manuals, firmware, `hinv` | established |
 | Xbridge | manuals, firmware, L1 text ("XBridge") | established |
 | PIC | 007-4377-001; shipped header and kernel | established; widget adjacency unknown. Settling test: the widget numbers that published hinv or hardware-graph captures of a PIC brick give its three PICs (007-4377-001 p67 says three make an IX-brick or PX-brick); the numbers in several captures show which widgets are adjacent |
-| TIO, TIOCP | shipped 6.5.30 IP35 kernel; Linux, OpenBSD | name established; expansion unknown |
+| TIO, TIOCP | shipped 6.5.30 IP35 kernel; Linux, OpenBSD | established (name); unknown (expansion) |
 | TIOCA, TIOCE | Linux, OpenBSD only | established as OS names |
 | HEART | OCTANE Technical Report; firmware; headers | established |
 | Hub | manuals, firmware | established |

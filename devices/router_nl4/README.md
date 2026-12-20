@@ -121,7 +121,7 @@ registers, 2 the arbiters, 8 to 15 ports A to H.
 
 | Number range | Contents | Grade |
 |---|---|---|
-| `0x0` to `0x48` | status and revision (`0x0`), global parameters 0 and 1 (`0x10`, `0x20`), the L1 mailbox: `ASIC_TO_L1_STATUS` (`0x30`), `ASIC_TO_L1_DATA` (`0x38`), `L1_TO_ASIC_STATUS` (`0x40`), `L1_TO_ASIC_DATA` (`0x48`) | numbers software expectation; role inferred |
+| `0x0` to `0x48` | status and revision (`0x0`), global parameters 0 and 1 (`0x10`, `0x20`), the L1 mailbox: `ASIC_TO_L1_STATUS` (`0x30`), `ASIC_TO_L1_DATA` (`0x38`), `L1_TO_ASIC_STATUS` (`0x40`), `L1_TO_ASIC_DATA` (`0x48`) | software expectation (numbers); inferred (role) |
 | `0x1000` to `0x1098` | ten scratch registers, each followed by an alias one doubleword up | software expectation; the aliases look like write-zero and set-zero variants (the SHub 1 table's `RR_SCRATCH_REG0_WZ` and `_SZ` names are the NUMAlink 3 equivalent), inferred |
 | `0x2000` to `0x2060`, `0x2700` | local-block first-error and error registers, the local-block test-point select | software expectation |
 | `0x1002700` | `LB1_TEST_POINT_SELECT_512`, the second local-block test-point select (diagnostic) | software expectation, name and number from the PROM table |

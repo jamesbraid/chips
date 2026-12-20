@@ -288,7 +288,7 @@ Grades: established (read in firmware or stated by SGI), inferred (stated reason
 | P | (prints P) | Pbrick | PBRICK | P-brick, PCI expansion | established |
 | # | `PX` @398905 | PXbrick | PXBRICK | PX-brick | established |
 | X | (prints X) | Xbrick | XBRICK | X-brick, XIO expansion | established |
-| Y | `X2` @398894 | Xbrick | X2PWR, X2BRICK | X2-brick; product not named | name established; product unknown |
+| Y | `X2` @398894 | Xbrick | X2PWR, X2BRICK | X2-brick; product not named | established (name); unknown (product) |
 | R | (prints R) | Rbrick | ROUTER, RPWR | R-brick, router | established |
 | N | (prints N) | Nbrick | NPWR | N-brick, Onyx 3000 routing brick | established |
 | & | `P0 N` @398897 | Nbrick | NIPWR | N-brick variant | unknown |
@@ -298,7 +298,7 @@ Grades: established (read in firmware or stated by SGI), inferred (stated reason
 | A | (prints A) | Ibrick | IP34 | Fuel | established |
 | 3 | `C (IP37)` @398736 | Unknown | none | no identity route in any package | unknown |
 | 6 | `C (Twister)` @398763 | Unknown | TWPWRIN | Origin 3900 multi-node IP53 brick (Twister) | inferred, strong |
-| 7 | `Chimera Server` @398786 | SN12_2U | 2U_INT_53 | Origin 350 server brick; also the compute module of Onyx 350 and Onyx4 hosts | board record and Origin 350 established; Onyx 350 and Onyx4 inferred |
+| 7 | `Chimera Server` @398786 | SN12_2U | 2U_INT_53 | Origin 350 server brick; also the compute module of Onyx 350 and Onyx4 hosts | established (board record and Origin 350); inferred (Onyx 350 and Onyx4) |
 | 9 | `Chimera WS` @398775 | SN12_WS | WS_INT_53 | Tezro tower workstation | established |
 | Q | `Rackmount WS` @398815 | SN12_RWS | none; set by the `make rmws` command | rack-mounted Tezro (SGI: "O350 Rack-Mounted Workstation") | inferred |
 | 8 | `Chimera Blade` @398801 | SN12_GB | none; set by a later riser check | graphics blade: the PROM banner "SN12 Graphics Blade." was captured on an Onyx 350 graphics module; no SGI text names it | unknown (unsure) |

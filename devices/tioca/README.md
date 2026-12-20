@@ -83,9 +83,9 @@ The header gives no direction. What the code read supports:
 | register | access | grade | basis |
 |---|---|---|---|
 | `control1`, `control2`, `int_mask` | rw | established (software expectation) | the provider sets and clears single bits by reading the register and writing it back; `control2` is also read back after a flush |
-| `int_status_alias`, `mult_error_alias` | rw | write established, clear-on-write inferred | the provider writes the one bit it wants cleared before unmasking GART fetch errors; readability unknown |
-| `gart_aperature`, `gart_ptr_table` | rw | write established, read unknown | written once each at GART setup |
-| `agp_dma_addr_extn` | rw | read established, write unknown | read by the 48-bit direct path |
+| `int_status_alias`, `mult_error_alias` | rw | established (write); inferred (clear-on-write) | the provider writes the one bit it wants cleared before unmasking GART fetch errors; readability unknown |
+| `gart_aperature`, `gart_ptr_table` | rw | established (write); unknown (read) | written once each at GART setup |
+| `agp_dma_addr_extn` | rw | established (read); unknown (write) | read by the 48-bit direct path |
 | `id` | r | inferred | named as the identification word; Linux never reads it, the SHub 1 PROM reads it |
 | `status1`, `status2` | r | inferred | named as status words; no code touches them |
 | `int_status` | r | inferred | the SHub 1 PROM reads bit 0; the clear is the alias |

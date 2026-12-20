@@ -293,7 +293,7 @@ After step 2, `0xffa236f0` calls `0xffae3f50` with the 70-entry list at `0xffbd8
 
 | Offset (`0x1_...`) | Window | Header name (SGI 2.4 SN2) | Reset (header INIT) | Written | Read-back sites (all decoded) | Grade |
 |---|---|---|---|---|---|---|
-| `5003_1220` | local | `SH_XN_IILB_NI0_CMP_ENABLE0` | 0 | plain 0, twice, step 1 | none | name established; reset inferred |
+| `5003_1220` | local | `SH_XN_IILB_NI0_CMP_ENABLE0` | 0 | plain 0, twice, step 1 | none | established (name); inferred (reset) |
 | `5003_1230` | local | `SH_XN_IILB_NI0_CMP_ENABLE1` | 0 | plain 0, twice, step 1 | none | same |
 | `5003_13c0` | local | `SH_XN_PI_SIC_CMP_EXP_HDR0` | 0 | plain 0, twice, step 1 | none | same |
 | `5003_13e0` | local | `SH_XN_PI_SIC_CMP_HDR_ENABLE0` | 0 | plain 0, twice, step 1 | none | same |
@@ -302,11 +302,11 @@ After step 2, `0xffa236f0` calls `0xffae3f50` with the 70-entry list at `0xffbd8
 | `5003_15a0` | global, own NASID | `SH_XN_MD_NI1_CMP_ENABLE0` | 0 | plain 0, step 2 | `0xffa2b340`: read, and if none of the mask bits is set, write back OR mask (test-and-set; masks `0x20` at `0xffa2b6cc`, `0x100` at `0xffa2b81c`, `0x80` at `0xffa2b96c`, `0x400` at `0xffa2ba9c`, `0x40` at `0xffa2bbcc`); a set bit makes the caller skip | name established; reset inferred; use established (decoded) |
 | `5003_1360` | global, own NASID | `SH_XN_PI_NI0_CMP_ENABLE0` | 0 | plain 0, step 2 | `0xffa2b430` (via `0xffa2b72c`, `0xffa2b87c`): read; if 0, write the first argument; the PROM's 64-bit record field | same |
 | `5003_1370` | global, own NASID | `SH_XN_PI_NI0_CMP_ENABLE1` | 0 | plain 0, step 2 | `0xffa2b430`: read, write back OR the second argument | same |
-| the 32 list words above | global, own NASID | `SH_XN_*` per the table | 0 | 0, step 2 lists (`1270` twice) | none | name established; reset inferred |
-| `5003_15e0`, `5003_1590` | local | `SH_XN_MD_SIC_CMP_HDR_ENABLE0`, `SH_XN_MD_NI1_CMP_EXP_DATA1` | 0 | `0xff00000000` at `0xffa30d7c`, `0xffa30d9c` (in `0xffa30d40`, called from `0xffae302c`) | `0xffa30dc0`, per slice (array `0xffbdd068`, index `cr.lid` bits 26:23) | name established; use inferred |
-| `5003_13f0`, `5003_13d0`, `5003_1570` | local | `SH_XN_PI_SIC_CMP_HDR_ENABLE1`, `SH_XN_PI_SIC_CMP_EXP_HDR1`, `SH_XN_MD_NI0_CMP_ENABLE1` | 0 | plain 0 at `0xffa4852c`, `0xffa4854c`, `0xffa4850c` in `0xffa483d0`, gated by `0xffa0ff30` | `1570` only: loads at `0xffa42d3c`, `0xffa42ffc`, store at `0xffa433dc` in `0xffa42a30` (values not decoded) | name established; use inferred |
-| `5003_1580` | local | `SH_XN_MD_NI1_CMP_EXP_DATA0` | 0 | old value plus 1, `0xffa469cc` | the same routine, `0xffa469ac` (a counter) | name established; use inferred |
-| `5003_1600` | global, NASID passed in | `SH_XN_MD_SIC_CMP_DATA0` | 0 | never | loads at `0xffa6b71c`, `0xffa6cc9c`, `0xffa6cdac`; value not decoded | name established; use unknown |
+| the 32 list words above | global, own NASID | `SH_XN_*` per the table | 0 | 0, step 2 lists (`1270` twice) | none | established (name); inferred (reset) |
+| `5003_15e0`, `5003_1590` | local | `SH_XN_MD_SIC_CMP_HDR_ENABLE0`, `SH_XN_MD_NI1_CMP_EXP_DATA1` | 0 | `0xff00000000` at `0xffa30d7c`, `0xffa30d9c` (in `0xffa30d40`, called from `0xffae302c`) | `0xffa30dc0`, per slice (array `0xffbdd068`, index `cr.lid` bits 26:23) | established (name); inferred (use) |
+| `5003_13f0`, `5003_13d0`, `5003_1570` | local | `SH_XN_PI_SIC_CMP_HDR_ENABLE1`, `SH_XN_PI_SIC_CMP_EXP_HDR1`, `SH_XN_MD_NI0_CMP_ENABLE1` | 0 | plain 0 at `0xffa4852c`, `0xffa4854c`, `0xffa4850c` in `0xffa483d0`, gated by `0xffa0ff30` | `1570` only: loads at `0xffa42d3c`, `0xffa42ffc`, store at `0xffa433dc` in `0xffa42a30` (values not decoded) | established (name); inferred (use) |
+| `5003_1580` | local | `SH_XN_MD_NI1_CMP_EXP_DATA0` | 0 | old value plus 1, `0xffa469cc` | the same routine, `0xffa469ac` (a counter) | established (name); inferred (use) |
+| `5003_1600` | global, NASID passed in | `SH_XN_MD_SIC_CMP_DATA0` | 0 | never | loads at `0xffa6b71c`, `0xffa6cc9c`, `0xffa6cdac`; value not decoded | established (name); unknown (use) |
 
 The six local words of step 1 are never read by any decoded code. The three global words of step 2 are firmware storage read back by the error-record routines at `0xffa2b690` and `0xffa2b7e0` (callers `0xffa2c39c`, `0xffa2cd4c`), so they must read 0 after the zeroing or the once-only test fails. Nothing waits or polls here.
 
