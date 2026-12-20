@@ -5713,7 +5713,7 @@
 {"doc":"","grade":"named-only","row":26736,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":26737,"section":"","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":26738,"section":"Sources","state":"To do"}
-{"doc":"devices/hal1/README.md#revision-values-seen-on-boards-2026-11-27","grade":"named-only","row":26739,"section":"Revision values seen on boards (2026-11-27)","state":"To do"}
+{"doc":"devices/hal1/README.md#revision-values-seen-on-boards","grade":"named-only","row":26739,"section":"Revision values seen on boards","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":26740,"section":"Answer","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":26745,"section":"Evidence and its limits","state":"To do"}
 {"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":26746,"section":"The leap-cycle cell at `0x3883`","state":"To do"}

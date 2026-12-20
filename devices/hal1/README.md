@@ -141,7 +141,7 @@ status reads. Unknown: everything the three programs do not
 exercise, the part's identity, the revision value any real board returns, and why the host loader names the revision register
 differently from the register index the DSP stores (the DSP instruction reads index 5; the diagnostic's index 7 is the interrupt enable). Listed in [questions/ip20-audio.md](../../questions/ip20-audio.md). Would be settled by the host-side loader that names the revision register (the IRIX 5.3 DSP host driver, not in the held set) or by writing and reading indices 5 and 7 on a real board.
 
-## Revision values seen on boards (2026-11-27)
+## Revision values seen on boards
 
 The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revision: `get_dsp_hinv_info` (`kernel.o 0x4ff4`) walks the PROM's inventory list for the audio entry and keeps its state field (`dsp_rev_level`), and `hinv` prints that as `Iris Audio Processor: revision N` [binary; software expectation]. So the printed number is the revision the PROM's DSP program read from the gate array's revision key. Published `hinv` captures (Usenet, 2026-11-27, about 100 post snippets per board family, reposts possible): R3000 Indigos print 3 (38) or 10 (25); R4000 Indigos print 10 in every one that shows it (70). No capture records the board id word, PROM revision or chip revision beside the audio revision, so which board revision gives 3 or 10 is **unknown**; see the pairings with the SCSI chip on [the IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows).
 
@@ -248,7 +248,7 @@ All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12
 | byte order | [Byte order](#byte-order) |
 | error behaviour | Unknown: no program reads an error or validity status and the interrupt block has no error source; would be settled by the gate array's documentation or a hardware test with the digital input unplugged ([details](#error-behaviour)) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision values seen on boards (2026-11-27)](#revision-values-seen-on-boards-2026-11-27) |
+| revision differences | [Revision values seen on boards](#revision-values-seen-on-boards) |
 | software expectations (IRIX, PROM, Linux) | [What the production microcode adds](#what-the-production-microcode-adds) |
 | pixel formats and arithmetic | [The sample path (SSI) and converters](#the-sample-path-ssi-and-converters) |
 | algorithms | Unknown: whether the gate array computes AES framing items such as parity and the channel-status CRC; would be settled by the gate array's documentation ([details](#algorithms)) |
