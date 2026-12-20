@@ -1,7 +1,7 @@
 // @generated from devices/router_origin3000/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d2549b5b2fa970741f915638b1f4061df16572eefa3bb4433df34071affa1f9e
+// input sha256 eec015414fc9f8d8f3f423e6465bda11f74f0bc7eca179ec83b75a6f923782bf
 // network router as the Origin 3000 kernel reaches it (register numbers of a vector access)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

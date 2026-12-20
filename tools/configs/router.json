@@ -159,5 +159,8 @@
    }
   ]
  },
- "name_source": "the register names of the public Linux router header, matched by offset, except for three names of the Origin 2000 unit (global parameters, one-wire master, per-port histogram) that come from the IRIX register description; the offsets, widths and roles were read from the shipped routines first"
+ "name_source": {
+  "ip27": "the register names of the public Linux router header, matched by offset, except for three names of the Origin 2000 unit (global parameters, one-wire master, per-port histogram) that come from the IRIX register description; the offsets, widths and roles were read from the shipped routines first",
+  "ip35": "the register names of the public Linux router header, matched by offset; the offsets, widths and roles were read from the shipped routines first"
+ }
 }
