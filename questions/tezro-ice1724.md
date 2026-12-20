@@ -51,9 +51,9 @@ number as the slot of each function it registers, which is why the listing print
 - `mad_start_dma` `0xe48`: `bzero(buf, [rec+0x220] << 2)` then `size = [rec+0x220] - 1` to `MT+0x14` (word),
   `MT+0x24` and `MT+0x44` (halfword, address xor 2).
 
-## Answers to five open questions (2026-11-11)
+## Config space, board identity and power state
 
-Five questions about the driver's path to the chip. No answer rests on a run of the driver. Sources: `mad_dd.o` as above, re-disassembled with relocations for this section;
+Nothing here rests on a run of the driver. Sources: `mad_dd.o` as above, disassembled with relocations;
 IC Ensemble *ICE1724 (Envy24HT)* preliminary Rev. 0.91, 11/05/01 ("ICE DS"); TI *PCI2050 PCI-to-PCI Bridge Data Manual*
 SCPS053B ("TI DS", the PCI2050B manual agrees on these registers); the public Linux `sound/pci/ice1712` driver (Linux 7.2-rc7).
 
