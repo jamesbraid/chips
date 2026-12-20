@@ -22126,7 +22126,7 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":115448,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":115449,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":115456,"section":"File-system objects in the kernel builds","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":115587,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":115587,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":115674,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":115820,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":115824,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -25065,7 +25065,7 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":127925,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":127926,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":127933,"section":"File-system objects in the kernel builds","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":128064,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":128064,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":128151,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":128297,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":128301,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -28755,7 +28755,7 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":142147,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":142148,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":142155,"section":"File-system objects in the kernel builds","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":142286,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":142286,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":142373,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":142519,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":142523,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -43945,7 +43945,7 @@
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":202348,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":202349,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
 {"doc":"devices/hub/readings/IP27-sn0drv.o.md#readings-ip27usrcpusysgenip27bootsn0drvo","grade":"located","row":202350,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sn0drv.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":202355,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":202355,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":202458,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":202554,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":202555,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -46732,7 +46732,7 @@
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":216925,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":216926,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-nfs.a-nfs_subr.o.md#readings-ip27usrcpusysgenip27bootnfsanfs_subro","grade":"named-only","row":216938,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nfs.a(nfs_subr.o)`","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":217323,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":217323,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":217444,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":217474,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":217478,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -50354,7 +50354,7 @@
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":232288,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":232290,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":232306,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":232322,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":232322,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":232425,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":232514,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":232515,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -53714,7 +53714,7 @@
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":248672,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":248688,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/router_sn1/README.md#link-counter-output","grade":"named-only","row":248723,"section":"Link-counter output","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":248747,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":248747,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":248847,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":248905,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":248906,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -57137,7 +57137,7 @@
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":264551,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
 {"doc":"","grade":"named-only","row":264552,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-nfs.a-nfs_subr.o.md#readings-ip27usrcpusysgenip27bootnfsanfs_subro","grade":"named-only","row":264564,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nfs.a(nfs_subr.o)`","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":264949,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":264949,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":265070,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":265100,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":265104,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -61610,7 +61610,7 @@
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":282149,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":282165,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":282181,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/pic/README.md#cross-checks-of-the-field-layouts-revision-table-and-altix-comparison","grade":"named-only","row":282194,"section":"Cross-checks of the field layouts, revision table and Altix comparison","state":"To do"}
+{"doc":"devices/shub/interrupts.md#shub-1-the-interrupt-delivery-the-sal-504-prom-and-its-sal-runtime-program-and-expect","grade":"named-only","row":282194,"section":"SHub 1: the interrupt delivery the SAL 5.04 PROM and its SAL runtime program and expect","state":"To do"}
 {"doc":"devices/bcm5701/README.md#multicast-hash","grade":"named-only","row":282297,"section":"Multicast hash","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":282386,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":282387,"section":"File-system objects in the kernel builds","state":"To do"}

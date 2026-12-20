@@ -503,7 +503,7 @@ translation table), a TIOCP off a TIO (an odd NASID; see [../tio/README.md](../t
 names no product. Which Altix models use which (and which have a TIO at all) is [an open question](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product).
 
 **Register names.** Every offset the census reaches has a register of the same offset in SGI's `struct pic`, so the
-offsets are confirmed by a second, independent software reading. The shipped accessor names the census uses are the
+offsets agree with a second software reading. Both descend from SGI's own definitions, so for grading the SGI Linux reading is the first-ranked source for this generation, not a second line of evidence for the IRIX reading. The shipped accessor names the census uses are the
 older IRIX spellings; the SGI names are:
 
 | census name | offset | SGI Linux name | notes |
@@ -671,7 +671,7 @@ side.
 |---|---|---|---|
 | Who sets the chip up | The kernel attach routine (`pic_attach2`) programs control, enable, mode, device select and clears the translation RAMs | The kernel provider adds only the page size bit, interrupt retargeting and force-interrupt writes, and keeps the device register values firmware supplies; that firmware does the rest of the set-up is inferred | software expectation for what the kernel does; inferred for the firmware |
 | Revision handling | Reads revision from the identification word, applies the revision-1 workarounds above | The SN2 provider code read never reads the identification register or tests a revision; none of the workarounds appears in the files read | software expectation for the files read; whether SN2 firmware applies them is unknown |
-| Revision seen on hardware | A published OpenBSD capture of an Origin 350 base I/O board reports PIC revision 3 | No capture or document states an Altix PIC revision | Origin 350: established by capture; Altix: **unknown** |
+| Revision seen on hardware | A published OpenBSD capture of an Origin 350 base I/O board reports PIC revision 3 (taken from the IO9 question page, not re-read from the capture) | No capture or document states an Altix PIC revision | Origin 350: established by capture; Altix: **unknown** |
 | Second head | Block at +0x800000 of the same widget (`PIC_BUS1_OFFSET`) | One PIC structure per bus, each base supplied by firmware; no source read gives the second bus an address | inferred for the Altix correspondence |
 | Interrupt delivery | Packets to the Bedrock addressed through the destination registers | Same registers; the kernel clears the pin enable, rewrites the 48-bit address field, sets the enable and forces the pin | software expectation |
 | Error handling | The kernel decodes the error registers (error routine, table above) | Kernel hands the error interrupt (vector 0x33) to firmware | software expectation |
@@ -788,41 +788,12 @@ are written by the SAL runtime's PIC attach (below); until then the registers ho
 - `+0x48` (`llp_cfg`, `p_wid_llp`): read-modify-write of bits 9:0 to `0x3e0`. The fields are bits 25:16 maximum retry, 15:10 null timeout and 9:0 maximum burst ([registers-extra.md](registers-extra.md), `LLP_CFG_REG`), so this sets the maximum burst to `0x3e0` (992) and keeps the other fields. The page marks it valid on head 0 only; the PROM writes it on both heads. Reset value: unknown (no specification held).
 - `+0x280` and `+0x288` (`rrb`, even and odd response buffer map): `0x88889999` written to each, not read back in this stage. Per nibble, low to high: `9` = valid, virtual channel 0, device pair 1 (nibbles 0 to 3); `8` = valid, virtual channel 0, device pair 0 (nibbles 4 to 7). So each register hands four response buffers to each of two slots (even register: slots 0 and 2; odd register: slots 1 and 3), all on virtual channel 0. Reset value: unknown. The enable bits do not act on anything the PROM does next; the effect on the model is only that reads of these registers return what was written.
 
+Unknown: whether a model sees the reset of row 4 as anything but writes (no PCI reset pin is read back in this stage); the reset values of `+0x48`, `+0x280` and `+0x288` (no specification or firmware-independent source); whether the real chip ignores `+0x48` on bus 1 (the header says the register is valid on bus 0 only); and the `0xe000`/`0xe010` (type 3) accessor branch beyond the id test. The SAL runtime's PIC attach (next section, row 10) read-modify-writes `+0x280` and `+0x288` for revision 1 (`0xf000f` set), so those two must read back what was written.
+
 Values a model needs for this stage: id word `+0` with manufacturer `0x24` and part `0xd102` on bus 0's window and `0xd112` on bus 1's (the PROM accepts either part on either window; the SGI header names `0xd112` for bus 1), every
 register above plain read/write storage (8-byte), a clock at `0x1_101c_0000` that advances (the waits), and no side effect on
 reads of `+0x20`, `+0x48`, `+0x80`.
 
-
-### PROM set-up of a PIC: cross-checks
-
-Independent re-read on 2026-11-16 in the Ghidra decompiles of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`), with a Ghidra instruction listing of `0xffab0c00` to `0xffab0f10` (no IA-64 objdump was available). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
-
-**Confirmed.** Accessor offsets from the decompiled stores: control `+0x20`, direct map `+0x80`, response buffers `+0x280 + 8 * index`, LLP configuration `+0x48`, interrupt enable `+0x108`, reset `+0x110`, host error `+0x128`. Values: control bits 3:0 = `n` (bits 27:24 of the window pointer for an even NASID, bits 29:28 for an odd one); the reset block (when the brick-type byte is neither `0x23` nor `0x3d`) clears bits 27:24, waits 2000 us, sets them to `0xf`, waits `0xf5c08` = 1,006,600 us; control bit 9 cleared with a read-modify-write; direct map written 0, then its widget field (bits 23:20) from the WCR `wid` as two read-modify-writes; response buffers 0 and 1 each `0x88889999`; LLP configuration bits 9:0 replaced by `0x3e0`. The bus-0 writes (enable 0, reset all ones, host error 0, in that order) run only when bit 23 of the window pointer is clear. The brick-type byte tested in row 3 is bits 15:8 of the word `0xffa7e5e0` returns: the listing shows `extr.u r8=r8,8,8` and the two compares.
-**Every accessor re-checks the id.** Confirmed for all the accessors read (`0xffab3f40`, `0xffab41f0`, `0xffab44a0`, `0xffab75a0`, `0xffab7850`, `0xffab5d90`, `0xffab6030`, `0xffabcfb0`, the three interrupt accessors): same 4-byte read of the word at `+0`, same type decode, a silent return for a type that is neither 2 nor 3 after the message for -1.
-
-**Notes.** (1) Execution order: the bus-0 interrupt writes (row 10) run between rows 5 and 6, not last; the listing shows the branch out of `0xffab0d36` and back to `0xffab0d50`. The row is annotated. (2) Row 3: the L1 reply is lower-cased by the parser (`0xffa7ca10`), so an `F` reply is `0x66`. (3) Row 4: the masks are 64-bit and keep the upper bits. (4) The accessor paragraph notes the soft-state-pointer exception.
-
-**Not confirmed.** Whether the reset of row 4 is seen by a model as anything but writes: the PCI reset pins are not read back anywhere here.
-
-**Grades.** As graded in the rows above.
-
-### The three writes and the id-word guard: cross-checks
-
-Independent re-read on 2026-11-16 in Ghidra (IA-64, `--sn2-prom --no-analysis`) of snprom 10.54 (`shub1snprom.bin`): `0xffab0c00` and the accessors `0xffab3f40`, `0xffab41f0`, `0xffab5d90`, `0xffab6030` and `0xffabcfb0`. The field names were checked against the public Linux 2.4 SN2 tree (`include/asm-ia64/sn/pci/pic.h`, `arch/ia64/sn/io/sn2/pcibr/pcibr_rrb.c`, library Linux/MIPS tree).
-
-**Confirmed.**
-
-- `0xffab0c00` runs for each head (`W`, `W + 0x80_0000`); the `+0x48` accessors are unconditional, so the write happens on both heads, while only the interrupt block is gated on bit 23.
-- `+0x48` is `0xffab5d90` (load) then `0xffab6030` (store) of `(value & ~0x3ff) | 0x3e0`: bits 9:0 only. `pic_llp_cfg_u` is 25:16 `llp_maxretry`, 15:10 `llp_nulltimeout`, 9:0 `llp_maxburst`, and the header comment says the register is valid on bus 0 only. So maximum burst 0x3e0 (992) is right.
-- `+0x280` and `+0x288` are `0xffabcfb0` with index 0 and 1, address `base + 0x280 + 8 * index`, each written `0x88889999`. `0xffab0c00` contains no load of either. The nibble decode matches `pcibr_rrb.c`: bit 3 enable, bits 2:1 virtual channel, bit 0 device pair (`slot >> 1`), register chosen by `slot & 1`. So `9` is enable, channel 0, pair 1; `8` is enable, channel 0, pair 0. The decode is the header's; which buffers the real chip assigns to which slot is not tested by the PROM.
-- Every PIC accessor reads the id word at the window it is given and checks manufacturer `0x24` (bits 11:1) and part `0xd102` or `0xd112` (bits 27:12); a pointer with bits 37:36 both set skips the read. `0xe000` and `0xe010` with manufacturer `0x24` are type 3. Anything else prints "unknown bridgetype" and the access is dropped.
-
-**Model notes.**
-
-- The PROM accepts part `0xd102` or `0xd112` on either head (the guard is per window), and the header (`PIC_WIDGET_PART_NUM_BUS0` `0xd102`, `PIC_WIDGET_PART_NUM_BUS1` `0xd112`) names `0xd112` for bus 1. Only the link walk (`0xffab0f10`) tests for exactly `0xd102`, and it reads head 0's word. A model that answers `0xd102` on both windows still works with this PROM; `0xd112` on head 1 matches the header.
-- "Not read back" holds for the PROM stage only. The SAL runtime's PIC attach (next section, row 10) read-modify-writes `+0x280` and `+0x288` for revision 1 (`0xf000f` set), so those two must read back what was written.
-
-**Not checked.** Reset values of the three registers (no specification or firmware-independent source). Whether the real chip ignores `+0x48` on bus 1. The `0xe000`/`0xe010` (type 3) accessor branch beyond the id test.
 
 ## SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)
 
@@ -867,8 +838,8 @@ Read in Ghidra and in the flat listing (snprom 10.54, SHub 1, SAL runtime).
 | 1 | `0xffb6da1c`..`0xffb6dd20` | `pic_attach2` stores the window's NASID (`(window >> 38) & 0x7ff`) at record `+0x102` and calls `0xffac0420(nasid)`, storing the halfword result at `+0x104` | software expectation |
 | 2 | `0xffac0420` | an even NASID calls `0xffa80490`, an odd one `0xffa80270`; both map the NASID to the L1 chip object (`0xffa7fcb0`). The helper returns a status byte (`0xff` = failure) and writes a halfword. Failure gives type `0xffff`, success the halfword | software expectation |
 | 3 | `0xffa7e6d0` (even NASID, the SHub's own PIC) | cache lookup (cache 2, key `0xb`); on a miss, under the simulator signature (`cpuid[2]` = `0xaeeeeeee8badbeef`) the type is `0x3d` and slot 0; otherwise `0xffa7cbe0(chip, 0x4ffff000, &type)` | software expectation |
-| 4 | `0xffa7cbe0` | sends L1 request `0x0013` ([L1 request page](../../software/firmware/snprom/l1-requests.md)); the reply is status 0, then two integers: the slot (returned as the low byte, `0xff` on any failure) and the type letter (written as a halfword). A letter `A` to `Z` is made lower case (`+0x20`); a value of `0x100` or more takes an error path; on status `-0x65` it falls back to the `0x0003` routine `0xffa7ca10` and takes the letter from that. No slab fold, no table: the byte is the L1's letter, lower-cased | software expectation |
-| 5 | odd NASID, `0xffa7d760` | the same `0x0013` request to target `0x0ffff000` (the node path) | software expectation |
+| 4 | `0xffa7cbe0` | sends L1 request `0x0013` ([L1 request page](../../software/firmware/snprom/l1-requests.md)); the reply is status 0, then two integers: the slot (returned as the low byte, `0xff` on any failure) and the type letter (written as a halfword). A letter `A` to `Z` is made lower case (`+0x20`); a value of `0x100` or more takes an error path; on status `-0x65` (-101, the ARM L1's answer to an unknown request, sent from its default case as `0xffffff9b`) it falls back to the `0x0003` routine `0xffa7ca10` and takes the letter from that; other errors give `0xff` and a failed attach. The reply is parsed by `0xffa82270`. No slab fold, no table: the byte is the L1's letter, lower-cased | software expectation |
+| 5 | odd NASID, `0xffa7d760` | the same `0x0013` request to target `0x0ffff000` (the node path); the slab fold belongs to the odd-NASID path through `0xffa7d510`, not to the paths of rows 3 and 4 | software expectation |
 
 So the byte is **not** the KLCONFIG board type, not the module word and not `0xffa80430 >> 8`. Those belong to the KLCONFIG builder
 ([brick-type table](../../platforms/sn2/klconfig.md)), which asks the L1 for request
@@ -887,9 +858,11 @@ rest of the I/O scan (whether `0xffb2aff0`'s caller checks the return) was not t
 or `v`. Of these only `o` (`0x6f`, Linux `L1_BRICKTYPE_OPUS`) names a product that could be an Altix 350 module; `#` and `=` are the PX and IX bricks,
 `m` is the L1 letter `M`, which the sysco brick table gives as the C-brick (IP67); `v` is not tied to a product here. `0x66` (Opus TIO) is in the `pci_widget_to_bus` table, so its bus numbering exists, but `pic_attach2` does not
 accept it. The model should therefore answer `O` (upper case on the wire, as the L1's own handlers send it) to `0x0013` and `0x0003`. Grade: the byte
-path, the accepted list and the abort are software expectation; that a real 350 answers `o` is **inferred** from the accepted list. Against it: the ARM L1 1.62.1 handler of request `0x0013` answers an `F` brick with one slot with status 0, integer 0 and the stored letter `F` (re-read in the review below, no case change), which the PROM lower-cases to
+path, the accepted list and the abort are software expectation; that a real 350 answers `o` is **inferred** from the accepted list. Against it: the ARM L1 1.62.1 handler of request `0x0013` answers an `F` brick with one slot with status 0, integer 0 and the stored letter `F` (no case change), which the PROM lower-cases to
 `0x66`; if that were what a 350 sent, the 10.54 PROM would print the error above and attach no PIC, which a booting 350 contradicts. The two are reconciled only by a
 captured `0x0013` reply or a 350 L1 that reports `O`.
+
+What the ARM L1 answers to `0x0013` (read in the 1.62.1 `l1` program, `L1ReqIRouter` case `0x13`; software expectation): for brick types other than `,`, `}`, `.` and `$` with `brickNumSlots` of 1 or less, status 0, integer 0, then the brick type character unchanged (`F` stays `0x46`). For those four types or a multi-slot brick it answers status 0, the requester's slot and a halfword from the blade record, or `-106` plus the state when `bladeCheckState` fails. `brickNumSlots` is `bladeNumSlots() + 1`, or 1 when that is 0; whether an F brick reports 1 was not read. So a single-slot F answer becomes `0x66` and is refused. Real hardware can pass the list with a letter of `#`, `=`, `m`, `o` or `v` (a ColdFire L1 with `O`, `#`, `=`; an ARM L1 reporting `M`); whether a 350 does is unknown. An ARM F brick would not.
 
 ### The bits 55:48 write in `pic_attach2`
 
@@ -1091,27 +1064,6 @@ Not read: the EFI side's use of the record (`AltixPciDeviceInit`, `0x285f40` in 
 Short and read in full. Allocate irq `0x33` from the hub provider's `+0x28` (NASID at record `+0x102`, target and slice both all ones); a negative result prints "WARNING: pcibr_error_intr_init: Interrupt allocation failed!" and the code carries on with whatever the record held. Then: `+0x38` low 48 bits = the allocated record's address word (`0xffab57a0`, a read-modify-write that keeps bits 63:48), `+0x128` = the record's irq (`0xffabb4a0`); for a type-3 bridge only (a TIO, not this PIC) the eight per-pin address registers are initialised. Then `+0x108` (interrupt enable) is read, ORed with `0x7eff7ffefe00` and written (`0xffab9980`, `0xffab9c30`); for a PIC whose revision test passes (revision 1: bit 39 and bit 9 are cleared from the constant, `& 0xffffff7ffffffdff`) `+0x28` is first written `0x750`. A flush read of `+0x50` follows. The OR constant `0x7eff7ffefe00` and the two ANDs (`0xffffff7fffffffff`, then `-513`) were read in the listing (`0xffb6d0d6`, `0xffb6d1a6`, `0xffb6d1c0`); the `0x00003eff7ffffe00` constant in the audit notes at the end of this page belongs to a different binary and is not a conflict.
 
 
-### SAL runtime PIC attach and PCI scan: cross-checks
-
-Independent re-read on 2026-11-16 in the Ghidra decompiles of `pic_attach2` (`0xffb6d9c0`), `pcibr_slot_info_init` (`0xffb36020`), the configuration address helpers and the slot-device helpers (no IA-64 objdump was available; no listing was dumped for this runtime). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
-
-**Confirmed.**
-- Configuration address for bus 0: `W + 0x20000 + (device + 1) * 0x1000 + function * 0x100 + (register & ~3)`, with device = slot, so slot 0 is `0x21000` (the accessor returns a pointer and counts in 4-byte units). Type 1: `+0xc8` = `bus << 16 | device << 11` (8-byte store), then `W + 0x28000 + function * 0x100 + (register & ~3)`.
-- Empty slot: the probe marks a slot in the valid-device mask (`+0xac`) when the protected read succeeds, and treats it as absent when the low 16 bits are `0xffff`; a failed read is absent and unmarked; nothing is printed. The header-type read (register `0xe`, one byte) tests bit 7 and then reads functions 1 to 7 (a bridge-type-3 record at revision 1 reads 1 only).
-- Device IDs: IOC3 (`0x10a9`, `0x0003`) and IOC4 (`0x10a9`, `0x100a`) are accepted only in slots 0 to 2; slot 3 or more prints "ERROR: IOC3/IOC4 devices must be located in one of the first 3 slots of a pci bus" and the allocation fails. The IOC4 test in the probe calls the board-record helper. QLogic vendor `0x1077` with device `0x1280`, `0x1240` or `0x1216` gets response buffers (`0xffb33880`) from the provider method `0xffb3f810`, with "Unable to allocated RRBs for qlogic scsi" on failure. No other vendor or device constant occurs in the functions read.
-- Attach order and values of rows 1 to 9: id read, the 256-pass loop clearing `+0x18000`, `+0x18800`, `+0x19000` (skipped under the simulator CPU ID `0xaeeeeeee8badbeef`), reset register `+0x110` all ones, `+0x120` = `0x6db6db`, direct map, control (bits 55:48, 42:40 and 62:61 cleared; bit 31 set; bit 29 set unless revision 1; bit 30 cleared for revisions 1 to 3; bit 21 cleared), `+0x38` widget id, `+0x118` = 0, `+0x50` read, and for revision 1 `+0x280` and `+0x288` OR `0xf000f`.
-- The ioboard type list is `0x23`, `0x3d`, `0x6d`, `0x6f`, `0x76`; a negative halfword prints "%s: ioboard was unknown by L1 (ret val = 0x%x)" and anything else outside the list prints "%s: Unknown ioboard: 0x%x"; in both the bus is not attached.
-
-Row 7's remark on a shifted bus number: the term is `(argument & 0xff00) << 48`, which lands in bits 63:56 and is zero for bus 0 or 1. On endianness, `0xffb3f810` makes an unconditional first method call for every device it attaches, so no IOC-specific endianness step is shown.
-
-**Slot ranges.** The decompile gives, per ioboard type: `0x23`, `0x3d`, `0x6f`: slots 0 to 1 (mask 3), widened to slots 0 to 3 (mask `0xf`) only when the record's field at `+0xbc` is 1 (the value `0xffb6d550` returns; read as "the second bus" but not shown) **and** `0xffb32470` is true, i.e. a klconfig board with flag `0x10` in byte `+9` exists on the NASID's node or on the node a node-table halfword names (unknown what that is); `0x6d`: bus 0 mask 3, bus 1 mask `0xb` (slots 0, 1 and 3); `0x76`: slot 0 only, both buses. `0xffb32470` is read in full, and it is not a base-I/O presence test: see the section linked from the slot-range paragraph above.
-
-**Where the ioboard halfword comes from.** `pic_attach2` stores `0xffac0420(NASID)` at record `+0x104`. For an even NASID that calls `0xffa80490` and then `0xffa7e6d0`, which returns a cached value or asks the L1 with request code `0x13` (`0xffa7cbe0`, the same target `0x4ffff000` as the brick-type query of `main_three` that uses request code 3 in `0xffa7ca10`); a reply character is lower-cased; if request `0x13` fails with -`0x65` the code falls back to the request-3 brick-type query. Under the simulator signature the value is `0x3d` for both. So the halfword is the L1's answer to a different request than the byte `main_three` tests, with a fall-back to the same one. Whether a 350's L1 answers request `0x13`, and with what, is not settled; if it fails, an `F` reply to request 3 gives `0x66` here too and the attach prints "Unknown ioboard". The odd-NASID path (`0xffa7d760`) uses the same query with a different cache slot and mask. Inferred from the decompile only; the meaning of request codes 3 and `0x13` is not read.
-
-**Not confirmed.** "No PCI devices at all is not fatal": the slot loops tolerate absent slots, but the whole of `0xffb2be00` and the interrupt and error set-up that follows were not read end to end. Slot-device register values (Device registers, BAR sizing) were not traced.
-
-**Grades.** Unchanged, except that the address formula, the empty-slot rule, the device-ID checks and the ioboard list are now read in the decompile twice and stay software expectation.
-
 ### What widens the device mask: the IX-brick base I/O bus (SAL 5.04)
 
 Read on 2026-11-22 in a flat `ia64-linux-gnu-objdump` listing (base `0xffa00000`) of `shub1snprom.bin` from snprom 10.54 build 70399, sha256
@@ -1196,7 +1148,7 @@ window `w` (`0x8_0000_0000 | nasid << 38 | w << 24`); the `0x4000_0000` and `0xc
 so a PIC memory BAR is reached at `0x8_0000_0000 | nasid << 38 | n << 29 | (PCI address & 0x1fff_ffff)`, `n` being the big window whose ITTE the mapper set
 ([PIO windows](../shub_ii/README.md#pio-windows)). On a Bedrock the same big-window mechanism applies with a 33-bit node shift; the shipped IP35 kernel's sequence and addresses are in
 [pic-alias-big-window.md](../../platforms/ip35/pic-alias-big-window.md). Example: widget 15, head 0, PCI memory `0x70_0008` is
-`0x4070_0008` on the widget, ITTE offset 2, window-relative `0x70_0008`; the first mapping gets window 6, giving
+`0x4070_0008` on the widget, ITTE offset 2, window-relative `0x70_0008`; the first mapping gets window 6 (ITTE6 = `0xf02`, consistent with [the II page](../shub_ii/README.md)), giving
 `0x8_c070_0008` (the BAR address is read off a stop, **inferred**). Whether the alias is a 1:1 map of PCI memory and what
 bits 31:30 of a device window's PCI address do (`Device(n)` window base) is **inferred** from the PROM's arithmetic only.
 The Device-register window base is the bits-11:0 field in 1 MiB units above (`(window >> 20) & 0xfff`); it is the direct window the device-window rows above reach.
@@ -1215,24 +1167,6 @@ QLogic parts are driven with plain little-endian register accesses of their own 
 windows follow Device bit 13 (the II adds no rule); that is a hypothesis, **inferred** at best. Whether the PIC matches the sibling tables, and which flag the QLogic request carries, are **unknown**; settles it: a PIC specification, or a 2-byte and a 4-byte store through the alias with Control bit 22 clear and set, read back byte by byte on the PCI side; the Bridge errata
 list says Bridge's own `mem_swap` and `io_swap` did not enable the swapper on that part.
 
-### PIC widget space: cross-checks
-
-Independent re-read of commit e664785 by a reviewer who wrote none of it, in Ghidra (`--sn2-prom --no-analysis`) on `shub1snprom.bin` of snprom 10.54, objdump as the cross-check, against
-Linux 2.4 `bridge.h` and `pcibr_dvr.c` (`8ef7d46c94d5`) and XBridge rev 0.5 chapter 7 and appendix A.
-
-**Confirmed.**
-- `0xffb31010`: configuration at `0x21000 + slot * 0x1000` (bus 1 `0x821000`), refused above `0x100` bytes or with flag `0x1000`; device windows `0x20_0000`, `0x40_0000` (2 MiB) then `0x60_0000`, `0x70_0000` (1 MiB), bus 1 at `+0x80_0000`; I/O type 2 only through windows; alias `0x4000_0000` and, for bus 1 of a chip-type-2 part only, `0xc000_0000`.
-- Head 1 at `0x80_0000`, configuration at `0x20000` plus the device number (the PROM passes slot + 1), ATE RAM `0x10000`, external RAM `0x80000`, window sizes: Linux 2.4 `bridge.h`. XBridge rev 0.5 Table 84 has the same first four windows for devices 0 to 3 and a 1 GiB PCI memory alias at `0x4000_0000`.
-- Example `0x8_c070_0008` (window 6, ITTE6 = `0xf02`) is consistent with the II page.
-
-**Aliases and control bits.**
-- The 64-bit aliases and the absence of an I/O alias are defined by the public header (see above), and the PROM does not use them. Head 1's `0xc000_0000` alias is established as a driver definition.
-- The alias applies when the range end is at or below 1 MiB, or the start is `0x70_0000` and the end is at or below `0x3fff_0000`.
-- Control bits 31:30 and 29 are parity enables, as this page's register unit says.
-- Byte lanes: the PROM programs Control bit 22 for the alias, and the two-control rule above sets the lanes. Device bits: bit 13 `dev_swap`; bit 12 memory or I/O space; bits 11:0 the window base in 1 MiB units (2 MiB units for devices 0 and 1). XBridge Table 83 drives PCI address bits 31:30 to zero in memory space, which matches the PROM masking the window to 30 bits.
-
-**Not checked.** PIC programmer's reference (not held); that the PIC copies the XBridge swap tables; the flag the QLogic request carries; the `+0x1000` flag meaning for configuration; behaviour of the 64-bit aliases.
-
 ## PCI scan and the protected read (stop at `0xffb5cf50`)
 
 Traced on snprom 10.54 (SHub 1) in Ghidra with the repository's IA-64 module, beside an objdump listing. Decompiler output is navigation; each claim below was checked against the listing or a constant.
@@ -1247,33 +1181,13 @@ Traced on snprom 10.54 (SHub 1) in Ghidra with the repository's IA-64 module, be
 
 **Why the first read is slot 0 of bus 0 (software expectation).** Slot 0 is the first slot of the range, and bus 0 is attached first. Which device sits there on a real machine is on [the base I/O page](../../platforms/sn2/altix-350-base-io.md#devices-on-the-pics-buses).
 
-### PCI scan and the protected read: cross-checks
+**Absent slot and faulted data.** A successful read of `0xffffffff` (or any vendor `0xffff`) also marks the slot in the valid-device mask; only a faulted read leaves it unmarked. Vendor 0 is not absent: it gets header and BAR probing, a device record and an interrupt record. A faulted read stores all-ones, never zero, into the caller's buffer (software expectation). The two saved instruction-pointer offsets `0x1a0` and `0x1b8` are in the check handler's own saved-state record (the instruction pointer and its status word follow at `0x1a8` and `0x1c0`); the code does not show that this record is the architected minimal state.
 
-Independent re-read on 2026-11-16 on `shub1snprom.bin` 10.54 (flat at `0xffa00000`) in Ghidra with the repository's IA-64 module, with an objdump listing of every address below. The register names were checked against `arch/ia64/include/asm/sn/pic.h` in the Linux history tree.
-
-**Confirmed.**
-- Call chain below `pic_attach` and the three passes: `pic_attach` calls `pic_attach2` once per bus (bus 1 at `+0x800000` from the bridge address, `0xffb6d4b0`); `pic_attach2` calls `0xffb36020` at `0xffb6e89c`, `0xffb37520` at `0xffb6e93c` and `0xffb37e70` at `0xffb6e9cc`; `0xffb36020` to `0xffb34860` (size 4) to `0xffb351d0` to `0xffaeb170` to `0xffb0f4b0`, which calls the leaf `0xffb5cf20` at `0xffb0f73c` (return `0xffb0f740`). The `ld4` is at `0xffb5cf50`.
-- Window formula: `0xffabed10` computes the 4-byte-unit index `((s + 1) & 0xff) * 0x400 + f * 0x40 + (reg >> 2) + 0x8000`, which is `W + 0x20000 + (s + 1) * 0x1000 + f * 0x100 + (reg & ~3)`. No byte swizzle.
-- Multifunction: header type is read with the unprotected accessor `0xffb6b380` (a 4-byte `ld4.acq` at `(reg & ~3)`, shifted and masked, so register `0xe` is the load at `+0xc`); bit 7 set gives protected reads of function 1 to 7 (function 1 only on a type-3 record at revision 1).
-- Leaf and recovery table: range `0xffb5cf20` to `0xffb5cf80` and resume `0xffb5cf90` come from the three descriptors at `0xffc4d950`, `0xffc4d958` and `0xffc4d960`; the resume bundle returns r8 = 1, r9 = 0; the completion path returns r8 = 0, r9 = the data. A faulted read stores all-ones, not zero, into the caller's buffer (wrapper `0xffb0f4b0`, after `0xffb0f780`).
-- Machine-check path: `0xffa01020` branches to `0xffa01080`, which calls `0xffa02ff0` at `0xffa01b5c`; that calls `0xffa07230`, which calls `0xffa05610` only for check type 0 with bits 9 and 18 of the processor state parameter clear (bit 9 set goes to the fatal branch first); `0xffa05610` replaces the two saved instruction pointers inside a registered range by the resume address, clears the restart-instruction bits of the saved status and sets the data-translation bit from the entry, and `0xffa07230` then reports the check as recovered.
-- Interrupt enable: `0xffb34720` reads `+0x108`, clears `0x100400000800` (bits 44, 34, 11) and reports whether the register changed; `0xffb347c0` sets the same mask. `+0x108` is `p_int_enable` and `+0x110` is `p_int_rst_stat` in the Linux history tree `pic.h` struct. That file has no bit names; the bit names come from this repository's register table (taken from the 2.4 SN2 kernel headers).
-- Polarity: the wrapper returns 1 on success and 0 on a fault, and `0xffb351d0` returns `wrapper != 1`: 0 on success, 1 on a fault, -1 on a bad size or alignment. The probe tests the result against zero.
-- Lock spin: `0xffb5d040` retries the lock until the microsecond clock `0xffa0da70` has advanced by 100000 (100 ms), with a table of 32 entries; the wrapper ignores a failed registration.
-- IOC3/IOC4 and QLogic special-casing, BAR sizing and the command register (bits 2:0 ORed in, or 2 and 0 for `0x9004:0x1160`, written only if a bit is missing and as command value only).
-
-**Notes.**
-- Slot ranges: the scan covers slots 0 to 3 on both buses (see Order).
-- The entry point: ids `0x55`, `0x5f` and `0x5e` share one SAL handler; which of the two call sites each id takes was not separated. The indirect hop to `pic_attach` is through a method table, not a traced call.
-- The two saved instruction-pointer offsets `0x1a0` and `0x1b8` are in the check handler's own saved-state record (the instruction pointer and its status word follow at `0x1a8` and `0x1c0`); the code does not show that this record is the architected minimal state.
-- Absent slot: a successful read of `0xffffffff` (or any vendor `0xffff`) also marks the slot in the valid-device mask; only a faulted read leaves it unmarked. Vendor 0 is not absent: it gets header and BAR probing, a device record and an interrupt record.
-- Faulted data: all-ones, never zero.
-
-**Results handling.** BAR allocation failure (the IOC3/IOC4 slot error, an allocation of 0, or a bad space code) makes `0xffb37520` return -1 before the command register is written; the caller ignores the return, so the device keeps a zero BAR and a command register without the enable bits and the boot continues. The qlogic response-buffer print and the "unable to set IOC4/IOC3 endianess" print in `0xffb3ef90` are also non-fatal. Only an unknown ioboard halfword fails `pic_attach2`.
+**Results handling (software expectation).** BAR allocation failure (the IOC3/IOC4 slot error, an allocation of 0, or a bad space code) makes `0xffb37520` return -1 before the command register is written; the caller ignores the return, so the device keeps a zero BAR and a command register without the enable bits and the boot continues. The qlogic response-buffer print and the "unable to set IOC4/IOC3 endianess" print in `0xffb3ef90` are also non-fatal. Only an unknown ioboard halfword fails `pic_attach2`.
 
 **An empty bus is accepted (software expectation for the attach).** No pass counts devices; `pic_attach2` fails only on an allocation failure or an unknown ioboard, `0xffb341b0` and `0xffb2be00` work with zero devices (empty list; inferred for the rest of the boot).
 
-**Not checked.** Which node record makes bus 1 come from a partner bridge (`0xffb6d2c0`); the PCI-X capability walk (`0xffb3de40`) and `0xffb3e6a0` that run for a present device; the check types other than 0 and the rendezvous in `0xffa05610`; hardware behaviour of an unclaimed cycle (a master abort returning all-ones, or a machine check, remains a model choice); the conditional override of command bits 1:0 in the read accessor `0xffb6b380`.
+Not read: which node record makes bus 1 come from a partner bridge (`0xffb6d2c0`); the PCI-X capability walk (`0xffb3de40`) and `0xffb3e6a0` that run for a present device; the check types other than 0 and the rendezvous in `0xffa05610`; the conditional override of command bits 1:0 in the read accessor `0xffb6b380`; which of the two call sites each of ids `0x55`, `0x5f` and `0x5e` takes (the hop to `pic_attach` is through a method table, not a traced call). The hardware behaviour of an unclaimed cycle (a master abort returning all-ones, or a machine check) remains a model choice (unknown).
 
 ## Config read to an empty slot
 
@@ -1327,22 +1241,9 @@ Make the load take a synchronous machine check, with these effects:
 - That a PIC returns an error response on the read rather than all ones with a latch: only SGI's comments and wrapper names say so.
 - Whether `+0x100` latches with the enable clear, and whether anything clears bit 11 after the PROM's probes before the late error enable ORs bit 11 back in.
 - The SHub 1 registers that record the failed read (II widget error, PI error detail) and the Madison PAL's parameter for it.
+- The 2.4 probe masks bits 11 and 34 only (bit 44 arrives with the 2004 patch), and writes `MULTI_CLR` and the group-clear bits before the probe when the view or status already shows an error, restores the enable register after, and on a fault its pio-safe wrapper stores all ones in its result. `linux-sn2` 7.3 has no `pcibr_probe_slot_pic`: its PCI error handling lives in the SAL (`IOIF_ERROR_INTERRUPT`), so this masking is 2.4/2.6.5-era behaviour, not evidence about the 7.3 kernel.
+- Not read: `pcibr_pioerr_check` reading `+0xd0`/`+0xd8`; the machine-check rendezvous in `0xffa05610`; the flag test at `0xffa31aa0` behind the "uncontained" rewrite (the `ic` bit 13 test at `+0x1a8` and the rewrite of the parameter to `us` set, `cm` clear were read); what Madison PAL sets for a hard-error bus check; whether `snia_badaddr_val` goes through `ia64_sn_probe_io_slot` (the symbol appears in `snia_if.c` of the same tree). The "bus error" quotation is SGI's text (about PIO timeouts, mentioning SN1 and SN0).
 - A capture of one empty-slot read on an Altix 350 would settle all three; it needs the physical-test proposal the repository rules require.
-
-### The empty-slot trace: cross-checks
-
-Independent re-read in Ghidra (`--sn2-prom --no-analysis`, `shub1snprom.bin` 10.54, objdump as cross-check) and against the Linux/MIPS tree (the linux-2.4 branch at `8ef7d46c94d5`, and `linux-2.4-mips`), the linux-ia64 mailing list archive and the community tree `linux-sn2` (7.3).
-
-**Confirmed.**
-- `0xffa07230`: check type 0 (`param_1 < 2` and the type-0 test before `0xffa05610`), `us` (PSP bit 9) set sends it to the non-recovered result, `cm` (bit 18) clear is required, and `0xffa05610` is called only for type 0. Bit positions checked against `pal_processor_state_info_t` in `pal.h` (us 9, cm 18, mi 12 by field count).
-- `0xffa05610`: walks the 32-entry table (`+0xc0` start, `+0xc8` end, `+0xd0` resume, inclusive range) against the saved IIP slots at min-state `+0x1b8` and `+0x1a0`, rewrites them to the resume address, clears bits 41 and 42 of the saved status (PSR.ri) and sets bit 17 (PSR.dt) from the entry. The other CPUs' flags are then updated under a lock spun on for 100000 ticks (the rendezvous part: not traced).
-- Recovery leaf `0xffb5cf20`: loads of 1, 2, 4 or 8 bytes at `0xffb5cf40`..`0xffb5cf56`, normal exit at `0xffb5cf80`/`0xffb5cfa0` with r8 = 0, resume entry `0xffb5cf90` with r8 = 1 and r9 = 0. Registration in `0xffb5d040` (32 entries, 100000-tick lock). The mask `0x100400000800` is bits 11, 34 and 44; `0xffb351d0` returns 0 for a completed read and 1 otherwise, writes `0x40` after the read, and re-sets the enable bits if the mask changed them.
-- Slot probing at `0xffb36020`: a completed read marks the valid-device mask (`param_1 + 0xac`) before the vendor test, an `0x10a9`/`0x100a` id calls `0xffb32680`, and vendor `0xffff` is "absent"; a faulted read returns before the mark. So the all-ones path and the fault path differ in `+0xac` exactly as the page says.
-- Public names: `BRIDGE_ISR_PCI_MST_TIMEOUT` = bit 11, `PIC_ISR_PCIX_MTOUT` = bit 34, `PIC_ISR_PCIX_SPLIT_EMSG` = bit 44 (`include/asm-ia64/sn/pci/bridge.h`), `BRIDGE_IRR_MULTI_CLR` = `1 << 6`. `p_int_status` `+0x100`, `p_int_enable` `+0x108`, `p_int_rst_stat` `+0x110`, `p_err_int_view` `+0x170`, `p_pci_err_upper/lower` `+0xd0`/`+0xd8` (linux-sn2 `pic.h`). `pcibr_probe_slot_pic` clears bits 11 and 34 in `+0x108`, probes, reads `+0x170` for the same two bits, writes `MULTI_CLR` to `+0x110` and calls the slot empty. `ia64_sn_probe_mem` says "1 - probe failed (generated MCA)" in `sn_sal.h` (also in linux-sn2 7.3); `arch/ia64/sn/kernel/probe.c` exists in `linux-2.4-mips`.
-
-The "bus error" quotation is SGI's text ("a bus error will also occur", about PIO timeouts, mentioning SN1 and SN0); the mail citations belong to the linux-ia64 list, not LKML. The 2.4 probe masks bits 11 and 34 only (bit 44 arrives with the 2004 patch), and also writes `MULTI_CLR` and the group-clear bits before the probe when the view or status already shows an error, and restores the enable register after; on a fault the pio-safe wrapper stores all ones in its result.
-
-**Not checked.** `pcibr_pioerr_check` reading `+0xd0`/`+0xd8`; the machine-check rendezvous in `0xffa05610`; the flag test at `0xffa31aa0` behind the "uncontained" rewrite (the `ic` bit 13 test at `+0x1a8` and the rewrite of the parameter to `us` set, `cm` clear were read); what Madison PAL sets for a hard-error bus check; whether `snia_badaddr_val` goes through `ia64_sn_probe_io_slot` (the symbol appears in `snia_if.c` of the same tree). linux-sn2 7.3 has no `pcibr_probe_slot_pic`: its PCI error handling lives in the SAL (`IOIF_ERROR_INTERRUPT`), so the probe masking above is a 2.4/2.6.5-era behaviour, not evidence about the 7.3 kernel.
 
 ## Offsets firmware touches that have no listed field, and the configuration byte lanes
 
@@ -1393,95 +1294,6 @@ returns ([Config read to an empty slot](#config-read-to-an-empty-slot)); and the
 ## Open
 
 See [questions/pic-field-and-revision-open.md](../../questions/pic-field-and-revision-open.md).
-
-## Cross-checks of the Altix section and the extra unit
-
-Independent review on 2026-11-14 by a reviewer who did not write these pages. Revisions: chips commits 4924130..b536f7d, read at main 15a5a4e484. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md` (SGI's Linux platform code ranks first for this generation, and a fact it defines is `established` as a software definition). Sources: the Linux v5.3 files the page cites, fetched singly from the tagged tree (`drivers/misc/ioc4.c` and `include/linux/ioc4.h` at v4.19, where they still exist).
-
-**Reviewed commits.** 5595b2f (pic cross-check): 99 README lines, 164 generated table lines and 224 TOML lines added, none removed.
-
-**Checked.** The IRIX-to-SGI name table, every row, against `struct pic` and the census registers' offsets: all offsets and SGI names are right (including the `p_wid_err_lower` and `_upper` halves, `p_wid_tst_pin_ctrl` at 0x70, `p_device[4]`, `p_wr_req_buf[4]`, the three write-request RAM banks at 0x18000, 0x18800, 0x19000, and the `pcix_dma_req_err_*` rename). All 21 extra registers: offset, count and stride exact. Constants sampled well past 15 (control page-size bit 21, the translation entry bits 0 to 4 and the target shift 8, the 64-bit attribute bits 54 to 59, the 32-bit window bases, bit 29 swap, the 48-bit interrupt address mask, `0x10f`, the configuration window bases). Provider claims: the read-ordering sequence, device numbering, forced-interrupt retargeting, PCI-X limits, vector 0x33, ASIC type numbers 2 and 3, PV854697 as a header note. Grades: nothing graded established as hardware behaviour from a header; the existing `inferred` DEVICE_SWAP_DIRECT stays inferred.
-
-**Meaning of MIPS-side entries.** The census `registers.toml` and the README paragraphs above it keep their meaning. This page adds a section at the end and new registers and constants in the extra unit. The IOC4 page's review covers one table cell.
-
-**Findings.**
-- Judgement, left: the page calls the SGI Linux reading "independent". It confirms offsets against the IRIX accessor census, but both descend from SGI's own definitions; for grading under the evidence rule it is first-ranked source for this generation, not a second line of evidence for the IRIX reading.
-- Access letters were `rw` placeholders at that point; the unit now carries the 2.4-era header's direction or `unknown` (see "Register field layouts").
-
-**Cleared scope.** The Altix section of the README and the extra unit's registers and constants, as pinned to Linux v5.3. Not cleared: error-register semantics (the page correctly says SN2 code has none), PIC reset values, access directions.
-
-## Cross-checks of the field layouts, revision table and Altix comparison
-
-Independent review on 2026-11-15 of commits aeeafe4 and 356e464 (read at main 176eaa5) by a reviewer who did not write them.
-Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md`.
-
-**How.** The pinned 2.4.37 `pic.h`, `bridge.h`, `pcibr_private.h` and the `sn2/pcibr` driver files, and the v5.3 `pic.h`,
-`pcibr_provider.h`, `pcibr_dma.c`, `pcibr_provider.c`, `pcibr_reg.c` and `tiocp.h`, were fetched as single files. A script
-parsed every `typedef union pic_*` bit-field comment and compared it with each field of the extra unit by name and bit range;
-the 20 fields that come from the `bridge.h` masks were read by hand. `pic_attach2` in the IP35 `pic.o` was decompiled in Ghidra
-(`--ghidra-export`, with `.lit8` dumped by objdump only to read the mask constants). The Altix constants and offsets were read
-against the v5.3 files.
-
-**Confirmed.**
-- All 417 fields of the 50 field words: bit ranges and names match the header unions (name differences are only the header's
-  `en_` and `logv_` prefixes on the enable and reset words). The 20 mask-derived fields (control bits 62:61, 55:40, 31:29 and
-  interrupt bits 45:42) match the `PIC_CTRL_*` and `PIC_ISR_*` masks. Interrupt status bits 63:42 are reserved in the structure,
-  as the page says.
-- Offsets and counts of every new register against v5.3 `struct pic` (0x8, 0x10, 0x30, 0x70, 0xd0, 0x300 x16 pairs, 0x400
-  blocks of 0x40, 0x638, 0xa00 and 0xb00 buffer arrays, 0x12000, type 0 and type 1 configuration windows, 0x30000, 0x40000).
-- The erratum table: all nine `PV` masks (revision 1 is `1 << 1`; PV867308 is `3 << 1`; PV854697 and PV854827 are all
-  revisions) and what each driver site does.
-- The 2.4 header's PCI-X error offsets 0xe0 to 0xf8 against its own structure at 0x600 to 0x638 and v5.3 padding at 0xe0: the contradiction is real.
-- Ghidra on `pic_attach2` (read by me): control gets 0x200000 always and 0xc0000000, or 0xe0000000 unless revision 1; the
-  bus number is shifted left 48; the interrupt reset write is 0x7f, device select 0x6db6db, request timeout 0x750 and response
-  buffer constant 0xf000f on both registers only for chip type 2 revision 1; the enable OR constant is 0x00003eff7ffffe00 and
-  the revision-1 AND constant clears bits 39 and 9; the control AND constants clear 55:48 and 62:61 with 47:40.
-- Altix constants: bit 21 page-size handling, bits 59:54 of 64-bit direct addresses, translation entry bits 4:0 and shifts 8 and 12,
-  0x40000000 and 0x80000000 window bases, swap bit 29, 48-bit against 54-bit host interrupt address, wait value 0x10f, device
-  number minus one, vector 0x33 for the bridge error interrupt, and that PCI-X mode drops prefetch and the 32-bit modes.
-- IO9 against IO10 discrimination by the device at PCI slot 3 (v4.19 `ioc4.c`), and slot 3 being internal device 2 (the
-  v5.3 table in `pic.h`).
-
-**Mechanical fixes.** The erratum table now names its source files (`pcibr_private.h` and the driver files); the extra unit's
-file-level `from` now also names the v5.3 files its constants cite; the PV856155 row says the driver writes ones to bits 23:20
-(its comment calls that clearing).
-
-**Findings not fixed.**
-- Access directions were placeholder `rw` at that point; the unit now carries the 2.4-era header's direction or `unknown` (see "Register field layouts").
-- The ID word claim that low twelve bits are 0x049 rests on the SN2 PROM page, not rechecked here (inferred, as labelled).
-- The part 0xd112 labelling conflict was real at the time; the SN2 PROM pages now read 0xd112 as the second PIC head (see "Origin 3000 PIC against the Altix PIC").
-
-**Not checked.** The two SGI guide page citations for where the PIC sits (007-4566-001, 007-4660-001), the OpenBSD revision-3
-capture (taken from the existing IO9 question page, not the capture), the SN2 PROM readings, the mapping of the
-revision strings A, B, C in IRIX (inferred in the page), and the gp-relative mask loads in `pic_attach2` beyond the constants in `.lit8`.
-
-**Cleared scope.** The field words and constants in `registers-extra.toml`, the revision table, and the Origin 3000 against Altix
-comparison as graded, with the open questions left open. Not cleared: reset values, access directions, Altix revision.
-
-### Cross-checks of PIC attach, BAR sizing, interrupts and the ioboard byte
-
-Independent re-read of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`) in Ghidra (`--sn2-prom --sal-runtime --no-analysis`, address lists) and an ia64 objdump listing; the 2.4 headers at `8ef7d46c` for register names only. Reviewer wrote none of it. At stops in the sof=2 leaf helpers, r34 and above are out of frame, so the decompiler's arguments there were checked in the listing.
-
-**Confirmed.**
-- Ioboard byte: `pic_attach2` stores `0xffac0420(nasid)` at `+0x104`; the even-NASID path is `0xffa80490`, `0xffa7e6d0`, `0xffa7cbe0` (request `0x0013`, target `0x4ffff000`). On a good reply the second integer, lower-cased when `A` to `Z`, goes to the halfword; no slab fold, no table. The accepted list is `0x23`, `0x3d`, `0x6d`, `0x6f`, `0x76`; `0xffff` prints "ioboard was unknown by L1", anything else "Unknown ioboard". The simulator signature (`cpuid[2]` = `0xaeeeeeee8badbeef`) gives `0x3d`.
-- The abort comes after the control, interrupt, `+0x110`, direct-map, slot-info, address-space and Device loops: the three per-slot loops precede the ioboard switch in the listing.
-- `pci_widget_to_bus` table (19 rows of 17 words at `0xffc2b2d8`): type `0x6f` gives 1 for widget 15 only; masks and slot bytes per type as written.
-- BAR probe (all-ones, `~3` / `~0xf` masks, lowest set bit, 64-bit skip with a zero write to the upper half), ROM probe `0xfffffffe` at `0x30` or `0x38` skipped for IOC3 and IOC4, command bits OR 7 (OR 5 for `0x9004:0x1160`).
-- Device(s): bit 27 clear, 25 set (both cleared for a revision-1 type-2 chip), 18 set, 13 clear, bit 12 set except slot 3, window `(w >> 20) & 0xfff`.
-- Interrupts: irq search `0x3c` to `0xe6` then least shared; pin-to-line rule; `+0x120` clear `7 << 3n` then OR `slot << 3n`; `+0x130 + 8n` bits 55:48 from the irq and 47:0 from the address, each a read-modify-write; `+0x108` OR `1 << n`; `+0x50` read. `0x6db6db` becomes `0x6db6cb` for line 1.
-- Error interrupt set-up `0xffb6cef0`: irq `0x33`, `+0x38` low 48 bits, `+0x128`, `+0x28 = 0x750` (revision 1 only, before the enable), `+0x108 |= 0x7eff7ffefe00` (minus bits 39 and 9 on revision 1), flush read.
-- The control write at `0xffb6e3c6`/`0xffb6e3e0`/`0xffb6e3f6`/`0xffb6e406`: AND, OR (`r34 << 48`), AND; bits 55:48 end clear.
-
-**Details easy to misread.**
-- The IOC4 does not stop the BAR loop; only the IOC3 does. The IOC4 is excluded from the ROM probe and gets one extra provider call.
-- The decompiler folds the second AND into `(param_3 & 0xff00) << 0x30`; the value is the same as the AND, OR, AND sequence.
-- `+0xbc` adds record `+0x108`, not a traced bus index. Device(s) also masks the window to 30 bits for slots other than 3. The command register is written only when a bit is missing. `m` is the C-brick letter (IP67) in the sysco table.
-
-**The ioboard reconciliation.** The two accounts describe different branches of one routine. `0xffa7cbe0` sends `0x0013` and parses the reply with `0xffa82270`. If the parse succeeds, the letter is lower-cased and returned. If the reply status is -101 (the L1's answer to an unknown request: the ARM L1 sends `0xffffff9b` from its default case), and the caller passed a type pointer (`0xffa7e6d0` does), it falls back to request `0x0003` (`0xffa7ca10`), which lower-cases the same way. Other errors give `0xff` and a failed attach. Neither path folds slabs; the slab fold belongs to the odd-NASID `0xffa7d510` path.
-
-**What an ARM L1 answers to `0x0013`.** Read in the 1.62.1 `l1` program (sha256 `22cb6287...`, `L1ReqIRouter` case `0x13`): for brick types other than `,`, `}`, `.`, `$` and with `brickNumSlots` of 1 or less: status 0, integer 0, then the brick type character unchanged (`F` stays `0x46`). For those four types or a multi-slot brick it answers status 0, the requester's slot and a halfword from the blade record, or `-106` plus the state when `bladeCheckState` fails. `brickNumSlots` is `bladeNumSlots() + 1`, or 1 when that is 0; whether an F brick reports 1 was not read. So a single-slot F answer becomes `0x66` and is refused. Real hardware can pass the list with a letter of `#`, `=`, `m`, `o` or `v` (a ColdFire L1 with `O`, `#`, `=`; an ARM L1 reporting `M`); whether a 350 does is unknown. An ARM F brick would not.
-
-**Not rechecked.** That `pic_attach` returns -1 without linking the two buses, the caller of the abort, `0xffb38260`'s per-type offsets, the irq arguments from `SN_SAL_IOIF_INTERRUPT`. **Grades.** As the page: the byte path, list, abort, BAR and register sequences established; the 350's letter inferred; window fields inferred.
 
 ## Behaviour checklist
 

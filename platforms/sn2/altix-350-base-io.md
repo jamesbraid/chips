@@ -343,7 +343,7 @@ Board-level reading of the SN2 PROM (snprom 10.54, SHub 1), in boot order. Regis
 
 ### PROM probe list checks
 
-Re-read on 2026-11-16 against the Ghidra decompiles of snprom 10.54 (see [the PIC page](../../devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-cross-checks)). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
+Re-read on 2026-11-16 against the Ghidra decompiles of snprom 10.54 (see [the PIC page](../../devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0)). At a model stop inside the leaf helpers `0xffa0e5a0` (load) and `0xffa0e640` (store), which run in a frame of two (`sof=2`), registers `r34` and above are out of frame and show stale values, so a register read there is not evidence.
 
 - Items 1 to 3 and 4 hold: no configuration access before the first I/O SAL call; slot `s` at `0x21000 + 0x1000 * s`; an empty slot is a failed protected read or a low half of `0xffff`; IOC3 and IOC4 in slots 0 to 2 only; the QLogic IDs; no Vitesse constant in the functions read. Item 5 (no devices is not fatal) was read at the slot loops only and stays inferred.
 - Item 2's slot ranges need more cases. Slots 0 to 3 on the second bus need the record field at `+0xbc` to be 1 and `0xffb32470` true (the PIC's bus number, and a klconfig board flag the PROM sets itself when its slot probe finds an IOC4: [read in full](../../devices/pic/README.md#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504)); other ioboard types (`0x6d`, `0x76`) have their own ranges (PIC page).
