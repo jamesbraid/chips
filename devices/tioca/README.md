@@ -93,7 +93,7 @@ The header gives no direction. What the code read supports:
 | `pcierr_type` | rw | software expectation | the SHub 1 PROM writes it and reads bits 49:40 after an error |
 | every other register | unknown | unknown | no code read touches it |
 
-The 12 registers nothing touches have access `unknown` in `registers.toml` and the generated headers. The direction of the 24 registers recorded `rw` that Linux does not touch is not established. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
+The 12 registers nothing touches have access `unknown` in `registers.toml` and the generated headers. The direction of the registers recorded `rw` that Linux does not touch is not established. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
 
 ### Access widths (software expectation)
 
