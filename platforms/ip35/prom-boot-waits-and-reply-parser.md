@@ -6,7 +6,7 @@ and the L1 logs the same requests over and over. What is the PROM waiting for, d
 
 Method. objdump of the unpacked segment (SGI Version 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; image addresses),
 the controller repository's request-code names, and this repository's register pages. Nothing was run. Related: [stall note](prom-l1-link-and-delay-loop.md),
-[lead test and shared UART](prom-lead-test-and-shared-uart.md), [memory configuration](prom-md-config.md). Grades: **established**, **inferred**, **unknown**.
+[lead test and shared UART](prom-lead-test-and-shared-uart.md), [memory configuration](prom-md-config.md). Grades: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 ## 1. Checkpoints and the pollers
 

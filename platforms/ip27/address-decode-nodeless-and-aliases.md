@@ -21,7 +21,7 @@ Companion pages: [PROM node numbering](prom-node-numbering.md), [the Change-Node
 [reset fetch and ckseg1 (PROM reading)](../decode-reset-and-kseg1.md), [region present and the memory configuration
 word](../decode-mapped-uncached-and-region.md), [Hub register page](../../devices/hub/README.md).
 
-Grades are the repository's: **established**, **inferred**, **unknown**. A fact the Hub manual or the IRIX 6.5.7 source
+Grades are the repository's: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A fact the Hub manual or the IRIX 6.5.7 source
 states is established as that source's statement; "software expectation" marks a fact about the chip that only software
 behaviour shows.
 

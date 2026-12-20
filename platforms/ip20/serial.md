@@ -5,7 +5,7 @@ is on [its own page](../../devices/z85c30/README.md); this page is how the board
 the 4.0.5D PROM do to it. Topology is not transferable: the Indy and Indigo2 (IP22) keep one Z85C30 in the I/O controller at a different address
 with the keyboard on a separate controller; nothing here is taken from them.
 
-Labels: **established**, **inferred**, **unknown** per [AGENTS.md](../../AGENTS.md). Nothing was measured on a board.
+Labels: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown** per [AGENTS.md](../../AGENTS.md). Nothing was measured on a board.
 
 ## Sources
 

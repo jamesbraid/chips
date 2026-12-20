@@ -1,6 +1,6 @@
 # IP30 PROM: how it assigns PCI addresses to a card behind a Bridge or XBridge
 
-Question answered: when the Octane (IP30) PROM finds a PCI card on a Bridge or XBridge widget, which of the card's base address registers does it place, where, and what does it write to the Bridge's Device register and the card's command word? Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Every address is a PROM execution address in `IP30prom.bin` from the IRIX 6.5.30 media (879,312 bytes, sha256 `ee4722ca…`, banner Rev 4.17), loaded flat at `0x1fc00000`. Everything here was read in the disassembly; no other PROM image was compared and nothing was read from hardware.
+Question answered: when the Octane (IP30) PROM finds a PCI card on a Bridge or XBridge widget, which of the card's base address registers does it place, where, and what does it write to the Bridge's Device register and the card's command word? Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. Every address is a PROM execution address in `IP30prom.bin` from the IRIX 6.5.30 media (879,312 bytes, sha256 `ee4722ca…`, banner Rev 4.17), loaded flat at `0x1fc00000`. Everything here was read in the disassembly; no other PROM image was compared and nothing was read from hardware.
 
 ## Short answers
 

@@ -3,7 +3,7 @@
 The Bedrock page records that the IRIX 6.5.30 IP35 kernel writes all ones to processor-interface `0x438` and `0x458`, zero
 to `0x448` and `0x468`, and writes the handled bit (or all ones from `hub_error_clear`) back to `0x400`, and left open whether
 those four are clear-on-read and whether the pending register is write-one-to-clear. Labels follow
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+[AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 Source for this page: the Bedrock-family processor-interface development header shipped on the IRIX 6.5.30 media
 (`usr/include/sys/SN/SN1`). Its statements are cited here in our own words; it is a vendor header, not a binary, a published

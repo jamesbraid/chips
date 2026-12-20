@@ -4,7 +4,7 @@ Question answered: where the R4000, R4400 and R4600 in the Indy (IP24) and Indig
 
 Sources, in the repository's evidence order. (1) The public IRIX source tree (`irix-657m-src`): the IP22 PROM source (serial-EEROM routines, start-up code, main code), the PROM's standalone library source (byte-order command, program loader), `sys/mc.h`, the IP22 kernel board code. (2) The shipped PROM images `SGI Version 5.3 Rev E IP22 Jan 29, 1996 (BE)` (sha256 `7b3eb338…`) and `SGI Version 5.3 Rev B10 R4X00/R5000 IP24 Feb 12, 1996` (sha256 `333a0b2e…`), both listed in [prom-images.md](../../references/prom-images.md); addresses are PROM addresses. The other IP22 and IP24 images were not re-read here. (3) *MC Chip Specification*, revision 1.15 (SGI, MC revisions A and B; the specification behind [devices/mc](../../devices/mc/README.md)), sections 1.3, 2.9, 3.2, 5 (the note under the register list), 5.1, 5.6 and 5.15. (4) *MIPS R4000 Microprocessor User's Manual* (second edition, also covers the R4400), chapter 9 table 9-1, chapter 4 Config register. Nothing was read from a physical machine.
 
-Grades: **established**, **inferred**, **unknown**, as in [AGENTS.md](../../AGENTS.md). No hardware capture of a little-endian Indy or Indigo2 is held, so nothing here is observed.
+Grades: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**, as in [AGENTS.md](../../AGENTS.md). No hardware capture of a little-endian Indy or Indigo2 is held, so nothing here is observed.
 
 ## Short answers
 

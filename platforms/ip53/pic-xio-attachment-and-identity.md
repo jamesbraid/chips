@@ -1,6 +1,6 @@
 # How the Origin 350's PIC attaches to the Bedrock and the XIO fabric, and which identities software sees
 
-In an Origin 350 compute module the published block diagram draws one PIC on a 2.4 GB/s link to the Bedrock, two PCI buses of two slots below it, and an Xtown2 channel to the other module's PIC; software sees the PIC as two bridge heads, `0xd102` and `0xd112`, 0x800000 apart in one widget, and the public sources do not say where the crossbar identity `0xd100` sits. Grades follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+In an Origin 350 compute module the published block diagram draws one PIC on a 2.4 GB/s link to the Bedrock, two PCI buses of two slots below it, and an Xtown2 channel to the other module's PIC; software sees the PIC as two bridge heads, `0xd102` and `0xd112`, 0x800000 apart in one widget, and the public sources do not say where the crossbar identity `0xd100` sits. Grades follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 ## What the product guide draws (established as drawn)
 

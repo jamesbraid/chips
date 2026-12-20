@@ -2,7 +2,7 @@
 
 The VICE is the O2's video imaging and compression engine, a processor-and-DMA part on the CPU's system bus, beside CRIME. The chip
 page held no entries ("presence only"). This page records what the shipped software and the published design specification
-settle. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+settle. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`add_ioboard` body at `0x8168`, `vice_err`, the error decode strings; all read in
 full where cited), `usr/lib32/internal/libvice.so` (the user library, not stripped, `.text` of `0x20b0` bytes, read in

@@ -5,7 +5,7 @@ both hung off the first peripheral controller ([HPC1](../hpc1/README.md)), plus 
 converters' control, the digital-audio (AES/EBU class) receiver and transmitter interface, a sample clock selector and a small
 interrupt block. The R4000 PROM calls that gate array **HAL1** (the identifier string of its audio configuration node, and the
 `hinv` label is "Iris Audio Processor"); the IRIX diagnostics that drive it call it the Actel part. Labels as in
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. No hardware specification of HAL1 is held, so what a program stores to it (tagged **[PROM]** or **[source]** below) is a **software expectation**; only the DSP56001 manual and the IP12 board schematic establish hardware facts here. The host side of the whole block is on
+[AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. No hardware specification of HAL1 is held, so what a program stores to it (tagged **[PROM]** or **[source]** below) is a **software expectation**; only the DSP56001 manual and the IP12 board schematic establish hardware facts here. The host side of the whole block is on
 [the audio platform page](../../platforms/ip20/audio.md); the registers of the DSP-facing interface are in
 [registers.md](registers.md) and [registers.toml](registers.toml).
 

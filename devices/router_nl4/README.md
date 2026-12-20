@@ -272,7 +272,7 @@ What the PROM programs into a router, in order, and how the Altix 350 attaches m
 
 | Section | Answer |
 |---|---|
-| register map | [Router address space](#router-address-space-established-as-a-map-roles-inferred-from-names) and [registers.md](registers.md) (names, numbers and bit ranges are read from the SN2 PROM's register description table: a software expectation, cited per row in the Source column; the grade column takes only established, inferred or unknown) |
+| register map | [Router address space](#router-address-space-established-as-a-map-roles-inferred-from-names) and [registers.md](registers.md) (names, numbers and bit ranges are read from the SN2 PROM's register description table: a software expectation, cited per row in the Source column; the grade column takes only established, observed, software expectation, inferred, approximation or unknown) |
 | reset values | Unknown: no source gives a reset value and no code reads one before writing it; would be settled by a router register document or a read of an unconfigured router with the owner's approval ([questions](../../questions/numalink4-router-open.md)) |
 | bring-up sequence | [global-config.md](global-config.md) |
 | interrupts | Unknown: whether the router raises any interrupt or unsolicited message; none of the PROM, the node-access path or the kernel reads one, so it is polled through vector requests and the router's L1 mailbox ([How software reaches the router](#how-software-reaches-the-router)); would be settled by a router register document or the SAL error-handling code |

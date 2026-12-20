@@ -4,7 +4,7 @@ Question answered: which signals reach the O2's two rear serial connectors, at w
 
 Sources, in the repository's evidence order. (1) The public IRIX source tree (`irix-657m-src`, 6.5.7): the kernel 16550 serial driver (the O2 serial driver), the IP32 board header, the MACE header, the 16550 UART header. (2) The O2 PROM 4.18 console driver as read in [prom-firmware-console.md](prom-firmware-console.md). (3) *O2 Workstation Hardware Reference Guide* 007-3275-003: "Connecting Serial Devices" (p. 97), table A-1 and the serial cable and converter tables A-12 to A-17 (pp. 192 and 204 to 210). (4) *Hardware Developers Handbook* release 2.0: tables 4-1, 4-3 and 4-11 and sections 4.1.1.4 to 4.1.1.6 and 4.1.5. (5) *O2 Technical Report* version 1.0, sections 8.2 and 8.7. (6) *MACE Specification* (16 July 1996), chapter 5 (ISA interface) and section 5.2. Nothing was read from a physical machine.
 
-Grades: **established**, **inferred**, **unknown**, as in [AGENTS.md](../../AGENTS.md), each with the QEMU manual-page rating in parentheses.
+Grades: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**, as in [AGENTS.md](../../AGENTS.md), each with the QEMU manual-page rating in parentheses.
 
 ## Short answers
 

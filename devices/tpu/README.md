@@ -11,7 +11,7 @@ The widget identity, the register map, the host driver interface, the way a job 
 board's datapath computes, and the meaning of most sequencer instructions and registers, is not: nothing held defines it. Nothing here is a
 hardware measurement.
 
-Ratings as in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. A fact tagged **[source]** rests only on the public IRIX
+Ratings as in [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A fact tagged **[source]** rests only on the public IRIX
 6.5.7 source tree (the driver, its header comments and the PROM discovery code); no shipped object or header confirms it. Everything else
 untagged rests on a shipped header, a shipped object or firmware image, or a published document, as the row says. The shipped register header is byte-identical to the
 source copy; the other three headers and one master file differ by the 2002 additions listed in section 9.

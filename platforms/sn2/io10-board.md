@@ -5,7 +5,7 @@ SGI option note, or the Linux driver that expects it. The card's place in the PC
 [the base I/O page](altix-350-base-io.md). The IO9, which the same slot takes on the earlier machine, is on
 [the IO9 board page](io9-board.md).
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. A fact about what a public Linux
+Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A fact about what a public Linux
 driver does is established once its file is read; the same driver is only an inferred reading of the hardware.
 
 Sources:

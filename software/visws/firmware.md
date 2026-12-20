@@ -8,7 +8,7 @@ version a real 320's registry reports ([board data](https://github.com/jamesbrai
 serial 0002. No release after 1.1005 is held, and neither are 1.1002 to 1.1004. What the images do at reset is in
 [boot-path.md](boot-path.md); this page covers what they are, how the image and its environment block are laid out, how it
 is updated, [what changed from 1.0006 to 1.1005](#from-10006-to-11005), [what changed from 1.0002 to 1.0006](#from-10002-to-10006)
-and a [one-row-per-release history](#release-history-table). Grades are established, inferred or unknown (the older sections
+and a [one-row-per-release history](#release-history-table). Grades are established, observed, software expectation, inferred, approximation or unknown (the older sections
 of this page also use "observed" for a held vendor file).
 Image offsets are flash offsets: the flash is mapped at `0xfff80000`, so flash offset `0x7c000` is physical `0xffffc000`.
 

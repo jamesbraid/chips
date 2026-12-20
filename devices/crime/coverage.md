@@ -2,7 +2,7 @@
 
 The CRIME's register tables and routine readings are on [the chip page](README.md). This page grades two
 coverage questions the shipped software and the public drivers can answer, and says what stays open. Labels follow
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+[AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`get_crimerev`, `0x11838`, read in full), the CRIME 1.5 specification revision 0.3
 (Tables 5-7 and 5-8, section 5.9 and the revision history; [references/documents/specs.md](../../references/documents/specs.md)), NetBSD

@@ -10,7 +10,7 @@ Also known as: the O2 graphics back end, the O2 display engine, the O2 video-out
 
 Census config: [`tools/configs/gbe.json`](../../tools/configs/gbe.json) (a stub; no census has been run, so there is no `census/` directory).
 
-Entries below carry a label (established, inferred, unknown) and a derivation, per AGENTS.md; prose also tags a fact **software expectation** when it says what shipped software does rather than what the chip does. Each entry starts with
+Entries below carry a label (established, observed, software expectation, inferred, approximation, unknown) and a derivation, per AGENTS.md; prose also tags a fact **software expectation** when it says what shipped software does rather than what the chip does. Each entry starts with
 the physical address the register has in the GBE window (the offset from `0x16000000` is in brackets), then the
 specification's name, section and page. Offsets are the specification's.
 

@@ -7,7 +7,7 @@ and peripheral-bus channels, and the DMA descriptors. This page holds only the b
 Sources: *HPC3 Chip Specification*, revision 1.4, 22 January 1993 (cited "HPC3 spec p. N", printed page numbers equal PDF pages);
 *GIO Bus 64 Specification*, version 1.1 draft (title page 7 April 1992, "GIO64 spec"); *MC Chip Specification* revision 1.15 ("MC spec", see
 [reset-byte-order](../../platforms/ip22/reset-byte-order.md)); the IRIX 6.5.7 HPC3 header and the IP22 PROM and kernel
-(as read in that page). Grades are this repository's (established, inferred, unknown); the second grade is the QEMU manual-page rating
+(as read in that page). Grades are this repository's (established, observed, software expectation, inferred, approximation, unknown); the second grade is the QEMU manual-page rating
 (*established* for a published specification, *software expectation* for what the stock PROM or IRIX relies on).
 
 | # | Fact | Grade | QEMU rating | Source |

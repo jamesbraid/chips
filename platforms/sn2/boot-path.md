@@ -5,7 +5,7 @@ I/O card on a PIC). For each stage it says what happens, the hardware touched, t
 evidence is and how it is graded, and what is still unknown. It does not re-derive anything: the owning page carries the
 reading and the checks on it. Binaries are listed in [the IA-64 inventory](../../references/ia64-binaries.md).
 
-**Grades** follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Each row's check state is one of
+**Grades** follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. Each row's check state is one of
 *checked* (a second reader confirmed the stated facts), *not yet checked*, *in progress* or *not started*.
 Linux is cited as `v5.3:path` (line numbers are those of the v5.3 file); SGI's Linux platform code counts as vendor source
 under the evidence order. The PROM image read is `shub1snprom.bin`, SAL 5.04, snprom 10.54 (sha256 `51ccf9ad...3a34617`),

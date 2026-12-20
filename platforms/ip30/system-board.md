@@ -1,6 +1,6 @@
 # Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map
 
-Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; "software expectation" marks what a program relies on. This page collects what the other IP30 pages split across the HEART, Bridge, IOC3 and XIO-slot pages. The XIO slot assignment is on [xio-slots](xio-slots.md); the flash on [flash.md](flash.md).
+Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**; "software expectation" marks what a program relies on. This page collects what the other IP30 pages split across the HEART, Bridge, IOC3 and XIO-slot pages. The XIO slot assignment is on [xio-slots](xio-slots.md); the flash on [flash.md](flash.md).
 
 ## Topology
 

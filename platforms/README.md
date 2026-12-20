@@ -121,7 +121,7 @@
 | [prom-pci-assignment.md](ip30/prom-pci-assignment.md) | IP30 PROM: how it assigns PCI addresses to a card behind a Bridge or XBridge | Question answered: when the Octane (IP30) PROM finds a PCI card on a Bridge or XBridge widget, which of the card's... |
 | [prom-scsi-scan.md](ip30/prom-scsi-scan.md) | IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic | Every statement comes from disassembly of shipped binaries and is a software expectation of that binary, not a... |
 | [reset-byte-order.md](ip30/reset-byte-order.md) | Octane: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R10000, R12000 and R14000 in the Octane (IP30) get their byte order and mode bits at... |
-| [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Ratings follow AGENTS.md: established, inferred, unknown; "software expectation" marks what a program relies on. |
+| [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Ratings follow AGENTS.md: established, observed, software expectation, inferred, approximation, unknown; "software... |
 | [xio-slots.md](ip30/xio-slots.md) | IP30 and Octane2: XIO slot letters and Crossbow widget numbers | Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D)... |
 
 ## ip32

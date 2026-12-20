@@ -3,7 +3,7 @@
 The Indigo's audio is a DSP56001 and 32K words of SRAM wired to the first HPC1, plus the [HAL1](../../devices/hal1/README.md)
 gate array the DSP drives. This page is the host side: the HPC1 registers and SRAM window, how the PROM uses them, what the
 programs that run on the DSP do, how IRIX's driver is organised as far as the held objects show, and what a QEMU model has to do
-at two levels. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. The older
+at two levels. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. The older
 [Hollywood DSP page](../../devices/hollywood-dsp/README.md) lists the same registers from the shipped headers alone; this page
 supersedes its **inferred** grades where cited. Register offsets are in [the HPC1 page](../../devices/hpc1/README.md#dsp-audio-interface);
 the interrupt wiring is in [interrupts](interrupts.md). The ring protocol, the DSP-side registers and the DSP56001 comparison are on

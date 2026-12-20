@@ -4,7 +4,7 @@ Which assembly revision of the R3000 Indigo board carries which audio gate array
 what the [IP12 page](README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows) left open (which board gives which audio revision) as far as a parts list can, and it
 identifies two held PROM images by checksum.
 
-Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[parts list]**: the "Parts Bill Of Maintenance" records for the assemblies named, on the OASIS III
+Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[parts list]**: the "Parts Bill Of Maintenance" records for the assemblies named, on the OASIS III
 service CD (version 2.1.1, March 1995), a published service disc. A parts list says what an assembly was built with and names parts by description, not by silicon revision; what a part
 reports when read (the audio revision key, the SCSI chip revision) is never in it, so every such link is **inferred**. Nothing was measured on a board. IRIX 6.5.7 source was read only for how the SCSI chip revision and audio revision key are read (short-answer section).
 

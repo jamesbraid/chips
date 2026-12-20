@@ -1,6 +1,6 @@
 # What public sources name for the PIC, what they leave out, and what a posted Linux series adds
 
-The only public pointer to a PIC specification is a comment in SGI's 2.4-era Linux headers that names a "PCI Interface Chip (PIC) Volume II Programmer's Reference", revision 0.8; no copy has turned up, so every PIC register fact in this repository rests on drivers, shipped binaries and sibling-chip specifications. Grades follow [AGENTS.md](../../../AGENTS.md): **established**, **inferred**, **unknown**.
+The only public pointer to a PIC specification is a comment in SGI's 2.4-era Linux headers that names a "PCI Interface Chip (PIC) Volume II Programmer's Reference", revision 0.8; no copy has turned up, so every PIC register fact in this repository rests on drivers, shipped binaries and sibling-chip specifications. Grades follow [AGENTS.md](../../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 ## The manual the headers cite (established as a citation)
 

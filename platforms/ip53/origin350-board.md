@@ -2,7 +2,7 @@
 
 The Origin 350 compute module is an IP53 node board (a Bedrock, two or four R16000 processors, DIMMs) with one PIC and, in the base module, one IO9 base I/O card; this page records what published documents, public drivers and the shipped IP35 PROM settle about it, and what no held source measures. IP53 is a hardware expression of the IP35 software platform; the Onyx 350, Tezro and Onyx4 hosts use the same board family, see [product-configurations.md](product-configurations.md), [onyx350-fitment.md](onyx350-fitment.md) and [onyx4-fitment.md](onyx4-fitment.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. A published `hinv` or PROM-console capture is established for the machine that printed it and inferred for any other. A public driver's behaviour is a software expectation, not a measurement of the board.
+Grades follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A published `hinv` or PROM-console capture is established for the machine that printed it and inferred for any other. A public driver's behaviour is a software expectation, not a measurement of the board.
 
 ## What the guide fixes
 

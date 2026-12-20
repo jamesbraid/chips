@@ -10,7 +10,7 @@ Also known as: the O2 imaging and compression engine (ICE in the product literat
 
 QEMU models VICE as a standalone device but no machine instantiates it: the O2 machine leaves the `0x17000000` aperture to a stand-in and wires nothing to CRIME interrupt bit 31 (QEMU manual page `vice`; the CRIME model header says VICE is not modelled). So no guest probe finds a VICE there today.
 
-Entries below carry a label (established, inferred, unknown) and a derivation, per AGENTS.md.
+Entries below carry a label (established, observed, software expectation, inferred, approximation, unknown) and a derivation, per AGENTS.md.
 
 ## Behaviour summary
 

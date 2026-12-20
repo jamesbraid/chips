@@ -2,7 +2,7 @@
 
 What the shipped software and the public drivers settle about the IOC3, and what stays open. The register inventory and
 per-routine readings are on [the chip page](README.md); this page grades the coverage questions that were
-open. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+open. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 Sources: IRIX 6.5.30 IP35 objects `ioc3.o`, `if_ef.o`, `ecpplp.o` (all routines cited were read in full unless a line says
 otherwise); the shipped Ethernet driver's tunable file (`var/sysgen/master.d/if_ef`), from which only the numeric values

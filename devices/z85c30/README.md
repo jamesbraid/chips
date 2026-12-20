@@ -6,7 +6,7 @@ is how the Indigo wires and drives them. The register map, bit fields and grades
 reference is `registers.md`. Names askers use: Z85C30, Z8530, 85C30, ESCC, SCC, "duart" or `zduart` (the IRIX driver and diagnostic
 name), `zs` (the NetBSD name), the Indigo, Indy and Indigo2 serial controller, the console, keyboard and mouse UART.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Nothing was measured on a board.
+Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. Nothing was measured on a board.
 
 ## Short answers (SCC on the Indigo, Indy and Indigo2)
 

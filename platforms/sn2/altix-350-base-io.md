@@ -15,7 +15,7 @@ SGI's Linux platform and driver code at v5.3, cited `v5.3:path` (`v5.3:drivers/m
 `v5.3:arch/ia64/`; v5.3 still carries the IOC4 base driver). The held SNPROM 10.54 build 70399 image (SAL 5.04, SHub 1),
 read in Ghidra with the repository's IA-64 module; addresses are the image's, as `0xffa00000 + file offset`, and
 "decompiler output" below means a function whose C text was read beside its listing, which is navigation, not evidence by
-itself. Everything graded here follows [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
+itself. Everything graded here follows [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
 
 ## Short answer
 

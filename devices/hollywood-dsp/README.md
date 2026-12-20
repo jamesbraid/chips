@@ -8,7 +8,7 @@ Scope: the audio subsystem of the first-generation Indigo workstations, a Motoro
 interrupt logic and SRAM live inside the first-generation peripheral controller (HPC1 and HPC1.5), not behind a PCI or GIO device of
 its own. This page records where the block sits, which registers the host uses, how the host and the DSP talk, and what is not known.
 The software that drives it, its ioctl surface and ring-buffer protocol are in kudzu (`docs/hollywood-dsp-driver.md` there). Labels as in
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; a fact read only from driver or header code is a **software expectation**.
+[AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**; a fact read only from driver or header code is a **software expectation**.
 Behaviour read from the held driver, microcode and diagnostics is on [the IP20 audio page](../../platforms/ip20/audio.md), [the ring protocol](../../platforms/ip20/audio-rings.md) and
 [the microcode page](../../platforms/ip20/audio-microcode.md); where they are more specific than the grades here, they win.
 

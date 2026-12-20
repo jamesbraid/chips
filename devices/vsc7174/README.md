@@ -16,7 +16,7 @@ Driver sources, read in full for the probe path and the interrupt and mask code:
   The file moved to `drivers/ata` and the offsets, the PCI table entry and the configuration write at `0x98` are unchanged.
 - NetBSD `sys/dev/pci/pciide_i31244_reg.h` revision 1.3 (2005-12-11): the Intel 31244's register names, offsets and bits (a sibling chip).
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. What the driver file contains (its PCI
+Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. What the driver file contains (its PCI
 table, its constants, its comments) is a software expectation, rated established only for the file's own content; a register's behaviour in the chip, read only from how the driver
 uses it, is inferred, because no specification or SGI source confirms it.
 

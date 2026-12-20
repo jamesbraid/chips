@@ -4,7 +4,7 @@ Question answered: on an Origin 200, Origin 2000 or Onyx2, does the stock PROM c
 table that names IRIX against another OS), which variables choose the program it starts, and what does the loader accept. A Windows NT port
 that wants a "non-IRIX loader" needs the second and third answers; the first is a negative.
 
-Ratings: the repository labels (**established**, **inferred**, **unknown**; [AGENTS.md](../../AGENTS.md)) with the emulator manual-page rating
+Ratings: the repository labels (**established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**; [AGENTS.md](../../AGENTS.md)) with the emulator manual-page rating
 beside each in brackets. A fact read from a shipped binary is established here and a *software expectation* there. Nothing was run and no
 hardware was read. Sources: the unpacked `io6prom` segment (SGI Version 6.156, built 11:26:28 AM Nov 18, 2003, from its own version string;
 load `0x11c00000`, flat file offset = address - `0x11c00000`), the unpacked `ip27prom` payload (6.156, built 11:27:56 AM Nov 18, 2003; load `0x1fc00000`),

@@ -3,7 +3,7 @@
 Where the R3000 Indigo's audio hardware sits, how the PROM finds it and where the "Audio processor, revision N" number comes from. The block is the same one the
 [R4000 Indigo](../ip20/audio.md) has, so this page records only what was read on this board.
 
-Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C (sheets 29 to 36);
+Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C (sheets 29 to 36);
 **[binary]** PROM 4.0.1 Rev C (070-8088-003: its 16-bit byte sum 0x8653 matches the service parts list's checksum for that part, see [prom-images.md](../../references/prom-images.md); sha256 `00b95651...54c01`; addresses are its own) and the IRIX 5.3 R3000-board kernel (identified in [ip12-binaries.md](../../references/ip12-binaries.md)).
 Nothing was measured on a board.
 
