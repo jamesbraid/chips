@@ -433,7 +433,7 @@ Index 0 is silence and index 255 is `0xff`. Above about index 0xa0 the values ri
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the
 read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits (software expectation only, above), what rate code 13 selects, the clock path for code 15, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
 
-## Register and DMA cross-check against public drivers
+## Register and DMA facts in the public drivers
 
 Everything the IRIX path touches is established against the vendor datasheet on this page. The table adds, for each fact, where three independent public drivers put it. The drivers are software expectation: they show what software does, not what the chip must do. Revisions:
 
