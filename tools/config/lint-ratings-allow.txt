@@ -1,6 +1,5 @@
 # Old findings of lint-ratings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
 AGENTS.md	partial-list	1	existing when the check was added
-COVERAGE.md	table-cell	109	existing when the check was added
 devices/baseio/README.md	table-cell	3	existing when the check was added
 devices/bcm5704/README.md	partial-list	1	existing when the check was added
 devices/bedrock/README.md	table-cell	1	existing when the check was added
@@ -181,7 +180,7 @@ platforms/sn2/prom-scratch.md	table-cell	3	existing when the check was added
 questions/ip35-io9-pci-wiring.md	table-cell	1	existing when the check was added
 references/indigo-prior-art.md	table-cell	15	existing when the check was added
 references/interconnect-naming.md	table-cell	4	existing when the check was added
-references/sgi-codenames-sources.md	table-cell	544	existing when the check was added
+references/sgi-codenames-sources.md	table-cell	2	existing when the check was added
 software/firmware/snprom/efi-qlogic.md	table-cell	1	existing when the check was added
 software/firmware/snprom/images.md	table-cell	2	existing when the check was added
 software/firmware/snprom/l1-requests.md	partial-list	1	existing when the check was added

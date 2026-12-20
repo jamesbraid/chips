@@ -1,15 +1,15 @@
-# SGI names: sources and ratings
+# SGI names: sources and exposure
 
-Where each name on the [SGI names list](sgi-codenames.md) came from, with every source we found it in and a rating
-for how public that source is. It includes names that only the IRIX source tree carries. A name is a fact
+Where each name on the [SGI names list](sgi-codenames.md) came from, with every source we found it in and how public
+each source is (its exposure). It includes names that only the IRIX source tree carries. A name is a fact
 here; the surrounding source text is not copied.
 
 Each name has one kind: codename, platform or architecture, product, board or designator, chip or ASIC, bus or interconnect, brick type, software or release, or other nomenclature. The accepted codenames are in the five tables below, from "Systems, boards and IP numbers" to "Software projects and release names". Every other name is under "Other names, by kind", after the L1 brick-type tables. Names the search turned up that are not SGI names are under "Searched and not accepted".
 
 ## How to read the tables
 
-**Rating** says how public the best source for a name is. A name found in several kinds of source gets its most public
-rating, and the other kinds are listed after "also".
+**Exposure** says how public the best source for a name is. A name found in several kinds of source gets its most public
+exposure, and the other kinds are listed after "also".
 
 - **PUBLIC**: printed by hardware or firmware (a PROM banner, a controller prompt), in a published manual, in public
   code (Linux, OpenBSD, NetBSD, and their SGI ports), on a public web page or in a public Usenet post.
@@ -20,7 +20,7 @@ rating, and the other kinds are listed after "also".
 - **SGI document with confidentiality banner**: a published SGI manual that prints an SGI Confidential banner. Cited by document number and page; its text is not copied.
 
 **Mapping** is what the name refers to. A "(?)" before a description marks a mapping that is unsure: one source, a
-source that calls itself a draft, or sources that disagree. "mapping unsure" in the rating column means every row for
+source that calls itself a draft, or sources that disagree. "mapping unsure" in the exposure column means every row for
 that name is unsure. Each disagreement was rechecked against more sources; the result, its grade and what stays open are under
 Conflicts and unsure mappings. Nothing was settled by guessing.
 
@@ -57,7 +57,7 @@ Conflicts and unsure mappings. Nothing was settled by guessing.
 | Searched and not accepted | 22 |
 
 Names that appear in two accepted tables (Eclipse is both a system and a graphics board) are counted once.
-By best rating, over all names and IP numbers: PUBLIC 319, SHIPPED 131, RESTRICTED 49, UNCLASSIFIED 28; 13 brick-type names rest on the L1 brick-type tables. 107 names and 10 IP numbers have only unsure mappings.
+By best exposure, over all names and IP numbers: PUBLIC 319, SHIPPED 131, RESTRICTED 49, UNCLASSIFIED 28; 13 brick-type names rest on the L1 brick-type tables. 107 names and 10 IP numbers have only unsure mappings.
 
 ## Systems, boards and IP numbers
 
@@ -65,7 +65,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 
 118 names.
 
-| Codename | What it names | IP or part | Sources | Rating |
+| Codename | What it names | IP or part | Sources | Exposure |
 |---|---|---|---|---|
 | IP1 | (?) Possibly IRIS 1000- and 2000-series (*) (Motorola 68k) Note: the Wiki marks IP1 as disputed | IP1 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table) | PUBLIC; mapping unsure |
 | IP2 | IRIS 2300T, 2400T, 2500T and 3000-series (Motorola 68020) | IP2 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table) | PUBLIC |
@@ -192,7 +192,7 @@ Graphics families, board names printed by `gfxinfo` and `hinv`, and shipped grap
 
 26 names.
 
-| Codename | What it names | IP or part | Sources | Rating |
+| Codename | What it names | IP or part | Sources | Exposure |
 |---|---|---|---|---|
 | Bali | unreleased graphics architecture hosted on SN0 (Origin 2000 and Onyx2): GFXBOARD=BALI product defs, its own GL command-interface headers (dated 1996-12 to 1997-12) and kernel headers; no driver, inventory id or shipped library<br>the "(aka ?)" in the product defs is an unfilled template slot; Kona is "aka HILO" in its sibling files, Bali has no alias in any source<br>(?) next generation after InfiniteReality, cancelled near tape-out: one anonymous 2024 public comment; plausible against the header dates, not shown by a document | IP27, IP30 | irix-657m-src (IRIX product build definitions, line 4)<br>irix-657m-src (IP30 PROM source (release census), line 270)<br>irix-657m-src (IP30 PROM source (release census), line 1012)<br>https://news.ycombinator.com/item?id=39946277 (comments 39947665 and 39950299) | PUBLIC (also RESTRICTED) |
 | BUZZ | (?) VPro and Odyssey graphics, part name in the chips repo Note: Chips page lists it in parentheses only | - | chips:COVERAGE.md:190@b807987 | UNCLASSIFIED; mapping unsure |
@@ -227,7 +227,7 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 
 10 names.
 
-| Codename | What it names | IP or part | Sources | Rating |
+| Codename | What it names | IP or part | Sources | Exposure |
 |---|---|---|---|---|
 | Arsenic | display back end ASIC of the O2: GBE revision 2 (chip ID 2; the original GBE is ID 1), "Distinguishes between GBE vs. Arsenic"<br>IP32 PROM images readme: "ARSENIC h/w have not been finalized" for the R12000 O2<br>shipped O2 video-format rules carry an Arsenic-specific dot-clock PLL limit<br>Visual Workstation 320 and 540 display back end (display signal, scan-out, HDTV 1080P); a register-for-register match of the GBE with the same identity word 0x666, so one design family with the O2 GBE; the part is GBE revision 2 or later (inferred)<br>Linux documentation: both models "are based around the Cobalt, Lithium, and Arsenic ASICs"<br>Tech Monitor, 1999-01-05: "The Arsenic chip handles generating the display signal for standard monitors and resolutions and the HDTV 1080P standard" | IP32 | irix-657m-src (PROM's standalone library source (CRIME graphics initialisation), line 188)<br>irix-657m-src (IP32 PROM source (image notes), line 37)<br>irix-media 6.5.30:usr/gfx/ucode/vfc/rules/O2_Board.def:142<br>linux:drivers/video/fbdev/Kconfig:456@db2ddb871435<br>linux:include/video/gbe.h:279@db2ddb871435<br>Tech Monitor (Computer Business Review), William Fellows, 1999-01-05, "SGI mixes Lithium, Cobalt, Arsenic in NT workstations" | PUBLIC (also SHIPPED, RESTRICTED) |
 | Bedrock | IP35 node controller widget 0xc110<br>SN1 node controller ASIC (Origin 300, Fuel, Origin 350, Origin 3000, Onyx 3000, Altix 3000 SN1)<br>SN1 node controller ASIC (Origin 300, Fuel, Origin 350, Origin 3000, Altix 3000)<br>Bedrock/L1 protocol name in the SN1 L1 driver<br>(?) name in the SN0 PROM flash writer and the L1 command list Note: unsure (a hardware or firmware name, role not stated) | IP27, IP35 | openbsd-sgi:sys/arch/sgi/xbow/xbowdevs:80@2df91d80c104<br>linux-mips:arch/ia64/sn/io/sn1/l1.c:14 (repo linux-sn1, revision not recorded)<br>firmware 6.5.30/l1.bin@135649<br>irix-657m-src (SN kernel flash-PROM code, line 809)<br>chips:COVERAGE.md:145@b807987 | PUBLIC (also SHIPPED, RESTRICTED, UNCLASSIFIED) |
@@ -246,7 +246,7 @@ Video, audio, compression, network and bus-adapter options, as IRIX prints them 
 
 6 names.
 
-| Codename | What it names | IP or part | Sources | Rating |
+| Codename | What it names | IP or part | Sources | Exposure |
 |---|---|---|---|---|
 | 7OF9 | flat panel adapter board and panel | - | irix-657m-src (`sys/invent.h`, line 574)<br>irix-media 6.5.30:sbin/stand/ide.IP32@676409 | SHIPPED (also RESTRICTED) |
 | Crosstown | cabled XIO link and its adapters (Origin 200 GIGAchannel adapter, Onyx2 Xtown-to-Ktown cable)<br>(?) Cable from the host crossbar to the Ktown board, 800 MB/s each way Note: Name used in one diagram; mapping to Ktown is the repo's | IP27, IP29 | SGI 007-3708-002 GIGAchannel guide; 007-3457-005<br>kona:README.md:32@1b1d2df<br>SGI HMM-408-B Illustrated Parts Catalog p.33 (030-0846-001 "O2K Crosstown (Xtown) Adapter", 030-1280-001 "O2K Crosstown B (Xtown) Adapter")<br>SGI 108-0177-001 pp.16, 32 (030-1280-001 is the host-side VME XIO board) | PUBLIC (also UNCLASSIFIED) |
@@ -261,7 +261,7 @@ IRIX release trees, machine tables and API projects. These are not hardware.
 
 8 names.
 
-| Codename | What it names | IP or part | Sources | Rating |
+| Codename | What it names | IP or part | Sources | Exposure |
 |---|---|---|---|---|
 | BONSAI | IP32 debugcard (Bonsai debugcard v2.4 base)<br>IRIX release machine table (machtable.BONSAI)<br>build tree name in the Moosehead generated file (isms/bonsai) | IP32 | irix-657m-src (IP32 PROM source (debug-card memory ECC test), line 410)<br>irix-657m-src (IRIX machine-type table, line 24)<br>irix-657m-src (IRIX programming book notes, line 146)<br>irix-657m-src (IP32 kernel VICE copy code, line 28) | RESTRICTED |
 | Cypress | the IRIX 4.0 release (COFF era, 1991), its source tree and the machines that ran it; Sherwood was the next release<br>a 1991 post quotes "cypress, aka IRIX 4.0" in an SGI engineer's reply; IRIX 4.0.x is COFF with static shared libraries | - | usenet <88849@sgi.sgi.com> (Vernon Schryver, SGI, 1991-03-05, quoting the poster)<br>usenet <1991Aug22.151818.23561@odin.corp.sgi.com> (SGI ESD Product Marketing, 1991-08-22)<br>irix-657m-src (spell command build file, line 17)<br>irix-657m-src (acceptance-test command source, line 991) | PUBLIC (also RESTRICTED) |
@@ -333,7 +333,7 @@ Every name that is not an accepted codename and not an IP number, grouped by kin
 
 Platform and architecture names: the SN generations (SN0, SN1, SN2 and the IRIX run-time names SN10 to SN12), build macros and kernel platform tags, and the marketing architecture names. They name a generation of machines or a software platform, not one product.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | NUMAflex, NUMA 3 | the modular-brick approach of the Origin 300 and 3000 ("NUMAflex modular computing", SGI press 2001) and "the SGI NUMA 3 architecture" built on the Bedrock chip | library cache press/sgi-origin-300-2001.html<br>library cache sn1sn2/origin3000-family-reference-guide.pdf | PUBLIC |
 | RACER | IP30 kernel product defs (R10000 MP) and SpeedRacer kernel dir<br>graphics subgroup on Octane rows | irix-657m-src (IRIX product build definitions, line 2)<br>irix-657m-src (IP30 kernel code)<br>irix-657m-src (Diskless Administration Guide, chapter 4, line 151)<br>irix-media 6.5.30:sbin/stand/symmon.IP30@219167 | SHIPPED (also RESTRICTED) |
@@ -353,7 +353,7 @@ Platform and architecture names: the SN generations (SN0, SN1, SN2 and the IRIX 
 
 Retail and marketing names, as sold or as hinv prints them. A product that also has a codename is listed under its codename in the accepted tables above.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | 1600SW | SGI 1600SW flat panel display (7OF9 is its codename) | see the 7OF9 row | SHIPPED (also RESTRICTED) |
 | Altix 330 | SGI Altix 330 (SHub 1) | see the SHub 1 row | PUBLIC (also UNCLASSIFIED) |
@@ -454,7 +454,7 @@ Retail and marketing names, as sold or as hinv prints them. A product that also 
 
 Names that hinv, gfxinfo, a PROM table or the L1 print for a board, option, controller or part, and the directory and tag names that go with them. They label parts; they are not project names.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | BaseIO | Origin 200 and 2000 base I/O board (IOC3 and a third-party ISP1040); the IP30 and IP35 base I/O boards share the name<br>hinv "Origin 200 base I/O, module %s slot %d" | irix-media 6.5.30:sbin/hinv@54848<br>chips:COVERAGE.md:135@b807987 | SHIPPED (also UNCLASSIFIED) |
 | CG2 | composite video and genlock board | irix-657m-src (`sys/invent.h`, line 308) | RESTRICTED |
@@ -559,7 +559,7 @@ Names that hinv, gfxinfo, a PROM table or the L1 print for a board, option, cont
 
 Plain functional names of chips, ASICs and their blocks, taken from drivers, software and published documents. They are part names, not project names. A chip with its own project name, such as Bedrock, is an accepted codename.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | AV1 / AV2 | (?) O2 video option chip names; no source found Note: origin of the names unknown | chips:COVERAGE.md:181@b807987 | UNCLASSIFIED; mapping unsure |
 | BAU | (?) UV hub sub-block (broadcast assist unit); Linux x86 UV BAU code located, not read | chips:COVERAGE.md:165@b807987 | UNCLASSIFIED; mapping unsure |
@@ -652,7 +652,7 @@ Plain functional names of chips, ASICs and their blocks, taken from drivers, sof
 
 Bus, link and interconnect names.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | CrayLink | Origin 2000 router ("CrayLink"; the router and metarouter), later called NUMAlink | chips:COVERAGE.md:121@b807987 | UNCLASSIFIED |
 | Crosstalk | XIO link protocol, widgets and fabric (also written XTalk)<br>Linux xtalk.h: "platform-independent crosstalk interface, derived from IRIX" | linux:arch/mips/include/asm/xtalk/xtalk.h:6@db2ddb871435<br>chips:COVERAGE.md:126@b807987 | PUBLIC (also UNCLASSIFIED) |
@@ -673,7 +673,7 @@ Bus, link and interconnect names.
 
 L1 brick-type labels and brick names. The letter tables under L1 brick types give each letter.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | 2UPX | L1 prints "2UPX" (type E); the IRIX host folds E to PX. SGI update guides name the same hardware "PX2U brick" (007-4576-005 bug 893529), "2UPX bricks" (007-4576-011 bug 929252), "Origin 350 expansion bricks" (007-4576-009) and "0350 pcix expansion brick" (007-4576-012 bug 933473); inferred that type E is the Origin 350 PCI-X expansion brick | firmware 6.5.30/l1.bin@398828<br>SGI 007-4576-005, 007-4576-009, 007-4576-011, 007-4576-012 (L1 Firmware, Bugs Addressed)<br>irix-media 6.5.30:usr/cpu/sysgen/IP35boot/l1_command.o (letter fold, per sysco personalities.md:91) | PUBLIC; mapping unsure |
 | 1932 Chassis | (?) L1 prints "1932 Chassis" (type ,); the IP63 and IP69 C-brick labels carry the same chassis name; product not stated by the firmware | firmware 6.5.30/l1.bin@4206904 | PUBLIC; mapping unsure |
@@ -724,7 +724,7 @@ L1 brick-type labels and brick names. The letter tables under L1 brick types giv
 
 Software projects and release lines that are not codenames.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | Cosmo3D | SGI scene-graph toolkit (Cosmo3D/Optimizer), named with OpenGL++ and Inventor | usenet <3810991F.D117157A@ExpertCity.com> (SGI source, 1999) | PUBLIC |
 | IRIX | SGI's UNIX operating system | see the Cypress row | PUBLIC (also RESTRICTED) |
@@ -739,7 +739,7 @@ Software projects and release lines that are not codenames.
 
 Short names the topology script and the L1 print, initials, and a part label. They are neither products nor parts.
 
-| Name | What it names | Sources | Rating |
+| Name | What it names | Sources | Exposure |
 |---|---|---|---|
 | ChiServ, ChiWS, ChiBlade, ChiE, RMWS, CG, CGN | the L1's own names for the Chimera types 7, 9, 8, E, Q, V and 0 ("ChiServ Type set" and the like); ChiE is read as the E brick (SGI notes call it "e-bricks"), inferred | firmware 6.5.30/l1.bin@2361645<br>firmware 6.5.30/l1.bin@2361712<br>firmware 6.5.30/l1.bin@2361734<br>firmware 6.5.30/l1.bin@2361775<br>SGI 007-4576-009 (bug 917154) | SHIPPED (also PUBLIC) |
 | MPX | (?) topology script name for IP53/59_0CPU plus a 2U brick | irix-media 6.5.30:usr/sbin/topology@3901 | SHIPPED; mapping unsure |
@@ -972,7 +972,7 @@ chips-repo row that listed an Everest memory-bus ASIC set (CC, A, D, EPC) whose 
 
 22 names.
 
-| Name | What it names | IP or part | Sources | Rating |
+| Name | What it names | IP or part | Sources | Exposure |
 |---|---|---|---|---|
 | EPICURUS | the only use is "report bugs to Epicurus" in the usage text of an IP30 debug tool: a contact, not the name of a product, board or chip | IP30 | irix-657m-src (standalone diagnostic source (IP30 register tool), line 75) | not accepted (RESTRICTED source) |
 | SABLE | only a build flag (ifdef SABLE) in the SN0 flash tool and a directory under the IP30 PROM tree; the source does not say what it names | IP30, SN0 | irix-657m-src (flash-update command source for the SN0 Hub flash, line 332)<br>irix-657m-src (IP30 PROM source (simulator configuration)) | not accepted (RESTRICTED source) |

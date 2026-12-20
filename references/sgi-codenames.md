@@ -1,7 +1,7 @@
 # SGI names
 
 Every name SGI used for its systems, boards, chips, graphics and software, one row each, flagged by kind. (unsure) marks a mapping that rests on one source or on sources that disagree.
-Sources and ratings for every name: [sgi-codenames-sources.md](sgi-codenames-sources.md).
+Sources and exposure for every name: [sgi-codenames-sources.md](sgi-codenames-sources.md).
 
 ## IP numbers
 

@@ -80,9 +80,9 @@ Register access sites: 1281 found, 1258 resolved to an offset and 23 (1.8%) unre
 
 A coverage audit of the SGI-designed ASICs and option-board chips in this repository, dated 2026-11-15 and grouped by machine family.
 
-Grades:
+Coverage levels:
 
-- **full**: a register map with fields, plus a reviewed spec. No row reaches this grade.
+- **full**: a register map with fields, plus a reviewed spec. No row reaches this level.
 - **partial**: a register map or page exists, with gaps in fields, reset values or coverage.
 - **stub**: a page or contract with little or no register content.
 - **missing**: no unit, page or register map in this repository.
@@ -92,7 +92,7 @@ Grades:
 
 ### Indigo, Indy and Indigo2
 
-| ASIC | Products | Chips unit(s) | Grade | What is missing | Public evidence |
+| ASIC | Products | Chips unit(s) | Coverage | What is missing | Public evidence |
 |---|---|---|---|---|---|
 | HPC1 / HPC1.5 controller | Indigo R3000 (IP12), Indigo R4000 (IP20) | devices/hollywood-dsp (DSP block only) | partial | No controller register map or page; only the DSP block is described, from shipped headers with no binary confirmation. | Shipped 6.5.22 developer headers (IP20 board header, HPC1 controller header, driver private header); hinv type string. |
 | HPC3 (GIO64 peripheral controller) | Indy (IP22), Indigo2 expansion, Challenge M | devices/hpc3_enet (Ethernet DMA channels) | partial | SCSI and PBUS channels, GIO64 parity and bus-error reporting, and FIFO RAM are not covered. | HPC3 Chip Specification rev 1.4 (cited, not in the spec index); Linux sgiseeq.c and hpc3.h; NetBSD if_sq.c; OpenBSD if_sq.c; IRIX base driver object. |
@@ -114,7 +114,7 @@ Grades:
 
 ### Challenge, Onyx and Power Challenge
 
-| ASIC | Products | Chips unit(s) | Grade | What is missing | Public evidence |
+| ASIC | Products | Chips unit(s) | Coverage | What is missing | Public evidence |
 |---|---|---|---|---|---|
 | HIO / HIO+ mezzanine bus and HIPPI-Serial, FDDI adapters | Challenge, Power Challenge, Onyx (IO4 mezzanine) | none | missing | No page; the mezzanine carries most Challenge I/O (SCSI, Ethernet, HIPPI, FDDI); unsure whether SGI-designed. | None found; from memory. |
 | CC (Everest/Challenge memory-bus ASIC) | Crimson, Challenge, Power Challenge | none | missing | No unit, register map or prose; role and expansion come from the brief, unverified. | Chips interconnect naming note; IRIX base kernel directories for IP19, IP21 and IP25. Public-manual searches found nothing, which is not proof of absence. |
@@ -131,7 +131,7 @@ Grades:
 
 ### Octane, Origin 200/2000 and Onyx2
 
-| ASIC | Products | Chips unit(s) | Grade | What is missing | Public evidence |
+| ASIC | Products | Chips unit(s) | Coverage | What is missing | Public evidence |
 |---|---|---|---|---|---|
 | SPIDER (Origin 2000 router) | Origin 200 (via cable), Origin 2000, Onyx2 | devices/router_origin2000 and devices/router (under the CrayLink name only) | unsure | The chip's own name is not in the audit; once confirmed, add it as an alias of the CrayLink row. | Recall of public Linux router header naming; not checked. |
 | Hub (IP27 node controller) | Origin 200, Origin 2000, Onyx2 | devices/hub (core, with PI, MD, NI and windows sub-units) | partial | No specification held; reset values and access types not established; Hub2 range unknown. | Linux SN0 headers (hubpi.h, hubmd.h, hubio.h, hubni.h, addrs.h); OpenBSD hub.h; SGI manuals 007-3439-002 and 007-3410-001 (cited, not read); IRIX 6.5.30 IP27 kernel and PROM census (software expectation). |
@@ -153,7 +153,7 @@ Grades:
 
 ### Origin 300/3000, Onyx 3000, Altix and Prism
 
-| ASIC | Products | Chips unit(s) | Grade | What is missing | Public evidence |
+| ASIC | Products | Chips unit(s) | Coverage | What is missing | Public evidence |
 |---|---|---|---|---|---|
 | XBridge (Origin 300/3000 I/O bridge) | Origin 300, Origin 3000, Onyx 300, Onyx 3000 | devices/bridge (registers.xbridge.toml) | partial | No register fields; the XBridge specification's address map is transcribed and lists every register the code reaches (offsets compared, access types are not); reset values unknown. | OpenBSD xbridge.c and xbridgereg.h; Linux ia64 xbridge headers (history); IRIX IP35 xbridge.o (software expectation); SGI manual 007-4240-002. |
 | Bridge and XBridge (Origin 3000 I/O bricks) | Origin 3000 P-brick and X-brick, Origin 300 XBridge | devices/bridge (spec-backed) | partial | The census is compared with both specifications' address maps and every register the code reaches is listed there; field layouts are not checked against them, so this grade rests on binaries and public drivers, as for the Bridge page. | Linux SN1 and PCI bridge headers; OpenBSD xbridge headers. |
@@ -183,7 +183,7 @@ Grades:
 
 ### O2 and Visual Workstation
 
-| ASIC | Products | Chips unit(s) | Grade | What is missing | Public evidence |
+| ASIC | Products | Chips unit(s) | Coverage | What is missing | Public evidence |
 |---|---|---|---|---|---|
 | CRIME (memory controller and CPU interface; graphics engine excluded) | O2 (IP32), R10000, R12000 and R5000 O2 systems | devices/crime (README, census; the register map is in the crime repository) | partial | No registers.toml and no per-field layouts for most registers; reset values deferred to the CRIME graphics repository, which owns the rendering engine; some status-location and bit questions unresolved. | CRIME 1.5 Specification rev 0.3 (register map transcribed); Linux crime.c and asm/ip32/crime.h; NetBSD crime.c and crimereg.h; IRIX kernel, PROM and diagnostic objects (software expectation). |
 | MACE (O2 I/O ASIC) | O2 (IP32) | devices/mace (README, census) and one unit per block, devices/mace_* (12 units, registers, fields, resets), with devices/ad1843 | partial | Field tables and resets are the specification's, merged with the census; the external ISA and UART blocks have no specification register table; no independent review. Naming is unsettled: some sources call MACE the Moosehead I/O ASIC. | MACE I/O ASIC Specification chip revision 2.0 (1996; register tables transcribed); Linux mace.h, ip32-platform.c, maceps2.c and rtc-ds1685.c; NetBSD sgimips mace drivers and macereg.h. |
@@ -199,7 +199,7 @@ Grades:
 
 ### Graphics, video, audio and option boards
 
-| ASIC | Products | Chips unit(s) | Grade | What is missing | Public evidence |
+| ASIC | Products | Chips unit(s) | Coverage | What is missing | Public evidence |
 |---|---|---|---|---|---|
 | Express (GE7, RE3, VC1, XMAP5) | Express and Onyx RE family (unsure) | none | elsewhere | Owned by the Express graphics repository; nothing here. | One progress note located; no SGI document. |
 | IMPACT (HQ3, HQ4, GE11, RA, RSS, PP, MGRAS) | Indigo2 IMPACT, Octane ImpactSR | none | elsewhere | Owned by the IMPACT graphics repository; RA and RSS not identified in this audit. | IMPACT programmer guides 007-2917-001, 007-3182-003, 007-3278-001 and 007-3301-001 (listed, restricted, not read). |
@@ -221,9 +221,9 @@ Grades:
 | XIO and PCI option boards with no SGI ASIC of their own (MENET, MSCSI, PCI shoebox, PCI shoehorn, Octane PCI module, Cad Duo, dual-serial PCI card) | Origin 2000, Onyx2, Octane, Octane2, Origin 200 | board pages (45 to 104 lines each) | partial | Board pages only; most are drafts not independently reviewed; no register contract of their own; these are boards, not ASICs. | Board PROM classifier and IRIX and PROM strings (cited). |
 | Cosmo / Cosmo2 video compression boards (C-Cube JPEG with SGI interface ASICs) | Indigo2 IMPACT, Octane, Onyx2 XIO | none | missing | No row for this option board; unsure whether any SGI ASIC, as opposed to third-party silicon, sits on it. | None found; from memory. |
 
-### Counts by grade
+### Counts by coverage level
 
-| Grade | Rows |
+| Coverage | Rows |
 |---|---|
 | full | 0 |
 | partial | 40 |
