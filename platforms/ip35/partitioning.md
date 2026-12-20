@@ -174,15 +174,12 @@ are established unless marked.
 | For each hub with ID *P* inside the reset space, the fence step writes that hub's NI reset enable (`0x680010`, through the remote hub window for a remote hub): 1 when the hub's link mark is clear, 0 when it is set. | established. The NI page's statement that this write is 0 on one node agrees: an unconnected port sets the mark |
 | On the two-C-brick topology below (A in partition 1 at R-brick port 2, B in partition 2 at port 3, ports 1 and 4 to 8 uncabled): partition 1 fences the R-brick with *F* = `0xfd`, so its protection configuration bits 7:0 and all eight reset masks end at `0x02`; partition 2 does not write the R-brick's fence registers; hub A's reset enable ends 1, hub B's 0. | inferred by applying the rules above; not observed on a model or a machine |
 
-### Reset enable and a hub outside the reset space: PROM reading (2026-11-03)
+### Reset enable and a hub outside the reset space
 
-Added from a second disassembly of the stock IP35 PROM 6.210 payload (SHA-256
-`554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`), read for
-the questions "which hubs keep their NI reset enable at 1 or 0" and "what does
-discovery do with a CPU-bearing hub outside the reset space whose partition ID
-is 0". Addresses are PROM listing addresses without the
-`0xc000000000000000` prefix. Nothing here was run; the rows above stay as
-written, and where a row below sharpens one it says so.
+Which hubs keep their NI reset enable at 1 or 0, and what discovery does with a CPU-bearing hub outside the reset
+space whose partition ID is 0, from a disassembly of the stock IP35 PROM 6.210 payload (SHA-256
+`554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`). Addresses are PROM listing addresses without the
+`0xc000000000000000` prefix. Nothing here was run.
 
 | Fact | Grade |
 |---|---|
@@ -652,7 +649,7 @@ The assertion text and line sit in the kernel's exception code; the failing chec
 
 From the code and not from hardware: a network link that drops after boot ends the IRIX 6.5.30 IP35 kernel in a fatal NUMAlink error unless the hub's NI error word has bit 52 ("link reset") set and reset enable `0x680010` reads zero. The hubs that survive a partition reset are the ones whose enable the PROM left at 0, so a link reset on purpose has to leave bit 52 of the survivors' NI error words set with their enables still 0, and what a read of the port error clear word does to the interrupt it asserted is part of the network interface contract. Whether the real hardware latches bit 52 on a reset the enable refuses is unknown; the tolerated rule only shows that IRIX expects it.
 
-### A partitioning kernel and a link that fails after boot (2026-11-07)
+### A partitioning kernel and a link that fails after boot
 
 Read from the IRIX 6.5.30 IP35 kernel image (SHA-256
 `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa`) and the
@@ -721,10 +718,10 @@ good must not be addressed by anything but registered pages. The stub-kernel
 rules in the previous subsection still decide what an unpartitioned guest
 survives.
 
-### A running node and a peer that restarts and renumbers (2026-11-07)
+### A running node and a peer that restarts and renumbers
 
-Same images. The question is what IRIX does when the numbering around it
-changes while it runs.
+From the same images: what IRIX does when the numbering around it changes while
+it runs.
 
 | Fact | Grade |
 |---|---|
@@ -786,7 +783,7 @@ A C-brick whose I/O brick is off produces a KLCONFIG with no crossbow board only
 | LLAddr `0x0ead0030` as a restart request | Only an analogy with local block scratch 2's encoding. | the code that reads LLAddr back after the conflict path |
 | What a rack L2 answers to the kernel's `p <p> pwr d` and whether any kernel path ends the halt loop other than power loss | The loop, destination words and the router-count rule are read; the reply is not used by the kernel. | an L2 capture or the L2 firmware's command handler |
 | Whether a router that accepts a warm reset keeps its permit and reset-mask registers | The router page models a full reset (model policy, not a hardware fact); the PROM redoes the fences each boot. | the router ASIC specification or a register read after a port reset on a machine (named only) |
-| What a running Origin 3200 C-brick does when its restarting peer's PROM posts a NASID into its scratch 1 and renumbers around it | The restarting PROM keeps the running hub in its table with partition ID 0, outside the reset space, and runs NASID calculation and distribution over it (reset-enable section above). IRIX side, read 2026-11-07: the kernel never reads scratch 1, reads its own number live from the identity word and keeps boot-time NASID tables (the renumbering subsection above). Whether the numbers agree depends on which brick was master at power-on. | whether the restarting PROM writes a running hub's identity word, not only its scratch 1 (a PROM trace of the distribution step against a hub that is not in reset, or a model run that resets one C-brick under a running guest; neither done) |
+| What a running Origin 3200 C-brick does when its restarting peer's PROM posts a NASID into its scratch 1 and renumbers around it | The restarting PROM keeps the running hub in its table with partition ID 0, outside the reset space, and runs NASID calculation and distribution over it (reset-enable section above). IRIX side: the kernel never reads scratch 1, reads its own number live from the identity word and keeps boot-time NASID tables (the renumbering subsection above). Whether the numbers agree depends on which brick was master at power-on. | whether the restarting PROM writes a running hub's identity word, not only its scratch 1 (a PROM trace of the distribution step against a hub that is not in reset, or a model run that resets one C-brick under a running guest; neither done) |
 | Whether real hardware accepts a restart of one C-brick of an unpartitioned pair while the other runs | The PROM path above runs to completion in the listing; no source read says the configuration is supported, and the L2 page records the L2 `reset` as acting on a whole partition. | a service guide statement or an L2/L1 reading of what `reset` on one brick of a pair does; the architecture guide only says the L1 link propagates resets between the pair |
 | What the PROM expects from hub offsets `0x8000` and `0xc000` of the processor interface (a model run logged hundreds of thousands of reads and eight writes of 1 to each while the PROM's slave processors sat in their wait loop) | The processor interface sheet and the published SN1 and SN0 `hubpi.h` headers name no register at either offset; the headers' only `0x8000` is an error-bit mask. The log shows polling reads and one write of 1 per processor. | the PROM's slave-loop code, found by tracing the program counter of those reads; a different unit's offset reached through the interface window is also possible |
 | Why the time-of-day stall lasts as long as it does, and why a halted kernel touches an address at or above `0xc0000fbe00000000` with a zero per-processor word | See the time-of-day and assertion subsections. | a trace of `time()` results in the stalled `init`; the kernel's run-time values of those two words in the halted kernel |
@@ -794,7 +791,7 @@ A C-brick whose I/O brick is off produces a KLCONFIG with no crossbow board only
 | What the kernel does when a kernel read of a dead crossbow's registers fails | The attach and presence-check reads have no guard; the I/O handler logs and continues; the bus-error classifier was not followed. | the classifier's branch for a kernel-mode uncached read error, or a run with a dead crossbow in KLCONFIG |
 | Whether a read of NI port error clear deasserts the NI error interrupt (processor-interface pending 1 bit 62) after a tolerated link reset, given that the handler and dispatch write nothing else and no storm guard was found | Public header access classes (read-to-clear; pending 1 bit 62 only reflects the NI); the kernel's handler and dispatch actions, read from the image. Inferred, not measured. | a Bedrock NI and processor-interface specification, or a trace of a real node taking a link reset |
 | Whether NI port error bit 52 latches when a link reset is refused because reset enable is 0, and whether the surviving hub's NI port status bit 1 drops, and for how long, while the other end resets | The kernel tolerates bit 52 with the enable 0 and accepts status bits 1:0 both zero in that situation; it polls bit 1 for up to 1,000 times 200 microseconds only on an image with a positive partition number, which the held kernel never has. Inferred IRIX expectation; hardware behaviour unknown. | a two-node trace with the enable cleared on one node |
-| What a partitioning IRIX build does in the link-error handler | Read 2026-11-07 (partitioning subsection above): with a partition number from 1 to 63 any NI error bit in 52:24 is tolerated after a wait of up to 200 ms; liveness of the peer is a separate heartbeat poll. | the hardware effect of that wait (NI status bit 1 behaviour on a real partition reset), and a linked partitioning kernel to confirm the object's behaviour in place |
+| What a partitioning IRIX build does in the link-error handler | From the partitioning subsection above: with a partition number from 1 to 63 any NI error bit in 52:24 is tolerated after a wait of up to 200 ms; liveness of the peer is a separate heartbeat poll. | the hardware effect of that wait (NI status bit 1 behaviour on a real partition reset), and a linked partitioning kernel to confirm the object's behaviour in place |
 | What re-runs peer discovery or re-admits a torn-down partition in a partitioning build | The discovery pass is started once from initialisation; no other caller of it or of the probe was found in the partitioning object. | the messaging object's activation path and the function-pointer calls into the partitioning object, or a run that resets a peer partition and brings it back |
 | What each answer value of the cross-partition bus-error handler makes the classifier do | The handler returns 0 to 3; the classifier's use was not followed. | the classifier's branches after the call |
 | What the PROM does after electing a partition master that has no base I/O | The election prints a warning; the continuation was not followed. | disassembly of the code after the warning, or a run with a C-brick that has no I-brick |
