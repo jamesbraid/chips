@@ -103,8 +103,7 @@ Writes in bank 2:
   `check_carrier` (0xca8), all by clearing then restoring the stored byte. Software expectation (what IRIX writes).
 - 4: configuration. NetBSD's header gives the positions: bit 0 ignore the last four address bits, 1 auto-pad to 60 bytes,
   2 no preamble, 3 do not receive own frames, 4 no CRC, 5 AutoDUPLEX (ignore carrier), 6 write the CRC to the FIFO, 7 fast
-  receive discard (**inferred**: one public header that says it follows the 80C03 data sheet; this page's earlier
-  statement that no positions are given was wrong). No Indy driver writes it, so no running software confirms them.
+  receive discard (**inferred**: one public header that says it follows the 80C03 data sheet). No Indy driver writes it, so no running software confirms them.
 
 ## How the IRIX ec driver uses it on the Indigo (receive path and re-initialisation)
 

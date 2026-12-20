@@ -167,8 +167,8 @@ setup). Established:
 Built from a project tree named for the Lithium ASIC (the debug strings carry the source paths `Src_SGI_Driver\Lithium\...`,
 and a commercial driver-kit banner of 1996-97) with IOCTL names that mention a PCILynx-style isochronous engine
 (`IOCTL_LYNX_ISO_*`). It does not look the device up on PCI: its physical base address, size and interrupt come from its
-own registry key (the error text "information needed to start device is missing from the registry"), so the hardware's
-identity is not in the driver. Superseded by [ieee1394.md](ieee1394.md): the driver does map a fixed window, physical `0xfe000000` (`0x22b07`), with one Cobalt interrupt
+own registry key (the error text "information needed to start device is missing from the registry"), so the driver does not itself name the part.
+[ieee1394.md](ieee1394.md) reads the rest: the driver does map a fixed window, physical `0xfe000000` (`0x22b07`), with one Cobalt interrupt
 (entry 20), so the link is on board and is not a PCI or OHCI part; the register use is read there. `RadDVDev.sys` and its libraries are a DV camera layer above it.
 
 ## Analogue video option: `sgijack.sys` 5.2.2 ("Jack Video Interface")

@@ -149,7 +149,7 @@ bytes.
   uncached RAM copy is 0x1fc6a9e4; each helper that writes a TLB entry runs its privileged instructions from the KSEG1
   alias of its own flash address (hops at 0x1fc05d0c, 0x1fc05d88, 0x1fc05e04), so flash is fetched through ckseg1 after
   bank 0 is enabled. **E** for the code. The PROM's code table carries a "256 MB dimm bank not supported on IP27 node
-  boards." record (code 0x2f), but no site found raises it, and the string the old reading took for its test (0x1fc51924) is a router-port
+  boards." record (code 0x2f), but no site found raises it, and the string at 0x1fc51924, which could be taken for its test, is a router-port
   error text ([IP35 reset window](../questions/ip35-reset-window.md)); so nothing here bounds bank 0 at 512 MB, and whether
   it covers 0x1fc00000 is **U** (it depends on the bank size). Whether memory over the flash range stops flash answering a
   ckseg1 fetch is **U**: the bound above does not settle it. The [IP35 memory-config page](ip35/prom-md-config.md) has the write sequence; the word is

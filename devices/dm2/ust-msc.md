@@ -101,7 +101,7 @@ The library does not repair duplicates. `checkForSequenceLost` (D 0x4129b0, L 0x
 - **Arithmetic.** One 525-line frame is 858 samples per line times 525 lines at 13.5 MHz: 450,450 / 13,500,000 s = 1001/30000 s = 33.366667 ms, so 33,366,667 ns (rounded), two fields of 16,683,333 ns each. This is the frame period of the row at L 0x41c6d0 ([timing note](pipes-timing.md) section 6, "525": 858, 525, 13.5 MHz). The default 33,370,000 is that value rounded to 10 µs; the difference is 3,333 ns, inside the 8,000 ns tolerance, and a UST step of exactly 33,366,667 passes. The tolerance is in nanoseconds (**I**: the unit follows from the default's size and the units of the event's `ust`; `check_ustmsc` itself does no unit conversion).
 - **I: why 2.** The library's expected step for INTERLEAVED interlaced paths is 2 (section 3), the raster block carries `msc_increment` 2 for it, and a frame spans two F_INTR entries.
 
-## 5. Statements in other DM2 pages that this page supersedes
+## 5. Where this page differs from the other DM2 pages
 
 - [Interrupt note](interrupts-status.md) section 5 and the pipe 0 / pipe 1 table in section 4: status-entry word 0 and pipe + 0xab0/0xab8 are **not** an MSC; they are the board counter that becomes UST (section 2 here). The "device MSC" strings in the driver name the field counter at pipe + 0xaa0.
 - [Interrupt note](interrupts-status.md) section 6.2, the 0x100 payload: the conversion is `ust_to_nano(12 * E + board->0x30)`, not an index into a table at board + 0x30 (K30 0x35590 to 0x355fc, same arithmetic as section 2 here).

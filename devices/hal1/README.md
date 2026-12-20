@@ -147,35 +147,20 @@ The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revis
 
 The service parts lists for the R3000 board name two audio gate arrays, HAL1 (a programmed part, first assembly only) and AUD1 (every later R3000 assembly and the R4000 board); **inferred** that revision 3 is HAL1 and 10 AUD1 ([board revisions](../../platforms/ip12/board-revisions.md)).
 
-## Evidence check: PROM tables and audio diagnostic
+## What the PROM tables and the audio diagnostic show
 
-Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its
-host-side test source, and the manual. Not re-checked then: the PROM's tune player and the DSP diagnostic's remaining DSP-side tests; the IRIX microcode's stores were read later (see "What the production microcode adds").
+The two PROM builds carry identical tables, decoded by hand against the DSP56001 manual and compared with the public audio diagnostic, its host-side test source and the manual. Every port B word in the PROM table matches the file's list: registers 6, 2, 9, 10 and 12 written with `0x00`, `0x01`, `0x00`, `0x8d` and `0x00`, and the read word with index 5. A register write is three stores with the strobe on bit 14, and a read word has bit 13 low. The direction values are `0x7fff` and `0x7f00`, the presence test is word 1 bit 7, and the SSI constants are `0x6000`, `0x3100` and `0x01f8`.
 
-Confirmed: the two tables are identical; every port B word in the PROM table is as the file lists (registers 6, 2, 9, 10, 12 with
-`0x00`, `0x01`, `0x00`, `0x8d`, `0x00`, the read word with index 5); the three-store write triple with the strobe on bit 14 and the read word
-with bit 13 low; the direction values `0x7fff` and `0x7f00`; the presence test (word 1 bit 7); SSI `0x6000`, `0x3100`, `0x01f8`; index 5 against 7.
+- The status polarity is active low: a pending source reads 0, from the five masked tests in the diagnostic (inferred).
+- The transmit and receive control rate fields follow the code layout in the host-side test source, so the PROM's `0x8d` is the AES clock source with the transmitter started.
+- Interrupt enable bit 4 has no support in any shipped program; only the diagnostic sets it.
+- The calibrate stores to registers 0 and 1 and the operating-mode write are in the diagnostic.
+- Of the public diagnostics, only the audio diagnostic touches HAL1.
+- The revision value comes from one `hinv` capture, revision 3, on the same board family.
 
-Corrected: interrupt status polarity (reads 0 when pending, from the five masked tests; regraded inferred); the transmit and receive control
-rate fields (re-cut to the code layout in the host-side test source, so the PROM's `0x8d` is AES clock source and go); interrupt enable bit 4
-(no support); two missing facts (the calibrate stores to registers 0 and 1, the operating mode write); the basis of each fact now named; the
-revision value note (one hinv capture, revision 3, from the same board family). The page's description of the diagnostics as two sources of
-register facts was wrong: only the audio diagnostic touches HAL1.
+Register 5 against 7 stays open: the DSP instruction reads index 5 while the diagnostic's index 7 is the interrupt enable. The status polarity, enable bit 4 and everything about registers 0, 1, 3, 7, 8 and 11 rest on the public diagnostic. The shipped microcode agrees on the status read and write sense and the enable sense, and writes registers 0, 1, 7, 8 and 11 itself; bit 4 and the receive data order rest on the diagnostic alone. The microcode's own traffic is on [the microcode page](../../platforms/ip20/audio-microcode.md): the register 5 read at start-up is discarded, the start-up polls (status bit 2, then bit 3) are unbounded and independent of the clock rate (internal 48 kHz source), register 7 bit 4 is never set and the soft interrupt is never raised, and the rate fields of registers 9 and 10 match the shipped header's macros with the 2/3 scaling applied before the divide (44.1 kHz is `0x05`).
 
-Graded then: the register 5 versus 7 disagreement stays open; the status polarity, the enable bit 4, and everything about registers 0, 1, 3, 7, 8, 11
-rested on one public diagnostic and no shipped binary. The shipped microcode has since agreed on the status read and write sense and the enable sense, and writes registers 0, 1, 7, 8 and 11 itself; bit 4 and the receive data order still rest on the diagnostic alone.
-
-## Follow-up (2026-11-26)
-
-Re-read the whole of `hdsp.lod` for HAL1 traffic. New facts: the register 5 read at start-up is discarded; the start-up polls (status bit 2, then bit 3) are unbounded and independent of the clock rate (internal 48 kHz source); register 7 bit 4 is never set and the
-soft interrupt is never raised; the rate fields of registers 9 and 10 match the shipped header's macros, with the 2/3 scaling applied before the divide, and 44.1 kHz is `0x05`. Grades are unchanged (inferred for the meaning of each value). Details, with the code addresses, are on
-[the microcode page](../../platforms/ip20/audio-microcode.md).
-
-## Follow-up (2026-11-26, chime rate)
-
-Decoded the tune data in both PROMs: the notes are equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat (about 1.47 semitones) at 44.1 kHz, so the tune was written for 48 kHz (software expectation; see [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)).
-A chime pitch of 284.9 Hz reported from a model run was a WAV read at the wrong rate (the file is 44,100 Hz); read at its own rate it shows 261.8, 329.7, 392.3 and 523.5 Hz. The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver), re-checked against the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (software expectation). The clock source 3 delivers with no digital input and the sense of bit 7 stay **unknown**
-([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)).
+The chime tune in both PROMs is equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat at 44.1 kHz, so it was written for 48 kHz (software expectation; [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)). The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver) by the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (software expectation). What clock source 3 delivers with no digital input, and the sense of bit 7, stay **unknown** ([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)).
 
 ## Reset values
 

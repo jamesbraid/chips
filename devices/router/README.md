@@ -75,7 +75,7 @@ Census: [census/](census/) (`census.tsv`, `census-sites.tsv`, `call-sites.tsv`, 
 
 ## Global registers (IP27 build)
 
-Roles and names here are corrected by [the IRIX register description](#ip27-reading-superseded-by-the-vector-register-table); where a row and that section differ, that section governs.
+Roles and names here are call-census readings; [the IRIX register description](#ip27-roles-from-the-vector-register-table) names more, and where a row and that section differ, that section governs.
 
 | number | name | access | routines | what the code does | grade |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Roles and names here are corrected by [the IRIX register description](#ip27-read
 
 ## Per-port registers (offset from the port base)
 
-The IP27 column's roles are corrected by [the IRIX register description](#ip27-reading-superseded-by-the-vector-register-table) (`+0x8` write-one-to-clear, `+0x10` a histogram); the rows below show what the census saw.
+The IP27 column's roles are call-census readings; [the IRIX register description](#ip27-roles-from-the-vector-register-table) gives them (`+0x8` write-one-to-clear, `+0x10` a histogram); the rows below show what the census saw.
 
 | offset | name | IP27 | IP35 | what the code does | grade |
 |---|---|---|---|---|---|
@@ -97,9 +97,9 @@ The IP27 column's roles are corrected by [the IRIX register description](#ip27-r
 | `+0x20`, `+0x28` | `RR_HISTOGRAM0`, `RR_HISTOGRAM1` | - | w | IP35 only: both written with zero by `router_port_init` and `router_port_hist_reselect`. | established |
 | `+0x88` | `RR_ERROR_CLEAR` | r | r | read once per port by `router_port_init` (IP27 also by `router_acquire_port_info`), the result kept. | established for the access, inferred for the role |
 
-## IP27 reading superseded by the vector register table
+## IP27 roles from the vector register table
 
-The two IP27 tables above are call-argument censuses with roles inferred from the kernels' routine names. The IRIX register table that the PROM and the crash analyser compile in, read in [the Origin 2000 router register map](../router_origin2000/register-map.md), names more and corrects some of them. Where they differ, use that page (software expectation):
+The two IP27 tables above are call-argument censuses with roles inferred from the kernels' routine names. The IRIX register table that the PROM and the crash analyser compile in, read in [the Origin 2000 router register map](../router_origin2000/register-map.md), names more registers and gives some roles differently. Where they differ, use that page (software expectation):
 
 - Chip-wide `0x8` is `RR_PORT_RESET`, a write-side-effect register (bit 7 warm reset, bits 6:1 reset links 6 to 1, bit 0 the chip's administration block), written by the PROM's power-fail path and by link resets; it is not a status read. The per-port `+0x8` is `RR_STATUS_ERROR`, write one clears (the census saw reads only).
 - Per-port `+0x10` is `RR_HISTOGRAM`, four 16-bit buckets, write one clears, not a port counter. The zero writes in the census are the histogram resets.
@@ -109,7 +109,7 @@ The two IP27 tables above are call-argument censuses with roles inferred from th
 - `0x38` is `RR_NIC_ULAN`, the one-wire master for the board's identity chip (the Linux header's `RR_DEBUG_ADDR` is a different name for the offset). Its divider fields are bits 33:27 and 26:20 (reset `0x31`), pulse 19:10 and sample 9:2.
 - Reset values exist in that table for every register (software expectation, see [Reset state](behaviour.md#reset-state)); the statement here that they are all unknown applies only to the IP35 build.
 
-## Public-header comparison (reported after the reading above)
+## Public-header comparison
 
 Agreements: every IP35 offset above equals a header offset; the port block formula is the header's; the `PORT_PARMS`
 histogram field positions agree with the edits made.
@@ -161,7 +161,7 @@ the IP35 routing tables. The PROM's distribution routine is the only held writer
 `read_rr_reg` (scan-chain path) is not a vector access and was not searched for table addresses.
 
 The IP27 registers `0x10`, `0x18` and `0x20` are the protection configuration, the global parameters and scratch register 0
-([IP27 reading superseded](#ip27-reading-superseded-by-the-vector-register-table)).
+([IP27 roles](#ip27-roles-from-the-vector-register-table)).
 
 Unknown: the router silicon's decode of a table value (a register specification, or a dump of a real router after
 firmware has written the tables, would settle it; the header cannot), and the contents of the IP35 tables before firmware

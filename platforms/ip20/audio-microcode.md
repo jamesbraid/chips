@@ -194,8 +194,7 @@ Frame rate = base x (2/3 if bit 1) / (field 6:4 + 1), with base 48,000, 44,100, 
 `$13` is 48,000 x 2/3 / 2 = 16,000 (the header's "alternate" entry for 16 kHz). The header's constants are all consistent with the formula, for example `HDSP_RATE_10666_7` = 48,000 x 2/3 / 3 and `HDSP_RATE_7350` = 44,100 / 6.
 The SSI delivers one 24-bit word per channel, left then right (above), so the word clock is twice the frame rate; the bit clock multiple is **unknown**, any value that fits 24 bits per word within the word period will do. The PROM's `$8d` is source 3 (the AES receiver), no scale, no divide, go, plus bit 7; the 44.1 kHz crystal would be `$85` or `$05`, so `$8d` cannot select it
 (three sources agree: the header's `HDSP_M_RATE(1)` for 44.1 kHz and `HDSP_M_RATE(3)` for the AES rate, the diagnostic's table and its shift, and the PROM source's own comment). What clock source 3 delivers with no digital input is **unknown**
-(clocks section below). Check against the earlier pages: the field description on the HAL1 page and in the
-parameter table above was right; the one refinement is that the go bit is taken from the stored shadow, not forced.
+(clocks section below). The go bit is taken from the stored shadow, not forced.
 
 ## Converters and gain
 

@@ -54,7 +54,7 @@ registers T does not list.
 - **E.** Every kernel store to the window is followed by `sync`; the library has no ordering of its own (the ioctl is the
   barrier).
 
-## 3. Crosstalk widget block and the XG error register (recheck)
+## 3. Crosstalk widget block and the XG error register
 
 The registers below are in the first 256 bytes of the window. Offsets are the odd-word offsets, i.e. slot base plus 4, as in
 [crosstalk-link.md](../crosstalk/README.md) section 3.3 ("software adds 4").

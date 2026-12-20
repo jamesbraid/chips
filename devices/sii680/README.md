@@ -74,8 +74,7 @@ Reading it against the driver:
   enumeration is **not** "IDE (`0x0101`) with a compatibility-mode bit". That is, either the class is not `0x0101` at
   all, or the programming interface byte already had bits 0 and 2 both set (`drivers/ide/setup-pci.c@4d856f72c10e`
   lines 520 to 531 and `ide_pci_is_in_compatibility_mode`, `include/linux/ide.h` line 1179; the 2.6.8 code is the
-  same test, `drivers/ide/setup-pci.c` in tag `v2.6.8`, lines 688 to 721). The earlier reading that the driver may have
-  switched the channels itself does not fit: the switch (`ide_setup_pci_baseregs`) runs only when the device was
+  same test, `drivers/ide/setup-pci.c` in tag `v2.6.8`, lines 688 to 721). The driver cannot have switched the channels itself: the switch (`ide_setup_pci_baseregs`) runs only when the device was
   disabled, and a configured device prints "will probe irqs later" instead. Observed for the message; which of the two
   cases holds is **unknown**.
 - `MMIO-DMA`: the driver found BAR 5 non-zero (or the BA5 enable bit set in config register `0x8a`) and mapped it

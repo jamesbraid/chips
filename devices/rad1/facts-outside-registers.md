@@ -973,13 +973,12 @@ Rev 4.17 tune is in [the PROM boot tune](../../platforms/ip30/prom-boot-tune.md)
 
 ## Not settled
 
-- **The `0x40` writes on board 13.** Settled for the IP30 object in the verification pass:
+- **The `0x40` writes on board 13.** Read for the IP30 object:
   `rad_enable_ust` (`.text` `0x1050`) writes `0x0e` then `0x0a` to `0x40` only when the board
   is neither 7 nor 13, `rad_disable_ust` (`0x1084`) writes `0x02` under the same test, and
   the `4` then `0` writes for boards 7 and 13 are in `rad_reset_ust` (`0x10ac`). The board 12
-  reset routine writes nothing to `0x40` because the board test skips it. The register file's
-  `ust_control` attribution to `rad_enable_ust` for the `4`-then-`0` pair was wrong and is corrected
-  there. The IP35 object was then re-read: `rad_enable_ust` (`0x10ec`) and `rad_disable_ust` (`0x1120`) skip modes 7 and 13 exactly as the IP30 ones do, and `rad_reset_ust` (`0x1148`) writes 6 then 2 for modes 7 and 13 on a recognised platform and 4 then 0 otherwise (software expectation).
+  reset routine writes nothing to `0x40` because the board test skips it. The `4`-then-`0` pair therefore belongs to `rad_reset_ust`, not
+  to `rad_enable_ust`. In the IP35 object `rad_enable_ust` (`0x10ec`) and `rad_disable_ust` (`0x1120`) skip modes 7 and 13 exactly as the IP30 ones do, and `rad_reset_ust` (`0x1148`) writes 6 then 2 for modes 7 and 13 on a recognised platform and 4 then 0 otherwise (software expectation).
 - **The `0x50` start value on board 13.** The IP30 object's `rad_start_subsys` (`.text` `0x950` to `0x9c0`)
   loads `0x20000000` into a register for `0x58`, then picks `0x60000000` with a conditional move only when the board
   mode is not 13, so on board 13 the same register, `0x20000000`, is stored to `0x50`. The IP27 and IP35 readings agree.

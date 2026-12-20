@@ -283,23 +283,16 @@ times. This is **I** that the logic and the base programming are the same on the
 instruction by instruction (a function-by-function diff of the three objects would settle it). The counts are not all equal: K35 references the extended-MSC offset (+2736) ten times against six in K27
 and K30, a difference the page does not explain.
 
-## 10. Disagreements with the other DM2 pages
+## 10. Where this page differs from the scoping datasheet
 
-- Scoping datasheet section 3: the flag-bit list is missing bits 1 and 6 ("F", "FIF"), so IN_CHANGE is bit 5, F_INTR bit 7, DONE_n
+- Flag bits (scoping datasheet section 3): the ring flag word also has bits 1 (F) and 6 (FIF), so IN_CHANGE is bit 5, F_INTR bit 7, DONE_n
   bits 8-11, ABORTED_n bits 12-15, CURRENT_VALID bits 16-17, CLINK_XMIT_DONE bit 18, CLINK_RCV_DONE bit 19.
-- Scoping datasheet sections 3 and 4: "the interrupt reads a device UST/MSC from the record" is half right; only the 24-bit board counter (the UST source, not the MSC) is in the
-  record.
-- Scoping datasheet section 4: "a ring pointer the interrupt routine advances" is the host's tail index, not a hardware pointer.
-
-## 10a. Further corrections to the scoping datasheet and the draft pages
-
-- Scoping datasheet section 2 and the GIF page section 3: the request timeout register `0x2c` is written (0 once, in the routine called
-  from the XG init routine); the earlier statement that no common-block slot beyond `0x20`, `0x30`, `0x38`, `0x58` is touched was wrong
-  for slot `0x28`. See [gif-registers.md](gif-registers.md) section 3.
-- Scoping datasheet section 2 (`0x800084`): the GIF identification is not read at attach. It is read by `xtdigvid_init_gif`, which the
-  board-reset ioctl calls ([fpga-load.md](fpga-load.md) section 11).
-- Scoping datasheet section 2 (control): "the error handler ... re-enables nothing" is true of the handler; the re-enable is in the
-  XG init routine (section 2 above).
+- Device UST/MSC (sections 3 and 4): the record holds only the 24-bit board counter, which is the UST source and not an MSC.
+- Ring pointer (section 4): the pointer the interrupt routine advances is the host's tail index, not a hardware pointer.
+- Request timeout (section 2 and [the GIF register page](gif-registers.md) section 3): register `0x2c` is written, 0 once, in the routine called
+  from the XG init routine, so a common-block slot beyond `0x20`, `0x30`, `0x38` and `0x58` (slot `0x28`) is touched.
+- GIF identification (section 2, `0x800084`): not read at attach. `xtdigvid_init_gif` reads it, and the board-reset ioctl calls that routine ([fpga-load.md](fpga-load.md) section 11).
+- XG control re-enable (section 2): the error handler re-enables nothing; the re-enable is in the XG init routine (section 2 above).
 
 ## 11. Unknowns, with what settles each
 

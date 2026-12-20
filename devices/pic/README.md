@@ -1472,9 +1472,9 @@ Independent re-read of snprom 10.54 (`shub1snprom.bin`, flat at `0xffa00000`) in
 - Error interrupt set-up `0xffb6cef0`: irq `0x33`, `+0x38` low 48 bits, `+0x128`, `+0x28 = 0x750` (revision 1 only, before the enable), `+0x108 |= 0x7eff7ffefe00` (minus bits 39 and 9 on revision 1), flush read.
 - The control write at `0xffb6e3c6`/`0xffb6e3e0`/`0xffb6e3f6`/`0xffb6e406`: AND, OR (`r34 << 48`), AND; bits 55:48 end clear.
 
-**Corrected.**
+**Details easy to misread.**
 - The IOC4 does not stop the BAR loop; only the IOC3 does. The IOC4 is excluded from the ROM probe and gets one extra provider call.
-- The decompiler did not drop the second AND; it folded it into `(param_3 & 0xff00) << 0x30`. The value is the same; the page's reasoning was wrong.
+- The decompiler folds the second AND into `(param_3 & 0xff00) << 0x30`; the value is the same as the AND, OR, AND sequence.
 - `+0xbc` adds record `+0x108`, not a traced bus index. Device(s) also masks the window to 30 bits for slots other than 3. The command register is written only when a bit is missing. `m` is the C-brick letter (IP67) in the sysco table.
 
 **The ioboard reconciliation.** The two accounts describe different branches of one routine. `0xffa7cbe0` sends `0x0013` and parses the reply with `0xffa82270`. If the parse succeeds, the letter is lower-cased and returned. If the reply status is -101 (the L1's answer to an unknown request: the ARM L1 sends `0xffffff9b` from its default case), and the caller passed a type pointer (`0xffa7e6d0` does), it falls back to request `0x0003` (`0xffa7ca10`), which lower-cases the same way. Other errors give `0xff` and a failed attach. Neither path folds slabs; the slab fold belongs to the odd-NASID `0xffa7d510` path.

@@ -200,7 +200,7 @@ Positions and fields below are the public Linux v2.5.0 header (`include/asm-ia64
 
 | Register | Header layout | Rating |
 |---|---|---|
-| `0x8` port reset | bit 0 local reset, bit L (1 to 8) resets link L, bit 9 warm reset. This is the eight-port SN1 layout. The six-port Origin 2000 router's table puts warm reset at bit 7 and links at bits 6:1 ([router page](../router/README.md#ip27-reading-superseded-by-the-vector-register-table)); the two chips differ. | software expectation (public Linux header positions); effect unknown |
+| `0x8` port reset | bit 0 local reset, bit L (1 to 8) resets link L, bit 9 warm reset. This is the eight-port SN1 layout. The six-port Origin 2000 router's table puts warm reset at bit 7 and links at bits 6:1 ([router page](../router/README.md#ip27-roles-from-the-vector-register-table)); the two chips differ. | software expectation (public Linux header positions); effect unknown |
 | `0x10` protection configuration | bits 7:0 reset-allowed for link L at bit L-1, bits 11:8 meta identifier, bit 12 force local, bit 13 directory-compare disable. Nothing above bit 13 is named. | software expectation (public Linux header positions); writable bits and reset unknown |
 | `0x18`, `0x20`, `0x28` | global port definition, global parameters 0 and 1, with field layouts in the header | software expectation (public Linux header positions) |
 | `0x38`, `0x40`, `0x48`, `0x50` | debug address select (data 25:10, address 9:0; what the data bits read is unknown, nothing held reads the register), local-block to L2 (data 31:0, valid bit 32), L2 to local-block (data 31:0, parity 32, valid 33), JBus control (position bits 23:20, read strobe 19:16, hold 15:8, set-hold 7:0) | software expectation (public Linux header positions) |

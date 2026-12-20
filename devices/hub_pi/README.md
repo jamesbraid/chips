@@ -278,7 +278,7 @@ Hub revision (status bits 7:4) and clears its transaction-credit flag if any Hub
 zero in the shipped kernel, so it runs doubleword mode; with the flag clear it stores 0 to `0x02_0068` on every Hub of revision 4
 or later. The SN1 header calls that offset the graphics credit mode (bit 0 = transaction mode) while the IRIX table calls it a
 reset-survivor flag and Linux's SN0 header a hard-reset bit; this reading, that from revision 4 the offset carries the credit mode,
-is inferred, and the earlier page's "hard-reset bit, role not read" and the power-and-reset page's "power-on state" are the other
+is inferred, while a hard-reset bit whose role was not read, and the power-and-reset page's "power-on state", are the other
 reading (conflict, unsettled; reset unknown). KONA waits (`kona_flow.o` +`0x754`) up to 1000 polls 1 us apart while count < bias;
 when it runs out it reads the pipe FIFO level at widget +`0x800208`, compares with 768 and yields if above; if count reaches the bias
 it re-reads and kills the pipe (death reason `0x19`) when the count in bytes exceeds the total; its textport writes 168 to the counter

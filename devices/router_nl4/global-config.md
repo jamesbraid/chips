@@ -339,12 +339,12 @@ Read in Ghidra (whole-image decompile of `shub1snprom.bin`, SAL 5.04) with an `i
 the constants; every access is a vector request in the SHub 1 form of
 [node-access.md](node-access.md#shub-1-sal-504-the-vector-request-as-the-image-sends-it). Numbers below are router
 register numbers, the value of `ADDRESS` after the image's own mask (bit 38 of the argument, which the image sets on router
-addresses, is dropped by the mask on a vector request). Independently reviewed (Review in numalink-neighbours.md); nothing was run.
+addresses, is dropped by the mask on a vector request).
 
 **Which chip is a router (software expectation).** `0xffa0f7e0` offers the part number (register 0 bits 27:12) to four method
 tables. Part `0x239` selects the table at `0xffbd8318`, whose name method returns "NL4router"; `0x3017` "NL3router"
-(`0xffbd7f98`); `0x4363` "SHub"; `0x4422` "TIO". So the earlier statement that `0x239` and `0x4422` were inferred from the
-SHub 2 tables only is closed for the SHub 1 image: both are read in full there, and the NL4 table has eight ports
+(`0xffbd7f98`); `0x4363` "SHub"; `0x4422` "TIO". Both parts `0x239` and `0x4422` are read in full in the SHub 1 image, not only
+inferred from the SHub 2 tables, and the NL4 table has eight ports
 (`0xffa66f70` returns 8), tables of 512 and 256 entries (`0xffa66f50`, `0xffa66f60`) and 2 as its type code
 (`0xffa66f80`; a SHub's is 1).
 
