@@ -161,6 +161,7 @@ public driver as timing and the current memory address, which no IOC4 path reach
 - `ioc4_eiattach` (`ioc4_ei.o` `0x4b4`, returns 0 or -1) stores 2 to `0x34`, `0x200` to `0x30`, then `0xff00` to `0x30`, writes `0xff800000` to `0xc`, 0 to
   `0x28`, and connects its handler (software expectation). The two stores to `0x30` are on one path in sequence. Inferred: edge select
   bits and the output held low.
+- The generic pin control word's `dir` field reads 1 as output (inferred): the header comments say only "pin direction", and the polarity comes from the driver's comments calling the mode-select pins outputs when set.
 
 ### PROM accesses to `0x20`, `0x28`, `0x30`, `0x34`, `0x38` (software expectation as code; roles inferred)
 
@@ -354,7 +355,7 @@ of `drivers/tty/serial/ioc4_serial.c`.
 | other interrupt bits | bit 6 keyboard and mouse (OpenBSD); IRIX writes `0xff800000` to acknowledge in the external-interrupt attach | `ioc4_other_int`: bit 0 ATA pass-through, 1 ATA memory error, 5:2 one serial memory error per port, 6 keyboard and mouse, 22:7 reserved, 23 external-interrupt output latch, 31:24 generic pins | agree on bit 6; the IRIX value is exactly bits 31:23, the latch plus the eight pin interrupts, so the external-interrupt attach acknowledges the output section and every pin; `OTHER_IR_*` constants carry the layout |
 | serial interrupt bits | four UART pass-through bits at `0x40`, `0x4000`, `0x400000`, `0x40000000` (inferred from OpenBSD) | each port owns one byte: bit 0 TX empty, 1 RX full, 2 RX high-water, 3 RX timer, 4 delta DCD, 5 delta CTS, **6 pass-through**, 7 explicit TX complete | the four bits are the pass-through bit of each port byte: **software expectation** for the role (`SIO_IR_SRC_UART_n`) |
 | external interrupt output | count 15:0, mode 18:16 with 7 toggle, bit 30 diagnostic, bit 31 value | `ioc4_clock_calibrate`: sets direction bit 0 and bit 20 in the pin control word, writes zero to the output word, then count 63 with mode 7, and polls bit 31 for rising edges over 256 cycles; one count tick is 520 PCI clocks and a half cycle lasts count plus 1 ticks | agree; new software expectation facts: the tick length (`EXTINT_COUNT_DIVISOR`), that bit 31 reads back the live output, and that writing zero is how the driver returns the block to its power-on state |
-| card variants | none | `ioc4_variant` names three boards by what shares the bus: a QLogic ISP12160 at PCI slot 3 on the same bus (IO9), a Vitesse VSC7174 at slot 3 (IO10), neither (PCI-RT, with no ATA or SCSI function wired); the id table also matches PCI class code `0x0b4000` | new; the Altix 350 guide (007-4660-002, printed pages 72 and 73) says the base I/O PCI card has serial on the IO10 and SCSI on the IO9, with an Ethernet port and real-time interrupt pins on either, which fits IOC4 behind both (the guide does not name the chip); other products are not stated. The IRIX serial and ATA paths do not branch on any of this. |
+| card variants | none | `ioc4_variant` names three boards by what shares the bus: a QLogic ISP12160 at PCI slot 3 on the same bus (IO9), a Vitesse VSC7174 at slot 3 (IO10), neither (PCI-RT, with no ATA or SCSI function wired); the id table also matches PCI class code `0x0b4000` | new; the Altix 350 guide (007-4660-002, printed pages 72 and 73) says the base I/O PCI card has serial on the IO10 and SCSI on the IO9, with an Ethernet port and real-time interrupt pins on either, which fits IOC4 behind both (the guide does not name the chip); other products are not stated. The row's page citation is unreconciled: the Library index lists printed pages 66 to 72 and 105 to 107 for revision 002, not 72 and 73 (unknown which is right until the guide is reopened). The IRIX serial and ATA paths do not branch on any of this. |
 | serial ring base | high word then low word ORed with 1 | writes the high word then the low word ORed with `IOC4_SBBR_L_SIZE` for 4 KB rings | agree (also stated above) |
 | error address, master field | bit 1 RX or TX word, bits 4:2 port number, ATA test `(low & 0x1e) == 8` | `master_id` bits 4:1: 0 and 1 serial port 0 TX and RX, up to 6 and 7 for port 3, **8 ATA**, 9 to 15 undefined | **question** ([Error behaviour](#error-behaviour)): the Linux table agrees with IRIX on port and word but puts the ATA master at field value 8, which is `(low & 0x1e) == 0x10`, where the IRIX test compares with 8 (serial port 2 TX in the Linux table) |
 | DMA byte swap | IRIX leaves Device bit 19 clear; earlier 2.4 Linux asked the PIC to swap | v5.3 `ioc4.c` and `sgiioc4.c` carry no endian call; the PIC provider only turns the swap bit on in a 32-bit mapped address when the Device register it was given by the PROM already has bit 19 set, and never sets the 64-bit swap attribute | agrees with the section below that the sense is a PROM-owned Device register value the kernel does not choose; what the Altix PROM programs for an IOC4 slot is unknown |
@@ -431,7 +432,7 @@ with the repository's IA-64 module. **Software expectation** (code read); the ro
 **Against Linux (public driver files read; the hardware reading is inferred, from this page's Altix section).** SGI's `ioc4_probe`, `ioc4_serial` and `sgiioc4` touch the rest of the
 block: enables and status, the serial rings and UARTs, the ATA registers, the pin words `0x40..0x5c`, and the extra
 clock calibration through `0x28`. Both cards give the same register traffic; `ioc4_variant` only labels the card, and the serial and IDE
-drivers skip only the PCI-RT variant. The PROM leaves the serial, keyboard, ATA and NVRAM blocks entirely to the OS. Whether the IO10 wires
+drivers skip only the PCI-RT variant (read at v2.6.18 as well as v5.3). The PROM leaves the serial, keyboard, ATA and NVRAM blocks entirely to the OS. Whether the IO10 wires
 the transceiver-select pins `4..7` (set as outputs by both the PROM and Linux) is **unknown**.
 
 ## Reset expectations
@@ -695,52 +696,3 @@ Checklist: complete
   section on SGI's Altix Linux code). Open: whether the chip raises the bit from the UART interrupt level or latches it; a
   published register description would settle it.
 - **Error address master field**: [Error behaviour](#error-behaviour).
-
-## Evidence check: Altix SN2 cross-check and comparison table
-
-Independent review on 2026-11-14 by a reviewer who did not write these pages. Revisions: chips commits 4924130..b536f7d, read at main 15a5a4e484. Grading rule: the SN2 paragraph of the evidence order in `retools/tools/README-analysis.md` (SGI's Linux platform code ranks first for this generation, and a fact it defines is `established` as a software definition). Sources: the Linux v5.3 files the page cites, fetched singly from the tagged tree (`drivers/misc/ioc4.c` and `include/linux/ioc4.h` at v4.19, where they still exist).
-
-**Reviewed commits.** The one changed row of the interrupt and error comparison table ("card variants"), in e7a9bc0, and the whole `questions/altix-io-sn2-cross-check.md` as of b536f7d.
-
-**Checked.** `ioc4_variant` in `drivers/misc/ioc4.c` (v4.19): IO9 is an IOC4 card with a QLogic ISP 12160 at slot 3 of the same bus, IO10 is one with a Vitesse VSC 7174 at slot 3, PCI-RT has neither; the class code in the id table is `0x0b4000` under mask `0xffffff`; the sgiioc4 module is requested for every variant but PCI-RT. These match the row and the claims in the cross-check questions file. The error master-id question was also checked against `include/linux/ioc4.h` (v4.19): the field is bits 4:1 and value 8 for ATA is `(low & 0x1e) == 0x10`, as stated. The questions file's other entries were checked against their sources too: master-id (above), the PV854697 header note, the TIO chiplet comment against the SHub 2 macro, the TIOCA overlap and the TIOCE M40S window; the PROM-side claims of the 32-bit write question were not re-read. The Altix 350 guide pages cited in the row were not re-read: we hold them as a different printed range (`references/documents/INDEX.md` lists printed pp. 66 to 72 for revision 002), so the "pages 72 and 73" citation is unchecked here.
-
-**Meaning of MIPS-side entries.** Unchanged: the diff is a single table cell that gains the Altix 350 sentence; the IRIX column and every other row are untouched.
-
-**Findings.**
-- Judgement, left: the row says the guide fits "IOC4 behind both" IO10 and IO9. The driver supports that for the IOC4 plus companion-chip pairing, not for the guide; the row already says the guide does not name the chip. Wording is accurate.
-- Judgement, left: the INDEX lists pp. 66 to 72 and 105 to 107 for 007-4660-002; the question file cites pp. 72 and 73. One of them should be reconciled by whoever next opens the guide.
-
-**Cleared scope.** The card-variant row and the driver claims it makes. Not cleared: the guide page citation.
-
-## Field layouts and SGI Linux driver notes
-
-Independent review on 2026-11-15 by a reviewer who did not write these pages. Revisions: chips commits eaceba1, 3038dc9, 46ebe57 and 23e3238 (parent 7d9a943). Sources re-fetched at Linux v5.3: `include/linux/ioc4.h`, `drivers/misc/ioc4.c`, `drivers/tty/serial/ioc4_serial.c`, `drivers/ide/sgiioc4.c`. No binary was read: every claim in these pages rests on the Linux files, so Ghidra was not needed; the IRIX cross-references (`xide_pktDMA_*`, the PROM value `0x1000f0`) predate these commits and were not re-derived.
-
-**Confirmed (more than 60 facts, each against the file).**
-- Register map of `ioc4_misc_regs`: offsets 0x0 to 0x40 and the stride of `gppr`; serial block at 0x300 (base pairs, seven words per port, UART at 0x380); ATA command 0x100, control 0x120, DMA block 0x140 with indices 0 to 8; interrupt words at 0x8, 0xc, 0x10 to 0x1c.
-- Field layouts: error address low (valid 0, master id 4:1, multiple 5, address 31:6), serial interrupt byte (all eight bits), other interrupt (bits 0, 1, 5:2, 6, 23, 31:24), arbitration control (strobe 3:0, requester 6:4, bit 7, ATA bits 8 and 9), external interrupt output (count 15:0, mode 18:16, diag 30, value 31), generic pin control (dir 7:0, edge 15:8, enable 20), serial control bits, receive timer fields, receive consumer arm bit, shadow bits, ring status and control bytes, ring-size bit, producer and consumer masks, scatter entry length word (end flag bit 31, 16-bit length), ATA DMA control bits 0 to 4.
-- Constants: 520 clocks per count, calibration count 63, 256 cycles, 25 to 75 MHz limits and 66 MHz fallback, 1/16000 s timer unit and 160 for 10 ms, UART clock choice and divisor formula, class code 0x0b4000, firmware revision limits 62 (halfword at config offset 8) and 46 (revision byte), `0x146` PCI command write-back, `0xf` strobe write, 0x03 enable-set at ATA attach.
-- Behaviour: reset sequence order in `port_init`, ring layout (16 KB block, four rings in the stated order, 8-byte entries), full-ring red zone, drain handling and the arm-then-drain rationale, interrupt handler pattern (mask owned bits, run, re-enable), level handling of rx high, scatter list build (64 KB splits, big-endian, last-entry flag), end-of-transfer area (128 bytes cleared, polled for non-zero), stop-then-poll sequence, probe-time mask and acknowledge of everything.
-
-**Mechanical fixes made in this commit.**
-- `linux-driver-notes.md`: the error-capture order was stated as acknowledge-then-read for both drivers; the IDE driver reads the address first and acknowledges afterwards. Fixed.
-- `linux-driver-notes.md`: the ATA byte-count comparison was misdescribed ("compared; a difference of more than 8 is reported"); the driver only warns when a low nine-bit remainder is non-zero and the device count exceeds the memory count by more than 8. Fixed.
-- `linux-driver-notes.md`: "reading the ATA status register clears the bits as a side effect" overstated the driver, which clears them itself by writing 3. Now says the chip-side behaviour is unknown.
-- `registers-extra.toml`: `ATA_DMA_CONTROL` said "byte accesses" (the Linux driver uses 32-bit accesses); `ATA_DMA_LIST_HIGH` and `ATA_DMA_LIST_LOW` docs said the SGI driver's "packet-DMA start routine" writes them, which is an IRIX routine. Now say what the Linux driver does (writes the low word only) and point to `coverage.md` for IRIX.
-- This page: the ATA DMA block row still said "6 inferred" and asked for a Linux check that the new pages performed; updated to established, with the result of the check (indices 0, 3 and 4 are defined and never accessed). The page's grading has since moved these roles to software expectation (Software expectations section).
-
-**Findings not fixed (judgement).**
-- `SIO_IR_PORT_WORD` text and the notes state that transmit empty is a level source masked until serviced; the driver only masks it, and whether a write acknowledges it is not shown. The field table marks it inferred; the notes paragraph does not.
-- `GPCR_WORD` `dir` is described as 1 = output. The header comments say only "pin direction"; the driver comments call the mode-select pins outputs when set. Reasonable, but derived from comments rather than a stated polarity.
-- Several fields are graded established when they are header names only (for example `diag` in the external interrupt word and `rx_ring_cts`). The grade says the layout is the vendor's; what the chip does is unknown and the descriptions say so.
-- Reset values: none are stated by the Linux files, and none are claimed. Correct, but the field tables carry no reset column at all.
-
-**Cleared scope.** The field layouts in `registers-extra.toml`, the constants and `linux-driver-notes.md` as statements of what the SGI Linux v5.3 drivers define and do. Not cleared: any IRIX or PROM cross-reference (not re-read), and chip behaviour beyond what a driver shows.
-
-## Evidence check: the Altix PROM section
-
-Independent review of the section "What the Altix PROM does to the IOC4" (chips commit 80f1819). The 4.43 SAL runtime
-decompile confirms every register write listed (command `|= 6`, latency `0xff`, `0x20` pulse to `0xf`, `0x38` zero, `0x30`
-`0x1000f0`), the simulator skip, and that the routine touches nothing else. Added: the caller skips it when config `0x10`
-is already non-zero. The Linux statements were re-read at v2.6.18 (`ioc4_variant`, serial and IDE attach skip PCI-RT only).
-

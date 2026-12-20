@@ -4,7 +4,7 @@ Source: SGI-written Linux IOC4 support at tag v5.3 (the last tree that still car
 `drivers/misc/ioc4.c`, `drivers/tty/serial/ioc4_serial.c`, `drivers/ide/sgiioc4.c`. These are SGI's own platform code for the
 IA-64 machines, so a layout they define is a **software expectation**, not a hardware measurement. Field tables are in
 [registers-extra.md](registers-extra.md). Everything here is a driver's view: it shows what software does and expects, not
-what the chip does when software does something else.
+what the chip does when software does something else. Some fields are graded established although the header only names them (for example `diag` in the external interrupt word and `rx_ring_cts`): the grade says the layout is the vendor's, and what the chip does with them is unknown. No reset value is stated by these files.
 
 ## Interrupts
 
