@@ -142,18 +142,17 @@ century.
 - **Software expectation.** The epoch of 1970 is the same as the Unix epoch. The calendar loop starts there, and
   so does the year that `wtodc` counts up from.
 
-## Cross-checks
+## Public drivers and the IP35 base
 
 - **Linux.** The read path matches IRIX on both platforms (table above). The write path matches IRIX
   IP28 and the IRIX IP22 normal-mode rewrite for 1940 to 2039. Linux wraps 2040 to 1940 and IRIX IP28 does not. Linux writes `year - 1940` without the gp word, so Linux
-  never depends on `g`.
+  never depends on `g` (software expectation).
 - **OpenBSD and NetBSD** (public drivers, **software expectation**). NetBSD's sgimips clock driver reads a chip year below 45 as `yy + 1970` and otherwise as `yy + 1940`,
   and writes `year - 1970` for calendar years before 1985 and `year - 1940` from 1985, so it follows the IRIX read rule (it has no per-board base). OpenBSD's sgi driver
   picks its base at attach by comparing the firmware's year with the chip's year byte: 1970 or 1940, falling back to 1940 for any other result, and then reads and writes
   `year - base` with no pivot at 45. OpenBSD's comment records that an older Indy PROM (5.1) used 1970 and the 5.3 PROM uses 1940, consistent with the IP22 and IP24 5.3 PROM read above.
 - **IP35 (for comparison, not a DS1286 part).** The IP35 IOC4 base of 1968 is on
-  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is confirmed
-  (`addiu a5,v0,1968` at kernel.o `0x2a434`). The `wtodc` subtraction is not re-checked.
+  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is 1968 (software expectation: `addiu a5,v0,1968` at kernel.o `0x2a434`). The `wtodc` subtraction has not been read (unknown).
 
 ## Register map (data sheet)
 
