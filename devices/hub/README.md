@@ -726,6 +726,23 @@ Agreements:
   shift 7), the I/O widget status error bit 32 (`IIO_WSTAT_ECRAZY`), the interrupt-destination enable bit 24 and node field starting
   at bit 8 (`IIO_IIDSR_ENB`, `_NODE`), and the whole network port error layout (`NPE_*`: counts in 7:0, 15:8, 23:16, tail timeouts
   27:24, credit timeouts 31:28, FIFO overflow 33, wrong destination 34, bad message 35, internal error 36, link reset 37) agree.
+- Every Linux citation on the Hub pages is to tag v7.2-rc7, whose SN0 headers are identical to the pinned `references/code/linux` tree.
+  The register content of the five headers is the same at v4.0, v6.12 and v7.2-rc7 (diffed). The only differences are `__ASSEMBLY__`
+  against `__ASSEMBLER__`, a corrected comment spelling, `get_nasid` and its assembler macro added to `hub.h`, `get_region_shift` added
+  to `hubni.h` and `BRIDGE_REG_PTR` dropped from `addrs.h`. The headers also carry `IIO_LLP_CSR_*` and `IIO_PROTECT_OVRRD_KEY` in `hubio.h`.
+- About 200 fields of the register maps (`devices/hub`, `hub_pi`, `hub_md`, `hub_ni`, `hub_windows`) agree with the headers' structures,
+  masks and shifts: I/O (widget status and control, access words, link control and
+  log, interrupt destination, graphics node, IMEM, error clear, BTE status, control and interrupt, CRB management and control, FIFO
+  depth, PRB and PIO read table arrays), processor (all 25 error-pending bits, status 0 and 1, real-time control, SysAD check enables,
+  cache alias), memory (configuration banks and timing, refresh, queue size, one-wire control, slot status, DIMM init, directory, memory
+  and protocol error latches) and network (status, port and vector parameters and status, port error, age).
+- The 16 `rsvd` and `cor` masks are recomputed from the structure members: `rsvd` on `iio_scratch_reg0/1`, `iio_wstat`, `iio_wcr`,
+  `iio_iowa`, `iio_iiwa`, `iio_ilcsr`, `iio_illr`, `iio_ifdr`, `ni_port_error`, `ni_port_error_clear`; `cor` on the four
+  `pi_err_status*_rclr` registers and `ni_vector_clear`. Each `cor` mask rests on a header comment, so all five are established.
+  `iio_ilcsr` keeps bits 7:6 as a field, and `iio_wstat` leaves bit 0 out because its structure sums to 63 bits.
+- The enums `iio_lnk_stat`, `iio_prb_mode`, `md_bank_size`, `pi_calias_size` and the five network enums equal the header values.
+  The composite defaults (`0x1e7fbc3fffffff`, `0x18b100000`, `0x3212`, `0x1bf0`, `0x7f0`) recompute from the header's shifts.
+- The headers state no access types or reset values; those come from the PROM table or are inferred.
 
 Conflicts and gaps:
 - **SysCmd parity pair.** The shipped text labels bits 14 and 15 "SysCmd parity error during address cycle" and 16 and 17 "during data
@@ -744,6 +761,13 @@ Conflicts and gaps:
   depends on the difference. See [questions/hub-write-error-type-2.md](../../questions/hub-write-error-type-2.md).
 - **Directory error bits 61 and 63.** See the MD section: the shipped labels disagree with the single-bit-error handler and with
   Linux.
+- **Registers recorded as read, clear on read.** `pi_err_status1_a_rclr` and `_b_rclr` carry `cor`. The held code only stores zero to
+  `0x448` and `0x468`, so whether a store clears them is not shown (unknown).
+- **`iio_wstat.pending` position.** The field is bits 4:1 and the structure's 63 bits put it by counting down from the top (inferred). The
+  Bedrock II layout starts at bit 0 and is a different register shape, so the two do not share a layout.
+- **`IIO_IIDSR` and retry-counter widths.** The node and level widths and the transmit-retry counter width are disputed inside the header
+  (structure against macro). `registers.toml` records both and grades the structure reading inferred. A Hub specification or a read of the
+  field on hardware would settle them.
 - Linux defines 105 registers the census does not reach. By block: PI 39, MD 33, II 21, NI 12. The
   ones the code surely reaches by computed index and the scan records only at their base: the `IIO_IOPRB_8` to `_F` entries and
   the CRB entries.
@@ -2134,36 +2158,3 @@ Checklist: complete
 ## Used by
 
 - [Kernel routines that read the Hub real-time counter for entropy (IP27 build)](../../software/kernel/ip27/entropy-readers.md)
-
-## Cross-check against the public headers
-
-The Hub register maps (`devices/hub`, `hub_pi`, `hub_md`, `hub_ni`, `hub_windows`) were compared with the public Linux MIPS SN0 headers
-(`hubpi.h`, `hubio.h`, `hubmd.h`, `hubni.h`, `addrs.h`; a few constants such as `IIO_LLP_CSR_*` and `IIO_PROTECT_OVRRD_KEY` sit in `hubio.h`).
-Every Linux citation on the Hub pages is to tag v7.2-rc7, whose SN0 headers are identical to the pinned `references/code/linux` tree.
-The register content of the five headers is the same at v4.0, v6.12 and v7.2-rc7 (diffed). The only differences are `__ASSEMBLY__`
-against `__ASSEMBLER__`, a corrected comment spelling, `get_nasid` and its assembler macro added to `hub.h`, `get_region_shift` added
-to `hubni.h` and `BRIDGE_REG_PTR` dropped from `addrs.h`.
-
-- About 200 fields agree with the headers' structures, masks and shifts: I/O (widget status and control, access words, link control and
-  log, interrupt destination, graphics node, IMEM, error clear, BTE status, control and interrupt, CRB management and control, FIFO
-  depth, PRB and PIO read table arrays), processor (all 25 error-pending bits, status 0 and 1, real-time control, SysAD check enables,
-  cache alias), memory (configuration banks and timing, refresh, queue size, one-wire control, slot status, DIMM init, directory, memory
-  and protocol error latches) and network (status, port and vector parameters and status, port error, age).
-- The 16 `rsvd` and `cor` masks were recomputed from the structure members: `rsvd` on `iio_scratch_reg0/1`, `iio_wstat`, `iio_wcr`,
-  `iio_iowa`, `iio_iiwa`, `iio_ilcsr`, `iio_illr`, `iio_ifdr`, `ni_port_error`, `ni_port_error_clear`; `cor` on the four
-  `pi_err_status*_rclr` registers and `ni_vector_clear`. Each `cor` mask rests on a header comment, so all five are established.
-  `iio_ilcsr` keeps bits 7:6 as a field, and `iio_wstat` leaves bit 0 out because its structure sums to 63 bits.
-- The enums `iio_lnk_stat`, `iio_prb_mode`, `md_bank_size`, `pi_calias_size` and the five network enums equal the header values.
-  The composite defaults (`0x1e7fbc3fffffff`, `0x18b100000`, `0x3212`, `0x1bf0`, `0x7f0`) recompute from the header's shifts.
-
-Open points about the headers:
-
-1. `pi_err_status1_a_rclr` and `_b_rclr` carry `cor` and are recorded as read, clear on read. The held code only stores zero to
-   `0x448` and `0x468`, so whether a store clears them is not shown.
-2. `iio_wstat.pending` (4:1) and the structure's 63 bits put the field position by counting down from the top; it is inferred. The
-   Bedrock II layout starts at bit 0 and is a different register shape, so the two do not share a layout.
-3. The `IIO_IIDSR` node and level widths and the transmit-retry counter width are disputed inside the header (structure against macro).
-   `registers.toml` records both and grades the structure reading inferred. Would be settled by a Hub specification or a read of the
-   field on hardware.
-
-Access types and reset values are not stated by the headers; they come from the PROM table or are inferred.
