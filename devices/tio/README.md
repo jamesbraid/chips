@@ -187,9 +187,7 @@ are mapped in [prom-access.md](prom-access.md) (offsets and roles; roles are mos
 layer, error registers, memory-mapped counters and the ICE chiplet beyond the three registers above are **unknown**; the route is a TIO
 register specification or the controller firmware's register tables (sysco holds readings of the latter). The L1 firmware strings of IRIX 6.5.29 (`l1.bin`) were searched for the ICE, XN, NPA, WRC, RRC, FRZ and PMI unit names and hold none of them (only brick-name strings such as "Opus TIO"), so the hardware meaning of each ICE and XN bit stays unknown until a TIO register specification is found.
 
-## Evidence check: registers, windows and procedures
-
-Two independent reviews (2026-11-14 and 2026-11-15) matched every register offset, field position, constant, window formula, vector, firmware call number and procedure on this page against the Linux v5.3 files it cites, and the PROM register offsets against one decompiler reading of SHub 2 build 10.40. Their findings are resolved in the text above. No reset value or hardware behaviour is graded established from the header. Not cleared: the TIO's registers beyond those named, the link layer, the SHub 2 error-decode section and the product list (added after the reviews), and any PROM fact read from one build only.
+No reset value or hardware behaviour is established from the Linux header. The PROM register offsets rest on one decompiler reading of SHub 2 build 10.40, so any PROM fact read from one build only is a single reading.
 
 ## Behaviour checklist
 

@@ -10,7 +10,7 @@ and the corelet number the driver uses are in [../tio/registers.md](../tio/regis
 ## What the driver establishes
 
 - Only TIO nodes (odd NASID) whose I/O board type, asked from the controller, is one of the three FPGA-carrying board types the driver lists
-  (a "SA", an "Athena" and a "Daytona" board type in the controller header) are scanned. Those names are the controller's board-type constants; no product name is given.
+  (a "SA", an "Athena" and a "Daytona" board type in the controller header; two of the three are brick types and one is a board type) are scanned. Those names are the controller's board-type constants; no product name is given.
   A TIO whose widget 3 reports part `0xce00` is a [TIOCE](../tioce/README.md) on the same port and is skipped.
 - At attach the driver resets corelet 3, enables the conveyor and registers a device with the widget's part and manufacturer numbers. A part number of zero (the driver's "none") means no bitstream was seen: the SHub 2 firmware reports a zero identification word for widget 3 unless the credit status register reads 15 ([I/O chain](../../platforms/sn2/altix-4700-io-chain.md#the-lookup-and-who-runs-it-established), established for the firmware), the SHub 1 PROM (Prism, SAL 5.04) applies the same test and then reads widget 3's word with an 8-byte load ([TIO PROM access, SHub 1](../tio/prom-access-shub1.md)), and the driver's reload path also yields zero when the clock reset fails. Such a device is still registered so user space can see the state. A per-device control file accepts 1 (reset then reload), 2 (reload) and 3 (reset only).
 - Interrupts for devices on the port are allocated through a firmware call that takes the TIO NASID, the widget, a kernel vector and a target; the TIOCX error vector is `0x37`, which no file read uses: the only caller of the allocation call, the Core Services driver, asks three times for any vector (`-1`), and the SHub 2 firmware's own TIO error set-up allocates `0x36` only, with no interrupt allocation in its FPGA-port set-up (a controller request; decompiler reading of snprom 10.54, `0xff492850` and `0xff594480`). Whether any firmware path routes `0x37` is therefore **unknown** (no use was found); a search of every caller of the firmware's TIO interrupt allocator for that vector would settle it. The 10.54 SHub 2 image that reading used is not held now; the held SHub 2 image is the older SAL 1.40, which the decompiler could not seed, so the search needs a fresh export of the 10.54 SHub 2 image.
@@ -28,7 +28,7 @@ The exported helper `tiocx_dma_addr` (used by the Core Services driver) applies 
 (software expectation, `tiocx.c` and `mbcs.c`). The mask is defined and unused in the files read.
 
 The shipped SN2 kernel (SLES 9 SP3, 2.6.5-7.244, symbol table read with `readelf`, not Ghidra; no function was decompiled) carries `tiocx_init`, `tiocx_match`, `cx_device_probe`, `tio_corelet_reset`,
-`tiocx_reload`, `tiocx_irq_alloc`/`_free` and the exported `cx_*` registration functions, plus `show_cxdev_control` and `store_cxdev_control` (software expectation: the code shipped). No `mbcs` symbol is in that kernel image: its configuration sets the Core Services driver as a module (`CONFIG_SGI_MBCS=m`) and the same release's kernel package carries `mbcs.ko` (software expectation, see the review on the [MBCS page](../mbcs/README.md)).
+`tiocx_reload`, `tiocx_irq_alloc`/`_free` and the exported `cx_*` registration functions, plus `show_cxdev_control` and `store_cxdev_control` (software expectation: the code shipped). No `mbcs` symbol is in that kernel image: its configuration sets the Core Services driver as a module (`CONFIG_SGI_MBCS=m`) and the same release's kernel package carries `mbcs.ko` (software expectation, see the [MBCS page](../mbcs/README.md)).
 
 ## Which products carry the port
 
@@ -39,10 +39,6 @@ From SGI's RASC user's guide (007-4718-007, printed pages 9 to 12; [RASC](../../
 What a bitstream other than SGI's Core Services looks like on this port, and whether a retail system shipped the first-generation brick, are **unknown**; the board-type constants
 come from the controller header with no product name. Bitstream-dependent behaviour (reset values, the algorithm registers, the SSP packet format) is recorded as unknown on the
 [MBCS page](../mbcs/README.md) and in [the open questions](../../questions/tiocx-rasc-open.md).
-
-## Evidence check: FPGA-port driver
-
-An independent reader checked the page (2026-11-14) against the Linux v5.3 FPGA-port driver and header: bus type name, match on part and probe on part plus manufacturer, the odd-NASID and board-type scan, skipping part `0xce00`, corelet reset and conveyor enable at attach, device registration with no bitstream, the control file's values 1, 2 and 3, the interrupt-allocation arguments and both DMA macros. The clear mask of `TIOCX_DMA_ADDR` is bits 37:36 and every bit above 55. Judgements: the zero-part wording, and the three board types, which are two brick types and one board type in the controller header. The "What sits behind the port" section and the MBCS and RASC pages were reviewed on 2026-11-15 ([MBCS page](../mbcs/README.md)). Not cleared: the product list above and the interrupt-vector statement.
 
 ## Behaviour checklist
 

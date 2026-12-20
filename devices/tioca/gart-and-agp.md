@@ -17,7 +17,7 @@ Which TIOCA registers Linux's TIOCA provider and the `sgi-agp` AGP backend write
 | Kernel page size | 16 KiB (`0x4000`): `empty_zero_page` has ELF symbol size 16384 in the ISO's `vmlinux` (sha256 `2ffaeef5697badfcbc7d79af4cac2593f7024d6bd6afa14dddf403d4aeb6c021`, from the ISO with sha256 `4fde2ed38816307ff1b33fbcb2a0cb4a97f80de13edfab0aabfa9f107d98d898`); the source declares it `empty_zero_page[PAGE_SIZE]` (`include/linux/pgtable.h:2056`, `mm/mm_init.c:64` at `eb5ca12536d3`; ia64 does not define `__HAVE_COLOR_ZERO_PAGE`) | symbol table of `vmlinux`; extract `empty_zero_page-readelf.txt` (sha256 `06628e14ea6f2dd35adb51230e0c3ef49f1684a7af0331f96b8ea1ae985ed8c3`, `readelf -Ws`) |
 | AGP window in the table | entries `0` to `1 GiB / page size - 1`; the PCI window starts at entry `0x40000000 / page size` (65,536 with 16 KiB pages) | same |
 
-All established as source. The Prism kernel's page size is 16 KiB, *established* as software from the ELF symbol size of `empty_zero_page` in the ISO's `vmlinux` (row above), which also agrees with the PROM-side value `0x80200007` in [the TIOCA page evidence check](README.md#evidence-check-register-offsets-and-sequence). The ISO ships no kernel configuration (no `IKCFG_ST`, `config.gz` or `kernel_config_data` string in `vmlinux`; extract `vmlinux-facts.txt`, sha256 `260d140bca5a51fd6e549b9c5fdf9170d7f4e3d0192084093cbf0b7e88510b6b`).
+All established as source. The Prism kernel's page size is 16 KiB, *established* as software from the ELF symbol size of `empty_zero_page` in the ISO's `vmlinux` (row above), which also agrees with the PROM-side value `0x80200007` in row 8 of the register sequence below. The ISO ships no kernel configuration (no `IKCFG_ST`, `config.gz` or `kernel_config_data` string in `vmlinux`; extract `vmlinux-facts.txt`, sha256 `260d140bca5a51fd6e549b9c5fdf9170d7f4e3d0192084093cbf0b7e88510b6b`).
 
 ## 2. Register sequence, in order
 
@@ -38,7 +38,7 @@ All established as source. The Prism kernel's page size is 16 KiB, *established*
 | 9 | write `gart_coretalk_addr \| 1` | table address in coretalk form, bit 0 set | `0x200` `gart_ptr_table` |
 | 10 | `request_irq(0x35)` and affinity | error interrupt | |
 
-`ap_reg` = size field `0x200 << 12` (2 GiB; `0x3ff` is 4 MiB, one fewer low bit per doubling, 0 is 4 GiB) `| 2` if pages are 16 KiB `| 1` (AGP enable) `| 4` (PCI enable) `| 0x80000000` (base). Each `control` write is a read-modify-write of the whole register. Software expectation as source; the PROM-image cross-check of the stores is in [the TIOCA page](README.md#evidence-check-register-offsets-and-sequence) (read at `tioca_bus_fixup`, `tioca_fastwrite_enable`, `tioca_dma_map`).
+`ap_reg` = size field `0x200 << 12` (2 GiB; `0x3ff` is 4 MiB, one fewer low bit per doubling, 0 is 4 GiB) `| 2` if pages are 16 KiB `| 1` (AGP enable) `| 4` (PCI enable) `| 0x80000000` (base). Each `control` write is a read-modify-write of the whole register. Software expectation as source; the Prism kernel's matching stores are noted in [the TIOCA page](README.md#access-widths-software-expectation) (read at `tioca_bus_fixup`, `tioca_fastwrite_enable`, `tioca_dma_map`).
 
 **After that, per mapping.** Writing a GART entry then `tioca_tlbflush`: with the table coherent (`ca_gart_iscoherent`, set here) nothing is needed except on a revision A part, where the PV910244 sequence is: clear `control2` bits 33:32, set bit 36 (`CA_GART_FLUSH_TLB`), set bits 33:32 back to 2, read `control2` back. An uncoherent table would set bit 36 and read back. Software expectation as source.
 

@@ -21,7 +21,7 @@ Names this page answers to: Prism AGP bridge, `ca_int_dest` (the registers are `
   write buffers, fast-write support) and a 32/64-bit PCI side with PCI interrupts INTA and INTB, with a "CRM" coretalk
   request module, a GART address translator and per-direction byte-swap controls (`control1`: system big-endian, AGP DMA, PCI DMA, PIO I/O,
   PIO memory and graphics-write swap). Coretalk is the TIO-side bus. Names in the header are taken from the vendor's "TIO AEGIS Programmers'
-  Reference", which is not held.
+  Reference", which is not held. The 2.6.18 and 2.6.26 headers match v5.3; v2.6.12 differs only in integer type names.
 - **The kernel treats it as a PCI bus with an AGP aperture.** Firmware reports the bus (asic type 4, a revision, the NASID of
   the closest node); the provider maps the registers (`sizeof` of the common record, as for other bridges), builds a GART, registers the
   PCI DMA interface and the error interrupt (vector `0x35`, whose handler makes one firmware call), and exposes the aperture to the
@@ -93,18 +93,14 @@ The header gives no direction. What the code read supports:
 | `pcierr_type` | rw | software expectation | the SHub 1 PROM writes it and reads bits 49:40 after an error |
 | every other register | unknown | unknown | no code read touches it |
 
-The 12 registers nothing touches have access `unknown` in `registers.toml` and the generated headers. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
+The 12 registers nothing touches have access `unknown` in `registers.toml` and the generated headers. The direction of the 24 registers recorded `rw` that Linux does not touch is not established. The grade `established` on every register row covers its name and offset only, not its direction or any field's behaviour.
 
 ### Access widths (software expectation)
 
 - **Registers:** every register is a 64-bit member of the header's struct. Linux reaches them only with 8-byte loads and stores (`readq`, `writeq` and the 64-bit set, clear and read helpers). The PROM stores them as 8 bytes and loads them as 8 bytes, except that it reads the identification word at offset 0 as 4 bytes in the corelet scan and as 8 bytes in its register dump; both must give the same low 32 bits ([PROM page](../tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)). No access of another width to a register was found. What the hardware does with a 1, 2 or 4-byte register access is unknown.
 - **The internal arrays** (`+0x2_0000` and `+0x3_0000`): 8-byte stores by the PROM; Linux never touches them.
 - **Configuration space:** Linux reaches it through the standard SAL configuration calls with lengths of 1, 2 or 4 bytes, and the PROM's window reads are 2 bytes ([PIO windows](pio-windows.md#3-what-the-tioca-does-with-these-cycles)); an 8-byte configuration access was not found. Whether the bridge splits or widens an access is unknown (same page).
-The Prism kernel was read with Ghidra at review (see Review): its provider makes the same register stores and reads as the v5.3 source. The `sgi-agp` module was not read; it is the AGP half only and reaches the registers through the provider.
-
-## Evidence check: register offsets and sequence
-
-An independent reader checked all 35 register offsets (2026-11-15) and 305 field positions against the header's masks, every access and constant claim against the provider and AGP driver, and the stores and reads of the register sequence against a decompiler reading of the Prism kernel's provider code. The 2.6.18 and 2.6.26 headers match v5.3, and v2.6.12 differs only in integer type names. Its findings are resolved in the text above (the node-id question, the access placeholders and the per-register grade). Not cleared: any reset value, the direction of the 24 untouched `rw` registers, the AGP DMA extension field layout, and that any shipped product carries a TIOCA. The Prism kernel is a community build, so it shows that the mainline provider compiles to these stores, not what SGI shipped; the `sgi-agp` module was not disassembled.
+The Prism kernel was read with Ghidra: its provider makes the same register stores and reads as the v5.3 source. That kernel is a community build, so this shows the mainline provider compiles to these stores, not what SGI shipped. The `sgi-agp` module was not read; it is the AGP half only and reaches the registers through the provider.
 
 ## Behaviour checklist
 

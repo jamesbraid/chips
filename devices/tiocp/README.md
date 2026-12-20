@@ -94,6 +94,7 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
   any other value after every translation-entry update, as its way of waiting for the stores to complete. The per-device write request flush
   register (`+0x240` and up) is documented as reading zero; its value is discarded, the read itself is the effect.
 - **Errors (software expectation for the software side; unknown for the bridge).** Linux requests the shared bridge-error vector `0x33`; its handler makes one firmware call (`SN_SAL_IOIF_ERROR_INTERRUPT`) with the persistent segment and bus numbers and panics on a negative result. The SHub 2 firmware's own handler reads `cp_int_status` (`+0x100`) and reports bits 8 to 63 by name, for example PCI-to-Crosstalk read request timeout, PCI retry count exhausted, device-select timeout and parity errors ([PROM error path](prom-attach.md#the-error-path-in-1054-software-expectation)). So a model learns of a PCI-X or crossbar error through `cp_int_status` and the error interrupt. What the bridge does to the failing transaction (the data a failed read returns, whether a write is dropped, which of the capture registers `cp_err_lower`, `cp_err_cmdword`, `cp_pci_err_lower` and `cp_aux_err` it fills) is **unknown**: neither the header nor the firmware strings say, and a TIOCP register specification or the 5.04 firmware's error decoder, which formats those registers, would settle it.
+- **Names borrowed from the PIC page.** The `ATE.pio` and `bar` names come from the PIC page, not from a TIOCP source.
 - **Reset values: unknown for every register.** No source read states one. The provider writes the interrupt address, enable and force
   registers and the control page-size bit at attach, which shows nothing about reset state.
 - **Field names exist in a shipped binary, positions not read.** The SAL runtime in the 4.43 and 5.04 PROM images carries a TIOCP attach routine
@@ -102,7 +103,7 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
   `PAGE_SIZE`, `CRED_LIMIT` and `SYS_END`; in each device register `EN_ERROR_LOCK`, `EN_PAGE_CHK`, `FORCE_PCI_PAR`, `EN_VIRTUAL`, `DIR_WRT_GEN`,
   `DEV_SIZE`, `REAL_TIME`, `SWAP_DIRECT`, `PREFETCH`, `PRECISE`, `BARRIER`, `CTALK_ARB`, `DEV_SWAP`, `DEV_IO_MEM` and `DEV_OFF`; and a
   status register with `TX_REQ_CREDIT_CNT`, `TX_RSP_CREDIT_CNT`, `PCI_X_SPEED`, `PCI_X_ACTIVE`, `RX_REQ_CREDIT_CNT`. The names confirm the
-  Linux bits (page size, swap direction, prefetch, precise, barrier). Where each field sits is **unknown**. The pool is plain NUL-separated text at image offset `0x21a576` (address `0xffc1a576`) in the 5.04
+  Linux bits (page size, swap direction, prefetch, precise, barrier). A count of names starting `TIO_CP_` gives 178 in each of the 4.43 and 5.04 images, against the 189 `TIO_CP` names counted below for 5.04 (the counting rule behind each figure is not recorded). The grouping of field names under registers follows pool order. Where each field sits is **unknown**. The pool is plain NUL-separated text at image offset `0x21a576` (address `0xffc1a576`) in the 5.04
   image, 189 `TIO_CP` names, with each register name followed by its field names in order and no width, shift or other byte between them; no static pointer to the
   name pool was found in the image, so the decoder tables are built by code that was not read. Route: read the error decoder that formats
   `TIO_CP_CONTROL` and `TIO_CP_DEVICE_0` (Ghidra export of the 5.04 image; a function-finding pass is needed because the analysis did not
@@ -110,7 +111,7 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
 
 ## Revision 1 and the flush read
 
-Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.6.14, v2.6.18 and v2.6.33).
+Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.6.14, v2.6.18 and v2.6.33; the 2.6.33-era files were not available to a second reading, so that match rests on one reading).
 
 - The routine runs after a programmed-I/O read to a device behind a bridge. For a TIO node (odd NASID) it reads the **TIO's own** node
   identification register (`node_id`, node offset `0x90060e80` in the TIO's local block, reached through the TIO MMR accessor; [TIO registers](../tio/registers.md)), not the bridge's `+0x0`. The load is 64 bits wide and the kernel keeps the low 32, so revision is bits 31:28 of that word, and **returns at once when the revision is 1**. On any other
@@ -145,10 +146,6 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
   overview of the Altix-class generation would name the models ([question](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product)).
 - The `+0x14000` manual-parity translation RAM and the `+0x18000` and `+0x1c000` write-request and read-response RAMs
   exist only in the public header. No IRIX accessor reaches them. They are now named registers of the extra unit.
-
-## Evidence check: extra unit and provider sections
-
-Two independent reviews (2026-11-14 and 2026-11-15) compared the extra unit's 35 registers and 12 constants with `struct tiocp` and the provider headers, every word, field, mask and shift of the provider sections, and the PV907516 test in four kernel trees (the 2.6.33-era files were not available, so the claim that they match v5.3 rests on one reading). They re-ran the decompiler on the 5.04 image's bridge classifier (`0xffab3f40`: type 3 for parts `0xe000` and `0xe010`) and widget-to-bus routine (`0xffb47210`), and counted 178 `TIO_CP_` names in each of the 4.43 and 5.04 images. Left as judgements: the kernel skips a flush read on revision 1 while the header comment says "do not write", so read it as the kernel's behaviour; the `ATE.pio` and `bar` names come from the PIC page; the field-name grouping under registers follows pool order. Not cleared: board and Altix model mapping, field positions, any hardware statement about revision 1, and the sections added since the reviews (the TIO register address, errors, posted writes).
 
 ## Behaviour checklist
 
