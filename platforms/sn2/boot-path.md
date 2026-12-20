@@ -51,7 +51,7 @@ The processor-specific PAL_A and PAL_B are entered by SAL_A's reason-3 call, the
   third-party trace and the image's vector layout. The manual gives no address. `0xFFFFFF70` is the only vector whose
   code reaches the processor-specific PAL_A and so SAL_A (established).
 - Intel's PAL_A and PAL_B for the same steppings were compared by bundle: generic PAL_A 2043 of 2048 bundles match, specific
-  PAL_A 1.27 and 5.37 are byte-identical to Intel's (checked, [pal-msrs](../../software/firmware/snprom/pal-msrs.md#cross-checks-of-the-msr-access-tables)).
+  PAL_A 1.27 and 5.37 are byte-identical to Intel's (checked, [pal-instructions](../../software/firmware/snprom/pal-instructions.md#the-slot-in-intels-sr870bn4-pal-images)).
 
 **Gaps.**
 1. What the reset-time `br.ia` does and whether control returns from it. Needs an Itanium 2 processor reference that names

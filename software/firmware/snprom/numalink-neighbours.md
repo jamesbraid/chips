@@ -89,7 +89,7 @@ distribution that do touch it are in the same section.
 
 | # | Stand-in register | Accessed by | Answer | Log | An unexpected access means |
 |---|---|---|---|---|---|
-| 1 | chip word `0x1_0000_0000`, read | `0xffa46a50`: first, then 1, 2 or 4 more (debug-word bits 1:0 = 0, 2, 3; the value 1 skips them), retried once on error | bits 27:12 `0x4363` (established: the only value that selects the SHub method table); bits 31:28 the same revision A's own word has (stand-in choice); bits 42:32 the stand-in's NASID (read only if its `SCRATCH1` bit 40 is set; 0 until the PROM writes `SH_SHUB_ID`, stand-in choice); **bit 56 = q** (established as the field read; that it is the port is inferred); everything else 0 | every read; count | a read with a route of two or more nibbles is **expected** once the claim has published port q (row 7): the crawl steps out of the stand-in's port q, the request goes back to A and A answers it as its own chip word ([loop-back](#what-an-emulator-run-of-the-stock-prom-showed-2026-11-21)) |
+| 1 | chip word `0x1_0000_0000`, read | `0xffa46a50`: first, then 1, 2 or 4 more (debug-word bits 1:0 = 0, 2, 3; the value 1 skips them), retried once on error | bits 27:12 `0x4363` (established: the only value that selects the SHub method table); bits 31:28 the same revision A's own word has (stand-in choice); bits 42:32 the stand-in's NASID (read only if its `SCRATCH1` bit 40 is set; 0 until the PROM writes `SH_SHUB_ID`, stand-in choice); **bit 56 = q** (established as the field read; that it is the port is inferred); everything else 0 | every read; count | a read with a route of two or more nibbles is **expected** once the claim has published port q (row 7): the crawl steps out of the stand-in's port q, the request goes back to A and A answers it as its own chip word ([loop-back](#accesses-the-stand-in-sees-after-distribution)) |
 | 2 | `LLP_ERR` `0x1_5000_0048 + k * 0x2000`, read (k = q for the link-quality check; both ports for the claim, which reads it first on each); **written 0 on both ports by the node set-up** | link-quality check; claim; the error-clear list (below) | reads: bit 27 clear; bytes 0 and 1 constant (0): the PROM fails the step if a counter grows by more than 50 between its reads. The write: accept it (plain storage or ignore it, and keep bit 27 clear) | each read and write, with the caller's `b0` | a write of 0 whose caller is the list writer (return address `0xffae4050`) is expected, not a sign of a set bit 27: slot 84 (the local node) and slot 85 (the remote node set-up, so also the stand-in through its global window) write the 70-entry error-clear list at `0xffbd8e18` through `0xffae3f50`, whose `NI0_LLP_ERR` and `NI1_LLP_ERR` entries are 0 at `0x1_5000_0048` and `0x1_5000_2048` ([prom-reset.md](../../../devices/shub/prom-reset.md#the-xn-compare-words-the-prom-zeroes-in-the-chip-object-method-at-0xffa236f0)); slot 85 calls the writer at `0xffa2389c` (this list) and `0xffa238bc` (the 24-entry list at `0xffbd93e0`), established in the listing. Only a write from the probe `0xffa5cf40` is the clear of a set bit 27 (a read returned it set) |
 | 3 | `LLP_STAT` `0x1_5000_0000 + k * 0x2000`, k = 0, 1, read | claim (`shub_port_status` against the stand-in) | port q: low nibble 9; the other port: not 9 | each read | the other port read as 9 would set both mask bits |
 | 4 | `0x1_5000_1040 + q * 0x2000 + 16 * i`, i = 0 to 3, read | same | bits 22:16 non-zero | each read | more than 128 reads of one register: the value is wrong |
@@ -550,10 +550,10 @@ only; the local form (sites 3, and every `0xffa0eae0`) needs the whole 64-bit wo
   once more). A set bit 11 of the debug word `0x81_5003_1560` skips the crawl with "*** Skipping NUMAlink discovery".
   Established.
 
-## What an emulator run of the stock PROM showed (2026-11-21)
+## Accesses the stand-in sees after distribution
 
-An emulator run of the stock PROM against a stub built from this page (observation only: the stub's answers are choices,
-not hardware) went past the rows above. Each item says what in the image confirms it.
+Seen in an emulator run of the stock PROM against a stub built from this page (observation only: the stub's answers are choices,
+not hardware). Each item says what in the image confirms it.
 
 - **The claimed stand-in is reached through its global window.** After distribution the PROM drives the stand-in with plain
   loads and stores at `0x88_0000_0000 + offset` (NASID 2 << 38, bit 35), not with vector requests; the run touched 239

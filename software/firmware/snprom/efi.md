@@ -74,7 +74,11 @@ is sample output in the help page, not a measurement of this image.
   and `Usb/UsbBus`, `UsbKb`, `UsbMouse` have same-named files under `Sample/Universal/{Console,Disk,Network}`, `Sample/Bus/{Scsi,Usb}`
   and `Sample/Bus/Pci/PciBus`. Strings found in both: "Could not create transmit timeout event" and "Unsupported BIS revision"
   (`Sample/Universal/Network/PxeBc/Dxe/bc.c`), "PXE-E18: Timeout" (`.../PxeBc/Dxe/pxe_loadfile.c`), and the terminal driver GUID
-  `10634d8e-1c05-46cb-bb0c-5afdc829a8c8` (`Sample/Universal/Console/Terminal/Dxe/Terminal.c`). The PC-ANSI, VT100 and VT-UTF8 GUIDs the
+  `10634d8e-1c05-46cb-bb0c-5afdc829a8c8` (`Sample/Universal/Console/Terminal/Dxe/Terminal.c`), "Restore backup partition table by the primary"
+  (`Sample/Universal/Disk/Partition/Dxe/Gpt.c`) and "ActiveVGADeviceOnTheRootBridge" (`Sample/Bus/Pci/PciBus/Dxe/PciDeviceSupport.c`). The `DiskIo`
+  file is `Sample/Universal/Disk/DiskIo/Dxe/diskio.c`, and `UsbMassStorage` also has a same-named file. The core's boot-services text matches EDK I's
+  `Foundation/Core/Dxe` too ("ConvertPages: Incompatible memory types" in `Mem/Page.c`, "EventQueueLock.OwnerTpl == Priority" in `Event/event.c`,
+  "AddSortedDriverBindingProtocol" in `Hand/DriverSupport.c`), so that tree is a close relative that can be used to read it. The PC-ANSI, VT100 and VT-UTF8 GUIDs the
   image carries are in `Foundation/Efi/Guid/pcansi/PcAnsi.h` and `Foundation/Efi/Include/EfiDevicePath.h`.
 - Not in EDK I, EDK II (ba6037f8, the last commit with IPF support) or gnu-efi (3.0.18) by name: the `corefw` core and boot manager (`BmSetDefaultBootOptions`,
   `InitializeBootMaintenance`, "EFI Boot Manager ver", `RtVarGarbageCollect`: no hits in any of the three trees), the shell
@@ -82,20 +86,23 @@ is sample output in the help page, not a measurement of this image.
   `Other/Maintained/Universal/Disk/FileSystem/EnhancedFat`) and the OHCI USB host driver (EDK I has UHCI and EHCI). Also SGI-only:
   `AltixPciRootBridge`, `SNPlainConsole`, `SNSerialConsole`, `Ioc4PassThru`, `QlogicPassThru`, `Sil0680PassThru`, `sata`.
   EDK I's generic boot manager (`Sample/Platform/Generic/Dxe/GenericBds`, `BmMachine.h`) is a later redesign, not the one in
-  this image. EDK II and gnu-efi are not clean: both share text with the driver, core and `lib` layers (counts in [the cross-check below](#cross-check-against-the-image)), so only the layers named above are absent.
-- The conclusion (the EFI 1.10 Sample Implementation core, boot manager and shell are not in the public trees) means
-  the core's behaviour in this page comes from the image only.
+  this image. EDK II and gnu-efi are not clean. Of 961 distinct image strings of 28 to 70 characters, 391 occur in EDK I's `.c` and `.h`, 239 in EDK II and 29 in
+  gnu-efi. EDK II shares the Partition, PciBus, ConSplitter, ConPlatform and core text it inherited from EDK I (for example `MdeModulePkg/Core/Dxe/Mem/Page.c`).
+  gnu-efi's `lib/` is the same Intel library as the image's `efi1_10/lib` (`dpath.c`, `event.c`, `misc.c`, `sread.c`): `lib/crc.c`, `lib/hand.c` and
+  `lib/ia64/salpal.c` define `LibInitSalAndPalProc`, `LibSalProc` and the "Crc check failed" text. Only the layers named above are absent.
+- The conclusion (the EFI 1.10 Sample Implementation boot manager, variable engine, shell and SGI drivers are not in the public trees) means
+  the behaviour of those layers in this page comes from the image only.
 
 ## 2. The hand-off from SAL_B
 
 **Path (established).** `main_three` calls `0xffaf8c50`, which loads the SAL runtime and the BIOS emulator, then prints "Loading EFI
 ..." (FIT type `0x1f`), loads the ELF with the loader at `0xffaf8690` (parse, allocate RAM with the ELF's alignment on the boot
-node, copy and relocate; failure prints "Could not load EFI!  Panic..." and calls the stop routine `0xffa1b940` with arguments `0xbe`, 2), then builds the hand-off
+node, copy and relocate; failure prints "Could not load EFI!  Panic..." and, as does "ERROR: failed to set up exit state" when the record builder fails, calls the stop routine `0xffa1b940` with arguments `0xbe`, 2), then builds the hand-off
 record with `0xffafc140`, writes progress `0x48` and calls the entry with the C calling convention through a function
 descriptor `{entry, gp}` (the ELF entry and the loader's gp). The record address is printed as "SAL->EFI handoff at 0x%llx". If EFI
 returns, SAL_B calls the same stop routine.
 
-**Arguments (established).** `r32` (first argument) is the value 1; EFI's `MainEntry` (`0x5000`) returns zero at once if it is 0.
+**Arguments (established).** `r32` (first argument) is the value 1; EFI's `MainEntry` (`0x5000`) returns zero at once if it is 0 and otherwise only passes it on unused, so any nonzero value works.
 `r33` is a pointer to the record. EFI does not use the SAL system table address or the EFI system table address as an
 argument: the EFI system table is the one inside the EFI image (`SystemTable`, ELF address `0x1fe268`, 120 bytes), and the SAL system table pointer is
 a record field. This is the EFI hand-off the SAL specification delegates to the EFI specification (SAL 3.2.3 step 18; section 3.2.6).
@@ -111,16 +118,16 @@ from the record:
 | `0x18` | pointer to the SAL system table (built by `0xffafca90`) | installed under the SAL system table GUID `eb9d2d32-2d88-11d3-9a16-0090273fc14d`; read back for the SAL entry points |
 | `0x20` | 0 | MPS table slot, GUID `eb9d2d2f-...`; zero, so nothing is installed |
 | `0x28` | ACPI 1.0 RSDP pointer (`0xffb5c9b0`) | GUID `eb9d2d30-...` |
-| `0x30` | ACPI 2.0 RSDP pointer (`0xffb5a2f0`), also stored in SAL's own data | GUID `8868e871-e4f1-11d3-bc22-0080c73c8881` |
-| `0x38`, `0x40` | `0x1fffc00`, `0x1fffc00` | the SAL callback entry pair EFI keeps as `RtGlobalSALCallBack` and calls for flash, timer and reset (below) |
+| `0x30` | ACPI 2.0 RSDP pointer (`0xffb5a2f0`), also stored in SAL's own data and at `*(0x1000040 + 0xc0)` | GUID `8868e871-e4f1-11d3-bc22-0080c73c8881` |
+| `0x38`, `0x40` | `0x1fffc00`, `0x1fffc00` | the SAL callback entry pair EFI keeps as `RtGlobalSALCallBack` (`PlInitSalPalProc` copies it into a descriptor at ELF `0x1fe178`) and calls through `RtSalCallBack` for flash, timer and reset (below) |
 | `0x48`, `0x50` | `0x10`, `0x10000` | passed to `PlInitNvVarStoreFlash` as flash id (`0x10`) and store size in bytes (`0x10000`) |
 | `0x58` to `0x70` | not written | EFI reads four more words here (below) |
 
 **Words beyond the record.** `MainEntry` also reads `0x58` and `0x60` (PCI option ROM table count and descriptor pointer; it
 installs GUID `7462660f-1cbd-48da-ad11-91717913831c` only when the count is nonzero) and `0x68` and `0x70` (passed to `BuildEfiCoreImageHandle`,
-inferred to be the EFI image's own base and size). SAL_B allocates and clears only 0x58 bytes (the wrapper at `0xffafc350` zeroes exactly the requested size from the handoff arena at `0xffac30c0`), so these four words are whatever
+inferred to be the EFI image's own base and size; zeros give a harmless null-base image handle, inferred). SAL_B allocates and clears only 0x58 bytes (the wrapper at `0xffafc350`, source `sal_efi_malloc.c`, magic `ARNA`, zeroes exactly the requested size from the handoff arena at `0xffac30c0`), so these four words are whatever
 follows the record in memory (**unknown**: the arena's own contents were not read). An emulator that jumps to
-EFI directly should supply zeros there: that gives no option ROM table and a null core-image record.
+EFI directly should supply zeros there, which is safe for EFI: that gives no option ROM table and a null core-image record.
 
 **Memory state (established from `PlInstallMemoryMap`).** EFI takes the descriptor with type 7 (conventional) and the most pages,
 adds it first to its pool, then adds every other descriptor with a nonzero page count; it asserts if no conventional region exists.
@@ -143,12 +150,12 @@ hands an OS loader (section 3.2.4), not what it hands EFI.
 | ACPI 1.0 RSDP | `eb9d2d30-2d88-11d3-9a16-0090273fc14d` | record `0x28` is 0: its builder `0xffb5c9b0` only stores 0 ([os-handoff-tables.md](os-handoff-tables.md)) | `MainEntry` (established) |
 | ACPI 2.0 RSDP | `8868e871-e4f1-11d3-bc22-0080c73c8881` | yes (record `0x30`) | `MainEntry` (established) |
 | MPS | `eb9d2d2f-2d88-11d3-9a16-0090273fc14d` | no: the slot is written zero | `MainEntry` and `0xffafc140` (established) |
-| SMBIOS | `eb9d2d31-2d88-11d3-9a16-0090273fc14d` | no installer exists: the GUID is only read, by shell code | all references to its address read (established) |
-| HCDP/PCDP | `f951938d-620b-42ef-8279-a84b79617898` | yes, by `PcdpSetup` (`0x120e60`) unless the `NoVGA` variable is set; entries are added only for PCI VGA devices (class 3, subclass 0): a 2 KiB table, signature `HCDP`, revision 3, OEM id `SGI`, length 0x28 before devices | read; table body unread (inferred) |
+| SMBIOS | `eb9d2d31-2d88-11d3-9a16-0090273fc14d` | no installer exists: the GUID is only read, by `DumpSystemTable` (shell code) | all references to its address read (established) |
+| HCDP/PCDP | `f951938d-620b-42ef-8279-a84b79617898` | yes, by `PcdpSetup` (`0x120e60`) unless the `NoVGA` variable is set; entries are added only for PCI VGA devices (class 3, subclass 0; the builder `0x11fa40` makes 0x800 bytes of runtime data, `0x120510` appends entries up to that size, `0x1207c0` accepts the device): signature `HCDP`, revision 3, OEM id `SGI`, length 0x28 before devices; there is no serial entry | read (established) |
 | Debug image info | `49152e77-1ada-4764-b7a2-7afefed95e8b` | yes, `InitializeDebugImageInfoTable` | read |
 | PCI option ROM table | `7462660f-1cbd-48da-ad11-91717913831c` | only if the record's count word is nonzero | `MainEntry` (established) |
 
-So the PROM builds the SAL system table and both ACPI RSDPs in SAL_B (`0xffafca90`, `0xffb5c9b0`, `0xffb5a2f0`); EFI itself only registers them.
+So the PROM builds the SAL system table and both ACPI RSDPs in SAL_B (`0xffafca90`, `0xffb5c9b0`, `0xffb5a2f0`); EFI itself only registers them, and a zero pointer (MPS, ACPI 1.0) makes `InstallConfigurationTable` return NOT_FOUND without adding an entry. `0xffafca90` sets the header length `0x60` and the entry count 5 and builds the first entry at `+0x60` with `0xffafc600`; that entry's type byte is 0.
 What the ACPI tables contain (an XSDT with OEM id "SGI", the `SGIHUB` DSDT devices that v5.3 `sn_io_acpi_init` needs) is **unknown**: the
 three builders were not read. The SAL system table's first entry must be the entry-point descriptor: EFI reads fixed
 offsets (the table header is 0x60 bytes in the specification; Tables 3-3 and 3-5), checks the type byte at `+0x60` is 0, takes PAL_PROC from `+0x68`,
@@ -187,13 +194,13 @@ debug-switch word that SAL_B stores there from the L1's reply ([boot-sequence.md
 | SN SAL id | Used by | Reading (kernel header `sn_sal.h`) |
 |---|---|---|
 | `0x02000023` | `SNPlainConsoleConOutOutputString`, `early_output` | `SN_SAL_CONSOLE_PUTS`: NUL-terminated ASCII (the EFI narrows UTF-16 to bytes, 1,023 at a time) |
-| `0x02000026` | `SNPlainConsoleCheckForKey`, `SerialGetControl` | `SN_SAL_CONSOLE_POLL`: key waiting (second return word nonzero) |
-| `0x0200002b` | `SNPlainConsoleConInReadKeyStroke` | `SN_SAL_CONSOLE_READC` |
+| `0x02000026` | `SNPlainConsoleCheckForKey`, `SerialGetControl` | `SN_SAL_CONSOLE_POLL`: ready flag in the second return word (nonzero: key waiting) |
+| `0x0200002b` | `SNPlainConsoleConInReadKeyStroke` | `SN_SAL_CONSOLE_READC`: the character comes back in the second return word |
 | `0x02000028` | `SerialWrite` | `SN_SAL_CONSOLE_PUTB`, arguments buffer and length |
 | `0x02000029` | `SerialRead` | read bytes: arguments buffer, length and the SerialIo mode's timeout word; the count comes back in the second return word and SAL_B returns -3 when nothing was read (EFI maps that to a timeout); **not named in the v5.3 header** (the header jumps `0x28`, `0x2a`) |
-| `0x0200002c` | `console_flush` | not named in v5.3; the firmware page lists `0x21`-`0x2c` as the console range |
+| `0x0200002c` | `console_flush` | not named in v5.3; the firmware page lists `0x21`-`0x2c` as the console range; takes no arguments |
 | `0x02000021`, `0x02000022` | `console_putc`, `console_getc` | `SN_SAL_CONSOLE_PUTC`, `GETC` |
-| `0x0200002d` | `SNConsoleCallbackRegister(1)` at the end of device bring-up | registers EFI's three console callbacks (`SNConsoleCallbackPutb`, `Readc`, `Poll`, which call `ConOut->OutputString`, `ConIn->ReadKeyStroke` and `WaitForKey`) with SAL |
+| `0x0200002d` | `SNConsoleCallbackRegister(1)` at the end of device bring-up | registers EFI's three console callbacks (`SNConsoleCallbackPutb`, `Readc`, `Poll`, which call `ConOut->OutputString`, `ConIn->ReadKeyStroke` and `WaitForKey`) with SAL: it passes the table at ELF `0x1fe1a0` (relocated entries `SNConsoleCallbackPoll` `0x1fe1b0`, `Readc` `0x1fe1b8`, `Putb` `0x1fe1d0`) after the console connect, and `ExitBootServices` calls it again with 0; SAL_B's handler just stores the pointer and returns 0 |
 
 The PROM-side handlers of the console range are in [the SAL runtime page](../../sal/sn2-runtime.md#console-0x02000021-to-0x0200002c).
 A SAL call returns its status in the first return word (zero for success); `SerialGetControl` reports `EFI_SERIAL_INPUT_BUFFER_EMPTY`
@@ -230,10 +237,10 @@ callback id `0x5000` and the timer callback id `0x6000`. The variable engine (`R
 `RtVarGarbageCollect`, banks with state bytes, a CRC-32) is the sample implementation's. "Syncing EFI var. store" is printed by SAL_B (`0xffaf6640`, `0xffaf6d10`) when it copies and checksums the sixteen blocks across nodes.
 With the store absent or the flash not probing, SAL answers success without writing and reads return erased data, so EFI starts with an empty variable set and keeps changes in RAM until reset (established from the SAL handler).
 
-**Default boot options (established).** With no `Boot####` variable, `BmReadVariables` builds the list: one option per removable
-Block I/O handle, then one per non-removable block or file-system handle, one per Simple Network handle (a PXE load) and one per
+**Default boot options (established).** With no `Boot####` or `Driver####` variable, `BmReadVariables` builds the list: one option per removable
+Block I/O handle, then one per file-system handle that is non-removable or lacks Block I/O, one per Simple Network handle (a PXE load) and one per
 `InternalShell` handle, numbered from 0 (`BmSetDefaultBootOptions` `0x245e60`); it writes `BootOrder` as 0, 1, 2, ... and `Timeout` as 7 seconds.
-The file-system options boot `\EFI\BOOT\BOOTIA64.EFI`, found by `BmDefaultBootImage` (`0x10aad0`) on each handle. Boot options are stored under the global
+The file-system options boot `\EFI\BOOT\BOOTIA64.EFI`, found by `BmDefaultBootImage` (`0x10aad0`) on each handle; when that file is missing it loads the first `*.EFI` file it finds in `\EFI\BOOT`. Boot options are stored under the global
 variable GUID `8be4df61-93ca-11d2-aa0d-00e098032b8c` as `Boot%04x`, with `BootNext`, `BootCurrent`, `BootOrder`, `Timeout`, `Driver%04x`
 and `DriverOrder`. The menu text is the sample's: "EFI Boot Manager ver %d.%02d [%d.%d]", "Boot option maintenance menu",
 "Default boot selection will be booted in %d seconds", "Boot from a File", "Add a Boot Option", "Change Boot Order" and "Set Auto Boot TimeOut".
@@ -257,7 +264,7 @@ and `ScsiDisk` (Block I/O), `Partition` (GPT and MBR: `PartitionCheckGptEntry`, 
 
 The IOC4, QLogic and Sil0680 drivers return "unsupported" when the processor ID register `cpuid[2]` equals `0xaeeeeeee8badbeef`; the code treats that value as a
 simulator signature. The same constant makes `chipset_rtc_sleep` (behind `Stall`) shift its tick count right by 7 and skip its spin delay, shrinks the PCI bus scan to buses 0 to 3,
-and makes the SATA driver accept only vendor and device `fffe:fffe` (read; see [the cross-check below](#cross-check-against-the-image)).
+and makes the SATA driver accept only vendor and device `fffe:fffe` (read; the full list of tests is item 9 of [section 6](#6-what-an-emulated-machine-must-provide-for-efi-to-reach-the-boot-manager-prompt)).
 
 ## 6. What an emulated machine must provide for EFI to reach the boot manager prompt
 
@@ -265,26 +272,26 @@ Items are graded **established** when the code requires them, **inferred** when 
 PROM is bypassed or already ran to `0xffaf8c50`; a synthetic SAL_B must supply what its own record builder supplies.
 
 1. A relocated EFI image entered at its ELF entry through a function descriptor, `r32` = 1, `r33` = a record as in section 2 (**established**).
-2. In that record: a nonzero memory descriptor array with at least one conventional (type 7) region, 0x28-byte entries (**established**).
+2. In that record: a nonzero memory descriptor array with at least one conventional (type 7) region, 0x28-byte entries (**established**). The PROM's array also carries types 9 and `0xb` (the `0xff800000` window), **inferred** from the builder's call arguments, not decoded.
 3. A SAL system table whose header is 0x60 bytes and whose first entry is the type 0 entry-point descriptor with PAL_PROC at `+0x68`, SAL_PROC at `+0x70` and its
-   global pointer at `+0x78`. A table without it leaves every SAL call a no-op: no console, no variables, no time (**established**).
+   global pointer at `+0x78`. With no entry `SalProc` silently does nothing and `LibSalProc` returns -3, so the console, variables and time fail; it is not a no-op for the pool calls that check status (**established**).
 4. SAL_PROC answering the console calls `0x02000021`-`0x0200002d` of section 4, at least PUTS (`0x23`), POLL (`0x26`), READC (`0x2b`),
    PUTB (`0x28`), the byte read (`0x29`), flush (`0x2c`) and the callback registration (`0x2d`), with status 0 in the first return word and the character or ready flag in the second (**established** for the calls and
-   arguments, **inferred** for the exact return layout beyond status and the poll flag).
+   arguments, **inferred** for the exact return layout beyond status and the poll flag). `0x2d` and `0x2c` can return 0 without a model.
 5. SN SAL `0x02000008` (variable store, op 4) and `0x02000045` (start I/O), `0x02000056` (`GET_PCIBUS_INFO`, from `InitializeAltixPciRootBridge`), `0x02000057` (`GET_PCIDEV_INFO`, from
    `AltixPciDeviceInit`), `0x0200005d` (VGA selector, from `SnSelectVGAConsole`), `0x02000052` (`IOIF_PCI_SAFE`, from the root bridge load and store) and `0x0200000a`/`0x0200000b`
-   (clock). The call numbers and their PROM-side behaviour are in [the SAL runtime page](../../sal/sn2-runtime.md); EFI ignores the status of the first two. Whether
+   (clock). The call numbers and their PROM-side behaviour are in [the SAL runtime page](../../sal/sn2-runtime.md); EFI ignores the status of the first two. EFI also issues PCI config `0x01000010`/`0x01000011` (from `Ia64PCIRead`/`Write` and the root bridge) and `0x02000013`, which `RtPlSetVirtualAddressMap` sends through the runtime SAL_PROC, so an OS loader's `SetVirtualAddressMap` needs it (**established**). `0x01` (from the shell's POD command), `0x1f`, `0x08` ops 0, 5, 6, 7 (from `InitializeFlash`) and `0x1b` (callers unnamed) were not seen on the boot path. `0x52`, `0x56`, `0x57` and `0x5d` all land in one SAL_B I/O dispatcher (case of `id - 0x02000051`), which is why the export has no separate `sal_0200005x` names. Whether
    `InitializeAltixPciRootBridge` tolerates "no such bus" from `0x56` was not read (**unknown**); the boot manager needs no PCI device.
 6. A SAL callback pair at record `0x38`/`0x40`; timer callback `0x6000` op 1 must deliver periodic interrupts to EFI's timer handler, or the boot
    manager's countdown and every EFI event timeout never fire (**inferred**: the call is made at start-up with period 10; the handler path was not read).
 7. The SHub debug-switch register `0x81_5003_1560` readable with bit 10 clear. Bit 10 set sends EFI to the shell and plain console. When the L1 does not answer, SAL_B asks on the console and offers `0000` or `0405` by CPU signature
    (boot-sequence); `0405` has bit 10 set (**established** for the test and the two defaults; which one a given CPU gets is **unknown**).
 8. The SHub RTC counter at `0x81_101c_0000` advancing and its period register `0x81_1006_0280` readable: `Stall` busy-waits on them and
-   loops forever on a frozen counter (**established**).
-9. `cpuid[2]` not equal to `0xaeeeeeee8badbeef` if disks are wanted (otherwise the IOC4, QLogic and Sil0680 drivers decline and the SATA driver wants `fffe:fffe`) (**established**).
+   loops forever on a frozen counter (**established**). The tick period is `((reg[0x81_1006_0280] >> 4) & 0x3ff) * 10 + 10`, and `Stall(n)` waits `n * 1000 / period` ticks of `0x81_101c_0000`.
+9. `cpuid[2]` not equal to `0xaeeeeeee8badbeef` if disks are wanted (**established**). The signature is tested by `Ioc4AtapiScsiPassThruDriverBindingSupported`, `QlogicScsiPassThruDriverBindingSupported` and `Sil0680ScsiPassThruDriverBindingSupported` (all decline), by the SATA driver (accepts only `fffe:fffe`), by `InitializePciRootBusList` (scans buses 0 to 3 instead of 0 to `0xff`), `FatLoadFatEntry`, `AltixPciDeviceInit` (skips the Vitesse quirk) and the RTC helpers, where it shifts the tick count right by 7 and skips the 100-count spin: a shift, not "halves".
 10. For a disk boot: PCI config and BAR access through SAL `0x01000010`/`0x01000011`, an IOC4 (`10a9:100a`) with working IDE registers or one of the controllers in
     the table of section 5, a GPT or MBR disk with a FAT partition, and a `Boot####` variable or `\EFI\BOOT\BOOTIA64.EFI` (**established** for the driver checks;
-    the IOC4 pass-through register contract is on [the IOC4 ATA page](../../../devices/ioc4/ata.md)).
+    the IOC4 pass-through register contract is on [the IOC4 ATA page](../../../devices/ioc4/ata.md)). Without the signature, `InitializePciRootBusList` does config reads of every bus 0 to `0xff` through the root bridge protocol and treats vendor `0xffff` as absent.
 11. PAL: EFI calls PAL for cache flushing (`RtPlCacheFlush`) and cache preload ("cache preloading PAL call failed" is a message, not a stop);
     exact calls and their tolerance were not read (**unknown**).
 
@@ -297,56 +304,10 @@ The boot options, the variable-store access path, the device paths the disk driv
 - The SAL_B side of the callbacks `0x5000` and `0x6000`: what a timer needs to deliver. (The `0x02000008` and `0x3000` side is read: [efi-boot.md](efi-boot.md#1-boot-options-and-the-variables).)
 - `InitializeAltixPciRootBridge`, `AltixPciDeviceInit` and how they treat the answers of `0x56`, `0x57` and `0x52`: settle the PCI root bridge contract for the emulator.
 - The system table's firmware vendor and revision: find the writer, or read them from a running capture. The product release of the sample is unknown.
+- Not read: the three PE32+ drivers beyond their headers; the SAL_B side of callbacks `0x3000`, `0x5000` and `0x6000` and the L1 store of the debug-switch word; the descriptor-type decoding in `0xffac8120`; EDK II "last commit with IPF" and the `ver` fields beyond the strings.
 - Which of `p`, `r` in the PROM console string is which controller route, and whether a PCDP table is filled for a serial console.
 - PE32+ import in the retools Ghidra export, to read the three archive drivers.
 
-## Cross-check against the image
-
-Checked against the same image (sha256 `51ccf9ad...`), with the EFI ELF extracted from FIT type `0x1f` and exported through the retools Ghidra path (2,339 of 2,344 functions decompiled), and SAL_B read through the `--sn2-prom` export. The ELF headers, section table, `.dynsym` and `.rela` sizes, the three PE32+ headers and the FIT addresses and lengths of both components match the container description above. objdump has no IA-64 target on this host, so no disassembler cross-check was possible; every number below comes from the Ghidra export and raw bytes.
-
-**1. Identity.**
-- Checked and matching: `efi1_10` source names (166 distinct, in the groups the page counts: 38 `corefw`, 80 `edk/Drivers`, 3 `edk/Lib`, 6 `lib`, 39 `shell`), `IBI SYST` revision `0x1000a`, the "EFI version %01d.%02d [%d.%d]", "EFI64 Running on Intel(R) Itanium Processor", "EFI IA-64 SDV/FDK (No BIOS )", "Intel EPG Lion BIOS Team - NO EXTRA CHARGE" and `INTEL` vendor strings (all UTF-16), the build stamp "Nov 11 2008" and "07:23:32", and the `ver` example text "EFI Revision : 14.5".
-- EDK I at 321b15a: seven matches checked by file and string. `Sample/Universal/Network/PxeBc/Dxe/bc.c` ("Could not create transmit timeout event", "Unsupported BIS revision"), `.../PxeBc/Dxe/pxe_loadfile.c` ("PXE-E18: Timeout"), `Sample/Universal/Disk/Partition/Dxe/Gpt.c` ("Restore backup partition table by the primary"), `Sample/Bus/Pci/PciBus/Dxe/PciDeviceSupport.c` ("ActiveVGADeviceOnTheRootBridge"), `Sample/Universal/Console/Terminal/Dxe/Terminal.c` (GUID `10634d8e-...`), and, outside the driver layer, `Foundation/Core/Dxe/Mem/Page.c`, `Event/event.c` and `Hand/DriverSupport.c` ("ConvertPages: Incompatible memory types", "EventQueueLock.OwnerTpl == Priority", "AddSortedDriverBindingProtocol"). The same-named files the page lists exist (`DiskIo` is `Sample/Universal/Disk/DiskIo/Dxe/diskio.c`; `UsbMassStorage` is also there, so it matches too).
-- EDK II and gnu-efi are not clean. Of 961 distinct image strings of 28 to 70 characters, 391 occur in EDK I's `.c` and `.h`, 239 in EDK II (ba6037f8) and 29 in gnu-efi (74bd9b6). EDK II shares the Partition, PciBus, ConSplitter, ConPlatform and core text it inherited from EDK I (e.g. `MdeModulePkg/Core/Dxe/Mem/Page.c`). gnu-efi's `lib/` is the same Intel library as the image's `efi1_10/lib` (`dpath.c`, `event.c`, `misc.c`, `sread.c`): `lib/crc.c`, `lib/hand.c`, and `lib/ia64/salpal.c` define `LibInitSalAndPalProc`, `LibSalProc` and the "Crc check failed" text. What the three trees lack is the `corefw` boot manager, variable engine and platform names, the shell, `nshell`, and the SGI drivers (zero hits in each for `BmSetDefaultBootOptions`, `InitializeBootMaintenance`, "EFI Boot Manager ver", `RtVarGarbageCollect`, `PcdpSetup`, `BmDefaultBootImage`, `AltixPciRootBridge`, `SNPlainConsole`, `Ioc4PassThru`). The core's boot-services text (memory, events, handles) is therefore not image-only: EDK I's `Foundation/Core/Dxe` is a close relative and can be used to read it.
-- Grades: *established* for the name and release; *inferred* for "SGI build of the sample" (the sample's own build number is still unknown).
-
-**2. Hand-off.**
-- SAL_B `0xffafc140` allocates 0x58 bytes, zeroes them, fills the descriptor array (`0xffac8120`, which prints "%d memory descriptors at 0x%llx"), and writes `*param_1 = 1` and `*param_2 = record`. `0xffaf8c50` calls the loader's `{entry, gp}` out-pair with (1, record) after progress `0x48`; failure prints "Could not load EFI!  Panic..." and "ERROR: failed to set up exit state" if the record builder fails; both and the return path call `0xffa1b940(0xbe, 2)`.
-- Fields: `0x00` count, `0x08` array, `0x10` = `0x1fffc00`, `0x18` SAL table, `0x20` = 0, `0x28` ACPI 1.0, `0x30` ACPI 2.0, `0x38` = `0x1fffc00`, `0x40` = `0x1fffc00`, `0x48` = `0x10`, `0x50` = `0x10000`. The `0x38`/`0x40` pair is read by `PlInitSalPalProc` into a descriptor at ELF `0x1fe178` that `RtSalCallBack` calls. The ACPI 2.0 pointer is also stored at `*(0x1000040 + 0xc0)`.
-- EFI side: `MainEntry` returns 0 when `r32` is 0 and otherwise only passes it on unused, so any nonzero value works. It reads exactly the words the page lists (`0x00` to `0x50`, plus `0x58`, `0x60`, `0x68`, `0x70`). Nonzero `0x58`/`0x60` become the PCI option ROM table (32-byte entries); `0x68`/`0x70` are the core image base and size in `BuildEfiCoreImageHandle`, so zeros give a harmless null-base image handle (inferred).
-- The four words past the record are still **unknown**: `0xffafc350` zeroes only the requested size from an arena (`sal_efi_malloc.c`, magic `ARNA`), so what follows is arena memory. Zero is safe for EFI.
-
-**3. Tables.**
-- GUID values were read from the image. `MainEntry` tries to install SAL (`0x18`), MPS (`0x20`), ACPI 1.0 (`0x28`, always 0, so nothing is added) and ACPI 2.0 (`0x30`) with `InstallConfigurationTable`; a NULL table for an absent GUID returns NOT_FOUND without adding an entry, so MPS (and any zero pointer) installs nothing. The SMBIOS GUID is referenced only from `DumpSystemTable` (no installer). `0x58` gives the option ROM table. `FUN_0011fa40` builds the HCDP: 0x800 bytes of runtime data, signature `HCDP`, length `0x28`, revision 3, OEM `SGI`, and `FUN_00120510` appends entries up to 0x800 bytes. `InitializeDebugImageInfoTable` installs `49152e77-...`. `LibInitSalAndPalProc` checks the type byte at `+0x60` is 0, then reads PAL_PROC from `+0x68`, SAL_PROC from `+0x70` and the gp from `+0x78`; SAL_B (`0xffafca90`) sets header length `0x60`, entry count 5 and builds the first entry at `+0x60` with `0xffafc600` (that entry's type byte is 0, read in the builder).
-- The HCDP only gets entries from `FUN_001207c0`, which accepts PCI class 3 subclass 0; there is no serial entry.
-
-**4. Console.**
-- Only `0x21`, `0x22`, `0x23`, `0x26`, `0x28`, `0x29`, `0x2b`, `0x2c`, `0x2d` are used for the console path. `SerialRead` (`0x29`) takes three arguments (buffer, length, the SerialIo timeout word) and returns the byte count in the second return word; SAL_B returns -3 for zero bytes, which EFI turns into EFI_TIMEOUT. `SerialWrite` (`0x28`) is buffer then length. `0x26` returns the ready flag in word 2; `0x2b` returns the character in word 2; `0x2c` takes no arguments.
-- The switch is `chipset_dipsw_get(10)`: a plain 64-bit load of `0x8000008150031560`, tested against `1 << 10`. Clear loads the serial console set and the boot-manager loop (`bootmgr`, `bmaint`); set loads `SNPlainConsole` only, then `BmPlatBanner` (which calls `HinvReport`), `ConnectAll` and `PlStartShell`.
-- `0x2d`: `SNConsoleCallbackRegister(1)` passes ELF address `0x1fe1a0` after the console connect; `ExitBootServices` calls it with 0. The table at `0x1fe1a0` holds, by relocation, `SNConsoleCallbackPoll` (`0x1fe1b0`), `Readc` (`0x1fe1b8`) and `Putb` (`0x1fe1d0`). SAL_B's `0x2d` handler just stores the pointer and returns 0.
-
-**5. Variables and boot.**
-- `PlInitNvVarStoreFlash` calls `LibSalProc(0x2000008, 4, record[0x48], record[0x50], buffer, 0x20000)`. SAL_B's function 4 (decompiled) accepts arg 1 at most `0x10` and arg 2 at most `0x10000`, writes an int, a short and a pointer into the buffer header, and checks each node's flash for writability; it does not copy store data. Store reads and writes later go through the callback pair with id `0x3000` and the buffer pointer, with ops 1, 2 and 3 (clear, read, update), after a size bound check.
-- `BmReadVariables` builds the defaults only when it finds no `Boot####` or `Driver####` variable under the global GUID. `BmSetDefaultBootOptions` makes options in four passes: removable Block I/O handles, then file-system handles that are non-removable or lack Block I/O, then Simple Network handles, then internal shell handles; it writes `BootOrder` as 0..n-1 and `Timeout` = 7. `BmDefaultBootImage` tries `\EFI\BOOT\BOOTIA64.EFI` and, when that fails, loads the first `*.EFI` file it finds in `\EFI\BOOT`.
-
-**6. Block drivers.**
-- IOC4 `10a9:100a`, QLogic `1077:1216`, Sil0680 `1095:0680` are exact vendor and device checks; each also needs `cpuid[2]` not equal to the simulator value. SATA matches class and subclass only.
-- Stack order and names from the registration list in `MainEntry`: `SataBus`, `ScsiBus`, `ScsiDisk`, the three pass-throughs, `DiskIo`, `Partition`, `Fat`, then `Snp3264`, `PxeBc`, `PxeDhcp4`.
-
-**Model requirements and grades.**
-1. Entry through descriptor, `r32` nonzero (SAL_B passes 1), `r33` the record: established.
-2. Descriptor array with a type 7 region: established. The PROM's array also carries types 9 and `0xb` (the `0xff800000` window), inferred from the builder's call arguments, not decoded.
-3. SAL table entry: established. Detail: with no entry, `SalProc` silently does nothing and `LibSalProc` returns -3; it is not "every call a no-op" for the pool calls that check status.
-4. Console calls: established, with the `0x29` contract given in the console section above. `0x2d` and `0x2c` can return 0 without a model.
-5. Established. Unlisted calls EFI makes: PCI config `0x01000010`/`0x01000011` (from `Ia64PCIRead`/`Write` and the root bridge), and `0x02000013`, which `RtPlSetVirtualAddressMap` sends through the runtime SAL_PROC, so an OS loader's `SetVirtualAddressMap` needs it. `0x01` (called from the shell's POD command), `0x1f` and `0x08` ops 0, 5, 6, 7 (from `InitializeFlash`) and `0x1b` (callers unnamed) were not seen on the boot path. `0x52`, `0x56`, `0x57`, `0x5d` all land in one SAL_B I/O dispatcher (case of `id - 0x02000051`), which is why the export has no separate `sal_0200005x` names.
-6. Timer: the call `SalCallBack(0x6000, 1, 10, handler)` is established; delivery is still inferred.
-7. Debug switch: established.
-8. RTC: established, with the formula. The tick period is `((reg[0x81_1006_0280] >> 4) & 0x3ff) * 10 + 10`, and `Stall(n)` waits `n * 1000 / period` ticks of `0x81_101c_0000`.
-9. The simulator signature is tested by `Ioc4AtapiScsiPassThruDriverBindingSupported`, `QlogicScsiPassThruDriverBindingSupported` and `Sil0680ScsiPassThruDriverBindingSupported` (all decline), by the SATA driver (accepts only `fffe:fffe`), by `InitializePciRootBusList` (scans buses 0 to 3 instead of 0 to `0xff`), `FatLoadFatEntry`, `AltixPciDeviceInit` (skips the Vitesse quirk) and the RTC helpers, where it shifts the tick count right by 7 and skips the 100-count spin: a shift, not "halves". An emulator must leave `cpuid[2]` at its real value.
-10. Disk boot: established for the checks listed; the IOC4 pass-through register contract is on [the IOC4 ATA page](../../../devices/ioc4/ata.md). `InitializePciRootBusList` does config reads of every bus 0 to `0xff` through the root bridge protocol and treats vendor `0xffff` as absent.
-11. PAL: unchanged, unknown.
-
-**Not checked.** The three PE32+ drivers beyond their headers; PAL calls; the SAL_B side of callbacks `0x3000`, `0x5000`, `0x6000` and the L1 store of the debug-switch word; ACPI table contents; descriptor-type decoding in `0xffac8120`; EDK II "last commit with IPF" and the `ver` fields beyond the strings; the arena contents behind the record.
 ## ACPI 1.0 entry and the HCDP table
 
 The ACPI 1.0 builder `0xffb5c9b0` is a single store of 0 into the record slot (established), and a null table adds no configuration-table entry, so the ACPI 1.0 GUID is not installed. The SAL entry type byte is 0. The `HCDP` table is EFI's; SAL_B contains no SPCR, PCDP or HCDP signature. ACPI table contents are described in [os-handoff-tables.md](os-handoff-tables.md), including the DSDT and SSDT builder.

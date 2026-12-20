@@ -3,7 +3,7 @@
 What the ISP12160 pass-through driver in the SN2 PROM's EFI does to the chip, in order, and why it stops at
 `ql2.c(1990)` with `tmp2 & 0x0008` when the chip model does not store bit 3 of bus configuration 1. Image:
 `shub1snprom.bin` 10.54 build 70399 (sha256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`), EFI component
-(FIT type `0x1f`, expands to the IA-64 ELF described in [efi.md](efi.md)). Read in Ghidra with the IA-64 processor
+(FIT type `0x1f` entry at `0xffca5ec0`, gunzips to the 2,495,544-byte IA-64 ELF described in [efi.md](efi.md)). Read in Ghidra with the IA-64 processor
 (`re-run --ghidra-export ... --decompile-all`, 2,344 functions) and cross-checked against `ia64-linux-gnu-objdump`. No emulator ran.
 
 **Grades.** *established*: read in the image (code and constants). *inferred*: reasoned from names, call shape or a public
@@ -13,7 +13,7 @@ driver. *unknown*: not settled. Addresses are Ghidra-export addresses (ELF addre
 
 ## 1. The stop
 
-The assert sits in the bus-mode probe, `0x26b710` (established). Its arguments are the source path
+The assert sits in the bus-mode probe, `0x26b710` (established; the `and` that feeds the line 1990 check is at file offset `0x17b9f6`, ELF `0x16b9f6`). Its arguments are the source path
 `.../efi1_10/edk/Drivers/QlogicPassThru/ql2.c` (string at ELF address `0x1ce260`), line `0x7c6` (1990) and the expression
 `tmp2 & 0x0008` (`0x1ce2e0`). A second assert in the same function, line `0x7d6` (2006), checks `tmp2 == tmp1`.
 
@@ -31,7 +31,7 @@ control pins), which is only meaningful if bit 3 selected the SXP bank in the wi
 Linux `qla1280.c` selects that bank on the 12160 with `0x0100` (`SET_SXP_BANK`) and NetBSD with bits 9:8 (`BIU_PCI1080_CONF1_SXP0`/`SXP1`); the 1040-class bit 3 is not what the 1080 family uses. The driver passing on shipped hardware shows only that bit 3 is a read/write bit that reads back; that it shows an SXP bank is **not** established. No ISP12160 data sheet is in our holdings, and Linux defines `ISP_CFG1_SXP` as bit 0 and never uses it.
 
 The "Firmware Rev 6" line printed before is not firmware. `QlogicScsiPassThruDriverBindingSupported` (`0x188360`) reads the first
-64 bytes of PCI configuration space, accepts vendor `0x1077` device `0x1216`, and prints segment, bus, device, function from
+64 bytes of PCI configuration space, accepts vendor `0x1077` device `0x1216` (the compares are at `0x884dc` and `0x8859c`), and prints segment, bus, device, function from
 `GetLocation` and the byte at configuration offset 8: the PCI revision ID (established). The driver learns the firmware level
 from no register at all (below).
 
@@ -97,29 +97,16 @@ The sequence a faithful model must produce for the probe to pass (all 16-bit acc
 
 1. write `0xc0` = `0x2000`; reads of `0xc0` return bit `0x20` set within 10,000 polls.
 2. read `0x06` = `tmp1`; write `0x06` = `tmp1 | 0x0008`; read `0x06`: bit 3 set (line 1990).
-3. read `0xf6`: the driver returns bus mode 2 when bit `0x1000` is set, 1 when it is clear and `0x0800` is set, else 0. Any value is accepted. Whether a real Altix 350 cable reads as LVD
+3. read `0xf6`: the driver returns bus mode 2 when bit `0x1000` is set, 1 when it is clear and `0x0800` is set, else 0; there is no `0x0400` test and no value 4. Any value is accepted. Whether a real Altix 350 cable reads as LVD
    or single-ended is **unknown**; LVD is the chip's native mode.
 4. write `0x06` = `tmp1`; read `0x06` equals `tmp1` (line 2006), so bit 3 must clear again.
 5. `Stall(100)`, write `0xc0` = `0x3000`; reads of `0xc0` return bit `0x20` clear within 10,000 polls.
 
-Not checked: the SCSI command path (`ql_entry`, `0x26d2a0`), the response-ring decoder `0x26ab30`/`0x26ac50`/`0x269c80`, and
-the meaning of the DMA-bank writes in step 4.
+A timeout in either poll makes the probe return -1.
+
+Not checked: the 13,853-word loop bound and the mailbox numbers of the firmware download, `EXECUTE_FIRMWARE`, `ABOUT_FIRMWARE`, the set-parameter and queue mailboxes (read from argument registers only); the SCSI command path (`ql_entry`, `0x26d2a0`), the response-ring decoder `0x26ab30`/`0x26ac50`/`0x269c80`, and
+the meaning of the DMA-bank writes in step 4 of section 2.
 
 ## Sources
 
-Public: Linux `drivers/scsi/qla1280.c` and `qla1280.h` (Linux history tree); NetBSD `sys/dev/ic/ispreg.h` (NetBSD source tree); the QEMU `sgi-origami` page `docs/system/mips/sgi/hardware/qlogic-isp.rst`. No external URL was fetched.
-
-## Cross-check of the init sequence
-
-Checked against `shub1snprom.bin` 10.54 (sha256 `51ccf9ad...`). The EFI ELF was re-extracted from the FIT type `0x1f` entry (`0xffca5ec0`, gunzip, 2,495,544 bytes), read with `ia64-linux-gnu-objdump -d` and with the retools Ghidra export (`--no-analysis`, decompile of `0x26b710` and `0x2685d0`). Linux `qla1280.h` (Linux history tree) and NetBSD `ispreg.h`, `isp_pci.c` (`netbsd-src`) were used for the register names.
-
-**Checked and matching.**
-- `0x26b710`: asserts `ql2.c` line `0x7c6` with `tmp2 & 0x0008` (strings at ELF `0x1ce260`, `0x1ce2e0`; the `and` that feeds it is at file offset `0x17b9f6`, ELF `0x16b9f6`) and line `0x7d6` with `tmp2 == tmp1`; skipped when CPUID register 2 is `0xaeeeeeee8badbeef`.
-- The five-step sequence and every access: PCI I/O `Mem.Read`/`Mem.Write`, width 1, BAR 1; HCCR `0xc0` = `0x2000` with `Stall(100)` before each read and a 10,000-read poll for bit `0x20` set; read `0x06`, write `tmp1 | 8`, read back; read `0xf6`; write `tmp1`, read back, compare; `Stall(100)`; HCCR = `0x3000` and poll bit `0x20` clear. A timeout in either poll returns -1.
-- "Firmware Rev 6": the argument is the byte at configuration offset 8 of the 64 bytes read in `QlogicScsiPassThruDriverBindingSupported` (vendor `0x1077`, device `0x1216` compares at `0x884dc`, `0x8859c`); the format is the "Qlogic 12160 SCSI Controller detected: Firmware Rev %d" string.
-- Linux `ISP_CFG1_SXP` is bit 0 (`qla1280.h` line 141); NetBSD `BIU_PCI_CONF1_SXP` is `0x0008`.
-- The opening of the init (bus control `5`, `Stall(50)`, host command `0x1000`, `0x3000`) and the mailbox echo constants `0x1111`..`0x7777`; the driver image is 27,706 bytes of 13,853 words at ELF `0x205ad0` and its words sum to zero modulo 65,536.
-
-**Bit 3 and the bus-mode return.** NetBSD uses bit 3 as the SXP select only for the 1020/1040, and selects banks with bits 9:8 on the 1080 family. Its meaning on the 12160 is unknown; the model requirement (store the bit) stands. The bus-mode return value is 2, 1 or 0 from `0xf6` bits `0x1000`, `0x0800`; there is no `0x0400` test and no value 4.
-
-**Not checked.** The 13,853-word loop bound and mailbox numbers of the download, `EXECUTE_FIRMWARE`, `ABOUT_FIRMWARE`, the set-parameter and queue mailboxes and the DMA-bank writes of section 2 (only the image extent, its checksum and the first reset steps were checked); no emulator ran.
+Public: Linux `drivers/scsi/qla1280.c` and `qla1280.h` (Linux history tree); NetBSD `sys/dev/ic/ispreg.h` and `isp_pci.c` (`netbsd-src`); the QEMU `sgi-origami` page `docs/system/mips/sgi/hardware/qlogic-isp.rst`. No external URL was fetched.

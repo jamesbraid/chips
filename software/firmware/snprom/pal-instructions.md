@@ -549,7 +549,7 @@ the class is known for 589 and was not resolved for 61 (the value comes from a c
 
 The status registers the V class reads are msr[1608..1612] (the bank at `0x648`). Across the image msr[1600..1627] are read by the S class (data, 21 sites), the V class, and three saves of msr[1627] after the second K slot (7.79 `0xffe26a10`, 5.73 `0xffed7980`, 2.25 `0xfff77e86`: saved and written back, never tested); the sites otherwise write them (the sixteen zero writes at `0xfffcd870` and `0xfffcda36`, the clears at `0xffe23e36`). Every meaning in this table is **inferred**; none is named by a source.
 
-### Cross-check against Intel's SR870BN4 BIOS
+### The slot in Intel's SR870BN4 PAL images
 
 Package `SR870BN4_1001_SUP3.ZIP`, file `S870BN4C.BIN`, sha256 starting `fb422439` (5,111,342 bytes). Method: locate each SGI PAL image in the file by unique 64-byte chunks,
 compare the aligned bytes, scan the aligned region with the standalone bundle decoder. Established:
@@ -558,7 +558,7 @@ compare the aligned bytes, scan the aligned region with the standalone bundle de
 |---|---|---|---|---|
 | PAL_A 5.37 (0x67c0 bytes) | identical | 22 | 1 | same offsets as the SGI image |
 | PAL_A 1.27 (0x6ce0 bytes) | identical | 22 | 1 | same offsets |
-| generic PAL_A (0x7fc0 bytes, from `0xffff8000`, last 0x40 bytes left out) | identical except 8 bytes at image offsets 8 to 15 | 1 | 0 | the site is the same; the section 1 text "byte-identical" holds apart from those 8 bytes |
+| generic PAL_A (0x7fc0 bytes, from `0xffff8000`, last 0x40 bytes left out) | identical except 8 bytes at image offsets 8 to 15 | 1 | 0 | the site is the same; the "byte-identical" statement for the generic PAL_A in section 1 holds apart from those 8 bytes |
 | PAL_A 7.31 | not the same image: 611 of 1,712 sampled 16-byte steps match | | | consistent with Intel holding PAL_A 7.46; not compared |
 | PAL_B 2.20 against SGI 2.25 | 110,910 of 634,816 bytes differ over the 0x9afc0 bytes at the best alignment (code that moved inflates this) | 217 | 18 | 166 of the 217 M offsets and none of the 18 B offsets coincide; the totals and the class counts (V 0, K 1, P1 20, P2 1, R 47, S 7, O 16, N1 45, N2 33, W1 35, W2 5, U 7, B0 7, B1 8, BP 3) equal 2.25's |
 
