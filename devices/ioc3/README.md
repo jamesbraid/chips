@@ -862,7 +862,7 @@ what the diagnostic demands, read from its disassembly and source line reference
   dump would settle them). OpenBSD's population mask for it is `0x17` (Ethernet, serial A, serial B, parallel; keyboard/mouse bit `0x08` and one-wire-identity bit `0x20` clear). The Origin 300
   guide 007-4365-002 (printed pp. 9, 12, 14) shows no rear-panel parallel connector although OpenBSD selects the parallel driver, and OpenBSD `ioc.c` lines 530-546 take the MAC from the
   brick EEPROM through L1, with no IOC3-attached identity part (software expectation; observed in the public posting at MARC 139223952727384).
-- **Octane IOC3 parts**: a TL16PIR552PH marking is seen on a 030-1467-001 rev D board photograph and on a 030-0887-003 rev F photograph, so the 16-byte FIFO (TI SLLS222A p. 40) applies to those specimens
+- **Octane IOC3 parts**: a TL16PIR552PH marking is seen on a photograph of a revision D board of the 030-1467- family and on a 030-0887-003 rev F photograph, so the 16-byte FIFO (TI SLLS222A p. 40) applies to those specimens
   (observed, photographs; established, part datasheet). Rev B of 030-1467-001 is unestablished.
 - **Octane front-panel records**: a published IP30 capture shows frontplane and power-supply identity records beside the Ethernet part, which prints as "1kb EPROM" with no raw family byte, so family `0x91` on an IP30 is unobserved.
 
