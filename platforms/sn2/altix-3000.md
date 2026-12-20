@@ -239,6 +239,21 @@ each R-brick to each of the four C-bricks.
   How the R-bricks join each other, including the four R-bricks of the 32-processor example: the arrows end at no brick.
   Figure 3-4 is a functional block diagram, not a cabling figure, so the topology above is as drawn and the connector
   pairing is not printed anywhere in the guide.
+- **Not held.** No Altix 3000 cabling or installation guide is held; a search of the held technical publications found
+  none. 007-3800-002 is the InfiniteStorage Cluster Manager guide and 007-3938-002 the L1 and L2 software guide. The IX
+  and PX addenda (007-4604-001, 007-4605-001) are held; a search for cabling text did not return them. No held Usenet
+  post shows an NL3 router register read or a router part from a 3700; the Usenet hits on Altix routers concern the
+  Altix 350, which has no R-brick.
+- **Established.** Table 8-2 (p.142) lists eight R-brick link ports at 1.6 GB/s each direction and one L1 port at
+  12 Mbit/s. It names no NUMAlink generation.
+- **Established** for the labels: Figure 8-4 (p.141) is the R-brick rear view with ports 1 to 8 and letters A to H. The
+  row pairing (7 with 8, 6 with 1, 5 with 2, 4 with 3) is read from the text positions and is inferred until the
+  figure is rendered. The figure draws no cable.
+- **Established.** p.140 says ports 2 to 5 (B to E) "normally connect the R-brick to C-bricks; however, in larger
+  systems they are also used to connect R-bricks to R-bricks". Ports 1, 6, 7 and 8 (A, F, G, H) are R-brick to R-brick
+  only. This adds the larger-system wording to the p.137 port roles.
+- **Unknown.** The R-brick to R-brick pairings and the cable layout for two to eight C-bricks. A cabling guide or a
+  configured system would settle them.
 
 ## SHub generation
 
@@ -299,29 +314,6 @@ stored at `0x5003_1240` of the node window, then compared; `0x7b` and `0x200` ta
 return with no check, and anything else prints "UNABLE TO VERIFY DIMM CONFIGURATION: unknown board type". All four
 are established as accepted values; the images name no product for them, so the mapping to a blade is unknown. The
 board value is fetched by a call earlier in the routine (`0xffff` if that call reports failure) and is the one stored.
-
-## Cabling guide (2026-11-23)
-
-No Altix 3000 cabling or installation guide is held. Scoped `techpubs` searches found none; 007-3800-002 is the
-InfiniteStorage Cluster Manager guide and 007-3938-002 the L1 and L2 software guide. The IX and PX addenda
-(007-4604-001, 007-4605-001) are held; the cabling searches did not return them. No held Usenet post shows an NL3 router register read or a router part
-from a 3700. The Usenet hits on Altix routers concern the Altix 350, which has no R-brick.
-
-From the text layer of 007-4579-001:
-
-- **Established.** Table 8-2 (p.142) lists eight R-brick link ports at 1.6 GB/s each direction and one L1 port at
-  12 Mbit/s. It names no NUMAlink generation.
-- **Established** for the labels: Figure 8-4 (p.141) is the R-brick rear view with ports 1 to 8 and letters A to H. The
-  row pairing (7 with 8, 6 with 1, 5 with 2, 4 with 3) is read from the text positions and is inferred until the
-  figure is rendered. The figure draws no cable.
-- **Established.** p.140 says ports 2 to 5 (B to E) "normally connect the R-brick to C-bricks; however, in larger
-  systems they are also used to connect R-bricks to R-bricks". Ports 1, 6, 7 and 8 (A, F, G, H) are R-brick to R-brick
-  only. This adds the larger-system wording to the p.137 port roles.
-
-Still unknown from these pages: which C-brick LINK connector reaches which R-brick port, the R-brick to R-brick
-pairings, and the cable layout for two to eight C-bricks. A cabling guide or a configured system would settle them.
-
-Checked against 007-4579-001 on 2026-11-23.
 
 ## Open
 
