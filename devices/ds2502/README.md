@@ -80,7 +80,7 @@ Write Memory only; it does not say the read commands or the status field fold th
   this part until the application note is read.
 - The part never stops a sequence on a CRC mismatch; every comparison is the master's decision.
 
-## Linux cross-check
+## Public Linux driver (software expectation)
 
 The public Linux driver `drivers/w1/slaves/w1_ds250x.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`, a different commit from the pin under Sources) agrees with
 the datasheet on family code `0x09`, 128 bytes, 32-byte pages, the Read Data/Generate 8-bit CRC opcode `0xc3`, the CRC-8 over the
