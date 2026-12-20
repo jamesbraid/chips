@@ -12,7 +12,7 @@ Nothing was measured on a board.
 Audio is on the CPU board, not on an option board. [public, established] Sheets 29 to 36 draw, on the Indigo CPU board: a DSP56001 (U32, booted in normal expanded mode) with three 32K x 8 static RAMs
 (U41, U31, U36, the 24-bit by 32K DSP memory); an Actel A1020 gate array (U22, drawn as "ACTEL glue logic", sheet 36) that carries the converter controls, the digital-audio receiver and
 transmitter interface and the crystals' clock selection (22.5792 MHz on U48 and 24.576 MHz on U47); the analogue and digital parts on sheets 30 to 34 (the AD7118 and CS5336 on the input sheet, a YM3434 on the line-out sheet fed by the gate array's `AUD.FIL` signals, a YM3436 and a YM3437 on the digital
-interface sheet, AD712 and LM2877 amplifiers, a headphone jack and a mono speaker; each part's role is printed on the drawing, [below](#the-audio-sheets-read-from-the-drawing-2026-12-09)); and the
+interface sheet, AD712 and LM2877 amplifiers, a headphone jack and a mono speaker; each part's role is printed on the drawing, [below](#the-audio-sheets-of-the-hp-1-schematic)); and the
 DSP's host interface to the HPC1's peripheral bus (`PBUS.*`, `AUD.CE-`, `DSP.IRQA-` and `DSP.IRQB-`). The IP20 audio pages call the gate array HAL1, a name the R4000 PROM carries in its
 configuration node. The IP12 PROM carries no such name, but it loads the same DSP program and reads the same revision key (below), so the gate array's register interface is the one the
 [HAL1 page](../../devices/hal1/README.md) describes. That the part is the same silicon is **inferred**: the R4000 pages call theirs a custom gate array and the R3000 schematic draws an Actel A1020.
@@ -124,16 +124,15 @@ The PROM does not decide: Rev C and Rev D load the identical DSP program, which 
 part, later ones AUD1, and the R4000 board always AUD1. **Inferred** that revision 3 is HAL1 and 10 is AUD1. A model that offers both values should tie 3 to the -003 board's other early parts (WD33C93A, PROM 070-8088-001) and 10
 to the later ones, and keep them independent settings, because the published captures show crossovers the list does not explain.
 
-## The audio sheets, read from the drawing (2026-12-09)
+## The audio sheets of the HP-1 schematic
 
-Sheets 19, 13, 21 and 30 to 36 of schematic 032-8044-003 revision C (31 October 1991, a published scan titled "HP-1 Schematic") were viewed as page images, with
-the net names and part labels transcribed below. The scan's text layer is unusable, so each item is a reading of the drawing; sheet 29 (the audio power supply) was not read. [public, established
+Sheets 19, 13, 21 and 30 to 36 of schematic 032-8044-003 revision C (31 October 1991, a published scan titled "HP-1 Schematic") give the net names and part labels below. The scan's text layer is unusable, so each item is a reading of the page images; sheet 29 (the audio power supply) is not read. [public, established
 for what the drawing prints; the role of a net inferred from its name is marked]
 
 - **Converters.** Input: two AD7118 audio attenuators (U6 left, U5 right) ahead of one CS5336 delta-sigma A/D converter (U4), with an AD712 op-amp and a PMI SSM-2402 analogue switch (U3) that
   picks line or microphone. Output: a YM3434 digital filter (U17, 16 or 18 bit) feeds an AD1864 dual 18-bit D/A converter (U9), then AD712 and NE5532 stages to the line-out jack. Digital: a
   YM3436 AES/EBU receiver (U21) and a YM3437 transmitter (U27) with a transformer-coupled IEC 958 jack. Headphone and speaker level: one AD7528 dual multiplying D/A (U16) and LM2877 amplifiers.
-  The drawing labels every one of these by function, so the earlier "inferred from net names" grade is replaced by established.
+  The drawing labels each of these by function, so the part roles are established.
 - **Left input latch.** The left AD7118 and the select switch are driven by one 74HCT374 latch (U11) whose clock is `AUD.ANIN.LSTB` from the gate array; the right latch (U10) uses `AUD.ANIN.RSTB`. DSP data
   bits 7 to 2 reach the attenuator's six inputs (bit 7 the most significant) and bit 1 and bit 0 of the left latch become `AUD.MIKEIN.SEL` and `AUD.LINEIN.SEL`. That is the layout the diagnostic's
   select-and-gain byte has ([HAL1 page](../../devices/hal1/README.md): select in bits 1:0, gain in 7:2, 1 line and 2 microphone), so the board wiring agrees with the software expectation. Which register index
@@ -166,7 +165,7 @@ for what the drawing prints; the role of a net inferred from its name is marked]
 
 [binary, established] The kernel's `setlclvector` (`kernel.o 0x28d8`) takes a vector below 8 to the local 0 mask at `0x1fb801c7` and 8 to 15 to the local 1 mask at `0x1fb801cf`, bit (vector - 8); it enables by ORing the bit and
 disables by clearing it, and `hdspinit` registers vector 12. That is bit 4 of local 1 (`LIO_DSP`, `0x10`, the header's `VECTOR_DSP` is 12), with a set mask bit enabling it: the same decode and the same polarity as the R4000 kernel's
-`setlclvector` (read in the IP20 5.3 object: local 1 mask at `0x1fb801cf`, `sllv`/`or`). The source of the line (the HPC1's `+0x1a0` and `+0x1a4` block) is the header's statement; the drawing puts the HPC1's CPU interrupt output on INT2's `DSPINT\` input ([above](#the-audio-sheets-read-from-the-drawing-2026-12-09)); the pin-to-bit order is not printed. *[settled-unknown 2026-12-12 (final); route was: the drawing's sheet 21 pin list, the kernel's `setlclvector` and `hdspinit`, the IP20 object's local 1 mask decode, and the header]* Unknown (final): no shipped binary, published specification or capture decides which INT2 status bit `DSPINT\` lands on. No INT2 specification is held, and the bit is visible only in a board's status read with the DSP interrupt raised. No hardware measurement is planned. Also searched: the public MAME IP12 and IP20 drivers (commit 5eb6e822) connect no source to the INT2 local-1 bit that the INT2 model names DSP (bit 4, commented as hpc), and the IP12 driver lists its DSP as unfinished; a peer model's silence is not evidence, and no hardware measurement is planned.
+`setlclvector` (read in the IP20 5.3 object: local 1 mask at `0x1fb801cf`, `sllv`/`or`). The source of the line (the HPC1's `+0x1a0` and `+0x1a4` block) is the header's statement; the drawing puts the HPC1's CPU interrupt output on INT2's `DSPINT\` input ([above](#the-audio-sheets-of-the-hp-1-schematic)); the pin-to-bit order is not printed. *[settled-unknown 2026-12-12 (final); route was: the drawing's sheet 21 pin list, the kernel's `setlclvector` and `hdspinit`, the IP20 object's local 1 mask decode, and the header]* Unknown (final): no shipped binary, published specification or capture decides which INT2 status bit `DSPINT\` lands on. No INT2 specification is held, and the bit is visible only in a board's status read with the DSP interrupt raised. No hardware measurement is planned. Also searched: the public MAME IP12 and IP20 drivers (commit 5eb6e822) connect no source to the INT2 local-1 bit that the INT2 model names DSP (bit 4, commented as hpc), and the IP12 driver lists its DSP as unfinished; a peer model's silence is not evidence, and no hardware measurement is planned.
 
 ## A board with no audio part, and the Personal IRIS
 
