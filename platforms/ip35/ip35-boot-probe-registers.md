@@ -6,7 +6,7 @@ what does a failed configuration read at the PIC look like to the processor? Obs
 four-processor Tezro (PROM 6.210, IRIX 6.5.30) and a one-processor Fuel; the traces show addresses and counts only. The memory-directory request-queue-size write is now on
 [the Bedrock memory and directory page](../../devices/bedrock_md/README.md).
 
-Labels: established (read in full in the shipped binary or a public source), inferred (reasoning given), unknown
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 (settling read named). PROM addresses are payload offset plus `0x1fc00000`.
 
 ## 1. Processor-interface offset `0x20` is written three times per exception

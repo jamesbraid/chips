@@ -4,7 +4,7 @@ Question. The IP35 boot PROM sends requests to the node's system controller (the
 
 Method. Disassembly of the shipped IP35 PROM 6.210 (SGI Version 6.210, built Aug 26 2004; container segment `ip35prom`, unpacked sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`). Addresses are image addresses, `0x1fc00000` plus the offset. The PROM reaches its string literals and some constants through a global-pointer table at the end of the segment (the table entries are section bases; a literal is a base plus a 16-bit offset), so literals were resolved by folding `ld`, `lui` and `daddiu` sequences by hand and by a small straight-line tracker over the whole listing; branch targets were followed by hand. Nothing was run. The controller's side of the same exchange is in the sysco repository (`software/firmware/l1/`). Only 6.210 was read; the 6.211 image was not.
 
-Grades: **established** (the whole routine was read and the claim follows), **inferred** (reasoning stated), **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Answer
 

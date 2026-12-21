@@ -357,7 +357,7 @@ The sections above say what firmware writes. This section says what the shipped 
 kudzu
 (pinned at `7fdf3e8e4e8f`). Addresses below are link addresses in those kernels. The routines are named by role, not by symbol. The kernel's DWARF declares the board record with no members and declares no component, header, directory or global-data-area record, so every offset here comes from the load and store instructions.
 
-Grades follow this page: **established** means the whole routine body was read at the address given, **inferred** means a reading of what was read, **unknown** names what would settle it. IP30 has no reader of this graph: none of these routines is linked into `unix.IP30`.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. IP30 has no reader of this graph: none of these routines is linked into `unix.IP30`.
 
 The IP35 kernel reads the same directory offset (`0x2000`) as the IP27 kernel, so the directory and graph-header placement on this page hold on both machine families. Where the IP35 map puts the graph at `0x30000`, the kernel reaches it only through the directory entry, never by constant, so that difference is invisible to it.
 

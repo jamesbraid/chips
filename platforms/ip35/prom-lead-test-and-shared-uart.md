@@ -6,7 +6,7 @@ slice ask by design?
 
 Method. objdump of the unpacked segment (SGI Version 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; image
 addresses), the register pages of this repository and the model's source. Nothing was run; the run's own evidence is the 2026-11-20 firmware-L1 launch.
-Grades: **established** (routine read in full, claim follows), **inferred**, **unknown**. Related: [stall note](prom-l1-link-and-delay-loop.md),
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Related: [stall note](prom-l1-link-and-delay-loop.md),
 [boot flash](boot-flash.md).
 
 ## Short answers

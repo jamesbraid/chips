@@ -3,7 +3,7 @@
 What the PROM and the IRIX 5.3 kernel say about how many words the R3000 board's caches fetch on a miss, and whether any software depends on what a partial-word store does to the cache. The sizes, the
 isolate and swap sequences and the cleaning loops are on [the IP12 page](README.md#caches-and-statusisc-swc); this page adds the refill width and the partial-store question.
 
-Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[binary]**: the three R3000-board PROMs (Rev C 070-8088-003 addresses unless named), the IRIX 5.3 IP12
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Tag **[binary]**: the three R3000-board PROMs (Rev C 070-8088-003 addresses unless named), the IRIX 5.3 IP12
 `kernel.o`, its shipped header `IP12.h`, and the field diagnostic `hw_field.ide` ([sources](../../references/ip12-binaries.md)). The R3000 and R3010 manuals are not held. Nothing was measured on a board. No IRIX source was read.
 
 ## The refill width is a PIC1 strap the PROM decodes

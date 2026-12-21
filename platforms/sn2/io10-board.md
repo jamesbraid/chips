@@ -151,4 +151,4 @@ Checked against 007-4374-001 (all four pages, Figure 1 viewed as an image), 007-
 - Serial pinout, MDR connector, disks, slot, RT connectors, `ioc4_variant` rules and the line ranges: matching.
 - Ethernet: the option note p.3 states the IO10's RJ-45 interface runs at 10/100/1000 Mbit/s. -002 p.119 and Table 3-3 list the base I/O card's Ethernet port. Figure 1 shows an RJ-45 jack labelled "Ethernet port" on the PCI 1 bracket. The controller part stays unknown.
 - "Only in the lowest base compute module" is the guide's wording for the IO9 (-002 p.114), not the IO10.
-- Grades use the three ratings in AGENTS.md (established, inferred, unknown). The chip rows follow the SN2 README's ruling that SGI-written Linux `ioc4.c` facts are established.
+- Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The chip rows follow the SN2 README's ruling that SGI-written Linux `ioc4.c` facts are established.

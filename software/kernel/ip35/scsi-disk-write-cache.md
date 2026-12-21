@@ -3,7 +3,7 @@
 What the shipped disk driver does about a drive's volatile write cache, for a SCSI disk model that has to decide what to report.
 Evidence: `dksc.o` of IRIX 6.5.30 for IP35 (`usr/cpu/sysgen/IP35boot/dksc.o`, sha256 prefix `acb1f72c`), disassembled as a relocatable
 object; offsets are text offsets in that object. Nothing was run.
-Grades: **established** (the instruction or table was read), **inferred**, **unknown**.
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## What the driver builds
 

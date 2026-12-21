@@ -3,7 +3,7 @@
 The PIC1 register table gives every register a reset value of unknown. This page records what the held software could say about reset values: the first access to each register on the power-on path,
 and whether any value is read before it was written. Short answer: none is, so no reset value can be rated inferred from the code.
 
-Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[binary]**: the three R3000-board PROMs (4.0.1 Rev C 070-8088-xxx, Rev D 070-8088-002, 070-8086-002; addresses are
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Tag **[binary]**: the three R3000-board PROMs (4.0.1 Rev C 070-8088-xxx, Rev D 070-8088-002, 070-8086-002; addresses are
 Rev C's unless named), the IRIX 5.3 IP12 `kernel.o` and the Indigo field diagnostic `hw_field.ide` ([sources](../../references/ip12-binaries.md)). Nothing was measured on a board. No IRIX source was read.
 
 **Method.** A linear scan of each disassembly followed constants built with `lui`, `ori` and `addiu` and listed every load and store whose address falls in `0x1fa00000` to `0x1faaffff`, in address order; the first

@@ -9,8 +9,7 @@ at `0xffee0186`) are link-time addresses, `0x88000` above the image address, and
 at `0xffee0190`). The stop is not a read of msr[1640]: the Dell pattern in [../pal/cross-vendor.md](../pal/cross-vendor.md) (a
 msr[1640] bit 4 test that branches to its own bundle) is a different site; the shape is the same, a deliberate stop with no re-read.
 
-**Grades.** *established*: instruction, operands and flow read in the image. *inferred*: reasoned from them. *unknown*: not settled,
-with what would settle it. Nothing here says what hardware does unless a manual says it.
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here says what hardware does unless a manual says it.
 
 ## 1. What `0xffe7f100` is
 

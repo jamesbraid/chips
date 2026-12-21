@@ -19,7 +19,7 @@ IB 5, DC 8:6, IC 11:9, SE 12, EB 13, EM 14, bit 15 BE, bit 16 reads 1, SC 17, EW
 EC 30:28. PRId is the CP0 PRId register, implementation byte in bits 15:8
 (`0x23` R5000, `0x28` RM52xx, `0x27` RM7000, `0x09`/`0x0e` R10000/R12000).
 
-Grades: **established** (the whole routine read), **inferred**, **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Short answer
 

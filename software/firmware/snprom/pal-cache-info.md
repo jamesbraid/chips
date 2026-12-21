@@ -6,7 +6,7 @@ What the SN2 PROM `shub1snprom.bin` (SAL 5.04, flat load at `0xffa00000`) report
 depend on. Read in the IA-64 Ghidra module (linear listing of the whole image, flow followed by hand). Addresses are image addresses
 (for PAL_B 5.73 also run addresses; link address = image address + `0x88000`). Nothing was run.
 
-**Grades.** *established*: instruction, operands and flow read in the image. *inferred*: reasoned from them. *unknown*: not settled.
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 Field layouts are the Itanium SDM rev 2.3 vol 2 (PAL_CACHE_INFO, figures 11-2 and 11-3, pp. 2:374-2:375).
 
 ## 1. The handlers (established)

@@ -158,7 +158,7 @@ Established as published configuration (`007-4311-002` pp. 3, 23, 47; `007-4240-
 
 ### I/O-rack cabling from the C-brick side
 
-Grades E established, I inferred, U unknown. Sources: `007-4240-002` Figure 4-2 (p. 123) and Figure 12-9 (p. 222); preliminary
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Sources: `007-4240-002` Figure 4-2 (p. 123) and Figure 12-9 (p. 222); preliminary
 cabling guide `108-xxxx-PR2` Table 2-1 (p. 2-19) and section 2.3.5 (p. 2-155, which reads only "Information to be provided").
 
 | Fact | Grade | Evidence |
@@ -386,7 +386,7 @@ checked).
 
 ## R14000 C-brick identity words and Config0 (500 and 600 MHz)
 
-Grades: E established, I inferred, U unknown. Words the model can use for the 500 MHz (revision 1.4) and 600 MHz (revision 2.3 or 2.4)
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Words the model can use for the 500 MHz (revision 1.4) and 600 MHz (revision 2.3 or 2.4)
 options. The mode words and PRId prints are also on [the R14000 page](../../devices/r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom)
 and [the identity page](../../devices/r10000_identity/README.md); the new rows here are the reset-read words and the field decode.
 

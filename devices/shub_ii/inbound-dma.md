@@ -2,7 +2,7 @@
 
 What happens when a PCI or PCI-X device behind a PIC reads or writes main memory on an Altix 350 (SHub 1): how the PIC turns the bus address into a Crosstalk address, what the packet looks like, what the SHub's I/O interface (II) does with it, and how software knows the data has landed. The outbound direction (processor loads and stores to the PIC) is on the [II page](README.md) and the [PIC page](../pic/README.md); the interrupt direction is on the [SHub interrupt page](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1).
 
-**Labels.** As in [AGENTS.md](../../AGENTS.md): *established* is read in full from a binary, a published specification page or public driver code; *inferred* is a reasoned reading, with the reasoning given; *unknown* is not settled, with the route that would settle it. No SHub 1 specification is held, so everything about the II's own behaviour is software-derived at best. The Bridge, XBridge and Crossbow specifications describe sibling chips: where they are used below they state a hypothesis for the PIC, not a fact about it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No SHub 1 specification is held, so everything about the II's own behaviour is software-derived at best. The Bridge, XBridge and Crossbow specifications describe sibling chips: where they are used below they state a hypothesis for the PIC, not a fact about it.
 
 **Sources.**
 

@@ -276,7 +276,7 @@ IRIX release trees, machine tables and API projects. These are not hardware.
 
 The L1 controller prints a name for the brick type it has decided it is. The table gives each letter with the L1 print name and its offset in `l1.bin` (IRIX 6.5.30, L1 1.44.0), the name the IRIX IP35 kernel gives it, the board record name the L1 matches to choose the letter, and the product. Print names are read from the first print table in the file; the letters and board names are from sysco `software/firmware/l1/personalities.md:66,76,91@a716f7f` and were rechecked against the strings. SGI's published L1 guide lists only c, i, p, r, x, n, g and ? (007-3938-005 Table 3-1, printed p.70); the Linux header uses the same letters in lower case. The IRIX host folds some letters before naming them: 4 and A to I, Y to X, E to #, & to N, 0 to V. A letter the host does not name prints as "Unknown" there. A letter with no entry in the L1 print table (A, G, I, N, P, R, T, X) prints as itself.
 
-Grades: established (read in firmware or stated by SGI), inferred (stated reasoning, no text says it in one line), unknown.
+Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ### Origin 3000, Origin 300, Fuel and Chimera letters
 

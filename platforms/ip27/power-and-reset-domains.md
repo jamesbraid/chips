@@ -6,7 +6,7 @@ This page covers which parts of an Origin 200 or Origin 2000 sit in which power 
 
 Terms: a *module* is one Origin 200 tower or one Origin 2000 midplane chassis. The *controller* is the module system controller (ELSC). A *node* is one Hub with its processors and memory.
 
-Grades: **established** is stated by a cited manual. **inferred** follows from established facts without being stated. **unknown** is not settled by anything held, and each unknown says what would settle it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Sources
 

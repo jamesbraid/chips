@@ -4,7 +4,7 @@ What the IRIX 6.5.30 IP35 kernel does to a PCI OHCI USB controller, and what it 
 
 Evidence: the objects `usb_irix.o`, `usb_ohci.o`, `usb_hub.o` and `usb.o`, members of `usr/cpu/sysgen/IP35boot/usb.a` of IRIX 6.5.30, and `xbridge.o`, `pciio.o` in the same directory. All are relocatable objects with symbols. Offsets are into each object's `.text`. The public 6.5.7 source tree holds no USB driver (its only mentions of OHCI are the IEEE 1394 inventory names in the `hinv` command source and `sys/invent.h`), so nothing below has a source citation; the PCI layer's flag meanings are from the PCI I/O header and the kernel PCI Bridge driver of that tree. Routines were read with the repository's Capstone-based host tools and a plain listing of each function, relocations named.
 
-Grades: **established** (the whole routine or the quoted block was read), **inferred**, **unknown**.
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Attach: which PCI functions the driver takes
 

@@ -278,7 +278,7 @@ routines are named by address and by the message strings they print. Register na
 [README.md](README.md#register-inventory); "+n" means the byte offset from the head's window base. Disassembly is objdump's (Ghidra loaded the images but exported no functions, so there is no second tool); the control flow of the routines listed in the table was read in full unless
 marked "scanned".
 
-Grades follow the page: **established** is what an instruction does, **inferred** is a reading of purpose or of the chip, **unknown** has its test.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 **The convention: `+0` holds bits 63:32, `+4` holds bits 31:0 (inferred).** Every four-byte access to the PIC register file in
 the routines below sits at an offset of the form 8n + 4. The four-byte accesses at 8n that appear are to PCI configuration
