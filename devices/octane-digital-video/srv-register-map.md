@@ -25,13 +25,14 @@ A read returns `(register >> shift) & mask`. Ranges of ids and the block each se
 | 253 to 258, 264 to 269 | TMI indirect through the driver's shadow buffer |
 | 259 to 263 | TMI indirect read from hardware |
 | 270 to 341 | EDH part, over the I2C engine |
-| 342 to 385 | GAL indirect |
-| 386 to 389 | k-sync offsets (software) |
+| 342 to 389 | GAL indirect (ids 386 to 388 are used by the k-sync routines in `srv_config.o` (`srvGetKsyncCtl`, `_srv_get_ksync_offset`), 389 is read and written by `_srvGenCtl`; the routine hands all of them to `srv_galind`, none is software-only) |
 
 Index and data ports per block (direct register *n* is at `block + n*0x80 + 8`): GAL and CSC index at direct 0, data at
 direct 1; CC index direct 1, data direct 2; TMI (in the GAL block) index direct 6, data direct 7; AB takes a 16-bit
 address (high byte to direct 4, low byte to direct 3, through `MgrasWriteBfifo`) and the data at direct 1 (registers 0 to 38) or
 direct 2 (registers 0 to 3).
+
+In the held `srv.a` of the 6.5.30m `impactvideo` overlay (README section 4 says where it lives) the 390 twelve-byte records of `srv_singlebit`'s table (id, register, mask, shift) match every row below, and following the routine's compare chain for each id from 1 to 389 gives the blocks in the table above (established).
 
 Because every access is a read-modify-write of whole registers, a model that stores written bytes and returns them on
 read satisfies it, with the exceptions in README section 10.5.
@@ -46,6 +47,7 @@ The table is the driver's data as read, not a tidied register map, so some regis
 - CC direct 2: id 104 (`0xff` at shift 0) against ids 173 and 174 (`0x0f` at shifts 0 and 4).
 - GAL indirect 30 bit 0: ids 239 and 366 name the same bit.
 - GAL indirect 34: ids 387 and 388 are identical entries (mask `0x03`, shift 0).
+- The record for id 334 stores the number 330 in its id field. The routine dispatches on the stored number, and 330 is in the same EDH range as 334, so the block does not change (established).
 - EDH over I2C: ids 270 to 285 and 290 to 305 name the same registers (1 to 2) and bits; ids 288 and 289 are the same register and bit (register 3, bit 2) where the parallel run (306 to 309) has bits 0 to 3, so 289 is probably a mistake in the driver's table, not a different bit (inferred).
 
 | Bit | Block | Reg | Mask | Shift |
@@ -475,7 +477,7 @@ defaults for CC indirect 1 and 3 become `0x11`, 36 becomes `0x22`, 10 becomes 8,
 
 CC indirect defaults (register=value, register numbers in hex except the last range): `00=00 01=09 02=01 03=09 04=00 08=00 09=8f 0a=04 0b=00 0c=e9 0d=00 0e=82 10=00
 11=00 12=10 13=00 14=00 15=00 16=00 18=00 19=00 1a=10 1b=00 1c=00 1d=00 1e=00 20=0a 21=00 22=1e 23=04 24=01 25=00 26=a0
-27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The other ranges are hex, so `40..50` is most likely hex too, registers 64 to 80: the CC bounds check is 0 to 80 (README 2.2) and 0x40 is above CC indirect 59, the highest the bit table names, which is why no bit id covers it. That makes 54 single entries plus 17, 71 in all, not the 66 that README 10.4 cites. I; settled by re-reading the default table length in `_srv_init_CC` (`srv.a` is not held). Note
+27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The default table in `srv_init.o` has 71 (register, value) pairs and the last 17 are registers 0x40 to 0x50 (64 to 80), inside the CC bounds check of 0 to 80 (README 2.2); 0x40 is above CC indirect 59, the highest the bit table names, which is why no bit id covers it. So 54 single entries plus 17 make 71, not the 66 that README 10.4 cites. Established: the 71 pairs were matched byte for byte against the table in the object (so were the other register tables in this section, steps 2, 4, 6, 7, 9, 11 and 12). Note
 register `0x26` (38) = `0xa0`: field-interrupt enable bits 7 and 5 are set at reset.
 
 **Step 9, `_srv_init_AB`**: AB direct 6 written `10`, `21`, `42`, `83` in turn; AB direct 5 = `(rec+260 != 1) | (rec+261 == 0 ? 0x20 : 0)`
@@ -505,6 +507,8 @@ GAL direct 5 = 0. Then bit 240 (GAL indirect 26 bit 0) = 1. There is **no poll**
 The user-space command selects the routine; a control structure supplies the values and chooses branches inside it.
 Each line is one `srv_singlebit` or accessor call; `val=?` is taken from the control structure. `W` write, `R` read,
 `rw?` a call that is a read or a write according to the command (get or set).
+
+All 113 `bit` lines below agree with the table in section 2 (register, mask and shift), and the order of the bit ids in each of the nine listings is the order of the `srv_singlebit` calls in the routine's disassembly (established, compared by script). The non-bit calls (`srv_win_tb`, delays, direct register accesses) were compared with the disassembly for `_srvconfig` only.
 
 
 ### SET_CONFIG `0x6d670009` (`srvSetConfig` -> `_srvconfig`)

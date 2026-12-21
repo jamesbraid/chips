@@ -204,11 +204,11 @@ The Discreet DL layer is read in section 9.
 
 | Item | Where it lives | Status |
 |---|---|---|
-| `impactvideo` and `impactdm` 6.5.30 overlays | the IRIX 6.5.30 overlay extracts and the retools `kudzu` root | held; the `.sw` images carry `srv.a`, `mgv.so`, `impact.so` |
+| `impactvideo` and `impactdm` 6.5.30 overlays | the IRIX 6.5.30 Overlays (2 of 3) disc image, directory `/dist/unbundled` (`impactvideo_6530m.sw`, `impactdm_6530m.sw`); not in the chips reverse-engineering root. An extractor that walks only the disc's `/dist` misses them | held. Checked 2026-12-21: `impactvideo_6530m.sw` has the sha256 `9bc8113b…` cited in the sources table, and the files it unpacks have the cited hashes (`srv.a` `829bae1f…`, n32 `mgv.so` `f1edf556…`; `impact.so` `c1ade768…` from `impactdm`). The 32-bit `mgv.so` is `874b9531…` |
 | Original Octane Digital Video 6.5 image | the 6.5 driver mirror (`octane_iv_6.5`) | held |
 | Octane Compression 6.5 image | same mirror (`octane_ic_6.5`) | held, not read; the compression board is a separate option on the same module |
 | IP30 kernel objects for the GIO bridge and the HQ4 driver | the 6.5.22 and 6.5.30 kernel object sets | held |
-| `videod`, `libvl`, `vl.h` | the DIVO/VL extract (`vl-6.5.30m`) in the chips root | held; `vl_mgv.h` and `vl_impact.h` are named in M2 and **not extracted** from the overlays yet |
+| `videod`, `libvl`, `vl.h` | the DIVO/VL extract (`vl-6.5.30m`) in the chips root | held. `vl_mgv.h` (revision 1.47) ships in the 6.5.30 `dmedia_dev` overlay, `usr/include/dmedia/vl_mgv.h`, and was read 2026-12-21: it holds the public VL control numbers and values and two look-up-table structures, none of the driver's private `0x6d67....` commands. `vl_impact.h` is named in M2 but is not shipped: not in the file lists of `impactvideo`, `impactdm` or `divo` (the `dmedia_dev` headers are `vl.h`, `vl_divo.h`, `vl_mgv.h`, `vl_mvp.h`) |
 | Installation guide 007-3466-001, Programmer's Guide 007-3513-001 | the SGI printed manuals library (guide); the Programmer's Guide inside `impactvideo.books` | held |
 | Discreet products with the DL video layer | Smoke 5.0, Flame 7.6 and Flint 8.3.4 are held as installed Octane guest disk images (section 9); install media for Flame 7.x, Flint 7.7.2SE and Smoke 4.0.3 are not in the software mirror by name | held as disks; Flame 7.0, Flint 7.7.2SE, Smoke 4.0.3 not read |
 | A real board's register captures, VGI1 window map, firmware | none | missing, and not expected: the driver shows none |
@@ -222,7 +222,7 @@ The Discreet DL layer is read in section 9.
 | What the HQ4 DCB window is, and the HQ4 revision byte the video driver reads | answered in 8.3: the probe contract, the DCB address decode and the revision byte's effect | the chip-side meaning of each DCB block needs the HQ4 datasheet or a capture |
 | Meaning of GAL direct 2 and 3, indirect 38, 147 and the other init values | needed for a faithful reset. 2.1 gives the reset order; 10.4 gives the values written per block; the roles of the registers stay U | the init routines are small; a board capture or the Galileo documentation would give each register's role |
 | Which signal on the board raises each interrupt line | needed for events. The status registers and bits the handlers read are decoded (sections 14.3, 16.1, 18.2) | a board capture or schematic; not held |
-| The argument structs of the `0x6d67....` ioctls | needed for any control beyond count and info. The numbers are in 8.1 and the handler per number in 10.3; the structs are U for most commands | extract `vl_mgv.h` from the `impactvideo` overlay, or read each handler's argument use in `srv.a` |
+| The argument structs of the `0x6d67....` ioctls | needed for any control beyond count and info. The numbers are in 8.1 and the handler per number in 10.3; the structs are U for most commands | `vl_mgv.h` is read and does not hold them; only reading each handler's argument use in `srv.a` (held, section 4) settles it |
 | What `/dev/graphics` info `mgv.so` needs | answered in 8.2 and 13 | |
 | What the Discreet layer calls | answered in sections 9 and 10; Flame 7.0 and Smoke 4.0.3 are not read | read the other Discreet versions' video imports against `libvl` and `/dev/mgv` |
 | Flex-cable function; DV daughterboard role; GIO slot assignment on the XIO module | background | not needed for a software model; settle only if a capture exists |
@@ -250,7 +250,7 @@ driver; the model supplies hardware only. Graded as in the rest of this page.
 
 ### 8.1 Ioctl numbers
 
-The programmer's-guide header names (`vl_mgv.h`, `vl_impact.h`) are not held (section 4); the `0x6d67....` numbers
+The `0x6d67....` commands are the driver's private interface and no shipped header names them (`vl_mgv.h` holds only the public VL controls, `vl_impact.h` is not shipped; section 4); the numbers
 below are the immediates that precede an `ioctl` call in `mgv.so`, matched to the nearest exported function, so the
 function column is approximate (E for the number, I for the attribution). The names `VID_GETNUM_BOARDS`,
 `VID_GETBOARDINFO` and `VID_ATTACH_BOARD` are the module's own message strings (E).
@@ -488,7 +488,7 @@ control handler above. Summary of what is established:
 | GAL direct (`+0x73400`) | 3 = 1, then 2 read | none outside reset |
 | GAL indirect | crosspoint 240..255, DV in reg 2, DV out regs 8..13, genlock regs 14..16, 20, 21, 26, 39, cc1-io regs 5..7, 0 (detected input standard), 38 (reset), I2C regs 36 and 37 (only when the I2C workaround flag is set, 10.5) | DV in regs 2 to 4 (`_srvDVinCtl`), DV out regs 8 to 13, mux/genlock regs 33 to 35, 17 to 24 (timer) |
 | CC direct (`+0x73000`) | 0, 3, 4 | 0 bit 0 (frame control), 4 |
-| CC indirect | the default table (38 = `0xa0`; the list in [the register map](srv-register-map.md) step 8 gives 54 single entries plus the hex range `40..50` (17 more, 71 in all), not 66; the count is unresolved), 38 final `0xa2`, 40, 41 | 0, 1, 3, 9, 16, 32, 36, 38 (`_srvconfig`), 54 to 56 (CC1Cbar and window), others per `srvcc1Ctl` |
+| CC indirect | the default table (38 = `0xa0`; the list in [the register map](srv-register-map.md) step 8 gives 54 single entries plus the hex range `40..50` (17 more, 71 in all), not 66; the table in `srv_init.o` has 71 pairs, established), 38 final `0xa2`, 40, 41 | 0, 1, 3, 9, 16, 32, 36, 38 (`_srvconfig`), 54 to 56 (CC1Cbar and window), others per `srvcc1Ctl` |
 | AB direct and indirect (`+0x72800`) | direct 6 written `10`, `21`, `42`, `83` in turn; direct 5 from the board record; kind-2 indirect 0 = 4; kind-1 table 0..7, 16..23, 32..38 | AB 5, 6, 21, 22, 37, 38 around window enable and `_srvconfig` |
 | CSC (`+0x73800`) | direct 2 = 1, delay 20, direct 2 = 0 | indirect 0 and 1 bits (`_srvClutCtl`) |
 | TMI (via GAL 6/7) | GAL direct 3, 5, 6, 7 writes, 17 defaults at 0x80..0x95 and 18 at 0x60..0x71 (16-bit, through `MgrasWriteBfifo`), four 500 microsecond delays | none unless a texture node is used |
@@ -555,8 +555,7 @@ engine is used by the `VL_MEM` nodes, which this first path does not use. A mode
   `mgv` side calls back into the meta device for source queries (`metaQuerySource`, `metaFindDevPathNode`,
   `metaIsMetaNodeOnMetaPath`, `metaTrapSetupPaths`, `metaTrapSetConnection`, event notifiers).
 - `videod` also loads `mgv.so` on its own (the transcript in section 3 shows both DSOs loading), through
-  `mgvDeviceInfo`; that load needs the same `RM_Open` to succeed. I (whether the stand-alone load adds a second
-  device or is merged away; `videod` and `impact.so` are not held in the reverse-engineering roots, so the route is to read `__meta__AddDevice` and its merge path in the 6.5.30 `videod` from the install media).
+  `mgvDeviceInfo`. The stand-alone load adds no second device: for every DSO `videod` looks up `<name>Bind` (the daemon's string `%sBind`) and calls it, and a zero return prints `no device found.` and hands the DSO's handle back (`videod` 0x1001c9f4 to 0x1001ca64; E, with the release call inferred to be `dlclose`). `mgvBind` is `return 0` in both the n32 build (0x41c7a0) and the 32-bit build (0x41af4c), so `mgv` shows up only as a sub-device of `impact`, which matches the real-Octane transcript in section 3. E. The n32 `mgv.so` also lists `impact.so` as a needed library.
 
 Consequence: with the `mgv` sub-device missing or failing, `impact` still lists but without the `VL_VIDEO` serial
 nodes and the video-side `VL_MEM` nodes, so the DL's `SetupDrnNode (VL_VIDEO)` fails.
@@ -593,9 +592,9 @@ Disassembled and compared function by function (call names, immediates, string r
 - The actual register values for each product's configuration (they are VL parameters); the `srvEffectWrite`, `srvKeyerWrite`,
   `srvYUVColor` and `srvLoadClut` handlers; the register values of any `srvSetCtrl` case that a trigger delays (the first path applies at once, 10.3).
 - The meaning of GAL indirect 17, 22 to 24 and CC indirect 54 to 56 beyond the roles their routine names give.
-- Behaviour of `mgv.so`'s stand-alone load (10.8) and of 6.5.30m overlays on a 6.5.21f kernel (10.1).
-- Settle by: a trace of an unmodified run once a model answers the 10.6 overrides; the `vl_mgv.h` header for parameter
-  structures; reading `srv_edh.o` and the remaining `srvSetCtrl` cases.
+- Behaviour of 6.5.30m overlays on a 6.5.21f kernel (10.1).
+- Settle by: a trace of an unmodified run once a model answers the 10.6 overrides; reading `srv_edh.o` and the remaining
+  `srvSetCtrl` cases in `srv.a` (held, section 4). `vl_mgv.h` does not hold parameter structures for the private commands.
 
 ## 11. VGI1 presence (`srv_gio_dma_init`)
 
@@ -622,7 +621,7 @@ In order, after the ID test, in `srv_gio_dma_init`:
 |---|---|---|---|
 | 1 | read 8 bytes at `+0x20` (CHIP_ID) | none: stored at state +8; with `showconfig` printed as revision (bits 31:28), part (bits 27:12), manufacturer (bits 11:1). Return any value | E |
 | 2 | **write** 8 bytes at `+0x10` (SYSMODE) | accept; the value is `((page-size code & 3) << 8) | 1`. The routine sets the kernel page size constant to 16 KiB and the code to 1, so the value is **`0x101`** | E |
-| 3 | **write** 8 bytes of 0 at `+0x1000` (channel 1 register 0, the "setup" register; the routine reads a word of the board's VGI1 state record, which the reading found to be 0 at this point, and 0 selects channel 1; the word's name and any other writer of it were not recorded, U, and the srv.a object is not held in the reverse-engineering roots, so a re-read must start from the impactvideo overlay) | accept | E |
+| 3 | **write** 8 bytes of 0 at `+0x1000` (channel 1 register 0, the "setup" register; the routine reads the word at +40 of the board's VGI1 state record and writes at `(((word & 1) + 1) << 9) << 3`; `srv_gio_dma_init` itself zeroes that word when it builds the record (0x128 in `srv_llvgi1_interface.o`), so 0 selects channel 1. E. The word's name and any other writer of it were not searched for, U) | accept | E |
 | 4 | software only: `srv_dma_alloc_drbs` allocates the DMA request blocks; failure logs `Unable to allocate DRB memory`, releases them and fails | the guest's memory allocator | E |
 | 5 | a counter of attached boards is incremented; a second board logs `only %d srv boards supported` | one board | E |
 
@@ -1137,7 +1136,7 @@ So the horizontal edge is `5 x coarse + fine` (`srv_win_lr` divides the request 
 
 So in the playback trace word `0x9fff0080184c`, **bit 47 is `vgi_dynroundmode` = free**, a capture-side control that the playback word nevertheless carries (the word's default has it set; playback ignores it). I (that the playback word's value is default, not a choice). The remaining low bits `0x4c` (code 12, bit 6) and bit 11 follow the format and field dominance; bit 12 has no store that sets it in the 6.5.30 n32 `mgv.so` or in `srv.a` (searched every store that builds the word and every immediate with that bit), yet the observed word carries it (U; the likely supplier is a default in the node data outside both objects, for example the video library's node defaults or the guest's Smoke, which could not be read because the overlay objects are not held in the reverse-engineering roots; the route is a search of those defaults for a setup word with bit 12 set). Each control also exposes `vgi_errorrestart` (`0x4d47004c`) and `bufferquantum` (`0x4d47004d`) outside the word.
 
-Searched in `srv.a` and the n32 `mgv.so` (6.5.30; the 32-bit-ABI `mgv.so` was not searched). Software reads only bits 4:0 (pixel code), 6 (sets the `0x80` channel flag) and 45 (packed-24 variant, read in `srvVgi1DMA` and in `srv_dma_h_params`); every other bit reaches the board unread. Software writes:
+Searched in `srv.a` and the n32 `mgv.so` (6.5.30; the 32-bit-ABI `mgv.so`, a separate o32 build and not a copy of the n32 one, was not searched for these stores). Software reads only bits 4:0 (pixel code), 6 (sets the `0x80` channel flag) and 45 (packed-24 variant, read in `srvVgi1DMA` and in `srv_dma_h_params`); every other bit reaches the board unread. Software writes:
 
 | Bits | Writer | Grade |
 |---|---|---|
@@ -1149,7 +1148,7 @@ Searched in `srv.a` and the n32 `mgv.so` (6.5.30; the 32-bit-ABI `mgv.so` was no
 | 43:32, 44 | `srv_dma_setup` (`0xfff`, 1) | E |
 | none found | 8, 9, 12, 16 to 22 other than the byte above, 50 to 63 | E (absence in the two objects), U (meaning) |
 
-**Direction and pixel depth.** The transfer direction reaches the driver only as bit 0 of the request flags (19.1), which picks the interrupt-enable base and the channel state. In `srv.a` and the 6.5.30 n32 `mgv.so` (the only objects searched) no code writes a dedicated direction bit into the setup word: the writers are the ones tabulated above (**established** for those two objects). So no direction bit is known, and which of the format bits 10 and 11, the field-dominance pair 6 and 7 or the byte in 23:16 it uses to tell a read from a write is **unknown** (route: the VGI1 documentation, or a capture of the setup word in each direction on a board). A model that reads a particular setup bit as the direction is choosing, not following this page. The stride is the width times the bytes per pixel that the format code gives (19.2); the playback trace has stride `0xb40` (2880) for a 720-pixel line (hparam `0x5a0` clocks at two clocks a pixel), so code 12 with bit 45 clear is 4 bytes a pixel (**inferred**: a division of two traced values by a rule the code states; the pixel-size table itself was not read, as `mgv.so` is not held in the reverse-engineering roots). What the board then stores per pixel is **unknown**.
+**Direction and pixel depth.** The transfer direction reaches the driver only as bit 0 of the request flags (19.1), which picks the interrupt-enable base and the channel state. In `srv.a` and the 6.5.30 n32 `mgv.so` (the only objects searched) no code writes a dedicated direction bit into the setup word: the writers are the ones tabulated above (**established** for those two objects). So no direction bit is known, and which of the format bits 10 and 11, the field-dominance pair 6 and 7 or the byte in 23:16 it uses to tell a read from a write is **unknown** (route: the VGI1 documentation, or a capture of the setup word in each direction on a board). A model that reads a particular setup bit as the direction is choosing, not following this page. The stride is the width times the bytes per pixel that the format code gives (19.2); the playback trace has stride `0xb40` (2880) for a 720-pixel line (hparam `0x5a0` clocks at two clocks a pixel), so code 12 with bit 45 clear is 4 bytes a pixel (**established**: `mgvvgi1PixelDepth`, n32 0x42dda0, read in full, returns 4 bytes for format code 12 whatever its second argument is. Its table gives 2 for codes 0 and 2; 4 for codes 1, 3, 12, 14, 21 and 23; 8 for codes 13 and 15; for codes 4 and 6, 3 with the second argument non-zero and 4 with it zero; for codes 5 and 7, 4 with it non-zero and 8 with it zero; every other code below 24 and every code above reaches an error call. The 32-bit build has the same shape and the same 3, 4 and 8 results (its table was not compared entry by entry). `mgvPixelSize` is a separate table the depth routine does not read). What the board then stores per pixel is **unknown**.
 
 The route that settles bits with no writer and no meaning is the VGI1 chip documentation or a capture of the board's reaction to each bit. Request flag bits 1 and 2 (19.1): `srv_dma_setup` turns them into channel state `0x40` and `0x10000`. Both state bits are read later: `0x10000` by `srv_dma_start_dma`, together with a request-block flag, in a branch before it translates the descriptor address through the GIO DMA map; `0x40` is tested, together with `0x800000`, in the request-completion handler `srv_dma_drb_intrs`. What the flags mean to the board is U; neither branch was decoded further.
 
@@ -1289,12 +1288,12 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 
 - Ghidra was not used; objdump and a small address-resolution script only. No whole-function decompile of the DMA or
   interrupt routines.
-- The Indigo2 `mgv.a`, the `octane_ic` compression image, the `srv_i2c.o` and `srv_edh.o` routines were not read.
+- The Indigo2 `mgv.a`, the `octane_ic` compression image, the `srv_i2c.o` and `srv_edh.o` routines were not read (`srv.a` is held, section 4, so the last two can be).
 - The DL layer was read for device selection, node setup and the start-up call chain, not for its video-timing and transfer
   code; Flame 7.6 and Flint 8.3.4 were compared with Smoke 5.0 by disassembly of the video functions (section 10.9). Flame 7.0
   and Smoke 4.0.3 not read.
-- The programmer's-guide headers `vl_mgv.h` and `vl_impact.h` are not held, so the `0x6d67....` ioctl structures are not
-  decoded.
+- `vl_mgv.h` was read and holds only the public VL controls, and `vl_impact.h` is not shipped, so the `0x6d67....` ioctl
+  structures are not decoded.
 - The widget location comes from three archived Octane listings (section 1); the board's own Bridge revision and widget part number are not printed by any of them.
 
 ## Behaviour checklist
@@ -1320,10 +1319,10 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 406c558a8f65 on 2026-12-21: 10 gaps fixed, 7 hardware-only, 11 model approximations listed below. Partial: `srv-register-map.md`'s generated handler listings and its bit table outside ids 126 to 179 were skimmed, not read line by line, against the model; the page body and the rest of that file were read in full against the model. Open items left are stated unknowns with a route (`srv.a`, `mgv.so`, `impact.so` and `videod` are not in any reverse-engineering root).
+Last read at c3fbff830b00 on 2026-12-21: 17 gaps fixed, 7 hardware-only, 11 model approximations listed below.
 
 - Capture is taken from setup-word bit 10; this page finds no direction bit in the setup word (20.4).
-- A frame is read from guest memory as 3-byte B G R pixels at a 4-byte-pixel stride; the page infers 4 bytes a pixel from the stride.
+- A frame is read from guest memory as 3-byte B G R pixels at a 4-byte-pixel stride; the page establishes 4 bytes a pixel for format code 12 from the driver and leaves what the board stores per pixel unknown.
 - Each request ends half a field after its start vertical and a capture request lasts one field; the page gives only the order of events and that a buffer's expected end count is doubled in two modes.
 - Status bit 1 is added to every start vertical (0x23) and bit 4 when the trigger holds 1; the page says bit 1 is a descriptor boundary and bit 4 a trigger event.
 - Field interrupts use NTSC timing (16683333 ns) whatever format the guest selects; the PAL period the page records (20 ms) is not used.
